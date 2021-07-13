@@ -2,6 +2,7 @@
 var membership_, checked_membership;
 var type_product = 'subscription';
 var products;
+
 function paypal(_membership) {
     console.log('xxx: ' + _membership)
     membership_ = _membership
@@ -15,10 +16,12 @@ function paypal(_membership) {
     $('#apply-discount-message').text('');
     $('#apply-discount-message').hide();
 }
+
 function _getParam(p) {
     var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
     return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
 }
+
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
@@ -38,9 +41,9 @@ function check_paypal(is_pay, button) {
         web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
     }
     $.ajax({
-		type: "GET",
-		url: '/payment/get-stripe-sub_order',
-		data: {   
+        type: "GET",
+        url: '/payment/get-stripe-sub_order',
+        data: {
             'crm_id': crm_id,
             'voucher': voucher,
             'currency': _currency,
@@ -51,12 +54,12 @@ function check_paypal(is_pay, button) {
             'price': price,
             'method': 'paypal'
         },
-		dataType: 'json',
-		success: function (data) {
-			callback_create_stripe_order(data)
-		}
-	});
-    var callback_create_stripe_order = function(data) {
+        dataType: 'json',
+        success: function (data) {
+            callback_create_stripe_order(data)
+        }
+    });
+    var callback_create_stripe_order = function (data) {
         // alert(data);
         // button.button('reset');
         if (!is_pay) stopLoadingL();
@@ -92,7 +95,7 @@ function check_paypal(is_pay, button) {
             if (is_pay) {
                 $("#paypal-form").submit();
             }
-        }  
+        }
     }
 }
 
@@ -100,43 +103,45 @@ function getProducts() {
     var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
     $.get(
         url_products,
-        function(data) {
+        function (data) {
             products = data;
         }
     )
-    .fail(function() {
-        console.log( "error" );
-    });
+        .fail(function () {
+            console.log("error");
+        });
 }
+
 function getPayments() {
     var url_payment = 'https://payment-stag.elsanow.co/account/payments';
     var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
     $.ajax({
         url: url_payment,
         type: "GET",
-        beforeSend: function(xhr){
+        beforeSend: function (xhr) {
             xhr.setRequestHeader('x-session-token', token);
             xhr.setRequestHeader('store', 'stripe');
         },
-        success: function(resp) { 
+        success: function (resp) {
             console.log(resp)
         },
     })
-    .fail(function() {
-        alert( "error" );
-    });
+        .fail(function () {
+            alert("error");
+        });
 }
-var showModal = function(){
+
+var showModal = function () {
     $("#js-elsa-signup").modal('hide');
-    var e=$(this).data("type");
+    var e = $(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
     }
     paypal(e);
-    getPayments();
-    var t=$("#js-elsa-plan");
-    t.find(".item.active").removeClass("active"),
-        $(".item").filter('[data-type="' + e + '"]').addClass("active")
+    checkStripe();
+    var t = $("#js-elsa-plan");
+    t.find(".item.active").removeClass("active");
+    $(".item").filter('[data-type="' + e + '"]').addClass("active");
     $("#js-elsa-upgrade").modal("show");
 }
 
@@ -151,8 +156,6 @@ var showLoginModal = function () {
         showModal();
     }
 }
-
-
 
 
 $("document").ready(function () {
@@ -191,7 +194,7 @@ $("document").ready(function () {
         $(".btn-download").on("click", function () {
             var t = "https://itunes.apple.com/us/app/elsa-speak/id1083804886";
             "Android" === e.isMobile() && (t = "https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
-                "unknown" === e.isMobile() ? $("html,body").animate({ scrollTop: $(".section-mobile-app").offset().top }, "slow") : window.location.href = t
+                "unknown" === e.isMobile() ? $("html,body").animate({scrollTop: $(".section-mobile-app").offset().top}, "slow") : window.location.href = t
         });
     $("#discount-button").click(function () {
         $('#apply-discount-message').text('');

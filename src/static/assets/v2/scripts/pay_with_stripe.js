@@ -35,27 +35,7 @@ var payWithCard = function (token) {
 };
 
 /* ------- UI helpers ------- */
-
-var checkStripe = function () {
-    var _package = $('#stripe-form input[name="item_name"]').val();
-    var _voucher = '';
-    var _price = (prices.usd_require || _getParam('currency') === 'usd') ? prices.usd[_package] : prices.discount_prices[_package];
-    var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
-    var _crm_id = '';
-    try {
-        _crm_id = payment.record_id;
-    } catch (error) {
-        _crm_id = '';
-    }
-    var _web_tracking_lead_source = '';
-    try {
-        _web_tracking_lead_source = WEB_TRACKING_LEAD_SOURCE;
-    } catch (error) {
-        _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
-    }
-
-    loadingL();
-
+var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     $.post(
         '/payment/check-discount-stripe-onetime',
         {
@@ -80,8 +60,6 @@ var checkStripe = function () {
                 Object.assign(stripe_data, {[_package]: json});
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
-
-                showModal();
             }
         }
     ).done(function () {
@@ -90,6 +68,91 @@ var checkStripe = function () {
         alert("error");
         // TODO: show friendly error popup
     });
+}
+var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
+    var membership_ = _package;
+    $.ajax({
+        type: "GET",
+        url: '/payment/get-stripe-sub_order',
+        data: {
+            'crm_id': _crm_id,
+            'voucher': _voucher,
+            'currency': _currency,
+            'discount_code': DISCOUNT_CODE,
+            'lead_source': LEAD_SOURCE,
+            'web_tracking_lead_source': _web_tracking_lead_source,
+            'membership': membership_,
+            'price': _price,
+            'method': 'paypal'
+        },
+        dataType: 'json',
+        success: function (data) {
+            callback_create_stripe_order(data, membership_)
+        }
+    });
+}
+var callback_create_stripe_order = function (data, membership_) {
+    // alert(data);
+    // button.button('reset');
+    stopLoadingL();
+}
+
+function getProducts() {
+    var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
+    $.get(
+        url_products,
+        function (data) {
+            products = data;
+        }
+    ).fail(function () {
+        console.log("error");
+    });
+}
+
+function getPayments() {
+    var url_payment = 'https://payment-stag.elsanow.co/account/payments';
+    var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
+    $.ajax({
+        url: url_payment,
+        type: "GET",
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader('x-session-token', token);
+            xhr.setRequestHeader('store', 'stripe');
+        },
+        success: function (resp) {
+            console.log(resp)
+        },
+    }).fail(function () {
+        alert("error");
+    });
+}
+
+var checkStripe = function () {
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    var _voucher = '';
+    var _price = (prices.usd_require || _getParam('currency') === 'usd') ? prices.usd[_package] : prices.discount_prices[_package];
+    var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
+    var _crm_id = '';
+    try {
+        _crm_id = payment.record_id;
+    } catch (error) {
+        _crm_id = '';
+    }
+    var _web_tracking_lead_source = '';
+    try {
+        _web_tracking_lead_source = WEB_TRACKING_LEAD_SOURCE;
+    } catch (error) {
+        _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
+    }
+
+    loadingL();
+    if (_package === 'lifetime_membership') {
+        onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+    } else {
+        getProducts();
+        getPayments();
+        subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+    }
 };
 
 $("document").ready(function () {
