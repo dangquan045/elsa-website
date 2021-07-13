@@ -143,8 +143,6 @@ var getSessionToken = function()
     {
         return null;
     }
- 
-
 }
 
 

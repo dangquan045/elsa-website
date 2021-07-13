@@ -35,7 +35,7 @@ var payWithCard = function (token) {
 };
 
 /* ------- UI helpers ------- */
-var onetimeStripeOrder = function(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
+var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     $.post(
         '/payment/check-discount-stripe-onetime',
         {
@@ -60,8 +60,6 @@ var onetimeStripeOrder = function(_crm_id, _voucher, _currency, _web_tracking_le
                 Object.assign(stripe_data, {[_package]: json});
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
-
-                showModal();
             }
         }
     ).done(function () {
@@ -71,12 +69,12 @@ var onetimeStripeOrder = function(_crm_id, _voucher, _currency, _web_tracking_le
         // TODO: show friendly error popup
     });
 }
-var subStripeOrder = function(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
+var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     var membership_ = _package;
     $.ajax({
         type: "GET",
         url: '/payment/get-stripe-sub_order',
-        data: {   
+        data: {
             'crm_id': _crm_id,
             'voucher': _voucher,
             'currency': _currency,
@@ -93,42 +91,42 @@ var subStripeOrder = function(_crm_id, _voucher, _currency, _web_tracking_lead_s
         }
     });
 }
-var callback_create_stripe_order = function(order_id, membership_) {
+var callback_create_stripe_order = function (data, membership_) {
     // alert(data);
     // button.button('reset');
-    sub_stripe_payment["order_id"] = order_id;
     stopLoadingL();
 }
+
 function getProducts() {
     var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
     $.get(
         url_products,
-        function(data) {
+        function (data) {
             products = data;
         }
-    )
-    .fail(function() {
-        console.log( "error" );
+    ).fail(function () {
+        console.log("error");
     });
 }
+
 function getPayments() {
     var url_payment = 'https://payment-stag.elsanow.co/account/payments';
     var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
     $.ajax({
         url: url_payment,
         type: "GET",
-        beforeSend: function(xhr){
+        beforeSend: function (xhr) {
             xhr.setRequestHeader('x-session-token', token);
             xhr.setRequestHeader('store', 'stripe');
         },
-        success: function(resp) { 
+        success: function (resp) {
             console.log(resp)
         },
-    })
-    .fail(function() {
-        alert( "error" );
+    }).fail(function () {
+        alert("error");
     });
 }
+
 var checkStripe = function () {
     var _package = $('#stripe-form input[name="item_name"]').val();
     var _voucher = '';
@@ -148,12 +146,11 @@ var checkStripe = function () {
     }
 
     loadingL();
-    if (_package == 'life_time'){
+    if (_package === 'lifetime_membership') {
         onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
-    }
-    else {
-        getProducts()
-        getPayments()
+    } else {
+        getProducts();
+        getPayments();
         subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     }
 };

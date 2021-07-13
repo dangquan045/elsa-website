@@ -40,6 +40,7 @@ urlpatterns = [
     url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
+    url(r"^quantity-all", landing_views.QuantityPaymentAllPackages.as_view(), name="quantity-payment-all"),
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
     url(r"^shopping_cart", landing_views.ShoppingCart.as_view(), name="shopping_cart"),
     url(r"^csr", landing_views.CSR.as_view(), name="csr"),
