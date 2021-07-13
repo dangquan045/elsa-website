@@ -1881,4 +1881,4 @@ class StripeNotify(BasePaymentView):
                                                 payment_info=data, customer_country='', device=device)
             logger.info(f'Stripe {crm_id} {order_no} {voucher_list}')
 
-        return HttpResponse('[accepted]')
+        return HttpResponse(json.dumps(body), content_type='application/json')
