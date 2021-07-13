@@ -99,13 +99,13 @@ var callback_create_stripe_order = function (data, membership) {
     sub_stripe_payment.orderId = data
 }
 
-function getProducts() {
+function getProducts(membership) {
     var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
     return $.get(
         url_products,
         function (data) {
             products = data;
-            var product = data.find(x => x.package === 'one_year_membership');
+            var product = data.find(x => x.package === convertMembershipToPackage(membership));
             sub_stripe_payment.productId = product.id
         }
     ).fail(function () {
@@ -113,9 +113,13 @@ function getProducts() {
     });
 }
 
-function convertMembershipToPackage(membership)
-{
-
+function convertMembershipToPackage(membership) {
+    if (membership === 'one_year_credit') {
+        return 'one_year_membership'
+    }
+    else {
+        return '';
+    }
 }
 
 function getPayments() {
@@ -132,13 +136,13 @@ function getPayments() {
         },
     }).fail(function () {
         alert("error");
-      
+
     });
 }
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     loadingL();
     try {
-        let resp = await getProducts();
+        let resp = await getProducts(_package);
         resp = await getPayments();
         resp = await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     }
@@ -150,6 +154,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
 
 var checkStripe = function () {
     var _package = $('#stripe-form input[name="item_name"]').val();
+    console.log(_package)
     var _voucher = '';
     var _price = (prices.usd_require || _getParam('currency') === 'usd') ? prices.usd[_package] : prices.discount_prices[_package];
     var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
@@ -254,7 +259,7 @@ $("document").ready(function () {
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': sub_stripe_payment.paymentId,
                 'product_id': sub_stripe_payment.productId,
-                'return_url': ''
+                'return_url': `${location.origin}/payment/notify_stripe_subscription`
             };
             if (cvc === 0) delete json.card.cvc;
             var token = getSessionToken();
@@ -270,6 +275,11 @@ $("document").ready(function () {
                 },
                 success: function (data, textStatus, jQxhr) {
                     console.log(data);
+                    if (data.verify) {
+                        window.location.href = data.verify
+                    } else {
+                        window.location.href = '/payment/notify_stripe_subscription';
+                    }
                     stopLoadingL();
                     // TODO: handle payment status
                 },
