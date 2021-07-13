@@ -26,12 +26,9 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-<<<<<<< HEAD
     <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
-=======
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
->>>>>>> origin/feature/WB-158/stripe_onetime
     {%endif%}
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
@@ -1004,15 +1001,12 @@
     {%if country != 'VN'%}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {%endif%}
-<<<<<<< HEAD
     <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-=======
     <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
     <script src="https://js.stripe.com/v3/"></script>
     <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.1"></script>
     <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
->>>>>>> origin/feature/WB-158/stripe_onetime
     <script>
         //load price from input BE
         // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
@@ -1064,7 +1058,6 @@
 
             $('#stripe-form input[name="item_name"]').val(membership);
         }
-<<<<<<< HEAD
 
 
         window.fbAsyncInit = function () {
@@ -1319,10 +1312,8 @@
             });
         })
      
-=======
         
         $(".select-plan").on("click", checkStripe);
->>>>>>> origin/feature/WB-158/stripe_onetime
     </script>
 </body>
 
