@@ -110,7 +110,6 @@ var showModal = function () {
 
 var showLoginModal = function () {
     var session_token = getSessionToken();
-    console.log(session_token);
     if (!session_token) {
         $("#js-elsa-signup").modal("show");
     } else {
@@ -121,7 +120,7 @@ var showLoginModal = function () {
 
 var saveSessionToken = function(sessionToken) 
 {
-    console.log('saveSessionToken: ' + sessionToken)
+    window.session_token = sessionToken
     var object = {value: sessionToken, timestamp: new Date().getTime()}
     localStorage.setItem("session_token", JSON.stringify(object));
 }
