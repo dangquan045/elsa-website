@@ -12,8 +12,9 @@ import requests
 from instamojo_wrapper import Instamojo
 import xendit
 
-from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder
+from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, StripeSubOrder, StripeOnetimeOrder
 from elsawebsite import settings
+
 logger = logging.getLogger(__name__)
 
 __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak']
@@ -203,6 +204,14 @@ class XenditTweak(Tweak2):
     _model = XenditOrder
     _prefix = settings.XENDIT_METHOD
 
+class StripeSubTweak(Tweak2):
+    _model = StripeSubOrder
+    _prefix = settings.STRIPESUB_METHOD
+
+class StripeOnetimeTweak(Tweak2):
+    _model = StripeOnetimeOrder
+    _prefix = settings.STRIPE_METHOD
+
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source=''):
@@ -220,9 +229,9 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
 
     request_type = "captureMoMoWallet"
     extra_data = name.strip()
-    raw_signature = "partnerCode=" + str(partner_code) + "&accessKey=" + str(access_key) + "&requestId=" + str(request_id) + "&amount="\
-                   + str(amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
-                   + str(return_url) + "&notifyUrl=" + str(notify_url) + "&extraData=" + str(extra_data)
+    raw_signature = "partnerCode=" + str(partner_code) + "&accessKey=" + str(access_key) + "&requestId=" + str(request_id) + "&amount=" \
+                    + str(amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
+                    + str(return_url) + "&notifyUrl=" + str(notify_url) + "&extraData=" + str(extra_data)
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
     body = {
@@ -262,27 +271,29 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
 
     customer_info = '<customer>' \
                     '<name>' + str(name) + '</name>' \
-                                      '<phone>' + str(phone) + '</phone>' \
-                                                          '<address></address>' \
-                                                          '<email>' + str(email) + '</email>' \
-                                                                              '</customer>'
+                                           '<phone>' + str(phone) + '</phone>' \
+                                                                    '<address></address>' \
+                                                                    '<email>' + str(email) + '</email>' \
+                                                                                             '</customer>'
 
     xml_order = '<shops>' \
                 '<shop>' \
                 '<username>' + settings.PAYOO_USERNAME + '</username>' \
                                                          '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
                                                                                                 '<session>' + str(session) + '</session>' \
-                   '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
-                                                          '<shop_domain>' + str(domain) + '</shop_domain>' \
-                                                          '<shop_back_url>' + str(shop_back_url) + '</shop_back_url>' \
-                                                                                              '<order_no>' + str(
+                                                                                                                             '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                                                                                                                                                                    '<shop_domain>' + str(domain) + '</shop_domain>' \
+                                                                                                                                                                                                    '<shop_back_url>' + str(
+        shop_back_url) + '</shop_back_url>' \
+                         '<order_no>' + str(
         order_no) + '</order_no>' \
                     '<order_cash_amount>' + str(amount_order) + '</order_cash_amount>' \
-                                                           '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
-                                                                                                   '<order_ship_days>0</order_ship_days>' \
-                                                                                                   '<order_description>' + str(order_description) + '</order_description>' \
-                                                                                                                                               '<notify_url>' + str(notify_url) + '</notify_url>' \
-                                                                                                                                                                             '<validity_time>' + str(validity_time) + '</validity_time>' \
+                                                                '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
+                                                                                                             '<order_ship_days>0</order_ship_days>' \
+                                                                                                             '<order_description>' + str(order_description) + '</order_description>' \
+                                                                                                                                                              '<notify_url>' + str(notify_url) + '</notify_url>' \
+                                                                                                                                                                                                 '<validity_time>' + str(
+        validity_time) + '</validity_time>' \
                 + str(customer_info) + \
                 '</shop>' \
                 '</shops>'
@@ -300,42 +311,42 @@ def generate_payoo_params(*args, **kwargs):
     }
 
 
-def covert_time_delta(delta_minute='', delta_days=''):      
+def covert_time_delta(delta_minute='', delta_days=''):
     utc_now_delta = pytz.utc.localize(datetime.datetime.utcnow() + datetime.timedelta(days=delta_days, minutes=delta_minute))
     local_time_delta = utc_now_delta.astimezone(pytz.timezone("Asia/Ho_Chi_Minh"))
     return local_time_delta
 
 
 def generate_payoo_qr(amount_order, order_description, membership, name, phone, email, crm_id, discount_code,
-                          price_reducing_code='', data_type='LEAD', lead_source='',
-                          domain=settings.DOMAIN):
+                      price_reducing_code='', data_type='LEAD', lead_source='',
+                      domain=settings.DOMAIN):
     amount_order = max(int(amount_order), 0)
     message_code = {
-        0 : 'Thành công',
+        0: 'Thành công',
         -1: 'Tạo mã thất bại',
-        2 : 'Ví doanh nghiệp không đúng',
+        2: 'Ví doanh nghiệp không đúng',
         83: 'Đơn hàng đã tồn tại',
         84: 'Thời gian giao hàng không đúng',
         85: 'Số tiền đơn hàng không hợp lệ',
-        86: 'Hạn thanh toán không hợp lệ', 
+        86: 'Hạn thanh toán không hợp lệ',
         1000: 'Lỗi hệ thống',
         1001: 'Thông tin API Credentials không đúng',
         1002: 'Chữ ký điện tử/ checksum không đúng',
-        1003:'Tham số truyền vào không đúng',
+        1003: 'Tham số truyền vào không đúng',
     }
-    
+
     data = {
         "is_error": False,
         "message": "",
         "response": {}
     }
     headers = {
-        'APIUsername': settings.API_USERNAME_PAYOO, 
-        'APIPassword': settings.API_PASSWORD_PAYOO, 
-        'APISignature': settings.API_SIGNATURE_PAYOO, 
+        'APIUsername': settings.API_USERNAME_PAYOO,
+        'APIPassword': settings.API_PASSWORD_PAYOO,
+        'APISignature': settings.API_SIGNATURE_PAYOO,
         'Content-Type': 'application/json'
     }
-   
+
     payment_expire = covert_time_delta(30, 0).strftime('%Y%m%d%H%M%S')
     from_ship_date = covert_time_delta(0, 1).strftime('%d/%m/%Y')
 
@@ -344,15 +355,15 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
     order_no = PayooTweak.create_order_no(crm_id, session)
 
     request_data = {
-		"ShopID": settings.PAYOO_SHOP_ID,
-		"OrderNo": order_no,
-		"FromShipDate": from_ship_date,
-		"ShipNumDay": 1,
-		"Description": urllib.parse.quote_plus(f"Mã đơn hàng {crm_id} {order_description}"),
-		"CyberCash": amount_order,
-		"PaymentExpireDate": payment_expire,
-		"UserName": settings.PAYOO_USERNAME,
-		"NotifyUrl": f'{settings.DOMAIN}/notify_payoo'
+        "ShopID": settings.PAYOO_SHOP_ID,
+        "OrderNo": order_no,
+        "FromShipDate": from_ship_date,
+        "ShipNumDay": 1,
+        "Description": urllib.parse.quote_plus(f"Mã đơn hàng {crm_id} {order_description}"),
+        "CyberCash": amount_order,
+        "PaymentExpireDate": payment_expire,
+        "UserName": settings.PAYOO_USERNAME,
+        "NotifyUrl": f'{settings.DOMAIN}/notify_payoo'
     }
     string_request = json.dumps(request_data)
     payoo_key = settings.PAYOO_KEY.encode()
@@ -362,10 +373,10 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
         resp = requests.post(
             url=f"{settings.URL_PAYOO}/GetQRCode",
             headers=headers,
-            json= {
+            json={
                 "RequestData": string_request,
                 "Signature": signature
-            } ,
+            },
             verify=False
         )
     except Exception as e:
@@ -379,7 +390,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
         data["is_error"] = True
         data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
         return data
-        
+
     try:
         resp_json = json.loads(resp.text)
     except Exception as e:
@@ -461,7 +472,7 @@ def get_xendit_payment(invoice_id):
 
 
 def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source=''):
+                        data_type='LEAD', price_reducing_code='', lead_source=''):
     amount = max(float(amount), 0)
 
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/xendit?crm_id={crm_id}"
@@ -485,9 +496,101 @@ def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, e
     order_id = invoice.id  # saving? (order_id, membership?)
     # crm_id = invoice['external_id']
     request_id = XenditTweak.combine_info(order_id, membership, phone, email, discount_code,
-                                        price_reducing_code, data_type,
-                                        name, lead_source)
+                                          price_reducing_code, data_type,
+                                          name, lead_source)
 
     order_no = XenditTweak.create_order_no(crm_id, session=request_id, )
     # using new table?
     return invoice.invoice_url
+
+
+def generate_stripe_sub_order(amount_order, order_description, membership, name, phone, email, crm_id,
+                         discount_code, price_reducing_code='', data_type='LEAD', lead_source=''):
+    order_id = crm_id  # generate
+    request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
+                                        price_reducing_code, data_type,
+                                        name, lead_source)
+
+    order_no = StripeSubTweak.create_order_no(order_id, session=request_id, )
+    return order_no
+def get_stripe_token(amount_order, currency):
+    headers = {
+        "elsa-access": settings.PAYMENT_ELSA_ACCESS,
+        "elsa-signature": settings.PAYMENT_ELSA_SIGNATURE,
+        "Content-Type": "application/json"
+    }
+
+    body = {
+        "amount": amount_order,
+        "currency": currency
+    }
+
+    data = {
+        "is_error": False,
+        "message": "",
+        "response": {}
+    }
+    url = settings.PAYMENT_URL + '/internal/payment-intent'
+
+    try:
+        resp = requests.post(url, headers=headers, json=body)
+        print(f'[get_stripe_token] {vars(resp)}')
+    except Exception as e:
+        logger.exception(f"Call Create Payment Intent Token Error {str(e)}")
+        data["is_error"] = True
+        data["message"] = str(e)
+        return data
+
+    if resp.status_code != 200:
+        logger.exception(f"Call Create Payment Intent Token Error with status code {resp.status_code}")
+        data["is_error"] = True
+        data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
+        return data
+
+    try:
+        resp_json = json.loads(resp.text)
+    except Exception as e:
+        logger.exception(f"Payment Intent Token parse json is wrong {str(e)}")
+        data["is_error"] = True
+        data["message"] = f"Parse Payment Intent Token json is wrong {str(e)}"
+        return data
+
+    data['message'] = "Successfully"
+    data['response'] = resp_json
+    return data
+
+
+def get_stripe_payment_detail(p_id):
+    data = {
+        "is_error": False,
+        "message": "",
+        "response": {}
+    }
+    url = settings.PAYMENT_URL + '/payments/payment/' + p_id
+
+    try:
+        resp = requests.get(url)
+        print(f'[get_stripe_payment_detail] {vars(resp)}')
+    except Exception as e:
+        logger.exception(f"Call Create Payment Intent Token Error {str(e)}")
+        data["is_error"] = True
+        data["message"] = str(e)
+        return data
+
+    if resp.status_code != 200:
+        logger.exception(f"Call Get Payment Detail {p_id} Error with status code {resp.status_code}")
+        data["is_error"] = True
+        data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
+        return data
+
+    try:
+        resp_json = json.loads(resp.text)
+    except Exception as e:
+        logger.exception(f"Payment Intent Token parse json is wrong {str(e)}")
+        data["is_error"] = True
+        data["message"] = f"Parse Payment Intent Token json is wrong {str(e)}"
+        return data
+
+    data['message'] = "Successfully"
+    data['response'] = resp_json
+    return data

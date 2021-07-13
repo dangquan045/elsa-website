@@ -1,7 +1,7 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views, assessment_test, fundiin, cron_views, campaign_views, crm_related, report_views, b2b_payment
+from api import views, assessment_test, fundiin, cron_views, campaign_views, crm_related, report_views, b2b_payment, account
 
 # from api import ai_api
 
@@ -65,5 +65,7 @@ urlpatterns = [
 	url(r"^failed_deal_notify", crm_related.FailedDealNotification.as_view(), name="failed_deal_notify"),
 	url(r"^clone_deal_from_deal_lost", crm_related.CloneDealFromDealLost.as_view(), name="clone_deal_from_deal_lost"),
 	url(r"^check_dup_and_junk_lead", crm_related.CheckDuplicatedAndJunkLead.as_view(), name="check_dup_and_junk_lead"),
+	url(r"^signup", account.SignUp.as_view(), name="signup"),
+	url(r"^login", account.LoginView.as_view(), name="login"),
 ]
 

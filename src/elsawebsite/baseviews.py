@@ -30,6 +30,7 @@ from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
+
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 INSTAMOJO_METHOD = settings.INSTAMOJO_METHOD
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -127,6 +128,10 @@ class BaseView(View):
     @staticmethod
     def generate_payoo_params(*args, **kwargs):
         return payment_portal.generate_payoo_params(*args, **kwargs)
+
+    @staticmethod
+    def generate_order_stripe_sub(*args, **kwargs):
+        return payment_portal.generate_stripe_sub_order(*args, **kwargs)
 
     @staticmethod
     def generate_payoo_qr(*args, **kwargs):
@@ -264,6 +269,14 @@ class BaseView(View):
 
         return {'status': validate_status, 'message': message}
 
+    @staticmethod
+    def get_stripe_token(*args, **kwargs):
+        return payment_portal.get_stripe_token(*args, **kwargs)
+
+    @staticmethod
+    def purchase_stripe_onetime(*args, **kwargs):
+        return payment_portal.purchase_stripe_onetime(*args, **kwargs)
+
 
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
@@ -320,7 +333,7 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
+            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code, method=method)
@@ -355,6 +368,41 @@ class BasePaymentView(BaseView, s3.Converter):
                                               customer_name, voucher_list)
             return voucher_list
         return self.get_voucher_list(order_no)
+
+
+    def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                        method, payment_info):
+        voucher_list = [] # for subscription we dont need voucher
+        now = datetime.datetime.now()
+        formatted_date = now.strftime("%Y-%m-%d")
+        usd_amount = self.convert_to_usd(amount, currency)
+        if currency.lower() == 'vnd':
+            vnd_amount = amount
+        else:
+            vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        # import pdb; pdb.set_trace()
+        discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+        _membership_amount = usd_amount
+        self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                          price_reducing_code=price_reducing_code)
+        self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            price_reducing_code=price_reducing_code)
+
+        self.save_payment(crm_id, lead_source, method.lower(),
+                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                         'type': _type, 'country': customer_country},
+                              payment_info={'data': payment_info},
+                              discount_info={'voucher': voucher_list, 'membership': membership,
+                                             'amount': usd_amount, 'currency': 'USD',
+                                             'discount_code': discount_code,
+                                             'price_reducing_code': price_reducing_code,
+                                             'vnd': vnd_amount},
+                              campaign_info={})
+        # return {}  
+
 
     def subscription(self, crm_id, voucher_dict, order_id, membership):
         try:
@@ -484,7 +532,7 @@ class BasePaymentView(BaseView, s3.Converter):
     def bonus(price_reducing_code, membership=''):
         """For email template"""
         return discount.bonus(price_reducing_code, membership)
-        
+
     # remove this when event expired on 30/04/2021
     def send_mail_coupon_fpt(self, to_list, to_email):
         coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
@@ -622,7 +670,7 @@ class BasePaymentView(BaseView, s3.Converter):
                             _OXFORD_VOUCHER_KEY = 'Oxford'
                             if len(membership_bogo) > _num and membership_bogo[_num] in OXFORD_BOOKS:
                                 _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
-                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num+3] in OXFORD_BOOKS:
+                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num + 3] in OXFORD_BOOKS:
                                 _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
 
                             _voucher_dict = voucher_util.gen_voucher_list(_OXFORD_MEMBERSHIP_TYPE, 1, 100, membership_bogo, 0)
@@ -681,7 +729,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                 membership, _membership_amount, formatted_date=formatted_date, device=device,
                                 price_reducing_code=price_reducing_code)
         gsheet.special_sheets(membership, voucher_list, customer_email, discount_code,
-                       _membership_amount, discount_percent, formatted_date=formatted_date)
+                              _membership_amount, discount_percent, formatted_date=formatted_date)
 
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
@@ -719,8 +767,8 @@ class BasePaymentView(BaseView, s3.Converter):
             if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
                 # one deal one payment
                 SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                                   discount_info=discount_info, payment_info=payment_info,
-                                   campaign_info=campaign_info)
+                                                discount_info=discount_info, payment_info=payment_info,
+                                                campaign_info=campaign_info)
             else:
                 SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                                    discount_info=discount_info, payment_info=payment_info,
@@ -794,7 +842,7 @@ class MultiMembership:
         return memberships
 
     def get_discount_percent(self, discount_code, currency, amt, membership):
-        return self.get_first_discount_plan( membership, discount_code=discount_code, currency=currency)['discount_percent']
+        return self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)['discount_percent']
 
     def get_first_discount_plan(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
@@ -885,7 +933,7 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
     currency = 'usd'
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                        method='paypal', price_reducing_code='', lead_source=''):
+                         method='paypal', price_reducing_code='', lead_source=''):
         voucher_list = {}
         code = None
         if price_reducing_code:
