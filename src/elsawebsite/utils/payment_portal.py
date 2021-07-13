@@ -12,7 +12,7 @@ import requests
 from instamojo_wrapper import Instamojo
 import xendit
 
-from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, StripeOnetimeOrder
+from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, StripeSubOrder, StripeOnetimeOrder
 from elsawebsite import settings
 
 logger = logging.getLogger(__name__)
@@ -204,6 +204,9 @@ class XenditTweak(Tweak2):
     _model = XenditOrder
     _prefix = settings.XENDIT_METHOD
 
+class StripeSubTweak(Tweak2):
+    _model = StripeSubOrder
+    _prefix = settings.STRIPESUB_METHOD
 
 class StripeOnetimeTweak(Tweak2):
     _model = StripeOnetimeOrder
@@ -501,6 +504,15 @@ def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, e
     return invoice.invoice_url
 
 
+def generate_stripe_sub_order(amount_order, order_description, membership, name, phone, email, crm_id,
+                         discount_code, price_reducing_code='', data_type='LEAD', lead_source=''):
+    order_id = crm_id  # generate
+    request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
+                                        price_reducing_code, data_type,
+                                        name, lead_source)
+
+    order_no = StripeSubTweak.create_order_no(order_id, session=request_id, )
+    return order_no
 def get_stripe_token(amount_order, currency):
     headers = {
         "elsa-access": settings.PAYMENT_ELSA_ACCESS,
