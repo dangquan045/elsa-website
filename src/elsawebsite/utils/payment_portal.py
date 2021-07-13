@@ -512,7 +512,9 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
                                         name, lead_source)
 
     order_no = StripeSubTweak.create_order_no(order_id, session=request_id, )
-    return order_no
+    
+    return order_id
+
 def get_stripe_token(amount_order, currency):
     headers = {
         "elsa-access": settings.PAYMENT_ELSA_ACCESS,

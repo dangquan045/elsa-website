@@ -693,7 +693,7 @@
                                 {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and
                                     <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}</p>
                             <p id="pw-error margin-bottom:0px;" class="hidden"></p>
-                            <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn "
+                            <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn flex items-center justify-center""
                                     type="submit" id="signup-btn" style="margin-top: 12px;"
                             >{% trans 'Create My Free Account' %}</button>
                         </div>
@@ -724,15 +724,17 @@
                         <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
                         <!-- email signup -->
                         <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
-                            <form id="signin-form" method="POST" name="signup" style="width:100%;">
-                                <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
-                                       name="email"
-                                       id="signin_email" required="required">
-                                <input type="password" class="form-control my-2"
-                                       placeholder="{% trans 'Your password' %}" required="required"
-                                       class="password" id="signin_password" name="password" minlength="6">
+                            <form id="signin-form" method="POST" name="signin" style="width:100%;">
+                                <div class="input-group">
+                                    <input type="email" class="form-control my-2"  placeholder="{% trans 'Your email' %}" name="email"
+                                        id="signin_email" required="required">
+                                </div>
+                                <div class="input-group">
+                                    <input type="password" class="form-control my-2" placeholder="{% trans 'Your password' %}" required="required"
+                                    class="password" id="signin_password" name="password" minlength="6">          
+                                </div>
                                 <p id="pw-error margin-bottom:0px;" class="hidden"></p>
-                                <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn "
+                                <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn  flex items-center justify-center""
                                         type="submit" id="signin-btn" style="margin-top: 12px;"
                                 >{% trans 'Login' %}</button>
                             </form>
@@ -1086,7 +1088,7 @@
 {% endif %}
 <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.6"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<!-- <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script> -->
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
 <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.1"></script>
 <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script>
@@ -1109,8 +1111,7 @@
     //         });
     //     }, false);
     // }
-
-    $('.btn-cta').click(function () {
+    $('.btn-cta').click(function() {
         var buttonText = jQuery(this).text();
         gtag('event', 'click', {
             'event_category': 'CTA click',
@@ -1141,33 +1142,31 @@
         $('#stripe-form input[name="item_name"]').val(membership);
     }
 
-    window.fbAsyncInit = function () {
+    window.fbAsyncInit = function() {
         FB.init({
             appId: '817185751731429',
-            cookie: true,  // enable cookies to allow the server to access
+            cookie: true, // enable cookies to allow the server to access
             // the session
-            xfbml: true,  // parse social plugins on this page
+            xfbml: true, // parse social plugins on this page
             version: 'v2.4' // use graph api version 2.5
         });
     };
 
     function checkLoginState(type) {
         // prompt user to login via facebook
-        FB.login(function (response) {
-                if (response.authResponse) {
-                    processResponse(response, type);
-                } else {
-                    console.log('User cancelled login or did not fully authorize.');
-                }
-            },
-            {
-                scope: 'email'
+        FB.login(function(response) {
+            if (response.authResponse) {
+                processResponse(response, type);
+            } else {
+                console.log('User cancelled login or did not fully authorize.');
             }
-        );
+        }, {
+            scope: 'email'
+        });
     }
 
     // Load the SDK asynchronously
-    (function (d, s, id) {
+    (function(d, s, id) {
         var js, fjs = d.getElementsByTagName(s)[0];
         if (d.getElementById(id)) return;
         js = d.createElement(s);
@@ -1182,7 +1181,7 @@
         document.getElementById('fb_login_token').value = response.authResponse.accessToken;
         document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
-        FB.api('/me', function (response) {
+        FB.api('/me', function(response) {
             if (type === "login") {
                 document.getElementById("fb_login").submit();
                 fbSubmitSigninForm(response.authResponse.accessToken);
@@ -1193,26 +1192,20 @@
         });
     }
 
-    function fbSubmitSignupForm(facebook_token) {
+
+    function submitGetTokenRequest(url, data) {
         loadingL();
         $.ajax({
             type: "POST",
-            url: "/api/signup",
-            data: JSON.stringify({
-                password: '',
-                username: '',
-                email: '',
-                type: 'fb_signup',
-                finish_onboard: false,
-                facebook_token: facebook_token,
-                server: '',
-            }),
-            success: function (response) {
-                window.session_token = response.session_token;
+            url: url,
+            data: data,
+            success: function(response) {
+                stopLoadingL();
+                saveSessionToken(response.session_token);
                 showModal();
             },
             contentType: 'application/json',
-            error: function (jqXHR, textStatus, errorMessage) {
+            error: function(jqXHR, textStatus, errorMessage) {
                 stopLoadingL();
                 console.log("error:", errorMessage, textStatus, jqXHR);
                 if (jqXHR.responseJSON.msg) {
@@ -1220,56 +1213,77 @@
                 }
             }
         });
+    }
+
+    function fbSubmitSignupForm(facebook_token) {
+        submitGetTokenRequest("/api/signup", JSON.stringify({
+            password: '',
+            username: '',
+            email: '',
+            type: 'fb_signup',
+            finish_onboard: false,
+            facebook_token: facebook_token,
+            server: '',
+        }))
     }
 
     function fbSubmitSigninForm(facebook_token) {
-        loadingL()
-        $.ajax({
-            type: "POST",
-            url: "/api/signup",
-            data: JSON.stringify({
-                password: '',
-                username: '',
-                email: '',
-                type: 'fb_signup',
-                finish_onboard: false,
-                facebook_token: facebook_token,
-                server: '',
-            }),
-            success: function (response) {
-                window.session_token = response.session_token
-                showModal();
-            },
-            contentType: 'application/json',
-            error: function (jqXHR, textStatus, errorMessage) {
-                stopLoadingL();
-                console.log("error:", errorMessage, textStatus, jqXHR);
-                if (jqXHR.responseJSON.msg) {
-                    alert(jqXHR.responseJSON.msg);
-                }
-            }
-        });
-    }
-
-    function isLowerCase(str) {
-        return str == str.toLowerCase() && str != str.toUpperCase();
+        submitGetTokenRequest("/api/signin", JSON.stringify({
+            password: '',
+            username: '',
+            email: '',
+            type: 'fb_signin',
+            finish_onboard: false,
+            facebook_token: facebook_token,
+            server: '',
+        }))
     }
 
     function isUppercase(str) {
         return str == str.toLowerCase() && str != str.toUpperCase();
     }
 
-    jQuery.validator.addMethod("special_password", function (value, element) {
-        return this.optional(element) || /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)/i.test(value);
-    }, "The password must contain at least three character categories among the following: Uppercase characters, Lowercase characters, Digits");
 
-    $("document").ready(function () {
 
+    function isLowerCase(str) {
+        return str == str.toLowerCase() && str != str.toUpperCase();
+    }
+
+    jQuery.validator.addMethod("special_password", function(value, element) {
+        return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/i.test(value);
+    }, "The password must contain at least eight characters, at least one number and both lower and uppercase letters");
+
+    jQuery.validator.addMethod("notContainEmailPart", function(value, element, param) {
+        if (this.optional(element)) {
+            return this.optional(element);
+        }
+        var parts = [];
+        var length = param.length;
+        var target = $(param.target).val();
+        for (var startPos = 0; startPos <= target.length - length; startPos++) {
+            parts.push(target.substr(startPos, length));
+        }
+        var checked = true;
+        if (target.split("@").length > 0) {
+            if (value.includes(target.split("@")[0])) {
+                checked = false;
+            }
+        }
+        for (var i = 0; i < parts.length && checked; i++) {
+            if (value.includes(parts[i])) {
+                checked = false;
+            }
+        }
+        return checked;
+    }, "The password can not contain any part of you provided email address.");
+
+
+    $("document").ready(function() {
         $("#signup-form").validate({
             rules: {
                 username: {
                     required: true,
-                    normalizer: function (value) {
+                    normalizer: function(value) {
                         return $.trim(value);
                     }
                 },
@@ -1277,51 +1291,75 @@
                     required: true,
                     minlength: 8,
                     special_password: true,
-                    normalizer: function (value) {
+                    notContainEmailPart: {
+                        target: "#signup_email",
+                        length: 5
+                    },
+                    normalizer: function(value) {
                         return $.trim(value);
                     }
                 },
                 email: {
                     required: true,
                     email: true
-                }
-            },
-            messages: {
-                username: {
-                    required: "We need your email address to contact you",
+                },
+                confirm_password: {
+                    equalTo: "#signup_password"
                 }
             },
             errorElement: "em",
-            errorPlacement: function (error, element) {
+            errorPlacement: function(error, element) {
                 error.addClass("invalid-tooltip");
                 error.insertAfter(element);
             },
-            success: function (label, element) {
+            success: function(label, element) {
                 $(element).addClass("is-valid").removeClass("is-invalid");
                 $(label).remove();
             },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass("is-invalid");//.removeClass( "is-invalid" );
+            highlight: function(element, errorClass, validClass) {
+                $(element).addClass("is-invalid"); //.removeClass( "is-invalid" );
             },
-            unhighlight: function (element, errorClass, validClass) {
+            unhighlight: function(element, errorClass, validClass) {
                 $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
             }
         });
 
-        $('#signup-btn').click(function (event) {
-            event.preventDefault();
-            console.log($("#signup-form"));
-            const password = document.getElementById('signup_password').value;
-            const conf_password = document.getElementById('confirm_signup_password').value;
-            if (password != conf_password) {
-                alert('The password and confirmation password do not match.');
-                return;
+        $("#signin-form").validate({
+            rules: {
+                password: {
+                    required: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    }
+                },
+                email: {
+                    required: true,
+                    email: true
+                },
+            },
+            errorElement: "em",
+            errorPlacement: function(error, element) {
+                error.addClass("invalid-tooltip");
+                error.insertAfter(element);
+            },
+            success: function(label, element) {
+                $(element).addClass("is-valid").removeClass("is-invalid");
+                $(label).remove();
+            },
+            highlight: function(element, errorClass, validClass) {
+                $(element).addClass("is-invalid"); //.removeClass( "is-invalid" );
+            },
+            unhighlight: function(element, errorClass, validClass) {
+                $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
             }
-            loadingL();
-            $.ajax({
-                type: "POST",
-                url: "/api/signup",
-                data: JSON.stringify({
+        });
+
+
+        $('#signup-btn').click(function(event) {
+            event.preventDefault();
+
+            if ($("#signup-form").valid()) {
+                submitGetTokenRequest("/api/signup", JSON.stringify({
                     password: document.getElementById('signup_password').value,
                     username: document.getElementById('signup_username').value,
                     email: document.getElementById('signup_email').value,
@@ -1329,29 +1367,15 @@
                     finish_onboard: false,
                     facebook_token: '',
                     server: '',
-                }),
-                success: function (response) {
-                    window.session_token = response.session_token;
-                    showModal();
-                },
-                contentType: 'application/json',
-                error: function (jqXHR, textStatus, errorMessage) {
-                    stopLoadingL();
-                    console.log("error:", errorMessage, textStatus, jqXHR);
-                    if (jqXHR.responseJSON.msg) {
-                        alert(jqXHR.responseJSON.msg);
-                    }
-                }
-            });
+                }))
+            }
         });
 
-        $('#signin-btn').click(function (event) {
+
+        $('#signin-btn').click(function(event) {
             event.preventDefault();
-            loadingL();
-            $.ajax({
-                type: "POST",
-                url: "/api/login",
-                data: JSON.stringify({
+            if ($("#signin-form").valid()) {
+                submitGetTokenRequest("/api/login", JSON.stringify({
                     password: document.getElementById('signin_password').value,
                     username: '',
                     email: document.getElementById('signin_email').value,
@@ -1359,29 +1383,18 @@
                     finish_onboard: false,
                     facebook_token: '',
                     server: '',
-                }),
-                success: function (response) {
-                    window.session_token = response.session_token;
-                    showModal();
-                },
-                contentType: 'application/json',
-                error: function (jqXHR, textStatus, errorMessage) {
-                    stopLoadingL();
-                    console.log("error:", errorMessage, textStatus, jqXHR);
-                    if (jqXHR.responseJSON.msg) {
-                        alert(jqXHR.responseJSON.msg);
-                    }
-                }
-            });
+                }))
+            }
         });
 
-        $('#change2-signin-btn').click(function (event) {
+
+        $('#change2-signin-btn').click(function(event) {
             event.preventDefault();
             $('#js-elsa-signup-container').hide();
             $('#js-elsa-signin-container').show();
         });
 
-        $('#change2-signup-btn').click(function (event) {
+        $('#change2-signup-btn').click(function(event) {
             event.preventDefault();
             $('#js-elsa-signin-container').hide();
             $('#js-elsa-signup-container').show();
