@@ -1,0 +1,31 @@
+.flex {
+	display: flex;
+}
+
+.flex-row {
+	flex-direction: row;
+}
+
+.flex-col {
+	flex-direction: column;
+}
+
+.justify-center{
+    justify-content: center;
+}
+
+.justify-between{
+    justify-content: space-between;;
+}
+
+.justify-around{
+    justify-content: space-around;;
+}
+
+.content-center{
+    align-content: center;
+}
+
+.items-center{
+    align-items: center;
+}
