@@ -23,7 +23,6 @@
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
         <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
     {% else %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
@@ -213,6 +212,27 @@
             border: 3px solid #00c0fe;
             background-color: #f1fbff;
         }
+
+        .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .alert {
+            position: relative;
+            padding: .75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+        }
     </style>
 
 </head>
@@ -232,6 +252,8 @@
         style="{% if extra_info and extra_info.header_style %}{{ extra_info.header_style }}{% endif %}">
     <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI" style="display: contents">
         <img src="
+
+
                 {% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}"
              alt="Elsa Speak AI" class="navbar-logo">
         {% if partner_logo != '' %}
@@ -693,8 +715,9 @@
                                 {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and
                                     <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}</p>
                             <p id="pw-error margin-bottom:0px;" class="hidden"></p>
-                            <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn flex items-center justify-center""
-                                    type="submit" id="signup-btn" style="margin-top: 12px;"
+                            <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn flex items-center justify-center"
+                            "
+                            type="submit" id="signup-btn" style="margin-top: 12px;"
                             >{% trans 'Create My Free Account' %}</button>
                         </div>
 
@@ -726,16 +749,19 @@
                         <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
                             <form id="signin-form" method="POST" name="signin" style="width:100%;">
                                 <div class="input-group">
-                                    <input type="email" class="form-control my-2"  placeholder="{% trans 'Your email' %}" name="email"
-                                        id="signin_email" required="required">
+                                    <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
+                                           name="email"
+                                           id="signin_email" required="required">
                                 </div>
                                 <div class="input-group">
-                                    <input type="password" class="form-control my-2" placeholder="{% trans 'Your password' %}" required="required"
-                                    class="password" id="signin_password" name="password" minlength="6">          
+                                    <input type="password" class="form-control my-2"
+                                           placeholder="{% trans 'Your password' %}" required="required"
+                                           class="password" id="signin_password" name="password" minlength="6">
                                 </div>
                                 <p id="pw-error margin-bottom:0px;" class="hidden"></p>
-                                <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn  flex items-center justify-center""
-                                        type="submit" id="signin-btn" style="margin-top: 12px;"
+                                <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn  flex items-center justify-center"
+                                "
+                                type="submit" id="signin-btn" style="margin-top: 12px;"
                                 >{% trans 'Login' %}</button>
                             </form>
 
@@ -834,15 +860,14 @@
                         <div class="elsa-payment-method row" id="elsa-payment-method">
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px;">
                                 <div class="card elsa-card active">
-                                    <a class="card-header collapsed" href="javascript:;" id="elsa-paypal"
+                                    <a class="card-header collapsed" href="javascript:;" id="elsa-stripe"
                                        style="text-align: center;">
                                         <i class="fa fa-cc-amex"></i>
                                         <i class="fa fa-cc-discover"></i>
                                         <i class="fa fa-cc-visa"></i>
                                         <i class="fa fa-cc-mastercard"></i>
                                         <i class="fa fa-credit-card"></i>
-                                        <span id="checkout-paypal"
-                                              class="float-left text-body font-weight-semibold name"></span>
+                                        <span class="float-left text-body font-weight-semibold name"></span>
                                         <span class="toggle-icon">
                                         </span>
                                     </a>
@@ -882,10 +907,6 @@
                                 <input type="hidden" name="item_name">
                                 <input type="hidden" name="order_no">
                                 <div class="form-group">
-                                    <label for="email">Email</label>
-                                    <input id="email" name="email" class="form-control" value="" required/>
-                                </div>
-                                <div class="form-group">
                                     <label for="name">Name (As appear on your card)</label>
                                     <input id="name" name="name" class="form-control" value="" required/>
                                 </div>
@@ -896,30 +917,49 @@
                                             <i class="fa fa-credit-card"></i>
                                         </div>
                                         <div class="col-md-5 col-lg-5 col-sm-5 col-xs-5">
-                                            <input id="card_number" name="card_number" class="form-control card-number"
-                                                   placeholder="CARD NUMBER" required/>
+                                            <input type="text" id="card_number" name="card_number"
+                                                   class="form-control card-number" placeholder="CARD NUMBER" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
-                                            <input id="month" name="month" class="form-control card-month"
-                                                   placeholder="MM" required/>
+                                            <input type="text" id="month" pattern="[0-9]+"
+                                                   title="please enter number only" maxlength="2" name="month"
+                                                   class="form-control card-month" placeholder="MM" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <p style="margin-top: -3px;">/</p>
-                                            <input id="year" name="year" class="form-control card-year"
-                                                   placeholder="YYYY" required/>
+                                            <input type="text" maxlength="4" pattern="[0-9]+"
+                                                   title="please enter number only" id="year" name="year"
+                                                   class="form-control card-year" placeholder="YYYY" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
-                                            <input maxlength="3" id="cvc" name="cvc" class="form-control card-cvc"
-                                                   placeholder="CVC"/>
+                                            <input type="text" maxlength="3" pattern="[0-9]+"
+                                                   title="please enter number only" id="cvc" name="cvc"
+                                                   class="form-control card-cvc" placeholder="CVC"/>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- We'll put the error messages in this element -->
                                 <p id="card-error" role="alert"></p>
-
+                                <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;">
+                                </div>
                                 <button id="submit">Pay</button>
                             </form>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="background: #ff3737;">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="elsa-icon icon-close"></i>
+                    </button>
+                    <div class="elsa-upgrade-container">
+                        <p class="elsa-upgrade-error">Error!</p>
                     </div>
                 </div>
             </div>
@@ -1086,7 +1126,6 @@
 {% if country != 'VN' %}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 {% endif %}
-<script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.6"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
 <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
 <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.1"></script>
@@ -1111,7 +1150,7 @@
     //         });
     //     }, false);
     // }
-    $('.btn-cta').click(function() {
+    $('.btn-cta').click(function () {
         var buttonText = jQuery(this).text();
         gtag('event', 'click', {
             'event_category': 'CTA click',
@@ -1142,7 +1181,7 @@
         $('#stripe-form input[name="item_name"]').val(membership);
     }
 
-    window.fbAsyncInit = function() {
+    window.fbAsyncInit = function () {
         FB.init({
             appId: '817185751731429',
             cookie: true, // enable cookies to allow the server to access
@@ -1154,7 +1193,7 @@
 
     function checkLoginState(type) {
         // prompt user to login via facebook
-        FB.login(function(response) {
+        FB.login(function (response) {
             if (response.authResponse) {
                 processResponse(response, type);
             } else {
@@ -1166,7 +1205,7 @@
     }
 
     // Load the SDK asynchronously
-    (function(d, s, id) {
+    (function (d, s, id) {
         var js, fjs = d.getElementsByTagName(s)[0];
         if (d.getElementById(id)) return;
         js = d.createElement(s);
@@ -1181,7 +1220,7 @@
         document.getElementById('fb_login_token').value = response.authResponse.accessToken;
         document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
-        FB.api('/me', function(response) {
+        FB.api('/me', function (response) {
             if (type === "login") {
                 document.getElementById("fb_login").submit();
                 fbSubmitSigninForm(response.authResponse.accessToken);
@@ -1199,13 +1238,13 @@
             type: "POST",
             url: url,
             data: data,
-            success: function(response) {
+            success: function (response) {
                 stopLoadingL();
                 saveSessionToken(response.session_token);
                 showModal();
             },
             contentType: 'application/json',
-            error: function(jqXHR, textStatus, errorMessage) {
+            error: function (jqXHR, textStatus, errorMessage) {
                 stopLoadingL();
                 console.log("error:", errorMessage, textStatus, jqXHR);
                 if (jqXHR.responseJSON.msg) {
@@ -1244,16 +1283,15 @@
     }
 
 
-
     function isLowerCase(str) {
         return str == str.toLowerCase() && str != str.toUpperCase();
     }
 
-    jQuery.validator.addMethod("special_password", function(value, element) {
+    jQuery.validator.addMethod("special_password", function (value, element) {
         return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/i.test(value);
     }, "The password must contain at least eight characters, at least one number and both lower and uppercase letters");
 
-    jQuery.validator.addMethod("notContainEmailPart", function(value, element, param) {
+    jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
         if (this.optional(element)) {
             return this.optional(element);
         }
@@ -1278,12 +1316,12 @@
     }, "The password can not contain any part of you provided email address.");
 
 
-    $("document").ready(function() {
+    $("document").ready(function () {
         $("#signup-form").validate({
             rules: {
                 username: {
                     required: true,
-                    normalizer: function(value) {
+                    normalizer: function (value) {
                         return $.trim(value);
                     }
                 },
@@ -1295,7 +1333,7 @@
                         target: "#signup_email",
                         length: 5
                     },
-                    normalizer: function(value) {
+                    normalizer: function (value) {
                         return $.trim(value);
                     }
                 },
@@ -1308,18 +1346,18 @@
                 }
             },
             errorElement: "em",
-            errorPlacement: function(error, element) {
+            errorPlacement: function (error, element) {
                 error.addClass("invalid-tooltip");
                 error.insertAfter(element);
             },
-            success: function(label, element) {
+            success: function (label, element) {
                 $(element).addClass("is-valid").removeClass("is-invalid");
                 $(label).remove();
             },
-            highlight: function(element, errorClass, validClass) {
+            highlight: function (element, errorClass, validClass) {
                 $(element).addClass("is-invalid"); //.removeClass( "is-invalid" );
             },
-            unhighlight: function(element, errorClass, validClass) {
+            unhighlight: function (element, errorClass, validClass) {
                 $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
             }
         });
@@ -1328,7 +1366,7 @@
             rules: {
                 password: {
                     required: true,
-                    normalizer: function(value) {
+                    normalizer: function (value) {
                         return $.trim(value);
                     }
                 },
@@ -1338,26 +1376,26 @@
                 },
             },
             errorElement: "em",
-            errorPlacement: function(error, element) {
+            errorPlacement: function (error, element) {
                 error.addClass("invalid-tooltip");
                 error.insertAfter(element);
             },
-            success: function(label, element) {
+            success: function (label, element) {
                 $(element).addClass("is-valid").removeClass("is-invalid");
                 $(label).remove();
             },
-            highlight: function(element, errorClass, validClass) {
+            highlight: function (element, errorClass, validClass) {
                 $(element).addClass("is-invalid"); //.removeClass( "is-invalid" );
             },
-            unhighlight: function(element, errorClass, validClass) {
+            unhighlight: function (element, errorClass, validClass) {
                 $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
             }
         });
 
 
-        $('#signup-btn').click(function(event) {
+        $('#signup-btn').click(function (event) {
             event.preventDefault();
-
+            const email = document.getElementById('signin_email').value;
             if ($("#signup-form").valid()) {
                 submitGetTokenRequest("/api/signup", JSON.stringify({
                     password: document.getElementById('signup_password').value,
@@ -1367,13 +1405,15 @@
                     finish_onboard: false,
                     facebook_token: '',
                     server: '',
-                }))
+                }));
+                $('#email').val(email);
             }
         });
 
 
-        $('#signin-btn').click(function(event) {
+        $('#signin-btn').click(function (event) {
             event.preventDefault();
+            const email = document.getElementById('signin_email').value;
             if ($("#signin-form").valid()) {
                 submitGetTokenRequest("/api/login", JSON.stringify({
                     password: document.getElementById('signin_password').value,
@@ -1383,18 +1423,19 @@
                     finish_onboard: false,
                     facebook_token: '',
                     server: '',
-                }))
+                }));
+                $('#email').val(email);
             }
         });
 
 
-        $('#change2-signin-btn').click(function(event) {
+        $('#change2-signin-btn').click(function (event) {
             event.preventDefault();
             $('#js-elsa-signup-container').hide();
             $('#js-elsa-signin-container').show();
         });
 
-        $('#change2-signup-btn').click(function(event) {
+        $('#change2-signup-btn').click(function (event) {
             event.preventDefault();
             $('#js-elsa-signin-container').hide();
             $('#js-elsa-signup-container').show();
