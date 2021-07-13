@@ -213,6 +213,12 @@
             border: 3px solid #00c0fe;
             background-color: #f1fbff;
         }
+        .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
     </style>
 
 </head>
@@ -889,26 +895,22 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="card-element">Card</label>
-                                    <div id="card-element" class="card-element">
+                                    <div id="card-element" class="card-element"> 
                                         <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
                                             <i class="fa fa-credit-card"></i>
                                         </div>
                                         <div class="col-md-5 col-lg-5 col-sm-5 col-xs-5">
-                                            <input id="card_number" name="card_number" class="form-control card-number"
-                                                   placeholder="CARD NUMBER" required/>
+                                            <input type="text" id="card_number" pattern="[0-9]+" title="please enter number only" name="card_number" class="form-control card-number" placeholder="CARD NUMBER" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
-                                            <input id="month" name="month" class="form-control card-month"
-                                                   placeholder="MM" required/>
+                                            <input type="text"id="month" pattern="[0-9]+" title="please enter number only" maxlength="2" name="month" class="form-control card-month" placeholder="MM" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <p style="margin-top: -3px;">/</p>
-                                            <input id="year" name="year" class="form-control card-year"
-                                                   placeholder="YYYY" required/>
+                                            <input type="text" maxlength="4" pattern="[0-9]+" title="please enter number only" id="year" name="year" class="form-control card-year"  placeholder="YYYY" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
-                                            <input maxlength="3" id="cvc" name="cvc" class="form-control card-cvc"
-                                                   placeholder="CVC"/>
+                                            <input type="text" maxlength="3" pattern="[0-9]+" title="please enter number only" id="cvc" name="cvc" class="form-control card-cvc" placeholder="CVC"/>
                                         </div>
                                     </div>
                                 </div>
@@ -918,6 +920,21 @@
                                 <button id="submit">Pay</button>
                             </form>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="background: #ff3737;">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="elsa-icon icon-close"></i>
+                    </button>
+                    <div class="elsa-upgrade-container">
+                        <p class="elsa-upgrade-error">Error!</p>
                     </div>
                 </div>
             </div>

@@ -24,12 +24,14 @@ var payWithCard = function (token) {
         data: JSON.stringify(json),
         success: function (data, textStatus, jQxhr) {
             stopLoadingL();
-            // TODO: handle payment status
+            if(data.status=='pending')
+                top.location.href = data.verify;
+            else
+                top.location.href = '/new-payment/thank-you/stripe';
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            // TODO: show friendly error
-            console.log(errorThrown);
+            alert(textStatus);
         }
     });
 };
@@ -65,8 +67,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
     ).done(function () {
         stopLoadingL();
     }).fail(function () {
-        alert("error");
-        // TODO: show friendly error popup
+        $('#js-elsa-upgrade-error').modal('show');
     });
 }
 var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
