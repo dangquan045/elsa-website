@@ -1387,7 +1387,7 @@
 
         $('#signup-btn').click(function(event) {
             event.preventDefault();
-
+            const email = document.getElementById('signin_email').value;
             if ($("#signup-form").valid()) {
                 submitGetTokenRequest("/api/signup", JSON.stringify({
                     password: document.getElementById('signup_password').value,
@@ -1398,12 +1398,14 @@
                     facebook_token: '',
                     server: '',
                 }))
+                $('#email').val(email);
             }
         });
 
 
         $('#signin-btn').click(function(event) {
             event.preventDefault();
+            const email = document.getElementById('signin_email').value;
             if ($("#signin-form").valid()) {
                 submitGetTokenRequest("/api/login", JSON.stringify({
                     password: document.getElementById('signin_password').value,
@@ -1414,6 +1416,7 @@
                     facebook_token: '',
                     server: '',
                 }))
+                $('#email').val(email);
             }
         });
 
