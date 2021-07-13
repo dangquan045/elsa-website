@@ -30,6 +30,7 @@ from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
+
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 INSTAMOJO_METHOD = settings.INSTAMOJO_METHOD
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -264,6 +265,14 @@ class BaseView(View):
 
         return {'status': validate_status, 'message': message}
 
+    @staticmethod
+    def get_stripe_token(*args, **kwargs):
+        return payment_portal.get_stripe_token(*args, **kwargs)
+
+    @staticmethod
+    def purchase_stripe_onetime(*args, **kwargs):
+        return payment_portal.purchase_stripe_onetime(*args, **kwargs)
+
 
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
@@ -320,7 +329,7 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
+            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code, method=method)
@@ -484,7 +493,7 @@ class BasePaymentView(BaseView, s3.Converter):
     def bonus(price_reducing_code, membership=''):
         """For email template"""
         return discount.bonus(price_reducing_code, membership)
-        
+
     # remove this when event expired on 30/04/2021
     def send_mail_coupon_fpt(self, to_list, to_email):
         coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
@@ -622,7 +631,7 @@ class BasePaymentView(BaseView, s3.Converter):
                             _OXFORD_VOUCHER_KEY = 'Oxford'
                             if len(membership_bogo) > _num and membership_bogo[_num] in OXFORD_BOOKS:
                                 _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
-                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num+3] in OXFORD_BOOKS:
+                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num + 3] in OXFORD_BOOKS:
                                 _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
 
                             _voucher_dict = voucher_util.gen_voucher_list(_OXFORD_MEMBERSHIP_TYPE, 1, 100, membership_bogo, 0)
@@ -681,7 +690,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                 membership, _membership_amount, formatted_date=formatted_date, device=device,
                                 price_reducing_code=price_reducing_code)
         gsheet.special_sheets(membership, voucher_list, customer_email, discount_code,
-                       _membership_amount, discount_percent, formatted_date=formatted_date)
+                              _membership_amount, discount_percent, formatted_date=formatted_date)
 
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
@@ -719,8 +728,8 @@ class BasePaymentView(BaseView, s3.Converter):
             if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
                 # one deal one payment
                 SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                                   discount_info=discount_info, payment_info=payment_info,
-                                   campaign_info=campaign_info)
+                                                discount_info=discount_info, payment_info=payment_info,
+                                                campaign_info=campaign_info)
             else:
                 SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                                    discount_info=discount_info, payment_info=payment_info,
@@ -794,7 +803,7 @@ class MultiMembership:
         return memberships
 
     def get_discount_percent(self, discount_code, currency, amt, membership):
-        return self.get_first_discount_plan( membership, discount_code=discount_code, currency=currency)['discount_percent']
+        return self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)['discount_percent']
 
     def get_first_discount_plan(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
@@ -885,7 +894,7 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
     currency = 'usd'
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                        method='paypal', price_reducing_code='', lead_source=''):
+                         method='paypal', price_reducing_code='', lead_source=''):
         voucher_list = {}
         code = None
         if price_reducing_code:

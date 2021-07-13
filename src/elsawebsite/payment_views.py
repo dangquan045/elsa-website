@@ -19,7 +19,7 @@ from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
-from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
+from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeOnetimeTweak
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
 from .utils import get_ip, get_device
@@ -28,6 +28,7 @@ from .utils import zoho
 from .utils import payment_portal
 from helper import profile as pf
 from .exception import UnimplementedPrice
+
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
@@ -36,11 +37,11 @@ log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logge
                                                                     pos_message='Please review the code', group='all')
 
 log_api_method_paypal = pf.create_exception_log_decorator_for_class(logger=logger,
-                                                             pre_message='Exception on Payment view',
-                                                             pos_message='Please review the code', group='get post',
-                                                             from_email=settings.EMAIL_HOST_USER,
-                                                             to_emails=settings.ADMIN_MAILS
-                                                             )
+                                                                    pre_message='Exception on Payment view',
+                                                                    pos_message='Please review the code', group='get post',
+                                                                    from_email=settings.EMAIL_HOST_USER,
+                                                                    to_emails=settings.ADMIN_MAILS
+                                                                    )
 
 log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
                                                              pre_message='Exception on Payment view',
@@ -361,7 +362,7 @@ class PayPal(NewPayPal):
                 'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 27.38, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 35.10)
             },
             'thb': {
-                'ALL_PREFIX': (1599, 1439, 1399, 1289,799),
+                'ALL_PREFIX': (1599, 1439, 1399, 1289, 799),
                 'BDSEACTH': (1599, 1399, 799),
                 'BDUNYTH': (1599, 1289, 799),
             },
@@ -386,7 +387,7 @@ class PayPal(NewPayPal):
         },
         'one_month_credit': {
             'usd': {
-                'ALL_PREFIX': (7.01, ),
+                'ALL_PREFIX': (7.01,),
             },
             'thb': {
                 'ALL_PREFIX': (199, 169, 149),
@@ -674,10 +675,10 @@ class PaypalNotify(NewPayPal):
             issue = 'item_number'
 
         PaypalPayment.get_or_create(transaction_id=tx, issue=issue,
-                                       email=payer_email, item_number=item_number,
-                                       order_no=order_no, crm_id=crm_id, session=session,
-                                       session_breakdown=session_breakdown,
-                                       data=paypal_data)
+                                    email=payer_email, item_number=item_number,
+                                    order_no=order_no, crm_id=crm_id, session=session,
+                                    session_breakdown=session_breakdown,
+                                    data=paypal_data)
         return HttpResponse('[accepted]')
 
 
@@ -712,7 +713,7 @@ class Fundiin(BasePaymentViewVN):
         quantity = 1
         device = ''
         payment_info = {'order_no': order_no, 'status': order.payment_status_meaning,
-                                                     'tag': order.tag}
+                        'tag': order.tag}
         method = 'FUNDIIN'
         v = self.success_payment(order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                                  lead_source, discount_code, price_reducing_code, membership, quantity,
@@ -742,7 +743,7 @@ class PayooNotify(BasePaymentViewVN):
         if order_no == '':
             logger.warning('Thankyou payoo is missing order_no')
             return render(request, page_template,
-                          {"error_message": "Your payment did not go through. Please try again"}) 
+                          {"error_message": "Your payment did not go through. Please try again"})
 
         crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
         session = request.GET.get('session', session)
@@ -951,7 +952,7 @@ class PayooNotify(BasePaymentViewVN):
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
                                                  'type': _type, 'country': customer_country},
                                       payment_info={'data': {'data': data, 'keyFields': keyFields,
-                                                                   'signature': signature}},
+                                                             'signature': signature}},
                                       discount_info={'voucher': voucher_list, 'membership': membership,
                                                      'amount': total_amount, 'currency': 'USD',
                                                      'discount_code': discount_code,
@@ -980,6 +981,7 @@ class MojoReturn(BasePaymentView):
     _method = settings.INSTAMOJO_METHOD
     _country_code = 'IN'
     _default_currency = 'INR'
+
     # OPTIONS: handle voucher at GET or POST? Depend on which request come first. According to log dna:
     # May 25 04:33:53 [elsawebsite.utils.throttling:33] [RAW_URI: /payment/notify_mojo]
     # May 25 04:33:58 [elsawebsite.utils.throttling:33] [RAW_URI: /payment/new-payment/thank-you/mojo?
@@ -1190,9 +1192,9 @@ class XenditNotify(MojoNotify):
                 try:
                     self.wait_for_voucher(order_no)
                 except:
-                    logger.exception('wait_for_voucher on payoo thankyou api')
+                    logger.exception('wait_for_voucher on xendit thankyou api')
                     return render(request, fail_template,
-                                  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                                  {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
                 voucher_list = self.get_voucher_list(order_no)
                 if voucher_list:
                     customer_name = name
@@ -1244,9 +1246,9 @@ class XenditNotify(MojoNotify):
             # crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
             #     self._tweak.get_user_info(order_no)
             XenditPayment.get_or_create(transaction_id=payment_request_id, issue=issue,
-                                      email=payer_email, crm_id=crm_id,
-                                      payment_info=payment_info,
-                                       voucher=','.join(voucher_list))
+                                        email=payer_email, crm_id=crm_id,
+                                        payment_info=payment_info,
+                                        voucher=','.join(voucher_list))
         else:
             pass
         return HttpResponse('[accepted]')
@@ -1376,7 +1378,7 @@ class MomoReturn(BasePaymentViewVN):
             logger.warning(
                 f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
             return render(request, page_template,
-                            {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": "Your payment did not go through. Please try again"})
 
         if errorCode == '0':
             vnd_amount = amount
@@ -1507,7 +1509,7 @@ class PaymentFix(BasePaymentViewVN):
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
 
-            self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
+            self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
             _membership_amount = total_amount
             for _membership, voucher_list in voucher_dict.items():
                 fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(_membership), method)
@@ -1778,3 +1780,71 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+@log_api_method
+class StripeNotify(BasePaymentView):
+    _tweak = StripeOnetimeTweak
+    _method = settings.STRIPE_METHOD
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        :param request: crm_id
+        :return:
+        """
+        country = get_ip(request)
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
+
+        p_id = request.GET.get('id')
+
+        try:
+            resp = payment_portal.get_stripe_payment_detail(p_id)
+            if not resp.get('is_error'):
+                payment = resp.get('response')
+                if payment['status'] != 'succeeded':
+                    return render(request, fail_template,
+                                  {"error_message": "Your payment did not go through. Please try again"})
+                else:
+                    order_no = f"{settings.STRIPE_METHOD}{order_no}"
+                    try:
+                        self.wait_for_voucher(order_no)
+                    except:
+                        logger.exception('wait_for_voucher on stripe thankyou api')
+                        return render(request, fail_template,
+                                      {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+                    voucher_list = self.get_voucher_list(order_no)
+                    if voucher_list:
+                        customer_name = name
+                        customer_email = 'EMAIL'
+                        return render(request, page_template,
+                                      {'voucher_list': voucher_list, 'customer_email': customer_email, 'name': customer_name,
+                                       'is_subscription': None})
+
+        except:
+            logger.exception('get_stripe_payment_detail')
+            pass
+
+        return render(request, fail_template,
+                      {"error_message": "Your payment did not go through. Please try again"})
+
+    def post(self, request):
+        body = json.loads(request.body.decode('utf-8'))
+        logger.info(f'[StripeNotify] {data}')
+
+        event = body.get('event', '')
+
+        if data.get('event') == 'Succeeded':
+            data = body['data']
+            order_no = f"{self._method}{data['id']}"
+            membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = self._tweak.get_user_info(order_no)
+            device = get_device(request)
+            voucher_list = self.success_payment(order_no=order_no, crm_id=crm_id, _type=data_type,
+                                                customer_name=name, customer_email=data['email'], phone=phone,
+                                                lead_source=lead_source, discount_code=discount_code, price_reducing_code=price_reducing_code,
+                                                membership=membership, quantity=1, amount=price, currency=currency, method=self._method,
+                                                payment_info=result, customer_country='', device=device)
+            logger.info(f'Stripe {crm_id} {order_no} {voucher_list}')
+
+        return HttpResponse('[accepted]')
