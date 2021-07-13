@@ -32,7 +32,7 @@ urlpatterns = [
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
     url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
     # Stripe
-    url(r"^new-payment/thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
+    url(r"^thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
     url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),

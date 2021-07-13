@@ -369,11 +369,10 @@ class BasePaymentView(BaseView, s3.Converter):
             return voucher_list
         return self.get_voucher_list(order_no)
 
-
     def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
-                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
-                        method, payment_info):
-        voucher_list = [] # for subscription we dont need voucher
+                                   lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                                   method, payment_info):
+        voucher_list = []  # for subscription we dont need voucher
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
         usd_amount = self.convert_to_usd(amount, currency)
@@ -385,29 +384,32 @@ class BasePaymentView(BaseView, s3.Converter):
         discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
         _membership_amount = usd_amount
         self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code)
+                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                  price_reducing_code=price_reducing_code)
         self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
                             price_reducing_code=price_reducing_code)
 
         self.save_payment(crm_id, lead_source, method.lower(),
-                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
-                                         'type': _type, 'country': customer_country},
-                              payment_info={'data': payment_info},
-                              discount_info={'voucher': voucher_list, 'membership': membership,
-                                             'amount': usd_amount, 'currency': 'USD',
-                                             'discount_code': discount_code,
-                                             'price_reducing_code': price_reducing_code,
-                                             'vnd': vnd_amount},
-                              campaign_info={})
+                          user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                     'type': _type, 'country': customer_country},
+                          payment_info={'data': payment_info},
+                          discount_info={'voucher': voucher_list, 'membership': membership,
+                                         'amount': usd_amount, 'currency': 'USD',
+                                         'discount_code': discount_code,
+                                         'price_reducing_code': price_reducing_code,
+                                         'vnd': vnd_amount},
+                          campaign_info={})
         # return {}  
-
 
     def subscription(self, crm_id, voucher_dict, order_id, membership):
         try:
             # redeem
-            data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+            if order_id is not None:
+                data = Subscription.get(order_id=order_id)
+            else:
+                data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+
             if data is None:
                 email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f"Can't find subscription with [crm_id] {crm_id}, [membership] {membership}, [order_id] {order_id}")
                 # check if wrong membership
@@ -452,7 +454,7 @@ class BasePaymentView(BaseView, s3.Converter):
             return flag
         except Exception as e:
             email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f'Error: {e}')
-            logger.exception(f'subscription [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {e}')
+            logger.exception(f'subscription [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
             return False
 
     def wait_for_subscription(self, order_id):

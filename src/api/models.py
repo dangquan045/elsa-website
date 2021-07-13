@@ -775,7 +775,7 @@ class Subscription(ElsaModel):
 
     @classmethod
     def new(cls, **kwargs):
-        fields = ['email', 'membership', 'crm_id']
+        fields = ['email', 'membership', 'crm_id', 'order_id']
         return cls._new(fields, **kwargs)
 
     @classmethod
