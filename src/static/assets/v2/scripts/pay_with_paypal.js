@@ -99,6 +99,7 @@ var showModal = function () {
         e = $(this).attr('data-type');
     }
     paypal(e);
+    checkStripe();
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
