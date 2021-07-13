@@ -1831,20 +1831,20 @@ class StripeNotify(BasePaymentView):
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
-        logger.info(f'[StripeNotify] {data}')
+        logger.info(f'[StripeNotify] {body}')
 
         event = body.get('event', '')
 
-        if data.get('event') == 'Succeeded':
+        if body.get('event') == 'Succeeded':
             data = body['data']
             order_no = f"{self._method}{data['id']}"
             membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = self._tweak.get_user_info(order_no)
             device = get_device(request)
             voucher_list = self.success_payment(order_no=order_no, crm_id=crm_id, _type=data_type,
-                                                customer_name=name, customer_email=data['email'], phone=phone,
+                                                customer_name=name, customer_email=c_email, phone=phone,
                                                 lead_source=lead_source, discount_code=discount_code, price_reducing_code=price_reducing_code,
                                                 membership=membership, quantity=1, amount=price, currency=currency, method=self._method,
-                                                payment_info=result, customer_country='', device=device)
+                                                payment_info=data, customer_country='', device=device)
             logger.info(f'Stripe {crm_id} {order_no} {voucher_list}')
 
         return HttpResponse('[accepted]')
