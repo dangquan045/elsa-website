@@ -15,6 +15,7 @@ urlpatterns = [
     url(r"^get-mojo-url$", lead_views.MojoUrl.as_view(), name="get-mojo-url"),
     url(r"^get-xendit-url$", lead_views.XenditUrl.as_view(), name="get-xendit-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
+    url(r"^get-stripe-sub_order$", lead_views.StripeSubOrder.as_view(), name="get-stripe-sub_order"),
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
     url(r"^new-payment/thank-you/mojo", payment_views.MojoReturn.as_view(), name="return_mojo_get"),
@@ -29,6 +30,7 @@ urlpatterns = [
     url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
+    url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
 	url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),

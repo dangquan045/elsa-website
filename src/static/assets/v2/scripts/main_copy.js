@@ -1,6 +1,7 @@
 "use strict";
 var membership_, checked_membership;
-
+var type_product = 'subscription';
+var products;
 function paypal(_membership) {
     console.log('xxx: ' + _membership)
     membership_ = _membership
@@ -36,9 +37,10 @@ function check_paypal(is_pay, button) {
     } catch (error) {
         web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
     }
-    $.post(
-        '/payment/check-discount-paypal',
-        {
+    $.ajax({
+		type: "GET",
+		url: '/payment/get-stripe-sub_order',
+		data: {   
             'crm_id': crm_id,
             'voucher': voucher,
             'currency': _currency,
@@ -49,56 +51,90 @@ function check_paypal(is_pay, button) {
             'price': price,
             'method': 'paypal'
         },
-        function (data, status, xhr) {
-            // alert(data);
-            // button.button('reset');
-            if (!is_pay) stopLoadingL();
-            if (data['new_price']) {
-                $('#paypal-form input[name="amount"]').val(data['new_price']);
-                $('#paypal-form input[name="currency_code"]').val(_currency.toUpperCase());
-                $("#total_pay").text(data['new_price'] + _currency.toUpperCase());
-                $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
-                $('#paypal-form input[name="custom"]').val(data['signature']);
-                checked_membership = membership_;
-                $('#paypal-form input[name="item_name"]').val(membership_);
-            }
-            if (voucher) {
-                if (data['is_valid']) {
-                    var message = data['is_valid'];
-                    // message = message.replace('Applied', 'Áp dụng thành công!')
-                    var total_amount_discount = price - data['new_price'];
-                    if (total_amount_discount == 0) {
-                        message = 'Sorry, the discount code does not apply for this package!'
-                    }
-                    $('#apply-discount-message').text(message);
-                    $('#apply-discount-message').css("color", "green");
-                    $('#apply-discount-message').show();
-                } else {
-                    let message = data['message'];
-                    $('#apply-discount-message').text(message);
-                    $('#apply-discount-message').css("color", "red");
-                    $('#apply-discount-message').show();
+		dataType: 'json',
+		success: function (data) {
+			callback_create_stripe_order(data)
+		}
+	});
+    var callback_create_stripe_order = function(data) {
+        // alert(data);
+        // button.button('reset');
+        if (!is_pay) stopLoadingL();
+        if (data['new_price']) {
+            $('#paypal-form input[name="amount"]').val(data['new_price']);
+            $('#paypal-form input[name="currency_code"]').val(_currency.toUpperCase());
+            $("#total_pay").text(data['new_price'] + _currency.toUpperCase());
+            $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
+            $('#paypal-form input[name="custom"]').val(data['signature']);
+            checked_membership = membership_;
+            $('#paypal-form input[name="item_name"]').val(membership_);
+        }
+        if (voucher) {
+            if (data['is_valid']) {
+                var message = data['is_valid'];
+                // message = message.replace('Applied', 'Áp dụng thành công!')
+                var total_amount_discount = price - data['new_price'];
+                if (total_amount_discount == 0) {
+                    message = 'Sorry, the discount code does not apply for this package!'
                 }
-            }
-            if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
-                checked_membership = membership_;
-                if (is_pay) {
-                    $("#paypal-form").submit();
-                }
+                $('#apply-discount-message').text(message);
+                $('#apply-discount-message').css("color", "green");
+                $('#apply-discount-message').show();
+            } else {
+                let message = data['message'];
+                $('#apply-discount-message').text(message);
+                $('#apply-discount-message').css("color", "red");
+                $('#apply-discount-message').show();
             }
         }
-    );
+        if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+            checked_membership = membership_;
+            if (is_pay) {
+                $("#paypal-form").submit();
+            }
+        }  
+    }
 }
 
-// window.session_token
-var showModal = function () {
+function getProducts() {
+    var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
+    $.get(
+        url_products,
+        function(data) {
+            products = data;
+        }
+    )
+    .fail(function() {
+        console.log( "error" );
+    });
+}
+function getPayments() {
+    var url_payment = 'https://payment-stag.elsanow.co/account/payments';
+    var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
+    $.ajax({
+        url: url_payment,
+        type: "GET",
+        beforeSend: function(xhr){
+            xhr.setRequestHeader('x-session-token', token);
+            xhr.setRequestHeader('store', 'stripe');
+        },
+        success: function(resp) { 
+            console.log(resp)
+        },
+    })
+    .fail(function() {
+        alert( "error" );
+    });
+}
+var showModal = function(){
     $("#js-elsa-signup").modal('hide');
-    var e = $(this).data("type");
+    var e=$(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
     }
     paypal(e);
-    var t = $("#js-elsa-plan");
+    getPayments();
+    var t=$("#js-elsa-plan");
     t.find(".item.active").removeClass("active"),
         $(".item").filter('[data-type="' + e + '"]').addClass("active")
     $("#js-elsa-upgrade").modal("show");
@@ -120,6 +156,7 @@ var showLoginModal = function () {
 
 
 $("document").ready(function () {
+    getProducts();
     $('#js-elsa-upgrade').on('shown.bs.modal', function () {
         if (!membership_) {
             membership_ = $('.item.active').data('type');
