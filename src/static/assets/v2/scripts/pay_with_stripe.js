@@ -3,25 +3,35 @@
 var stripe_data = {};
 
 var payWithCard = function (token) {
-    $.post(
-        'https://payment-stag.elsanow.co/payments/payment',
-        {
-            'email': $('#email').val(),
-            'card': {
-                "cvc": $('#cvc').val(),
-                "exp_month": $('#month').val(),
-                "exp_year": $('#year').val().substr(-2),
-                "name": $('#name').val(),
-                "number": $('#card_number').val().trim()
-            },
-            'id': token,
+    var cvc = Number($('#cvc').val());
+    var json = {
+        'email': $('#email').val(),
+        'card': {
+            "cvc": cvc,
+            "exp_month": $('#month').val(),
+            "exp_year": $('#year').val().substr(-2),
+            "name": $('#name').val(),
+            "number": Number($('#card_number').val().replace(/ /g, ''))
         },
-        function (data, status, xhr) {
+        'id': token,
+    };
+    if (cvc === 0) delete json.card.cvc;
+    $.ajax({
+        url: 'https://payment-stag.elsanow.co/payments/payment',
+        dataType: 'json',
+        type: 'post',
+        contentType: 'application/json',
+        data: JSON.stringify(json),
+        success: function (data, textStatus, jQxhr) {
             stopLoadingL();
             // TODO: handle payment status
         },
-        "json"
-    );
+        error: function (jqXhr, textStatus, errorThrown) {
+            stopLoadingL();
+            // TODO: show friendly error
+            console.log(errorThrown);
+        }
+    });
 };
 
 /* ------- UI helpers ------- */
@@ -61,7 +71,6 @@ var checkStripe = function () {
             'order_no': stripe_data && stripe_data[_package] ? stripe_data[_package]['order_no'] : '',
         },
         function (data, status, xhr) {
-            stopLoadingL();
             if (data['token']) {
                 var json = {
                     'token': data['token'],
@@ -75,7 +84,12 @@ var checkStripe = function () {
                 showModal();
             }
         }
-    );
+    ).done(function () {
+        stopLoadingL();
+    }).fail(function () {
+        alert("error");
+        // TODO: show friendly error popup
+    });
 };
 
 $("document").ready(function () {
