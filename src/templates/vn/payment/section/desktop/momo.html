@@ -6,18 +6,13 @@
             <img src="{% static "assets/img/payment/momo.png" %}"/>
         </div>
         <div class="description momo-desc">
-            <p>
-                <strong>Thanh toán qua MoMo</strong>
-            </p>
-
-                 <p>
-                <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
-                        {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
-                {% include "vn/payment/section/display_momo_discount.html" %}
-                             {% endif %}
-            </p>
-
-
+            <p class="title">Thanh toán qua MoMo</p>
+            <p class="sub-title-1"><b>Nhận mã ngay</b> khi thanh toán thành công.</p>
+            {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
+                <p class="sub-title-2">
+                    {% include "vn/payment/section/display_momo_discount.html" %}
+                </p>
+            {% endif %}
         </div>
     </div>
 </label>

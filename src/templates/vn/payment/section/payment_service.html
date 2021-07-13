@@ -378,3 +378,11 @@
         
     });
 </script>
+<script>
+    $(document).ready(function () {
+        $("input[name='method']").change(function(){
+            $("input[name='method']").parent().parent().removeClass('active');
+            $(this).parent().parent().addClass('active');
+        });
+    });
+</script>

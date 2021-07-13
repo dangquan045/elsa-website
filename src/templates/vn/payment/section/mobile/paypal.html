@@ -1,20 +1,13 @@
 {% load static %}
-<label for="select-paypal" class="select-method row paypal"
-style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
-    <div class="method" style="height: 40px;">
-    <input id="select-paypal" type="radio" name="method" value="3" style="margin: 10px 10px 0 -20px;">
-    <div class="circle" style="margin: -2px 8px 0 3px;">
-        <img src="{% static "assets/img/payment/paypal.png" %}" style="width:22px;">
-    </div>
+<label for="select-paypal" class="row">
+    <div class="method paypal" style="height:auto;">
+        <input id="select-paypal" type="radio" name="method" value="3" style="margin-top: 19px;">
+        <div class="circle">
+            <img src="{% static "assets/img/payment/paypal.png" %}"/>
+        </div>
         <div class="description momo-desc">
-        <p style="font-size: 13px;">
-            Thanh toán qua Paypal
-        </p>
-        <p style="margin: -4px 0 3px 48px; font-size: 12px;">
-            <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
-        </p>
-
-    </div>
-
+            <p class="title">Thanh toán qua Paypal</p>
+            <p class="sub-title-1"><b>Nhận mã ngay </b>khi thanh toán thành công.</p>
+        </div>
     </div>
 </label>
