@@ -1,5 +1,5 @@
 "use strict";
-var membership_, checked_membership, session_token;
+var membership_, checked_membership;
 
 function paypal(_membership) {
     console.log('xxx: ' + _membership)
@@ -90,7 +90,9 @@ function check_paypal(is_pay, button) {
     );
 }
 
+// window.session_token
 var showModal = function () {
+    $("#js-elsa-signup").modal('hide');
     var e = $(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
@@ -103,12 +105,15 @@ var showModal = function () {
 }
 
 var showLoginModal = function () {
-    $("#js-elsa-signup").modal("show");
-    // if (session_token) {
-    //     $("#js-elsa-login").modal("show");
-    // } else {
-    //     showModal();
-    // }
+
+    if (!window.session_token) {
+
+        $("#js-elsa-signup").modal("show");
+    } else {
+
+        $("#js-elsa-signup").modal('hide');
+        showModal();
+    }
 }
 
 

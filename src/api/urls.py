@@ -66,5 +66,6 @@ urlpatterns = [
 	url(r"^clone_deal_from_deal_lost", crm_related.CloneDealFromDealLost.as_view(), name="clone_deal_from_deal_lost"),
 	url(r"^check_dup_and_junk_lead", crm_related.CheckDuplicatedAndJunkLead.as_view(), name="check_dup_and_junk_lead"),
 	url(r"^signup", account.SignUp.as_view(), name="signup"),
+	url(r"^login", account.LoginView.as_view(), name="login"),
 ]
 

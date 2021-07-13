@@ -547,22 +547,29 @@
                             <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
                         <!-- email signup -->
                         <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
-                          
                             <form id="signup-form" method="POST" style="width:100%;">
                                 <input type="hidden" name="finish_onboard" value="false">
                                 <input type="hidden" class="server" name="server">
-                                <input type="text" class="form-control my-2" id="signup_username" placeholder="{% trans 'Name' %}" name="username" autofocus>
-                                <input type="email" class="form-control my-2"  placeholder="{% trans 'Your email' %}" name="email"
-                                    id="signup_email" required="required">
-                                <input type="password" class="form-control my-2" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" placeholder="{% trans 'Your password' %}" required="required"
-                                    class="password" id="signup_password" name="password" minlength="6">
-                                <input type="password" class="form-control my-2"  placeholder="{% trans 'Confirm your password' %}" required="required"
-                                class="password" id="confirm_signup_password" name="confirm_password" minlength="8">
+                                <div class="input-group">
+                                    <input type="text" class="form-control my-2" id="signup_username" placeholder="{% trans 'Name' %}" name="username" autofocus>
+                                </div>
+                                <div class="input-group">
+                                    <input type="email" class="form-control my-2"  placeholder="{% trans 'Your email' %}" name="email"
+                                        id="signup_email" required="required">
+                                </div>
+                                <div class="input-group">
+                                    <input type="password" class="form-control my-2"  placeholder="{% trans 'Your password' %}" required="required"
+                                        class="password" id="signup_password" name="password" minlength="6">
+                                </div>
+                                <div class="input-group">
+                                    <input type="password" class="form-control my-2"  placeholder="{% trans 'Confirm your password' %}" required="required"
+                                        class="password" id="confirm_signup_password" name="confirm_password" minlength="8">
+                                </div>
                             </form>
                             <p style="width: 60%; margin:auto; font-size: 14px; margin-top:32px; text-align: center;">{% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}</p>
                             <p id="pw-error margin-bottom:0px;" class="hidden"></p>
                             <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn " type="submit" id="signup-btn" style="margin-top: 12px;"
-                            >{% trans 'Create My Free Account' %}</button>
+                                >{% trans 'Create My Free Account' %}</button>
                         </div>
                         
                         <!-- email signup -->
@@ -983,6 +990,35 @@
                     }),
                     success:  function (response) {
                         window.session_token = response.session_token
+                        showModal();
+                    },
+                    contentType: 'application/json',
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log("error:" , errorMessage,textStatus,jqXHR);
+                        if (jqXHR.responseJSON.msg)
+                        {
+                            alert(jqXHR.responseJSON.msg);
+                        }
+                    }
+                });
+        }
+
+        function fbSubmitSigninForm(facebook_token) {
+            $.ajax({
+                    type: "POST",
+                    url: "/api/signup",
+                    data: JSON.stringify({
+                        password: '',
+                        username: '',
+                        email: '',
+                        type: 'fb_signup',
+                        finish_onboard: false,
+                        facebook_token: facebook_token,
+                        server: '',
+                    }),
+                    success:  function (response) {
+                        window.session_token = response.session_token
+                        showModal();
                     },
                     contentType: 'application/json',
                     error: function (jqXHR, textStatus, errorMessage) {
@@ -996,8 +1032,24 @@
         }
 
 
+        function isLowerCase(str)
+        {
+            return str == str.toLowerCase() && str != str.toUpperCase();
+        }
+
+        function isUppercase(str)
+        {
+            return str == str.toLowerCase() && str != str.toUpperCase();
+        }
+
+        jQuery.validator.addMethod("special_password", function(value, element) {
+            return this.optional(element) || /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)/i.test(value);
+        }, "The password must contain at least three character categories among the following: Uppercase characters, Lowercase characters, Digits");
+
+      
         $("document").ready(function () {
-             $("#signup-form").validate({
+            
+            $("#signup-form").validate({
                 rules: {
                     username: {
                         required: true,
@@ -1008,24 +1060,37 @@
                     password: {
                         required: true,
                         minlength: 8,
+                        special_password: true,
                         normalizer: function(value) {
                             return $.trim(value);
                         }
                     },
-                    confirm_password: {
-                         required: true,
-                    },
                     email: {
-                        required:true
+                        required:true,
+                        email: true
                     }
                 },
                 messages: {
-                    name: {
-                    required: "We need your email address to contact you",
-                    minlength: jQuery.validator.format("At least {0} characters required!")
+                    username: {
+                        required: "We need your email address to contact you",
                     }
                 },
-             });
+                errorElement: "em",
+				errorPlacement: function ( error, element ) {
+					error.addClass( "invalid-tooltip" );
+					error.insertAfter( element );
+				},
+				success: function ( label, element ) {
+                    $( element ).addClass( "is-valid" ).removeClass( "is-invalid" );
+                    $(label).remove(); 
+				},
+				highlight: function ( element, errorClass, validClass ) {
+					$( element ).addClass( "is-invalid" );//.removeClass( "is-invalid" );
+				},
+				unhighlight: function ( element, errorClass, validClass ) {
+					$( element ).removeClass( "is-invalid" ); //addClass( "is-invalid" )
+				}
+            });
 
             $('#signup-btn').click(function (event) {
                 event.preventDefault();
@@ -1050,6 +1115,7 @@
                         }),
                         success:  function (response) {
                             window.session_token = response.session_token
+                            showModal();
                         },
                         contentType: 'application/json',
                         error: function (jqXHR, textStatus, errorMessage) {
@@ -1063,7 +1129,7 @@
             });
 
               
-            });
+         
 
              $('#signin-btn').click(function (event) {
                 event.preventDefault();
@@ -1081,6 +1147,7 @@
                     }),
                     success:  function (response) {
                         window.session_token = response.session_token
+                        showModal();
                     },
                     contentType: 'application/json',
                     error: function (jqXHR, textStatus, errorMessage) {
@@ -1094,14 +1161,12 @@
             });
 
             $('#change2-signin-btn').click(function (event) {
-                console.log("swap");
                 event.preventDefault();
                 $('#js-elsa-signup-container').hide();
 	            $('#js-elsa-signin-container').show();
             });
 
             $('#change2-signup-btn').click(function (event) {
-                console.log("swap");
                 event.preventDefault();
                 $('#js-elsa-signin-container').hide();
 	            $('#js-elsa-signup-container').show();
