@@ -92,7 +92,6 @@ class LoginView(View):
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']
-                print(session_token)
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
@@ -100,7 +99,7 @@ class LoginView(View):
                 return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!','server': server, 'session_token':session_token, 'server':server}), content_type='application/json', status=201)
             except:
                 logger.exception('Login return empty session')
-                return redirect('login')
+                return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
