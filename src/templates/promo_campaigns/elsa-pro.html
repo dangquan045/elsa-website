@@ -1127,8 +1127,8 @@
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 {% endif %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
-<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.1"></script>
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.3"></script>
+<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.3"></script>
 <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script>
     //load price from input BE
@@ -1315,6 +1315,52 @@
         return checked;
     }, "The password can not contain any part of you provided email address.");
 
+    var showModal = function () {
+        $("#js-elsa-signup").modal('hide');
+        var e = $(this).data("type");
+        if (!e) {
+            e = $(this).attr('data-type');
+        }
+        paypal(e);
+        checkStripe();
+        var t = $("#js-elsa-plan");
+        t.find(".item.active").removeClass("active");
+        $(".item").filter('[data-type="' + e + '"]').addClass("active");
+        $("#js-elsa-upgrade").modal("show");
+    };
+
+
+    var showLoginModal = function () {
+        var session_token = getSessionToken();
+        if (!session_token) {
+            $("#js-elsa-signup").modal("show");
+        } else {
+            $("#js-elsa-signup").modal('hide');
+            showModal();
+        }
+    }
+
+    var saveSessionToken = function (sessionToken) {
+        window.session_token = sessionToken
+        var object = {value: sessionToken, timestamp: new Date().getTime()}
+        localStorage.setItem("session_token", JSON.stringify(object));
+    }
+
+    var getSessionToken = function () {
+        var object = JSON.parse(localStorage.getItem("session_token"));
+        if (object) {
+            var dateString = object.timestamp;
+            var now = new Date().getTime();
+            if (now - dateString > 15 * 60000)
+            //if (now - dateString > 1000)
+            {
+                return null;
+            }
+            return object.value;
+        } else {
+            return null;
+        }
+    }
 
     $("document").ready(function () {
         $("#signup-form").validate({
@@ -1428,7 +1474,7 @@
             }
         });
 
-
+        $(".select-plan").on("click", showLoginModal);
         $('#change2-signin-btn').click(function (event) {
             event.preventDefault();
             $('#js-elsa-signup-container').hide();
@@ -1440,6 +1486,10 @@
             $('#js-elsa-signin-container').hide();
             $('#js-elsa-signup-container').show();
         });
+
+      
+
+
     });
 </script>
 </body>

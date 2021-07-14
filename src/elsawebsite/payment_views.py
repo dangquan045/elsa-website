@@ -1264,7 +1264,10 @@ class StripeSubNotify(XenditNotify):
         return render(request, page_template, {})
 
     def post(self, request):
-        data = json.loads(request.body.decode('utf-8')).get('data')
+        body = json.loads(request.body.decode('utf-8'))
+        logger.info(f'[StripeSubNotify] {body}')
+        event = body.get('event', '')
+        data = body.get('data', {})
         payment_request_id = data.get('order_id')
         payment_info = {}
         quantity = data.get('quantity') or 1
@@ -1275,20 +1278,20 @@ class StripeSubNotify(XenditNotify):
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
         order_no = self.get_order_no(payment_request_id, payment_info)
+        payment_info = self._tweak.get_user_info(order_no)
+        if len(payment_info) > 1:
+            crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
+            customer_email = c_email
+            customer_name = name
+            if status == 'active':
+                self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, currency.lower(),
+                                                device, method, payment_info)
 
-        crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            self._tweak.get_user_info(order_no)
-        customer_email = c_email
-        customer_name = name
-        if status == 'active':
-            self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
-                                            customer_email, phone,
-                                            lead_source, discount_code, price_reducing_code, membership,
-                                            quantity,
-                                            amount, currency.lower(),
-                                            device, method, payment_info)
-
-        return HttpResponse('[accepted]')
+        return HttpResponse(json.dumps(body), content_type='application/json')
 
 
 @log_api_method
