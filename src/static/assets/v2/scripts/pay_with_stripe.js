@@ -122,12 +122,20 @@ var callback_create_stripe_order = function (data, membership) {
 
 function getProducts(membership) {
     var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
+    const _membership = membership;
     return $.get(
         url_products,
         function (data) {
             products = data;
-            var product = data.find(x => x.package === convertMembershipToPackage(membership));
-            sub_stripe_payment.productId = product.id
+            var packageProduct = convertMembershipToPackage(_membership);
+            var product = data.find(x => {
+                return x.package == packageProduct;
+            }
+            );
+            if (product) {
+                sub_stripe_payment.productId = product.id
+            }
+
         }
     ).fail(function () {
         console.log("error");
@@ -135,7 +143,7 @@ function getProducts(membership) {
 }
 
 function convertMembershipToPackage(membership) {
-    if (membership === 'one_year_credit') {
+    if (membership == 'one_year_credit') {
         return 'one_year_membership'
     } else {
         return '';
