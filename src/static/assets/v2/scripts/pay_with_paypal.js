@@ -3,7 +3,6 @@
 var membership_, checked_membership;
 
 function paypal(_membership) {
-    console.log('xxx: ' + _membership);
     membership_ = _membership;
     if (!membership_) {
         membership_ = 'lifetime_membership';
@@ -118,18 +117,15 @@ var showLoginModal = function () {
     }
 }
 
-var saveSessionToken = function(sessionToken) 
-{
+var saveSessionToken = function (sessionToken) {
     window.session_token = sessionToken
     var object = {value: sessionToken, timestamp: new Date().getTime()}
     localStorage.setItem("session_token", JSON.stringify(object));
 }
 
-var getSessionToken = function()
-{
+var getSessionToken = function () {
     var object = JSON.parse(localStorage.getItem("session_token"));
-    if (object)
-    {
+    if (object) {
         var dateString = object.timestamp;
         var now = new Date().getTime();
         if (now - dateString > 15 * 60000)
@@ -138,12 +134,10 @@ var getSessionToken = function()
             return null;
         }
         return object.value;
-    }else
-    {
+    } else {
         return null;
     }
 }
-
 
 
 $("document").ready(function () {

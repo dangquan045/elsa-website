@@ -1253,14 +1253,16 @@ class XenditNotify(MojoNotify):
             pass
         return HttpResponse('[accepted]')
 
+
 @log_api_method
 class StripeSubNotify(XenditNotify):
     _tweak = StripeSubTweak
     _method = settings.STRIPE_METHOD
+
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
         return render(request, page_template, {})
-    
+
     def post(self, request):
         data = json.loads(request.body.decode('utf-8')).get('data')
         payment_request_id = data.get('order_id')
@@ -1273,20 +1275,21 @@ class StripeSubNotify(XenditNotify):
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
         order_no = self.get_order_no(payment_request_id, payment_info)
-        
+
         crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
             self._tweak.get_user_info(order_no)
         customer_email = c_email
         customer_name = name
         if status == 'active':
             self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                amount, currency.lower(),
-                                                device, method, payment_info)
+                                            customer_email, phone,
+                                            lead_source, discount_code, price_reducing_code, membership,
+                                            quantity,
+                                            amount, currency.lower(),
+                                            device, method, payment_info)
 
         return HttpResponse('[accepted]')
+
 
 @log_api_method
 class MomoReturn(BasePaymentViewVN):
@@ -1822,46 +1825,22 @@ class StripeNotify(BasePaymentView):
     _method = settings.STRIPE_METHOD
 
     def get(self, request):
-        """
-        Wait for voucher being created and show customer
-        :param request: crm_id
-        :return:
-        """
-        country = get_ip(request)
-        page_template = self.get_template(country)
-        fail_template = self.get_fail_template(country)
-
-        p_id = request.GET.get('id')
+        page_template = 'pages/payment/thank-you-stripe.html'
+        p_id = request.GET.get('id', '')
+        is_failed = False
 
         try:
             resp = payment_portal.get_stripe_payment_detail(p_id)
+            print(f'get_stripe_payment_detail {p_id} {resp}')
             if not resp.get('is_error'):
                 payment = resp.get('response')
-                if payment['status'] != 'succeeded':
-                    return render(request, fail_template,
-                                  {"error_message": "Your payment did not go through. Please try again"})
-                else:
-                    order_no = f"{settings.STRIPE_METHOD}{order_no}"
-                    try:
-                        self.wait_for_voucher(order_no)
-                    except:
-                        logger.exception('wait_for_voucher on stripe thankyou api')
-                        return render(request, fail_template,
-                                      {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
-                    voucher_list = self.get_voucher_list(order_no)
-                    if voucher_list:
-                        customer_name = name
-                        customer_email = 'EMAIL'
-                        return render(request, page_template,
-                                      {'voucher_list': voucher_list, 'customer_email': customer_email, 'name': customer_name,
-                                       'is_subscription': None})
-
-        except:
-            logger.exception('get_stripe_payment_detail')
+                if payment['status'] == 'failed':
+                    is_failed = True
+        except Exception as e:
+            logger.exception(f'get_stripe_payment_detail {str(e)}')
             pass
 
-        return render(request, fail_template,
-                      {"error_message": "Your payment did not go through. Please try again"})
+        return render(request, page_template, {"is_failed": is_failed})
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
@@ -1872,13 +1851,18 @@ class StripeNotify(BasePaymentView):
         if body.get('event') == 'Succeeded':
             data = body['data']
             order_no = f"{self._method}{data['id']}"
-            membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = self._tweak.get_user_info(order_no)
-            device = get_device(request)
-            voucher_list = self.success_payment(order_no=order_no, crm_id=crm_id, _type=data_type,
-                                                customer_name=name, customer_email=c_email, phone=phone,
-                                                lead_source=lead_source, discount_code=discount_code, price_reducing_code=price_reducing_code,
-                                                membership=membership, quantity=1, amount=price, currency=currency, method=self._method,
-                                                payment_info=data, customer_country='', device=device)
-            logger.info(f'Stripe {crm_id} {order_no} {voucher_list}')
+            payment_info = self._tweak.get_user_info(order_no)
+
+            if payment_info:
+                membership, phone, email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id = payment_info
+                quantity = 1
+                discount_percent = self.get_discount_percent(discount_code, currency, float(amount), str(membership))
+                voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
+                                                     price_reducing_code=price_reducing_code,
+                                                     method=self._method, lead_source=lead_source)
+                logger.info(f'Stripe {crm_id} {order_no} {voucher_dict}')
+                print(f'Stripe {crm_id} {order_no} {voucher_dict}')
+
+                self.subscription(crm_id, voucher_dict, order_no, membership)
 
         return HttpResponse(json.dumps(body), content_type='application/json')
