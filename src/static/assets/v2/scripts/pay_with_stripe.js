@@ -6,11 +6,15 @@ var products = [];
 
 var payWithCard = function (token, json) {
     $.ajax({
-        url: 'https://payment-stag.elsanow.co/payments/payment',
+        url: 'https://payment-stag.elsanow.co/account/payment',
         dataType: 'json',
         type: 'post',
         contentType: 'application/json',
         data: JSON.stringify(json),
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader('x-session-token', getSessionToken());
+            xhr.setRequestHeader('store', 'stripe');
+        },
         success: function (data, textStatus, jQxhr) {
             stopLoadingL();
             if (data.status === 'pending')
@@ -199,7 +203,7 @@ var checkStripe = function () {
 };
 
 $("document").ready(function () {
-    $('.card-number').keypress(function () {
+    $('.card-number').change(function () {
         if (!isValid(this.value)) {
             $('#card-error').text('Credit card is invalid!');
             $('#submit').attr('disabled',true);
@@ -223,7 +227,7 @@ $("document").ready(function () {
         }
     });
 
-    $('.card-cvc').keypress(function () {
+    $('.card-cvc').change(function () {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
             $('#card-error').text('CVC is invalid!');
@@ -234,7 +238,7 @@ $("document").ready(function () {
         }
     });
 
-    $('.card-month, .card-year').keypress(function () {
+    $('.card-month, .card-year').change(function () {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
@@ -266,7 +270,6 @@ $("document").ready(function () {
             var order_no = stripe_data[_package]['order_no'];
             var token = order_no.replace('stripe', '');
             var json = {
-                'email': $('#email').val(),
                 'card': card,
                 'id': token,
                 'return_url': `${location.origin}/payment/thank-you/stripe`
