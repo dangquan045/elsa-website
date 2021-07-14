@@ -203,19 +203,23 @@
     </nav>
     <div class="center-content-2">
         <h1 class="center-text">
-        {% if is_failed %}
-            Your payment didn't go through. Please try a different payment method or try again later.
-        {% else %}
-            <div class="success" style="display: none;">
-                Congratulations on your first step of improving your English speaking skills!
-            </div>
-            <div class="not-create-yet" style="display: none;">
-                Your subscription not create success yet!
-            </div>
-            <div class="voucher-redeem" style="display: none;">
-                You voucher have redeemed
-            </div>
-        {% endif %}
+            {% if is_onetime %}
+                {% if is_failed %}
+                    Your payment didn't go through. Please try a different payment method or try again later.
+                {% else %}
+                    Congratulations on your first step of improving your English speaking skills!
+                {% endif %}
+            {% else %}
+                <div class="success" style="display: none;">
+                    Congratulations on your first step of improving your English speaking skills!
+                </div>
+                <div class="not-create-yet" style="display: none;">
+                    Your subscription not create success yet!
+                </div>
+                <div class="voucher-redeem" style="display: none;">
+                    You voucher have redeemed
+                </div>
+            {% endif %}
         </h1>
         <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
@@ -240,6 +244,7 @@
         </div>
     </div>
     <script type="text/javascript">
+        const is_onetime = '{{ is_onetime|yesno:"true,false" }}';
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
             function getParameterByName(name, url) {
@@ -251,6 +256,7 @@
                 if (!results[2]) return '';
                 return decodeURIComponent(results[2].replace(/\+/g, " "));
             }
+
             var getSessionToken = function () {
                 var object = JSON.parse(localStorage.getItem("session_token"));
                 if (object) {
@@ -261,7 +267,7 @@
                     return null;
                 }
             }
-            var getSubPaymentDetail = function() {
+            var getSubPaymentDetail = function () {
                 // loadingL();
                 var subId = getParameterByName('id');
                 var token = getSessionToken(); //'OGHo/O0SG/hLYs0TXTitMKEGN+tajJbaGUrBZbc1qMT4wWWkCL+imNTKjqgEJCp0wZBs+Rc9fwglWLa3GU73TdKZDLOKMBIJc+jqLOWKgYBrEKoBLgqjEdxFMxRgi7YiNF8vMUao3q4S/4h/QbYQRK1rqVEm+dqEP7OOHkQLhLK6oIZvaZOmPkRcwp51Vdcx/4Asi9d/3sd6hC2MLthu2A==';
@@ -276,8 +282,8 @@
                             xhr.setRequestHeader('store', 'stripe');
                         },
                         success: function (data, textStatus, jQxhr) {
-                            console.log(data)
-                            if(data.status == 'active')
+                            console.log(data);
+                            if (data.status == 'active')
                                 $('.success').show();
                             // stopLoadingL();
                         },
@@ -290,8 +296,38 @@
                 } else {
                     $('.not-create-yet').show();
                 }
+            };
+            var checkVoucherCreated = function () {
+                var subId = getParameterByName('id');
+                if (subId != '') {
+                    $.ajax({
+                        url: '/payment/thank-you/stripe',
+                        dataType: 'json',
+                        type: 'get',
+                        contentType: 'application/json',
+                        data: {
+                            id: subId,
+                            is_check_voucher: 1
+                        },
+                        success: function (data, textStatus, jQxhr) {
+                            console.log(data);
+                            if (data['voucher_created'] == 'true')
+                                $('.success').show();
+                        },
+                        error: function (jqXhr, textStatus, errorThrown) {
+                            $('.not-create-yet').show();
+                            console.log(errorThrown);
+                        }
+                    });
+                } else {
+                    $('.not-create-yet').show();
+                }
+            };
+            if (is_onetime === 'true') {
+                checkVoucherCreated();
+            } else {
+                getSubPaymentDetail();
             }
-            getSubPaymentDetail();
         })
     </script>
 {% endblock %}
