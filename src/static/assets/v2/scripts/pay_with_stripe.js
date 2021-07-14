@@ -199,11 +199,13 @@ var checkStripe = function () {
 };
 
 $("document").ready(function () {
-    $('.card-number').change(function () {
+    $('.card-number').keypress(function () {
         if (!isValid(this.value)) {
             $('#card-error').text('Credit card is invalid!');
+            $('#submit').attr('disabled',true);
         } else {
             $('#card-error').text('');
+            $('#submit').attr('disabled',false);
         }
         var card = getCreditCardNameByNumber(this.value);
         if (card === 'Visa') {
@@ -221,25 +223,29 @@ $("document").ready(function () {
         }
     });
 
-    $('.card-cvc').change(function () {
+    $('.card-cvc').keypress(function () {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
             $('#card-error').text('CVC is invalid!');
+            $('#submit').attr('disabled',true);
         } else {
             $('#card-error').text('');
+            $('#submit').attr('disabled',false);
         }
     });
 
-    $('.card-month, .card-year').change(function () {
+    $('.card-month, .card-year').keypress(function () {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
             $('#card-error').text('Card Expired!');
+            $('#submit').attr('disabled',true);
         } else {
             $('#card-error').text('');
+            $('#submit').attr('disabled',false);
         }
     });
-
+    
     $('#stripe-form').on('submit', function (event) {
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
