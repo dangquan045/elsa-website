@@ -1,5 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
 
+.pw-error {
+    text-align: left;
+    line-height: 17px;
+    width: 100%;
+    margin-top: .25rem;
+    font-size: 80%;
+    color: #dc3545;
+}
+
+.signup-btn{
+    border:none;
+}
+
 .facebook-btn {
     background: #5890FF;
     border-radius: 28px;
