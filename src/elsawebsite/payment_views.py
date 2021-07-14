@@ -1830,6 +1830,7 @@ class StripeNotify(BasePaymentView):
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
         p_id = request.GET.get('id', '')
+        is_check_voucher = request.GET.get('is_check_voucher', '0')
         is_failed = False
 
         try:
@@ -1839,11 +1840,18 @@ class StripeNotify(BasePaymentView):
                 payment = resp.get('response')
                 if payment['status'] == 'failed':
                     is_failed = True
+
+            if is_check_voucher == '1':
+                order_no = f"{self._method}{p_id}"
+                voucher_created = self.check_voucher_created(order_no)
+                print(f'voucher_created {order_no} {voucher_created}')
+                return HttpResponse(json.dumps({"voucher_created": voucher_created}), content_type='application/json')
+
         except Exception as e:
             logger.exception(f'get_stripe_payment_detail {str(e)}')
             pass
 
-        return render(request, page_template, {"is_failed": is_failed})
+        return render(request, page_template, {"is_failed": is_failed, "is_onetime": True})
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
