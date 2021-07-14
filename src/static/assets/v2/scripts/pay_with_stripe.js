@@ -116,7 +116,8 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             'web_tracking_lead_source': _web_tracking_lead_source,
             'membership': membership_,
             'price': _price,
-            'method': 'paypal'
+            'method': 'stripe',
+            'email': getSessionEmail(),
         },
         dataType: 'json',
         success: function (data) {

@@ -49,7 +49,7 @@ function processResponse(response, type) {
 }
 
 
-function submitGetTokenRequest(type, url, data) {
+function submitGetTokenRequest(type, url, data, email) {
     setLoadingStatus(true);
     $.ajax({
         type: "POST",
@@ -57,7 +57,8 @@ function submitGetTokenRequest(type, url, data) {
         data: data,
         success: function (response) {
             setLoadingStatus(false);
-            saveSessionToken(response.session_token);
+
+            saveSessionInfo(response.session_token, email);
             afterLoginCallback();
         },
         contentType: 'application/json',
@@ -80,7 +81,7 @@ function fbSubmitSignupForm(facebook_token) {
         finish_onboard: false,
         facebook_token: facebook_token,
         server: '',
-    }))
+    }), '')
 }
 
 function fbSubmitloginForm(facebook_token) {
@@ -92,7 +93,7 @@ function fbSubmitloginForm(facebook_token) {
         finish_onboard: false,
         facebook_token: facebook_token,
         server: '',
-    }))
+    }), '')
 }
 
 function isUppercase(str) {
@@ -132,13 +133,13 @@ jQuery.validator.addMethod("notContainEmailPart", function (value, element, para
     return checked;
 }, "The password can not contain any part of you provided email address.");
 
-var saveSessionToken = function (sessionToken) {
+var saveSessionInfo = function (sessionToken, email) {
     window.session_token = sessionToken
-    var object = { value: sessionToken, timestamp: new Date().getTime() }
+    var object = { value: sessionToken, email: email, timestamp: new Date().getTime() }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
 
-var getSessionToken = function () {
+var getSessionInfo = function () {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
         var dateString = object.timestamp;
@@ -153,6 +154,50 @@ var getSessionToken = function () {
         return null;
     }
 }
+
+var getSessionToken = function () {
+    var object = JSON.parse(localStorage.getItem("session_token"));
+    if (object) {
+        var dateString = object.timestamp;
+        var now = new Date().getTime();
+        if (now - dateString > 15 * 60000)
+        //if (now - dateString > 1000)
+        {
+            return null;
+        }
+        if (object.value) {
+            return object.value;
+        } else {
+            return ''
+        }
+    } else {
+        return null;
+    }
+}
+
+var getSessionEmail = function () {
+    var object = JSON.parse(localStorage.getItem("session_token"));
+    if (object) {
+        var dateString = object.timestamp;
+        var now = new Date().getTime();
+        if (now - dateString > 15 * 60000)
+        //if (now - dateString > 1000)
+        {
+            return null;
+        }
+        if (object.email) {
+            return object.email;
+        } else {
+            return ''
+        }
+
+    } else {
+        return null;
+    }
+}
+
+
+
 
 
 var showLoginMessageModal = function (type, message) {
@@ -262,7 +307,7 @@ $("document").ready(function () {
                 finish_onboard: false,
                 facebook_token: '',
                 server: '',
-            }));
+            }), document.getElementById('signup_email').value);
             $('#email').val(email);
         }
     });
@@ -280,7 +325,7 @@ $("document").ready(function () {
                 finish_onboard: false,
                 facebook_token: '',
                 server: '',
-            }));
+            }), document.getElementById('login_email').value);
             $('#email').val(email);
         }
     });
