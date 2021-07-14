@@ -670,7 +670,7 @@ class LandingPageB2BView(View):
         submitted_time = datetime.utcnow()
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
         company_size = json_data.get('organization_size', 0),
-        type = json_data["type"]
+        portal_type = json_data.get('type', 'business'),
         # ads params
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
@@ -709,7 +709,7 @@ class LandingPageB2BView(View):
             htmly = get_template(f'{self.email_template_folder}/b2b-created-notify-en.html')
             comany_obj_id = company_obj.id
             email_fill_dict = {
-                "type": type,
+                "type": portal_type,
                 "submission_datetime_str": submitted_time.strftime("%b %d, %Y - %H:%M %p UTC"),
                 "company_name": organization_name,
                 "contact_name": name,
