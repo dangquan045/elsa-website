@@ -203,13 +203,13 @@ var checkStripe = function () {
 };
 
 $("document").ready(function () {
-    $(document).on('click keypress change keyup', '.card-number', function() {
+    $(document).on('change', '.card-number', function () {
         if (!isValid(this.value)) {
             $('#card-error').text('Credit card is invalid!');
-            $('#submit').attr('disabled',true);
+            $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
-            $('#submit').attr('disabled',false);
+            $('#submit').attr('disabled', false);
         }
         var card = getCreditCardNameByNumber(this.value);
         if (card === 'Visa') {
@@ -227,29 +227,29 @@ $("document").ready(function () {
         }
     });
 
-    $(document).on('click keypress change keyup', '.card-cvc', function() {
+    $(document).on('change', '.card-cvc', function () {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
             $('#card-error').text('CVC is invalid!');
-            $('#submit').attr('disabled',true);
+            $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
-            $('#submit').attr('disabled',false);
+            $('#submit').attr('disabled', false);
         }
     });
 
-    $(document).on('click keypress change keyup', '.card-month, .card-year', function() {
+    $(document).on('change', '.card-month, .card-year', function () {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
             $('#card-error').text('Card Expired!');
-            $('#submit').attr('disabled',true);
+            $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
-            $('#submit').attr('disabled',false);
+            $('#submit').attr('disabled', false);
         }
     });
-    
+
     $('#stripe-form').on('submit', function (event) {
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();

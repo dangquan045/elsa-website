@@ -37,7 +37,7 @@ from zohoelsa.models import Leads, LeadsGlobal
 from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
 from .utils import zoho, payment_portal, gsheet
 from helper import profile as pf
-from elsawebsite.utils import ELSA_INFO, get_ip
+from elsawebsite.utils import ELSA_INFO, get_ip, get_device
 from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 
@@ -314,7 +314,8 @@ class DiscountAPI(BaseLeadView):
                                                          request.POST.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
             'cookie': request.COOKIES,
-            'user_ip': real_ip(request)
+            'user_ip': real_ip(request),
+            'device': get_device(request),
         }
         return JsonResponse(self.handle(data))
 
@@ -468,7 +469,7 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
             token = payment.get('id')
             session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'], data['phone'], data['email'], data['discount_code'],
                                                                      data['voucher'], data['type'], data['name'], str(amt),
-                                                                     data["currency"], data['lead_source'], crm_id)
+                                                                     data["currency"], data['lead_source'], crm_id, data['device'])
             json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(token, session)
 
             Subscription.new(crm_id=crm_id,
