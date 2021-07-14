@@ -133,6 +133,29 @@
 
         }
 
+        .center-button-1 {
+            border: 1px solid #cfcfcf;
+            text-align: center;
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 700;
+            color: #2F80ED;
+            width: 500px;
+            display: inline-block;
+            border-radius: 16px;
+            padding: 11px 0px;
+            margin-bottom: 8px;
+        }
+
+        .voucher-redeem {
+            font-size: 20px;
+            line-height: 32px;
+        }
+
+        .voucher-redeem a {
+            color: #2F80ED;
+        }
+
         @media (max-width: 768px) {
 
             nav img {
@@ -167,6 +190,11 @@
                 margin-bottom: 32px;
                 margin-left: 16px;
                 margin-right: 16px;
+                font-size: 3.5vh;
+            }
+
+            .center-button-1 {
+                width: auto;
             }
         }
     </style>
@@ -203,27 +231,25 @@
     </nav>
     <div class="center-content-2">
         <h1 class="center-text">
-            <div class="success" style="{% if is_onetime and not is_failed %}{% else %}display: none;{% endif %}">
+            <div class="success" style="display: none;">
                 Congratulations on your first step of improving your English speaking skills!
             </div>
             <div class="not-create-yet" style="display: none;">
                 Your subscription not create success yet.
             </div>
-            <div class="failed" style="{% if not is_failed %}display: none;{% endif %}">
+            <div class="failed" style="display: none;">
                 Your payment didn't go through. Please try a different payment method or try again later.
+            </div>
+            <div class="voucher-not-created" style="display: none;">
+                We are processing your order and will send you and activation email when it's ready.
             </div>
         </h1>
         <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
             {% if is_onetime %}
-            <div class="row" style="padding: 20px; font-size: 25px;">
-                <div class="voucher-redeem" style="display: none;">
-                    You voucher have redeemed
+                <div class="row" style="padding: 20px;">
+                    <div class="voucher-redeem" style="display: none;"></div>
                 </div>
-                <div class="voucher-not-created" style="display: none;">
-                    We are processing your order.
-                </div>
-            </div>
             {% endif %}
             <div class="row">
                 <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
@@ -247,99 +273,159 @@
     </div>
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
-        const is_onetime = '{{ is_onetime|yesno:"true,false" }}';
-        const is_failed = '{{ is_failed|yesno:"true,false" }}';
+        var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
         var checkVoucher = '';
+        var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
+
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        };
+
+        function getRawParams(name) {
+            var url = window.location.href;
+            var params = {};
+            var parser = document.createElement('a');
+            parser.href = url;
+            var query = parser.search.substring(1);
+            var vars = query.split('&');
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split('=');
+                params[pair[0]] = decodeURIComponent(pair[1]);
+            }
+            return params[name] ?? '';
+        }
+
+        var getSessionToken = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object) {
+                var dateString = object.timestamp;
+                var now = new Date().getTime();
+                return object.value;
+            } else {
+                return null;
+            }
+        };
+
+        var getSubPaymentDetail = function () {
+            loadingL();
+            var subId = getParameterByName('id');
+            var token = getSessionToken();
+            if (subId != '') {
+                $.ajax({
+                    url: 'https://payment-stag.elsanow.co/account/subscription/' + subId,
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader('x-session-token', token);
+                        xhr.setRequestHeader('store', 'stripe');
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        console.log(data);
+                        if (data.status == 'active') {
+                            $('.success').show();
+                        }
+                        stopLoadingL();
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        stopLoadingL();
+                        $('.not-create-yet').show();
+                        console.log(errorThrown);
+                    }
+                });
+            } else {
+                $('.not-create-yet').show();
+            }
+        };
+
+        var getPaymentDetail = function () {
+            loadingL();
+            var subId = getRawParams('id');
+            var token = getSessionToken();
+            if (subId != '') {
+                $.ajax({
+                    url: 'https://payment-stag.elsanow.co/account/payment/' + subId,
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader('x-session-token', token);
+                        xhr.setRequestHeader('store', 'stripe');
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        console.log(data);
+                        if (data.status == 'failed') {
+                            $('.failed').show();
+                        } else {
+                            $('.voucher-not-created').show();
+                            checkVoucher = setInterval(checkVoucherCreated, 15000);
+                        }
+                        stopLoadingL();
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        stopLoadingL();
+                        console.log(errorThrown);
+                    }
+                });
+            } else {
+                $('.not-create-yet').show();
+            }
+        };
+
+        var checkVoucherCreated = function () {
+            var subId = getParameterByName('id');
+            if (subId != '') {
+                $.ajax({
+                    url: '/payment/thank-you/stripe',
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    data: {
+                        id: subId,
+                        is_check_voucher: 1
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        console.log(data);
+                        if (data['voucher_created'] == true && (data['is_redeemed'] == true || data['auto_redeem_failed'] == true)) {
+                            clearInterval(checkVoucher);
+                            $('.voucher-not-created').hide();
+                            $('.success').show();
+                            if (data['voucher_list'].length > 0) {
+                                var ele = $('.voucher-redeem');
+                                ele.append("<p>Below is your activation code to unlock your access:</p>");
+                                data['voucher_list'].forEach(val => ele.append(`<a class="center-button-1">${val}</a>`));
+                                ele.append('<p>Check out the <a target="_blank" href="https://youtu.be/FKdSGneXikU">video tutorials</a> on how to activate the code</p>')
+                                ele.show();
+                            }
+                        }
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        console.log(errorThrown);
+                    }
+                });
+            } else {
+                $('.voucher-not-created').show();
+            }
+        };
+
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
-            function getParameterByName(name, url) {
-                if (!url) url = window.location.href;
-                name = name.replace(/[\[\]]/g, "\\$&");
-                var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-                    results = regex.exec(url);
-                if (!results) return null;
-                if (!results[2]) return '';
-                return decodeURIComponent(results[2].replace(/\+/g, " "));
-            };
-
-            var getSessionToken = function () {
-                var object = JSON.parse(localStorage.getItem("session_token"));
-                if (object) {
-                    var dateString = object.timestamp;
-                    var now = new Date().getTime();
-                    return object.value;
-                } else {
-                    return null;
-                }
-            };
-            var getSubPaymentDetail = function () {
-                loadingL();
-                var subId = getParameterByName('id');
-                var token = getSessionToken(); //'OGHo/O0SG/hLYs0TXTitMKEGN+tajJbaGUrBZbc1qMT4wWWkCL+imNTKjqgEJCp0wZBs+Rc9fwglWLa3GU73TdKZDLOKMBIJc+jqLOWKgYBrEKoBLgqjEdxFMxRgi7YiNF8vMUao3q4S/4h/QbYQRK1rqVEm+dqEP7OOHkQLhLK6oIZvaZOmPkRcwp51Vdcx/4Asi9d/3sd6hC2MLthu2A==';
-                if (subId != '') {
-                    $.ajax({
-                        url: 'https://payment-stag.elsanow.co/account/subscription/' + subId,
-                        dataType: 'json',
-                        type: 'get',
-                        contentType: 'application/json',
-                        beforeSend: function (xhr) {
-                            xhr.setRequestHeader('x-session-token', token);
-                            xhr.setRequestHeader('store', 'stripe');
-                        },
-                        success: function (data, textStatus, jQxhr) {
-                            console.log(data);
-                            if (data.status == 'active')
-                                $('.success').show();
-                            stopLoadingL();
-                        },
-                        error: function (jqXhr, textStatus, errorThrown) {
-                            stopLoadingL();
-                            $('.not-create-yet').show();
-                            console.log(errorThrown);
-                        }
-                    });
-                } else {
-                    $('.not-create-yet').show();
-                }
-            };
-            var checkVoucherCreated = function () {
-                var subId = getParameterByName('id');
-                if (subId != '') {
-                    $.ajax({
-                        url: '/payment/thank-you/stripe',
-                        dataType: 'json',
-                        type: 'get',
-                        contentType: 'application/json',
-                        data: {
-                            id: subId,
-                            is_check_voucher: 1
-                        },
-                        success: function (data, textStatus, jQxhr) {
-                            console.log(data);
-                            if (data['voucher_created'] == 'true') {
-                                clearInterval(checkVoucher);
-                                $('.success').show();
-                            }
-                            else
-                                $('.voucher-not-created').show();
-                        },
-                        error: function (jqXhr, textStatus, errorThrown) {
-                            $('.voucher-not-created').show();
-                            console.log(errorThrown);
-                        }
-                    });
-                } else {
-                    $('.voucher-not-created').show();
-                }
-            };
             if (is_onetime == 'true') {
-                if (is_failed == 'false') {
-                    checkVoucherCreated();
+                if (is_redeemed == 'true') {
+                    $('.success').show();
+                    checkVoucher = setInterval(checkVoucherCreated, 15000);
+                } else {
+                    getPaymentDetail();
                 }
             } else {
                 getSubPaymentDetail();
             }
-            checkVoucher = setInterval(checkVoucherCreated(), 15000);
         })
     </script>
 {% endblock %}
