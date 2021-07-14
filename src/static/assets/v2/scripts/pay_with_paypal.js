@@ -92,53 +92,6 @@ function check_paypal(is_pay, button) {
     );
 }
 
-var showModal = function () {
-    $("#js-elsa-signup").modal('hide');
-    var e = $(this).data("type");
-    if (!e) {
-        e = $(this).attr('data-type');
-    }
-    paypal(e);
-    checkStripe();
-    var t = $("#js-elsa-plan");
-    t.find(".item.active").removeClass("active");
-    $(".item").filter('[data-type="' + e + '"]').addClass("active");
-    $("#js-elsa-upgrade").modal("show");
-};
-
-
-var showLoginModal = function () {
-    var session_token = getSessionToken();
-    if (!session_token) {
-        $("#js-elsa-signup").modal("show");
-    } else {
-        $("#js-elsa-signup").modal('hide');
-        showModal();
-    }
-}
-
-var saveSessionToken = function (sessionToken) {
-    window.session_token = sessionToken
-    var object = {value: sessionToken, timestamp: new Date().getTime()}
-    localStorage.setItem("session_token", JSON.stringify(object));
-}
-
-var getSessionToken = function () {
-    var object = JSON.parse(localStorage.getItem("session_token"));
-    if (object) {
-        var dateString = object.timestamp;
-        var now = new Date().getTime();
-        if (now - dateString > 15 * 60000)
-        //if (now - dateString > 1000)
-        {
-            return null;
-        }
-        return object.value;
-    } else {
-        return null;
-    }
-}
-
 
 $("document").ready(function () {
     $('#js-elsa-upgrade').on('shown.bs.modal', function () {
@@ -172,7 +125,6 @@ $("document").ready(function () {
     $("#elsa-paypal").on("click", function () {
         check_paypal(true, $(this));
     });
-    $(".select-plan").on("click", showLoginModal);
     $(".btn-download").on("click", function () {
         var t = "https://itunes.apple.com/us/app/elsa-speak/id1083804886";
         "Android" === e.isMobile() && (t = "https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
