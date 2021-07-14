@@ -44,8 +44,10 @@ var payWithCardSubscription = function (token, json) {
         success: function (data, textStatus, jQxhr) {
             if (data.verify) {
                 window.location.href = data.verify
+            } else if (data.id) {
+                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
             } else {
-                window.location.href = '/payment/thank-you/sub_stripe';
+                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
             }
             stopLoadingL();
         },
@@ -84,7 +86,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
                     'order_no': data['order_no'],
                     'crm_id': data['crm_id']
                 };
-                Object.assign(stripe_data, {[_package]: json});
+                Object.assign(stripe_data, { [_package]: json });
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
             }
