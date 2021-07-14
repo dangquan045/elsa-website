@@ -203,7 +203,7 @@ var checkStripe = function () {
 };
 
 $("document").ready(function () {
-    $('.card-number').change(function () {
+    $(document).on('click keypress change keyup', '.card-number', function() {
         if (!isValid(this.value)) {
             $('#card-error').text('Credit card is invalid!');
             $('#submit').attr('disabled',true);
@@ -227,7 +227,7 @@ $("document").ready(function () {
         }
     });
 
-    $('.card-cvc').change(function () {
+    $(document).on('click keypress change keyup', '.card-cvc', function() {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
             $('#card-error').text('CVC is invalid!');
@@ -238,7 +238,7 @@ $("document").ready(function () {
         }
     });
 
-    $('.card-month, .card-year').change(function () {
+    $(document).on('click keypress change keyup', '.card-month, .card-year', function() {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
