@@ -1854,18 +1854,43 @@ class StripeNotify(BasePaymentView):
         if body.get('event') == 'Succeeded':
             data = body['data']
             order_no = f"{self._method}{data['id']}"
-            payment_info = self._tweak.get_user_info(order_no)
 
-            if payment_info:
-                membership, phone, email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id = payment_info
-                quantity = 1
-                discount_percent = self.get_discount_percent(discount_code, currency, float(amount), str(membership))
-                voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
-                                                     price_reducing_code=price_reducing_code,
-                                                     method=self._method, lead_source=lead_source)
-                logger.info(f'Stripe {crm_id} {order_no} {voucher_dict}')
-                print(f'Stripe {crm_id} {order_no} {voucher_dict}')
+            try:
+                payment_info = self._tweak.get_user_info(order_no)
 
-                self.subscription(crm_id, voucher_dict, order_no, membership)
+                if payment_info:
+                    membership, phone, email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
+                    quantity = 1
+                    discount_percent = self.get_discount_percent(discount_code, currency, float(amount), str(membership))
+                    voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
+                                                         price_reducing_code=price_reducing_code,
+                                                         method=self._method, lead_source=lead_source)
+                    logger.info(f'Stripe {crm_id} {order_no} {voucher_dict}')
+                    print(f'Stripe {crm_id} {order_no} {voucher_dict}')
+
+                    self.subscription(crm_id, voucher_dict, order_no, membership)
+
+                    # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
+                    # to implement something like that
+                    if len(list(voucher_dict.keys())) > 1:
+                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    else:
+                        voucher_list = self.list_from_dict(voucher_dict)
+                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, email, discount_code, membership)
+                    formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+                    self.post_to_rev_tracking(order_no, discount_percent, voucher_list, email, discount_code,
+                                              membership, amount, formatted_date=formatted_date, device=device)
+                    self.post_to_gsheet(order_no, discount_percent, voucher_list, email, discount_code,
+                                        membership, amount, formatted_date=formatted_date, device=device)
+                    self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
+                                      user_info={'email': email},
+                                      payment_info={'data': payment_info},
+                                      discount_info={'voucher': voucher_list, 'membership': membership, 'amount': amount,
+                                                     'currency': 'USD',
+                                                     'discount_code': discount_code},
+                                      campaign_info={})
+            except Exception as e:
+                logger.exception(f'StripeNotify {str(e)}')
+                pass
 
         return HttpResponse(json.dumps(body), content_type='application/json')
