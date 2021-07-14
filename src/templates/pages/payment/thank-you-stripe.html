@@ -248,6 +248,7 @@
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
         const is_onetime = '{{ is_onetime|yesno:"true,false" }}';
+        const is_failed = '{{ is_failed|yesno:"true,false" }}';
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
             function getParameterByName(name, url) {
@@ -328,8 +329,10 @@
                     $('.voucher-not-created').show();
                 }
             };
-            if (is_onetime === 'true') {
-                checkVoucherCreated();
+            if (is_onetime == 'true') {
+                if (is_failed == 'false') {
+                    checkVoucherCreated();
+                }
             } else {
                 getSubPaymentDetail();
             }

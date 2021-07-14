@@ -51,7 +51,7 @@ var payWithCardSubscription = function (token, json) {
             } else if (data.id) {
                 window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
             } else {
-                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
+                window.location.href = `/payment/thank-you/sub_stripe`;
             }
             stopLoadingL();
         },
