@@ -48,14 +48,20 @@ var payWithCardSubscription = function (token, json) {
         success: function (data, textStatus, jQxhr) {
             if (data.verify) {
                 window.location.href = data.verify
+            } else if (data.id) {
+                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
             } else {
-                window.location.href = '/payment/notify_stripe_subscription';
+                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
             }
             stopLoadingL();
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            console.log(errorThrown);
+            $('#pay-error').show();
+            $('#pay-error').text(jqXhr.responseJSON.detail);
+            setTimeout(function () {
+                $("#pay-error").fadeOut(1500);
+            }, 4000);
         }
     });
 };
@@ -84,7 +90,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
                     'order_no': data['order_no'],
                     'crm_id': data['crm_id']
                 };
-                Object.assign(stripe_data, {[_package]: json});
+                Object.assign(stripe_data, { [_package]: json });
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
             }
@@ -117,7 +123,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             callback_create_stripe_order(data, membership_)
         }
     }).fail(function () {
-        console.error("error");
+        $('#js-elsa-upgrade-error').modal('show');
     });
 };
 
@@ -143,7 +149,7 @@ function getProducts(membership) {
 
         }
     ).fail(function () {
-        console.log("error");
+        $('#js-elsa-upgrade-error').modal('show');
     });
 }
 
@@ -168,8 +174,7 @@ function getPayments() {
         success: function (resp) {
         },
     }).fail(function () {
-        alert("error");
-
+        $('#js-elsa-upgrade-error').modal('show');
     });
 }
 
@@ -180,7 +185,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         await getPayments();
         await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } catch (error) {
-        console.log(error)
+        $('#js-elsa-upgrade-error').modal('show');
     }
     stopLoadingL();
 }
@@ -292,7 +297,7 @@ $("document").ready(function () {
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': sub_stripe_payment.paymentId,
                 'product_id': sub_stripe_payment.productId,
-                'return_url': `${location.origin}/payment/notify_stripe_subscription`
+                'return_url': `${location.origin}/payment/thank-you/sub_stripe`
             };
             var token = getSessionToken();
 

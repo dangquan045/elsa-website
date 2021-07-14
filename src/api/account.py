@@ -19,14 +19,14 @@ from django.http import (
     HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
 from elsawebsite.utils.notification import backend_notification
-from django.utils.translation import ugettext_lazy
+from django.utils.translation import ugettext
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
-sorry_message = ugettext_lazy(
+sorry_message = ugettext(
     'Service is not available! We are sorry for this inconvenient. Please try again later.')
-not_found_message = ugettext_lazy(
+not_found_message = ugettext(
     'Sorry, we can not find your account, please try again later!')
 
 
@@ -73,12 +73,12 @@ class LoginView(View):
         if request_type == 'fb_login':
             if not facebook_token:
                 return HttpResponse(json.dumps(
-                {'msg': ugettext_lazy('Fail to login with facebook, please try again!')}), content_type='application/json', status=400)
+                {'msg': ugettext('Fail to login with facebook, please try again!')}), content_type='application/json', status=400)
             body = {"facebook_token": facebook_token}
         else:
             if not email or not password:
                 return HttpResponse(json.dumps(
-                {'msg': ugettext_lazy('Missing email or password')}), content_type='application/json', status=400)
+                {'msg': ugettext('Missing email or password')}), content_type='application/json', status=400)
             body = {"email": email, "password": password}
         print(
             f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
@@ -86,8 +86,7 @@ class LoginView(View):
             response = requests.post(LOGIN_URL, headers=headers, json=body)
         except:
             print(f'Fail to request login server')
-            return HttpResponse(json.dumps(
-                {'msg': sorry_message}), content_type='application/json', status=501)
+            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         print(
             f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
@@ -97,25 +96,21 @@ class LoginView(View):
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
-                    return HttpResponse(json.dumps(
-                        {'msg': sorry_message}), content_type='application/json', status=501)
-                return HttpResponse(json.dumps(
-                            {'msg': 'Welcome to Elsa!','server': server, 'session_token':session_token, 'server':server}), content_type='application/json', status=201)
+                    return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
+                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!','server': server, 'session_token':session_token, 'server':server}), content_type='application/json', status=201)
             except:
                 logger.exception('Login return empty session')
                 return redirect('login')
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
-            return HttpResponse(json.dumps(
-                {'msg': sorry_message}), content_type='application/json', status=501)
+            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
 
         else:  # or response.status_code == 404
             if country == 'VN':
                 error = 'Không đúng email hoặc mật khẩu đăng nhập'
             else:
                 error = 'Invalid email/password'
-            return HttpResponse(json.dumps(
-                {'msg': sorry_message}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': error}), content_type='application/json', status=400)
 
 
 class SignUp(LoginView):
