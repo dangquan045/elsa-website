@@ -203,26 +203,28 @@
     </nav>
     <div class="center-content-2">
         <h1 class="center-text">
-            {% if is_onetime %}
-                {% if is_failed %}
-                    Your payment didn't go through. Please try a different payment method or try again later.
-                {% else %}
-                    Congratulations on your first step of improving your English speaking skills!
-                {% endif %}
-            {% else %}
-                <div class="success" style="display: none;">
-                    Congratulations on your first step of improving your English speaking skills!
-                </div>
-                <div class="not-create-yet" style="display: none;">
-                    Your subscription not create success yet.
-                </div>
-                <div class="voucher-redeem" style="display: none;">
-                    You voucher have redeemed
-                </div>
-            {% endif %}
+            <div class="success" style="{% if is_onetime and not is_failed %}{% else %}display: none;{% endif %}">
+                Congratulations on your first step of improving your English speaking skills!
+            </div>
+            <div class="not-create-yet" style="display: none;">
+                Your subscription not create success yet.
+            </div>
+            <div class="failed" style="{% if not is_failed %}display: none;{% endif %}">
+                Your payment didn't go through. Please try a different payment method or try again later.
+            </div>
         </h1>
         <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
+            {% if is_onetime %}
+            <div class="row" style="padding: 20px; font-size: 25px;">
+                <div class="voucher-redeem" style="display: none;">
+                    You voucher have redeemed
+                </div>
+                <div class="voucher-not-created" style="display: none;">
+                    We are processing your order.
+                </div>
+            </div>
+            {% endif %}
             <div class="row">
                 <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
                     <div class="row" style="display: inline-flex;">
@@ -256,7 +258,7 @@
                 if (!results) return null;
                 if (!results[2]) return '';
                 return decodeURIComponent(results[2].replace(/\+/g, " "));
-            }
+            };
 
             var getSessionToken = function () {
                 var object = JSON.parse(localStorage.getItem("session_token"));
@@ -267,7 +269,7 @@
                 } else {
                     return null;
                 }
-            }
+            };
             var getSubPaymentDetail = function () {
                 loadingL();
                 var subId = getParameterByName('id');
@@ -314,14 +316,16 @@
                             console.log(data);
                             if (data['voucher_created'] == 'true')
                                 $('.success').show();
+                            else
+                                $('.voucher-not-created').show();
                         },
                         error: function (jqXhr, textStatus, errorThrown) {
-                            $('.not-create-yet').show();
+                            $('.voucher-not-created').show();
                             console.log(errorThrown);
                         }
                     });
                 } else {
-                    $('.not-create-yet').show();
+                    $('.voucher-not-created').show();
                 }
             };
             if (is_onetime === 'true') {
