@@ -31,6 +31,7 @@ urlpatterns = [
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
     url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
+    url(r"^thank-you/sub_stripe", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_get"),
     # Stripe
     url(r"^thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
     url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
