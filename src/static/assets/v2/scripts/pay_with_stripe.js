@@ -3,6 +3,7 @@
 var stripe_data = {};
 var sub_stripe_payment = {};
 var products = [];
+var type_product = 'subscription';
 
 var payWithCard = function (token, json) {
     $.ajax({
