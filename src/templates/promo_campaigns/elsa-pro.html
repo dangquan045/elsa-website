@@ -666,7 +666,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
                         <i class="elsa-icon icon-close"></i>
                     </button>
                     <div class="elsa-upgrade-container">
@@ -738,8 +738,40 @@
                         </div>
                         <div class="clearfix mt-4"></div>
                         -->
+                        <div class="elsa-plan-chooser row" id="js-elsa-plan" >
+                            <div class="col-12">
+                                <div class="item item-success active" data-type="lifetime_membership" id="lifetime-membership-summary">
+
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for lifetime' %}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</span>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                                            {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</span>
+                                    </div>
+                                    {% comment %} <div class="text font-weight-semibold mt-1">
+                                        Tiết kiệm
+                                        <span class="text-success">80%</span>
+                                    </div> {% endcomment %}
+                                </div>
+                                <div class="item item-success active" data-type="lifetime_membership" id="one-year-credit-summary">
+
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year' %}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</span>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                                             {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span>
+                                    </div>
+                                    {% comment %} <div class="text font-weight-semibold mt-1">
+                                        Tiết kiệm
+                                        <span class="text-success">80%</span>
+                                    </div> {% endcomment %}
+                                </div>
+                            </div>
+                        </div>
                         <div class="elsa-payment-method row" id="elsa-payment-method">
-                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px;">
+                            
+                            
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
                                 <div class="card elsa-card active">
                                     <a class="card-header collapsed" href="javascript:;" id="elsa-stripe"
                                        style="text-align: center;">
@@ -754,7 +786,7 @@
                                     </a>
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
                                 <div class="card elsa-card">
                                     <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
                                         <i class="elsa-svg icon-paypal mr-3 float-left"></i>
@@ -765,6 +797,7 @@
                                     </a>
                                 </div>
                             </div>
+                        
                         </div>
                         <!-- <div class="hint">
                             <span class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
@@ -787,7 +820,11 @@
                             <form id="stripe-form">
                                 <input type="hidden" name="item_name">
                                 <input type="hidden" name="order_no">
-                                <input type="hidden" name="email" id="email">
+                                {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
+                                <div class="form-group" id="email-form-group">
+                                    <label for="name">Email (Add email address to receives invoices)</label>
+                                    <input id="email" name="email" class="form-control" value="" required/>
+                                </div>
                                 <div class="form-group">
                                     <label for="name">Name (As appear on your card)</label>
                                     <input id="name" name="name" class="form-control" value="" required/>
@@ -1070,8 +1107,16 @@
         var membership = package;
         if (package === 'one_year') {
             membership = 'one_year_credit';
+            $("#elsa-paypal-option-btn").hide();
+            $("#elsa-stripe-option-btn").css("max-width","100%");
+            $("#one-year-credit-summary").show();
+            $("#lifetime-membership-summary").hide();
         } else if (package === 'life_time') {
             membership = 'lifetime_membership';
+            $("#elsa-paypal-option-btn").show();
+            $("#elsa-stripe-option-btn").css("max-width","");
+            $("#one-year-credit-summary").hide();
+            $("#lifetime-membership-summary").show();
         }
         var e = $(this).data("type");
 
@@ -1095,6 +1140,15 @@
         t.find(".item.active").removeClass("active");
         $(".item").filter('[data-type="' + e + '"]').addClass("active");
         $("#js-elsa-upgrade").modal("show");
+
+        var email = getSessionEmail();
+        if (email)
+        {
+            $("#email-form-group").hide()
+        }else
+        {
+            $("#email-form-group").show()
+        }
     };
 
     var showLoginModal = function () {

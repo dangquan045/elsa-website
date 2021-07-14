@@ -196,6 +196,30 @@ var getSessionEmail = function () {
     }
 }
 
+var getSessionEmailOrEmailPaymentForm = function () {
+    var email_payment_form_val = $("#email").val();
+    var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
+    var object = JSON.parse(localStorage.getItem("session_token"));
+    if (object) {
+        var dateString = object.timestamp;
+        var now = new Date().getTime();
+        if (now - dateString > 15 * 60000)
+        //if (now - dateString > 1000)
+        {
+            return email_payment_form;
+        }
+        if (object.email) {
+            return object.email;
+        } else {
+            return email_payment_form
+        }
+
+    } else {
+        return email_payment_form;
+    }
+}
+
+
 
 
 

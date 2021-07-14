@@ -92,6 +92,7 @@ class LoginView(View):
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']
+                
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
