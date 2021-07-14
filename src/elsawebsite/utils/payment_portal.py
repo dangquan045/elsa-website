@@ -11,6 +11,7 @@ import pytz
 import requests
 from instamojo_wrapper import Instamojo
 import xendit
+import time
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, StripeSubOrder, StripeOnetimeOrder
 from elsawebsite import settings
@@ -594,6 +595,65 @@ def get_stripe_payment_detail(p_id):
         logger.exception(f"Payment Intent Token parse json is wrong {str(e)}")
         data["is_error"] = True
         data["message"] = f"Parse Payment Intent Token json is wrong {str(e)}"
+        return data
+
+    data['message'] = "Successfully"
+    data['response'] = resp_json
+    return data
+
+
+def voucher_auto_redeem(prefix, membership, user_id, price):
+    headers = {
+        "elsa-access": settings.VOUCHER_ELSA_ACCESS,
+        "elsa-signature": settings.VOUCHER_SECRET_KEY,
+        "Content-Type": "application/json"
+    }
+
+    body = {
+        "quantity": 1,
+        "prefix": prefix,
+        "item_id": membership,
+        "usages": 1,
+        "allow_multiple": False,
+        "expire_at": "2022-01-01",
+        "price": price,
+        "only_new_users": False,
+        "only_free_users": False,
+        "prevent_multiple_free": False,
+        "topic_id": "",
+        "store": "elsa-voucher",
+        "user_id": user_id,
+        "ts": int(time.time())
+    }
+
+    data = {
+        "is_error": False,
+        "message": "",
+        "response": {}
+    }
+    url = settings.NEW_VOUCHER_CREATION_URL + '/auto-redeem'
+
+    try:
+        resp = requests.post(url, headers=headers, json=body)
+        print(f'[voucher_auto_redeem] {vars(resp)}')
+    except Exception as e:
+        logger.exception(f"Call Voucher Auto Redeem Error {str(e)}")
+        data["is_error"] = True
+        data["message"] = str(e)
+        return data
+
+    if resp.status_code != 200:
+        logger.exception(f"Call Voucher Auto Redeem with status code {resp.status_code}")
+        data["is_error"] = True
+        data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
+        return data
+
+    try:
+        resp_json = json.loads(resp.text)
+    except Exception as e:
+        logger.exception(f"Voucher Auto Redeem parse json is wrong {str(e)}")
+        data["is_error"] = True
+        data["message"] = f"Voucher Auto Redeem json is wrong {str(e)}"
         return data
 
     data['message'] = "Successfully"
