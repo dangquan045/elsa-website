@@ -1279,7 +1279,7 @@ class StripeSubNotify(XenditNotify):
         status = data.get('status')
         order_no = self.get_order_no(payment_request_id, payment_info)
         payment_info = self._tweak.get_user_info(order_no)
-        if payment_info:
+        if len(payment_info) > 1:
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
             customer_name = name
