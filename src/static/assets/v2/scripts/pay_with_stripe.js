@@ -82,7 +82,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
             'method': 'stripe',
             'order_no': stripe_data && stripe_data[_package] ? stripe_data[_package]['order_no'] : '',
             'session_token': getSessionToken(),
-            'email': $('#email').val(),
+            'email': getSessionEmail()
         },
         function (data, status, xhr) {
             if (data['order_no']) {
@@ -117,7 +117,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             'membership': membership_,
             'price': _price,
             'method': 'stripe',
-            'email': getSessionEmail(),
+            'email': getSessionEmail()
         },
         dataType: 'json',
         success: function (data) {
