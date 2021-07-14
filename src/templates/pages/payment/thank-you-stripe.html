@@ -210,7 +210,7 @@
                 Congratulations on your first step of improving your English speaking skills!
             </div>
             <div class="not-create-yet" style="display: none;">
-                Your subscription not create success yet!
+                Your subscription not create success yet.
             </div>
             <div class="voucher-redeem" style="display: none;">
                 You voucher have redeemed
@@ -239,6 +239,7 @@
             </div>
         </div>
     </div>
+    {% include "pieces/loader.html" %}
     <script type="text/javascript">
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
@@ -262,7 +263,7 @@
                 }
             }
             var getSubPaymentDetail = function() {
-                // loadingL();
+                loadingL();
                 var subId = getParameterByName('id');
                 var token = getSessionToken(); //'OGHo/O0SG/hLYs0TXTitMKEGN+tajJbaGUrBZbc1qMT4wWWkCL+imNTKjqgEJCp0wZBs+Rc9fwglWLa3GU73TdKZDLOKMBIJc+jqLOWKgYBrEKoBLgqjEdxFMxRgi7YiNF8vMUao3q4S/4h/QbYQRK1rqVEm+dqEP7OOHkQLhLK6oIZvaZOmPkRcwp51Vdcx/4Asi9d/3sd6hC2MLthu2A==';
                 if (subId != '') {
@@ -279,10 +280,10 @@
                             console.log(data)
                             if(data.status == 'active')
                                 $('.success').show();
-                            // stopLoadingL();
+                            stopLoadingL();
                         },
                         error: function (jqXhr, textStatus, errorThrown) {
-                            // stopLoadingL();
+                            stopLoadingL();
                             $('.not-create-yet').show();
                             console.log(errorThrown);
                         }
