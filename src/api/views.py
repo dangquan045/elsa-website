@@ -670,7 +670,6 @@ class LandingPageB2BView(View):
         submitted_time = datetime.utcnow()
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
         company_size = json_data.get('organization_size', 0)
-        type = json_data["type"]
         # ads params
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
@@ -719,8 +718,7 @@ class LandingPageB2BView(View):
                 "country": country,
                 "contact_phone_number": phone_number,
                 "note": note,
-                "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id),
-                "type": type
+                "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id)
             }
             text_content = plaintext.render(email_fill_dict)
             html_content = htmly.render(email_fill_dict)
