@@ -89,23 +89,29 @@
                                         <span class="original-price text-secondary text-line-through float-left">
                                                             {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</span>
                                     </div>
-                                    {% comment %} <div class="text font-weight-semibold mt-1">
-                                        Tiết kiệm
-                                        <span class="text-success">80%</span>
-                                    </div> {% endcomment %}
+                                    {% if prices.discount_percent.lifetime_membership %}
+                                        <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.lifetime_membership }}%</span>
+                                        </div>
+                                    {% endif %}
                                 </div>
                                 <div class="item item-success active" data-type="lifetime_membership" id="one-year-credit-summary">
 
                                     <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year' %}</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</span>
-                                        <span class="original-price text-secondary text-line-through float-left">
-                                                             {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span>
+                                        {% if prices.discount_percent.one_year_credit %}
+                                            <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span>
+                                        {% endif %}
                                     </div>
-                                    {% comment %} <div class="text font-weight-semibold mt-1">
-                                        Tiết kiệm
-                                        <span class="text-success">80%</span>
-                                    </div> {% endcomment %}
+                                    {% if prices.discount_percent.one_year_credit %}
+                                         <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.one_year_credit }}%</span>
+                                        </div>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
