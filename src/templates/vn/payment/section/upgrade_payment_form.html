@@ -173,38 +173,38 @@
                                 <input type="hidden" name="order_no">
                                 {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
                                 <div class="form-group" id="email-form-group">
-                                    <label for="name">Email (Add email address to receives invoices)</label>
+                                    <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                     <input id="email" name="email" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group">
-                                    <label for="name">Name (As appear on your card)</label>
+                                    <label for="name">{% trans 'Name (As appear on your card)' %}</label>
                                     <input id="name" name="name" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group">
-                                    <label for="card-element">Card</label>
+                                    <label for="card-element">{% trans 'Card' %}</label>
                                     <div id="card-element" class="card-element">
                                         <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
                                             <i class="fa fa-credit-card"></i>
                                         </div>
                                         <div class="col-md-5 col-lg-5 col-sm-5 col-xs-5">
                                             <input type="text" id="card_number" name="card_number"
-                                                   class="form-control card-number" placeholder="CARD NUMBER" required/>
+                                                   class="form-control card-number" placeholder="{% trans 'CARD NUMBER' %}" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <input type="text" id="month" pattern="[0-9]+"
-                                                   title="please enter number only" maxlength="2" name="month"
-                                                   class="form-control card-month" placeholder="MM" required/>
+                                                   title="{% trans 'please enter number only' %}" maxlength="2" name="month"
+                                                   class="form-control card-month" placeholder="{% trans 'MM' %}" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <p style="margin-top: -3px;">/</p>
                                             <input type="text" maxlength="4" pattern="[0-9]+"
-                                                   title="please enter number only" id="year" name="year"
-                                                   class="form-control card-year" placeholder="YYYY" required/>
+                                                   title="{% trans 'please enter number only' %}" id="year" name="year"
+                                                   class="form-control card-year" placeholder="{% trans 'YYYY' %}" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <input type="text" maxlength="3" pattern="[0-9]+"
-                                                   title="please enter number only" id="cvc" name="cvc"
-                                                   class="form-control card-cvc" placeholder="CVC"/>
+                                                   title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
+                                                   class="form-control card-cvc" placeholder="{% trans 'CVC' %}"/>
                                         </div>
                                     </div>
                                 </div>
@@ -212,7 +212,7 @@
                                 <p id="card-error" role="alert"></p>
                                 <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;">
                                 </div>
-                                <button id="submit">Pay</button>
+                                <button id="submit">{% trans 'Pay' %}</button>
                             </form>
                         </div>
                     </div>
@@ -229,7 +229,7 @@
                         <i class="elsa-icon icon-close"></i>
                     </button>
                     <div class="elsa-upgrade-container">
-                        <p class="elsa-upgrade-error">Error!</p>
+                        <p class="elsa-upgrade-error">{% trans 'Error!' %}</p>
                     </div>
                 </div>
             </div>

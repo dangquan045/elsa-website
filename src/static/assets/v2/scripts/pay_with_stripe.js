@@ -173,14 +173,13 @@ function getPayments() {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (resp) {
-            console.log(resp);
             if (resp && resp.length > 0) {
                 $("#payment-method-form").show()
                 $('#payment-method-form select').empty()
                 for (var idxPayment = 0; idxPayment < resp.length; idxPayment++) {
                     $("#payment-method-form select").append(new Option(`${resp[idxPayment].name} - ${resp[idxPayment].last4}`, resp[idxPayment].id));
                 }
-                $("#payment-method-form select").append(new Option(`ADD CREDIT OR DEBIT CARD`, '-1'));
+                $("#payment-method-form select").append(new Option(add_credit_or_debit_msg, '-1'));
                 $("#payment-method-form select").val(resp[0].id).change();
             } else {
                 $("#payment-method-form").hide()
@@ -243,7 +242,7 @@ var checkStripe = function () {
 $("document").ready(function () {
     $(document).on('change', '.card-number', function () {
         if (!isValid(this.value)) {
-            $('#card-error').text('Credit card is invalid!');
+            $('#card-error').text(credit_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
@@ -268,7 +267,7 @@ $("document").ready(function () {
     $(document).on('change', '.card-cvc', function () {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
-            $('#card-error').text('CVC is invalid!');
+            $('#card-error').text(cvc_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
@@ -280,7 +279,7 @@ $("document").ready(function () {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
-            $('#card-error').text('Card Expired!');
+            $('#card-error').text(card_expired_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
@@ -289,7 +288,6 @@ $("document").ready(function () {
     });
 
     $('#stripe-form').on('submit', function (event) {
-        console.log("onSUbmit");
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
         var cvc = Number($('#cvc').val());
@@ -338,7 +336,6 @@ $("document").ready(function () {
             }
             payWithCardSubscription(token, json);
         }
-        console.log("onCall");
     });
 
     $('#payment-method-form select').on('change', function () {
