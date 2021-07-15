@@ -54,7 +54,6 @@ class LoginView(View):
         user_ip = real_ip(request)
         country = get_ip(request)
 
-
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
             LOGIN_URL = settings.STAGING_LOGIN_URL
@@ -73,12 +72,12 @@ class LoginView(View):
         if request_type == 'fb_login':
             if not facebook_token:
                 return HttpResponse(json.dumps(
-                {'msg': ugettext('Fail to login with facebook, please try again!')}), content_type='application/json', status=400)
+                    {'msg': ugettext('Fail to login with facebook, please try again!')}), content_type='application/json', status=400)
             body = {"facebook_token": facebook_token}
         else:
             if not email or not password:
                 return HttpResponse(json.dumps(
-                {'msg': ugettext('Missing email or password')}), content_type='application/json', status=400)
+                    {'msg': ugettext('Missing email or password')}), content_type='application/json', status=400)
             body = {"email": email, "password": password}
         print(
             f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
@@ -91,12 +90,14 @@ class LoginView(View):
             f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
-                session_token = json.loads(response.text)['session']
+                res = json.loads(response.text)
+                session_token = res['session']
+                external_id = res['profile']['external_id']
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
                     return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!','server': server, 'session_token':session_token, 'server':server}), content_type='application/json', status=201)
+                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'server': server}), content_type='application/json', status=201)
             except:
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
@@ -128,7 +129,6 @@ class SignUp(LoginView):
         user_ip = real_ip(request)
         country = get_ip(request)
 
-       
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -171,12 +171,13 @@ class SignUp(LoginView):
                     {'msg': sorry_message}), content_type='application/json', status=501)
             logger.info(
                 f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
-            print (login_response.text)
-            session_token = json.loads(login_response.text)['session']
+            res = json.loads(login_response.text)
+            session_token = res['session']
+            external_id = res['profile']['external_id']
             # get session token to pass to voucher
             return HttpResponse(json.dumps(
-            {'msg': 'Welcome to Elsa!','server': server, 'session_token':session_token, 'server':server}), content_type='application/json', status=201)
-         
+                {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id,'server': server}), content_type='application/json', status=201)
+
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
             return HttpResponse(json.dumps(
