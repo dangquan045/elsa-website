@@ -1931,12 +1931,9 @@ class StripeNotify(BasePaymentView):
                                                      'currency': 'USD',
                                                      'discount_code': discount_code},
                                       campaign_info={})
-                    # remove redeemed code
-                    if is_auto_redeem:
-                        voucher_list.pop(0)
                     if name == '':
                         name = self.get_name()
-                    self.send_email(name, email, voucher_list, discount_code, '')
+                    self.send_email(name, email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
                 logger.exception(f'StripeNotify {str(e)}')
                 pass

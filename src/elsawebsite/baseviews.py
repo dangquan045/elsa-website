@@ -568,10 +568,6 @@ class BasePaymentView(BaseView, s3.Converter):
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
 
-            if len(voucher_list) == 0:
-                plaintext = get_template(f'{self.email_template_folder}/auto-redeem.txt')
-                htmly = get_template(f'{self.email_template_folder}/auto-redeem.html')
-
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
                  **kwargs, **self.conditions(), **self.raffle(to_email)}
 

@@ -226,7 +226,7 @@
         <p class="center-sub-text-1">Bạn đã trở thành thành viên Pro của ELSA!</p>
         {% if not is_auto_redeem %}
             {% for voucher in voucher_list %}
-                {% if for.loop == 0 %}
+                {% if forloop.first %}
                     <p class="center-sub-text">Đã có lỗi xảy ra trong quá trình tự động kích
                         hoạt {{ voucher|split_voucher }}, bạn vui
                         lòng kích hoạt bằng mã theo hướng dẫn dưới đây.</p>

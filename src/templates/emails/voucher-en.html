@@ -31,9 +31,17 @@
 
 
 				<ol style="padding: 0 !important;">
-				{% for voucher in voucher_list %}
-					<li><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
-				{%endfor%}
+                    {% for voucher in voucher_list %}
+                        {% if forloop.first %}
+                            {% if is_auto_redeem %}
+                                This voucher is redeemed to your account
+                            {% else %}
+                                <li><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
+                            {% endif %}
+                        {% else %}
+                                <li><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
+                        {% endif %}
+                    {%endfor%}
 					</ol>
 				</div>
 				<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
