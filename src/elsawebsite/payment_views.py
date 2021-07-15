@@ -1910,10 +1910,9 @@ class StripeNotify(BasePaymentView):
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
-                    logger.info(f'Stripe {crm_id} {order_no} {voucher_dict}')
-                    print(f'Stripe {crm_id} {order_no} {voucher_dict}')
 
                     is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
+                    logger.info(f'Stripe {crm_id} {order_no} {voucher_dict} auto redeem {is_auto_redeem}')
 
                     # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
                     # to implement something like that
@@ -1935,7 +1934,7 @@ class StripeNotify(BasePaymentView):
                                                      'discount_code': discount_code},
                                       campaign_info={})
                     if name == '':
-                        name = self.get_name()
+                        name = self.get_name('')
                     self.send_email(name, email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
                 logger.exception(f'StripeNotify {str(e)}')
