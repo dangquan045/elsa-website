@@ -522,7 +522,8 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
 def get_stripe_token(amount_order, currency):
     payload = {
         "amount": amount_order,
-        "currency": currency
+        "currency": currency,
+        "ts": int(time.time())
     }
 
     signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
