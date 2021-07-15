@@ -354,7 +354,7 @@ $("document").ready(function () {
         }
     });
 
-    $(".select-plan").on("click", showLoginModal);
+   
     $('#change2-login-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-signup-container').hide();

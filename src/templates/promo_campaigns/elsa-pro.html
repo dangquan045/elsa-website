@@ -263,9 +263,12 @@
     </a>
     <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
     {% if country != 'VN' %}
-        <a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">
-            {% trans "Upgrade to ELSA PRO" %}
-        </a>
+            <a href="javascript:;" data-type="lifetime_membership"
+            onclick="selectPackage('life_time')"
+            class="select-plan btn btn-success text-uppercase font-weight-bold"
+            style="padding: 15px 30px;"
+            data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                            
     {% endif %}
 </header>
 
@@ -588,10 +591,18 @@
                         {% endif %}
 
                     </div>
-                    <a href="{% if country == 'VN' %}javascript:;{% else %}#js-elsa-upgrade{% endif %}"
-                       {% if country == 'VN' %}onclick="payment.step1()" {% endif %} data-toggle="modal"
-                       class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                       data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                    {% if country == 'VN' %}
+                        <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
+                        class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                        style="padding: 15px 30px;"
+                        data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                    {% else %}
+                        <button href="javascript:;" data-toggle="modal"
+                        onclick="selectPackage('life_time')"
+                        class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                        style="padding: 15px 30px;"
+                        data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
+                     {% endif %}
                 </div>
             </div>
         </div>
@@ -615,11 +626,19 @@
                     </h2>
                     {% if extra_info and extra_info.hide_download %}
                         <div class="text-center pt-5">
-                            <a href="{% if country == 'VN' %}javascript:;{% else %}#js-elsa-upgrade{% endif %}"
-                               {% if country == 'VN' %}onclick="payment.step1()" {% endif %} data-toggle="modal"
-                               class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                               style="padding: 15px 30px;"
-                               data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                            {% if country == 'VN' %}
+                                <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
+                                class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                                style="padding: 15px 30px;"
+                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                            {% else %}
+                               <button href="javascript:;" 
+                                nclick="selectPackage('life_time')"
+                                class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                                style="padding: 15px 30px;"
+                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
+                            {% endif %}
+                          
                         </div>
                     {% else %}
                         <div class="cta">

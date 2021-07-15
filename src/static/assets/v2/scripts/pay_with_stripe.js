@@ -156,10 +156,25 @@ function getProducts(membership) {
 }
 
 function convertMembershipToPackage(membership) {
-    if (membership == 'one_year_credit') {
+    if (membership == 'lifetime_membership') {
+        return 'lifetime_membership'
+    } else if (membership == 'one_year_credit') {
         return 'one_year_membership'
-    } else {
-        return '';
+    }
+    else if (membership == 'six_months_credit') {
+        return 'six_months_membership'
+    }
+    else if (membership == 'three_months_credit') {
+        return 'three_months_membership'
+    }
+    else if (membership == 'one_month_credit') {
+        return 'one_month_membership'
+    }
+    else if (membership == 'two_years_credit') {
+        return 'one_year_membership'
+    }
+    else {
+        return membership;
     }
 }
 
@@ -198,7 +213,7 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
     } catch (error) {
         //$('#js-elsa-upgrade-error').modal('show');
     }
-   
+
 }
 
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
