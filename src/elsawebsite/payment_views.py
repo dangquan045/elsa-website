@@ -1283,13 +1283,16 @@ class StripeSubNotify(XenditNotify):
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
             customer_name = name
-            if status == 'active':
-                self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                amount, currency.lower(),
-                                                device, method, payment_info)
+            # if event in ['TrialStarted', 'NewSubscription']:
+            #     self.send_email(customer_name, customer_email, [], discount_code, 'US')
+            if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
+                if status == 'active':
+                    self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    amount, currency.lower(),
+                                                    device, method, payment_info)
 
         return HttpResponse(json.dumps(body), content_type='application/json')
 
