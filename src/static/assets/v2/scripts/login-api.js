@@ -58,7 +58,7 @@ function submitGetTokenRequest(type, url, data, email) {
         success: function (response) {
             setLoadingStatus(false);
 
-            saveSessionInfo(response.session_token, email);
+            saveSessionInfo(response.session_token, response.user_id, email);
             afterLoginCallback();
         },
         contentType: 'application/json',
@@ -133,95 +133,66 @@ jQuery.validator.addMethod("notContainEmailPart", function (value, element, para
     return checked;
 }, "The password can not contain any part of you provided email address.");
 
-var saveSessionInfo = function (sessionToken, email) {
+var saveSessionInfo = function (sessionToken, userId, email) {
     window.session_token = sessionToken
-    var object = { value: sessionToken, email: email, timestamp: new Date().getTime() }
+    var object = { value: sessionToken, profile: { email: email, userId: userId }, timestamp: new Date().getTime() }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
 
-var getSessionInfo = function () {
+var getActiveSession = function (object) {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
         var dateString = object.timestamp;
         var now = new Date().getTime();
-        if (now - dateString > 15 * 60000)
-        //if (now - dateString > 1000)
-        {
-            return null;
+        if (now - dateString < 15 * 60000) {
+            return object;
         }
-        return object.value;
-    } else {
-        return null;
     }
+    return null;
+}
+
+var getSessionInfo = function () {
+    return getActiveSession();
 }
 
 var getSessionToken = function () {
-    var object = JSON.parse(localStorage.getItem("session_token"));
-    if (object) {
-        var dateString = object.timestamp;
-        var now = new Date().getTime();
-        if (now - dateString > 15 * 60000)
-        //if (now - dateString > 1000)
-        {
-            return null;
-        }
-        if (object.value) {
-            return object.value;
-        } else {
-            return ''
-        }
+    var object = getActiveSession();
+    if (object && object.value) {
+        return object.value;
     } else {
-        return null;
+        return '';
+    }
+}
+
+var getSessionProfile = function () {
+    var object = getActiveSession();
+    if (object && object.profile) {
+        return object.profile;
+    } else {
+        return '';
     }
 }
 
 var getSessionEmail = function () {
-    var object = JSON.parse(localStorage.getItem("session_token"));
-    if (object) {
-        var dateString = object.timestamp;
-        var now = new Date().getTime();
-        if (now - dateString > 15 * 60000)
-        //if (now - dateString > 1000)
-        {
-            return null;
-        }
-        if (object.email) {
-            return object.email;
-        } else {
-            return ''
-        }
-
-    } else {
-        return null;
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.email) {
+        return object.profile.email;
     }
+    return '';
 }
 
-var getSessionEmailOrEmailPaymentForm = function () {
-    var email_payment_form_val = $("#email").val();
-    var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
-    var object = JSON.parse(localStorage.getItem("session_token"));
-    if (object) {
-        var dateString = object.timestamp;
-        var now = new Date().getTime();
-        if (now - dateString > 15 * 60000)
-        //if (now - dateString > 1000)
-        {
-            return email_payment_form;
+var getSessionEmailOrUserId = function () {
+    var profile = getSessionProfile();
+    if (profile) {
+        if (profile.email) {
+            return profile.email
         }
-        if (object.email) {
-            return object.email;
-        } else {
-            return email_payment_form
+        else if (profile.userId) {
+            return profile.userId
         }
-
-    } else {
-        return email_payment_form;
     }
+    return '';
 }
-
-
-
-
 
 
 var showLoginMessageModal = function (type, message) {

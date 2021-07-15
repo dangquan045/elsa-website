@@ -4,6 +4,7 @@ var stripe_data = {};
 var sub_stripe_payment = {};
 var products = [];
 var type_product = 'subscription';
+var payment_method_id = '-1';
 
 var payWithCard = function (token, json) {
     $.ajax({
@@ -82,7 +83,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
             'method': 'stripe',
             'order_no': stripe_data && stripe_data[_package] ? stripe_data[_package]['order_no'] : '',
             'session_token': getSessionToken(),
-            'email': getSessionEmail()
+            'email': getSessionEmailOrUserId()
         },
         function (data, status, xhr) {
             if (data['order_no']) {
@@ -117,7 +118,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             'membership': membership_,
             'price': _price,
             'method': 'stripe',
-            'email': getSessionEmail()
+            'email': getSessionEmailOrUserId()
         },
         dataType: 'json',
         success: function (data) {
@@ -163,20 +164,42 @@ function convertMembershipToPackage(membership) {
 }
 
 function getPayments() {
-    var url_payment = 'https://payment-stag.elsanow.co/account/payments';
-    var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
+    var url_payment = 'https://payment-stag.elsanow.co/account/payment-methods';
     return $.ajax({
         url: url_payment,
         type: "GET",
         beforeSend: function (xhr) {
-            xhr.setRequestHeader('x-session-token', token);
+            xhr.setRequestHeader('x-session-token', getSessionToken());
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (resp) {
+            console.log(resp);
+            if (resp && resp.length > 0) {
+                $("#payment-method-form").show()
+                $('#payment-method-form select').empty()
+                for (var idxPayment = 0; idxPayment < resp.length; idxPayment++) {
+                    $("#payment-method-form select").append(new Option(`${resp[idxPayment].name} - ${resp[idxPayment].last4}`, resp[idxPayment].id));
+                }
+                $("#payment-method-form select").append(new Option(`ADD CREDIT OR DEBIT CARD`, '-1'));
+                $("#payment-method-form select").val(resp[0].id).change();
+            } else {
+                $("#payment-method-form").hide()
+            }
+
         },
     }).fail(function () {
         $('#js-elsa-upgrade-error').modal('show');
     });
+}
+
+async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
+    try {
+        await getPayments();
+        await onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+    } catch (error) {
+        //$('#js-elsa-upgrade-error').modal('show');
+    }
+   
 }
 
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
@@ -186,7 +209,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         await getPayments();
         await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } catch (error) {
-        $('#js-elsa-upgrade-error').modal('show');
+        //$('#js-elsa-upgrade-error').modal('show');
     }
     stopLoadingL();
 }
@@ -211,7 +234,7 @@ var checkStripe = function () {
 
     loadingL();
     if (_package === 'lifetime_membership') {
-        onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } else {
         subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     }
@@ -266,6 +289,7 @@ $("document").ready(function () {
     });
 
     $('#stripe-form').on('submit', function (event) {
+        console.log("onSUbmit");
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
         var cvc = Number($('#cvc').val());
@@ -287,22 +311,46 @@ $("document").ready(function () {
             var json = {
                 'card': card,
                 'id': token,
+                'payment_method_id': payment_method_id,
                 'return_url': `${location.origin}/payment/thank-you/stripe`
             };
 
+            if (payment_method_id == '-1') {
+                delete json['payment_method_id'];
+            } else {
+                delete json.card;
+            }
             payWithCard(token, json);
         } else {
             var json = {
-                'email': $('#email').val(),
+                'email': getSessionEmailOrEmailPaymentFormOrUserId(),
                 'card': card,
                 'order_id': sub_stripe_payment.orderId,
-                'payment_method_id': sub_stripe_payment.paymentId,
+                'payment_method_id': payment_method_id,
                 'product_id': sub_stripe_payment.productId,
                 'return_url': `${location.origin}/payment/thank-you/sub_stripe`
             };
             var token = getSessionToken();
-
+            if (payment_method_id == '-1') {
+                delete json['payment_method_id'];
+            } else {
+                delete json.card;
+            }
             payWithCardSubscription(token, json);
+        }
+        console.log("onCall");
+    });
+
+    $('#payment-method-form select').on('change', function () {
+        payment_method_id = this.value;
+        if (this.value === '-1') {
+            $("#stripe-form .form-group input").prop('required', false);
+            $("#stripe-form .form-group").css('opacity', '');
+            $("#stripe-form .form-group input").prop('disabled', '');
+        } else {
+            $("#stripe-form .form-group input").prop('required', false);
+            $("#stripe-form .form-group input").prop('disabled', true);
+            $("#stripe-form .form-group").css('opacity', 0.5);
         }
     });
 
