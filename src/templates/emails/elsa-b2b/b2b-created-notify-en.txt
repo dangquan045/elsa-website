@@ -1,6 +1,7 @@
 Hi BD team,
 
 A new company (MQL) has been created in Hubspot
+Portal Type: {{ portal_type }}
 Submission date: {{ submission_datetime_str }}
 Company name: {{ company_name }}
 Company size: {{ company_size }}
