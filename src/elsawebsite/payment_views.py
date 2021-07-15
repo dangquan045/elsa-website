@@ -284,7 +284,7 @@ class NewPayPal(BasePaymentViewPP):
         if is_auto_redeem and customer_country == 'VN':
             page_template = 'vn/subscribes/thankyou.html'
 
-        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        self.send_email(name, customer_email, voucher_list, discount_code, customer_country, is_auto_redeem=is_auto_redeem)
 
         self.save_payment(crm_id, lead_source, 'paypal',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
