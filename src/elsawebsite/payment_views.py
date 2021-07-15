@@ -15,7 +15,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
-from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment
+from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -1830,23 +1830,64 @@ class StripeNotify(BasePaymentView):
     _tweak = StripeOnetimeTweak
     _method = settings.STRIPE_METHOD
 
+    def get_name(self, customer_country):
+        if customer_country == 'VN':
+            return 'quý khách hàng'
+        elif customer_country == 'JP':
+            return ''
+        elif customer_country == 'TH':
+            return ''
+        else:
+            return 'Sir/Madam'
+
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
         p_id = request.GET.get('id', '')
-        is_failed = False
+        is_check_voucher = request.GET.get('is_check_voucher', '0')
+        order_no = f"{self._method}{p_id}"
+        is_redeemed = False
 
-        try:
-            resp = payment_portal.get_stripe_payment_detail(p_id)
-            print(f'get_stripe_payment_detail {p_id} {resp}')
-            if not resp.get('is_error'):
-                payment = resp.get('response')
-                if payment['status'] == 'failed':
-                    is_failed = True
-        except Exception as e:
-            logger.exception(f'get_stripe_payment_detail {str(e)}')
-            pass
+        # ajax call
+        if is_check_voucher == '1':
+            voucher_created = False
+            voucher_list = []
+            auto_redeem_failed = False
 
-        return render(request, page_template, {"is_failed": is_failed})
+            try:
+                voucher_created = self.check_voucher_created(order_no)
+                print(f'voucher_created {order_no} {voucher_created}')
+                if voucher_created:
+                    data = Subscription.get(order_id=order_no)
+                    if data is not None:
+                        vouchers = self.get_voucher_list(order_no)
+                        is_redeemed = data.is_success
+                        print(f'voucher_list {order_no} {voucher_list}')
+                        if data.is_success:
+                            vouchers.pop(0)
+                            voucher_list = vouchers
+                        elif len(data.reason) > 0:
+                            voucher_list = vouchers
+                            auto_redeem_failed = True
+            except Exception as e:
+                logger.exception(f'Get StripeNotify {str(e)}')
+                pass
+
+            return HttpResponse(json.dumps({
+                "voucher_created": voucher_created,
+                "voucher_list": voucher_list,
+                "auto_redeem_failed": auto_redeem_failed,
+                "is_redeemed": is_redeemed
+            }), content_type='application/json')
+        else:
+            try:
+                data = Subscription.get(order_id=order_no)
+                if data is not None:
+                    is_redeemed = data.is_success
+            except Exception as e:
+                logger.exception(f'Get StripeNotify {str(e)}')
+                pass
+
+        return render(request, page_template, {"is_onetime": True, "is_redeemed": is_redeemed})
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
@@ -1871,7 +1912,7 @@ class StripeNotify(BasePaymentView):
                     logger.info(f'Stripe {crm_id} {order_no} {voucher_dict}')
                     print(f'Stripe {crm_id} {order_no} {voucher_dict}')
 
-                    self.subscription(crm_id, voucher_dict, order_no, membership)
+                    is_auto_redeemed = self.subscription(crm_id, voucher_dict, order_no, membership)
 
                     # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
                     # to implement something like that
@@ -1892,6 +1933,12 @@ class StripeNotify(BasePaymentView):
                                                      'currency': 'USD',
                                                      'discount_code': discount_code},
                                       campaign_info={})
+                    # remove redeemed code
+                    if is_auto_redeemed:
+                        voucher_list.pop(0)
+                    if name == '':
+                        name = self.get_name()
+                    self.send_email(name, email, voucher_list, discount_code, '')
             except Exception as e:
                 logger.exception(f'StripeNotify {str(e)}')
                 pass

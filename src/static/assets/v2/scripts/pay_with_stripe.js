@@ -51,7 +51,7 @@ var payWithCardSubscription = function (token, json) {
             } else if (data.id) {
                 window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
             } else {
-                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
+                window.location.href = `/payment/thank-you/sub_stripe`;
             }
             stopLoadingL();
         },
@@ -82,7 +82,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
             'method': 'stripe',
             'order_no': stripe_data && stripe_data[_package] ? stripe_data[_package]['order_no'] : '',
             'session_token': getSessionToken(),
-            'email': $('#email').val(),
+            'email': getSessionEmail()
         },
         function (data, status, xhr) {
             if (data['order_no']) {
@@ -116,7 +116,8 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             'web_tracking_lead_source': _web_tracking_lead_source,
             'membership': membership_,
             'price': _price,
-            'method': 'paypal'
+            'method': 'stripe',
+            'email': getSessionEmail()
         },
         dataType: 'json',
         success: function (data) {
