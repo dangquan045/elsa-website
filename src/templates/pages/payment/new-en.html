@@ -534,7 +534,7 @@
                                                                                         {% for voucher in voucher_list %}
                                                                                             {% if forloop.first %}
                                                                                                 {% if is_auto_redeem %}
-                                                                                                    <span>This voucher is redeemed to your account</span>
+                                                                                                    <p>{{ voucher|split_description }} is redeemed to your account</p>
                                                                                                 {% else %}
                                                                                                     <span>{{ voucher|split_description }}</span>
                                                                                                     <div id="code-button">
