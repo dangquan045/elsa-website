@@ -49,7 +49,8 @@ function check_paypal(is_pay, button) {
             'web_tracking_lead_source': web_tracking_lead_source,
             'membership': membership_,
             'price': price,
-            'method': 'paypal'
+            'method': 'paypal',
+            'session_token': getSessionToken()
         },
         function (data, status, xhr) {
             // alert(data);

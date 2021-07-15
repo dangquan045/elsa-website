@@ -7,7 +7,15 @@ Thanks a lot for your subscription to ELSA Pro membership from {{discount_code}}
 Below is your activation code to unlock your access:
 
 {% for voucher in voucher_list %}
-	{{voucher}}
+    {% if forloop.first %}
+        {% if is_auto_redeem %}
+	        This voucher is redeemed to your account
+        {% else %}
+            {{voucher}}
+        {% endif %}
+	{% else %}
+	    {{voucher}}
+	{% endif %}
 {%endfor%}
 
 

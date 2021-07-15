@@ -188,6 +188,12 @@ class NewPayPal(BasePaymentViewPP):
                 if not discount_second.check_price(amt, discount_code, currency, membership):
                     logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
                     return self.fail_case(request)
+            # auto redeem
+            auto_redeem = Subscription.get(order_id=order_no)
+            if auto_redeem is not None:
+                auto_redeem.order_id = tx
+                auto_redeem.save()
+
             logger.info(f'Paypal success {tx} {paypal_data} {discount_code} {price_reducing_code} {crm_id} {_type} {phone}')
             # return self.test_case(request)
             return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source)
@@ -203,7 +209,7 @@ class NewPayPal(BasePaymentViewPP):
         last_name = paypal_data['last_name']
         customer_email = 'EMAIL'  # paypal_data['payer_email'].replace('%40', '@') can not expose user info
         customer_country = paypal_data['residence_country']
-        # No need to check subscription
+        # No need to check auto_redeem
         try:
             first_name = urllib.parse.unquote(first_name)
             last_name = urllib.parse.unquote(last_name)
@@ -273,16 +279,12 @@ class NewPayPal(BasePaymentViewPP):
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
 
-        is_subscription = False
-        if discount_code == 'SUBSCRIPT':
-            # auto redeem
-            is_success = self.subscription(crm_id, voucher_dict, tx, membership)
-            if is_success:
-                page_template = 'vn/subscribes/thankyou.html'
-            else:
-                is_subscription = True
-        else:
-            self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        # auto redeem
+        is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, tx, membership)
+        if is_auto_redeem and customer_country == 'VN':
+            page_template = 'vn/subscribes/thankyou.html'
+
+        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
 
         self.save_payment(crm_id, lead_source, 'paypal',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
@@ -325,11 +327,14 @@ class NewPayPal(BasePaymentViewPP):
             except Exception as e:
                 logger.warning(f"get get_web_tracking_data {str(e)}")
                 pass
-        return render(request, page_template,
+        return render(request,
+                      page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
                        'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
-                       'data_lead_global': data_lead_global, 'query_dict': query_dict, "is_subscription": is_subscription})
+                       'data_lead_global': data_lead_global, 'query_dict': query_dict,
+                       "is_auto_redeem": is_auto_redeem}
+                      )
 
     @pf.run_async_in_thread
     def update_lead_global(self, membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list):
@@ -776,18 +781,16 @@ class PayooNotify(BasePaymentViewVN):
             except:
                 logger.exception('wait_for_voucher on payoo thankyou api')
                 return render(request, fail_template,
-                              {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
 
-            is_subscription = False
             if discount_code == 'SUBSCRIPT':
                 # wait for subsciption and show result if success, return voucher for manual redeem if false
                 try:
-                    self.wait_for_subscription(order_no)
+                    self.wait_for_auto_redeem(order_no)
                     page_template = 'vn/subscribes/thankyou.html'
                     return render(request, page_template)
                 except:
-                    logger.exception('wait_for_subscription on payoo thankyou api')
-                    is_subscription = True
+                    logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
             voucher_list = self.get_voucher_list(order_no)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
@@ -795,7 +798,7 @@ class PayooNotify(BasePaymentViewVN):
             customer_email = 'EMAIL'
             return render(request, page_template,
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, "is_subscription": is_subscription})
+                           'discount_code': discount_code, "is_auto_redeem": False})
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -921,10 +924,12 @@ class PayooNotify(BasePaymentViewVN):
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
                     month = now.strftime("%m")
+
+                    is_auto_redeem = False
                     if discount_code == 'SUBSCRIPT':
-                        # TODO: auto redeem
-                        self.subscription(crm_id, voucher_dict, order_no, membership)
-                    else:
+                        is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
+
+                    if not is_auto_redeem:
                         self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
                                         discount_code, customer_country, **self.bonus(price_reducing_code, membership=membership))
 
@@ -1066,7 +1071,7 @@ class MojoReturn(BasePaymentView):
                 except:
                     logger.exception('wait_for_voucher on payoo thankyou api')
                     return render(request, fail_template,
-                                  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                                  {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
                 voucher_list = self.get_voucher_list(order_no)
                 if voucher_list:
                     payments = payment_info.get('payment_request', {}).get('payments')
@@ -1079,7 +1084,7 @@ class MojoReturn(BasePaymentView):
                     customer_email = 'EMAIL'
                     return render(request, page_template,
                                   {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
-                                   'discount_code': 'ELSA INDIA', "is_subscription": None})
+                                   'discount_code': 'ELSA INDIA', "is_auto_redeem": False})
             else:
                 pass
 
@@ -1201,7 +1206,7 @@ class XenditNotify(MojoNotify):
                     customer_email = 'EMAIL'
                     return render(request, page_template,
                                   {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
-                                   'discount_code': 'ELSA INDONESIA', "is_subscription": None})
+                                   'discount_code': 'ELSA INDONESIA', "is_auto_redeem": False})
             else:
                 pass
 
@@ -1354,18 +1359,16 @@ class MomoReturn(BasePaymentViewVN):
             except:
                 logger.exception('wait_for_voucher on momo thankyou api')
                 return render(request, fail_template,
-                              {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
 
-            is_subscription = False
             if discount_code == 'SUBSCRIPT':
                 # wait for subsciption and show result if success, return voucher (manual redeem) if false
                 try:
-                    self.wait_for_subscription(order_id)
+                    self.wait_for_auto_redeem(order_id)
                     page_template = 'vn/subscribes/thankyou.html'
                     return render(request, page_template)
                 except:
-                    logger.exception('wait_for_subscription on momo thankyou api')
-                    is_subscription = True
+                    logger.exception('wait_for_auto_redeem on momo thankyou api')
 
             voucher_list = self.get_voucher_list(order_id)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
@@ -1373,7 +1376,7 @@ class MomoReturn(BasePaymentViewVN):
             customer_email = 'EMAIL'
             return render(request, page_template,
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, "is_subscription": is_subscription})
+                           'discount_code': discount_code, "is_auto_redeem": False})
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1462,15 +1465,13 @@ class MomoReturn(BasePaymentViewVN):
                 month = now.strftime("%m")
                 _membership_amount = amount
 
-                is_subscription = False
+                is_auto_redeem = False
                 if discount_code == 'SUBSCRIPT':
-                    # auto redeem
-                    is_success = self.subscription(crm_id, voucher_dict, order_id, membership)
-                    if is_success:
+                    is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_id, membership)
+                    if is_auto_redeem:
                         page_template = 'vn/subscribes/thankyou.html'
-                    else:
-                        is_subscription = True
-                else:
+
+                if not is_auto_redeem:
                     self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
                                     country, **self.bonus(price_reducing_code, membership=membership))
                     for _membership, voucher_list in voucher_dict.items():
@@ -1509,7 +1510,7 @@ class MomoReturn(BasePaymentViewVN):
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_subscription": is_subscription})
+                               'discount_code': discount_code, "is_auto_redeem": False})
             else:
                 # voucher_list = self.get_voucher_list(crm_id)
                 # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
@@ -1517,7 +1518,7 @@ class MomoReturn(BasePaymentViewVN):
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code})
+                               'discount_code': discount_code, "is_auto_redeem": False})
         else:
             logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,
@@ -1912,7 +1913,7 @@ class StripeNotify(BasePaymentView):
                     logger.info(f'Stripe {crm_id} {order_no} {voucher_dict}')
                     print(f'Stripe {crm_id} {order_no} {voucher_dict}')
 
-                    is_auto_redeemed = self.subscription(crm_id, voucher_dict, order_no, membership)
+                    is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
 
                     # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
                     # to implement something like that
@@ -1933,12 +1934,9 @@ class StripeNotify(BasePaymentView):
                                                      'currency': 'USD',
                                                      'discount_code': discount_code},
                                       campaign_info={})
-                    # remove redeemed code
-                    if is_auto_redeemed:
-                        voucher_list.pop(0)
                     if name == '':
                         name = self.get_name()
-                    self.send_email(name, email, voucher_list, discount_code, '')
+                    self.send_email(name, email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
                 logger.exception(f'StripeNotify {str(e)}')
                 pass

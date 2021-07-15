@@ -422,6 +422,25 @@ class DiscountAPIPaypal(DiscountMultiAPI):
         order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session)
         signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{data["membership"]}_{data["currency"]}')
         discount_code = data['discount_code']
+
+        if len(data['session_token']) > 0:
+            Subscription.new(crm_id=crm_id,
+                             email=data['email'],
+                             membership=data['membership'],
+                             name=data['name'],
+                             phone=data['phone'],
+                             session_token=data['session_token'],
+                             user_ip=data['user_ip'],
+                             discount_code=data['discount_code'],
+                             voucher=data['voucher'],
+                             type=data['type'],
+                             currency=data['currency'],
+                             lead_source=data['lead_source'],
+                             order_id=order_no,
+                             amount=str(amt),
+                             method='paypal'
+                             )
+
         return {
             'signature': signature,
             'order_no': order_no,
