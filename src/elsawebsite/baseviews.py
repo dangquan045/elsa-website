@@ -323,7 +323,7 @@ class BasePaymentView(BaseView, s3.Converter):
 
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
-                self.subscription(crm_id, voucher_dict, order_no, membership)
+                self.auto_redeem(crm_id, voucher_dict, order_no, membership)
             else:
                 self.send_email(customer_name, customer_email, voucher_list,
                                 discount_code, customer_country,
@@ -372,7 +372,7 @@ class BasePaymentView(BaseView, s3.Converter):
     def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                                    lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
                                    method, payment_info):
-        voucher_list = []  # for subscription we dont need voucher
+        voucher_list = ['subscription']  # for subscription we dont need voucher
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
         usd_amount = self.convert_to_usd(amount, currency)
@@ -380,7 +380,6 @@ class BasePaymentView(BaseView, s3.Converter):
             vnd_amount = amount
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
-        # import pdb; pdb.set_trace()
         discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
         _membership_amount = usd_amount
         self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
@@ -402,21 +401,21 @@ class BasePaymentView(BaseView, s3.Converter):
                           campaign_info={})
         # return {}  
 
-    def subscription(self, crm_id, voucher_dict, order_id, membership):
+    def auto_redeem(self, crm_id, voucher_dict, order_id, membership):
         try:
-            # redeem
+            data = None
             if order_id is not None:
                 data = Subscription.get(order_id=order_id)
-            else:
-                data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+                if data is None:
+                    data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
 
             if data is None:
-                email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f"Can't find subscription with [crm_id] {crm_id}, [membership] {membership}, [order_id] {order_id}")
+                email.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f"Can't find auto_redeem with [crm_id] {crm_id}, [membership] {membership}, [order_id] {order_id}")
                 # check if wrong membership
                 data = Subscription.get(crm_id=crm_id, is_success=False)
                 if data is not None:
                     # clone the exists and continue
-                    logger.warning(f'Find subscription [order_id] {order_id} [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
+                    logger.warning(f'find auto redeem [order_id] {order_id} [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
                     data = Subscription.clone(data)
                     data.membership = membership
 
@@ -443,25 +442,25 @@ class BasePaymentView(BaseView, s3.Converter):
                             data.data = json_data
                             flag = True
                         else:
-                            logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
+                            logger.info(f'auto redeem failed [{response.status_code}] {response.text}')
                             data.reason = f'text: {response.text} - status_code {response.status_code}'
                     else:
                         data.reason = 'No session_token or user_ip'
                 else:
                     data.reason = 'No voucher_code'
                 data.save()
-                logger.info(f'Apply subscription [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
+                logger.info(f'apply auto redeem [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
             return flag
         except Exception as e:
-            email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f'Error: {e}')
-            logger.exception(f'subscription [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
+            email.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
+            logger.exception(f'auto redeem [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
             return False
 
-    def wait_for_subscription(self, order_id):
+    def wait_for_auto_redeem(self, order_id):
         count = 0
         while True:
             try:
-                is_success = self.check_subscription(order_id)
+                is_success = self.check_auto_redeem_success(order_id)
             except:
                 is_success = False
             if is_success:
@@ -472,7 +471,7 @@ class BasePaymentView(BaseView, s3.Converter):
                     raise ValueError('Timeout')
                 time.sleep(1)
 
-    def check_subscription(self, order_id):
+    def check_auto_redeem_success(self, order_id):
         data = Subscription.get(order_id=order_id)
         if data is not None:
             return data.is_success
@@ -567,6 +566,7 @@ class BasePaymentView(BaseView, s3.Converter):
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
+
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
                  **kwargs, **self.conditions(), **self.raffle(to_email)}
 
