@@ -55,7 +55,7 @@
 
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
 	<link  href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&amp;subset=vietnamese" rel="stylesheet">
-
+	
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
 	<!-- Owl Stylesheets -->
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
@@ -63,7 +63,8 @@
 	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.5" rel="stylesheet">
 	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
-
+	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
 	{% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
 
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
@@ -93,6 +94,124 @@
 			/* in myscript.js (lin 50) it scroll 310px */
 		}
 	</style>
+	 <style>
+		.mx-auto{
+			margin-right: auto;
+			margin-left: auto;
+		}
+		
+        .free-membership {
+            color: #5376ce !important;
+            text-transform: uppercase !important;
+        }
+
+        .hide {
+            display: None !important;
+        }
+
+        #card-error {
+            text-align: left;
+            line-height: 17px;
+            width: 100%;
+            margin-top: .25rem;
+            font-size: 80%;
+            color: #dc3545;
+        }
+
+        .card-element {
+            border-radius: 4px 4px 0 0;
+            padding: 12px;
+            display: flex;
+            border: 1px solid #d1d8e0;
+            height: 44px;
+            width: 100%;
+            background: white;
+        }
+
+        .card-month {
+            border: none;
+            margin: -8px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-year {
+            border: none;
+            margin: -44px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-number {
+            border: none;
+            margin: -8px 0px 0px -15px;
+            float: left;
+        }
+
+        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+            box-shadow: none;
+        }
+
+        .card-cvc {
+            border: none;
+            margin: -8px -10px 0px 0px;
+            float: right;
+        }
+
+        #payment-request-button {
+            margin-bottom: 32px;
+        }
+
+        /* Buttons and links */
+        #stripe-form button {
+            background: #31dfff;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            border-radius: 0 0 4px 4px;
+            border: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s ease;
+            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+            width: 100%;
+        }
+
+        #stripe-form button:hover {
+            filter: contrast(115%);
+        }
+
+        #stripe-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #js-elsa-upgrade .active {
+            border: 3px solid #00c0fe;
+            background-color: #f1fbff;
+        }
+
+        .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        #js-elsa-upgrade .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        #js-elsa-upgrade .alert {
+            position: relative;
+            padding: .75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+        }
+    </style>
 </head>
 <body>
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
@@ -244,7 +363,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="selectPackage('select-plan ')" type="button" class="mobile-button red select-plan " style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -279,7 +398,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectPackage('two_years_credit')" type="button" class="mobile-button green select-plan " style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -314,7 +433,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectPackage('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -332,7 +451,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectPackage('six_months_credit')" type="button" class="mobile-button green select-plan " style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -350,7 +469,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectPackage('three_months_credit')" type="button" class="mobile-button green select-plan " style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -368,14 +487,14 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectPackage('one_month_credit')" type="button" class="mobile-button green select-plan " style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
 									</div>
 								{% endif %}
 									<!-- desktop discount bubble-->
-									<div class="row desktop" style="position: relative; z-index: 9999;">
+									<div class="row desktop" style="position: relative; z-index: 99;">
 									{% if "lifetime_membership" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
 											{% if prices.discount_percent.lifetime_membership %}
@@ -456,7 +575,7 @@
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													<button onclick="selectPackage('{{member}}')" type="button" class="select-package select-plan "
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
 													{% if member == "lifetime_membership" %}
 														{% trans "BUY ELSA PRO LIFETIME" %}
@@ -913,6 +1032,17 @@
 			</div>
 		</div>
 	</section>
+	<!-- Modal Login-->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/login_api_form.html" %}
+	{% endif %}
+
+	<!-- Modal -->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/upgrade_payment_form.html" %}
+	{% endif %}
+
+
 	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
 	{% if lead_source != 'AFF' %}
 		{% include "vn/payment/section/FAQ_section.html" %}
@@ -1144,5 +1274,23 @@
 {% if web_tracking_lead_source == 'INFACCESSTRADE' %}
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script>
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+</script>
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
+<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
 </body>
 </html>

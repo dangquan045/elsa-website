@@ -89,6 +89,7 @@ class BaseLandingView(BaseView):
         lead_source = self.get_lead_source(request)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         memberships = self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
+        print (self._get_template(request))
         return render(request, self._get_template(request), {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------

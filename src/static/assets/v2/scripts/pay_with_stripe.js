@@ -99,7 +99,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
     ).done(function () {
         stopLoadingL();
     }).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 };
 
@@ -125,7 +125,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             callback_create_stripe_order(data, membership_)
         }
     }).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 };
 
@@ -151,15 +151,30 @@ function getProducts(membership) {
 
         }
     ).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 }
 
 function convertMembershipToPackage(membership) {
-    if (membership == 'one_year_credit') {
+    if (membership == 'lifetime_membership') {
+        return 'lifetime_membership'
+    } else if (membership == 'one_year_credit') {
         return 'one_year_membership'
-    } else {
-        return '';
+    }
+    else if (membership == 'six_months_credit') {
+        return 'six_months_membership'
+    }
+    else if (membership == 'three_months_credit') {
+        return 'three_months_membership'
+    }
+    else if (membership == 'one_month_credit') {
+        return 'one_month_membership'
+    }
+    else if (membership == 'two_years_credit') {
+        return 'one_year_membership'
+    }
+    else {
+        return membership;
     }
 }
 
@@ -187,10 +202,14 @@ function getPayments() {
 
         },
     }).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 }
-
+function showUpgradeErrorModal(){
+    $('#js-elsa-upgrade-error').modal('show');
+    $('#js-elsa-upgrade').modal('hide');
+    stopLoadingL();
+}
 async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     try {
         await getPayments();
@@ -198,7 +217,6 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
     } catch (error) {
         //$('#js-elsa-upgrade-error').modal('show');
     }
-   
 }
 
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
@@ -230,7 +248,7 @@ var checkStripe = function () {
     } catch (error) {
         _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
     }
-
+ 
     loadingL();
     if (_package === 'lifetime_membership') {
         onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)

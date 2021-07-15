@@ -223,13 +223,16 @@
     <div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
          aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content" style="background: #ff3737;">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <div class="modal-content" >
+                <div class="modal-header  bg-danger text-white">
+                  <h5 class="modal-title">{% trans 'Error' %}</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <i class="elsa-icon icon-close"></i>
-                    </button>
+                   </button>
+                </div>
+                <div class="modal-body">
                     <div class="elsa-upgrade-container">
-                        <p class="elsa-upgrade-error">{% trans 'Error!' %}</p>
+                        <p >{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
                     </div>
                 </div>
             </div>

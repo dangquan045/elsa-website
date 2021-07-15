@@ -97,3 +97,7 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
     return email
 }
 
+
+$("document").ready(function () {
+    $(".select-plan").on("click", showLoginModal);
+});
