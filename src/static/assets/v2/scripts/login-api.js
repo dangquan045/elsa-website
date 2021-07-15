@@ -105,34 +105,6 @@ function isLowerCase(str) {
     return str == str.toLowerCase() && str != str.toUpperCase();
 }
 
-jQuery.validator.addMethod("special_password", function (value, element) {
-    return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/i.test(value);
-}, "The password must contain at least eight characters, at least one number and both lower and uppercase letters");
-
-jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
-    if (this.optional(element)) {
-        return this.optional(element);
-    }
-    var parts = [];
-    var length = param.length;
-    var target = $(param.target).val();
-    for (var startPos = 0; startPos <= target.length - length; startPos++) {
-        parts.push(target.substr(startPos, length));
-    }
-    var checked = true;
-    if (target.split("@").length > 0) {
-        if (value.includes(target.split("@")[0])) {
-            checked = false;
-        }
-    }
-    for (var i = 0; i < parts.length && checked; i++) {
-        if (value.includes(parts[i])) {
-            checked = false;
-        }
-    }
-    return checked;
-}, "The password can not contain any part of you provided email address.");
-
 var saveSessionInfo = function (sessionToken, userId, email) {
     window.session_token = sessionToken
     var object = { value: sessionToken, profile: { email: email, userId: userId }, timestamp: new Date().getTime() }
@@ -212,6 +184,36 @@ var showLoginMessageModal = function (type, message) {
 
 }
 
+jQuery.validator.addMethod("special_password", function (value, element) {
+    return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/i.test(value);
+}, "The password must contain at least eight characters, at least one number and both lower and uppercase letters");
+
+jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
+    if (this.optional(element)) {
+        return this.optional(element);
+    }
+    var parts = [];
+    var length = param.length;
+    var target = $(param.target).val();
+    for (var startPos = 0; startPos <= target.length - length; startPos++) {
+        parts.push(target.substr(startPos, length));
+    }
+    var checked = true;
+    if (target.split("@").length > 0) {
+        if (value.includes(target.split("@")[0])) {
+            checked = false;
+        }
+    }
+    for (var i = 0; i < parts.length && checked; i++) {
+        if (value.includes(parts[i])) {
+            checked = false;
+        }
+    }
+    return checked;
+}, "The password can not contain any part of you provided email address.");
+
+
+
 $("document").ready(function () {
     $("#signup-form").validate({
         rules: {
@@ -239,6 +241,24 @@ $("document").ready(function () {
             },
             confirm_password: {
                 equalTo: "#signup_password"
+            }
+        },
+        messages: {
+            username: {
+                required: required_validate_msg
+            },
+            password: {
+                required: required_validate_msg,
+                minlength: min_length_validate_msg,
+                special_password: special_password_validate_msg,
+                notContainEmailPart: notContainEmailPart_validate_msg
+            },
+            email: {
+                required: required_validate_msg,
+                email: email_validate_msg
+            },
+            confirm_password: {
+                equalTo: equalTo_validate_msg
             }
         },
         errorElement: "em",
@@ -272,6 +292,16 @@ $("document").ready(function () {
                 email: true
             },
         },
+        messages: {
+            password: {
+                required: required_validate_msg,
+                minlength: min_length_validate_msg,
+            },
+            email: {
+                required: required_validate_msg,
+                email: email_validate_msg
+            }
+        },
         errorElement: "em",
         errorPlacement: function (error, element) {
             error.addClass("invalid-tooltip");
@@ -288,7 +318,6 @@ $("document").ready(function () {
             $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
         }
     });
-
 
     $('#signup-btn').click(function (event) {
         event.preventDefault();
