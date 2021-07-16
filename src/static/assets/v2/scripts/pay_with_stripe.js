@@ -215,6 +215,7 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
         await onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } catch (error) {
         //$('#js-elsa-upgrade-error').modal('show');
+        console.log(error)
     }
 }
 
@@ -226,6 +227,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } catch (error) {
         //$('#js-elsa-upgrade-error').modal('show');
+        console.log(error)
     }
     stopLoadingL();
 }
@@ -245,9 +247,11 @@ var checkStripe = function () {
     try {
         _web_tracking_lead_source = WEB_TRACKING_LEAD_SOURCE;
     } catch (error) {
-        _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
+        if (!(typeof payment === 'undefined' || payment === null))
+        {
+            _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
+        }
     }
- 
     loadingL();
     if (_package === 'lifetime_membership') {
         onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
