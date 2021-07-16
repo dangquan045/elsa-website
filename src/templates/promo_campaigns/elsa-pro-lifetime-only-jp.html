@@ -330,7 +330,7 @@
                                         </font></font></div>
                                         {%endif%}
                                         <div class="cta">
-                                                <a href="javascript:;" data-type="lifetime_membership" class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                                                <a href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')" class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                     {{prices.discount_percent.lifetime_membership}}％オフで生涯会員になる！
                                                 </font></font></a>
                                         </div>
@@ -626,8 +626,6 @@
     </script>
     
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
-    <script src="{% static 'assets/v2/scripts/paypal_smart_button.js' %}"></script>
-    <script src="{% static 'assets/v2/scripts/main_copy.js' %}?v=0.0.4"></script>
     <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script>
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>

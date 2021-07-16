@@ -20,6 +20,11 @@ from django.http import (
 from ratelimit.decorators import ratelimit
 from elsawebsite.utils.notification import backend_notification
 from django.utils.translation import ugettext
+import hashlib
+import hmac
+import time
+from urllib.parse import urlparse
+from requests import Request, Session
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -112,6 +117,30 @@ class LoginView(View):
                 error = 'Invalid email/password'
             return HttpResponse(json.dumps({'msg': error}), content_type='application/json', status=400)
 
+    @staticmethod
+    def _get_elsa_user_by_id(external_id):
+        s = Session()
+        payload = {"id": [external_id], "ts": int(time.time())}
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            url = settings.settings.STAGING_URL + '/i/api/2/customers'
+        else:
+            url = settings.settings.PRODUCTION_URL + '/i/api/2/customers'
+        raw = Request(method="GET", url=url, params=payload)
+        cooked = s.prepare_request(raw)
+        url_parts = urlparse(cooked.url)
+        data = url_parts.query
+        cooked.headers["ELSA_SIGNATURE"] = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                            data.encode("UTF-8"), hashlib.sha256).hexdigest()
+        cooked.headers["ELSA_ACCESS"] = settings.VOUCHER_ELSA_ACCESS
+        
+        rsp = s.send(cooked)
+        rsp.raise_for_status()
+        # Extract the user info.
+        customers = rsp.json().get("customers")
+        import pdb; pdb.set_trace()
+        if not customers:
+            return None
+        return customers[0]
 
 class SignUp(LoginView):
 
@@ -190,3 +219,4 @@ class SignUp(LoginView):
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
             return HttpResponse(json.dumps(
                 {'msg': _error}), content_type='application/json', status=400)
+
