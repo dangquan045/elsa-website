@@ -1,18 +1,39 @@
+function selectOriginPackage(package) {
+    if (package === 'lifetime_membership') {
+        selectPackage('life_time');
+    }
+    else if (package === 'two_years_credit') {
+        selectPackage('two_years')
+    }
+    else if (package === 'one_year_credit') {
+        selectPackage('one_year')
+    }
+    else if (package === 'six_months_credit') {
+        selectPackage('six_months')
+    } else if (package === 'three_months_credit') {
+        selectPackage('three_months')
+    }
+    else if (package === 'one_month_credit') {
+        selectPackage('one_month')
+    }
+}
+
+
 function selectPackage(package) {
     var membership = package;
-    if (package === 'one_year') {
-        membership = 'one_year_credit';
-        $("#elsa-paypal-option-btn").hide();
-        $("#elsa-stripe-option-btn").css("max-width", "100%");
-        $("#one-year-credit-summary").show();
-        $("#lifetime-membership-summary").hide();
-    } else if (package === 'life_time') {
+  
+    if (package === 'life_time') {
         membership = 'lifetime_membership';
         $("#elsa-paypal-option-btn").show();
         $("#elsa-stripe-option-btn").css("max-width", "");
-        $("#one-year-credit-summary").hide();
-        $("#lifetime-membership-summary").show();
+    } else {
+        membership = 'one_year_credit';
+        $("#elsa-paypal-option-btn").hide();
+        $("#elsa-stripe-option-btn").css("max-width", "100%");
     }
+
+    $(".plan-summary").hide();
+    $(`#${package}_summary`).show();
     var e = $(this).data("type");
 
     $('#paypal-form input[name="item_name"]').val(membership);
@@ -24,6 +45,7 @@ function selectPackage(package) {
 }
 
 var showModal = function () {
+    console.log('showModal')
     $("#js-elsa-signup").modal('hide');
     var e = $(this).data("type");
     if (!e) {
@@ -46,6 +68,7 @@ var showModal = function () {
 };
 
 var showLoginModal = function () {
+    console.log('showLoginModal')
     var session_token = getSessionToken();
     if (!session_token) {
         $("#js-elsa-signup").modal("show");
