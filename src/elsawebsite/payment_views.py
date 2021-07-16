@@ -1913,8 +1913,10 @@ class StripeNotify(BasePaymentView):
                 if payment_info:
                     membership, phone, email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
-                    discount_percent = self.get_discount_percent(discount_code, currency, float(amount), str(membership))
-                    voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
+                    amount = float(amount)
+                    discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
+                    usd_amount = self.convert_to_usd(amount, currency)
+                    voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
 
@@ -1930,21 +1932,23 @@ class StripeNotify(BasePaymentView):
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, email, discount_code,
-                                              membership, amount, formatted_date=formatted_date, device=device)
+                                              membership, usd_amount, formatted_date=formatted_date, device=device)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, email, discount_code,
-                                        membership, amount, formatted_date=formatted_date, device=device)
+                                        membership, usd_amount, formatted_date=formatted_date, device=device)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': email},
                                       payment_info={'data': payment_info},
-                                      discount_info={'voucher': voucher_list, 'membership': membership, 'amount': amount,
-                                                     'currency': 'USD',
-                                                     'discount_code': discount_code},
+                                      discount_info={'voucher': voucher_list, 'membership': membership,
+                                                     'amount': usd_amount, 'currency': 'USD',
+                                                     'payment_amount': amount, 'payment_currency': currency,
+                                                     'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                                       campaign_info={})
                     if name == '':
                         name = self.get_name('')
                     self.send_email(name, email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
                 email.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
+                print(str(e))
                 logger.exception(f'StripeNotify {str(e)}')
                 pass
 
