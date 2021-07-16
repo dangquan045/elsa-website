@@ -94,6 +94,8 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
                 Object.assign(stripe_data, { [_package]: json });
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
+            } else {
+                showUpgradeErrorModal();
             }
         }
     ).done(function () {
