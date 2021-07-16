@@ -2,6 +2,110 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
+<style>
+    #card-error {
+            text-align: left;
+            line-height: 17px;
+            width: 100%;
+            margin-top: .25rem;
+            font-size: 80%;
+            color: #dc3545;
+        }
+
+        .card-element {
+            border-radius: 4px 4px 0 0;
+            padding: 12px;
+            display: flex;
+            border: 1px solid #d1d8e0;
+            height: 44px;
+            width: 100%;
+            background: white;
+        }
+
+        .card-month {
+            border: none;
+            margin: -8px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-year {
+            border: none;
+            margin: -44px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-number {
+            border: none;
+            margin: -8px 0px 0px -15px;
+            float: left;
+        }
+
+        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+            box-shadow: none;
+        }
+
+        .card-cvc {
+            border: none;
+            margin: -8px -10px 0px 0px;
+            float: right;
+        }
+
+        #payment-request-button {
+            margin-bottom: 32px;
+        }
+
+        /* Buttons and links */
+        #stripe-form button {
+            background: #31dfff;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            border-radius: 0 0 4px 4px;
+            border: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s ease;
+            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+            width: 100%;
+        }
+
+        #stripe-form button:hover {
+            filter: contrast(115%);
+        }
+
+        #stripe-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .active {
+            border: 3px solid #00c0fe;
+            background-color: #f1fbff;
+        }
+
+        .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .alert {
+            position: relative;
+            padding: .75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+        }
+</style>
   <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
          aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
