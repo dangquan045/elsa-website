@@ -45,7 +45,6 @@ function selectPackage(package) {
 }
 
 var showModal = function () {
-    console.log('showModal')
     $("#js-elsa-signup").modal('hide');
     var e = $(this).data("type");
     if (!e) {
@@ -68,7 +67,6 @@ var showModal = function () {
 };
 
 var showLoginModal = function () {
-    console.log('showLoginModal')
     var session_token = getSessionToken();
     if (!session_token) {
         $("#js-elsa-signup").modal("show");

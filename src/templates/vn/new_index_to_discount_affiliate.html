@@ -61,9 +61,10 @@
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.5" rel="stylesheet">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
 	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+	
 	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
 	{% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
@@ -96,6 +97,79 @@
 		}
 	</style>
 	  <style>
+	  .buttongreen {
+    background: #0dab39;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 300;
+    text-transform: uppercase
+}
+
+.buttongreen:hover {
+    background: #fff;
+    color: #0dab39;
+    border: 1px solid #0dab39
+}
+
+.buttonred {
+    background: #d70404;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 400;
+    text-transform: uppercase
+}
+
+.buttonred:hover {
+    background: #fff;
+    color: #d70404;
+    border: 1px solid #d70404
+}
+
+@media (max-width:1025px) {
+.buttongreen {
+    background: #0dab39;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 300;
+    text-transform: uppercase
+}
+
+.buttongreen:hover {
+    background: #fff;
+    color: #0dab39;
+    border: 1px solid #0dab39
+}
+
+.buttonred {
+    background: #d70404;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 400;
+    text-transform: uppercase
+}
+
+.buttonred:hover {
+    background: #fff;
+    color: #d70404;
+    border: 1px solid #d70404
+}
+}
 		.mr-2 {
 			margin-right: .5rem !important;
 		}
@@ -585,7 +659,7 @@
 
         .card-year {
             border: none;
-            margin: -44px -24px 0px -15px;
+            margin: -42px -24px 0px -15px !important;
             float: right;
         }
 
@@ -1715,12 +1789,6 @@
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-	<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.5"></script>
-	<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.5"></script>
-	<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-	<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.5"></script>
-	<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
 	{% include "vn/payment/section/modal_paypal.html" %}
 	<script type="text/javascript">
 		 var today = moment();

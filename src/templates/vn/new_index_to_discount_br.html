@@ -56,20 +56,23 @@
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
 	<link  href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&amp;subset=vietnamese" rel="stylesheet">
 
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
 	<!-- Owl Stylesheets -->
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.5" rel="stylesheet">
 	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
-
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
 	{% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
 
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
 
     {% include "vn/ad_channel_tracking/linkedin.html" %}
 	<style>
+		
 		
 		@media (min-width: 1026px){
 			.package_box {
@@ -78,20 +81,723 @@
 				align-items: flex-end;
 				justify-content: center
 			}
-			#banner-br {
-				background: url(https://elsaspeak.com/wp-content/themes/elsatheme/images/br/ELSAHands_LP.png) no-repeat;
-				background-size: contain;
-				height: auto;
-				background-position: right;
-			}
 		}
-		.buttonred {
-			min-width: 250px;
+		.logo {
+			max-width: 42%;
+			/* margin-top: 10%; */
+			margin-top: 20px;
+			margin-right: 5%;
 		}
-		{% if extra_info and extra_info.custom_style %}
-            {{ extra_info.custom_style }}
-        {% endif %}
+		#dangki{
+			padding-top: 0px !important;
+		}
+		#banner {
+			margin-bottom: 310px; 
+			/* in myscript.js (lin 50) it scroll 310px */
+		}
 	</style>
+	  <style>
+	  .buttongreen {
+    background: #0dab39;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 300;
+    text-transform: uppercase
+}
+
+.buttongreen:hover {
+    background: #fff;
+    color: #0dab39;
+    border: 1px solid #0dab39
+}
+
+.buttonred {
+    background: #d70404;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 400;
+    text-transform: uppercase
+}
+
+.buttonred:hover {
+    background: #fff;
+    color: #d70404;
+    border: 1px solid #d70404
+}
+
+@media (max-width:1025px) {
+.buttongreen {
+    background: #0dab39;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 300;
+    text-transform: uppercase
+}
+
+.buttongreen:hover {
+    background: #fff;
+    color: #0dab39;
+    border: 1px solid #0dab39
+}
+
+.buttonred {
+    background: #d70404;
+    color: #fff;
+    border-radius: 6px;
+    height: 80px;
+    width: 280px;
+    font-size: 24px;
+    line-height: 2.8;
+    font-weight: 400;
+    text-transform: uppercase
+}
+
+.buttonred:hover {
+    background: #fff;
+    color: #d70404;
+    border: 1px solid #d70404
+}
+}
+		.mr-2 {
+			margin-right: .5rem !important;
+		}
+	  .my-2{
+		  margin-bottom: .5rem !important;
+		  margin-top: .5rem !important
+	  }
+
+	#js-elsa-upgrade .card{
+		display: flex;
+
+	}
+.valid-tooltip {
+  position: absolute;
+  top: 100%;
+  z-index: 5;
+  display: none;
+  max-width: 100%;
+  padding: .5rem;
+  margin-top: .1rem;
+  font-size: .875rem;
+  line-height: 1;
+  color: #fff;
+  background-color: rgba(40, 167, 69, .8);
+  -webkit-border-radius: .2rem;
+  -moz-border-radius: .2rem;
+  border-radius: .2rem
+}
+
+.custom-select.is-valid,
+.form-control.is-valid,
+.was-validated .custom-select:valid,
+.was-validated .form-control:valid {
+  border-color: #28a745
+}
+
+.custom-select.is-valid:focus,
+.form-control.is-valid:focus,
+.was-validated .custom-select:valid:focus,
+.was-validated .form-control:valid:focus {
+  border-color: #28a745;
+  -webkit-box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25);
+  -moz-box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25);
+  box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25)
+}
+
+.custom-select.is-valid~.valid-feedback,
+.custom-select.is-valid~.valid-tooltip,
+.form-control-file.is-valid~.valid-feedback,
+.form-control-file.is-valid~.valid-tooltip,
+.form-control.is-valid~.valid-feedback,
+.form-control.is-valid~.valid-tooltip,
+.was-validated .custom-select:valid~.valid-feedback,
+.was-validated .custom-select:valid~.valid-tooltip,
+.was-validated .form-control-file:valid~.valid-feedback,
+.was-validated .form-control-file:valid~.valid-tooltip,
+.was-validated .form-control:valid~.valid-feedback,
+.was-validated .form-control:valid~.valid-tooltip {
+  display: block
+}
+
+.form-check-input.is-valid~.form-check-label,
+.was-validated .form-check-input:valid~.form-check-label {
+  color: #28a745
+}
+
+.form-check-input.is-valid~.valid-feedback,
+.form-check-input.is-valid~.valid-tooltip,
+.was-validated .form-check-input:valid~.valid-feedback,
+.was-validated .form-check-input:valid~.valid-tooltip {
+  display: block
+}
+
+.custom-control-input.is-valid~.custom-control-label,
+.was-validated .custom-control-input:valid~.custom-control-label {
+  color: #28a745
+}
+
+.custom-control-input.is-valid~.custom-control-label:before,
+.was-validated .custom-control-input:valid~.custom-control-label:before {
+  background-color: #71dd8a
+}
+
+.custom-control-input.is-valid~.valid-feedback,
+.custom-control-input.is-valid~.valid-tooltip,
+.was-validated .custom-control-input:valid~.valid-feedback,
+.was-validated .custom-control-input:valid~.valid-tooltip {
+  display: block
+}
+
+.custom-control-input.is-valid:checked~.custom-control-label:before,
+.was-validated .custom-control-input:valid:checked~.custom-control-label:before {
+  background-color: #34ce57
+}
+
+.custom-control-input.is-valid:focus~.custom-control-label:before,
+.was-validated .custom-control-input:valid:focus~.custom-control-label:before {
+  -webkit-box-shadow: 0 0 0 1px #fff, 0 0 0 .2rem rgba(40, 167, 69, .25);
+  -moz-box-shadow: 0 0 0 1px #fff, 0 0 0 .2rem rgba(40, 167, 69, .25);
+  box-shadow: 0 0 0 1px #fff, 0 0 0 .2rem rgba(40, 167, 69, .25)
+}
+
+.custom-file-input.is-valid~.custom-file-label,
+.was-validated .custom-file-input:valid~.custom-file-label {
+  border-color: #28a745
+}
+
+.custom-file-input.is-valid~.custom-file-label:before,
+.was-validated .custom-file-input:valid~.custom-file-label:before {
+  border-color: inherit
+}
+
+.custom-file-input.is-valid~.valid-feedback,
+.custom-file-input.is-valid~.valid-tooltip,
+.was-validated .custom-file-input:valid~.valid-feedback,
+.was-validated .custom-file-input:valid~.valid-tooltip {
+  display: block
+}
+
+.custom-file-input.is-valid:focus~.custom-file-label,
+.was-validated .custom-file-input:valid:focus~.custom-file-label {
+  -webkit-box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25);
+  -moz-box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25);
+  box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25)
+}
+
+.invalid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: .25rem;
+  font-size: 80%;
+  color: #dc3545
+}
+
+.invalid-tooltip {
+  position: absolute;
+  top: 100%;
+  z-index: 5;
+  display: none;
+  max-width: 100%;
+  padding: .5rem;
+  margin-top: .1rem;
+  font-size: .875rem;
+  line-height: 1;
+  color: #fff;
+  background-color: rgba(220, 53, 69, .8);
+  -webkit-border-radius: .2rem;
+  -moz-border-radius: .2rem;
+  border-radius: .2rem
+}
+
+.custom-select.is-invalid,
+.form-control.is-invalid,
+.was-validated .custom-select:invalid,
+.was-validated .form-control:invalid {
+  border-color: #dc3545
+}
+
+.custom-select.is-invalid:focus,
+.form-control.is-invalid:focus,
+.was-validated .custom-select:invalid:focus,
+.was-validated .form-control:invalid:focus {
+  border-color: #dc3545;
+  -webkit-box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25);
+  -moz-box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25);
+  box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25)
+}
+
+.custom-select.is-invalid~.invalid-feedback,
+.custom-select.is-invalid~.invalid-tooltip,
+.form-control-file.is-invalid~.invalid-feedback,
+.form-control-file.is-invalid~.invalid-tooltip,
+.form-control.is-invalid~.invalid-feedback,
+.form-control.is-invalid~.invalid-tooltip,
+.was-validated .custom-select:invalid~.invalid-feedback,
+.was-validated .custom-select:invalid~.invalid-tooltip,
+.was-validated .form-control-file:invalid~.invalid-feedback,
+.was-validated .form-control-file:invalid~.invalid-tooltip,
+.was-validated .form-control:invalid~.invalid-feedback,
+.was-validated .form-control:invalid~.invalid-tooltip {
+  display: block
+}
+
+.form-check-input.is-invalid~.form-check-label,
+.was-validated .form-check-input:invalid~.form-check-label {
+  color: #dc3545
+}
+
+.form-check-input.is-invalid~.invalid-feedback,
+.form-check-input.is-invalid~.invalid-tooltip,
+.was-validated .form-check-input:invalid~.invalid-feedback,
+.was-validated .form-check-input:invalid~.invalid-tooltip {
+  display: block
+}
+
+.custom-control-input.is-invalid~.custom-control-label,
+.was-validated .custom-control-input:invalid~.custom-control-label {
+  color: #dc3545
+}
+
+.custom-control-input.is-invalid~.custom-control-label:before,
+.was-validated .custom-control-input:invalid~.custom-control-label:before {
+  background-color: #efa2a9
+}
+
+.custom-control-input.is-invalid~.invalid-feedback,
+.custom-control-input.is-invalid~.invalid-tooltip,
+.was-validated .custom-control-input:invalid~.invalid-feedback,
+.was-validated .custom-control-input:invalid~.invalid-tooltip {
+  display: block
+}
+
+.custom-control-input.is-invalid:checked~.custom-control-label:before,
+.was-validated .custom-control-input:invalid:checked~.custom-control-label:before {
+  background-color: #e4606d
+}
+
+.custom-control-input.is-invalid:focus~.custom-control-label:before,
+.was-validated .custom-control-input:invalid:focus~.custom-control-label:before {
+  -webkit-box-shadow: 0 0 0 1px #fff, 0 0 0 .2rem rgba(220, 53, 69, .25);
+  -moz-box-shadow: 0 0 0 1px #fff, 0 0 0 .2rem rgba(220, 53, 69, .25);
+  box-shadow: 0 0 0 1px #fff, 0 0 0 .2rem rgba(220, 53, 69, .25)
+}
+
+.custom-file-input.is-invalid~.custom-file-label,
+.was-validated .custom-file-input:invalid~.custom-file-label {
+  border-color: #dc3545
+}
+
+.custom-file-input.is-invalid~.custom-file-label:before,
+.was-validated .custom-file-input:invalid~.custom-file-label:before {
+  border-color: inherit
+}
+
+.custom-file-input.is-invalid~.invalid-feedback,
+.custom-file-input.is-invalid~.invalid-tooltip,
+.was-validated .custom-file-input:invalid~.invalid-feedback,
+.was-validated .custom-file-input:invalid~.invalid-tooltip {
+  display: block
+}
+
+.custom-file-input.is-invalid:focus~.custom-file-label,
+.was-validated .custom-file-input:invalid:focus~.custom-file-label {
+  -webkit-box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25);
+  -moz-box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25);
+  box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25)
+}
+
+.btn.active.focus, .btn.active:focus, .btn.focus, .btn:active.focus, .btn:active:focus, .btn:focus
+{
+	outline: none;
+}
+
+
+
+		.input-group {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: stretch;
+  -webkit-align-items: stretch;
+  -moz-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  width: 100%
+}
+
+.input-group>.custom-file,
+.input-group>.custom-select,
+.input-group>.form-control {
+  position: relative;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  -moz-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 1%;
+  margin-bottom: 0
+}
+
+.input-group>.custom-file+.custom-file,
+.input-group>.custom-file+.custom-select,
+.input-group>.custom-file+.form-control,
+.input-group>.custom-select+.custom-file,
+.input-group>.custom-select+.custom-select,
+.input-group>.custom-select+.form-control,
+.input-group>.form-control+.custom-file,
+.input-group>.form-control+.custom-select,
+.input-group>.form-control+.form-control {
+  margin-left: -1px
+}
+
+.input-group>.custom-file .custom-file-input:focus~.custom-file-label,
+.input-group>.custom-select:focus,
+.input-group>.form-control:focus {
+  z-index: 3
+}
+
+.input-group>.custom-select:not(:last-child),
+.input-group>.form-control:not(:last-child) {
+  -webkit-border-top-right-radius: 0;
+  -moz-border-radius-topright: 0;
+  border-top-right-radius: 0;
+  -webkit-border-bottom-right-radius: 0;
+  -moz-border-radius-bottomright: 0;
+  border-bottom-right-radius: 0
+}
+
+.input-group>.custom-select:not(:first-child),
+.input-group>.form-control:not(:first-child) {
+  -webkit-border-top-left-radius: 0;
+  -moz-border-radius-topleft: 0;
+  border-top-left-radius: 0;
+  -webkit-border-bottom-left-radius: 0;
+  -moz-border-radius-bottomleft: 0;
+  border-bottom-left-radius: 0
+}
+
+.input-group>.custom-file {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  align-items: center
+}
+
+.input-group>.custom-file:not(:last-child) .custom-file-label,
+.input-group>.custom-file:not(:last-child) .custom-file-label:after {
+  -webkit-border-top-right-radius: 0;
+  -moz-border-radius-topright: 0;
+  border-top-right-radius: 0;
+  -webkit-border-bottom-right-radius: 0;
+  -moz-border-radius-bottomright: 0;
+  border-bottom-right-radius: 0
+}
+
+.input-group>.custom-file:not(:first-child) .custom-file-label {
+  -webkit-border-top-left-radius: 0;
+  -moz-border-radius-topleft: 0;
+  border-top-left-radius: 0;
+  -webkit-border-bottom-left-radius: 0;
+  -moz-border-radius-bottomleft: 0;
+  border-bottom-left-radius: 0
+}
+
+.input-group-append,
+.input-group-prepend {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex
+}
+
+.input-group-append .btn,
+.input-group-prepend .btn {
+  position: relative;
+  z-index: 2
+}
+
+.input-group-append .btn+.btn,
+.input-group-append .btn+.input-group-text,
+.input-group-append .input-group-text+.btn,
+.input-group-append .input-group-text+.input-group-text,
+.input-group-prepend .btn+.btn,
+.input-group-prepend .btn+.input-group-text,
+.input-group-prepend .input-group-text+.btn,
+.input-group-prepend .input-group-text+.input-group-text {
+  margin-left: -1px
+}
+
+.input-group-prepend {
+  margin-right: -1px
+}
+
+.input-group-append {
+  margin-left: -1px
+}
+
+.input-group-text {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding: .375rem .75rem;
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #495057;
+  text-align: center;
+  white-space: nowrap;
+  background-color: #e9ecef;
+  border: 1px solid #ced4da;
+  -webkit-border-radius: .25rem;
+  -moz-border-radius: .25rem;
+  border-radius: .25rem
+}
+
+.input-group-text input[type=checkbox],
+.input-group-text input[type=radio] {
+  margin-top: 0
+}
+
+.input-group>.input-group-append:last-child>.btn:not(:last-child):not(.dropdown-toggle),
+.input-group>.input-group-append:last-child>.input-group-text:not(:last-child),
+.input-group>.input-group-append:not(:last-child)>.btn,
+.input-group>.input-group-append:not(:last-child)>.input-group-text,
+.input-group>.input-group-prepend>.btn,
+.input-group>.input-group-prepend>.input-group-text {
+  -webkit-border-top-right-radius: 0;
+  -moz-border-radius-topright: 0;
+  border-top-right-radius: 0;
+  -webkit-border-bottom-right-radius: 0;
+  -moz-border-radius-bottomright: 0;
+  border-bottom-right-radius: 0
+}
+
+.input-group>.input-group-append>.btn,
+.input-group>.input-group-append>.input-group-text,
+.input-group>.input-group-prepend:first-child>.btn:not(:first-child),
+.input-group>.input-group-prepend:first-child>.input-group-text:not(:first-child),
+.input-group>.input-group-prepend:not(:first-child)>.btn,
+.input-group>.input-group-prepend:not(:first-child)>.input-group-text {
+  -webkit-border-top-left-radius: 0;
+  -moz-border-radius-topleft: 0;
+  border-top-left-radius: 0;
+  -webkit-border-bottom-left-radius: 0;
+  -moz-border-radius-bottomleft: 0;
+  border-bottom-left-radius: 0
+}
+	  .mx-auto{
+		  margin-right:auto;
+		  margin-left:auto;
+	  }
+
+        #js-elsa-upgrade .free-membership {
+            color: #5376ce !important;
+            text-transform: uppercase !important;
+        }
+
+        .hide {
+            display: None !important;
+        }
+
+        #card-error {
+            text-align: left;
+            line-height: 17px;
+            width: 100%;
+            margin-top: .25rem;
+            font-size: 80%;
+            color: #dc3545;
+        }
+
+        #js-elsa-upgrade .card-element {
+            border-radius: 4px 4px 0 0;
+            padding: 12px;
+            display: flex;
+            border: 1px solid #d1d8e0;
+            height: 44px;
+            width: 100%;
+            background: white;
+        }
+
+        .card-month {
+            border: none;
+            margin: -8px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-year {
+            border: none;
+            margin: -42px -24px 0px -15px !important;
+            float: right;
+        }
+
+        .card-number {
+            border: none;
+            margin: -8px 0px 0px -15px;
+            float: left;
+        }
+
+        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+            box-shadow: none;
+        }
+
+        .card-cvc {
+            border: none;
+            margin: -8px -10px 0px 0px;
+            float: right;
+        }
+
+        #payment-request-button {
+            margin-bottom: 32px;
+        }
+
+        /* Buttons and links */
+        #stripe-form button {
+            background: #31dfff;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            border-radius: 0 0 4px 4px;
+            border: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s ease;
+            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+            width: 100%;
+        }
+
+        #stripe-form button:hover {
+            filter: contrast(115%);
+        }
+
+        #stripe-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #js-elsa-upgrade .active {
+            border: 3px solid #00c0fe;
+            background-color: #f1fbff;
+        }
+
+        #js-elsa-upgrade .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        #js-elsa-upgrade .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        #js-elsa-upgrade .alert {
+            position: relative;
+            padding: .75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+        }
+
+
+.elsa-upgrade-container .title{
+       font-size: 36px;
+    }
+	.elsa-payment-method .card-header{
+		margin-right: auto;
+		margin-left:auto;
+	}
+
+	#js-elsa-plan-summary{
+		margin-right: 0px !important;
+		margin-left: 0px !important;
+		margin-bottom: 1.25rem;
+	}
+	.plan-summary{
+		padding: 1.25rem;
+	}
+
+	.card-header {
+		padding: 1.25rem 1.25rem;
+		margin-bottom: 0;
+		background-color: transparent;
+		border-bottom: 1px solid #d1d8e0;
+	}
+
+	.elsa-plan-chooser .item {
+		margin-bottom: 15px;
+		-webkit-border-radius: .5rem;
+		-moz-border-radius: .5rem;
+		border-radius: .5rem;
+		background-color: rgba(67,99,201,.05);
+		border: 1px solid #d1d8e0;
+		padding: 1rem 1.25rem;
+		position: relative;
+		cursor: pointer;
+		display: block;
+		color: inherit;
+		-webkit-transition: all .2s ease-in-out;
+		-o-transition: all .2s ease-in-out;
+		-moz-transition: all .2s ease-in-out;
+		transition: all .2s ease-in-out;
+	}
+
+	.elsa-plan-chooser .item .original-price {
+    	font-size: .875rem;
+	}
+
+	.text-line-through {
+		text-decoration: line-through;
+	}
+
+	.elsa-plan-chooser .item.item-success.active {
+		border-color: #20af57;
+		background-color: rgba(32,175,87,.05);
+	}
+
+	.elsa-plan-chooser .item.active, .elsa-plan-chooser .item:hover {
+		-webkit-box-shadow: 5px 9px 54px 0 rgb(50 51 57 / 9%);
+		-moz-box-shadow: 5px 9px 54px 0 rgba(50,51,57,.09);
+		box-shadow: 5px 9px 54px 0 rgb(50 51 57 / 9%);
+	}
+
+    </style>
 </head>
 <body>
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
@@ -272,7 +978,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('lifetime_membership')" type="button" class="select-plan mobile-button red" style="font-size: 20px;">
 											<!-- {% trans "BUY" %} -->
 											ELSA PRO PARA SEMPRE
 											</button>
@@ -308,7 +1014,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('two_years_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -344,7 +1050,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_year_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											<!-- {% trans "BUY" %} -->
 											ELSA PRO POR 1 ANO
 											</button>
@@ -363,7 +1069,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('six_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											<!-- {% trans "BUY" %} -->
 											ELSA PRO POR 6 MESES
 											</button>
@@ -383,7 +1089,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('three_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											<!-- {% trans "BUY" %} -->
 											ELSA PRO POR 3 MESES
 											</button>
@@ -403,7 +1109,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_month_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											<!-- {% trans "BUY" %} -->
 											ELSA PRO POR 1 MESES
 											</button>
@@ -411,7 +1117,7 @@
 									</div>
 									{% endif %}
 									<!-- desktop discount bubble-->
-									<div class="row desktop" style="position: relative; z-index: 9999;">
+									<div class="row desktop" style="position: relative; z-index: 99;">
 										{% if "lifetime_membership" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
 											{% if prices.discount_percent.lifetime_membership %}
@@ -497,7 +1203,7 @@
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													<button onclick="selectOriginPackage('{{member}}')" type="button" class="select-plan select-package"
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
 													{% if member == "lifetime_membership" %}
 														<!-- {% trans "BUY ELSA PRO LIFETIME" %} -->
@@ -995,6 +1701,15 @@
 			</div>
 		</div>
 	</section>
+		<!-- Modal Login-->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/login_api_form.html" %}
+	{% endif %}
+
+	<!-- Modal -->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/upgrade_payment_form.html" %}
+	{% endif %}
 	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
         {% if lead_source != 'AFF' %}
             {% include "vn/payment/section/FAQ_section.html" %}
@@ -1079,6 +1794,23 @@
 	{% if web_tracking_lead_source == 'INFACCESSTRADE' %}
 	{% include "vn/payment/section/AT_integration_script.html" %}
 	{% endif %}
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script>
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+</script>
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
+<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
 </body>
 </html>
