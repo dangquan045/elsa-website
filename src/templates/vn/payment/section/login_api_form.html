@@ -13,8 +13,8 @@
                 </button>
                 <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
-                    <h4 class="font-weight-semibold" style="margin-top: 20px;font-size: 40px;font-weight: 700;">{% trans 'Create a free account' %}</h4>
-                    <p style="margin-top: 2px; font-size:18px;">{% blocktrans %}Already have an account?
+                    <h4 class="font-weight-semibold title">{% trans 'Create a free account' %}</h4>
+                    <p class="decs" style="margin-top: 2px; font-size:18px;">{% blocktrans %}Already have an account?
                         <a href="#" id="change2-login-btn">Login</a>{% endblocktrans %}
                     </p>
 
@@ -23,7 +23,7 @@
                         <input type="hidden" id="fb_signup_token" name="facebook_token">
                     </form>
                     <button id="facebook-signup-btn"
-                        class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center"
+                        class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                         onclick="checkLoginState('signup');">
                         <img src="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2" />
                         {% trans 'Sign up with facebook' %}
@@ -55,13 +55,13 @@
                                     class="password" id="confirm_signup_password" name="confirm_password" minlength="8">
                             </div>
                         </form>
-                        <p style="width: 60%; margin:auto; font-size: 14px; margin-top:32px; text-align: center;">
+                        <p class="footer-signup" style="width: 60%; margin:auto; font-size: 14px; margin-top:32px; text-align: center;">
                             {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and
                             <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}
                         </p>
                         <div class="alert alert-danger" role="alert" id="signup-error" style="margin-bottom:0px;display:none;" class="hidden"></div>
                         <button
-                            class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn flex items-center justify-center"
+                            class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto"
                             type="submit" id="signup-btn" style="margin-top: 12px;">{% trans 'Create My Free Account' %}</button>
                     </div>
 
@@ -71,8 +71,8 @@
                 <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto"
                     style="display: none;">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
-                    <h4 class="font-weight-semibold" style="margin-top: 20px;font-size: 40px;font-weight: 700;">{% trans 'Create a free account' %}</h4>
-                    <p style="margin-top: 2px; font-size:18px;">{% blocktrans %}Don't have an account?
+                    <h4 class="font-weight-semibold title" >{% trans 'Create a free account' %}</h4>
+                    <p class="decs" style="margin-top: 2px; font-size:18px;">{% blocktrans %}Don't have an account?
                         <a href="#" id="change2-signup-btn">Sign Up</a>{% endblocktrans %}
                     </p>
 
@@ -81,7 +81,7 @@
                         <input type="hidden" id="fb_login_token" name="facebook_token">
                     </form>
                     <button id="facebook-signup-btn"
-                        class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center"
+                        class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                         onclick="checkLoginState('login');">
                         <img src="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2" />
                         {% trans 'Login with facebook' %}
@@ -103,7 +103,7 @@
                             </div>
                             <div class="alert alert-danger" role="alert" id="login-error" style="margin-bottom:0px;display:none;" class="hidden"></div>
                             <button
-                                class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn  flex items-center justify-center" "
+                                class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn  flex items-center justify-center mx-auto"
                                 type=" submit" id="login-btn" style="margin-top: 12px;">{% trans 'Login' %}</button>
                         </form>
 

@@ -158,8 +158,17 @@ function getProducts(membership) {
 function convertMembershipToPackage(membership) {
     if (membership == 'one_year_credit') {
         return 'one_year_membership'
-    } else {
-        return '';
+    } else if (membership == 'two_years_credit') {
+        return 'two_years_membership'
+    } else if (membership == 'six_months_credit') {
+        return 'six_months_membership'
+    } else if (membership == 'three_months_credit') {
+        return 'three_months_membership'
+    } else if (membership == 'one_month_credit') {
+        return 'one_month_membership'
+    }
+    else {
+        return membership;
     }
 }
 
@@ -184,6 +193,7 @@ function getPayments() {
                 $("#payment-method-form select").val(resp[0].id).change();
             } else {
                 $("#payment-method-form").hide()
+                setPaymentMethodId('-1');
             }
 
         },
@@ -199,7 +209,7 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
     } catch (error) {
         //$('#js-elsa-upgrade-error').modal('show');
     }
-   
+
 }
 
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
@@ -239,6 +249,20 @@ var checkStripe = function () {
         subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     }
 };
+
+function setPaymentMethodId(id)
+{
+    payment_method_id = id;
+    if (payment_method_id === '-1') {
+        $("#stripe-form .form-group input").prop('required', true);
+        $("#stripe-form .form-group").css('opacity', '');
+        $("#stripe-form .form-group input").prop('disabled', '');
+    } else {
+        $("#stripe-form .form-group input").prop('required', false);
+        $("#stripe-form .form-group input").prop('disabled', true);
+        $("#stripe-form .form-group").css('opacity', 0.5);
+    }
+}
 
 $("document").ready(function () {
     $(document).on('change', '.card-number', function () {
@@ -342,16 +366,7 @@ $("document").ready(function () {
     });
 
     $('#payment-method-form select').on('change', function () {
-        payment_method_id = this.value;
-        if (this.value === '-1') {
-            $("#stripe-form .form-group input").prop('required', false);
-            $("#stripe-form .form-group").css('opacity', '');
-            $("#stripe-form .form-group input").prop('disabled', '');
-        } else {
-            $("#stripe-form .form-group input").prop('required', false);
-            $("#stripe-form .form-group input").prop('disabled', true);
-            $("#stripe-form .form-group").css('opacity', 0.5);
-        }
+        setPaymentMethodId(this.value);
     });
 
 });

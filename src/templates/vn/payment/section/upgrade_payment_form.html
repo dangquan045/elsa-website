@@ -81,7 +81,7 @@
                         -->
                         <div class="elsa-plan-chooser row" id="js-elsa-plan-summary" >
                             <div class="col-12">
-                                <div class="item item-success active" data-type="lifetime_membership" id="lifetime-membership-summary">
+                                <div class="item item-success active plan-summary" data-type="lifetime_membership" id="life_time_summary">
 
                                     <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for lifetime' %}</h4>
                                     <div class="price clearfix">
@@ -96,8 +96,23 @@
                                         </div>
                                     {% endif %}
                                 </div>
-                                <div class="item item-success active" data-type="lifetime_membership" id="one-year-credit-summary">
-
+                                <div class="item item-success active plan-summary" data-type="two_years_credit" id="two_years_summary">
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 2-years' %}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}</span>
+                                        {% if prices.discount_percent.two_years_credit %}
+                                            <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.two_years_credit|intcomma:False|currency:prices.currency}}</span>
+                                        {% endif %}
+                                    </div>
+                                    {% if prices.discount_percent.two_years_credit %}
+                                         <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.two_years_credit }}%</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="item item-success active plan-summary" data-type="one_year_credit" id="one_year_summary">
                                     <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year' %}</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</span>
@@ -113,11 +128,57 @@
                                         </div>
                                     {% endif %}
                                 </div>
+                                <div class="item item-success active plan-summary" data-type="six_months_credit" id="six_months_summary">
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 6-months' %}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</span>
+                                        {% if prices.discount_percent.six_months_credit %}
+                                            <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.six_months_credit|intcomma:False|currency:prices.currency}}</span>
+                                        {% endif %}
+                                    </div>
+                                    {% if prices.discount_percent.six_months_credit %}
+                                         <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.six_months_credit }}%</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="item item-success active plan-summary" data-type="three_months_credit" id="three_months_summary">
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 3-months' %}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</span>
+                                        {% if prices.discount_percent.three_months_credit %}
+                                            <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency}}</span>
+                                        {% endif %}
+                                    </div>
+                                    {% if prices.discount_percent.three_months_credit %}
+                                         <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.three_months_credit }}%</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="item item-success active plan-summary" data-type="one_month_credit" id="one_month_summary">
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-month' %}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}</span>
+                                        {% if prices.discount_percent.one_month_credit %}
+                                            <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}</span>
+                                        {% endif %}
+                                    </div>
+                                    {% if prices.discount_percent.one_month_credit %}
+                                         <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.one_month_credit }}%</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
                             </div>
                         </div>
                         <div class="elsa-payment-method row" id="elsa-payment-method">
-                            
-                            
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
                                 <div class="card elsa-card active">
                                     <a class="card-header collapsed" href="javascript:;" id="elsa-stripe"
