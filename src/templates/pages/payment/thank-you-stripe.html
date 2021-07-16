@@ -280,7 +280,7 @@
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
         var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
         var auto_redeem_failed = '{{ auto_redeem_failed|yesno:"true,false" }}';
-        var voucher_list = {{ voucher_list|safe }};
+        var voucher_list = {% if is_onetime %}{{ voucher_list|safe }}{% else %}[]{% endif %};
 
         var getParameterByName = function (name, url) {
             if (!url) url = window.location.href;
