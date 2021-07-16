@@ -121,7 +121,10 @@ class LoginView(View):
     def _get_elsa_user_by_id(external_id):
         s = Session()
         payload = {"id": [external_id], "ts": int(time.time())}
-        url = settings.settings.STAGING_URL + '/i/api/2/customers'
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            url = settings.settings.STAGING_URL + '/i/api/2/customers'
+        else:
+            url = settings.settings.PRODUCTION_URL + '/i/api/2/customers'
         raw = Request(method="GET", url=url, params=payload)
         cooked = s.prepare_request(raw)
         url_parts = urlparse(cooked.url)
