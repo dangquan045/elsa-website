@@ -582,6 +582,22 @@ class BasePaymentView(BaseView, s3.Converter):
         except Exception as e:
             logger.exception("Send Email failed")
 
+    def send_email_sub_stripe(self, name, to_email, template, subject, **kwargs):
+        try:
+            plaintext = get_template(f'{self.email_template_folder}/{template}.txt')
+            htmly = get_template(f'{self.email_template_folder}/{template}.html')
+
+            d = {'name': name, 'customer_email': to_email,
+                 **kwargs, **self.conditions(), **self.raffle(to_email)}
+
+            subject, from_email = subject, settings.EMAIL_HOST_USER
+            to_list = [parse.unquote(to_email), self.to_email]
+            text_content = plaintext.render(d)
+            html_content = htmly.render(d)
+            email.send_mail_v2_async(to_list, subject, text_content, html_content)
+        except Exception as e:
+            logger.exception("Send Email failed")
+
     def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
         voucher_util.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
 
