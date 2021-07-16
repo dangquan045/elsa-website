@@ -130,109 +130,6 @@
         .hide {
             display: None !important;
         }
-
-        #card-error {
-            text-align: left;
-            line-height: 17px;
-            width: 100%;
-            margin-top: .25rem;
-            font-size: 80%;
-            color: #dc3545;
-        }
-
-        .card-element {
-            border-radius: 4px 4px 0 0;
-            padding: 12px;
-            display: flex;
-            border: 1px solid #d1d8e0;
-            height: 44px;
-            width: 100%;
-            background: white;
-        }
-
-        .card-month {
-            border: none;
-            margin: -8px -24px 0px -15px;
-            float: right;
-        }
-
-        .card-year {
-            border: none;
-            margin: -44px -24px 0px -15px;
-            float: right;
-        }
-
-        .card-number {
-            border: none;
-            margin: -8px 0px 0px -15px;
-            float: left;
-        }
-
-        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
-            box-shadow: none;
-        }
-
-        .card-cvc {
-            border: none;
-            margin: -8px -10px 0px 0px;
-            float: right;
-        }
-
-        #payment-request-button {
-            margin-bottom: 32px;
-        }
-
-        /* Buttons and links */
-        #stripe-form button {
-            background: #31dfff;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            border-radius: 0 0 4px 4px;
-            border: 0;
-            padding: 12px 16px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: block;
-            transition: all 0.2s ease;
-            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
-            width: 100%;
-        }
-
-        #stripe-form button:hover {
-            filter: contrast(115%);
-        }
-
-        #stripe-form button:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
-
-        .active {
-            border: 3px solid #00c0fe;
-            background-color: #f1fbff;
-        }
-
-        .elsa-upgrade-error {
-            text-align: center;
-            color: white;
-            font-weight: 800;
-            font-size: 24px;
-        }
-
-        .alert-danger {
-            color: #721c24;
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-        }
-
-        .alert {
-            position: relative;
-            padding: .75rem 1.25rem;
-            margin-bottom: 1rem;
-            border: 1px solid transparent;
-            border-radius: .25rem;
-        }
     </style>
 
 </head>
@@ -263,9 +160,12 @@
     </a>
     <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
     {% if country != 'VN' %}
-        <a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">
-            {% trans "Upgrade to ELSA PRO" %}
-        </a>
+            <a href="javascript:;" data-type="lifetime_membership"
+            onclick="selectPackage('life_time')"
+            class="select-plan btn btn-success text-uppercase font-weight-bold"
+            style="padding: 15px 30px;"
+            data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                            
     {% endif %}
 </header>
 
@@ -588,10 +488,18 @@
                         {% endif %}
 
                     </div>
-                    <a href="{% if country == 'VN' %}javascript:;{% else %}#js-elsa-upgrade{% endif %}"
-                       {% if country == 'VN' %}onclick="payment.step1()" {% endif %} data-toggle="modal"
-                       class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                       data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                    {% if country == 'VN' %}
+                        <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
+                        class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                        style="padding: 15px 30px;"
+                        data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                    {% else %}
+                        <button href="javascript:;" data-toggle="modal"
+                        onclick="selectPackage('life_time')"
+                        class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                        style="padding: 15px 30px;"
+                        data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
+                     {% endif %}
                 </div>
             </div>
         </div>
@@ -615,11 +523,19 @@
                     </h2>
                     {% if extra_info and extra_info.hide_download %}
                         <div class="text-center pt-5">
-                            <a href="{% if country == 'VN' %}javascript:;{% else %}#js-elsa-upgrade{% endif %}"
-                               {% if country == 'VN' %}onclick="payment.step1()" {% endif %} data-toggle="modal"
-                               class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                               style="padding: 15px 30px;"
-                               data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                            {% if country == 'VN' %}
+                                <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
+                                class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                                style="padding: 15px 30px;"
+                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+                            {% else %}
+                               <button href="javascript:;" 
+                                nclick="selectPackage('life_time')"
+                                class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                                style="padding: 15px 30px;"
+                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
+                            {% endif %}
+                          
                         </div>
                     {% else %}
                         <div class="cta">
@@ -842,11 +758,24 @@
 {% if country != 'VN' %}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 {% endif %}
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.5"></script>
-<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.5"></script>
+<script>
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+</script>
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.6"></script>
 <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.5"></script>
+<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
 <script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
 <script>
     //load price from input BE
@@ -881,8 +810,6 @@
         var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
         return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
     }
-
-    
 </script>
 </body>
 

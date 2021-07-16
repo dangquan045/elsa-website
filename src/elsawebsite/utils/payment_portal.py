@@ -520,15 +520,20 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
 
 
 def get_stripe_token(amount_order, currency):
-    headers = {
-        "elsa-access": settings.PAYMENT_ELSA_ACCESS,
-        "elsa-signature": settings.PAYMENT_ELSA_SIGNATURE,
-        "Content-Type": "application/json"
+    payload = {
+        "amount": amount_order,
+        "currency": currency,
+        "ts": int(time.time())
     }
 
-    body = {
-        "amount": amount_order,
-        "currency": currency
+    signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                         json.dumps(payload).encode(), hashlib.sha256).hexdigest()
+
+    headers = {
+        'Content-Type': 'application/json',
+        'Accept-Charset': 'UTF-8',
+        'Elsa-Access': settings.VOUCHER_ELSA_ACCESS,
+        'Elsa-Signature': signature
     }
 
     data = {
@@ -539,7 +544,7 @@ def get_stripe_token(amount_order, currency):
     url = settings.PAYMENT_URL + '/internal/payment-intent'
 
     try:
-        resp = requests.post(url, headers=headers, json=body)
+        resp = requests.post(url, headers=headers, json=payload)
         print(f'[get_stripe_token] {vars(resp)}')
     except Exception as e:
         logger.exception(f"Call Create Payment Intent Token Error {str(e)}")
@@ -603,13 +608,7 @@ def get_stripe_payment_detail(p_id):
 
 
 def voucher_auto_redeem(prefix, membership, user_id, price):
-    headers = {
-        "elsa-access": settings.VOUCHER_ELSA_ACCESS,
-        "elsa-signature": settings.VOUCHER_SECRET_KEY,
-        "Content-Type": "application/json"
-    }
-
-    body = {
+    payload = {
         "quantity": 1,
         "prefix": prefix,
         "item_id": membership,
@@ -626,6 +625,16 @@ def voucher_auto_redeem(prefix, membership, user_id, price):
         "ts": int(time.time())
     }
 
+    signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                         json.dumps(payload).encode(), hashlib.sha256).hexdigest()
+
+    headers = {
+        'Content-Type': 'application/json',
+        'Accept-Charset': 'UTF-8',
+        'Elsa-Access': settings.VOUCHER_ELSA_ACCESS,
+        'Elsa-Signature': signature
+    }
+
     data = {
         "is_error": False,
         "message": "",
@@ -634,7 +643,7 @@ def voucher_auto_redeem(prefix, membership, user_id, price):
     url = settings.NEW_VOUCHER_CREATION_URL + '/auto-redeem'
 
     try:
-        resp = requests.post(url, headers=headers, json=body)
+        resp = requests.post(url, headers=headers, json=payload)
         print(f'[voucher_auto_redeem] {vars(resp)}')
     except Exception as e:
         logger.exception(f"Call Voucher Auto Redeem Error {str(e)}")

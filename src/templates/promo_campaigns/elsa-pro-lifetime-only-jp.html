@@ -31,7 +31,8 @@
     <link rel="stylesheet" href="{% static 'assets/v2/styles/custom.css' %}?t=1539767778">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}">
-
+    <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
     <!-- <link rel="stylesheet" href="{% static '/assets/v2/styles/countdown.css'%}"> -->
     <style>
         
@@ -572,76 +573,11 @@
         </div>
     </section>
 
-    <!-- Modal -->
-    <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <i class="elsa-icon icon-close"></i>
-                    </button>
-                    <div class="elsa-upgrade-container">
-                        <!-- <div class="elsa-plan-shopping-cart mt-4" id="js-elsa-plan">
-                            <div class="col-12" style="border: solid 2px black">
-                                <table class="table table-borderless">
-                                    <tbody>
-                                    <tr>
-                                        <th scope="row">年間会員:</th>
-                                        <td>{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">年間会員のプレゼント:</th>
-                                        <td><span class="text-line-through">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span><span class="text-success">(年間会員一年分無料)</span></td>
-                                    </tr>
-                                    </tbody>
-                                    <tfoot style="border-top: solid 2px black;">
-                                        <tr>
-                                        <th scope="col">お支払い合計: <br> (税抜き価格)</th>
-                                        <th scope="col">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td></th>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-                        </div> -->
-                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
-                            <div class="col-12 col-md-12">
-                                <a class="item item-success active" href="#" data-type="lifetime_membership">
-                                    <div class="plan-checkbox">
-                                        <i class="elsa-icon icon-check"></i>
-                                    </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ライフタイム会員</h4>
-                                    <div class="price clearfix">
-
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">¥ {{prices.discount_prices.lifetime_membership}}</span>
-                                        {% if prices.discount_percent.lifetime_membership %}
-                                        <span class="original-price text-secondary text-line-through float-left">¥ {{prices.base_prices.lifetime_membership}}</span>
-                                        {%endif%}
-                                    </div>
-                                    {% if prices.discount_percent.lifetime_membership %}
-                                    <div class="text font-weight-semibold mt-1">
-                                       
-                                        <span class="text-success"> {{prices.discount_percent.lifetime_membership}}%</span>
-                                        セール
-                                    </div>
-                                    {%endif%}
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="clearfix mt-4"></div>
-                        <div class="hint">
-                            <span class="text-danger">*</span>&nbsp;購入後はページを更新しないでください
-                        </div>
-                        {% include "vn/payment/section/paypal_new_form.html" %}
-                        <div id="paypal-button-container"></div>
-                    </div>
-                    
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Modal Login-->
+    {% include "vn/payment/section/login_api_form.html" %}
 
     <!-- Modal -->
+    {% include "vn/payment/section/upgrade_payment_form.html" %}
 
     <input type="hidden" name="paypal_code" value="{{paypal_ID}}">
     <input type="hidden" name="discount_code" value="{{discount_code}}">
@@ -691,17 +627,51 @@
     
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
     <script src="{% static 'assets/v2/scripts/paypal_smart_button.js' %}"></script>
-    <!-- <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script> -->
-    <script type="text/javascript">
+    <script src="{% static 'assets/v2/scripts/main_copy.js' %}?v=0.0.4"></script>
+    <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script>
+    <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
+    <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
+    <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script>
+        var required_validate_msg = "{% trans 'This field is required.' %}";
+        var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+        var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+        var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+        var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+        var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+        var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+        var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+        var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+        var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+    </script>
+    <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+    <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.6"></script>
+    <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
+    <script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
+    <script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
+    <script>
+        //load price from input BE
+        // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
+        // $('input[name=life_discount_price]').val(prices.discount_prices.lifetime_membership)
+        // $('input[name=one_base_price]').val(prices.base_prices.one_year_credit)
+        // $('input[name=one_discount_price]').val(prices.discount_prices.one_year_credit)
+        // $('input[name=life_percent_price]').val(prices.discount_percent.lifetime_membership)
+        // $('input[name=one_percent_price]').val(prices.discount_percent.one_year_credit)
+        //end
+
         // var button = document.getElementById('elsa-paypal');
-        // button.addEventListener('click', function() {
-        //     gtag('event', 'click', {
-        //         'event_category': 'CTA click',
-        //         'event_label': 'Pay with PayPal',
-        //         'value': 'Pay with PayPal'
-        //     });
-        // }, false);
-        $('.btn-cta').click(function() {
+        // if (button) {
+        //     button.addEventListener('click', function () {
+        //         gtag('event', 'click', {
+        //             'event_category': 'CTA click',
+        //             'event_label': 'Pay with PayPal',
+        //             'value': 'Pay with PayPal'
+        //         });
+        //     }, false);
+        // }
+        $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();
             gtag('event', 'click', {
                 'event_category': 'CTA click',
@@ -709,8 +679,12 @@
                 'value': $.trim(buttonText)
             });
         });
-    </script>
 
+        function _getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
+    </script>
 </body>
 
 </html>

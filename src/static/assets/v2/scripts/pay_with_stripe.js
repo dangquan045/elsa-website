@@ -94,12 +94,14 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
                 Object.assign(stripe_data, { [_package]: json });
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
+            } else {
+                showUpgradeErrorModal();
             }
         }
     ).done(function () {
         stopLoadingL();
     }).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 };
 
@@ -125,7 +127,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             callback_create_stripe_order(data, membership_)
         }
     }).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 };
 
@@ -151,12 +153,14 @@ function getProducts(membership) {
 
         }
     ).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 }
 
 function convertMembershipToPackage(membership) {
-    if (membership == 'one_year_credit') {
+    if (membership == 'lifetime_membership') {
+        return 'lifetime_membership'
+    } else if (membership == 'one_year_credit') {
         return 'one_year_membership'
     } else if (membership == 'two_years_credit') {
         return 'two_years_membership'
@@ -182,14 +186,13 @@ function getPayments() {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (resp) {
-            console.log(resp);
             if (resp && resp.length > 0) {
                 $("#payment-method-form").show()
                 $('#payment-method-form select').empty()
                 for (var idxPayment = 0; idxPayment < resp.length; idxPayment++) {
                     $("#payment-method-form select").append(new Option(`${resp[idxPayment].name} - ${resp[idxPayment].last4}`, resp[idxPayment].id));
                 }
-                $("#payment-method-form select").append(new Option(`ADD CREDIT OR DEBIT CARD`, '-1'));
+                $("#payment-method-form select").append(new Option(add_credit_or_debit_msg, '-1'));
                 $("#payment-method-form select").val(resp[0].id).change();
             } else {
                 $("#payment-method-form").hide()
@@ -198,10 +201,14 @@ function getPayments() {
 
         },
     }).fail(function () {
-        $('#js-elsa-upgrade-error').modal('show');
+        showUpgradeErrorModal();
     });
 }
-
+function showUpgradeErrorModal(){
+    $('#js-elsa-upgrade-error').modal('show');
+    $('#js-elsa-upgrade').modal('hide');
+    stopLoadingL();
+}
 async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     try {
         await getPayments();
@@ -209,7 +216,6 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
     } catch (error) {
         //$('#js-elsa-upgrade-error').modal('show');
     }
-
 }
 
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
@@ -241,7 +247,7 @@ var checkStripe = function () {
     } catch (error) {
         _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
     }
-
+ 
     loadingL();
     if (_package === 'lifetime_membership') {
         onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
@@ -267,7 +273,7 @@ function setPaymentMethodId(id)
 $("document").ready(function () {
     $(document).on('change', '.card-number', function () {
         if (!isValid(this.value)) {
-            $('#card-error').text('Credit card is invalid!');
+            $('#card-error').text(credit_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
@@ -292,7 +298,7 @@ $("document").ready(function () {
     $(document).on('change', '.card-cvc', function () {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
-            $('#card-error').text('CVC is invalid!');
+            $('#card-error').text(cvc_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
@@ -304,7 +310,7 @@ $("document").ready(function () {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
-            $('#card-error').text('Card Expired!');
+            $('#card-error').text(card_expired_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#card-error').text('');
@@ -313,7 +319,6 @@ $("document").ready(function () {
     });
 
     $('#stripe-form').on('submit', function (event) {
-        console.log("onSUbmit");
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
         var cvc = Number($('#cvc').val());
@@ -362,7 +367,6 @@ $("document").ready(function () {
             }
             payWithCardSubscription(token, json);
         }
-        console.log("onCall");
     });
 
     $('#payment-method-form select').on('change', function () {

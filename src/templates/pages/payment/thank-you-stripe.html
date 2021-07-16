@@ -235,7 +235,7 @@
                 Congratulations on your first step of improving your English speaking skills!
             </div>
             <div class="inactive" style="display: none;">
-                
+
             </div>
             <div class="not-create-yet" style="display: none;">
                 Your subscription not create success yet.
@@ -244,7 +244,7 @@
                 Your payment didn't go through. Please try a different payment method or try again later.
             </div>
             <div class="voucher-not-created" style="display: none;">
-                We are processing your order and will send you and activation email when it's ready.
+                We are processing your order and will send you and an activation email when it's ready.
             </div>
         </h1>
         <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
@@ -276,11 +276,13 @@
     </div>
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
+        var checkVoucher;
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
-        var checkVoucher = '';
         var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
+        var auto_redeem_failed = '{{ auto_redeem_failed|yesno:"true,false" }}';
+        var voucher_list = {{ voucher_list|safe }};
 
-        function getParameterByName(name, url) {
+        var getParameterByName = function (name, url) {
             if (!url) url = window.location.href;
             name = name.replace(/[\[\]]/g, "\\$&");
             var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
@@ -290,7 +292,7 @@
             return decodeURIComponent(results[2].replace(/\+/g, " "));
         };
 
-        function getRawParams(name) {
+        var getRawParams = function (name) {
             var url = window.location.href;
             var params = {};
             var parser = document.createElement('a');
@@ -302,7 +304,7 @@
                 params[pair[0]] = decodeURIComponent(pair[1]);
             }
             return params[name] ?? '';
-        }
+        };
 
         var getSessionToken = function () {
             var object = JSON.parse(localStorage.getItem("session_token"));
@@ -314,6 +316,7 @@
                 return null;
             }
         };
+
         var getSubPaymentDetail = function () {
             var subId = getParameterByName('id');
             var token = getSessionToken();
@@ -398,15 +401,7 @@
                         console.log(data);
                         if (data['voucher_created'] == true && (data['is_redeemed'] == true || data['auto_redeem_failed'] == true)) {
                             clearInterval(checkVoucher);
-                            $('.voucher-not-created').hide();
-                            $('.success').show();
-                            if (data['voucher_list'].length > 0) {
-                                var ele = $('.voucher-redeem');
-                                ele.append("<p>Below is your activation code to unlock your access:</p>");
-                                data['voucher_list'].forEach(val => ele.append(`<a class="center-button-1">${val}</a>`));
-                                ele.append('<p>Check out the <a target="_blank" href="https://youtu.be/FKdSGneXikU">video tutorials</a> on how to activate the code</p>')
-                                ele.show();
-                            }
+                            show_voucher(data);
                         }
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
@@ -418,12 +413,25 @@
             }
         };
 
+        var show_voucher = function (data) {
+            $('.voucher-not-created').hide();
+            $('.success').show();
+            if (data['voucher_list'].length > 0) {
+                var ele = $('.voucher-redeem');
+                ele.append("<p>Below is your activation code to unlock your access:</p>");
+                data['voucher_list'].forEach(val => ele.append(`<a class="center-button-1">${val}</a>`));
+                ele.append('<p>Check out the <a target="_blank" href="https://youtu.be/FKdSGneXikU">video tutorials</a> on how to activate the code</p>')
+                ele.show();
+            }
+        };
+
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
             if (is_onetime == 'true') {
                 if (is_redeemed == 'true') {
-                    $('.success').show();
-                    checkVoucher = setInterval(checkVoucherCreated, 15000);
+                    show_voucher({
+                        voucher_list: voucher_list,
+                    });
                 } else {
                     getPaymentDetail();
                 }

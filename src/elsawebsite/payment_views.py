@@ -284,7 +284,7 @@ class NewPayPal(BasePaymentViewPP):
         if is_auto_redeem and customer_country == 'VN':
             page_template = 'vn/subscribes/thankyou.html'
 
-        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        self.send_email(name, customer_email, voucher_list, discount_code, customer_country, is_auto_redeem=is_auto_redeem)
 
         self.save_payment(crm_id, lead_source, 'paypal',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
@@ -1841,54 +1841,61 @@ class StripeNotify(BasePaymentView):
         else:
             return 'Sir/Madam'
 
+    def check_vouchers(self, order_no):
+        is_redeemed = False
+        voucher_list = []
+        voucher_created = False
+        auto_redeem_failed = False
+
+        try:
+            data = Subscription.get(order_id=order_no)
+            if data is not None:
+                is_redeemed = data.is_success
+                voucher_created = self.check_voucher_created(order_no)
+                if voucher_created:
+                    vouchers = self.get_voucher_list(order_no)
+                    print(f'voucher_list {order_no} {vouchers}')
+                    if is_redeemed:
+                        vouchers.pop(0)
+                        voucher_list = vouchers
+                    elif len(data.reason) > 0:
+                        voucher_list = vouchers
+                        auto_redeem_failed = True
+        except Exception as e:
+            logger.exception(f'Get StripeNotify {str(e)}')
+            pass
+
+        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed
+
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
         p_id = request.GET.get('id', '')
         is_check_voucher = request.GET.get('is_check_voucher', '0')
         order_no = f"{self._method}{p_id}"
+
         is_redeemed = False
+        voucher_list = []
+        voucher_created = False
+        auto_redeem_failed = False
+
+        voucher_created, voucher_list, is_redeemed, auto_redeem_failed = self.check_vouchers(order_no)
 
         # ajax call
         if is_check_voucher == '1':
-            voucher_created = False
-            voucher_list = []
-            auto_redeem_failed = False
-
-            try:
-                voucher_created = self.check_voucher_created(order_no)
-                print(f'voucher_created {order_no} {voucher_created}')
-                if voucher_created:
-                    data = Subscription.get(order_id=order_no)
-                    if data is not None:
-                        vouchers = self.get_voucher_list(order_no)
-                        is_redeemed = data.is_success
-                        print(f'voucher_list {order_no} {voucher_list}')
-                        if data.is_success:
-                            vouchers.pop(0)
-                            voucher_list = vouchers
-                        elif len(data.reason) > 0:
-                            voucher_list = vouchers
-                            auto_redeem_failed = True
-            except Exception as e:
-                logger.exception(f'Get StripeNotify {str(e)}')
-                pass
-
             return HttpResponse(json.dumps({
                 "voucher_created": voucher_created,
                 "voucher_list": voucher_list,
                 "auto_redeem_failed": auto_redeem_failed,
                 "is_redeemed": is_redeemed
             }), content_type='application/json')
-        else:
-            try:
-                data = Subscription.get(order_id=order_no)
-                if data is not None:
-                    is_redeemed = data.is_success
-            except Exception as e:
-                logger.exception(f'Get StripeNotify {str(e)}')
-                pass
 
-        return render(request, page_template, {"is_onetime": True, "is_redeemed": is_redeemed})
+        return render(request, page_template, {
+            "is_onetime": True,
+            "voucher_created": voucher_created,
+            "voucher_list": voucher_list,
+            "auto_redeem_failed": auto_redeem_failed,
+            "is_redeemed": is_redeemed
+        })
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
@@ -1937,6 +1944,7 @@ class StripeNotify(BasePaymentView):
                         name = self.get_name('')
                     self.send_email(name, email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
+                email.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
                 logger.exception(f'StripeNotify {str(e)}')
                 pass
 

@@ -2,6 +2,110 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
+<style>
+    #card-error {
+            text-align: left;
+            line-height: 17px;
+            width: 100%;
+            margin-top: .25rem;
+            font-size: 80%;
+            color: #dc3545;
+        }
+
+        .card-element {
+            border-radius: 4px 4px 0 0;
+            padding: 12px;
+            display: flex;
+            border: 1px solid #d1d8e0;
+            height: 44px;
+            width: 100%;
+            background: white;
+        }
+
+        .card-month {
+            border: none;
+            margin: -8px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-year {
+            border: none;
+            margin: -44px -24px 0px -15px;
+            float: right;
+        }
+
+        .card-number {
+            border: none;
+            margin: -8px 0px 0px -15px;
+            float: left;
+        }
+
+        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+            box-shadow: none;
+        }
+
+        .card-cvc {
+            border: none;
+            margin: -8px -10px 0px 0px;
+            float: right;
+        }
+
+        #payment-request-button {
+            margin-bottom: 32px;
+        }
+
+        /* Buttons and links */
+        #stripe-form button {
+            background: #31dfff;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            border-radius: 0 0 4px 4px;
+            border: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s ease;
+            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+            width: 100%;
+        }
+
+        #stripe-form button:hover {
+            filter: contrast(115%);
+        }
+
+        #stripe-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .active {
+            border: 3px solid #00c0fe;
+            background-color: #f1fbff;
+        }
+
+        .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .alert {
+            position: relative;
+            padding: .75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+        }
+</style>
   <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
          aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -234,38 +338,38 @@
                                 <input type="hidden" name="order_no">
                                 {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
                                 <div class="form-group" id="email-form-group">
-                                    <label for="name">Email (Add email address to receives invoices)</label>
+                                    <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                     <input id="email" name="email" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group">
-                                    <label for="name">Name (As appear on your card)</label>
+                                    <label for="name">{% trans 'Name (As appear on your card)' %}</label>
                                     <input id="name" name="name" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group">
-                                    <label for="card-element">Card</label>
+                                    <label for="card-element">{% trans 'Card' %}</label>
                                     <div id="card-element" class="card-element">
                                         <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
                                             <i class="fa fa-credit-card"></i>
                                         </div>
                                         <div class="col-md-5 col-lg-5 col-sm-5 col-xs-5">
                                             <input type="text" id="card_number" name="card_number"
-                                                   class="form-control card-number" placeholder="CARD NUMBER" required/>
+                                                   class="form-control card-number" placeholder="{% trans 'CARD NUMBER' %}" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <input type="text" id="month" pattern="[0-9]+"
-                                                   title="please enter number only" maxlength="2" name="month"
-                                                   class="form-control card-month" placeholder="MM" required/>
+                                                   title="{% trans 'please enter number only' %}" maxlength="2" name="month"
+                                                   class="form-control card-month" placeholder="{% trans 'MM' %}" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <p style="margin-top: -3px;">/</p>
                                             <input type="text" maxlength="4" pattern="[0-9]+"
-                                                   title="please enter number only" id="year" name="year"
-                                                   class="form-control card-year" placeholder="YYYY" required/>
+                                                   title="{% trans 'please enter number only' %}" id="year" name="year"
+                                                   class="form-control card-year" placeholder="{% trans 'YYYY' %}" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <input type="text" maxlength="3" pattern="[0-9]+"
-                                                   title="please enter number only" id="cvc" name="cvc"
-                                                   class="form-control card-cvc" placeholder="CVC"/>
+                                                   title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
+                                                   class="form-control card-cvc" placeholder="{% trans 'CVC' %}"/>
                                         </div>
                                     </div>
                                 </div>
@@ -273,7 +377,7 @@
                                 <p id="card-error" role="alert"></p>
                                 <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;">
                                 </div>
-                                <button id="submit">Pay</button>
+                                <button id="submit">{% trans 'Pay' %}</button>
                             </form>
                         </div>
                     </div>
@@ -284,13 +388,16 @@
     <div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
          aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content" style="background: #ff3737;">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <div class="modal-content" >
+                <div class="modal-header  bg-danger text-white">
+                  <h5 class="modal-title">{% trans 'Error' %}</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <i class="elsa-icon icon-close"></i>
-                    </button>
+                   </button>
+                </div>
+                <div class="modal-body">
                     <div class="elsa-upgrade-container">
-                        <p class="elsa-upgrade-error">Error!</p>
+                        <p >{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
                     </div>
                 </div>
             </div>

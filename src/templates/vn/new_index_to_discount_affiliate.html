@@ -1545,6 +1545,17 @@
 			</div>
 		</div>
 	</section>
+	<!-- Modal Login-->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/login_api_form.html" %}
+	{% endif %}
+
+	<!-- Modal -->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/upgrade_payment_form.html" %}
+	{% endif %}
+
+
 	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
 	{% if lead_source != 'AFF' %}
 		{% include "vn/payment/section/FAQ_section.html" %}
@@ -1698,14 +1709,6 @@
 		</div>
 	</footer>
 	<!-- Modal Login-->
-	{% if country != 'VN' %}
-	{% include "vn/payment/section/login_api_form.html" %}
-	{% endif %}
-
-	<!-- Modal -->
-	{% if country != 'VN' %}
-	{% include "vn/payment/section/upgrade_payment_form.html" %}
-	{% endif %}
 
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
@@ -1791,5 +1794,23 @@
 {% if web_tracking_lead_source == 'INFACCESSTRADE' %}
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script>
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+</script>
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
+<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
 </body>
 </html>
