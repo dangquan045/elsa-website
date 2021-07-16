@@ -239,7 +239,7 @@ var checkStripe = function () {
     var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
     var _crm_id = '';
     try {
-        _crm_id = payment.record_id;
+        _crm_id = payment.record_id ? payment.record_id : '';
     } catch (error) {
         _crm_id = '';
     }
