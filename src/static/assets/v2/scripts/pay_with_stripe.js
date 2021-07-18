@@ -264,10 +264,12 @@ function setPaymentMethodId(id)
 {
     payment_method_id = id;
     if (payment_method_id === '-1') {
+        $(".name, .cardbox").removeClass('hide');
         $("#stripe-form .form-group input").prop('required', true);
         $("#stripe-form .form-group").css('opacity', '');
         $("#stripe-form .form-group input").prop('disabled', '');
     } else {
+        $(".name, .cardbox").addClass('hide');
         $("#stripe-form .form-group input").prop('required', false);
         $("#stripe-form .form-group input").prop('disabled', true);
         $("#stripe-form .form-group").css('opacity', 0.5);
@@ -277,10 +279,16 @@ function setPaymentMethodId(id)
 $("document").ready(function () {
     $(document).on('change', '.card-number', function () {
         if (!isValid(this.value)) {
+            $('#exclamation-circle').removeClass('hide');
+            $('#card-element').addClass('card-element-error');
             $('#card-error').text(credit_invalid_validate_msg);
+            $(this).css('color','red');
             $('#submit').attr('disabled', true);
         } else {
+            $('#exclamation-circle').addClass('hide');
+            $('#card-element').removeClass('card-element-error');
             $('#card-error').text('');
+            $(this).css('color','#495057');
             $('#submit').attr('disabled', false);
         }
         var card = getCreditCardNameByNumber(this.value);
@@ -302,9 +310,15 @@ $("document").ready(function () {
     $(document).on('change', '.card-cvc', function () {
         var number = $('.card-number').val();
         if (!isSecurityCodeValid(number, this.value)) {
+            $('#exclamation-circle').removeClass('hide');
+            $('#card-element').addClass('card-element-error');
+            $(this).css('color','red');
             $('#card-error').text(cvc_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
+            $('#exclamation-circle').addClass('hide');
+            $('#card-element').removeClass('card-element-error');
+            $(this).css('color','#495057');
             $('#card-error').text('');
             $('#submit').attr('disabled', false);
         }
@@ -314,9 +328,15 @@ $("document").ready(function () {
         var month = $('.card-month').val();
         var year = $('.card-year').val();
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
+            $('#exclamation-circle').removeClass('hide');
+            $('#card-element').addClass('card-element-error');
+            $(this).css('color','red');
             $('#card-error').text(card_expired_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
+            $('#exclamation-circle').addClass('hide');
+            $('#card-element').removeClass('card-element-error');
+            $(this).css('color','#495057');
             $('#card-error').text('');
             $('#submit').attr('disabled', false);
         }
@@ -329,7 +349,7 @@ $("document").ready(function () {
         var card = {
             "cvc": cvc,
             "exp_month": $('#month').val(),
-            "exp_year": $('#year').val().substr(-2),
+            "exp_year": $('#year').val(),
             "name": $('#name').val(),
             "number": Number($('#card_number').val().replace(/ /g, ''))
         };
