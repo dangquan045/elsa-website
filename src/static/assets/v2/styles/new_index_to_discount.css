@@ -34,32 +34,34 @@
     border: 1px solid #d70404
 }
 
-#card-expired{
-    display:flex;
+.recurring-alert {
+    font-size: 1rem;
+}
+
+#card-expired {
+    display: flex;
     align-items: center;
-    height:100%;
+    height: 100%;
     margin-top: auto !important;
     margin-bottom: auto;
 }
 
-#card-expired p{
+#card-expired p {
     margin: 0px;
 }
 
-#js-elsa-upgrade .modal-dialog-centered, #js-elsa-signup .modal-dialog-centered{
-    height: 100%;
-    margin-top: auto;
-    margin-bottom: auto;
-    display: flex;
-    flex-direction: column;
+#js-elsa-upgrade.in,
+#js-elsa-signup.in {
+    display: flex !important;
 }
 
-#js-elsa-upgrade .modal-content, #js-elsa-signup .modal-content{
+#js-elsa-upgrade .modal-dialog-centered,
+#js-elsa-signup .modal-dialog-centered {
     margin-top: auto;
     margin-bottom: auto;
 }
 
-.plan-summary{
+.plan-summary {
     border: 1px solid #20af57 !important;
 }
 
@@ -649,7 +651,7 @@
 
 .card-month {
     border: none;
-   
+
     float: right;
 }
 
@@ -661,7 +663,7 @@
 
 .card-number {
     border: none;
-   
+
     float: left;
 }
 
