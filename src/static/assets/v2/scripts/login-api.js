@@ -58,7 +58,7 @@ function submitGetTokenRequest(type, url, data, email) {
         success: function (response) {
             setLoadingStatus(false);
 
-            saveSessionInfo(response.session_token, response.user_id, email);
+            saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email);
             afterLoginCallback();
         },
         contentType: 'application/json',
@@ -354,7 +354,7 @@ $("document").ready(function () {
         }
     });
 
-   
+
     $('#change2-login-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-signup-container').hide();
