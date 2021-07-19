@@ -1,6 +1,6 @@
 window.fbAsyncInit = function () {
     FB.init({
-        appId: '817185751731429',
+        appId: '246830589858645',
         cookie: true, // enable cookies to allow the server to access
         // the session
         xfbml: true, // parse social plugins on this page
@@ -37,13 +37,11 @@ function processResponse(response, type) {
     document.getElementById('fb_login_token').value = response.authResponse.accessToken;
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
-    FB.api('/me', function (response) {
-        if (type === "login") {
-            fbSubmitloginForm(response.authResponse.accessToken);
-        } else if (type === "signup") {
-            fbSubmitSignupForm(response.authResponse.accessToken);
-        }
-    });
+    if (type === "login") {
+        fbSubmitloginForm(response.authResponse.accessToken);
+    } else if (type === "signup") {
+        fbSubmitSignupForm(response.authResponse.accessToken);
+    }
 }
 
 
