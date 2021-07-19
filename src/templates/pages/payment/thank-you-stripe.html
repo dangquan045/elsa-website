@@ -283,7 +283,7 @@
     </div>
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
-    	{% if environ == 'DEV' %}
+    	{% if environ != 'PROD' %}
 		    var base_payment_url = "https://payment-stag.elsanow.co"
         {% else %}
             var base_payment_url = "https://payment.elsanow.co"

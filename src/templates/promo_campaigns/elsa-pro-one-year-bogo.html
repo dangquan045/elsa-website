@@ -670,7 +670,7 @@
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var _membership = 'one_year_credit';
-        {% if environ == 'DEV' %}
+        {% if environ != 'PROD' %}
             var base_payment_url = "https://payment-stag.elsanow.co"
         {% else %}
             var base_payment_url = "https://payment.elsanow.co"
