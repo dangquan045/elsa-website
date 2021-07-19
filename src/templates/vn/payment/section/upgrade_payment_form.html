@@ -406,11 +406,11 @@
                                     <input id="email" name="email" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group name hide">
-                                    <label for="name">{% trans 'Name (As appear on your card)' %}</label>
+                                    <label for="name">{% trans 'Name (as appears on your card)' %}</label>
                                     <input id="name" name="name" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group cardbox hide">
-                                    <label for="card-element">{% trans 'Card' %}</label>
+                                    <label for="card-element">{% trans 'Card details' %}</label>
                                     <div id="card-element" class="card-element">
                                         <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon" style="padding-right: 0px;">
                                             <i class="fa fa-credit-card"></i>
@@ -441,6 +441,7 @@
                                 <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;">
                                 </div>
                                 <button id="submit">{% trans 'Pay' %}</button>
+                                <p id="one-year-text" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring yearly charge of {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} will automatically apply and start on {% now "jS F Y" %}. We’ll email you 7 days before your trial ends. You may cancel at any time in your payment settings. By clicking ‘Start Your 7 Day Free Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
                             </form>
                         </div>
                     </div>
