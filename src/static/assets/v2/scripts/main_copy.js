@@ -100,7 +100,11 @@ function check_paypal(is_pay, button) {
 }
 
 function getProducts() {
-    var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
+    if (typeof base_payment_url === 'undefined') {
+        // the variable is defined
+        var base_payment_url = "https://payment.elsanow.co"
+    }
+    var url_products = `${base_payment_url}/payments/products?type=` + type_product + '&codes=' + DISCOUNT_CODE;
     $.get(
         url_products,
         function (data) {
@@ -113,7 +117,11 @@ function getProducts() {
 }
 
 function getPayments() {
-    var url_payment = 'https://payment-stag.elsanow.co/account/payments';
+    if (typeof base_payment_url === 'undefined') {
+        // the variable is defined
+        var base_payment_url = "https://payment.elsanow.co"
+    }
+    var url_payment = `${base_payment_url}/account/payments`;
     var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
     $.ajax({
         url: url_payment,

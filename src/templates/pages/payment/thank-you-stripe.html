@@ -283,6 +283,11 @@
     </div>
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
+    	{% if environ == 'DEV' %}
+		    var base_payment_url = "https://payment-stag.elsanow.co"
+        {% else %}
+            var base_payment_url = "https://payment.elsanow.co"
+        {% endif %}
         var checkVoucher;
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
         var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
@@ -330,7 +335,7 @@
             if (subId != '') {
                 loadingL();
                 $.ajax({
-                    url: 'https://payment-stag.elsanow.co/account/subscription/' + subId,
+                    url: `${base_payment_url}/account/subscription/` + subId,
                     dataType: 'json',
                     type: 'get',
                     contentType: 'application/json',
@@ -364,7 +369,7 @@
             var token = getSessionToken();
             if (subId != '') {
                 $.ajax({
-                    url: 'https://payment-stag.elsanow.co/account/payment/' + subId,
+                    url: `${base_payment_url}/account/payment/` + subId,
                     dataType: 'json',
                     type: 'get',
                     contentType: 'application/json',

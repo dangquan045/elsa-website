@@ -788,6 +788,11 @@
                 }
             }
         });
+        {% if environ == 'DEV' %}
+            var base_payment_url = "https://payment-stag.elsanow.co"
+        {% else %}
+            var base_payment_url = "https://payment.elsanow.co"
+        {% endif %}
     </script>
 {% endif %}
 
