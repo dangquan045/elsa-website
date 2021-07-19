@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+.pw-error {
+    text-align: left;
+    line-height: 17px;
+    width: 100%;
+    margin-top: .25rem;
+    font-size: 80%;
+    color: #dc3545;
+}
+
+.signup-btn{
+    border:none;
+}
+
+.elsa-upgrade-container .title{
+    font-size: 40px;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+.facebook-btn {
+    background: #5890FF;
+    border-radius: 28px;
+    padding: 18px 81px;
+    border-color: #5890FF;
+    font-weight: 500 !important;
+}
+
+.signup-btn {
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    border-radius: 28px;
+}
+
+#js-elsa-signup .btn,
+#js-elsa-signin .btn {
+    width: 380px;
+    height: 56px;
+}
+
+#js-elsa-signup .form-control,
+#js-elsa-signin .form-control {
+    height: 48px;
+}
+
+#js-elsa-signup .elsa-upgrade-container,
+#js-elsa-signin .elsa-upgrade-container {
+    width: 380px;
+}
+
+#facebook-signup-btn {
+    font-family: 'Roboto', sans-serif;
+}
+
+.hidden {
+    display: none;
+}
+
+#js-elsa-signup .alert-danger,
+#js-elsa-signin  .alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+#js-elsa-signup .alert, #js-elsa-signin .alert {
+    position: relative;
+    padding: .75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+}
+
+@media (max-width: 576px) { 
+
+    #js-elsa-signup .elsa-upgrade-container,
+    #js-elsa-signin .elsa-upgrade-container {
+        width: 80%;
+    }
+
+    #js-elsa-signup .btn,
+    #js-elsa-signin .btn {
+        width: 80%;
+        height: 56px;
+    }
+
+    #signup-btn {
+        font-size: 14px;
+    }
+
+    .facebook-btn {
+        font-size: 14px;
+    }
+
+    .elsa-upgrade-container .title{
+        font-size: 24px !important;
+    }
+
+    .elsa-upgrade-container .decs{
+        font-size: 16px !important;
+    }
+
+    .footer-signup {
+        width:80% !important;
+    }
+ }
+
+
+@media (max-width: 360px) { 
+
+    #js-elsa-signup .elsa-upgrade-container,
+    #js-elsa-signin .elsa-upgrade-container {
+        width: 80%;
+    }
+
+    #js-elsa-signup .btn,
+    #js-elsa-signin .btn {
+        width: 80%;
+        height: 56px;
+    }
+
+    #signup-btn {
+        font-size: 12px;
+    }
+
+    .facebook-btn {
+        font-size: 12px;
+    }
+
+    .elsa-upgrade-container .title{
+        font-size: 18px !important;
+    }
+
+    .elsa-upgrade-container .decs{
+        font-size: 12px !important;
+    }
+
+    .footer-signup {
+        width:80% !important;
+    }
+ }

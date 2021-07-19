@@ -25,18 +25,19 @@ from django.conf import settings
 from django.views.decorators.http import require_GET
 
 from api.fundiin import CreateOrder
-from api.models import ChatbotLead, OrderVAT
+from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.landing_views import LandingPageAffiliate
 from elsawebsite.utils.currency_format import two_decimal_number
+from elsawebsite.utils.throttling import real_ip
 from zohoelsa.models import Leads, LeadsGlobal
 # from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
 from .utils import zoho, payment_portal, gsheet
 from helper import profile as pf
-from elsawebsite.utils import ELSA_INFO, get_ip
+from elsawebsite.utils import ELSA_INFO, get_ip, get_device
 from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 
@@ -235,7 +236,6 @@ class DiscountAPI(BaseLeadView):
 
     def handle(self, data):
         order_description = self.check_first_price(data)
-        print(data)
         if not order_description:
             return self.bad_prie_response()
         discount_second = None
@@ -308,10 +308,14 @@ class DiscountAPI(BaseLeadView):
             'crm_id': request.POST.get('crm_id', ''),
             'type': request.POST.get('type', 'LEAD'),
             'method': request.POST.get('method', ''),
+            'order_no': request.POST.get('order_no', ''),
+            'session_token': request.POST.get('session_token', ''),
             'web_tracking_lead_source': request.POST.get('web_tracking_lead_source',
                                                          request.POST.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
             'cookie': request.COOKIES,
+            'user_ip': real_ip(request),
+            'device': get_device(request),
         }
         return JsonResponse(self.handle(data))
 
@@ -418,11 +422,92 @@ class DiscountAPIPaypal(DiscountMultiAPI):
         order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session)
         signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{data["membership"]}_{data["currency"]}')
         discount_code = data['discount_code']
+
+        if len(data['session_token']) > 0:
+            Subscription.new(crm_id=crm_id,
+                             email=data['email'],
+                             membership=data['membership'],
+                             name=data['name'],
+                             phone=data['phone'],
+                             session_token=data['session_token'],
+                             user_ip=data['user_ip'],
+                             discount_code=data['discount_code'],
+                             voucher=data['voucher'],
+                             type=data['type'],
+                             currency=data['currency'],
+                             lead_source=data['lead_source'],
+                             order_id=order_no,
+                             amount=str(amt),
+                             method='paypal'
+                             )
+
         return {
             'signature': signature,
             'order_no': order_no,
             'discount_code': discount_code
         }
+
+
+class DiscountAPIStripeOnetime(DiscountMultiAPI):
+    default_currency = 'usd'
+
+    def generate_payment_params(self, is_valid, new_price, order_description, data):
+        print(f'[data] {data}')
+        if is_valid:
+            amt = new_price
+        else:
+            amt = data['price']
+
+        amt = two_decimal_number(amt)
+        crm_id = data["crm_id"]
+        if not crm_id:
+            logger.warning(f"crm_id empty: {data}")
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+            data["crm_id"] = crm_id
+            self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
+                                  data['membership'], extra_crmid='STRIPE')
+        if data['web_tracking_lead_source']:
+            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
+
+        json_data = {
+            'discount_code': data['discount_code'],
+            'crm_id': crm_id
+        }
+
+        if data['order_no']:
+            payment_info = payment_portal.StripeOnetimeTweak.get_user_info(data['order_no'])
+            if payment_info:
+                json_data['order_no'] = data['order_no']
+                return json_data
+
+        resp = self.get_stripe_token(amt, data["currency"])
+        if not resp.get('is_error'):
+            payment = resp.get('response')
+            token = payment.get('id')
+            session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'], data['phone'], data['email'], data['discount_code'],
+                                                                     data['voucher'], data['type'], data['name'], str(amt),
+                                                                     data["currency"], data['lead_source'], crm_id, data['device'])
+            json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(token, session)
+
+            Subscription.new(crm_id=crm_id,
+                             email=data['email'],
+                             membership=data['membership'],
+                             name=data['name'],
+                             phone=data['phone'],
+                             session_token=data['session_token'],
+                             user_ip=data['user_ip'],
+                             discount_code=data['discount_code'],
+                             voucher=data['voucher'],
+                             type=data['type'],
+                             currency=data['currency'],
+                             lead_source=data['lead_source'],
+                             order_id=json_data['order_no'],
+                             amount=str(amt),
+                             method=settings.STRIPE_METHOD
+                             )
+        return json_data
 
 
 class DiscountAPIFundiin(DiscountMultiAPI):
@@ -487,8 +572,8 @@ class DiscountAPIMojo(DiscountMultiAPI):
         _type = data.get('type', 'LEAD')
         lead_source = data.get('lead_source', '')
         pay_url = self.generate_url_function(crm_id, membership, amt, order_description,
-                                                   discount_code, email, phone, name, _type, lead_source=lead_source,
-                                                   )
+                                             discount_code, email, phone, name, _type, lead_source=lead_source,
+                                             )
         return {self.return_key: pay_url}
 
 
@@ -610,8 +695,8 @@ class XenditUrl(BaseLeadView):
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_xendit_url(record_id, membership, amount, order_description,
-                                                   discount_code, email, phone, name, _type, lead_source=lead_source,
-                                                   )
+                                                     discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                     )
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
 
@@ -636,6 +721,29 @@ class PayooForm(BaseLeadView):
                                                                   order_description, membership, name, phone,
                                                                   email, record_id, discount_code, data_type=_type,
                                                                   lead_source=lead_source)
+                                       ), content_type='application/json')
+
+
+class StripeSubOrder(BaseLeadView):
+    http_method_names = ['get']
+
+    def get(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', '')
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        return HttpResponse(json.dumps(self.generate_order_stripe_sub(amount_order,
+                                                                      order_description, membership, name, phone,
+                                                                      email, record_id, discount_code, data_type=_type,
+                                                                      lead_source=lead_source)
                                        ), content_type='application/json')
 
 

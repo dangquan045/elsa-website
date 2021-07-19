@@ -761,7 +761,7 @@ class OrderVAT(ElsaModel):
 class Subscription(ElsaModel):
     order_id = models.CharField(max_length=100, null=True, blank=True)
     crm_id = models.CharField(max_length=160)
-    voucher_code = models.CharField(max_length=24, null=True, blank=True)
+    voucher_code = models.CharField(max_length=200, null=True, blank=True)
     email = models.CharField(max_length=200, null=True, blank=True)
     reason = models.TextField(null=True, blank=True)
     is_success = models.BooleanField(default=False)
@@ -775,7 +775,7 @@ class Subscription(ElsaModel):
 
     @classmethod
     def new(cls, **kwargs):
-        fields = ['email', 'membership', 'crm_id']
+        fields = ['email', 'membership', 'crm_id', 'order_id']
         return cls._new(fields, **kwargs)
 
     @classmethod
