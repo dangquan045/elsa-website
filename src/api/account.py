@@ -98,11 +98,17 @@ class LoginView(View):
                 res = json.loads(response.text)
                 session_token = res['session']
                 external_id = res['profile']['external_id']
+                user_email = email
+                if request_type == 'fb_login':
+                    user = self._get_elsa_user_by_id(external_id)
+                    if (user and user['email']):
+                        user_email = user['email']
+                
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
                     return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'server': server}), content_type='application/json', status=201)
+                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email':user_email,'server': server}), content_type='application/json', status=201)
             except:
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
@@ -122,9 +128,9 @@ class LoginView(View):
         s = Session()
         payload = {"id": [external_id], "ts": int(time.time())}
         if settings.ELSA_STAGE in ('development', 'staging'):
-            url = settings.settings.STAGING_URL + '/i/api/2/customers'
+            url = settings.STAGING_URL + '/i/api/2/customers'
         else:
-            url = settings.settings.PRODUCTION_URL + '/i/api/2/customers'
+            url = settings.PRODUCTION_URL + '/i/api/2/customers'
         raw = Request(method="GET", url=url, params=payload)
         cooked = s.prepare_request(raw)
         url_parts = urlparse(cooked.url)
@@ -132,12 +138,10 @@ class LoginView(View):
         cooked.headers["ELSA_SIGNATURE"] = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
                             data.encode("UTF-8"), hashlib.sha256).hexdigest()
         cooked.headers["ELSA_ACCESS"] = settings.VOUCHER_ELSA_ACCESS
-        
         rsp = s.send(cooked)
         rsp.raise_for_status()
         # Extract the user info.
         customers = rsp.json().get("customers")
-        import pdb; pdb.set_trace()
         if not customers:
             return None
         return customers[0]
@@ -203,9 +207,14 @@ class SignUp(LoginView):
             res = json.loads(login_response.text)
             session_token = res['session']
             external_id = res['profile']['external_id']
+            user_email = email
+            if request_type == 'fb_signup':
+                user = self._get_elsa_user_by_id(external_id)
+                if (user and user['email']):
+                    user_email = user['email']
             # get session token to pass to voucher
             return HttpResponse(json.dumps(
-                {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id,'server': server}), content_type='application/json', status=201)
+                {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id,'user_email':user_email,'server': server}), content_type='application/json', status=201)
 
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'

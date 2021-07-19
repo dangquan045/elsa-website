@@ -89,3 +89,38 @@
         width:80% !important;
     }
  }
+
+
+@media (max-width: 360px) { 
+
+    #js-elsa-signup .elsa-upgrade-container,
+    #js-elsa-signin .elsa-upgrade-container {
+        width: 80%;
+    }
+
+    #js-elsa-signup .btn,
+    #js-elsa-signin .btn {
+        width: 80%;
+        height: 56px;
+    }
+
+    #signup-btn {
+        font-size: 12px;
+    }
+
+    .facebook-btn {
+        font-size: 12px;
+    }
+
+    .elsa-upgrade-container .title{
+        font-size: 18px !important;
+    }
+
+    .elsa-upgrade-container .decs{
+        font-size: 12px !important;
+    }
+
+    .footer-signup {
+        width:80% !important;
+    }
+ }
