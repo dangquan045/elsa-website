@@ -30,6 +30,7 @@ from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
+
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 INSTAMOJO_METHOD = settings.INSTAMOJO_METHOD
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -127,6 +128,10 @@ class BaseView(View):
     @staticmethod
     def generate_payoo_params(*args, **kwargs):
         return payment_portal.generate_payoo_params(*args, **kwargs)
+
+    @staticmethod
+    def generate_order_stripe_sub(*args, **kwargs):
+        return payment_portal.generate_stripe_sub_order(*args, **kwargs)
 
     @staticmethod
     def generate_payoo_qr(*args, **kwargs):
@@ -264,6 +269,14 @@ class BaseView(View):
 
         return {'status': validate_status, 'message': message}
 
+    @staticmethod
+    def get_stripe_token(*args, **kwargs):
+        return payment_portal.get_stripe_token(*args, **kwargs)
+
+    @staticmethod
+    def purchase_stripe_onetime(*args, **kwargs):
+        return payment_portal.purchase_stripe_onetime(*args, **kwargs)
+
 
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
@@ -310,7 +323,7 @@ class BasePaymentView(BaseView, s3.Converter):
 
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
-                self.subscription(crm_id, voucher_dict, order_no, membership)
+                self.auto_redeem(crm_id, voucher_dict, order_no, membership)
             else:
                 self.send_email(customer_name, customer_email, voucher_list,
                                 discount_code, customer_country,
@@ -320,7 +333,7 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
+            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code, method=method)
@@ -356,17 +369,53 @@ class BasePaymentView(BaseView, s3.Converter):
             return voucher_list
         return self.get_voucher_list(order_no)
 
-    def subscription(self, crm_id, voucher_dict, order_id, membership):
+    def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                                   lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                                   method, payment_info):
+        voucher_list = ['subscription']  # for subscription we dont need voucher
+        now = datetime.datetime.now()
+        formatted_date = now.strftime("%Y-%m-%d")
+        usd_amount = self.convert_to_usd(amount, currency)
+        if currency.lower() == 'vnd':
+            vnd_amount = amount
+        else:
+            vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+        _membership_amount = usd_amount
+        self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                  price_reducing_code=price_reducing_code)
+        self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            price_reducing_code=price_reducing_code)
+
+        self.save_payment(crm_id, lead_source, method.lower(),
+                          user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                     'type': _type, 'country': customer_country},
+                          payment_info={'data': payment_info},
+                          discount_info={'voucher': voucher_list, 'membership': membership,
+                                         'amount': usd_amount, 'currency': 'USD',
+                                         'discount_code': discount_code,
+                                         'price_reducing_code': price_reducing_code,
+                                         'vnd': vnd_amount},
+                          campaign_info={})
+        # return {}  
+
+    def auto_redeem(self, crm_id, voucher_dict, order_id, membership):
         try:
-            # redeem
-            data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+            data = None
+            if order_id is not None:
+                data = Subscription.get(order_id=order_id)
+                if data is None:
+                    data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+
             if data is None:
-                email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f"Can't find subscription with [crm_id] {crm_id}, [membership] {membership}, [order_id] {order_id}")
+                email.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f"Can't find auto_redeem with [crm_id] {crm_id}, [membership] {membership}, [order_id] {order_id}")
                 # check if wrong membership
                 data = Subscription.get(crm_id=crm_id, is_success=False)
                 if data is not None:
                     # clone the exists and continue
-                    logger.warning(f'Find subscription [order_id] {order_id} [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
+                    logger.warning(f'find auto redeem [order_id] {order_id} [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
                     data = Subscription.clone(data)
                     data.membership = membership
 
@@ -393,25 +442,25 @@ class BasePaymentView(BaseView, s3.Converter):
                             data.data = json_data
                             flag = True
                         else:
-                            logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
+                            logger.info(f'auto redeem failed [{response.status_code}] {response.text}')
                             data.reason = f'text: {response.text} - status_code {response.status_code}'
                     else:
                         data.reason = 'No session_token or user_ip'
                 else:
                     data.reason = 'No voucher_code'
                 data.save()
-                logger.info(f'Apply subscription [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
+                logger.info(f'apply auto redeem [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
             return flag
         except Exception as e:
-            email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f'Error: {e}')
-            logger.exception(f'subscription [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {e}')
+            email.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
+            logger.exception(f'auto redeem [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
             return False
 
-    def wait_for_subscription(self, order_id):
+    def wait_for_auto_redeem(self, order_id):
         count = 0
         while True:
             try:
-                is_success = self.check_subscription(order_id)
+                is_success = self.check_auto_redeem_success(order_id)
             except:
                 is_success = False
             if is_success:
@@ -422,7 +471,7 @@ class BasePaymentView(BaseView, s3.Converter):
                     raise ValueError('Timeout')
                 time.sleep(1)
 
-    def check_subscription(self, order_id):
+    def check_auto_redeem_success(self, order_id):
         data = Subscription.get(order_id=order_id)
         if data is not None:
             return data.is_success
@@ -484,7 +533,7 @@ class BasePaymentView(BaseView, s3.Converter):
     def bonus(price_reducing_code, membership=''):
         """For email template"""
         return discount.bonus(price_reducing_code, membership)
-        
+
     # remove this when event expired on 30/04/2021
     def send_mail_coupon_fpt(self, to_list, to_email):
         coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
@@ -517,6 +566,7 @@ class BasePaymentView(BaseView, s3.Converter):
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
+
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
                  **kwargs, **self.conditions(), **self.raffle(to_email)}
 
@@ -529,6 +579,22 @@ class BasePaymentView(BaseView, s3.Converter):
             if country == 'VN':
                 self.send_mail_coupon_fpt(to_list, to_email)
 
+        except Exception as e:
+            logger.exception("Send Email failed")
+
+    def send_email_sub_stripe(self, name, to_email, template, subject, **kwargs):
+        try:
+            plaintext = get_template(f'{self.email_template_folder}/{template}.txt')
+            htmly = get_template(f'{self.email_template_folder}/{template}.html')
+
+            d = {'name': name, 'customer_email': to_email,
+                 **kwargs, **self.conditions(), **self.raffle(to_email)}
+
+            subject, from_email = subject, settings.EMAIL_HOST_USER
+            to_list = [parse.unquote(to_email), self.to_email]
+            text_content = plaintext.render(d)
+            html_content = htmly.render(d)
+            email.send_mail_v2_async(to_list, subject, text_content, html_content)
         except Exception as e:
             logger.exception("Send Email failed")
 
@@ -622,7 +688,7 @@ class BasePaymentView(BaseView, s3.Converter):
                             _OXFORD_VOUCHER_KEY = 'Oxford'
                             if len(membership_bogo) > _num and membership_bogo[_num] in OXFORD_BOOKS:
                                 _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
-                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num+3] in OXFORD_BOOKS:
+                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num + 3] in OXFORD_BOOKS:
                                 _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
 
                             _voucher_dict = voucher_util.gen_voucher_list(_OXFORD_MEMBERSHIP_TYPE, 1, 100, membership_bogo, 0)
@@ -681,7 +747,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                 membership, _membership_amount, formatted_date=formatted_date, device=device,
                                 price_reducing_code=price_reducing_code)
         gsheet.special_sheets(membership, voucher_list, customer_email, discount_code,
-                       _membership_amount, discount_percent, formatted_date=formatted_date)
+                              _membership_amount, discount_percent, formatted_date=formatted_date)
 
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
@@ -719,8 +785,8 @@ class BasePaymentView(BaseView, s3.Converter):
             if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
                 # one deal one payment
                 SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                                   discount_info=discount_info, payment_info=payment_info,
-                                   campaign_info=campaign_info)
+                                                discount_info=discount_info, payment_info=payment_info,
+                                                campaign_info=campaign_info)
             else:
                 SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                                    discount_info=discount_info, payment_info=payment_info,
@@ -794,7 +860,7 @@ class MultiMembership:
         return memberships
 
     def get_discount_percent(self, discount_code, currency, amt, membership):
-        return self.get_first_discount_plan( membership, discount_code=discount_code, currency=currency)['discount_percent']
+        return self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)['discount_percent']
 
     def get_first_discount_plan(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
@@ -885,7 +951,7 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
     currency = 'usd'
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                        method='paypal', price_reducing_code='', lead_source=''):
+                         method='paypal', price_reducing_code='', lead_source=''):
         voucher_list = {}
         code = None
         if price_reducing_code:
