@@ -23,7 +23,7 @@ function selectPackage(package) {
     var membership = package;
   
     if (package === 'life_time') {
-        $('#free-trial-text').hide();
+        $('.recurring-alert').hide();
         $('#stripe-form button').text('Pay');
         membership = 'lifetime_membership';
         $("#elsa-paypal-option-btn").show();
@@ -31,13 +31,14 @@ function selectPackage(package) {
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
         $('#stripe-form button').text('Start Your Free 7 Day Trial');
+      
+        $('.recurring-alert').hide();
+        $(`#${package}_text`).show();
         membership = `${package}_credit`;
+
         $("#elsa-paypal-option-btn").hide();
         $("#elsa-stripe-option-btn").css("max-width", "100%");
         $("#elsa-stripe-option-btn").css("width", "100%");
-        var price = $(`div[data-type=${membership}]`).find('.sale-price').text();
-        $('#free-trial-text .price').text(price);
-        $('#free-trial-text').show();
     }
 
     $(".plan-summary").hide();
