@@ -15,12 +15,12 @@ from hubspot.crm.associations import (
     PublicObjectId,
 )
 
-from third_parties.hubspot_tool.exceptions import (
+from .exceptions import (
     HubSpotException,
     MissingConfiguration,
     DuplicateDataError,
 )
-from third_parties.hubspot_tool.settings import HUBSPOT_API_KEY
+from .settings import HUBSPOT_API_KEY
 
 
 class HubSpotTool:
@@ -69,9 +69,8 @@ class HubSpotTool:
         client_full_name: str,
         client_phone_number: str,
         job_title: str,
-        message: str,
+        note: str,
         ads_kwargs: dict,
-        contact_kwargs: dict,
     ):
         if not company_name or not client_email:
             raise ValueError("company_name and client_email cannot be None")
@@ -83,11 +82,11 @@ class HubSpotTool:
         # Create company
         company = self.client.crm.companies.basic_api.create(
             simple_public_object_input={
-                "properties": {
+                "properties" : {
                     "name": company_name,
                     "lifecyclestage": "marketingqualifiedlead",
                     "lead_source": "Website / Landing page",
-                    **ads_kwargs,
+                    **ads_kwargs
                 }
             }
         )
@@ -111,8 +110,7 @@ class HubSpotTool:
                         "lastname": last_name,
                         "mobilephone": client_phone_number,
                         "jobtitle": job_title,
-                        "message": message,
-                        **contact_kwargs
+                        "message": note,
                     }
                 }
             )
@@ -132,4 +130,3 @@ class HubSpotTool:
             batch_input_public_association=batch_input_public_association,
         )
         return company
-
