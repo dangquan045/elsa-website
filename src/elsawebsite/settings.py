@@ -22,7 +22,6 @@ BASE_DIR = os.path.dirname(MAIN_DIR)
 env_path = os.path.join(MAIN_DIR, '.env')
 load_dotenv(dotenv_path=env_path, override=False)
 
-
 ELSA_STAGE = os.getenv('ELSA_STAGE')
 print('--------------------')
 print(ELSA_STAGE)
@@ -70,11 +69,13 @@ STAGING_VOUCHER_URL = os.getenv('VOUCHER_SERVER') + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?" \
-										  "deliver_to="
+                                          "deliver_to="
 STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
+# STAGING PAYMENT URL
+STAGING_PAYMENT_URL = "https://payment-stag.elsanow.co"
 
 # USER PRODUCTION URL
-#PRODUCTION_URL = "https://pool.elsanow.io/user" 
+# PRODUCTION_URL = "https://pool.elsanow.io/user"
 # this needs to be reviewed as we need to have an URL per region.
 # if we dont do it since the traffic is then again redirected via cloudflare
 # the headers for x-forwarded-for and cf-connecting-ip  are sanitised
@@ -94,50 +95,50 @@ NEW_VOUCHER_CREATION_URL = os.getenv('NEW_VOUCHER_CREATION_URL')
 VOUCHER_ELSA_ACCESS = os.getenv('VOUCHER_ELSA_ACCESS')
 VOUCHER_SECRET_KEY = os.getenv('VOUCHER_SECRET_KEY')
 
-#x access tokens
+# x access tokens
 PRODUCTION_TOKEN = os.getenv('PRODUCTION_TOKEN')
 DEVELOPMENT_TOKEN = os.getenv('DEVELOPMENT_TOKEN')
 # Application definition
 
 INSTALLED_APPS = [
-	"django.contrib.admin",
-	"django.contrib.auth",
-	"django.contrib.contenttypes",
-	"django.contrib.sessions",
-	"django.contrib.messages",
-	"django.contrib.staticfiles",
-	"django.contrib.gis.geoip2",
-	"elsawebsite",
-	"zohoelsa.apps.ZohoelsaConfig",
-	"dhl.apps.DhlConfig",
-	"api.apps.ApiConfig",
-	"influencers.apps.InfluencersConfig",
-	"corsheaders",
-	"discount.apps.DiscountConfig",
-	"payoo.apps.PayooConfig",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django.contrib.gis.geoip2",
+    "elsawebsite",
+    "zohoelsa.apps.ZohoelsaConfig",
+    "dhl.apps.DhlConfig",
+    "api.apps.ApiConfig",
+    "influencers.apps.InfluencersConfig",
+    "corsheaders",
+    "discount.apps.DiscountConfig",
+    "payoo.apps.PayooConfig",
     'social_django',
-	"django.contrib.humanize"
+    "django.contrib.humanize"
 ]
 
 # MIDDLEWARE_CLASSES = [
-	# "django.middleware.security.SecurityMiddleware",
-	# "django.contrib.sessions.middleware.SessionMiddleware",
-	# "django.middleware.common.CommonMiddleware",
-	# "django.middleware.csrf.CsrfViewMiddleware",
-	# "django.contrib.auth.middleware.AuthenticationMiddleware",
-	# "django.contrib.auth.middleware.SessionAuthenticationMiddleware",
-	# "django.contrib.messages.middleware.MessageMiddleware",
-	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
+# "django.middleware.security.SecurityMiddleware",
+# "django.contrib.sessions.middleware.SessionMiddleware",
+# "django.middleware.common.CommonMiddleware",
+# "django.middleware.csrf.CsrfViewMiddleware",
+# "django.contrib.auth.middleware.AuthenticationMiddleware",
+# "django.contrib.auth.middleware.SessionAuthenticationMiddleware",
+# "django.contrib.messages.middleware.MessageMiddleware",
+# "django.middleware.clickjacking.XFrameOptionsMiddleware",
 # ]
 MIDDLEWARE = [
-	'django.middleware.common.BrokenLinkEmailsMiddleware',
-	'elsawebsite.utils.throttling.ReverseProxy',
-	'django.contrib.sessions.middleware.SessionMiddleware',
-	'django.middleware.locale.LocaleMiddleware',
-	'corsheaders.middleware.CorsMiddleware',
-	'django.middleware.common.CommonMiddleware',
-	'django.contrib.auth.middleware.AuthenticationMiddleware',
-	'django.contrib.messages.middleware.MessageMiddleware'
+    'django.middleware.common.BrokenLinkEmailsMiddleware',
+    'elsawebsite.utils.throttling.ReverseProxy',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware'
 ]
 
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
@@ -147,9 +148,9 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 CORS_ORIGIN_WHITELIST = [
     "https://elsaspeak.blog",
-	"http://cms-elsa.elsanow.io",
-	"https://vn-stag.elsaspeak.com",
-	"https://vn.elsaspeak.com",
+    "http://cms-elsa.elsanow.io",
+    "https://vn-stag.elsaspeak.com",
+    "https://vn.elsaspeak.com",
     # "http://localhost:8000",
     # "http://127.0.0.1:5500",
 ]
@@ -161,27 +162,27 @@ CORS_ORIGIN_REGEX_WHITELIST = [
 ROOT_URLCONF = "elsawebsite.urls"
 
 TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
-						"../templates")
+                                     "../templates")
 TEMPLATE_PATH = os.environ.get("TEMPLATE_PATH", TEMPLATE_PATH_DEFAULT)
 TEMPLATES = [
-	{
-		"BACKEND": "django.template.backends.django.DjangoTemplates",
-		"DIRS": [
-			TEMPLATE_PATH
-		],
-		"APP_DIRS": True,
-		"OPTIONS": {
-			"context_processors": [
-				"django.template.context_processors.debug",
-				"django.template.context_processors.request",
-				"django.template.context_processors.i18n",
-				"django.contrib.auth.context_processors.auth",
-				"django.contrib.messages.context_processors.messages",
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [
+            TEMPLATE_PATH
+        ],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.template.context_processors.i18n",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
                 'social_django.context_processors.backends',
                 'social_django.context_processors.login_redirect',
-			],
-		},
-	},
+            ],
+        },
+    },
 ]
 
 AUTHENTICATION_BACKENDS = (
@@ -198,14 +199,14 @@ WSGI_APPLICATION = "elsawebsite.wsgi.application"
 DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 
 DATABASES = {
-	'default': {
-		'ENGINE': 'django.db.backends.postgresql',
-		'NAME': os.getenv('DATABASES_NAME'),
-		'USER': os.getenv('DATABASES_USER'),
-		'PASSWORD': os.getenv('DATABASES_PASSWORD'),
-		'HOST': os.getenv('DATABASES_HOST'),
-		'PORT': os.getenv('DATABASES_PORT'),
-	}
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('DATABASES_NAME'),
+        'USER': os.getenv('DATABASES_USER'),
+        'PASSWORD': os.getenv('DATABASES_PASSWORD'),
+        'HOST': os.getenv('DATABASES_HOST'),
+        'PORT': os.getenv('DATABASES_PORT'),
+    }
 }
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
@@ -216,7 +217,7 @@ DATABASES = {
 # 	}
 # }
 
-#geoip2 database
+# geoip2 database
 GEOIP_PATH_DEFAULT = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
 GEOIP_PATH = os.environ.get("GEOIP_PATH", GEOIP_PATH_DEFAULT)
 
@@ -224,22 +225,22 @@ GEOIP_PATH = os.environ.get("GEOIP_PATH", GEOIP_PATH_DEFAULT)
 # https://docs.djangoproject.com/en/1.9/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
-	{
-		"NAME": "django.contrib.auth.password_validation."
-				"UserAttributeSimilarityValidator",
-	},
-	{
-		"NAME": "django.contrib.auth.password_validation."
-				"MinimumLengthValidator",
-	},
-	{
-		"NAME": "django.contrib.auth.password_validation."
-				"CommonPasswordValidator",
-	},
-	{
-		"NAME": "django.contrib.auth.password_validation."
-				"NumericPasswordValidator",
-	},
+    {
+        "NAME": "django.contrib.auth.password_validation."
+                "UserAttributeSimilarityValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation."
+                "MinimumLengthValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation."
+                "CommonPasswordValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation."
+                "NumericPasswordValidator",
+    },
 ]
 
 # add LOGDNA
@@ -248,53 +249,53 @@ LOGDNA_INGESTION_KEY = os.getenv('LOGDNA_INGESTION_KEY')
 LOG_SLACK_WEBHOOK_URL = os.getenv('LOG_SLACK_WEBHOOK_URL')
 
 LOGGING = {
-	'version': 1,
-	'disable_existing_loggers': True,
-	"formatters": {
-		"verbose": {
-			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
-			"datefmt": "%Y-%m-%dT%H:%M:%S"
-		}
-	},
-	'handlers':
-	{
-		'mail_admins':
-		{
-			'level': 'ERROR',
-			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-		},
-		# 'logdna': {
-		# 	'level': logging.DEBUG,
-		# 	'class': 'logging.handlers.LogDNAHandler',
-		# 	'key': LOGDNA_INGESTION_KEY,
-		# 	'options': {
-		# 		'app': 'website',
-		# 		'index_meta': True,
-		# 	},
-		# },
-		"console": {
-			"level": "DEBUG",
-			"class": "logging.StreamHandler",
-			"formatter": "verbose",
-		},
-	},
-	'loggers':
-	{
-		'': {
-			'handlers': ['console'],
-			'level': 'INFO'
-		},
-		'django':
-		{
-			'handlers': ['mail_admins'],
-			'propagate': True,
-			# 'level': 'DEBUG',
-		},
-		# 'django.db.backends': {
-		# 	'level': 'DEBUG',
-		# 	'handlers': ['console'],
-		# }
-	},
+    'version': 1,
+    'disable_existing_loggers': True,
+    "formatters": {
+        "verbose": {
+            "format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
+            "datefmt": "%Y-%m-%dT%H:%M:%S"
+        }
+    },
+    'handlers':
+        {
+            'mail_admins':
+                {
+                    'level': 'ERROR',
+                    'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+                },
+            # 'logdna': {
+            # 	'level': logging.DEBUG,
+            # 	'class': 'logging.handlers.LogDNAHandler',
+            # 	'key': LOGDNA_INGESTION_KEY,
+            # 	'options': {
+            # 		'app': 'website',
+            # 		'index_meta': True,
+            # 	},
+            # },
+            "console": {
+                "level": "DEBUG",
+                "class": "logging.StreamHandler",
+                "formatter": "verbose",
+            },
+        },
+    'loggers':
+        {
+            '': {
+                'handlers': ['console'],
+                'level': 'INFO'
+            },
+            'django':
+                {
+                    'handlers': ['mail_admins'],
+                    'propagate': True,
+                    # 'level': 'DEBUG',
+                },
+            # 'django.db.backends': {
+            # 	'level': 'DEBUG',
+            # 	'handlers': ['console'],
+            # }
+        },
 }  # if not DEBUG else {}
 
 # if not DEBUG and not LOGDNA_ENABLED:
@@ -315,15 +316,15 @@ USE_L10N = True
 USE_TZ = True
 
 LANGUAGES = (
-	('en', _('English')),
-	('ja', _('表示言語')),
-	('vi', _('Tiếng Việt')),
-	('id', _('bahasa Indonesia')),
-	('th', _('ภาษาไทย Thailand')),
-	('hi', _('Indian')),
-	('es', _('Español')),
-	('br', _('Brazilian')),
-	('en-us', _('American')),
+    ('en', _('English')),
+    ('ja', _('表示言語')),
+    ('vi', _('Tiếng Việt')),
+    ('id', _('bahasa Indonesia')),
+    ('th', _('ภาษาไทย Thailand')),
+    ('hi', _('Indian')),
+    ('es', _('Español')),
+    ('br', _('Brazilian')),
+    ('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
 
@@ -332,14 +333,13 @@ LANGUAGES = (
 # STATIC_ROOT = os.path.join(BASE_DIR, "static")
 STATIC_URL = "/static/" if DEBUG else "/"
 STATICFILES_DIRS = [
-	os.path.join(BASE_DIR, "static"),
-	'/var/www/elsa/static/'
+    os.path.join(BASE_DIR, "static"),
+    '/var/www/elsa/static/'
 ]
 PROJECT_PATH = os.path.join(os.path.dirname(__file__))
 LOCALE_PATHS = [
-	PROJECT_PATH + '/locale'
+    PROJECT_PATH + '/locale'
 ]
-
 
 CRM_LOGIN_EMAIL = os.getenv('CRM_LOGIN_EMAIL')
 CRM_LOGIN_PASSWORD = os.getenv('CRM_LOGIN_PASSWORD')
@@ -359,6 +359,8 @@ MOJO_AUTH_TOKEN = os.getenv('MOJO_AUTH_TOKEN')
 XENDIT_METHOD = 'xendit'
 XENDIT_API_KEY = os.getenv('XENDIT_API_KEY')
 XENDIT_CALLBACK_TOKEN = os.getenv('XENDIT_CALLBACK_TOKEN')
+
+STRIPESUB_METHOD = 'stripe_sub'
 
 PAYOO_USERNAME = os.getenv('PAYOO_USERNAME')
 PAYOO_SHOP_ID = os.getenv('PAYOO_SHOP_ID')
@@ -383,14 +385,14 @@ WEBHOOK_ZOHO_TOKEN = os.getenv('WEBHOOK_ZOHO_TOKEN')
 WEBHOOK_CHATFUEL_TOKEN = os.getenv('WEBHOOK_CHATFUEL_TOKEN')
 
 SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
-						"../templates/pages/sitemap")
+                                   "../templates/pages/sitemap")
 DEFAULT_USER_EMAIL = "crm.admin@elsanow.io"
 
 # rate limit settings
 DEFAULT_LIMIT_RATE = '10/m'
-PROXY_TRUSTED_IPS  = ['172.31.13.26', '172.31.42.172']
-PROD_PROXY_COUNT   = 1
-RATELIMIT_ENABLE   = False
+PROXY_TRUSTED_IPS = ['172.31.13.26', '172.31.42.172']
+PROD_PROXY_COUNT = 1
+RATELIMIT_ENABLE = False
 NON_ZOHO_PREFIX = 'NONZOHO-'
 ENVIRON = os.getenv('ENVIRON', 'DEV')
 SOCIAL_AUTH_URL_NAMESPACE = 'social'
@@ -401,18 +403,18 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.getenv('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET')
 SOCIAL_AUTH_GOOGLE_WHITELISTED_DOMAINS = ['elsanow.io']
 
 IGNORABLE_500_URLS = [
-	re.compile(r'^/app/reset-password'),
+    re.compile(r'^/app/reset-password'),
 ]
 
 IGNORABLE_404_URLS = [
-	re.compile(r'^/wp-content/'),
-	re.compile(r'^/*\.html'),
-	re.compile(r'^/app/reset-password'),
-	re.compile(r'^/api/jsonws/invoke'),
-	re.compile(r'^/apple-touch-icon.*\.png$'),
-	re.compile(r'^/android-icon'),
-	re.compile(r'^/favicon\.ico$'),
-	re.compile(r'^/robots\.txt$'),
+    re.compile(r'^/wp-content/'),
+    re.compile(r'^/*\.html'),
+    re.compile(r'^/app/reset-password'),
+    re.compile(r'^/api/jsonws/invoke'),
+    re.compile(r'^/apple-touch-icon.*\.png$'),
+    re.compile(r'^/android-icon'),
+    re.compile(r'^/favicon\.ico$'),
+    re.compile(r'^/robots\.txt$'),
 ]
 
 # gsheet
@@ -465,16 +467,16 @@ TWILIO_TOKEN = os.getenv('TWILIO_TOKEN')
 MERCHANT_ID = os.getenv('MERCHANT_ID')
 DOMAIN = os.getenv('DOMAIN', 'https://elsaspeak.com')
 if ELSA_STAGE == 'staging':
-	DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
-	CORS_ORIGIN_WHITELIST.extend([
-		'https://elsa.toponseek.com',
-		'https://elsacms.toponseek.com',
-		'https://elsaspeak.com'
-	])
+    DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
+    CORS_ORIGIN_WHITELIST.extend([
+        'https://elsa.toponseek.com',
+        'https://elsacms.toponseek.com',
+        'https://elsaspeak.com'
+    ])
 if ELSA_STAGE == 'development':
-	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
+    DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
 
-PAYOO_API=os.getenv('PAYOO_API', 'https://www.payoo.vn/v2/paynow/order/create')
+PAYOO_API = os.getenv('PAYOO_API', 'https://www.payoo.vn/v2/paynow/order/create')
 
 # ZOHO CRM CREDS
 ZOHO_CRM_BASE_URL = os.getenv('ZOHO_CRM_BASE_URL', 'https://www.zohoapis.com/crm/v2/')
@@ -504,3 +506,7 @@ GG_ADS_DEVELOPER_TOKEN = os.getenv('GG_ADS_DEVELOPER_TOKEN')
 GG_ADS_CLIENT_ID = os.getenv('GG_ADS_CLIENT_ID')
 GG_ADS_CLIENT_SECRET = os.getenv('GG_ADS_CLIENT_SECRET')
 GG_ADS_REFRESH_TOKEN = os.getenv('GG_ADS_REFRESH_TOKEN')
+
+# Payment Server
+STRIPE_METHOD = 'stripe'
+PAYMENT_URL = os.getenv('PAYMENT_URL')

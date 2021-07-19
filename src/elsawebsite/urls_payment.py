@@ -15,6 +15,7 @@ urlpatterns = [
     url(r"^get-mojo-url$", lead_views.MojoUrl.as_view(), name="get-mojo-url"),
     url(r"^get-xendit-url$", lead_views.XenditUrl.as_view(), name="get-xendit-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
+    url(r"^get-stripe-sub_order$", lead_views.StripeSubOrder.as_view(), name="get-stripe-sub_order"),
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
     url(r"^new-payment/thank-you/mojo", payment_views.MojoReturn.as_view(), name="return_mojo_get"),
@@ -29,10 +30,15 @@ urlpatterns = [
     url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
+    url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
+    url(r"^thank-you/sub_stripe", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_get"),
+    # Stripe
+    url(r"^thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
+    url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
-	url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
-	url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
+    url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
+    url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-all", landing_views.QuantityPaymentAllPackages.as_view(), name="quantity-payment-all"),
@@ -78,5 +84,6 @@ urlpatterns = [
     url(r"^check-discount-xendit$", lead_views.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
     url(r"^check-discount-qr$", lead_views.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
     url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
+    url(r"^check-discount-stripe-onetime", lead_views.DiscountAPIStripeOnetime.as_view(), name="check-discount-stripe"),
     url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
 ]

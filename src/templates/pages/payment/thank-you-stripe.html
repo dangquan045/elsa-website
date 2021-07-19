@@ -1,0 +1,455 @@
+{% extends "pages/base_payment.html" %}
+{% load static %}
+{% load i18n %}
+{% load ui_filters %}
+{% block scriptFB %}
+    <script>
+        fbq('init', '325175681738700');
+        fbq('track', 'CompleteOnlinePayment')
+    </script>
+{% endblock %}
+{% block style %}
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
+        @font-face {
+            font-family: 'SF Display';
+            font-weight: normal;
+            font-style: normal;
+            src: url('{% static "assets/v2/fonts/appspecial/sf-ui-display-medium-58646be638f96.otf" %}') format("opentype");
+        }
+
+        @font-face {
+            font-family: GraublauWeb;
+            src: url("path/GraublauWeb.otf") format("opentype");
+        }
+
+
+        body {
+            font-family: "SF Display";
+            width: 100%;
+            color: #222326;
+            min-height: 100%;
+        }
+
+        .navbar {
+            position: relative;
+            min-height: 90px;
+            border: 1px solid transparent;
+            border-bottom: 1px solid #C4C4C4;
+            margin-bottom: 32px;
+            background-color: white;
+            text-align: center;
+            display: block;
+        }
+
+        nav img {
+            width: 150px;
+            height: 50px;
+            margin: 16px 0 16px 60px;
+            float: left;
+        }
+
+        .header-text {
+            font-size: 16px;
+            line-height: 21px;
+            font-weight: 700;
+            float: right;
+            margin: 30px 60px 30px 0px;
+        }
+
+        .center-text {
+            font-size: 40px;
+            line-height: 60px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #121131;
+            max-width: 790px;
+            margin: auto;
+        }
+
+        .center-sub-text {
+            font-size: 18px;
+            line-height: 24px;
+        }
+
+        .center-sub-text-1 {
+            font-size: 16px;
+            line-height: 21px;
+        }
+
+        .center-button {
+            text-align: center;
+            font-size: 24px;
+            line-height: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+            width: 360px;
+            display: inline-block;
+            border-radius: 50px;
+            padding: 22px 0px;
+            margin-top: 30px;
+        }
+
+        .center-button-1 {
+            border: 1px solid #cfcfcf;
+            text-align: center;
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 700;
+            color: #2F80ED;
+            width: 346px;
+            display: inline-block;
+            border-radius: 16px;
+            padding: 11px 0px;
+            margin-bottom: 8px;
+        }
+
+        .center-content {
+            text-align: center;
+            margin-top: 250px;
+        }
+
+        .center-content-1 {
+            text-align: center;
+            margin-top: 94px;
+        }
+
+        .center-content-2 {
+            text-align: center;
+            margin-top: 64px;
+        }
+
+        .center-image {
+            width: 320px;
+            margin-bottom: 32px;
+        }
+
+        .center-image-1 {
+            margin-top: 22px;
+            width: 320px;
+            margin-bottom: 16px;
+        }
+
+        .center-sub-link {
+            /* font-size: 13px; */
+            line-height: 24px;
+            color: #2F80ED;
+            text-decoration: underline;
+
+        }
+
+        .center-button-1 {
+            border: 1px solid #cfcfcf;
+            text-align: center;
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 700;
+            color: #2F80ED;
+            width: 500px;
+            display: inline-block;
+            border-radius: 16px;
+            padding: 11px 0px;
+            margin-bottom: 8px;
+        }
+
+        .voucher-redeem {
+            font-size: 20px;
+            line-height: 32px;
+        }
+
+        .voucher-redeem a {
+            color: #2F80ED;
+        }
+
+        @media (max-width: 768px) {
+
+            nav img {
+                width: 120px;
+                height: 40px;
+                margin: 12px 0 12px 20px;
+                float: left;
+            }
+
+            .header-text {
+                margin: 20px 20px 20px 0px;
+            }
+
+            .center-button {
+                width: 340px;
+            }
+
+            .center-content {
+                margin-top: 200px;
+            }
+
+            .center-content-1 {
+                margin-top: 25px;
+            }
+
+            .center-content-2 {
+                margin-top: 32px;
+            }
+
+            .center-text {
+                line-height: 32px;
+                margin-bottom: 32px;
+                margin-left: 16px;
+                margin-right: 16px;
+                font-size: 3.5vh;
+            }
+
+            .center-button-1 {
+                width: auto;
+            }
+        }
+    </style>
+{% endblock %}
+{% block scriptGTM %}
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-T96GNZT');</script>
+    <!-- End Google Tag Manager -->
+{% endblock %}
+{% block content %}
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T96GNZT"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav class="navbar">
+        <div class="desktop">
+            <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.png" %}" alt=""></a>
+            <!-- <p class="header-text">Đăng xuất</p>-->
+        </div>
+    </nav>
+    <div class="center-content-2">
+        <h1 class="center-text">
+            <div class="success" style="display: none;">
+                Congratulations on your first step in improving your English speaking skills!
+            </div>
+            <div class="inactive" style="display: none;">
+
+            </div>
+            <div class="not-create-yet" style="display: none;">
+                Your subscription is not created successfully yet. Please try again later.
+            </div>
+            <div class="failed" style="display: none;">
+                Your payment didn’t go through. Please try a different payment method or try again later.
+            </div>
+            <div class="voucher-not-created" style="display: none;">
+                We are processing your order and will send you an activation email when it’s ready.
+            </div>
+        </h1>
+        <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
+        <div class="container">
+            {% if is_onetime %}
+                <div class="row" style="padding: 20px;">
+                    <div class="voucher-redeem" style="display: none;"></div>
+                </div>
+            {% endif %}
+            <div class="row">
+                <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                    <div class="row" style="display: inline-flex;">
+                        <div class="col-md-6 self-center">
+                            <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886"
+                               style="padding-right: 14px;" target="_blank">
+                                <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple" alt="apple">
+                            </a>
+                        </div>
+                        <div class="col-md-6 self-center">
+                            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US"
+                               target="_blank">
+                                <img src="{% static 'assets/img/covid-19/google.svg' %}" id="google" alt="google">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% include "pieces/loader.html" %}
+    <script type="text/javascript">
+    	{% if environ != 'PROD' %}
+		    var base_payment_url = "https://payment-stag.elsanow.co"
+        {% else %}
+            var base_payment_url = "https://payment.elsanow.co"
+        {% endif %}
+        var checkVoucher;
+        var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
+        var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
+        var auto_redeem_failed = '{{ auto_redeem_failed|yesno:"true,false" }}';
+        var voucher_list = {% if is_onetime %}{{ voucher_list|safe }}{% else %}[]{% endif %};
+
+        var getParameterByName = function (name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        };
+
+        var getRawParams = function (name) {
+            var url = window.location.href;
+            var params = {};
+            var parser = document.createElement('a');
+            parser.href = url;
+            var query = parser.search.substring(1);
+            var vars = query.split('&');
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split('=');
+                params[pair[0]] = decodeURIComponent(pair[1]);
+            }
+            return params[name] ?? '';
+        };
+
+        var getSessionToken = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object) {
+                var dateString = object.timestamp;
+                var now = new Date().getTime();
+                return object.value;
+            } else {
+                return null;
+            }
+        };
+
+        var getSubPaymentDetail = function () {
+            var subId = getParameterByName('id');
+            var token = getSessionToken();
+            if (subId != '') {
+                loadingL();
+                $.ajax({
+                    url: `${base_payment_url}/account/subscription/` + subId,
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader('x-session-token', token);
+                        xhr.setRequestHeader('store', 'stripe');
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        console.log(data);
+                        if (data.status == 'active') {
+                            $('.success').show();
+                        }
+                        if (data.status == 'inactive')
+                            $('.inactive').append(data.detail).show()
+                        stopLoadingL();
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        stopLoadingL();
+                        $('.not-create-yet').show();
+                        console.log(errorThrown);
+                    }
+                });
+            } else {
+                $('.not-create-yet').show();
+            }
+        };
+
+        var getPaymentDetail = function () {
+            loadingL();
+            var subId = getRawParams('id');
+            var token = getSessionToken();
+            if (subId != '') {
+                $.ajax({
+                    url: `${base_payment_url}/account/payment/` + subId,
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader('x-session-token', token);
+                        xhr.setRequestHeader('store', 'stripe');
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        console.log(data);
+                        if (data.status == 'failed') {
+                            $('.failed').show();
+                        } else {
+                            $('.voucher-not-created').show();
+                            checkVoucher = setInterval(checkVoucherCreated, 15000);
+                        }
+                        stopLoadingL();
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        stopLoadingL();
+                        console.log(errorThrown);
+                    }
+                });
+            } else {
+                $('.not-create-yet').show();
+            }
+        };
+
+        var checkVoucherCreated = function () {
+            var subId = getParameterByName('id');
+            if (subId != '') {
+                $.ajax({
+                    url: '/payment/thank-you/stripe',
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    data: {
+                        id: subId,
+                        is_check_voucher: 1
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        console.log(data);
+                        if (data['voucher_created'] == true && (data['is_redeemed'] == true || data['auto_redeem_failed'] == true)) {
+                            clearInterval(checkVoucher);
+                            show_voucher(data);
+                        }
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        console.log(errorThrown);
+                    }
+                });
+            } else {
+                $('.voucher-not-created').show();
+            }
+        };
+
+        var show_voucher = function (data) {
+            $('.voucher-not-created').hide();
+            $('.success').show();
+            if (data['voucher_list'].length > 0) {
+                var ele = $('.voucher-redeem');
+                ele.append("<p>Below is your activation code to unlock your access:</p>");
+                data['voucher_list'].forEach(val => ele.append(`<a class="center-button-1">${val}</a>`));
+                ele.append('<p>Check out the <a target="_blank" href="https://youtu.be/FKdSGneXikU">video tutorials</a> on how to activate the code</p>')
+                ele.show();
+            }
+        };
+
+        // handle call api payment to check payment success/fail
+        $("document").ready(function () {
+            if (is_onetime == 'true') {
+                if (is_redeemed == 'true') {
+                    show_voucher({
+                        voucher_list: voucher_list,
+                    });
+                } else {
+                    getPaymentDetail();
+                }
+            } else {
+                getSubPaymentDetail();
+            }
+        })
+    </script>
+{% endblock %}

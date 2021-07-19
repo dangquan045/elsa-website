@@ -1,0 +1,118 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+
+<div class="elsa-modal modal fade" id="js-elsa-signup" tabindex="-1" role="dialog" aria-labelledby=""
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+                <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+                    <h4 class="font-weight-semibold title">{% trans 'Create a free account' %}</h4>
+                    <p class="decs" style="margin-top: 2px; font-size:18px;">{% blocktrans %}Already have an account?
+                        <a href="#" id="change2-login-btn">Login</a>{% endblocktrans %}
+                    </p>
+
+                    <!-- facebook signup -->
+                    <form action="/app/signup" method="post" id="fb_signup">
+                        <input type="hidden" id="fb_signup_token" name="facebook_token">
+                    </form>
+                    <button id="facebook-signup-btn"
+                        class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                        onclick="checkLoginState('signup');">
+                        <img src="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2" />
+                        {% trans 'Sign up with facebook' %}
+                    </button>
+                    <!-- facebook signup -->
+
+                    <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
+                    <!-- email signup -->
+                    <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
+                        <form id="signup-form" method="POST" style="width:100%;">
+                            <input type="hidden" name="finish_onboard" value="false">
+                            <input type="hidden" class="server" name="server">
+                            <div class="input-group">
+                                <input type="text" class="form-control my-2" id="signup_username"
+                                    placeholder="{% trans 'Name' %}" name="username" autofocus>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
+                                    name="email" id="signup_email" required="required">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control my-2"
+                                    placeholder="{% trans 'Your password' %}" required="required" class="password"
+                                    id="signup_password" name="password" minlength="6">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control my-2"
+                                    placeholder="{% trans 'Confirm your password' %}" required="required"
+                                    class="password" id="confirm_signup_password" name="confirm_password" minlength="8">
+                            </div>
+                        </form>
+                        <p class="footer-signup" style="width: 60%; margin:auto; font-size: 14px; margin-top:32px; text-align: center;">
+                            {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and
+                            <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}
+                        </p>
+                        <div class="alert alert-danger" role="alert" id="signup-error" style="margin-bottom:0px;display:none;" class="hidden"></div>
+                        <button
+                            class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto"
+                            type="submit" id="signup-btn" style="margin-top: 12px;">{% trans 'Create My Free Account' %}</button>
+                    </div>
+
+                    <!-- email signup -->
+                </div>
+                <!-- login container start -->
+                <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto"
+                    style="display: none;">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+                    <h4 class="font-weight-semibold title" >{% trans 'Login to your account' %}</h4>
+                    <p class="decs" style="margin-top: 2px; font-size:18px;">{% blocktrans %}Don't have an account?
+                        <a href="#" id="change2-signup-btn">Sign Up</a>{% endblocktrans %}
+                    </p>
+
+                    <!-- facebook signup -->
+                    <form action="/app/signup" method="post" id="login">
+                        <input type="hidden" id="fb_login_token" name="facebook_token">
+                    </form>
+                    <button id="facebook-signup-btn"
+                        class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                        onclick="checkLoginState('login');">
+                        <img src="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2" />
+                        {% trans 'Login with facebook' %}
+                    </button>
+                    <!-- facebook signup -->
+
+                    <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
+                    <!-- email signup -->
+                    <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
+                        <form id="login-form" method="POST" name="login" style="width:100%;">
+                            <div class="input-group">
+                                <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
+                                    name="email" id="login_email" required="required">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control my-2"
+                                    placeholder="{% trans 'Your password' %}" required="required" class="password"
+                                    id="login_password" name="password" minlength="6">
+                            </div>
+                            <div class="alert alert-danger" role="alert" id="login-error" style="margin-bottom:0px;display:none;" class="hidden"></div>
+                            <button
+                                class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn  flex items-center justify-center mx-auto"
+                                type=" submit" id="login-btn" style="margin-top: 12px;">{% trans 'Login' %}</button>
+                        </form>
+
+                    </div>
+
+                    <!-- email signup -->
+                </div>
+                <!-- login container end -->
+            </div>
+        </div>
+    </div>
+</div>

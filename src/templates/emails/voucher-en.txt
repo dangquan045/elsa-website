@@ -1,14 +1,23 @@
-Dear {{name}}
+{% load ui_filters %}
+Dear {{ name }}
 
 Thank you for your payment. Your transaction has been completed, and a receipt for your purchase has been emailed to you. You may log into your account at www.paypal.com to view details of this transaction.
 
-Thanks a lot for your subscription to ELSA Pro membership from {{discount_code}}
+Thanks a lot for your subscription to ELSA Pro membership from {{ discount_code }}
 
 Below is your activation code to unlock your access:
 
 {% for voucher in voucher_list %}
-	{{voucher}}
-{%endfor%}
+    {% if forloop.first %}
+        {% if is_auto_redeem %}
+	        {{ voucher }} is redeemed to your account
+        {% else %}
+            {{ voucher }}
+        {% endif %}
+	{% else %}
+	    {{ voucher }}
+	{% endif %}
+{% endfor %}
 
 
 WARNING: One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: support@elsanow.io)
@@ -34,4 +43,4 @@ Best,
 ELSA
 
 
-Note: A copy of the code and the instruction has also been sent to your email at {{customer_email}}
+Note: A copy of the code and the instruction has also been sent to your email at {{ customer_email }}
