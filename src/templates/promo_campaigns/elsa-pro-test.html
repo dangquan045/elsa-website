@@ -25,7 +25,7 @@
     {% else %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?v=1.0.2">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     {% endif %}
@@ -152,6 +152,7 @@
 
 
 
+
                 {% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}"
              alt="Elsa Speak AI" class="navbar-logo">
         {% if partner_logo != '' %}
@@ -219,8 +220,7 @@
                 <div class="col-12 col-lg-4 order-lg-1 order-1 package_lifetime_membership">
                     <div class="item item-1 item-highlighted bg-white wow fadeInUp">
                         {% if prices.discount_percent.lifetime_membership %}
-                            <div
-                                    class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
+                            <div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
                                 {% trans 'Discount' %}
                                 <br/>
                                 <span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>
@@ -228,8 +228,7 @@
                         {% endif %}
                         <div class="elsa-pricing-info"
                              {% if extra_info and extra_info.lifetime_background %}style="{{ extra_info.lifetime_background }}"{% endif %}>
-                            <div
-                                    class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+                            <div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
                                 {% trans 'Favorite pack' %}
                             </div>
                             <div class="name text-dark font-weight-semibold">
@@ -272,111 +271,111 @@
                         </ul>
                     </div>
                 </div>
-                <div class="col-12 col-lg-4 order-lg-2 order-2 package_one_year_credit">
+                <div class="col-12 col-lg-4 order-lg-2 order-2 package_one_month_credit">
                     <div class="item item-2 bg-white wow fadeInRight" data-wow-delay="0.5s">
-                    {% if prices.discount_percent.one_month_credit %}
-                        <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                            {% trans 'Discount' %}
-                            <br/>
-                            <span class="rate">{{ prices.discount_percent.one_month_credit }}%</span>
-                        </div>
-                    {% endif %}
-                    <div class="elsa-pricing-info">
-                        <div class="name text-dark font-weight-semibold">
-                            {% trans 'ELSA PRO pack for 1-year' %}
-                        </div>
-                        <div class="sale-price text-info font-weight-bold">
-                            {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
-                        </div>
                         {% if prices.discount_percent.one_month_credit %}
-                            <div class="original-price text-line-through text-secondary">
-                                {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}
+                            <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+                                {% trans 'Discount' %}
+                                <br/>
+                                <span class="rate">{{ prices.discount_percent.one_month_credit }}%</span>
                             </div>
                         {% endif %}
-                        <div class="cta">
-                            <a href="javascript:;" data-type="one_month_credit"
-                               {% if country == 'VN' %}onclick="payment.step1(1)"
-                               {% else %}onclick="selectPackage('one_month')"{% endif %}
-                               class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
-                                {% trans 'Purchase 1-month pack' %}
-                            </a>
+                        <div class="elsa-pricing-info">
+                            <div class="name text-dark font-weight-semibold">
+                                {% trans 'ELSA PRO pack for 1-month' %}
+                            </div>
+                            <div class="sale-price text-info font-weight-bold">
+                                {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
+                            </div>
+                            {% if prices.discount_percent.one_month_credit %}
+                                <div class="original-price text-line-through text-secondary">
+                                    {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}
+                                </div>
+                            {% endif %}
+                            <div class="cta">
+                                <a href="javascript:;" data-type="one_month_credit"
+                                   {% if country == 'VN' %}onclick="payment.step1(1)"
+                                   {% else %}onclick="selectPackage('one_month')"{% endif %}
+                                   class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
+                                    {% trans 'Purchase 1-month pack' %}
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <ul class="elsa-plan-features list-unstyled text-left">
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {% trans 'Elsa dictionary' %}
-                        </li>
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {% trans "Lessons' contents are updated constantly" %}
-                        </li>
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
-                        </li>
-                        <!-- TODO: check this -->
-                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+                        <ul class="elsa-plan-features list-unstyled text-left">
                             <li>
                                 <i class="elsa-icon icon-check"></i>
-                                Thời gian học 1 năm
+                                {% trans 'Elsa dictionary' %}
                             </li>
-                        {% endif %}
-                    </ul>
-                </div>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                {% trans "Lessons' contents are updated constantly" %}
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
+                            </li>
+                            <!-- TODO: check this -->
+                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+                                <li>
+                                    <i class="elsa-icon icon-check"></i>
+                                    Thời gian học 1 năm
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
                 </div>
                 <div class="col-12 col-lg-4 order-lg-2 order-2 package_one_day_credit">
                     <div class="item item-2 bg-white wow fadeInRight" data-wow-delay="0.5s">
-                    {% if prices.discount_percent.one_day_credit %}
-                        <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                            {% trans 'Discount' %}
-                            <br/>
-                            <span class="rate">{{ prices.discount_percent.one_day_credit }}%</span>
-                        </div>
-                    {% endif %}
-                    <div class="elsa-pricing-info">
-                        <div class="name text-dark font-weight-semibold">
-                            {% trans 'ELSA PRO pack for 1-day' %}
-                        </div>
-                        <div class="sale-price text-info font-weight-bold">
-                            {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
-                        </div>
                         {% if prices.discount_percent.one_day_credit %}
-                            <div class="original-price text-line-through text-secondary">
-                                {{ prices.base_prices.one_day_credit|intcomma:False|currency:prices.currency}}
+                            <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+                                {% trans 'Discount' %}
+                                <br/>
+                                <span class="rate">{{ prices.discount_percent.one_day_credit }}%</span>
                             </div>
                         {% endif %}
-                        <div class="cta">
-                            <a href="javascript:;" data-type="one_day_credit"
-                               {% if country == 'VN' %}onclick="payment.step1(1)"
-                               {% else %}onclick="selectPackage('one_day')"{% endif %}
-                               class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
-                                {% trans 'Purchase 1-day pack' %}
-                            </a>
+                        <div class="elsa-pricing-info">
+                            <div class="name text-dark font-weight-semibold">
+                                {% trans 'ELSA PRO pack for 1-day' %}
+                            </div>
+                            <div class="sale-price text-info font-weight-bold">
+                                {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
+                            </div>
+                            {% if prices.discount_percent.one_day_credit %}
+                                <div class="original-price text-line-through text-secondary">
+                                    {{ prices.base_prices.one_day_credit|intcomma:False|currency:prices.currency}}
+                                </div>
+                            {% endif %}
+                            <div class="cta">
+                                <a href="javascript:;" data-type="one_day_credit"
+                                   {% if country == 'VN' %}onclick="payment.step1(1)"
+                                   {% else %}onclick="selectPackage('one_day')"{% endif %}
+                                   class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
+                                    {% trans 'Purchase 1-day pack' %}
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <ul class="elsa-plan-features list-unstyled text-left">
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {% trans 'Elsa dictionary' %}
-                        </li>
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {% trans "Lessons' contents are updated constantly" %}
-                        </li>
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
-                        </li>
-                        <!-- TODO: check this -->
-                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+                        <ul class="elsa-plan-features list-unstyled text-left">
                             <li>
                                 <i class="elsa-icon icon-check"></i>
-                                Thời gian học 1 năm
+                                {% trans 'Elsa dictionary' %}
                             </li>
-                        {% endif %}
-                    </ul>
-                </div>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                {% trans "Lessons' contents are updated constantly" %}
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
+                            </li>
+                            <!-- TODO: check this -->
+                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+                                <li>
+                                    <i class="elsa-icon icon-check"></i>
+                                    Thời gian học 1 năm
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -809,6 +808,11 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
 <script>
+    {% if environ != 'PROD' %}
+        var base_payment_url = "https://payment-stag.elsanow.co"
+    {% else %}
+        var base_payment_url = "https://payment.elsanow.co"
+    {% endif %}
     var required_validate_msg = "{% trans 'This field is required.' %}";
     var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
     var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
@@ -819,11 +823,6 @@
     var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
     var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
-    {% if environ != 'PROD' %}
-        var base_payment_url = "https://payment-stag.elsanow.co";
-    {% else %}
-        var base_payment_url = "https://payment.elsanow.co";
-    {% endif %}
 </script>
 <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
 <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.6"></script>
