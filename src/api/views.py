@@ -662,7 +662,7 @@ class LandingPageB2BView(View):
         organization_name = json_data.get("organization_name")
         phone_number = json_data.get("phone_number") or json_data.get("phone")
 
-        if not contact_email or name or not organization_name or not phone_number:
+        if not contact_email or not name or not organization_name or not phone_number:
             json_resp = {
                 "success": False,
                 "error_code": "MISSING_IN_REQUEST",
