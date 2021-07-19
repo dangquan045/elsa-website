@@ -684,6 +684,8 @@ class LandingPageB2BView(View):
         number_of_accounts = json_data.get("number_of_accounts", 0)
         type_account = json_data.get("type_account")
 
+        promotion_package = json_data.get("promotion_package", "")
+
         if job_function or number_of_accounts:
             message = str(number_of_accounts) + ". " + type_account + ". " + note
         else:
@@ -709,6 +711,7 @@ class LandingPageB2BView(View):
             "type_of_contact": type_of_contact,
             "job_function": job_function,
             "country": country,
+            "promotion_package": promotion_package
         }
 
         try:
