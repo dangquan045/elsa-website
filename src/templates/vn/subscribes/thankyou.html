@@ -228,7 +228,7 @@
             {% for voucher in voucher_list %}
                 {% if forloop.first %}
                     <p class="center-sub-text">Đã có lỗi xảy ra trong quá trình tự động kích
-                        hoạt {{ voucher|split_voucher }}, bạn vui
+                        hoạt {{ voucher|split_description }}, bạn vui
                         lòng kích hoạt bằng mã theo hướng dẫn dưới đây.</p>
                 {% endif %}
                 <input type="hidden" id="code-detail-{{ voucher|split_voucher }}" value="{{ voucher|split_voucher }}"/>
