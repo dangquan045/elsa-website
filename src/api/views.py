@@ -643,7 +643,7 @@ class LandingPageB2BView(View):
             logger.error(str(e))
             return HttpResponse(status=400)
 
-        if not json_data.get("email") or not json_data.get("name") or \
+        if not json_data.get("email") or \
                 not json_data.get("organization_name") or not json_data.get("phone_number"):
             json_resp = {
                 "success": False,
@@ -660,17 +660,34 @@ class LandingPageB2BView(View):
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        contact_email = json_data["email"]
-        name = json_data["name"]
-        organization_name = json_data["organization_name"]
-        phone_number = json_data["phone_number"]
+        contact_email = json_data.get("email")
+        name = json_data.get("name", None)
+        organization_name = json_data.get("organization_name")
+        phone_number = json_data.get("phone_number") or json_data.get("phone")
         country = json_data.get('country', '')
         job_title = json_data["job_title"] or 'optional'
-        note = json_data["note"] or 'hello'
+        note = json_data.get("note") or 'hello'
         submitted_time = datetime.utcnow()
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
         company_size = json_data.get('organization_size', 0)
         portal_type = json_data.get('type', 'Business')
+
+        # request demo form
+        firstname = json_data.get("firstname")
+        lastname = json_data.get("lastname")
+        type_of_contact = json_data.get("type_of_contact")
+        job_function = json_data.get("job_function")
+        number_of_accounts = json_data.get("number_of_accounts", 0)
+        type_account = json_data.get("type_account")
+
+        if not name:
+            name = firstname + " " + lastname
+
+        if job_function or number_of_accounts:
+            message = number_of_accounts + ". " + type_account + ". " + note
+        else:
+            message = note
+
         # ads params
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
@@ -686,6 +703,12 @@ class LandingPageB2BView(View):
             "expected_number_of_learner": expected_number_of_learner,
             "numberofemployees": company_size
         })
+
+        contact_kwargs = {
+            "type_of_contact": type_of_contact,
+            "job_function": job_function,
+        }
+
         try:
             company_obj = hubspot.create_new_company_and_contact(
                 company_name=organization_name,
@@ -693,8 +716,9 @@ class LandingPageB2BView(View):
                 client_full_name=name,
                 client_phone_number=phone_number,
                 job_title=job_title,
-                note=note,
+                message=message,
                 ads_kwargs=ads_kwargs,
+                contact_kwargs=contact_kwargs,
             )
         except DuplicateDataError as e:
             json_resp = {
@@ -719,7 +743,7 @@ class LandingPageB2BView(View):
                 "contact_email": contact_email,
                 "country": country,
                 "contact_phone_number": phone_number,
-                "note": note,
+                "note": message,
                 "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id)
             }
             text_content = plaintext.render(email_fill_dict)
