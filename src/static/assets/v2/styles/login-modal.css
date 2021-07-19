@@ -56,6 +56,21 @@
     display: none;
 }
 
+#js-elsa-signup .alert-danger,
+#js-elsa-signin  .alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+#js-elsa-signup .alert, #js-elsa-signin .alert {
+    position: relative;
+    padding: .75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+}
+
 @media (max-width: 576px) { 
 
     #js-elsa-signup .elsa-upgrade-container,
