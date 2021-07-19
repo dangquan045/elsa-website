@@ -8,7 +8,7 @@ var payment_method_id = '-1';
 
 var payWithCard = function (token, json) {
     $.ajax({
-        url: 'https://payment-stag.elsanow.co/account/payment',
+        url: '/account/payment',
         dataType: 'json',
         type: 'post',
         contentType: 'application/json',
@@ -37,7 +37,7 @@ var payWithCard = function (token, json) {
 
 var payWithCardSubscription = function (token, json) {
     $.ajax({
-        url: 'https://payment-stag.elsanow.co/account/subscription',
+        url: '/account/subscription',
         dataType: 'json',
         type: 'post',
         contentType: 'application/json',
@@ -136,7 +136,7 @@ var callback_create_stripe_order = function (data, membership) {
 };
 
 function getProducts(membership) {
-    var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
+    var url_products = '/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
     const _membership = membership;
     return $.get(
         url_products,
@@ -177,7 +177,7 @@ function convertMembershipToPackage(membership) {
 }
 
 function getPayments() {
-    var url_payment = 'https://payment-stag.elsanow.co/account/payment-methods';
+    var url_payment = '/account/payment-methods';
     return $.ajax({
         url: url_payment,
         type: "GET",
