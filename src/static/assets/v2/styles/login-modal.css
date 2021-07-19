@@ -9,11 +9,11 @@
     color: #dc3545;
 }
 
-.signup-btn{
-    border:none;
+.signup-btn {
+    border: none;
 }
 
-.elsa-upgrade-container .title{
+.elsa-upgrade-container .title {
     font-size: 40px;
     margin-top: 20px;
     font-weight: 700;
@@ -57,7 +57,7 @@
 }
 
 #js-elsa-signup .alert-danger,
-#js-elsa-signin  .alert-danger {
+#js-elsa-signin .alert-danger {
     color: #721c24;
     background-color: #f8d7da;
     border-color: #f5c6cb;
@@ -71,7 +71,7 @@
     border-radius: .25rem;
 }
 
-@media (max-width: 576px) { 
+@media (max-width: 576px) {
 
     #js-elsa-signup .elsa-upgrade-container,
     #js-elsa-signin .elsa-upgrade-container {
@@ -92,21 +92,21 @@
         font-size: 14px;
     }
 
-    .elsa-upgrade-container .title{
+    .elsa-upgrade-container .title {
         font-size: 24px !important;
     }
 
-    .elsa-upgrade-container .decs{
+    .elsa-upgrade-container .decs {
         font-size: 16px !important;
     }
 
     .footer-signup {
-        width:80% !important;
+        width: 80% !important;
     }
- }
+}
 
 
-@media (max-width: 360px) { 
+@media (max-width: 360px) {
 
     #js-elsa-signup .elsa-upgrade-container,
     #js-elsa-signin .elsa-upgrade-container {
@@ -127,15 +127,27 @@
         font-size: 12px;
     }
 
-    .elsa-upgrade-container .title{
+    .elsa-upgrade-container .title {
         font-size: 18px !important;
     }
 
-    .elsa-upgrade-container .decs{
+    .elsa-upgrade-container .decs {
         font-size: 12px !important;
     }
 
     .footer-signup {
-        width:80% !important;
+        width: 80% !important;
     }
- }
+}
+
+.elsa-svg.icon-paypal {
+    background-image: url(../images/paypal2.svg);
+    width: 94px;
+    height: 24px;
+    mix-blend-mode: luminosity;
+}
+
+.elsa-card .card-header.collapsed {
+    border: 0;
+    text-align: center;
+}

@@ -1950,9 +1950,10 @@ class StripeNotify(BasePaymentView):
                                                      'payment_amount': amount, 'payment_currency': currency,
                                                      'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                                       campaign_info={})
-                    if name == '':
-                        name = self.get_name('')
-                    self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
+                    if len(list(voucher_dict.keys())) > 1:
+                        if name == '':
+                            name = self.get_name('')
+                        self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
                 email.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
                 logger.exception(f'StripeNotify {str(e)}')
