@@ -644,15 +644,6 @@ class LandingPageB2BView(View):
             logger.error(str(e))
             return HttpResponse(status=400)
 
-        if not json_data.get("email") or \
-                not json_data.get("organization_name") or not json_data.get("phone_number"):
-            json_resp = {
-                "success": False,
-                "error_code": "MISSING_IN_REQUEST",
-                "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
-            }
-            return HttpResponse(status=400, content=json.dumps(json_resp))
-
         if not self.check_capcha(request):
             json_resp = {
                 "success": False,
@@ -663,10 +654,24 @@ class LandingPageB2BView(View):
 
         contact_email = json_data.get("email")
         name = json_data.get("name", None)
+        firstname = json_data.get("firstname")
+        lastname = json_data.get("lastname")
+        if not name:
+            name = firstname + " " + lastname
+
         organization_name = json_data.get("organization_name")
         phone_number = json_data.get("phone_number") or json_data.get("phone")
+
+        if not contact_email or name or not organization_name or not phone_number:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+                "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
         country = json_data.get('country', '')
-        job_title = json_data["job_title"] or 'optional'
+        job_title = json_data.get("job_title") or 'optional'
         note = json_data.get("note") or 'hello'
         submitted_time = datetime.utcnow()
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
@@ -674,18 +679,13 @@ class LandingPageB2BView(View):
         portal_type = json_data.get('type', 'Business')
 
         # request demo form
-        firstname = json_data.get("firstname")
-        lastname = json_data.get("lastname")
         type_of_contact = json_data.get("type_of_contact")
         job_function = json_data.get("job_function")
         number_of_accounts = json_data.get("number_of_accounts", 0)
         type_account = json_data.get("type_account")
 
-        if not name:
-            name = firstname + " " + lastname
-
         if job_function or number_of_accounts:
-            message = number_of_accounts + ". " + type_account + ". " + note
+            message = str(number_of_accounts) + ". " + type_account + ". " + note
         else:
             message = note
 
@@ -708,6 +708,7 @@ class LandingPageB2BView(View):
         contact_kwargs = {
             "type_of_contact": type_of_contact,
             "job_function": job_function,
+            "country": country,
         }
 
         try:
