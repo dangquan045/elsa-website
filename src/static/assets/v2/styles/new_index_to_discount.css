@@ -61,9 +61,6 @@
     margin-bottom: auto;
 }
 
-.plan-summary {
-    border: 1px solid #20af57 !important;
-}
 
 @media (max-width:1025px) {
     .elsa-svg.icon-paypal {
