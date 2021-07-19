@@ -96,7 +96,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         if 'Not able to redeem multiple FREE vouchers' in error:
             error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
                 else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
-        if 'depleted' in error:
+        elif 'depleted' in error:
             error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
                 else f"Invalid Code or expired {voucher}"
         elif 'already' in error:
