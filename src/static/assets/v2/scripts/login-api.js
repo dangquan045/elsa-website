@@ -39,10 +39,8 @@ function processResponse(response, type) {
 
     FB.api('/me', function (response) {
         if (type === "login") {
-            document.getElementById("fb_login").submit();
             fbSubmitloginForm(response.authResponse.accessToken);
         } else if (type === "signup") {
-            document.getElementById("fb_signup").submit();
             fbSubmitSignupForm(response.authResponse.accessToken);
         }
     });
