@@ -633,6 +633,11 @@
         
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
     <script>
+    	{% if environ == 'DEV' %}
+		    var base_payment_url = "https://payment-stag.elsanow.co"
+        {% else %}
+            var base_payment_url = "https://payment.elsanow.co"
+        {% endif %}
         var required_validate_msg = "{% trans 'This field is required.' %}";
         var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
         var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
