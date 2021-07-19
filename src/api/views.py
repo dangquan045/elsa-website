@@ -22,9 +22,10 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
+from hubspot.crm.companies.exceptions import ApiException
+# from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
-from discount.models import UniqueDiscountCode
+# from discount.models import UniqueDiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment_views import NewPayPal
@@ -727,7 +728,21 @@ class LandingPageB2BView(View):
                 "msg": str(e)
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
-
+        except ApiException as ee:
+            logger.exception('hubspot error')
+            try:
+                _ = json.loads(ee.body)
+            except:
+                raise ee
+            if _.get('category'):
+                json_resp = {
+                    "success": False,
+                    "error_code": _.get('category'),
+                    "msg": _.get('message')
+                }
+                return HttpResponse(status=400, content=json.dumps(json_resp))
+            else:
+                raise ee
         if company_obj:
             plaintext = get_template(f'{self.email_template_folder}/b2b-created-notify-en.txt')
             htmly = get_template(f'{self.email_template_folder}/b2b-created-notify-en.html')
