@@ -183,8 +183,8 @@ var showLoginMessageModal = function (type, message) {
 }
 
 jQuery.validator.addMethod("special_password", function (value, element) {
-    return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/i.test(value);
-}, "The password must contain at least eight characters, at least one number and both lower and uppercase letters");
+    return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/i.test(value);
+}, "The password must contain at least six characters, at least one number and both lower and uppercase letters");
 
 jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
     if (this.optional(element)) {
@@ -223,7 +223,7 @@ $("document").ready(function () {
             },
             password: {
                 required: true,
-                minlength: 8,
+                minlength: 6,
                 special_password: true,
                 notContainEmailPart: {
                     target: "#signup_email",
@@ -280,7 +280,7 @@ $("document").ready(function () {
         rules: {
             password: {
                 required: true,
-                minlength: 8,
+                minlength: 6,
                 normalizer: function (value) {
                     return $.trim(value);
                 }
