@@ -30,6 +30,8 @@ function selectPackage(package) {
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
+        $('#stripe-form button').text('Start Your Free 7 Day Trial');
+        $('#one-year-text').show();
         membership = `${package}_credit`;
         $("#elsa-paypal-option-btn").hide();
         $("#elsa-stripe-option-btn").css("max-width", "100%");
