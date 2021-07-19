@@ -37,13 +37,11 @@ function processResponse(response, type) {
     document.getElementById('fb_login_token').value = response.authResponse.accessToken;
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
-    FB.api('/me', function (response) {
-        if (type === "login") {
-            fbSubmitloginForm(response.authResponse.accessToken);
-        } else if (type === "signup") {
-            fbSubmitSignupForm(response.authResponse.accessToken);
-        }
-    });
+    if (type === "login") {
+        fbSubmitloginForm(response.authResponse.accessToken);
+    } else if (type === "signup") {
+        fbSubmitSignupForm(response.authResponse.accessToken);
+    }
 }
 
 
