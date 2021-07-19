@@ -1288,8 +1288,15 @@ class StripeSubNotify(XenditNotify):
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
             customer_name = name
-            # if event in ['TrialStarted', 'NewSubscription']:
-            #     self.send_email(customer_name, customer_email, [], discount_code, 'US')
+            if event == 'TrialStarted':
+                subject = 'Your Free Trial to Elsa Pro'
+                template = 'sub-stripe-trial'
+            elif event == 'NewSubscription':
+                subject = 'Purchase Confirmation'
+                template = 'sub-stripe-new'
+            
+            self.send_email_sub_stripe(customer_name, customer_email, template, subject)
+
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
                     self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
@@ -1911,7 +1918,7 @@ class StripeNotify(BasePaymentView):
                 payment_info = self._tweak.get_user_info(order_no)
 
                 if payment_info:
-                    membership, phone, email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
+                    membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
                     amount = float(amount)
                     discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
@@ -1929,14 +1936,14 @@ class StripeNotify(BasePaymentView):
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     else:
                         voucher_list = self.list_from_dict(voucher_dict)
-                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, email, discount_code, membership)
+                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-                    self.post_to_rev_tracking(order_no, discount_percent, voucher_list, email, discount_code,
+                    self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device)
-                    self.post_to_gsheet(order_no, discount_percent, voucher_list, email, discount_code,
+                    self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
-                                      user_info={'email': email},
+                                      user_info={'email': c_email},
                                       payment_info={'data': payment_info},
                                       discount_info={'voucher': voucher_list, 'membership': membership,
                                                      'amount': usd_amount, 'currency': 'USD',
@@ -1945,10 +1952,9 @@ class StripeNotify(BasePaymentView):
                                       campaign_info={})
                     if name == '':
                         name = self.get_name('')
-                    self.send_email(name, email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
+                    self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
             except Exception as e:
                 email.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
-                print(str(e))
                 logger.exception(f'StripeNotify {str(e)}')
                 pass
 

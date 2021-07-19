@@ -3,18 +3,28 @@
 {% load humanize %}
 {% load ui_filters %}
 <style>
-    #card-error {
+        #card-error {
             text-align: left;
             line-height: 17px;
             width: 100%;
-            margin-top: .25rem;
+            margin-top: -0.55rem;
             font-size: 80%;
             color: #dc3545;
         }
 
+        .card-box {
+            margin-bottom: 5px;
+            flex-grow: 1;
+            padding-right: 3px;
+        }
+
+        .paypal-box {
+            padding-left: 3px;
+        }
+
         .card-element {
             border-radius: 4px 4px 0 0;
-            padding: 12px;
+            padding: 10px 0px 10px 0px;
             display: flex;
             border: 1px solid #d1d8e0;
             height: 44px;
@@ -22,16 +32,22 @@
             background: white;
         }
 
+        .card-element-error {
+            border: 1px solid #dc3545 !important;
+            color: red !important;
+        }
+
         .card-month {
+            width: 45%;
             border: none;
-            margin: -8px -24px 0px -15px;
-            float: right;
+            display: inline-block;
+            margin-left:-32px;
         }
 
         .card-year {
+            width: 45%;
             border: none;
-            margin: -44px -24px 0px -15px;
-            float: right;
+            display: inline-block;
         }
 
         .card-number {
@@ -45,9 +61,11 @@
         }
 
         .card-cvc {
+            width: 80%;
             border: none;
             margin: -8px -10px 0px 0px;
-            float: right;
+            background-color: #ffffff00;
+            display: inline-block;
         }
 
         #payment-request-button {
@@ -56,10 +74,10 @@
 
         /* Buttons and links */
         #stripe-form button {
-            background: #31dfff;
+            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
             color: #ffffff;
             font-family: Arial, sans-serif;
-            border-radius: 0 0 4px 4px;
+            border-radius: 28px;
             border: 0;
             padding: 12px 16px;
             font-size: 16px;
@@ -69,6 +87,7 @@
             transition: all 0.2s ease;
             box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
             width: 100%;
+            margin-top: 24px;
         }
 
         #stripe-form button:hover {
@@ -104,6 +123,50 @@
             margin-bottom: 1rem;
             border: 1px solid transparent;
             border-radius: .25rem;
+        }
+
+        .form-control:disabled, .form-control[readonly] {
+            background-color: #e9ecef00;
+            opacity: 1;
+        }
+
+        @media (max-width: 575px) {
+            .card-box {
+                margin-bottom: 5px;
+                flex-grow: 1;
+                padding-right: 15px;
+            }
+
+            .paypal-box {
+                padding-left: 15px;
+            }
+
+            .card-element {
+                padding: 8px 0px 8px 0px;
+                height: 40px;
+            }
+
+            .p-00 {
+                padding:0px;
+            }
+
+            .card-year {
+                margin-left: -2px;
+            }
+
+            .card-month {
+                margin: 0px -8px 0px 4px;
+            }
+
+            .elsa-modal .modal-body {
+                padding:15px
+            }
+
+            .card-number {
+                margin-left: -36px;
+                width: 165%;
+            }
+
         }
 </style>
   <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
@@ -283,15 +346,16 @@
                             </div>
                         </div>
                         <div class="elsa-payment-method row" id="elsa-payment-method">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <label for="card-element">{% trans 'Select a payment method' %}</label>
+                            </div>
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
-                                <div class="card elsa-card active">
+                                <div class="card elsa-card active" style="height: 56px;">
                                     <a class="card-header collapsed" href="javascript:;" id="elsa-stripe"
-                                       style="text-align: center;">
-                                        <i class="fa fa-cc-amex"></i>
-                                        <i class="fa fa-cc-discover"></i>
-                                        <i class="fa fa-cc-visa"></i>
-                                        <i class="fa fa-cc-mastercard"></i>
-                                        <i class="fa fa-credit-card"></i>
+                                       style="text-align: center;margin-top: -3px;">
+                                        <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                        <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                        <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
                                         <span class="float-left text-body font-weight-semibold name"></span>
                                         <span class="toggle-icon">
                                         </span>
@@ -301,9 +365,9 @@
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
                                 <div class="card elsa-card">
                                     <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-                                        <i class="elsa-svg icon-paypal mr-3 float-left"></i>
+                                        <i class="elsa-svg icon-paypal mr-3"></i>
                                         <span id="checkout-paypal"
-                                              class="float-left text-body font-weight-semibold name">{% trans 'Pay with PayPal' %}</span>
+                                              class="float-left text-body font-weight-semibold name"></span>
                                         <span class="toggle-icon">
                                         </span>
                                     </a>
@@ -341,35 +405,34 @@
                                     <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                     <input id="email" name="email" class="form-control" value="" required/>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group name hide">
                                     <label for="name">{% trans 'Name (As appear on your card)' %}</label>
                                     <input id="name" name="name" class="form-control" value="" required/>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group cardbox hide">
                                     <label for="card-element">{% trans 'Card' %}</label>
                                     <div id="card-element" class="card-element">
-                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
+                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon" style="padding-right: 0px;">
                                             <i class="fa fa-credit-card"></i>
                                         </div>
-                                        <div class="col-md-5 col-lg-5 col-sm-5 col-xs-5">
+                                        <div class="col-md-5 col-lg-5 col-sm-5 col-xs-7 p-00">
                                             <input type="text" id="card_number" name="card_number"
-                                                   class="form-control card-number" placeholder="{% trans 'CARD NUMBER' %}" required/>
+                                                   class="form-control card-number p-00" placeholder="{% trans 'CARD NUMBER' %}" required/>
                                         </div>
-                                        <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
+                                        <div class="col-md-3 col-lg-3 col-sm-3 col-xs-2 p-00" style="margin-top: -8px;">
                                             <input type="text" id="month" pattern="[0-9]+"
                                                    title="{% trans 'please enter number only' %}" maxlength="2" name="month"
-                                                   class="form-control card-month" placeholder="{% trans 'MM' %}" required/>
-                                        </div>
-                                        <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
-                                            <p style="margin-top: -3px;">/</p>
+                                                   class="form-control card-month p-00" placeholder="{% trans 'MM' %}" required/>
+                                            <p style="display: inline-block;">/</p>
                                             <input type="text" maxlength="4" pattern="[0-9]+"
                                                    title="{% trans 'please enter number only' %}" id="year" name="year"
-                                                   class="form-control card-year" placeholder="{% trans 'YYYY' %}" required/>
+                                                   class="form-control card-year p-00" placeholder="{% trans 'YY' %}" required/>
                                         </div>
-                                        <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
+                                        <div class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
                                             <input type="text" maxlength="3" pattern="[0-9]+"
                                                    title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
-                                                   class="form-control card-cvc" placeholder="{% trans 'CVC' %}"/>
+                                                   class="form-control card-cvc p-00" placeholder="{% trans 'CVC' %}"/>
+                                                   <img src="{% static "assets/v2/images/alert-circle.svg" %}?v=0.0.13" width="20" class="hide" id="exclamation-circle" style="display: inline-block;float: right;">
                                         </div>
                                     </div>
                                 </div>
