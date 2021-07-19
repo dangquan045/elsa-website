@@ -28,12 +28,12 @@ function selectPackage(package) {
         membership = 'lifetime_membership';
         $("#elsa-paypal-option-btn").show();
         $("#elsa-stripe-option-btn").css("max-width", "");
+        $("#elsa-stripe-option-btn").css("width", "");
     } else {
-        $('#one-year-text').show();
-        $('#stripe-form button').text('Start Your Free 7 Day Trial');
-        membership = 'one_year_credit';
+        membership = `${package}_credit`;
         $("#elsa-paypal-option-btn").hide();
         $("#elsa-stripe-option-btn").css("max-width", "100%");
+        $("#elsa-stripe-option-btn").css("width", "100%");
     }
 
     $(".plan-summary").hide();

@@ -10,15 +10,22 @@
 {% endblock %}
 {% block style %}
     <style>
+        @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
         @font-face {
-            font-family: 'Nunito';
+            font-family: 'SF Display';
             font-weight: normal;
             font-style: normal;
-            src: url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
+            src: url('../../../static/assets/v2/fonts/appspecial/sf-ui-display-medium-58646be638f96.otf') format("opentype");
         }
 
+        @font-face {
+            font-family: GraublauWeb;
+            src: url("path/GraublauWeb.otf") format("opentype");
+        }
+
+
         body {
-            font-family: "Nunito";
+            font-family: "SF Display";
             width: 100%;
             color: #222326;
             min-height: 100%;

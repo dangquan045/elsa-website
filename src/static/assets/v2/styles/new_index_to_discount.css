@@ -34,6 +34,31 @@
     border: 1px solid #d70404
 }
 
+#card-expired{
+    display:flex;
+    align-items: center;
+    height:100%;
+    margin-top: auto !important;
+    margin-bottom: auto;
+}
+
+#card-expired p{
+    margin: 0px;
+}
+
+#js-elsa-upgrade .modal-dialog-centered, #js-elsa-signup .modal-dialog-centered{
+    height: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#js-elsa-upgrade .modal-content, #js-elsa-signup .modal-content{
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
 @media (max-width:1025px) {
     .elsa-svg.icon-paypal {
         background-image: url(".../images/paypal.svg");
@@ -620,19 +645,19 @@
 
 .card-month {
     border: none;
-    margin: -8px -24px 0px -15px;
+   
     float: right;
 }
 
 .card-year {
     border: none;
-    margin: -42px -24px 0px -15px !important;
+    flex-grow: 1;
     float: right;
 }
 
 .card-number {
     border: none;
-    margin: -8px 0px 0px -15px;
+   
     float: left;
 }
 
