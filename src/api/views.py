@@ -669,8 +669,8 @@ class LandingPageB2BView(View):
         note = json_data["note"] or 'hello'
         submitted_time = datetime.utcnow()
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
-        company_size = json_data.get('organization_size', 0),
-        portal_type = json_data.get('type', 'Business'),
+        company_size = json_data.get('organization_size', 0)
+        portal_type = json_data.get('type', 'Business')
         # ads params
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
