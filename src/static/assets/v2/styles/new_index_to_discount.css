@@ -46,6 +46,19 @@
     margin: 0px;
 }
 
+#js-elsa-upgrade .modal-dialog-centered, #js-elsa-signup .modal-dialog-centered{
+    height: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#js-elsa-upgrade .modal-content, #js-elsa-signup .modal-content{
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
 @media (max-width:1025px) {
     .elsa-svg.icon-paypal {
         background-image: url(".../images/paypal.svg");
