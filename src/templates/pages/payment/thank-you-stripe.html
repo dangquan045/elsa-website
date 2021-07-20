@@ -282,6 +282,7 @@
         <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
             <div class="row voucher">
+                <div class="loadersmall" style="display: none;"></div>
                 <div class="voucher-redeem" style="display: none;">You have successfully been granted access to ELSA
                     Pro.<br/>Open the app and start practicing now.
                 </div>
@@ -417,6 +418,7 @@
                             $('.failed').show();
                         } else {
                             $('.voucher-not-created').show();
+                            $('.loadersmall').show();
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         stopLoadingL();
@@ -434,7 +436,6 @@
         var checkVoucherCreated = function () {
             var subId = getParameterByName('id');
             if (subId != '') {
-                loadingL();
                 $.ajax({
                     url: '/payment/thank-you/stripe',
                     dataType: 'json',
@@ -449,11 +450,9 @@
                             clearInterval(checkVoucher);
                             show_voucher(data);
                         }
-                        stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);
-                        stopLoadingL();
                     }
                 });
             } else {
@@ -462,6 +461,7 @@
         };
 
         var show_voucher = function (data) {
+            $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
             if (data['voucher_list'].length > 0) {
