@@ -229,6 +229,55 @@
                 width: auto;
             }
         }
+
+        #download-option-label{
+            position: relative;
+            text-align:center;
+            font-style: normal;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 20px;
+           
+
+            text-align: center;
+
+         
+
+            color: #121131;
+
+            opacity: 0.4;
+
+        }
+
+        #download-option-label:before{
+            content: "";
+            display:block;
+            width:108px;
+            height:1px;
+            background:#E6E6E6;
+            position: absolute;
+            transform: translateX(-100%);
+            left:-8px;
+            top: 50%;
+            z-index: -2;
+        }
+
+        #download-option-label:after{
+            content: "";
+            display:block;
+            width:108px;
+            height:1px;
+            background:#E6E6E6;
+            position: absolute;
+            transform: translateX(100%);
+            right:-8px;
+            top: 50%;
+            z-index: -2;
+        }
+
+        #download-option-label span{
+            background: #fff;
+        }
     </style>
 {% endblock %}
 {% block scriptGTM %}
@@ -295,6 +344,13 @@
                     OR CLICK TO<br>DOWNLOAD
                 </div>
                 <div class="col-4 divider"></div>
+            </div>
+            <div class="row">
+                <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                    <div class="row" style="display: inline-flex;">
+                        <h6 id="download-option-label"><span>OR DOWNLOAD WITH</span></h6>
+                    </div>
+                </div>
             </div>
             <div class="row">
                 <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">

@@ -13,8 +13,10 @@
                 </button>
                 <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
-                    <h4 class="font-weight-semibold title">{% trans 'Create a free account' %}</h4>
-                    <p class="decs" style="margin-top: 2px; font-size:18px;">{% blocktrans %}Already have an account?
+                    <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Create a free account' %}</h4>
+                    <p class="decs" style="margin-top: 2px; font-size:18px; text-align:center;">
+                    {% trans 'This is the same account you use for the ELSA app.' %}<br />
+                    {% blocktrans %}Already have an account?
                         <a href="#" id="change2-login-btn">Login</a>{% endblocktrans %}
                     </p>
 
