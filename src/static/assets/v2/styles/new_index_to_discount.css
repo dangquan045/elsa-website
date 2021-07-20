@@ -53,6 +53,7 @@
 #js-elsa-upgrade.in,
 #js-elsa-signup.in {
     display: flex !important;
+    flex-direction: column;
 }
 
 #js-elsa-upgrade .modal-dialog-centered,
