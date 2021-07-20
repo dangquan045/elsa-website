@@ -157,6 +157,23 @@
         color: #d70404;
         border: 1px solid #d70404
     }
+
+
+    .card-month {
+        
+        margin: 0px !important;
+    
+    }
+
+    .card-year {
+    
+        margin: 0px !important;
+    }
+
+    .card-number {
+        margin-top:-8px !important;
+        margin-left: 12px !important;
+    }
 }
 
 .mr-2 {
