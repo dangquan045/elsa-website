@@ -25,6 +25,10 @@ function selectPackage(package) {
         $('.recurring-alert').hide();
         $('#stripe-form button').text(confirm_text);
         membership = 'lifetime_membership';
+
+        $("#only-stripe-payment-method-label").hide();
+        $("#all-payment-method-label").show();
+
         $("#elsa-paypal-option-btn").show();
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
@@ -53,6 +57,9 @@ function selectPackage(package) {
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;
+        
+        $("#only-stripe-payment-method-label").show();
+        $("#all-payment-method-label").hide();
 
         $("#elsa-paypal-option-btn").hide();
         $("#elsa-stripe-option-btn").css("max-width", "100%");
