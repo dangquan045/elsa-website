@@ -77,9 +77,9 @@ class HubSpotTool:
         if not company_name or not client_email:
             raise ValueError("company_name and client_email cannot be None")
 
-        companies = self.search_by_company_name(company_name)
-        if len(companies) > 0:
-            raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
+        # companies = self.search_by_company_name(company_name)
+        # if len(companies) > 0:
+        #     raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
 
         # Create company
         company = self.client.crm.companies.basic_api.create(

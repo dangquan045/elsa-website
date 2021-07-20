@@ -679,8 +679,8 @@ class LandingPageB2BView(View):
         portal_type = json_data.get('type', 'Business')
 
         # request demo form
-        type_of_contact = json_data.get("type_of_contact")
-        job_function = json_data.get("job_function")
+        type_of_contact = json_data.get("type_of_contact", "")
+        job_function = json_data.get("job_function", "")
         number_of_accounts = json_data.get("number_of_accounts", 0)
         type_account = json_data.get("type_account", "")
 
@@ -689,7 +689,7 @@ class LandingPageB2BView(View):
         lead_source = lead_source_mapper(_lead_source)
         sub_lead_source = json_data.get("sub_lead_source", "")
 
-        if job_function or number_of_accounts:
+        if number_of_accounts:
             message = str(number_of_accounts) + ". " + type_account + ". " + note
         else:
             message = note
