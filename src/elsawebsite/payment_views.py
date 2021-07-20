@@ -1291,12 +1291,12 @@ class StripeSubNotify(XenditNotify):
             if event == 'TrialStarted':
                 subject = 'Your Free Trial to Elsa Pro'
                 template = 'sub-stripe-trial'
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject)
             elif event == 'NewSubscription':
                 subject = 'Purchase Confirmation'
                 template = 'sub-stripe-new'
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject)
             
-            self.send_email_sub_stripe(customer_name, customer_email, template, subject)
-
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
                     self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
