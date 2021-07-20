@@ -210,6 +210,8 @@ function convertMembershipToPackage(membership) {
         return 'three_months_membership'
     } else if (membership == 'one_month_credit') {
         return 'one_month_membership'
+    } else if (membership == 'one_day_credit') {
+        return 'one_day_membership'
     } else {
         return membership;
     }
