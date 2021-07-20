@@ -1421,5 +1421,13 @@
 <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
 <script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
+{% if country != 'VN' %}
+<script>
+
+$("document").ready(function () {
+    $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
+});
+</script>
+{% endif %}
 </body>
 </html>
