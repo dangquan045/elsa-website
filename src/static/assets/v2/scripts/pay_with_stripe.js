@@ -18,7 +18,6 @@ var payWithCard = function (token, json) {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (data, textStatus, jQxhr) {
-            stopLoadingL();
             if (data.status === 'pending')
                 top.location.href = data.verify;
             else
@@ -67,42 +66,83 @@ var payWithCardSubscription = function (token, json) {
     });
 };
 
-/* ------- UI helpers ------- */
-var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
-    $.post(
-        '/payment/check-discount-stripe-onetime',
-        {
-            'crm_id': stripe_data && stripe_data[_package] ? stripe_data[_package]['crm_id'] : _crm_id,
-            'voucher': _voucher,
-            'currency': _currency,
-            'discount_code': DISCOUNT_CODE,
-            'lead_source': LEAD_SOURCE,
-            'web_tracking_lead_source': _web_tracking_lead_source,
-            'membership': _package,
-            'price': _price,
-            'method': 'stripe',
-            'order_no': stripe_data && stripe_data[_package] ? stripe_data[_package]['order_no'] : '',
-            'session_token': getSessionToken(),
-            'email': getSessionEmailOrUserId()
-        },
-        function (data, status, xhr) {
-            if (data['order_no']) {
-                var json = {
-                    'order_no': data['order_no'],
-                    'crm_id': data['crm_id']
-                };
-                Object.assign(stripe_data, { [_package]: json });
+var prepareOnetimePayWithCard = function (order_no, card, payment_method_id) {
+    var token = order_no.replace('stripe', '');
+    var obj = {
+        'card': card,
+        'id': token,
+        'payment_method_id': payment_method_id,
+        'return_url': `${location.origin}/payment/thank-you/stripe`
+    };
 
-                $('#stripe-form input[name="order_no"]').val(data['order_no']);
-            } else {
-                showUpgradeErrorModal();
+    if (payment_method_id == '-1') {
+        delete obj['payment_method_id'];
+    } else {
+        delete obj.card;
+    }
+
+    payWithCard(token, obj);
+};
+
+var onetimeStripeOrder = function (card, payment_method_id) {
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    if (stripe_data && stripe_data[_package] && stripe_data[_package]['order_no']) {
+        var order_no = stripe_data[_package]['order_no'];
+        prepareOnetimePayWithCard(order_no, card, payment_method_id);
+    } else {
+        var _voucher = '';
+        var _price = (prices.usd_require || _getParam('currency') === 'usd') ? prices.usd[_package] : prices.discount_prices[_package];
+        var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
+        var _crm_id = '';
+        try {
+            _crm_id = payment.record_id ? payment.record_id : '';
+        } catch (error) {
+            _crm_id = '';
+        }
+        var _web_tracking_lead_source = '';
+        try {
+            _web_tracking_lead_source = WEB_TRACKING_LEAD_SOURCE;
+        } catch (error) {
+            if (!(typeof payment === 'undefined' || payment === null)) {
+                _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
             }
         }
-    ).done(function () {
-        stopLoadingL();
-    }).fail(function () {
-        showUpgradeErrorModal();
-    });
+        $.post(
+            '/payment/check-discount-stripe-onetime',
+            {
+                // 'crm_id': stripe_data && stripe_data[_package] ? stripe_data[_package]['crm_id'] : _crm_id,
+                'voucher': _voucher,
+                'currency': _currency,
+                'discount_code': DISCOUNT_CODE,
+                'lead_source': LEAD_SOURCE,
+                'web_tracking_lead_source': _web_tracking_lead_source,
+                'membership': _package,
+                'price': _price,
+                'method': 'stripe',
+                // 'order_no': stripe_data && stripe_data[_package] ? stripe_data[_package]['order_no'] : '',
+                'session_token': getSessionToken(),
+                'email': getSessionEmailOrUserId()
+            },
+            function (data, status, xhr) {
+                if (data['order_no']) {
+                    var order_no = data['order_no'];
+                    var json = {
+                        'order_no': order_no,
+                        'crm_id': data['crm_id']
+                    };
+                    Object.assign(stripe_data, {[_package]: json});
+
+                    prepareOnetimePayWithCard(order_no, card, payment_method_id);
+                } else {
+                    stopLoadingL();
+                    showUpgradeErrorModal();
+                }
+            }
+        ).fail(function () {
+            stopLoadingL();
+            showUpgradeErrorModal();
+        });
+    }
 };
 
 var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
@@ -144,8 +184,8 @@ function getProducts(membership) {
             products = data;
             var packageProduct = convertMembershipToPackage(_membership);
             var product = data.find(x => {
-                return x.package == packageProduct;
-            }
+                    return x.package == packageProduct;
+                }
             );
             if (product) {
                 sub_stripe_payment.productId = product.id
@@ -170,8 +210,7 @@ function convertMembershipToPackage(membership) {
         return 'three_months_membership'
     } else if (membership == 'one_month_credit') {
         return 'one_month_membership'
-    }
-    else {
+    } else {
         return membership;
     }
 }
@@ -187,15 +226,15 @@ function getPayments() {
         },
         success: function (resp) {
             if (resp && resp.length > 0) {
-                $("#payment-method-form").show()
-                $('#payment-method-form select').empty()
+                $("#payment-method-form").show();
+                $('#payment-method-form select').empty();
                 for (var idxPayment = 0; idxPayment < resp.length; idxPayment++) {
                     $("#payment-method-form select").append(new Option(`${resp[idxPayment].name} - ${resp[idxPayment].last4}`, resp[idxPayment].id));
                 }
                 $("#payment-method-form select").append(new Option(add_credit_or_debit_msg, '-1'));
                 $("#payment-method-form select").val(resp[0].id).change();
             } else {
-                $("#payment-method-form").hide()
+                $("#payment-method-form").hide();
                 setPaymentMethodId('-1');
             }
 
@@ -204,18 +243,19 @@ function getPayments() {
         showUpgradeErrorModal();
     });
 }
-function showUpgradeErrorModal(){
+
+function showUpgradeErrorModal() {
     $('#js-elsa-upgrade-error').modal('show');
     $('#js-elsa-upgrade').modal('hide');
     stopLoadingL();
 }
+
 async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     try {
         await getPayments();
-        await onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        stopLoadingL();
     } catch (error) {
-        //$('#js-elsa-upgrade-error').modal('show');
-        console.log(error)
+        console.log(error);
     }
 }
 
@@ -226,8 +266,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         await getPayments();
         await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } catch (error) {
-        //$('#js-elsa-upgrade-error').modal('show');
-        console.log(error)
+        console.log(error);
     }
     stopLoadingL();
 }
@@ -247,8 +286,7 @@ var checkStripe = function () {
     try {
         _web_tracking_lead_source = WEB_TRACKING_LEAD_SOURCE;
     } catch (error) {
-        if (!(typeof payment === 'undefined' || payment === null))
-        {
+        if (!(typeof payment === 'undefined' || payment === null)) {
             _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
         }
     }
@@ -260,8 +298,7 @@ var checkStripe = function () {
     }
 };
 
-function setPaymentMethodId(id)
-{
+function setPaymentMethodId(id) {
     payment_method_id = id;
     if (payment_method_id === '-1') {
         $(".name, .cardbox").removeClass('hide');
@@ -282,13 +319,13 @@ $("document").ready(function () {
             $('#exclamation-circle').removeClass('hide');
             $('#card-element').addClass('card-element-error');
             $('#card-error').text(credit_invalid_validate_msg);
-            $(this).css('color','red');
+            $(this).css('color', 'red');
             $('#submit').attr('disabled', true);
         } else {
             $('#exclamation-circle').addClass('hide');
             $('#card-element').removeClass('card-element-error');
             $('#card-error').text('');
-            $(this).css('color','#495057');
+            $(this).css('color', '#495057');
             $('#submit').attr('disabled', false);
         }
         var card = getCreditCardNameByNumber(this.value);
@@ -312,13 +349,13 @@ $("document").ready(function () {
         if (!isSecurityCodeValid(number, this.value)) {
             $('#exclamation-circle').removeClass('hide');
             $('#card-element').addClass('card-element-error');
-            $(this).css('color','red');
+            $(this).css('color', 'red');
             $('#card-error').text(cvc_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#exclamation-circle').addClass('hide');
             $('#card-element').removeClass('card-element-error');
-            $(this).css('color','#495057');
+            $(this).css('color', '#495057');
             $('#card-error').text('');
             $('#submit').attr('disabled', false);
         }
@@ -330,13 +367,13 @@ $("document").ready(function () {
         if (month.length > 0 && year.length > 0 && !isExpirationDateValid(month, year)) {
             $('#exclamation-circle').removeClass('hide');
             $('#card-element').addClass('card-element-error');
-            $(this).css('color','red');
+            $(this).css('color', 'red');
             $('#card-error').text(card_expired_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
             $('#exclamation-circle').addClass('hide');
             $('#card-element').removeClass('card-element-error');
-            $(this).css('color','#495057');
+            $(this).css('color', '#495057');
             $('#card-error').text('');
             $('#submit').attr('disabled', false);
         }
@@ -358,22 +395,7 @@ $("document").ready(function () {
         loadingL();
 
         if (_package === 'lifetime_membership') {
-
-            var order_no = stripe_data[_package]['order_no'];
-            var token = order_no.replace('stripe', '');
-            var json = {
-                'card': card,
-                'id': token,
-                'payment_method_id': payment_method_id,
-                'return_url': `${location.origin}/payment/thank-you/stripe`
-            };
-
-            if (payment_method_id == '-1') {
-                delete json['payment_method_id'];
-            } else {
-                delete json.card;
-            }
-            payWithCard(token, json);
+            onetimeStripeOrder(card, payment_method_id);
         } else {
             var json = {
                 'email': getSessionEmailOrEmailPaymentFormOrUserId(),
