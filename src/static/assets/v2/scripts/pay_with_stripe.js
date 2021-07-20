@@ -304,7 +304,6 @@ function setPaymentMethodId(id) {
     payment_method_id = id;
     if (payment_method_id === '-1') {
         $(".name, .cardbox").removeClass('hide');
-        $("#stripe-form .form-group input").prop('required', true);
         $("#stripe-form .form-group").css('opacity', '');
         $("#stripe-form .form-group input").prop('disabled', '');
     } else {
