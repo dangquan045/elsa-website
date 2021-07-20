@@ -46,7 +46,7 @@ from api.models import (
 from elsawebsite.utils.throttling import real_ip
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership, BaseView
 
-from third_parties.hubspot_tool import HubSpotTool
+from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
@@ -682,9 +682,12 @@ class LandingPageB2BView(View):
         type_of_contact = json_data.get("type_of_contact")
         job_function = json_data.get("job_function")
         number_of_accounts = json_data.get("number_of_accounts", 0)
-        type_account = json_data.get("type_account")
+        type_account = json_data.get("type_account", "")
 
         promotion_package = json_data.get("promotion_package", "")
+        _lead_source = json_data.get("lead_source", "")
+        lead_source = lead_source_mapper(_lead_source)
+        sub_lead_source = json_data.get("sub_lead_source", "")
 
         if job_function or number_of_accounts:
             message = str(number_of_accounts) + ". " + type_account + ". " + note
@@ -704,14 +707,19 @@ class LandingPageB2BView(View):
         company_obj = None
         ads_kwargs.update({
             "expected_number_of_learner": expected_number_of_learner,
-            "numberofemployees": company_size
+            "numberofemployees": company_size,
         })
 
         contact_kwargs = {
             "type_of_contact": type_of_contact,
             "job_function": job_function,
+        }
+
+        cross_object = {
             "country": country,
-            "promotion_package": promotion_package
+            "promotion_package": promotion_package,
+            "lead_source": lead_source,
+            "sub_lead_source": sub_lead_source
         }
 
         try:
@@ -724,7 +732,9 @@ class LandingPageB2BView(View):
                 message=message,
                 ads_kwargs=ads_kwargs,
                 contact_kwargs=contact_kwargs,
+                cross_object=cross_object,
             )
+
         except DuplicateDataError as e:
             json_resp = {
                 "success": False,
