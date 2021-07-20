@@ -544,6 +544,8 @@
     {% else %}
         var base_payment_url = "https://payment.elsanow.co"
     {% endif %}
+    var confirm_text = "{% trans 'Confirm' %}";
+    var subscribe_text = "{% trans 'Subscribe' %}";
     var required_validate_msg = "{% trans 'This field is required.' %}";
     var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
     var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
@@ -559,7 +561,7 @@
 <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.8"></script>
 <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
-<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.1"></script>
+<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.11"></script>
 <script>
     //load price from input BE
     // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
