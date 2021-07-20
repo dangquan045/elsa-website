@@ -1266,7 +1266,7 @@ class StripeSubNotify(XenditNotify):
 
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
-        return render(request, page_template, {})
+        return render(request, page_template, {'environ': settings.ENVIRON})
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
@@ -1901,7 +1901,8 @@ class StripeNotify(BasePaymentView):
             "voucher_created": voucher_created,
             "voucher_list": voucher_list,
             "auto_redeem_failed": auto_redeem_failed,
-            "is_redeemed": is_redeemed
+            "is_redeemed": is_redeemed,
+            'environ': settings.ENVIRON,
         })
 
     def post(self, request):
