@@ -23,14 +23,33 @@ function selectPackage(package) {
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
-        $('#stripe-form button').text('Pay');
+        $('#stripe-form button').text(confirm_text);
         membership = 'lifetime_membership';
         $("#elsa-paypal-option-btn").show();
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
-        $('#stripe-form button').text('Start Your Free 7 Day Trial');
-      
+        var year  = new Date().getFullYear();
+        var month = new Date().getMonth();
+        var day   = new Date().getDate();
+        var date  = '';
+        var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        if (package === 'two_years') {
+            date  = new Date(year + 2, month, day);
+        }
+        else if (package === 'one_year') {
+            date  = new Date(year + 1, month, day);
+        }
+        else if (package === 'six_months') {
+            date  = new Date(year, month + 6, day);
+        } else if (package === 'three_months') {
+            date  = new Date(year, month + 3, day);
+        }
+        else if (package === 'one_month') {
+            date  = new Date(year, month + 1, day);
+        }
+        $('.date').text(date.getDate()+'th '+shortMonths[date.getMonth()]+' '+date.getFullYear());
+        $('#stripe-form button').text(subscribe_text);
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;
