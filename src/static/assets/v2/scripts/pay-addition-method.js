@@ -21,7 +21,6 @@ function selectOriginPackage(package) {
 
 function selectPackage(package) {
     var membership = package;
-  
     if (package === 'life_time') {
         $('.recurring-alert').hide();
         $('#stripe-form button').text('Pay');
@@ -54,6 +53,9 @@ function selectPackage(package) {
 }
 
 var showModal = function () {
+    if($("#js-elsa-signup").length == 0) {
+        return;
+    }
     $("#js-elsa-signup").modal('hide');
     var e = $(this).data("type");
     if (!e) {
