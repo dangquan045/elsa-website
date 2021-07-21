@@ -422,7 +422,7 @@ class ReferralView(ElsaProView):
 
 
 class AppSpecialEN(ElsaProView):
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'APPEN01'
     prefix_map = {
         'VN': 'APPVI',
@@ -513,7 +513,7 @@ class Day7SpecialVN(Day7SpecialEN):
 
 class WelcomeSpecialEN(ElsaProView):
     pixel_id = "1932551870109661"
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAENWE'
     prefix_map = {
         'VN': 'EMAVIWE',
@@ -532,7 +532,7 @@ class WelcomeSpecialEN(ElsaProView):
 
 class CEOSpecialEN(ElsaProView):
     pixel_id = "1932551870109661"
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAENCE'
     prefix_map = {
         'VN': 'EMAVICE',
