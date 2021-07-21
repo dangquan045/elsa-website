@@ -1,0 +1,665 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description"
+        content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="keywords"
+        content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="Elsa Super Sale!">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
+    <title>ELSA {{ deal_name }} </title>
+
+    {%if country == 'VN'%}
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
+    {%else%}
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+    <!-- <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}"> -->
+    {%endif%}
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
+        rel="stylesheet">
+    <!-- Facebook Pixel Code -->
+    <script>
+        ! function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        {% if pixel_id %}
+        fbq('init', '{{pixel_id}}');
+        {% else %}
+        fbq('init', '198696830756566');
+        fbq('init', '1932551870109661');
+        fbq('init', '325175681738700');
+        fbq('init', '933148357219248');
+        {% endif %}
+
+        fbq('track', 'PageView');
+
+    </script>
+
+
+    <!-- End Facebook Pixel Code -->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'UA-123524315-1');
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+    <!-- End Google Tag Manager -->
+    <style>
+        .free-membership {
+            color: #DB0303;
+            /* text-transform: uppercase !important; */
+        }
+
+        .hide {
+            display: None !important;
+        }
+        .promotion-text {
+            font-style: normal;
+            font-weight: bold;
+            font-size: 28px;
+            line-height: 56px;
+            text-align: center;
+
+            color: black;
+        }
+        .section-pricing {
+            background: url({{extra_info.section_background_desktop}}) no-repeat;
+            background-position: center top;
+            background-size: 100% auto!important;
+        }
+        .section-pricing:before {
+            background: none!important;
+        }
+        @media (max-width: 991px){
+            /* .promotion-text > strong {
+                display: block;
+            } */
+            .free-membership {
+                text-transform: uppercase !important;
+            }
+            .free-membership .my-dot {
+                display: none;
+            }
+        }
+        @media (max-width: 662px){
+            .promotion-text {
+                font-size: 24px;
+                line-height: 34px;
+            }
+        }
+        @media (max-width: 767px){
+            .section-pricing {
+                padding-top: 32vw;
+                background-position: center top;
+                /* background-size: 100% auto; */
+                background: url({{extra_info.section_background_mobile}}) no-repeat;
+            }
+        }
+        @media (min-width: 992px){
+            .section-pricing .container {
+                max-width: 800px!important;
+            }
+            .section-plan {
+                display: block!important;
+            }
+        }
+        .elsa-modal .modal-body {
+            padding: 5vw 8vw;
+        }
+    </style>
+
+</head>
+
+<body class="">
+    <section class="elsa-section text-center discount-banner" style="background:{{extra_info.top_bar_color|default:'#f2bb4d'}}; padding: 20px; color: white;">
+        <h3 class="promotion-text" style="margin: 0 !important;">
+            {%if campaign_text %}
+            {{campaign_text.banner_title|safe}}<br>{{campaign_text.banner_sub_title|safe}}
+            {%else%}
+            {% blocktrans  with discount=prices.discount_percent.lifetime_membership%}<strong class="free-membership">One-time only {{discount}}% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class="free-membership">for the first 300 lucky users!</strong>{% endblocktrans %}
+            {% endif %}
+        </h3>
+    </section>
+
+    <section class="elsa-section section-pricing">
+        <div class="container">
+            <div class="elsa-pricing text-center">
+                <div class="row no-gutters">
+                    <div class="col-10 offset-1 col-sm-8 offset-sm-2 col-md-6 offset-md-3 package_lifetime_membership">
+                        <div class="item item-2 item-highlighted bg-white wow fadeInUp">
+                            {% if prices.discount_percent.lifetime_membership %}
+                            <div
+                                class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
+                                {% trans 'Discount'%}
+                                <br />
+                                <span class="rate">{{prices.discount_percent.lifetime_membership}}%</span>
+                            </div>
+                            {% endif %}
+                            <div class="elsa-pricing-info">
+                                <div
+                                    class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+                                    {%if campaign_text.box_title %}
+                                        {{campaign_text.box_title|safe}}
+                                    {%else%}
+                                    {% blocktrans %}One-time offer<br> for the first 300 users!{% endblocktrans %}
+                                    {% endif %}
+                                </div>
+                                <div class="name text-dark font-weight-semibold">
+                                    {% trans 'ELSA Pro Lifetime membership'%}
+                                </div>
+                                <div class="sale-price text-info font-weight-bold">
+                                    {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
+                                </div>
+                                <div class="original-price text-line-through text-secondary" style="font-size: 1.5rem;">
+                                    {{prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
+                                </div>
+                                <div class="cta">
+                                    <a href="javascript:;" data-type="lifetime_membership"
+                                        {%if country == 'VN'%}onclick="payment.step1()"
+                                        {%else%}onclick="selectPackage('life_time')" {%endif%}
+                                        class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
+                                        {% blocktrans   with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="elsa-section section-plan">
+        <div class="container">
+            <h2 class="elsa-title-2 title font-weight-bold">
+                {% trans 'Learn English 100% more effectively with ELSA PRO'%}
+            </h2>
+            <div class="description text-secondary">
+                {% trans 'With ELSA PRO, we help you pronounce <span class="font-weight-semibold">words better</span>, people <span class="font-weight-semibold">understand you better</span>, bring you more<span class="font-weight-semibold"> confidence</span>.'%}
+            </div>
+            <br/>
+            {% if country != 'VN'%}
+            <a href="#js-elsa-upgrade" data-toggle="modal"
+                class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
+                {% blocktrans with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
+            </a>
+            {%endif%}
+            <table class="table elsa-plans-table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Functions" %}</th>
+                        <th class="text-center">{% trans "Free"%}</th>
+                        <th class="text-center">{% trans "PRO"%}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-secondary">{% trans "Elsa dictionary"%}</td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-check"></i>
+                        </td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-check"></i>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-secondary">
+                            {% trans "Lessons' contents are updated constantly"%}
+                        </td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-lock"></i>
+                        </td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-check"></i>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-secondary">{% trans "Lessons"%}</td>
+                        <td class="text-center font-weight-bold">
+                            30
+                        </td>
+                        <td class="text-center font-weight-bold">
+                            {{elsa_info.number_of_lessons_format}}+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="elsa-benefits">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="item bg-info h-100 text-white font-weight-bold">
+                            <i class="elsa-icon icon-mic"></i>
+                            <div class="text">
+                                90%<br />
+                                {% trans "Pronounce<br /> more clearly"%}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="item bg-warning h-100 text-white font-weight-bold">
+                            <i class="elsa-icon icon-chat"></i>
+                            <div class="text">
+                                68%<br />
+                                {% trans "Easier<br /> to talk"%}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="item bg-danger h-100 text-white font-weight-bold">
+                            <i class="elsa-icon icon-love"></i>
+                            <div class="text">
+                                100%<br />
+                                {% trans "More confident"%}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="elsa-section section-guide">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+                    <div class="thumbnail w-100 wow fadeInLeft">
+                        <img src="{% static "assets/v2/images/guide.svg" %}" alt="Activate Elsa code" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+                    <div class="info w-100">
+                        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+                            {% trans "Activate Elsa code"%}
+                        </h2>
+
+                        <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+                            {% if country != 'VN'%}
+                            {% blocktrans %}
+                            <p>
+                                After completing payment transaction, Elsa team would send you a confirmation email
+                                with<span class="font-weight-semibold">"activation code"</span>
+                                <span class="text-danger">
+                                    <span class="font-weight-semibold">within 24 hours (except weekend/
+                                        holiday)</span></span> to continue using ELSA application
+                            </p>
+                            <p>
+                                Please remember to check your <span class="font-weight-semibold">MAILBOX/ SPAM</span>
+                                regularly.
+                            </p>
+                            {% endblocktrans %}
+                            {%else%}
+                            <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
+                                <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
+                                    (Trừ cuối tuần/ngày lễ)</span>
+                                với một
+                                <span class="font-weight-semibold">“Mã kích hoạt”</span>
+                                để bạn có thể dùng tiếp app ELSA.</p>
+                            <p>Hãy chú ý check
+                                <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
+                                thường xuyên nhé!</p>
+                            {%endif%}
+
+                        </div>
+                        <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
+                            {%if country == 'VN'%}onclick="payment.step1()" {%endif%} data-toggle="modal"
+                            class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                            data-wow-delay="0.5s">{% blocktrans with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="elsa-section section-member text-center">
+
+    </section>
+
+    <section class="elsa-section section-mobile-app">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 d-flex align-items-center">
+                    <div class="info w-100">
+                        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+                            {% blocktrans %}Practice your pronunciation more easily,<br />100% accurately with Elsa Speak{% endblocktrans %}
+                        </h2>
+                        <div class="cta">
+                            <div class="row">
+                                <div class="col-12 col-sm-6">
+                                    <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
+                                        class="btn btn-block wow fadeInUp" data-wow-delay="0.25s">
+                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/GooglePlay.png" alt="Google play"
+                                            class="img-fluid">
+                                    </a>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct={{web_tracking_lead_source|default:''}}&mt=8"
+                                        class="btn btn-block wow fadeInUp" data-wow-delay="0.5s">
+                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/Appstore.png" alt="App Store"
+                                            class="img-fluid">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="thumbnail w-100 wow fadeInRight">
+                        <img src="{% static "assets/v2/images/phone.png" %}" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    {%if country != 'VN'%}
+    <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="elsa-icon icon-close"></i>
+                    </button>
+                    <div class="elsa-upgrade-container">
+                        <!-- <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3> -->
+                        <!-- <div class="elsa-plan-shopping-cart mt-4" id="js-elsa-plan">
+                            <div class="col-12" style="border: solid 2px black">
+                                <table class="table table-borderless">
+                                    <tbody>
+                                    <tr>
+                                        <th scope="row">{% trans '1st Annual Membership'%}:</th>
+                                        <td>{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">{% trans '2nd Annual Membership'%}:</th>
+                                        <td><span class="text-line-through">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span><span class="text-success">({% trans '1 year free'%})</span></td>
+
+                                    </tr>
+                                    </tbody>
+                                    <tfoot style="border-top: solid 2px black;">
+                                        <tr>
+                                        <th scope="col">{% trans 'Total billed today'%}: <br> ({% trans 'Plus applicable taxes'%})</th>
+                                        <th scope="col">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td></th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div> -->
+                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
+                            <div class="col-12 col-md-12">
+                                <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
+                                    {%if country == 'VN'%}onclick="payment.step1()"
+                                    {%else%}onclick="selectPackage('life_time')" {%endif%}>
+                                    <div class="plan-checkbox">
+                                        <i class="elsa-icon icon-check"></i>
+                                    </div>
+                                    <h4 class="subtitle font-weight-semibold mb-2">
+                                        {% trans 'ELSA PRO pack for lifetime'%}</h4>
+                                    <div class="price clearfix">
+
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                            {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency}}
+                                        </span>
+
+                                        {% if prices.discount_percent.lifetime_membership %}
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency}}
+                                        </span>
+                                        {%endif%}
+                                    </div>
+                                    {% if prices.discount_percent.lifetime_membership %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Saving'%}
+                                        <span
+                                            class="text-success">{{prices.discount_percent.lifetime_membership}}%</span>
+                                    </div>
+                                    {%endif%}
+                                </a>
+                            </div>
+                        </div>
+                        <div class="clearfix mt-4"></div>
+                        <div class="elsa-payment-method" id="elsa-payment-method">
+                            <div class="card elsa-card">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
+                                    <i class="elsa-svg icon-paypal mr-3 float-left"></i>
+                                    <span id="checkout-paypal"
+                                        class="float-left text-body font-weight-semibold name">{% trans 'Pay with PayPal'%}*</span>
+                                    <span class="toggle-icon">
+                                        <i class="elsa-icon icon-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="hint">
+                                <span class="text-danger">*</span>
+                                {% trans "Please don't refresh the page after you make your purchase"%}
+                            </div>
+                        </div>
+                        <div class="hint">
+                            <span class="text-danger">*</span>
+                            {% trans "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."%}
+                        </div>
+                        <div style="display: none;">
+                            {% include "vn/payment/section/paypal_new_form.html" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {%endif%}
+    <input type="hidden" name="paypal_code" value="{{paypal_code}}">
+    <input type="hidden" name="discount_code" value="{{discount_code}}">
+    <input type="hidden" name="online_code" value="{{online_code}}">
+    <input type="hidden" name="lead_source" value="{{lead_source}}">
+    <input type="hidden" name="web_tracking_lead_source" value="{{web_tracking_lead_source|default:''}}">
+    <input type="hidden" name="utm_source" value="{{utm_source}}">
+    <footer class="elsa-footer">
+        <div class="footer-info">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
+                        <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI"
+                            class="elsa-footer-logo">
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
+                        <div class="title text-uppercase font-weight-semibold">
+                            {% trans 'Elsa Speak'%}
+                        </div>
+                        <div class="content">
+                            <p>121 Day Street, San Francisco, CA 94131</p>
+                            {%if country == 'VN'%}
+                            <p class="mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
+                            {%endif%}
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
+                        <div class="title text-uppercase font-weight-semibold">
+                            {% trans 'Support'%}
+
+                        </div>
+                        <div class="content">
+                            <p class="has-icon">
+                                <i class="elsa-icon icon-email"></i>
+                                <span class="font-weight-semibold">Email:</span>
+                                <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
+                            </p>
+                            {%if country == 'VN'%}
+                            <p class="has-icon">
+                                <i class="elsa-icon icon-phone"></i>
+                                <span class="font-weight-semibold">Tư vấn chương trình học:</span>
+                                <a href="tel:+84904065063" class="text-body">+84 904 065 063</a>
+
+                            </p>
+                            <p class="has-icon">
+                                <i class="elsa-icon icon-phone"></i>
+                                <span class="font-weight-semibold">Tổng đài CSKH:</span>
+                                <a href="tel:1900 633 413" class="text-body">1900 633 413</a>
+
+                            </p>
+                            {%endif%}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright d-flex">
+            <p class="copyright">
+                Elsa Speak 2020 All rights reserved
+            </p>
+            <ul class="footer-social list-unstyled d-flex mb-0">
+                <li>
+                    <a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-facebook"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-twitter"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- load price from BE-->
+        <input type="hidden" id="life_base_price" name="life_base_price">
+        <input type="hidden" id="life_discount_price" name="life_discount_price">
+        <input type="hidden" id="one_base_price" name="one_base_price">
+        <input type="hidden" id="one_discount_price" name="one_discount_price">
+        <input type="hidden" id="life_percent_price" name="life_percent_price">
+        <input type="hidden" id="one_percent_price" name="one_percent_price">
+        <!-- end -->
+    </footer>
+    {% include "pieces/loader.html" %}
+    <script>
+        {% autoescape off %}
+        const prices = {{ prices }};
+        const order_description = {{ order_description|default:'{}' }};
+        {% endautoescape %}
+        var DISCOUNT_CODE = "{{discount_code|default:''}}";
+        var LEAD_SOURCE = "{{lead_source|default:''}}";
+        var ENVIRON = "{{environ|default:'PROD'}}";
+        var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+        var _membership = "{{membership|default:'lifetime_membership'}}";
+    </script>
+    <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
+    <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+    {% if web_tracking_lead_source == "REFERRAL" %}
+    <form method="POST" id="referral_form">
+        <input type="text" hidden name="user_id" value="" id="user_id">
+        <input type="text" hidden name="referral_link" value="" id="referral_link">
+    </form>
+    <script src="https://cdn.branch.io/branch-2.52.5.min.js"></script>
+    <script>
+        // load Branch
+        (function(b,r,a,n,c,h,_,s,d,k){if(!b[n]||!b[n]._q){for(;s<_.length;)c(h,_[s++]);d=r.createElement(a);d.async=1;d.src="https://cdn.branch.io/branch-latest.min.js";k=r.getElementsByTagName(a)[0];k.parentNode.insertBefore(d,k);b[n]=h}})(window,document,"script","branch",function(b,r){b[r]=function(){b._q.push([r,arguments])}},{_q:[],_v:1},"addListener applyCode autoAppIndex banner closeBanner closeJourney creditHistory credits data deepview deepviewCta first getCode init link logout redeem referrals removeListener sendSMS setBranchViewData setIdentity track validateCode trackCommerceEvent logEvent disableTracking".split(" "), 0);
+        // init Branch
+        branch.init("{{ branch_io_key }}", function(err, data) {
+            // console.log(data);
+            if(data.data) {
+                const data_parsed = JSON.parse(data.data);
+                // console.log(data_parsed);
+               if(data_parsed.data && data_parsed.data.user_id) {
+                    $('#user_id').val(data_parsed.data.user_id);
+                    $('#referral_link').val(data_parsed['~referring_link'] || '');
+                    $('#referral_form').submit();
+               }
+            }
+        });
+    </script>
+    {%endif%}
+
+    {%if country == 'VN'%}
+    <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
+    <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
+    <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
+    {%endif%}
+    {%if country != 'VN'%}
+    <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
+    {%endif%}
+    <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
+    
+    <script>
+        $('.btn-cta').click(function () {
+            var buttonText = jQuery(this).text();
+            gtag('event', 'click', {
+                'event_category': 'CTA click',
+                'event_label': $.trim(buttonText),
+                'value': $.trim(buttonText)
+            });
+        });
+
+        ///
+        function _getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
+        function selectPackage(package) {
+            var membership = package;
+            if (package === 'one_year') {
+                membership = 'one_year_credit';
+            } else if (package === 'life_time') {
+                membership = 'lifetime_membership';
+            }
+            var e = $(this).data("type");
+
+            $('#paypal-form input[name="item_name"]').val(membership);
+            // // we using currency USD for currency not support paypal
+            $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+            $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
+        }
+    </script>
+</body>
+
+</html>
