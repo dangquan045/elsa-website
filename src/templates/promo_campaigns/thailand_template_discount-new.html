@@ -1,0 +1,755 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+	<meta name="dc.language" content="vi-VN">
+	<meta name="robots" content="index,follow">
+	<meta http-equiv="content-language" content="vi">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+	<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"><![endif]-->
+	<title>{{title}}</title>
+	<meta name="author" content="ELSA SPEAK" />
+	<meta name="keywords"
+		content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
+	<link rel="shortcut icon" href="{% static "assets/images/apple-icon-57x57.png" %}" type="image/x-icon">
+	<link rel="apple-touch-icon" href="{% static "assets/images/apple-icon-57x57.png" %}" type="image/x-icon">
+
+	<!-- FAVICON AND TOUCH ICONS  -->
+	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+	<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+	<link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+	<link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+	<link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+	<link rel="apple-touch-icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+	<link rel="stylesheet" href="{% static "assets/vn/lp10/css/bootstrap-grid.css" %}">
+	<link rel="stylesheet" href="{% static "assets/vn/lp10/css/libs.css" %}">
+	<link rel="stylesheet" href="{% static "assets/vn/lp10/css/style.css" %}">
+
+	<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
+	<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+	<!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"> -->
+
+	<style>
+		@font-face {
+			font-family: elsa-icon-fix;
+			font-weight: 500;
+			src: url("{% static "assets/v2/assets/fonts/elsa-icon.woff" %}");
+		}
+
+		html {
+			font-size: 16px;
+		}
+
+		.elsa-icon {
+			font-family: elsa-icon-fix !important;
+		}
+
+		.package-box {
+			width: auto;
+			/* margin-right: 5px;
+            margin-left: 5px; */
+		}
+
+		.package-primary {
+			float: left;
+		}
+
+		@media screen and (max-width: 612px) {
+			.package-box {
+				margin-right: 15px;
+				margin-left: 15px;
+			}
+		}
+
+		.free-membership {
+			color: #ffd577 !important;
+		}
+
+		.smaller_logo {
+			width: auto;
+			height: 30px;
+		}
+
+		.smaller_btn_font {
+			font-size: 0.75rem;
+		}
+
+		.elsa-title-3-rem {
+			font-size: 1.5rem;
+		}
+
+		.section-mobile-app .btn img {
+			height: 3rem;
+		}
+
+		.section-mobile-app .cta>.row>div {
+			padding-left: .375rem;
+			padding-right: 2.375rem;
+		}
+
+		.btn-lg-smaller {
+			padding: 1rem 3rem;
+			font-size: 0.9rem !important;
+			line-height: 1.5;
+			-webkit-border-radius: .25rem;
+			-moz-border-radius: .25rem;
+			border-radius: .25rem;
+			padding-left: 0.5rem;
+			padding-right: 0.5rem;
+		}
+
+		.elsa-plan-chooser .item.item-info.need-bottom-margin {
+			margin-bottom: 1rem;
+		}
+
+		.elsa-pricing-info .tagline {
+			margin-bottom: .75rem;
+			font-size: 1.25rem;
+			line-height: 1.25rem;
+		}
+
+		.col-logo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.center-child {
+			justify-content: center;
+			display: flex;
+		}
+	</style>
+	{% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
+</head>
+
+<body>
+	{% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+	{% include "pieces/loader.html" %}
+	<div id="wrapper">
+		<header class="header elsa-navbar">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-3 col-logo"><a href="#" class="btn-logo">
+							<img src="{% static "assets/vn/lp10/images/logo-noi.png" %}" alt=""
+								class="navbar-logo smaller_logo" />
+							<img style="padding: 2px">
+							<img src="{{extra_info.header_logo}}" alt="SEAC" class="navbar-logo smaller_logo">
+						</a></div>
+
+					<div class="col-12 col-md-9 col-nav">
+						<div class="row">
+							<div class="col-12 col-sm-4 center-child">
+								<a href="#section-01" class="btn-nav btn">เกี่ยวกับผลิตภัณฑ์</a>
+							</div>
+							<div class="col-12 col-sm-4 center-child">
+								<a href="#section-02" class="btn-nav btn">ประโยชน์ที่จะได้รับ</a>
+							</div>
+							<div class="col-12 col-sm-4 center-child">
+								<a href="#section-100" class="btn-nav btn btn-primary">สมัครตอนนี้</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<div class="main">
+			<div class="section-banner">
+				<div class="img">
+					<img class="lazy-img-loaded" src="{% static "assets/vn/lp10/images/banner-01.jpg" %}" alt="" />
+				</div>
+				<div class="container">
+					<div class="info">
+						<h1>
+							<b>พูดภาษาอังกฤษได้อย่างคล่องแคล่วด้วย A.I. Application</b><br />
+							<b></b>
+						</h1>
+						<p>เพียง 10 นาทีต่อวัน </p>
+						<div class="buttons">
+							<a href="#section-100" class="btn-nav btn btn-primary" id="btn-banner-100">สมัครตอนนี้</a>
+							<a href="#section-01" class="btn-nav btn btn-secondary"
+								id="btn-banner-01">เรียนรู้เพิ่มเติม</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<section class="elsa-section section-pricing" id="section-100">
+				<div class="container">
+					<div class="elsa-banner text-center">
+						<h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
+							ข้อเสนอสุดพิเศษ!
+							<br />
+							<span class="text-success elsa-title-2">{{extra_info.pricing_sentence}}</span>
+						</h2>
+					</div>
+					<div class="elsa-pricing text-center">
+						<div class="row no-gutters">
+							<div class="col-12 col-lg-4 order-lg-1 order-4">
+								<div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
+									{% if prices.discount_percent.one_month_credit %}
+									<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+										Discount
+										<br />
+										<span class="rate">10%</span>
+									</div>
+									{% endif %}
+									<div class="elsa-pricing-info">
+										<div class="name text-dark font-weight-semibold">
+											ELSA PRO: สมาชิก 1 เดือน
+										</div>
+										<div class="sale-price text-info font-weight-bold">
+											{{prices.discount_prices.one_month_credit}} บาท
+										</div>
+										{% if prices.discount_percent.one_month_credit %}
+										<div class="original-price text-line-through text-secondary">
+											{{prices.base_prices.one_month_credit}} บาท
+										</div>
+										{% endif %}
+										<div class="cta">
+											<a id="one_month_credit" data-type="one_month_credit"
+												onclick="newSelectMembership('one_month_credit')"
+												class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
+												ซื้อ ELSA PRO 1 เดือน
+											</a>
+										</div>
+									</div>
+									<ul class="elsa-plan-features list-unstyled text-left">
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											แผนการเรียนรู้เฉพาะบุคคล
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											{{elsa_info.number_of_lessons_format}}+ บทเรียนครอบคลุม 37 หัวข้อ
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											12 ทักษะการออกเสียงภาษาอังกฤษ
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											บทเรียนได้รับการอัปเดตอยู่เสมอ
+										</li>
+									</ul>
+								</div>
+							</div>
+							<div class="col-12 col-lg-4 order-lg-2 order-2">
+								<div class="item item-2 item-highlighted bg-white wow fadeInUp">
+									{% if prices.discount_percent.one_year_credit %}
+									<div
+										class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
+										ลด
+										<br />
+										<span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
+									</div>
+									{% endif %}
+									<div class="elsa-pricing-info">
+										{% if prices.discount_percent.one_year_credit %}
+										<div
+											class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+											Super saving!
+										</div>
+										{% endif %}
+										<div class="name text-dark font-weight-semibold">
+											ELSA PRO: สมาชิก 1 ปี
+										</div>
+										<div class="sale-price text-success font-weight-bold">
+											{{prices.discount_prices.one_year_credit}} บาท
+										</div>
+										{% if prices.discount_percent.one_year_credit %}
+										<div class="original-price text-line-through text-secondary">
+											{{prices.base_prices.one_year_credit}} บาท
+										</div>
+										{% endif %}
+										<div class="cta">
+											<a id="one_year_credit" data-type="one_year_credit"
+												onclick="newSelectMembership('one_year_credit')"
+												class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold">
+												ซื้อ ELSA PRO 1 ปี
+											</a>
+										</div>
+
+									</div>
+									<ul class="elsa-plan-features list-unstyled text-left">
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											แผนการเรียนรู้เฉพาะบุคคล
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											{{elsa_info.number_of_lessons_format}}+ บทเรียนครอบคลุม 37 หัวข้อ
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											12 ทักษะการออกเสียงภาษาอังกฤษ
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											บทเรียนได้รับการอัปเดตอยู่เสมอ
+										</li>
+									</ul>
+								</div>
+							</div>
+							<div class="col-12 col-lg-4 order-lg-3 order-3">
+								<div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+									{% if prices.discount_percent.three_months_credit %}
+									<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+										Discount
+										<br />
+										<span class="rate">10%</span>
+									</div>
+									{% endif %}
+									<div class="elsa-pricing-info">
+										<div class="name text-dark font-weight-semibold">
+											ELSA PRO: สมาชิก 3 เดือน
+										</div>
+										<div class="sale-price text-info font-weight-bold">
+											{{prices.discount_prices.three_months_credit}} บาท
+										</div>
+										{% if prices.discount_percent.three_months_credit %}
+										<div class="original-price text-line-through text-secondary">
+											{{prices.base_prices.three_months_credit}} บาท
+										</div>
+										{% endif %}
+										<div class="cta">
+											<a id="three_months_credit" data-type="three_months_credit"
+												onclick="newSelectMembership('three_months_credit')"
+												class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
+												ซื้อ ELSA PRO 3 เดือน
+											</a>
+										</div>
+									</div>
+									<ul class="elsa-plan-features list-unstyled text-left">
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											แผนการเรียนรู้เฉพาะบุคคล
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											{{elsa_info.number_of_lessons_format}}+ บทเรียนครอบคลุม 37 หัวข้อ
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											12 ทักษะการออกเสียงภาษาอังกฤษ
+										</li>
+										<li>
+											<i class="elsa-icon icon-check"></i>
+											บทเรียนได้รับการอัปเดตอยู่เสมอ
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div id="section-01" class="section section-about">
+				<div class="container">
+					<h2>สุดยอด Application <br class="mobile">ฝึกพูดและสื่อสารภาษาอังกฤษ</h2>
+					<div class="cont-main clr">
+						<div class="img">
+							<img class="spr-lazy-img" data-img="{% static "assets/vn/lp10/images/img-01.jpg" %}"
+								src="{% static "assets/vn/lp10/images/img-01-blank.gif" %}" alt="" />
+						</div>
+						<div class="text">
+							<p><b>ฝึกพูดภาษาอังกฤษเพียงแค่ 10 นาทีต่อวัน&nbsp;</b>ผ่านบทสนทนาง่าย ๆ แสนสนุก
+								<b>ได้รับ feedback เพื่อแก้ไขจุดบกพร่องแบบเรียลไทม์ </b>ด้วยเทคโนโลยี A.I.
+								ลิขสิทธิ์เฉพาะ พร้อมทั้ง&nbsp;<b>Personalized learning pathways
+									&nbsp;แผนการเรียนรู้ที่ออกแบบมาให้เหมาะสมกับผู้เรียนแต่ละคนโดยเฉพาะ</b> ELSA Speak
+								จะเป็นตัวช่วยที่ครบครันที่สุด ในการ
+								<b>ยกระดับทักษะภาษาอังกฤษของท่าน ทั้งการฟัง การพูด และการสื่อสาร</b>
+								ให้ก้าวหน้าไปอีกขั้น โดยผลการวิจัยพบว่า รูปแบบการสอนของ ELSA Speak
+								สามารถ<b>ช่วยให้ผู้เรียนเรียนรู้ได้อย่างมีประสิทธิผล</b></p>
+						</div>
+					</div>
+					<div class="about-app">
+						<h3>สร้างความมั่นใจในการพูดภาษาอังกฤษอย่างที่ไม่เคยมีมาก่อน</h3>
+						<div class="cont clr">
+							<div class="img">
+								<img class="spr-lazy-img" data-img="{% static "assets/vn/lp10/images/img-02.jpg" %}"
+									src="{% static "assets/vn/lp10/images/img-02-blank.gif" %}" alt="" />
+							</div>
+							<div class="about-app-item app-01">
+								<h4>สร้างแผนการเรียนรู้เฉพาะบุคคล</h4>
+								<p>ทำแบบทดสอบฟรี เพื่อสร้างแผนการเรียนรู้เฉพาะบุคคล</p>
+							</div>
+							<div class="about-app-item app-02">
+								<h4>ได้รับ feedback แบบเรียลไทม์</h4>
+								<p>ได้รับ feedback แบบเรียลไทม์ในแต่ละบทเรียน
+									แอปจะให้คะแนนและคำแนะนำในการแก้ไขข้อผิดพลาดของคุณ
+									จนกว่าคุณจะพูดได้ตามมาตรฐานเจ้าของภาษา</p>
+							</div>
+							<div class="about-app-item app-03">
+								<h4>เพียง 10 นาทีต่อวัน กับหัวข้อที่คุณสนใจ</h4>
+								<p>ฝึกพูดเพียง 10 นาทีต่อวัน ในเวลาที่คุณสะดวกกับหัวข้อที่คุณสนใจ</p>
+							</div>
+							<div class="about-app-item app-04">
+								<h4>พัฒนาความสามารถในการสื่อสารภาษาอังกฤษอย่างรวดเร็ว</h4>
+								<p>ผู้เรียนสามารถติดตามความก้าวหน้าในการเรียนของตนเอง
+									และบันทึกคำศัพท์ที่ต้องการกลับมาฝึกซ้ำได้ทุกเวลา
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="buttons">
+						<a href="#section-100" id="btn-banner" class="btn-nav btn btn-primary">สมัครตอนนี้</a>
+					</div>
+				</div>
+			</div>
+			<div id="section-02" class="section section-benefit">
+				<div class="container">
+					<div class="benefit-top">
+						<h2>ELSA มีจุดเด่นอะไร ?</h2>
+						<div class="row">
+							<div class="col-12 col-md-4">
+								<div class="item item-01">
+									<div class="img"><img class="spr-lazy-img"
+											data-img="{% static "assets/vn/lp10/images/benefit-1.png" %}"
+											src="{% static "assets/vn/lp10/images/benefit-blank.gif" %}" />
+									</div>
+									<h3>โค้ชส่วนตัวที่ช่วยสอนการออกเสียง<br />ภาษาอังกฤษโดยเฉพาะ</h3>
+									<p>ฝึกพูดภาษาอังกฤษอย่างชัดเจน คล่องแคล่วและมั่นใจราวกับเป็นภาษาของคุณเอง
+									</p>
+								</div>
+							</div>
+							<div class="col-12 col-md-4">
+								<div class="item item-02">
+									<div class="img"><img class="spr-lazy-img"
+											data-img="{% static "assets/vn/lp10/images/benefit-2.png" %}"
+											src="{% static "assets/vn/lp10/images/benefit-blank.gif" %}" />
+									</div>
+									<h3>เทคโนโลยี A.I.</h3>
+									<p>ด้านการจดจำเสียงพูด ที่ได้รับการจัดอันดับให้เป็นหนึ่งใน Top 5 ของ Artificial
+										Intelligence Application ที่ดีที่สุด</p>
+								</div>
+							</div>
+							<div class="col-12 col-md-4">
+								<div class="item item-03">
+									<div class="img"><img class="spr-lazy-img"
+											data-img="{% static "assets/vn/lp10/images/benefit-3.png" %}"
+											src="{% static "assets/vn/lp10/images/benefit-blank.gif" %}" />
+									</div>
+									<h3>ผู้ใช้งานกว่า {{elsa_info.number_of_users_format}} คน ใน <br />101 ประเทศ</h3>
+									<p>ช่วยผู้เรียนภาษาอังกฤษกว่า 1.5
+										พันล้านคนทั่วโลกให้ใช้ภาษาอังกฤษได้อย่างคล่องแคล่วขึ้น</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="befenit-bottom">
+						<h2>สิ่งที่คุณจะได้จากการเรียนรู้ผ่าน ELSA เพียง 10 นาทีต่อวัน?</h2>
+						<div class="row">
+							<div class="col-12 col-md-4">
+								<div class="item-wrap">
+									<div class="img clr">
+										<img class="spr-lazy-img"
+											data-img="{% static "assets/vn/lp10/images/benefit-icon-01.png" %}"
+											src="{% static "assets/vn/lp10/images/benefit-icon-blank.gif" %}" />
+										<span class="text">90% <br />พูดได้ชัดเจนขึ้น</span>
+									</div>
+									<div class="cont">
+										<ul>
+											<li><img class="spr-lazy-img"
+													data-img="{% static "assets/vn/lp10/images/check-blue.png" %}"
+													src="{% static "assets/vn/lp10/images/check-blank.gif" %}" /> ให้
+												Feedback ในทันทีอย่างแม่นยำ ในทุก ๆ เสียงที่คุณพูด
+											</li>
+											<li><img class="spr-lazy-img"
+													data-img="{% static "assets/vn/lp10/images/check-blue.png" %}"
+													src="{% static "assets/vn/lp10/images/check-blank.gif" %}" />
+												Dictionary ที่สามารถค้นหาคำที่คุณต้องการฝึกออกเสียงได้ทันที
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 col-md-4">
+								<div class="item-wrap item-wrap-02">
+									<div class="img clr">
+										<img class="spr-lazy-img"
+											data-img="{% static "assets/vn/lp10/images/benefit-icon-02.png" %}"
+											src="{% static "assets/vn/lp10/images/benefit-icon-blank.gif" %}" />
+										<span class="text">68% <br />พูดได้เข้าใจง่ายขึ้น</span>
+									</div>
+									<div class="cont">
+										<ul>
+											<li><img class="spr-lazy-img"
+													data-img="{% static "assets/vn/lp10/images/check-green.png" %}"
+													src="{% static "assets/vn/lp10/images/check-blank.gif" %}" />
+												ด้วยบทเรียนที่น่าสนใจกว่า 6,000 บทเรียนครอบคลุมกว่า 32 หัวข้อ
+												ซึ่งได้รับการอัปเดตเพิ่มอย่างสม่ำเสมอ
+											</li>
+											<li><img class="spr-lazy-img"
+													data-img="{% static "assets/vn/lp10/images/check-green.png" %}"
+													src="{% static "assets/vn/lp10/images/check-blank.gif" %}" />
+												เรียนรู้สำนวน และคำศัพท์ภาษาอังกฤษที่ใช้เป็นประจำ
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 col-md-4">
+								<div class="item-wrap">
+									<div class="img clr">
+										<img class="spr-lazy-img"
+											data-img="{% static "assets/vn/lp10/images/benefit-icon-03.png" %}"
+											src="{% static "assets/vn/lp10/images/benefit-icon-blank.gif" %}" />
+										<span class="text">100% <br />มีความมั่นใจมากขึ้น</span>
+									</div>
+									<div class="cont">
+										<ul>
+											<li><img class="spr-lazy-img"
+													data-img="{% static "assets/vn/lp10/images/check-pink.png" %}"
+													src="{% static "assets/vn/lp10/images/check-blank.gif" %}" />
+												พัฒนาความสามารถอย่างก้าวกระโดด ด้วยการฝึกเพียง 10 นาทีต่อวัน
+											</li>
+											<li><img class="spr-lazy-img"
+													data-img="{% static "assets/vn/lp10/images/check-pink.png" %}"
+													src="{% static "assets/vn/lp10/images/check-blank.gif" %}" />
+												มีความมั่นใจมากขึ้น พร้อมที่จะคว้าทุกโอกาสในชีวิตและการทำงาน
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="buttons">
+						<a href="#section-100" id="btn-benefit" class="btn-nav btn btn-primary">สมัครตอนนี้</a>
+					</div>
+				</div>
+			</div>
+			<div class="section section-about">
+				<div class="container">
+					<h2>ELSA ถูกพัฒนาขึ้นโดย...</h2>
+					<div class="people-slider">
+						<div class="slider-wrap">
+							<ul>
+								<li>
+									<div class="item-wrap">
+										<div class="img"><img class="spr-lazy-img"
+												data-img="{% static "assets/vn/lp10/images/people-01.png" %}"
+												src="{% static "assets/vn/lp10/images/people-blank.gif" %}" alt="" />
+										</div>
+										<div class="info">
+											<h5>Văn Đinh Hồng Vũ</h5>
+											<p>MBA &amp; M.Ed @ Stanford<br /> Co-founded an app outsourcing agency 8yrs
+												experience in international ops Engagement Manager, Booz & Co </p>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="item-wrap">
+										<div class="img"><img class="spr-lazy-img"
+												data-img="{% static "assets/vn/lp10/images/people-02.png" %}"
+												src="{% static "assets/vn/lp10/images/people-blank.gif" %}" alt="" />
+										</div>
+										<div class="info">
+											<h5>Xavier Anguera</h5>
+											<p>PhD in Speech Processing<br /> 15yrs experience/100+ papers. Previously a
+												senior Speech Scientist at Telefonica research</p>
+										</div>
+									</div>
+								</li>
+
+								<li>
+									<div class="item-wrap">
+										<div class="img"><img class="spr-lazy-img"
+												data-img="{% static "assets/vn/lp10/images/people-03.png" %}"
+												src="{% static "assets/vn/lp10/images/people-blank.gif" %}" alt="" />
+										</div>
+										<div class="info">
+											<h5>Paul Meier</h5>
+											<p>World-class accent reduction coach<br /> 35+ yrs training executives and
+												Hollywood stars. Founder of International Dialects of English Archive
+											</p>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="item-wrap">
+										<div class="img"><img class="spr-lazy-img"
+												data-img="{% static "assets/vn/images/tia.png" %}"
+												src="{% static "assets/vn/lp10/images/people-blank.gif" %}" alt="" />
+										</div>
+										<div class="info">
+											<h5>Tia Gao</h5>
+											<p>MS Electrical Engineering @ Stanford.<br /> 30+ engineering publications.
+												Former Google PM. YCombinator alum. Blogs about international cultures
+												and startups.</p>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+						<p class="more">และทีมผู้เชี่ยวชาญ จาก Silicon Valley ยุโรป และเอเชีย
+						</p>
+					</div>
+					<div class="buttons">
+						<a href="#section-100" id="btn-about" class="btn-nav btn btn-primary">สมัครตอนนี้</a>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+
+		<input type="hidden" id="crm_id">
+
+		<section class="elsa-section section-guide">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+						<div class="thumbnail w-100 wow fadeInLeft">
+							<img src="{% static "assets/v2/images/guide.svg" %}" alt="Activate Elsa code"
+								class="img-fluid">
+						</div>
+					</div>
+					<div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+						<div class="info w-100">
+							<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+								Activate ELSA code
+							</h2>
+
+							<div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+								<p>
+									เมื่อทำการซื้อและจ่ายเงินเรียบร้อยแล้ว ELSA Team จะส่งอีเมลคอนเฟิร์มการซื้อพร้อมทั้ง
+									<span class="font-weight-semibold">"an activation code"</span> <span
+										class="text-danger">
+										<span class="font-weight-semibold">ให้ท่านภายใน 24 ชั่วโมง (ยกเว้นวันหยุด)
+										</span></span> ภายในอีเมลจะมีคำแนะนำในการเปิดใช้งาน ELSA PRO
+								</p>
+								<p>
+									ทั้งนี้ กรุณาเช็ค <span class="font-weight-semibold">SPAM</span> โฟลเดอร์หรือ <span
+										class="font-weight-semibold">Junkmail</span> ของท่านด้วย
+								</p>
+							</div>
+							<a href="#js-elsa-upgrade" id="modal" data-toggle="modal"
+								class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+								data-wow-delay="0.5s">สมัครตอนนี้</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="elsa-section section-mobile-app">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-6 d-flex align-items-center">
+						<div class="info w-100">
+							<h2 class="elsa-title-3-rem title font-weight-bold wow fadeInUp">
+								Anyone can speak English!<br /> ELSA - The World’s Smartest A.I. English Speaking Coach
+							</h2>
+							<div class="cta">
+								<div class="row">
+									<div class="col-12 col-sm-6">
+										<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
+											class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
+											<img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play"
+												class="img-fluid smaller_store_image">
+										</a>
+									</div>
+									<div class="col-12 col-sm-6">
+										<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886"
+											class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
+											<img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store"
+												class="img-fluid smaller_store_image">
+										</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-md-6">
+						<div class="thumbnail w-100 wow fadeInRight">
+							<img src="{% static "assets/v2/images/phone.png" %}" class="img-fluid">
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer class="elsa-footer">
+			<div class="footer-info">
+				<div class="container">
+					<div class="row">
+						<div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
+							<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI"
+								class="elsa-footer-logo">
+						</div>
+						<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
+							<div class="title text-uppercase font-weight-semibold">
+								{{extra_info.footer_name}}
+							</div>
+							<div class="content">
+								<p>
+									{{extra_info.footer_address}}
+								</p>
+
+							</div>
+						</div>
+						<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
+							<div class="title text-uppercase font-weight-semibold">
+								Support
+							</div>
+							<div class="content">
+								<p class="has-icon">
+									<!-- <i class="elsa-icon icon-email"></i> -->
+									<span class="font-weight-semibold">Email:</span>
+									<a href="mailto:elsasupport@seasiacenter.com"
+										class="text-body">{{extra_info.footer_email}}</a>
+								</p>
+								<p class="has-icon">
+									<span class="font-weight-semibold">Hotline:</span>
+									<a href="tel:+660870585099" class="text-body">{{extra_info.footer_phone}}</a>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="footer-copyright d-flex">
+				<p class="copyright">
+					Elsa Speak 2020 All rights reserved
+				</p>
+				<ul class="footer-social list-unstyled d-flex mb-0">
+					<li>
+						<a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
+							<i class="elsa-icon icon-facebook"></i>
+						</a>
+					</li>
+					<li>
+						<a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
+							<i class="elsa-icon icon-twitter"></i>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
+							<i class="elsa-icon icon-instagram"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</footer>
+	</div>
+	<script>
+		{% autoescape off %}
+		const environ = "{{environ}}"; 
+		{% endautoescape %}
+		var DISCOUNT_CODE = "{{discount_code}}";
+		var LEAD_SOURCE = "{{lead_source|default:''}}";
+		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+	</script>
+
+	<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+	{% include "vn/payment/section/modal_paypal_bs.html" %}
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.1.2/jquery.bxslider.min.js"></script>
+	<script src="{% static "assets/vn/lp10/js/common_seac.js" %}?v=0.0.1"></script>
+
+</body>
+
+</html>
