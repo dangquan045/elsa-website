@@ -191,6 +191,7 @@ function getProducts(membership, price) {
             if (product && product.price == price) {
                 sub_stripe_payment.productId = product.id
             } else {
+                console.log("price product: " + product.price + " price website: " + price)
                 // can not found product
                 showUpgradeErrorModal();
             }
