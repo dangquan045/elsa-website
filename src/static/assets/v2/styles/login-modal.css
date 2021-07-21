@@ -19,6 +19,12 @@
     font-weight: 700;
 }
 
+.elsa-upgrade-container .decs {
+    font-size: 18px;
+    text-align:center;
+}
+
+
 .facebook-btn {
     background: #5890FF;
     border-radius: 28px;
@@ -70,6 +76,7 @@
     border: 1px solid transparent;
     border-radius: .25rem;
 }
+
 
 @media (max-width: 576px) {
 

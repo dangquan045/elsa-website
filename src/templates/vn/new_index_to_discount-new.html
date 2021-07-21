@@ -61,9 +61,13 @@
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.5" rel="stylesheet">
+	
 	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
 
+
+	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
 	{% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
 
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
@@ -82,6 +86,8 @@
             {{ extra_info.custom_style }}
         {% endif %}
 	</style>
+
+		<link rel="stylesheet" href="{% static "assets/v2/styles/new_index_to_discount.css" %}">
 </head>
 <body>
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
@@ -251,7 +257,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('lifetime_membership')" type="button" class="select-plan mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -286,7 +292,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('two_years_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -321,7 +327,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_year_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -339,7 +345,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('six_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -357,7 +363,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('three_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -375,7 +381,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_month_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -463,7 +469,7 @@
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													<button onclick="selectOriginPackage('{{member}}')" type="button" class="select-plan select-package"
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
 													{% if member == "lifetime_membership" %}
 														{% trans "BUY ELSA PRO LIFETIME" %}
@@ -1011,7 +1017,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('lifetime_membership')" type="button" class="select-plan mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -1046,7 +1052,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('two_years_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -1081,7 +1087,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_year_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -1099,7 +1105,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('six_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -1117,7 +1123,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('three_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -1135,7 +1141,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_month_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -1223,7 +1229,7 @@
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													<button onclick="selectOriginPackage('{{member}}')" type="button" class="select-plan select-package"
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
 													{% if member == "lifetime_membership" %}
 														{% trans "BUY ELSA PRO LIFETIME" %}
@@ -1472,7 +1478,26 @@
 			</div>
 		</div>
 	</footer>
-	
+	{% include "pieces/loader.html" %}
+	<script>
+		{% autoescape off %}
+		const prices = {{ prices }};
+		const order_description = {{ order_description|default:'{}' }};
+		{% endautoescape %}
+		var DISCOUNT_CODE = "{{discount_code|default:''}}";
+		var LEAD_SOURCE = "{{lead_source|default:''}}";
+		var ENVIRON = "{{environ|default:'PROD'}}";
+		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+	</script>
+		<!-- Modal Login-->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/login_api_form.html" %}
+	{% endif %}
+
+	<!-- Modal -->
+	{% if country != 'VN' %}
+	{% include "vn/payment/section/upgrade_payment_form.html" %}
+	{% endif %}
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
@@ -1551,6 +1576,38 @@
 	{% if web_tracking_lead_source == 'INFACCESSTRADE' %}
 	{% include "vn/payment/section/AT_integration_script.html" %}
 	{% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script>
+	{% if environ != 'PROD' %}
+		var base_payment_url = "https://payment-stag.elsanow.co";
+	{% else %}
+		var base_payment_url = "https://payment.elsanow.co";
+	{% endif %}
+	var confirm_text = "{% trans 'Confirm' %}";
+    var subscribe_text = "{% trans 'Subscribe' %}";
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+</script>
+<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.8"></script>
+<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
+<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
+<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.11"></script>
+{% if country != 'VN' %}
+<script>
 
+$("document").ready(function () {
+    $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
+});
+</script>
+{% endif %}
 </body>
 </html>
