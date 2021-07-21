@@ -338,7 +338,7 @@ class ElsaProView(BaseLandingView):
 
     def render(self, request, country):
         if country == 'JP':
-            self.template = 'pages/weblio_new_paypal.html'
+            self.template = 'pages/weblio_new_paypal-new.html'
         return render(request, self.template, {
             'pixel_id': self.pixel_id,
             'extra_promotion': self.extra_promotion,
