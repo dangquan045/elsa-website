@@ -1282,20 +1282,29 @@ class StripeSubNotify(XenditNotify):
         amount = data.get('amount')
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
+        trial_start = data.get('trial_start')
+        trial_end = data.get('trial_end')
+        next_bill = data.get('next_bill')
+        start = data.get('start')
+        end = data.get('end')
+        payment_type = data.get('payment_type')
         order_no = self.get_order_no(payment_request_id, payment_info)
+        order_no = 'stripe_subNONZOHO-001b0da5-1870-423b-8fa6-dba03f967b2b'
         payment_info = self._tweak.get_user_info(order_no)
+        payment_last_4_number = data.get('payment_last_4_number')
         if len(payment_info) > 1:
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
+            customer_email = 'nguyenanhngoc.ftu@gmail.com'
             customer_name = name
             if event == 'TrialStarted':
                 subject = 'Your Free Trial to Elsa Pro'
                 template = 'sub-stripe-trial'
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject)
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'start_trial_date':datetime.datetime.fromtimestamp(trial_start).strftime("%B %d, %Y"),'end_trial_date':datetime.datetime.fromtimestamp(trial_end).strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
                 subject = 'Purchase Confirmation'
                 template = 'sub-stripe-new'
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject)
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'price':amount,'payment_last_4_number':payment_last_4_number,'order_no':order_no,'next_bill_date':datetime.datetime.fromtimestamp(next_bill).strftime("%B %d, %Y"),'payment_type':payment_type,'membership':membership})
             
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
