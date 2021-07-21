@@ -22,9 +22,10 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
+from hubspot.crm.companies.exceptions import ApiException
+# from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
-from discount.models import UniqueDiscountCode
+# from discount.models import UniqueDiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment_views import NewPayPal
@@ -45,7 +46,7 @@ from api.models import (
 from elsawebsite.utils.throttling import real_ip
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership, BaseView
 
-from third_parties.hubspot_tool import HubSpotTool
+from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
@@ -643,15 +644,6 @@ class LandingPageB2BView(View):
             logger.error(str(e))
             return HttpResponse(status=400)
 
-        if not json_data.get("email") or not json_data.get("name") or \
-                not json_data.get("organization_name") or not json_data.get("phone_number"):
-            json_resp = {
-                "success": False,
-                "error_code": "MISSING_IN_REQUEST",
-                "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
-            }
-            return HttpResponse(status=400, content=json.dumps(json_resp))
-
         if not self.check_capcha(request):
             json_resp = {
                 "success": False,
@@ -660,17 +652,48 @@ class LandingPageB2BView(View):
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        contact_email = json_data["email"]
-        name = json_data["name"]
-        organization_name = json_data["organization_name"]
-        phone_number = json_data["phone_number"]
+        contact_email = json_data.get("email")
+        name = json_data.get("name", None)
+        firstname = json_data.get("firstname")
+        lastname = json_data.get("lastname")
+        if not name:
+            name = firstname + " " + lastname
+
+        organization_name = json_data.get("organization_name")
+        phone_number = json_data.get("phone_number") or json_data.get("phone")
+
+        if not contact_email or not name or not organization_name or not phone_number:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+                "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
         country = json_data.get('country', '')
-        job_title = json_data["job_title"] or 'optional'
-        note = json_data["note"] or 'hello'
+        job_title = json_data.get("job_title") or 'optional'
+        note = json_data.get("note") or 'hello'
         submitted_time = datetime.utcnow()
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
-        company_size = json_data.get('organization_size', 0),
-        portal_type = json_data.get('type', 'Business'),
+        company_size = json_data.get('organization_size', 0)
+        portal_type = json_data.get('type', 'Business')
+
+        # request demo form
+        type_of_contact = json_data.get("type_of_contact", "")
+        job_function = json_data.get("job_function", "")
+        number_of_accounts = json_data.get("number_of_accounts", 0)
+        type_account = json_data.get("type_account", "")
+
+        promotion_package = json_data.get("promotion_package", "")
+        _lead_source = json_data.get("lead_source", "")
+        lead_source = lead_source_mapper(_lead_source)
+        sub_lead_source = json_data.get("sub_lead_source", "")
+
+        if number_of_accounts:
+            message = str(number_of_accounts) + ". " + type_account + ". " + note
+        else:
+            message = note
+
         # ads params
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
@@ -684,8 +707,21 @@ class LandingPageB2BView(View):
         company_obj = None
         ads_kwargs.update({
             "expected_number_of_learner": expected_number_of_learner,
-            "numberofemployees": company_size
+            "numberofemployees": company_size,
         })
+
+        contact_kwargs = {
+            "type_of_contact": type_of_contact,
+            "job_function": job_function,
+        }
+
+        cross_object = {
+            "country": country,
+            "promotion_package": promotion_package,
+            "lead_source": lead_source,
+            "sub_lead_source": sub_lead_source
+        }
+
         try:
             company_obj = hubspot.create_new_company_and_contact(
                 company_name=organization_name,
@@ -693,9 +729,12 @@ class LandingPageB2BView(View):
                 client_full_name=name,
                 client_phone_number=phone_number,
                 job_title=job_title,
-                note=note,
+                message=message,
                 ads_kwargs=ads_kwargs,
+                contact_kwargs=contact_kwargs,
+                cross_object=cross_object,
             )
+
         except DuplicateDataError as e:
             json_resp = {
                 "success": False,
@@ -703,7 +742,21 @@ class LandingPageB2BView(View):
                 "msg": str(e)
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
-
+        except ApiException as ee:
+            logger.exception('hubspot error')
+            try:
+                _ = json.loads(ee.body)
+            except:
+                raise ee
+            if _.get('category'):
+                json_resp = {
+                    "success": False,
+                    "error_code": _.get('category'),
+                    "msg": _.get('message')
+                }
+                return HttpResponse(status=400, content=json.dumps(json_resp))
+            else:
+                raise ee
         if company_obj:
             plaintext = get_template(f'{self.email_template_folder}/b2b-created-notify-en.txt')
             htmly = get_template(f'{self.email_template_folder}/b2b-created-notify-en.html')
@@ -719,7 +772,7 @@ class LandingPageB2BView(View):
                 "contact_email": contact_email,
                 "country": country,
                 "contact_phone_number": phone_number,
-                "note": note,
+                "note": message,
                 "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id)
             }
             text_content = plaintext.render(email_fill_dict)

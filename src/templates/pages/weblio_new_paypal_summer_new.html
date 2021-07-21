@@ -756,11 +756,6 @@
         var DISCOUNT_CODE = "{{discount_code}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
-        {% if environ != 'PROD' %}
-            var base_payment_url = "https://payment-stag.elsanow.co"
-        {% else %}
-            var base_payment_url = "https://payment.elsanow.co"
-        {% endif %}
     </script>
     
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
