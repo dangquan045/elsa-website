@@ -65,7 +65,7 @@
             background-color: #ffffff00;
         }
 
-        #card-expired {
+        #card-expired, #card-cvc {
             display: flex;
             align-items: center;
         }
@@ -403,8 +403,7 @@
                         <!-- Stripe -->
                         <div style="margin-top: 20px;">
                             <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                              <select class="form-control" id="exampleFormControlSelect1">
-                                </select>
+                              <select class="form-control" id="exampleFormControlSelect1"></select>
                             </form>
                             <form id="stripe-form">
                                 <input type="hidden" name="item_name">
@@ -433,12 +432,12 @@
                                                    title="{% trans 'please enter number only' %}" maxlength="2" name="month"
                                                    class="form-control card-month p-00" placeholder="{% trans 'MM' %}" required/>
                                             <span class="mx-auto">/</span>
-                                            <input type="text" maxlength="4" pattern="[0-9]+"
+                                            <input type="text" maxlength="2" pattern="[0-9]+"
                                                    title="{% trans 'please enter number only' %}" id="year" name="year"
                                                    class="form-control card-year p-00" placeholder="{% trans 'YY' %}" required/>
                                         </div>
-                                        <div class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
-                                            <input type="text" pattern="[0-9]+"
+                                        <div id="card-cvc" class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
+                                            <input type="text" pattern="[0-9]+" maxlength="4"
                                                    title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
                                                    class="form-control card-cvc p-00" placeholder="{% trans 'CVC' %}"/>
                                                    <img src="{% static "assets/v2/images/alert-circle.svg" %}?v=0.0.13" width="20" class="hide" id="exclamation-circle" style="display: inline-block;float: right;">

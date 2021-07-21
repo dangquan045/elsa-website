@@ -223,10 +223,10 @@ function getProducts(membership, price) {
 
 function getMembershipByPackage(membership, products) {
     var productSelected = {};
-    if(membership.indexOf('_credit') > 0) {
+    if (membership.indexOf('_credit') > 0) {
         var package_name = membership.replace('_credit', '')
         products.forEach(product => {
-            if(product.package.indexOf(package_name) >= 0 && product.package.indexOf('trial') < 0) {
+            if (product.package.indexOf(package_name) >= 0 && product.package.indexOf('trial') < 0) {
                 productSelected = product;
                 return productSelected;
             }
@@ -334,6 +334,13 @@ function setPaymentMethodId(id) {
     }
 }
 
+function resetError() {
+    $('#exclamation-circle').addClass('hide');
+    $('#card-element').removeClass('card-element-error');
+    $('#card-error').text('');
+    $('#submit').attr('disabled', false);
+}
+
 $("document").ready(function () {
     $(document).on('change', '.card-number', function () {
         if (!isValid(this.value)) {
@@ -343,11 +350,8 @@ $("document").ready(function () {
             $(this).css('color', 'red');
             $('#submit').attr('disabled', true);
         } else {
-            $('#exclamation-circle').addClass('hide');
-            $('#card-element').removeClass('card-element-error');
-            $('#card-error').text('');
+            resetError();
             $(this).css('color', '#495057');
-            $('#submit').attr('disabled', false);
         }
         var card = getCreditCardNameByNumber(this.value);
         if (card === 'Visa') {
@@ -374,11 +378,8 @@ $("document").ready(function () {
             $('#card-error').text(cvc_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
-            $('#exclamation-circle').addClass('hide');
-            $('#card-element').removeClass('card-element-error');
+            resetError();
             $(this).css('color', '#495057');
-            $('#card-error').text('');
-            $('#submit').attr('disabled', false);
         }
     });
 
@@ -392,11 +393,8 @@ $("document").ready(function () {
             $('#card-error').text(card_expired_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
-            $('#exclamation-circle').addClass('hide');
-            $('#card-element').removeClass('card-element-error');
+            resetError();
             $(this).css('color', '#495057');
-            $('#card-error').text('');
-            $('#submit').attr('disabled', false);
         }
     });
 
@@ -438,6 +436,7 @@ $("document").ready(function () {
 
     $('#payment-method-form select').on('change', function () {
         setPaymentMethodId(this.value);
+        resetError();
     });
 
 });

@@ -148,10 +148,7 @@
 <header class="navbar elsa-navbar bg-white"
         style="{% if extra_info and extra_info.header_style %}{{ extra_info.header_style }}{% endif %}">
     <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI" style="display: contents">
-        <img src="
-
-
-                {% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}"
+        <img src="{% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}"
              alt="Elsa Speak AI" class="navbar-logo">
         {% if partner_logo != '' %}
             <img src="{{ partner_logo }}" alt="" class="logo" style="
@@ -160,11 +157,9 @@
     </a>
     <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
     {% if country != 'VN' %}
-            <a href="javascript:;" data-type="lifetime_membership"
-            onclick="selectPackage('life_time')"
-            class="select-plan btn btn-success text-uppercase font-weight-bold"
-            style="padding: 15px 30px;"
-            data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
+        <a href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')"
+           class="select-plan btn btn-success text-uppercase font-weight-bold"
+           style="padding: 15px 30px;" data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
 
     {% endif %}
 </header>
@@ -366,7 +361,7 @@
         </div>
         <br/>
         {% if country != 'VN' %}
-            <a href="#js-elsa-upgrade" data-toggle="modal"
+            <a href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')"
                class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
                 {% trans "Upgrade now" %}
             </a>
@@ -530,7 +525,7 @@
                                 data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
                             {% else %}
                                <button href="javascript:;"
-                                nclick="selectPackage('life_time')"
+                                onclick="selectPackage('life_time')"
                                 class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                 style="padding: 15px 30px;"
                                 data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
@@ -753,37 +748,13 @@
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
-
 {% endif %}
 {% if country != 'VN' %}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 {% endif %}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script>
-    {% if environ != 'PROD' %}
-        var base_payment_url = "https://payment-stag.elsanow.co";
-    {% else %}
-        var base_payment_url = "https://payment.elsanow.co";
-    {% endif %}
-    var confirm_text = "{% trans 'Confirm' %}";
-    var subscribe_text = "{% trans 'Subscribe' %}";
-    var required_validate_msg = "{% trans 'This field is required.' %}";
-    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
-    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
-    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
-    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
-    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
-    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
-    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
-    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
-    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
-</script>
-<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
-<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.10"></script>
-<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
-<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.11"></script>
+{% include "promo_campaigns/section/stripe_section.html" %}
+
 <script>
     $('.btn-cta').click(function () {
         var buttonText = jQuery(this).text();
