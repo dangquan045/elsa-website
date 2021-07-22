@@ -26,7 +26,9 @@
     <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
     <link rel="stylesheet" href="{% static 'assets/v2/styles/style.css' %}?t=1539184848">
     <link rel="stylesheet" href="{% static 'assets/v2/styles/custom.css' %}?t=1539767778">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+     <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}">
 
     <link rel="stylesheet" href="{% static '/assets/v2/styles/countdown.css'%}">
@@ -385,7 +387,7 @@
 		  AI" class="navbar-logo">
         </a>
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-        <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
+        <a href="javascript:;" onclick="selectPackage('life_time')" data-toggle="modal" class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
     </header>
     <!-- https://elsanow.jp/wp-content/uploads/2020/08/background-scaled.jpg -->
     <section class="elsa-section" style="background: #112e4e url({{extra_info.section_background}}) no-repeat; background-position: center center; background-size: cover;">
@@ -460,7 +462,9 @@
                                                 </font></font></div>
                                             
                                                 <div class="cta">
-                                                        <a href="javascript:;" data-type="three_months_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                                                        <a href="javascript:;" 
+                                                           onclick="selectPackage('three_months')"
+                                                           data-type="three_months_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                          ３ヶ月プランの購入
                                                         </font></font></a>
                                                 </div>
@@ -508,7 +512,9 @@
                                                         ¥ {{prices.base_prices.lifetime_membership}}
                                                 </font></font></div>
                                                 <div class="cta">
-                                                        <a href="javascript:;" data-type="lifetime_membership" class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                                                        <a href="javascript:;" data-type="lifetime_membership" 
+                                                        onclick="selectPackage('life_time')"
+                                                        class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                              永久会員プランの購入
                                                         </font></font></a>
                                                 </div>
@@ -557,7 +563,8 @@
                                                     ¥ {{prices.base_prices.one_year_credit}}
                                                 </font></font></div>
                                                 <div class="cta">
-                                                        <a href="javascript:;" data-type="one_year_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                                                        <a href="javascript:;" onclick="selectPackage('one_year')"
+                                                        data-type="one_year_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                          年間プランの購入
                                                         </font></font></a>
                                                 </div>
@@ -772,7 +779,8 @@
                                 アクティベーションに関しての詳細は<a href="https://elsanow.jp/activation/">こちら</a>
                             </p>
                         </div>
-                        <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
+                        <a href="javascript:;"
+                                onclick="selectPackage('life_time')" data-toggle="modal" class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
                     </div>
                 </div>
             </div>
@@ -813,107 +821,16 @@
         </div>
     </section>
 
-    <!-- Modal -->
-    <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <i class="elsa-icon icon-close"></i>
-                    </button>
-                    <div class="elsa-upgrade-container">
-                        <h3 class="title font-weight-semibold">ELSA PROの会員を選んでください</h3>
-                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
-                            <div class="col-12 col-md-4">
-                                <a class="item item-success active" href="#" data-type="lifetime_membership">
-                                    <div class="plan-checkbox">
-                                        <i class="elsa-icon icon-check"></i>
-                                    </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ライフタイム会員</h4>
-                                    <div class="price clearfix">
+ 
+<!-- Modal Login-->
+{% if country != 'VN' %}
+  {% include "vn/payment/section/login_api_form.html" %}
+{% endif %}
 
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">¥ {{prices.discount_prices.lifetime_membership}}</span>
-                                        <span class="original-price text-secondary text-line-through float-left">¥ {{prices.base_prices.lifetime_membership}}</span>
-
-                                    </div>
-                                    <div class="text font-weight-semibold mt-1">
-
-                                        <span class="text-success"> {{prices.discount_percent.lifetime_membership}}%</span>
-                                        セール
-                                    </div>
-                                </a>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <a class="item item-info" href="#" data-type="one_year_credit">
-                                    <div class="plan-checkbox">
-                                        <i class="elsa-icon icon-check"></i>
-                                    </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO 年間会員</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-info font-weight-bold float-left mr-2">¥ {{prices.discount_prices.one_year_credit}}</span>
-                                        <span class="original-price text-secondary text-line-through float-left">
-										¥ {{prices.base_prices.one_year_credit}}</span>
-
-                                    </div>
-                                    <div class="text font-weight-semibold mt-1">
-
-                                        <span class="text-info"> {{prices.discount_percent.one_year_credit}}%</span>
-                                        セール
-                                    </div>
-                                </a>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <a class="item item-info" href="#" data-type="three_months_credit">
-                                    <div class="plan-checkbox">
-                                        <i class="elsa-icon icon-check"></i>
-                                    </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ３ヶ月会員</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-info font-weight-bold float-left mr-2">¥ {{prices.discount_prices.three_months_credit}}</span>
-                                        {% if prices.discount_percent.three_months_credit %}
-                                        <span class="original-price text-secondary text-line-through float-left">
-										¥ {{prices.base_prices.three_months_credit}}</span>
-                                        {% endif %}
-                                    </div>
-                                    {% if prices.discount_percent.three_months_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        <span class="text-info"> {{prices.discount_percent.three_months_credit}}%</span>
-                                        セール
-                                    </div>
-                                    {% endif %}
-                                </a>
-                            </div>
-                        </div>
-                        <div class="clearfix mt-4"></div>
-                        <!-- <div class="elsa-payment-method" id="elsa-payment-method">
-                            <div class="card elsa-card">
-                                <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-                                    <i class="elsa-svg icon-paypal mr-3 float-left"></i>
-                                    <span class="float-left text-body font-weight-semibold name">Pay with PayPal<span class="text-danger">*</span></span>
-                                    <span class="toggle-icon">
-									<i class="elsa-icon icon-chevron-right"></i>
-								</span>
-                                </a>
-                            </div>
-                        </div> -->
-                        <div class="hint">
-                            <span class="text-danger">*</span>&nbsp;購入後はページを更新しないでください
-                        </div>
-                        <!-- <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                            <input type="hidden" name="cmd" value="_s-xclick">
-                            <input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
-                            <input type="hidden" name="os0" value="lifetime_membership">
-                            <input type="hidden" name="currency_code" value="USD">
-                        </form> -->
-                        {% include "vn/payment/section/paypal_new_form.html" %}
-                        <div id="paypal-button-container"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal -->
+<!-- Modal -->
+{% if country != 'VN' %}
+  {% include "vn/payment/section/upgrade_payment_form.html" %}
+{% endif %}
 
     <input type="hidden" name="paypal_code" value="{{paypal_ID}}">
     <input type="hidden" name="discount_code" value="{{discount_code}}">
@@ -961,11 +878,13 @@
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var locale = 'ja-JP';
+        var ENVIRON = "{{environ|default:'PROD'}}";
     </script>
-
+    <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
-    <script src="{% static 'assets/v2/scripts/paypal_smart_button.js' %}"></script>
+
     <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script>
+    {% include "promo_campaigns/section/stripe_section.html" %}
     <script type="text/javascript">
         // var button = document.getElementById('elsa-paypal');
         // button.addEventListener('click', function() {
