@@ -1,19 +1,15 @@
 function selectOriginPackage(package) {
     if (package === 'lifetime_membership') {
         selectPackage('life_time');
-    }
-    else if (package === 'two_years_credit') {
+    } else if (package === 'two_years_credit') {
         selectPackage('two_years')
-    }
-    else if (package === 'one_year_credit') {
+    } else if (package === 'one_year_credit') {
         selectPackage('one_year')
-    }
-    else if (package === 'six_months_credit') {
+    } else if (package === 'six_months_credit') {
         selectPackage('six_months')
     } else if (package === 'three_months_credit') {
         selectPackage('three_months')
-    }
-    else if (package === 'one_month_credit') {
+    } else if (package === 'one_month_credit') {
         selectPackage('one_month')
     }
 }
@@ -23,17 +19,40 @@ function selectPackage(package) {
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
-        $('#stripe-form button').text('Pay');
+        $('#stripe-form button').text(confirm_text);
         membership = 'lifetime_membership';
+
+        $("#only-stripe-payment-method-label").hide();
+        $("#all-payment-method-label").show();
+
         $("#elsa-paypal-option-btn").show();
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
-        $('#stripe-form button').text('Start Your Free 7 Day Trial');
-      
+        var year = new Date().getFullYear();
+        var month = new Date().getMonth();
+        var day = new Date().getDate();
+        var date = '';
+        var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        if (package === 'two_years') {
+            date = new Date(year + 2, month, day);
+        } else if (package === 'one_year') {
+            date = new Date(year + 1, month, day);
+        } else if (package === 'six_months') {
+            date = new Date(year, month + 6, day);
+        } else if (package === 'three_months') {
+            date = new Date(year, month + 3, day);
+        } else if (package === 'one_month') {
+            date = new Date(year, month + 1, day);
+        }
+        $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+        $('#stripe-form button').text(subscribe_text);
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;
+
+        $("#only-stripe-payment-method-label").show();
+        $("#all-payment-method-label").hide();
 
         $("#elsa-paypal-option-btn").hide();
         $("#elsa-stripe-option-btn").css("max-width", "100%");
@@ -53,7 +72,7 @@ function selectPackage(package) {
 }
 
 var showModal = function () {
-    if($("#js-elsa-signup").length == 0) {
+    if ($("#js-elsa-signup").length == 0) {
         return;
     }
     $("#js-elsa-signup").modal('hide');
@@ -94,8 +113,7 @@ var afterLoginCallback = function () {
 var setLoadingStatus = function (loading) {
     if (loading) {
         loadingL();
-    }
-    else {
+    } else {
         stopLoadingL();
     }
 }
@@ -105,8 +123,7 @@ var getEmailPaymentForm = function () {
         var email_payment_form_val = $("#email").val();
         var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
         return email_payment_form;
-    }
-    catch (error) {
+    } catch (error) {
         return ''
     }
 }

@@ -30,6 +30,7 @@
             height: 44px;
             width: 100%;
             background: white;
+            align-items: center;
         }
 
         .card-element-error {
@@ -40,19 +41,16 @@
         .card-month {
             width: 45%;
             border: none;
-            display: inline-block;
-            margin-left:-32px;
         }
 
         .card-year {
             width: 45%;
             border: none;
-            display: inline-block;
         }
 
         .card-number {
             border: none;
-            margin: -8px 0px 0px -15px;
+            margin: auto auto auto -15px;
             float: left;
         }
 
@@ -63,9 +61,13 @@
         .card-cvc {
             width: 80%;
             border: none;
-            margin: -8px -10px 0px 0px;
+            margin: auto;
             background-color: #ffffff00;
-            display: inline-block;
+        }
+
+        #card-expired, #card-cvc {
+            display: flex;
+            align-items: center;
         }
 
         #payment-request-button {
@@ -160,6 +162,7 @@
 
             .card-month {
                 margin: 0px -8px 0px 4px;
+                height: 38px;
             }
 
             .elsa-modal .modal-body {
@@ -169,6 +172,7 @@
             .card-number {
                 margin-left: -36px;
                 width: 165%;
+                height: 38px;
             }
 
         }
@@ -351,7 +355,8 @@
                         </div>
                         <div class="elsa-payment-method row" id="elsa-payment-method">
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <label for="card-element">{% trans 'Select a payment method' %}</label>
+                                <label for="card-element" id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
+                                <label for="card-element" id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
                             </div>
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
                                 <div class="card elsa-card active" style="height: 56px;">
@@ -398,8 +403,7 @@
                         <!-- Stripe -->
                         <div style="margin-top: 20px;">
                             <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                              <select class="form-control" id="exampleFormControlSelect1">
-                                </select>
+                              <select class="form-control" id="exampleFormControlSelect1"></select>
                             </form>
                             <form id="stripe-form">
                                 <input type="hidden" name="item_name">
@@ -416,24 +420,24 @@
                                 <div class="form-group cardbox hide">
                                     <label for="card-element">{% trans 'Card details' %}</label>
                                     <div id="card-element" class="card-element">
-                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon" style="padding-right: 0px;">
+                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
                                             <i class="fa fa-credit-card"></i>
                                         </div>
                                         <div class="col-md-5 col-lg-5 col-sm-5 col-xs-7 p-00">
                                             <input type="text" id="card_number" name="card_number"
                                                    class="form-control card-number p-00" placeholder="{% trans 'CARD NUMBER' %}" required/>
                                         </div>
-                                        <div id="card-expired" class="col-md-3 col-lg-3 col-sm-3 col-xs-2 p-00" style="margin-top: -8px;">
+                                        <div id="card-expired" class="col-md-3 col-lg-3 col-sm-3 col-xs-2 p-00">
                                             <input type="text" id="month" pattern="[0-9]+"
                                                    title="{% trans 'please enter number only' %}" maxlength="2" name="month"
                                                    class="form-control card-month p-00" placeholder="{% trans 'MM' %}" required/>
-                                            <p style="display: inline-block;">/</p>
-                                            <input type="text" maxlength="4" pattern="[0-9]+"
+                                            <span class="mx-auto">/</span>
+                                            <input type="text" maxlength="2" pattern="[0-9]+"
                                                    title="{% trans 'please enter number only' %}" id="year" name="year"
                                                    class="form-control card-year p-00" placeholder="{% trans 'YY' %}" required/>
                                         </div>
-                                        <div class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
-                                            <input type="text" pattern="[0-9]+"
+                                        <div id="card-cvc" class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
+                                            <input type="text" pattern="[0-9]+" maxlength="4"
                                                    title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
                                                    class="form-control card-cvc p-00" placeholder="{% trans 'CVC' %}"/>
                                                    <img src="{% static "assets/v2/images/alert-circle.svg" %}?v=0.0.13" width="20" class="hide" id="exclamation-circle" style="display: inline-block;float: right;">
@@ -444,12 +448,12 @@
                                 <p id="card-error" role="alert"></p>
                                 <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;">
                                 </div>
-                                <button id="submit">{% trans 'Pay' %}</button>
-                                <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring yearly charge of {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }} will automatically apply and start on {% now "jS F Y" %}. We’ll email you 7 days before your trial ends. You may cancel at any time in your payment settings. By clicking ‘Start Your 7 Day Free Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring yearly charge of {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} will automatically apply and start on {% now "jS F Y" %}. We’ll email you 7 days before your trial ends. You may cancel at any time in your payment settings. By clicking ‘Start Your 7 Day Free Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring yearly charge of {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} will automatically apply and start on {% now "jS F Y" %}. We’ll email you 7 days before your trial ends. You may cancel at any time in your payment settings. By clicking ‘Start Your 7 Day Free Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring yearly charge of {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} will automatically apply and start on {% now "jS F Y" %}. We’ll email you 7 days before your trial ends. You may cancel at any time in your payment settings. By clicking ‘Start Your 7 Day Free Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring yearly charge of {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} will automatically apply and start on {% now "jS F Y" %}. We’ll email you 7 days before your trial ends. You may cancel at any time in your payment settings. By clicking ‘Start Your 7 Day Free Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
+                                <button id="submit">{% trans 'Confirm' %}</button>
+                                <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
+                                <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
+                                <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
+                                <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
+                                <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
                             </form>
                         </div>
                     </div>
