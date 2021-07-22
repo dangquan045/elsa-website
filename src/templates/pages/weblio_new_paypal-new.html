@@ -237,9 +237,11 @@
                     </div>
                     <div class="col-12 col-lg-6 order-lg-3 order-2">
                         <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+                            {% if prices.discount_percent.one_year_credit %}
                             <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
                                 <span class="rate">{{prices.discount_percent.one_year_credit}}%</span> オフ !
                             </div>
+                            {% endif %}
                             <div class="elsa-pricing-info">
                                 <div class="name text-dark font-weight-semibold">
                                     ELSA PRO 年間会員
@@ -247,11 +249,11 @@
                                 <div class="sale-price text-info font-weight-bold">
                                     ¥ {{prices.discount_prices.one_year_credit}}
                                 </div>
-
+                                {% if prices.discount_percent.one_year_credit %}
                                 <div class="original-price text-line-through text-secondary">
                                     ¥ {{prices.base_prices.one_year_credit}}
                                 </div>
-
+                                {% endif %}
                                 <div class="cta">
                                     <a href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')"
                                        class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
