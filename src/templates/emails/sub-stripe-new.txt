@@ -147,10 +147,10 @@
                                  <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">
                                     <tbody>
                                        <tr style="padding:0;text-align:left;vertical-align:top">
-                                          <th class="mobile-p-0 small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:40px;padding-left:24px;padding-right:24px;text-align:left;width:556px">
+                                          <th class="mobile-p-0 small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:40px;padding-left:32px;padding-right:32px;text-align:left;width:556px">
                                              <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
                                                 <tr style="padding:0;text-align:left;vertical-align:top">
-                                                   <th style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left"><img class="logo" src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/head_logo.svg" alt style="-ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:0;text-decoration:none; margin: auto;min-width:258px"></th>
+                                                   <th style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left"><a href="https://elsaspeak.com/en/"><img class="logo" src="https://elsaspeak.com/wp-content/uploads/2019/12/logo-13.png" alt style="-ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:0;text-decoration:none; margin: auto;width:110px"></a></th>
                                                    <th class="expander" style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0!important;text-align:left;visibility:hidden;width:0"></th>
                                                 </tr>
                                              </table>
@@ -161,11 +161,11 @@
                                  <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">
                                     <tbody>
                                        <tr style="padding:0;text-align:left;vertical-align:top">
-                                          <th class="small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:24px;padding-left:24px;padding-right:24px;text-align:left;width:556px">
+                                          <th class="small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:24px;padding-left:32px;padding-right:24px;text-align:left;width:556px">
                                              <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
                                                 <tr style="padding:0;text-align:left;vertical-align:top">
                                                    <th style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left">
-                                                      <a href="https://elsaspeak.com/b2b/homepage">
+                                                      <a href="https://elsaspeak.com/en/">
                                                       <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/mail-enrollment-banner.png" alt style="margin:auto;-ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:0;text-decoration:none;width:auto">
                                                       </a>
                                                    </th>
@@ -190,13 +190,13 @@
                                                          </tbody>
                                                       </table>
                                                       <h4 style="color: #30343C;font-family:SF Pro Rounded,Arial,sans-serif;font-size:20px;font-weight:bold;line-height:32px;margin:0;margin-bottom:10px;padding:0;text-align:left;word-wrap:normal">
-                                                         Hello {{name}},
+                                                         {% if name %}Hello {{name}}, {% else %}Hello,{% endif %}
                                                       </h4>
                                                       <p style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:400;line-height:28px;margin:0;margin-bottom:10px;padding:0;text-align:left">
-                                                         Congratulation on your English speaking learning journey with ELSA!
+                                                         Congratulations on starting your journey to better English speaking skills with ELSA!
                                                       </p>
                                                       <p style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:400;line-height:28px;margin:0;margin-bottom:10px;padding:0;text-align:left">
-                                                         You are successfully granted ELSA Pro access for your learning!  Please click on the relevant button below to download the app and start learning.  Your login will be the same as the credential you used to sign up for your ELSA account.
+                                                         You have been successfully granted ELSA Pro access to our huge collection of lessons and more! Please click on the relevant button below to download the app and start learning. Your login account will be the same one that you used to sign up for ELSA.
                                                       </p>
                                                       <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
                                                          <tbody>
@@ -218,12 +218,12 @@
                                                              <tr style="padding:0;text-align:left;vertical-align:top">
                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;margin:0;border-collapse:collapse!important;color:#424853;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:center;vertical-align:top;">
                                                                      <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886">
-                                                                         <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/Appstore.png" class="appstore" style="width:148px;height:58px;" />
+                                                                         <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/Appstore.png" class="appstore" style="width:150px;height:50px;" />
                                                                      </a>
                                                                  </td>
                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;margin:0;border-collapse:collapse!important;color:#424853;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:center;vertical-align:top;">
                                                                      <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
-                                                                         <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/GooglePlay.png" class="googleplay" style="width:166px;height:58px;"/>
+                                                                         <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/GooglePlay.png" class="googleplay" style="width:166px;height:50px;"/>
                                                                      </a>
                                                                  </td>
                                                              </tr>
@@ -254,16 +254,6 @@
                                                             </tbody>
                                                          </table>
                                                          <p style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:400;line-height:28px;margin:0;margin-bottom:10px;padding:0;text-align:left">
-                                                            Best regards,
-                                                         </p>
-                                                         <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
-                                                            <tbody>
-                                                               <tr style="padding:0;text-align:left;vertical-align:top">
-                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
-                                                               </tr>
-                                                            </tbody>
-                                                         </table>
-                                                         <p style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:400;line-height:28px;margin:0;margin-bottom:10px;padding:0;text-align:left">
                                                             The ELSA Team
                                                          </p>
                                                          <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
@@ -282,7 +272,7 @@
                                                             </tbody>
                                                          </table>
                                                          <p style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:400;line-height:28px;margin:0;margin-bottom:10px;padding:0;text-align:left;font-style: italic;">
-                                                            If you encounter any problems, please send us a message at <a href="mailto:support@elsanow.io" style="color:#15c;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px!important;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left;text-decoration:none">b2bsupport@elsanow.io</a> and our dedicated team will be happy to help!
+                                                            If you encounter any problems, please send us a message at <a href="mailto:support@elsanow.io" style="color:#15c;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px!important;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left;text-decoration:none">support@elsanow.io</a> and our dedicated team will be happy to help!
                                                          </p>
                                                    </th>
                                                 </tr>
@@ -298,7 +288,7 @@
                                  <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
                                  <tr style="padding:0;text-align:left;vertical-align:top">
                                  <th style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left">
-                                 <a href="https://elsaspeak.com/b2b/homepage">
+                                 <a href="https://elsaspeak.com/en/">
                                  <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/mail-enrollment-footer.png" alt style="margin:auto;-ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:0;text-decoration:none;width:auto;border-bottom-right-radius:16px;border-bottom-left-radius:16px;">
                                  </a>
                                  </th>
