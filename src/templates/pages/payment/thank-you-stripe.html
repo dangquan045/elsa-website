@@ -266,9 +266,7 @@
             <div class="success" style="display: none;">
                 Congratulations on your commitment to improve your English speaking skills!
             </div>
-            <div class="inactive" style="display: none;">
-
-            </div>
+            <div class="inactive" style="display: none;"></div>
             <div class="not-create-yet" style="display: none;">
                 Your subscription is not created successfully yet. Please try again later.
             </div>
@@ -284,7 +282,7 @@
             <div class="row voucher">
                 <div class="loadersmall" style="display: none;"></div>
                 <div class="voucher-redeem" style="display: none;">You have successfully been granted access to ELSA
-                    Pro.<br/>Open the app and start practicing now.
+                    Pro.<br/>Re-login to the app and start practicing now.
                 </div>
                 <div class="voucher-redeem-bogo" style="display: none;">You now have access to ELSA Pro.<br/>Please
                     check your inbox for your gift code.<br/>Open the app and start practicing now.
@@ -380,6 +378,7 @@
                     success: function (data, textStatus, jQxhr) {
                         if (data.status == 'active') {
                             $('.success').show();
+                            $('.voucher-redeem').show();
                         }
                         if (data.status == 'inactive') {
                             $('.inactive').append(data.detail).show();
