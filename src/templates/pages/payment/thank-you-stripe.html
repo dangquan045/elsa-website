@@ -271,7 +271,7 @@
                 Your subscription is not created successfully yet. Please try again later.
             </div>
             <div class="failed" style="display: none;">
-                Your payment didn’t go through. Please try a different payment method or try again later.
+                Your payment didn't go through. Please try a different payment method or try again later.
             </div>
             <div class="voucher-not-created" style="display: none;">
                 We are processing your order. Please take the time to download the app to your device.
@@ -380,8 +380,14 @@
                             $('.success').show();
                             $('.voucher-redeem').show();
                         }
-                        if (data.status == 'inactive') {
-                            $('.inactive').append(data.detail).show();
+                        if (data.status == 'inactive' || data.status == 'failed') {
+                            $('.not-create-yet').show();
+                            if (data.detail) {
+                                $('.inactive').append(data.detail).show();
+                            }
+                        }
+                        if (data.status == 'pending') {
+                            $('.voucher-not-created').show();
                         }
                         stopLoadingL();
                     },
