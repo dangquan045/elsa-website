@@ -17,6 +17,9 @@
 
     <link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
@@ -73,7 +76,7 @@
         <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
     </a>
     <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-    <a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">Upgrade to Elsa Pro</a>
+    <a class="select-plan btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="selectPackage('life_time')" data-toggle="modal">Upgrade to Elsa Pro</a>
 </header>
 
 
@@ -113,7 +116,7 @@
                                 $399.99
                             </div>
                             <div class="cta">
-                                <a href="javascript:;" data-type="lifetime_membership"
+                                <a href="javascript:;" onclick="selectPackage('life_time')" data-type="lifetime_membership"
                                    class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                     Purchase lifetime pack
                                 </a>
@@ -154,7 +157,7 @@
 																$29.99
 														</div>
                             <div class="cta">
-                                <a href="javascript:;" data-type="one_year_credit"
+                                <a href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')"
                                    class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                     Purchase 1-year pack
                                 </a>
@@ -190,8 +193,8 @@
             With Elsa pro, we help you pronounce <span class="font-weight-semibold">words better</span>
             , people <span class="font-weight-semibold">understand you</span> better, bring you more <span class="font-weight-semibold">confidence</span>.
         </div>
-        <a href="#js-elsa-upgrade" data-toggle="modal"
-           class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
+        <a href="javascript:;" onclick="selectPackage('life_time')" data-toggle="modal"
+           class="select-plan btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
             Upgrade now
         </a>
         <table class="table elsa-plans-table">
@@ -294,8 +297,8 @@
                             Please remember to check your  <span class="font-weight-semibold">MAILBOX/ SPAM</span> regularly.
                         </p>
                     </div>
-                    <a href="#js-elsa-upgrade" data-toggle="modal"
-                       class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                    <a  href="javascript:;" onclick="selectPackage('life_time')" data-toggle="modal"
+                       class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                        data-wow-delay="0.5s">Upgrade to Elsa Pro</a>
                 </div>
             </div>
@@ -341,130 +344,15 @@
     </div>
 </section>
 
-<!-- Modal -->
-<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-body">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <i class="elsa-icon icon-close"></i>
-        </button>
-        <div class="elsa-upgrade-container">
-          <h3 class="title font-weight-semibold">Select the Elsa PRO package</h3>
-          <div class="elsa-plan-chooser row" id="js-elsa-plan">
-            <div class="col-12 col-md-6">
-              <a class="item item-success active" href="#" data-type="lifetime_membership">
-                <div class="plan-checkbox">
-                  <i class="elsa-icon icon-check"></i>
-                </div>
-                <h4 class="subtitle font-weight-semibold mb-2">Elsa PRO pack for lifetime</h4>
-                <div class="price clearfix">
-                  <span class="sale-price text-success font-weight-bold float-left mr-2">$79.99</span>
-                  <span class="original-price text-secondary text-line-through float-left">
-                    $399.99</span>
-                </div>
-                <div class="text font-weight-semibold mt-1">
-                  Saving
-                  <span class="text-success">80%</span>
-                </div>
-              </a>
-            </div>
-            <div class="col-12 col-md-6">
-              <a class="item item-info" href="#" data-type="one_year_credit">
-                <div class="plan-checkbox">
-                  <i class="elsa-icon icon-check"></i>
-                </div>
-                <h4 class="subtitle font-weight-semibold mb-2">Elsa PRO pack for 1-year</h4>
-               <div class="price clearfix">
-									<span class="sale-price text-info font-weight-bold float-left mr-2">$23.99</span>
-									<span class="original-price text-secondary text-line-through float-left">
-										$29.99</span>
-								</div>
-                <div class="text font-weight-semibold mt-1">
-                  Saving
-                  <span class="text-info">20%</span>
-                </div>
-              </a>
-            </div>
-          </div>
-          <div class="clearfix mt-4"></div>
-          <div class="elsa-payment-method" id="elsa-payment-method">
-            <div class="card elsa-card">
-              <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-                <i class="elsa-svg icon-paypal mr-3 float-left"></i>
-                <span class="float-left text-body font-weight-semibold name">Pay with PayPal</span>
-                <span class="toggle-icon">
-                  <i class="elsa-icon icon-chevron-right"></i>
-                </span>
-              </a>
-            </div>
-          </div>
-            <div class="card elsa-card mt-3">
-              <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse" aria-expanded="false" aria-controls="elsa-transfer-collapse">
-                <i class="elsa-svg icon-bank mr-3 float-left"></i>
-                <span class="float-left text-body font-weight-semibold name">Chuyển khoản ngân hàng</span>
-                <span class="toggle-icon">
-                  <i class="elsa-icon icon-chevron-right"></i>
-                </span>
-              </a>
-                <div id="elsa-transfer-collapse" class="collapse" aria-labelledby="elsa-transfer"
-                     data-parent="#elsa-payment-method">
-                    <div class="card-body p-3 text-secondary">
-                        <div class="row">
-                            <div class="col-12 col-md-6">
-                                <div class="text-uppercase mb-2 font-weight-semibold">
-                                    Transfer to
-                                </div>
-                                <ul class="list-unstyled elsa-checklist">
-                                    <li>Account number:
-                                        <span class="font-weight-bold text-body mr-2 d-inline-block" id="js-text">201768469</span>
-                                        <button type="button" class="btn btn-sm btn-white btn-copy js-copy"
-                                                data-target="#js-text">Copy
-                                        </button>
-                                    </li>
-                                    <li>Bank Name: ACB</li>
-                                    <li>Bank Branch: HCM city (Chi nhanh HCM or SGD HCM)</li>
-                                    <li>Account Holder: Cong Ty TNHH ELSA</li>
-                                </ul>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <div class="text-uppercase mb-2 font-weight-semibold">
-                                    Message on transfer
-                                    <span class="text-danger">*</span>
-                                </div>
-                                <ul class="list-unstyled elsa-checklist m-0">
-                                    <li>• Your email</li>
-                                    <li>• Phone number</li>
-                                    <li>• {{discount_code}}</li>
-                                </ul>
-                            </div>
-                            <div class="col-12 col-md-12">
-                                The content of transfer message must not contain the special characters "@";"."<br/>
-                                Please follow the principle:<br/>
-                                "@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dot => Space"
-                                <div class="font-weight-bold text-body mr-2 d-inline-block">
-                                    For example: nguyenvanaATgmail.com, 09123 1234, {{discount_code}}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hint">
-            <span class="text-danger">*</span>Chú ý: Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.
-          </div>
-          <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-            <input type="hidden" name="cmd" value="_s-xclick">
-            <input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-            <input type="hidden" name="os0" value="lifetime_membership">
-            <input type="hidden" name="currency_code" value="USD">
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- Modal Login-->
+{% if country != 'VN' %}
+  {% include "vn/payment/section/login_api_form.html" %}
+{% endif %}
 
+<!-- Modal -->
+{% if country != 'VN' %}
+  {% include "vn/payment/section/upgrade_payment_form.html" %}
+{% endif %}
 
 <footer class="elsa-footer">
     <div class="footer-info">
@@ -534,10 +422,21 @@
         </ul>
     </div>
 </footer>
-
+{% include "pieces/loader.html" %}
+<script>
+    {% autoescape off %}
+    const prices = {{ prices }};
+    const order_description = {{ order_description|default:'{}' }};
+    {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code|default:''}}";
+    var LEAD_SOURCE = "{{lead_source|default:''}}";
+    var ENVIRON = "{{environ|default:'PROD'}}";
+    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+</script>
+<script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 
-<script src="{% static "assets/v2/scripts/main.js" %}"></script>
+{% include "promo_campaigns/section/stripe_section.html" %}
 <script type="text/javascript">
     var button = document.getElementById('elsa-paypal');
     var membership = document.getElementById('paypal-select').value;
