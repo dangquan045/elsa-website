@@ -1626,7 +1626,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-score.html:271
 #: templates/promo_campaigns/elsa-pro.html:273
 msgid "Purchase 1-year pack"
-msgstr ""
+msgstr "Subscribe to ELSA Pro"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:357
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:219
