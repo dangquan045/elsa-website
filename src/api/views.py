@@ -773,6 +773,10 @@ class LandingPageB2BView(View):
                 "country": country,
                 "contact_phone_number": phone_number,
                 "note": message,
+                "type_of_contact": type_of_contact,
+                "lead_source": lead_source,
+                "promotion_package": promotion_package,
+                "job_function": job_function,
                 "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id)
             }
             text_content = plaintext.render(email_fill_dict)
