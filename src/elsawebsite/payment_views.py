@@ -1955,6 +1955,10 @@ class StripeNotify(BasePaymentView):
                         if name == '':
                             name = self.get_name('')
                         self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
+
+                    subject = 'Lifetime ELSA Pro Purchase Confirmation'
+                    template = 'onetime-stripe-en'
+                    self.send_email_sub_stripe(name, c_email, template, subject)
             except Exception as e:
                 email.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
                 logger.exception(f'StripeNotify {str(e)}')

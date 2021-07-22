@@ -1,0 +1,15 @@
+Hello{% if name|length > 0 %} {{ name }}{% endif %},
+
+Congratulations on starting your journey to stronger English speaking skills with ELSA!
+
+You have successfully joined ELSA Pro and can now access our huge collection of lessons and more!
+Please click on the relevant button below to download the app and start learning.
+Your login account will be the same one that you used to sign up for ELSA.
+
+Happy learning!
+
+The ELSA Team
+
+If you encounter any problems, please reach out to us at support@elsanow.io
+
+Our dedicated team will be happy to help you!
