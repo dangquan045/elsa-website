@@ -30,6 +30,9 @@
 
 	<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
 	<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+	<link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
 	<style>
 	/* @font-face {
 		font-family: cordia;
@@ -114,6 +117,17 @@
 		.center-child {
 			justify-content: center;
     		display: flex;
+		}
+
+		.elsa-upgrade-container .decs {
+			font-size: 16px;
+		}
+
+		.elsa-upgrade-container .title {
+			font-size: 36px;
+		}
+		input[type="color"], input[type="email"], input[type="number"], input[type="password"], input[type="tel"], input[type="url"], input[type="text"], input[type="submit"], input[type="search"], button[type="submit"], textarea {
+			padding: .375rem .75rem;
 		}
 	</style>
 	 {% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
@@ -558,7 +572,7 @@
 																{{prices.base_prices.one_month_credit}} บาท
 															</div>
 															<div class="cta">
-																	<a href="javascript:;" id="one_month_credit" data-type="one_month_credit"
+																	<a href="javascript:;" onclick="selectOriginPackage('one_month_credit')" id="one_month_credit" data-type="one_month_credit"
 																	 class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
 																	 ซื้อ ELSA PRO 1 เดือน
 																	</a>
@@ -605,7 +619,7 @@
 																	{{prices.base_prices.one_year_credit}} บาท
 															</div>
 															<div class="cta">
-																	<a href="javascript:;" id="one_year_credit" data-type="one_year_credit"
+																	<a href="javascript:;" onclick="selectOriginPackage('one_year_credit')" id="one_year_credit" data-type="one_year_credit"
 																		 class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold">
 																		 ซื้อ ELSA PRO 1 ปี
 																	</a>
@@ -650,7 +664,7 @@
 																{{prices.base_prices.three_months_credit}} บาท
 															</div>
 															<div class="cta">
-																	<a href="javascript:;" id="three_months_credit" data-type="three_months_credit"
+																	<a href="javascript:;" 	onclick="selectOriginPackage('three_months_credit')" id="three_months_credit" data-type="three_months_credit"
 																	 class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
 																	 ซื้อ ELSA PRO 3 เดือน
 																	</a>
@@ -684,146 +698,7 @@
 	</div>
 	<input type="hidden" id="crm_id">
 	<!-- Modal save information -->
-	<div class="elsa-modal modal fade" id="js-elsa-information" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered" role="document">
-			<div class="modal-content">
-				<div id="loading" style="display: none;">
-					<div class="loader"></div>
-				</div>
-				<div class="modal-body modal-infor">
-					<button id="close" type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<i class="elsa-icon icon-close"></i>
-					</button>
-					<div class="elsa-upgrade-container">
-						<h3 class="title font-weight-semibold">โปรดกรอกข้อมูลของคุณโดยละเอียด</h3>
-						<div class="panel-body">
-							<div class="input-group mb-15">
-								<span class="input-group-addon custom_icon">
-									<i class="elsa-icon icon-user"></i>
-								</span>
-								<input id="name_infor" type="text" class="form-control custom_input" name="name" placeholder="ชื่อ-สกุล">
-							</div>
-							<div class="input-group mb-15">
-								<span class="input-group-addon custom_icon">
-									<i class="elsa-icon icon-phone"></i>
-								</span>
-								<input id="phone_infor" type="text" class="form-control custom_input" name="phone" placeholder="อีเมล">
-							</div>
-							<div class="input-group mb-15">
-								<span class="input-group-addon custom_icon">
-									<i class="elsa-icon icon-email"></i>
-								</span>
-								<input id="email_infor" type="text" class="form-control custom_input" name="email" placeholder="เบอร์โทรศัพท์">
-							</div>
-							<div id="msg-err" class="col-md-12 "></div>
-							
-							<div style="text-align: center;">
-								<button class="btn btn-cta btn-success" id="btn-continute" type="button">ดำเนินการต่อ</button>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- Modal -->
-	<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered" role="document">
-			<div class="modal-content">
-				<div class="modal-body">
-					<button id="close" type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<i class="elsa-icon icon-close"></i>
-					</button>
-					<div class="elsa-upgrade-container">
-						<h3 class="title font-weight-semibold">ELSA PRO</h3>
-						<div class="elsa-plan-chooser row" id="js-elsa-plan">
-							<div class="col-12 col-md-4">
-								<a class="item item-success active" href="#" id="check_one_year_credit" data-type="one_year_credit">
-									<div class="plan-checkbox">
-										<i class="elsa-icon icon-check"></i>
-									</div>
-									<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO: สมาชิก 1 ปี
-									</h4>
-									<div class="price clearfix">
-										<span class="sale-price text-success font-weight-bold float-left mr-2">{{prices.discount_prices.one_year_credit}} BAHT</span>
-										<span class="original-price text-secondary text-line-through float-left">
-											{{prices.base_prices.one_year_credit}} BAHT</span>
-									</div>
-									<!-- <div class="text font-weight-semibold mt-1">
-										Saving
-										<span class="text-success">30%</span>
-									</div> -->
-								</a>
-							</div>
-							<div class="col-12 col-md-4">
-								<a class="item item-info need-bottom-margin" id="check_three_months_credit" href="#" data-type="three_months_credit">
-									<div class="plan-checkbox">
-										<i class="elsa-icon icon-check"></i>
-									</div>
-									<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO: สมาชิก 3 เดือน
-									</h4>
-									<div class="price clearfix">
-										<span class="sale-price text-info font-weight-bold float-left mr-2">{{prices.discount_prices.three_months_credit}} BAHT</span>
-										<span class="original-price text-secondary text-line-through float-left">
-											{{prices.base_prices.three_months_credit}} BAHT</span>
-									</div>
-									<!-- <div class="text font-weight-semibold mt-1">
-										Saving
-										<span class="text-info">10%</span>
-									</div> -->
-								</a>
-							</div>
-							<div class="col-12 col-md-4">
-									<a class="item item-info" href="#" id="check_one_month_credit" data-type="one_month_credit">
-										<div class="plan-checkbox">
-											<i class="elsa-icon icon-check"></i>
-										</div>
-										<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO: สมาชิก 1 เดือน
-										</h4>
-										<div class="price clearfix">
-											<span class="sale-price text-info font-weight-bold float-left mr-2">{{prices.discount_prices.one_month_credit}} BAHT</span>
-											<span class="original-price text-secondary text-line-through float-left">
-												{{prices.base_prices.one_month_credit}} BAHT</span>
-										</div>
-										<!-- <div class="text font-weight-semibold mt-1">
-											Saving
-											<span class="text-info">10%</span>
-										</div> -->
-									</a>
-								</div>
-						</div>
-						<div class="clearfix mt-4"></div>
-						<div class="elsa-payment-method" id="elsa-payment-method">
-							<div class="card elsa-card">
-								<a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-									<i class="elsa-svg icon-paypal mr-3 float-left"></i>
-									<span class="float-left text-body font-weight-semibold name">Pay with credit card or debit card via PayPal*</span>
-									<span class="toggle-icon">
-										<i class="elsa-icon icon-chevron-right"></i>
-									</span>
-								</a>
-							</div>
-							<div class="hint">
-							<span class="text-danger">*</span>Please don't refresh the page after you make your purchase
-						</div>
-						</div>
-						<!-- <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-							<input type="hidden" name="cmd" value="_s-xclick">
-							<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-							<input type="hidden" name="os0" value="lifetime_membership">
-							<input type="hidden" name="currency_code" value="USD">
-						</form> -->
-						{% include "vn/payment/section/paypal_new_form.html" %}
-						<style>
-							#submit-paypal {
-								display: none;
-							}
-						</style>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+
 	<section class="elsa-section section-guide">
 		<div class="container">
 				<div class="row">
@@ -847,8 +722,8 @@
 													ทั้งนี้ กรุณาเช็ค  <span class="font-weight-semibold">SPAM</span> โฟลเดอร์หรือ  <span class="font-weight-semibold">Junkmail</span> ของท่านด้วย
 												</p>
 										</div>
-										<a href="#js-elsa-upgrade" id="modal" data-toggle="modal"
-											 class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+										<a href="javascript:;" onclick="selectPackage('one_year')"  id="modal" data-toggle="modal"
+											 class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
 											 data-wow-delay="0.5s">สมัครตอนนี้</a>
 								</div>
 						</div>
@@ -888,6 +763,15 @@
 				</div>
 		</div>
 	</section>
+			<!-- Modal Login-->
+		{% if country != 'VN' %}
+		{% include "vn/payment/section/login_api_form.html" %}
+		{% endif %}
+
+		<!-- Modal -->
+		{% if country != 'VN' %}
+		{% include "vn/payment/section/upgrade_payment_form.html" %}
+		{% endif %}
 	<footer class="elsa-footer">
 		<div class="footer-info">
 				<div class="container">
@@ -952,7 +836,7 @@
 </div>
 
 <!-- <script src="{% static "assets/vn/lp10/js/libs.js" %}"></script> -->
-
+{% include "pieces/loader.html" %}
 <script>
 	{% autoescape off %}
     const prices = {{prices}};
@@ -961,13 +845,20 @@
 	{% endautoescape %}
 	var DISCOUNT_CODE = "{{discount_code}}";
 	var LEAD_SOURCE = "{{lead_source|default:''}}";
+	var ENVIRON = "{{environ|default:'PROD'}}";
 	var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
-
+<script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-<script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
 <script src="{% static "assets/v2/scripts/main_seac.js" %}?v=0.0.3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.1.2/jquery.bxslider.min.js"></script>
 <script src="{% static "assets/vn/lp10/js/common_seac.js" %}?v=0.0.1"></script>
+	{% include "promo_campaigns/section/stripe_section.html" %}
+<script>
+
+$("document").ready(function () {
+    $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
+});
+</script>
 </body>
 </html>

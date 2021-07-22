@@ -1605,31 +1605,7 @@
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script>
-	{% if environ != 'PROD' %}
-		var base_payment_url = "https://payment-stag.elsanow.co";
-	{% else %}
-		var base_payment_url = "https://payment.elsanow.co";
-	{% endif %}
-	var confirm_text = "{% trans 'Confirm' %}";
-    var subscribe_text = "{% trans 'Subscribe' %}";
-    var required_validate_msg = "{% trans 'This field is required.' %}";
-    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
-    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
-    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
-    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
-    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
-    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
-    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
-    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
-    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
-</script>
-<script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
-<script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.8"></script>
-<script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-<script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
-<script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.11"></script>
+{% include "promo_campaigns/section/stripe_section.html" %}
 {% if country != 'VN' %}
 <script>
 

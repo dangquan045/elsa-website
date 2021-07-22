@@ -24,7 +24,7 @@ ELSA_INFO = {
     'number_of_users': '7000000',
     'number_of_users_format': '7,000,000',
     'number_of_lessons': '1500',
-    'number_of_lessons_format': '1,500',
+    'number_of_lessons_format': '3,000',
     'rating_point': '4.5',
     'number_of_rating_users': '71k',
 }
