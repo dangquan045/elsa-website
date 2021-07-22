@@ -284,7 +284,7 @@ class SuperSaleVN(View):
 
 class ElsaProView(BaseLandingView):
     pixel_id = ''
-    template = 'promo_campaigns/elsa-pro.html'  # TODO: repair JP translation using weblio_new_paypal.html
+    template = 'promo_campaigns/elsa-pro-new.html'  # TODO: repair JP translation using weblio_new_paypal.html
     prefix = 'WEBENPRO'
     prefix_map = {
         'VN': 'WEBVIPRO',
@@ -307,7 +307,7 @@ class ElsaProView(BaseLandingView):
         path = request.path
         if '/for-elsa-check-only/' in path:
             print('language')
-            language = translation.get_language()
+            language = request.GET.get('_lang_', translation.get_language())
             print(language)
             if language == 'vi':  # local currency (lang first)
                 self.country = 'VN'
@@ -324,7 +324,7 @@ class ElsaProView(BaseLandingView):
             elif language == 'en-us':
                 self.country = 'US'
         else:
-            country = get_ip(request)
+            country = request.GET.get('_country_', get_ip(request))
             self.country = country
         if self.specified_country:
             self.country = self.specified_country
@@ -338,7 +338,7 @@ class ElsaProView(BaseLandingView):
 
     def render(self, request, country):
         if country == 'JP':
-            self.template = 'pages/weblio_new_paypal.html'
+            self.template = 'pages/weblio_new_paypal-new.html'
         return render(request, self.template, {
             'pixel_id': self.pixel_id,
             'extra_promotion': self.extra_promotion,
@@ -361,6 +361,7 @@ class ElsaProView(BaseLandingView):
 
 
 class ReferralView(ElsaProView):
+    template = 'promo_campaigns/elsa-pro.html'
     lead_source = 'REFERRAL'
     web_tracking_lead_source = 'REFERRAL'
     country = 'VN'
@@ -564,6 +565,7 @@ class AppSpecialnpl(ElsaProView):
     specified_language = 'ja'
     web_tracking_lead_source = 'AppSpecialnpl'
     hide_lifetime_membership = False
+    template = 'promo_campaigns/elsa-pro.html'
 
 
 class AppSpecialnph(ElsaProView):
@@ -579,6 +581,7 @@ class AppSpecialnph(ElsaProView):
     specified_language = 'ja'
     web_tracking_lead_source = 'AppSpecialnph'
     hide_lifetime_membership = False
+    template = 'promo_campaigns/elsa-pro.html'
 
 
 class Promembership(ElsaProView):
