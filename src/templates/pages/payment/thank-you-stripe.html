@@ -11,6 +11,7 @@
 {% block style %}
     <style>
         @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
+
         @font-face {
             font-family: 'SF Display';
             font-weight: normal;
@@ -22,7 +23,6 @@
             font-family: GraublauWeb;
             src: url("path/GraublauWeb.otf") format("opentype");
         }
-
 
         body {
             font-family: "SF Display";
@@ -163,6 +163,31 @@
             color: #2F80ED;
         }
 
+        .voucher {
+            padding: 20px;
+            font-size: 18px;
+            line-height: 156%;
+            text-align: center;
+        }
+
+        .download-text {
+            font-style: normal;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 143%;
+            text-align: center;
+            color: #121131;
+            opacity: 0.4;
+            margin-bottom: 24px;
+        }
+
+        .download-text .divider {
+            width: 108px;
+            height: 2px;
+            background: #E6E6E6;
+            margin: 0 24px;
+        }
+
         @media (max-width: 768px) {
 
             nav img {
@@ -239,7 +264,7 @@
     <div class="center-content-2">
         <h1 class="center-text">
             <div class="success" style="display: none;">
-                Congratulations on your commitment to improving your English speaking skills!
+                Congratulations on your commitment to improve your English speaking skills!
             </div>
             <div class="inactive" style="display: none;">
 
@@ -256,11 +281,20 @@
         </h1>
         <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
-            {% if is_onetime %}
-                <div class="row" style="padding: 20px;">
-                    <div class="voucher-redeem" style="display: none;"></div>
+            <div class="row voucher">
+                <div class="loadersmall" style="display: none;"></div>
+                <div class="voucher-redeem" style="display: none;">You have successfully been granted access to ELSA
+                    Pro.<br/>Open the app and start practicing now.
                 </div>
-            {% endif %}
+                <div class="voucher-redeem-bogo" style="display: none;">You now have access to ELSA Pro.<br/>Please
+                    check your inbox for your gift code.<br/>Open the app and start practicing now.
+                </div>
+            </div>
+            <div class="row download-text" style="display: inline-flex; align-items: center;">
+                <div class="col-4 divider"></div>
+                <div class="col-4 self-center">CLICK TO<br>DOWNLOAD</div>
+                <div class="col-4 divider"></div>
+            </div>
             <div class="row">
                 <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
                     <div class="row" style="display: inline-flex;">
@@ -283,10 +317,10 @@
     </div>
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
-    	{% if environ != 'PROD' %}
-		    var base_payment_url = "https://payment-stag.elsanow.co"
+        {% if environ != 'PROD' %}
+            var base_payment_url = "https://payment-stag.elsanow.co";
         {% else %}
-            var base_payment_url = "https://payment.elsanow.co"
+            var base_payment_url = "https://payment.elsanow.co";
         {% endif %}
         var checkVoucher;
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
@@ -344,12 +378,12 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
-                        console.log(data);
                         if (data.status == 'active') {
                             $('.success').show();
                         }
-                        if (data.status == 'inactive')
-                            $('.inactive').append(data.detail).show()
+                        if (data.status == 'inactive') {
+                            $('.inactive').append(data.detail).show();
+                        }
                         stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
@@ -378,11 +412,11 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
-                        console.log(data);
                         if (data.status == 'failed') {
                             $('.failed').show();
                         } else {
                             $('.voucher-not-created').show();
+                            $('.loadersmall').show();
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         stopLoadingL();
@@ -410,7 +444,6 @@
                         is_check_voucher: 1
                     },
                     success: function (data, textStatus, jQxhr) {
-                        console.log(data);
                         if (data['voucher_created'] == true && (data['is_redeemed'] == true || data['auto_redeem_failed'] == true)) {
                             clearInterval(checkVoucher);
                             show_voucher(data);
@@ -426,14 +459,13 @@
         };
 
         var show_voucher = function (data) {
+            $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
             if (data['voucher_list'].length > 0) {
-                var ele = $('.voucher-redeem');
-                ele.append("<p>Below is your activation code to unlock your access:</p>");
-                data['voucher_list'].forEach(val => ele.append(`<a class="center-button-1">${val}</a>`));
-                ele.append('<p>Check out the <a target="_blank" href="https://youtu.be/FKdSGneXikU">video tutorials</a> on how to activate the code</p>')
-                ele.show();
+                $('.voucher-redeem-bogo').show();
+            } else {
+                $('.voucher-redeem').show();
             }
         };
 
