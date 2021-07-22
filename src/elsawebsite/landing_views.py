@@ -220,7 +220,7 @@ class LandingPageDiscount(BaseLandingView):
         'ja': ("one_year_credit", "three_months_credit", "one_month_credit"),
         'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
         'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'es': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'es': ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit"),
         'br': ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit"),
         'en-us': ("one_year_credit", "three_months_credit", "one_month_credit"),
     }
@@ -228,6 +228,15 @@ class LandingPageDiscount(BaseLandingView):
     extra_param = {
         "show_lang": False
     }
+
+    def get_extra_param(self, request):
+        if request.LANGUAGE_CODE.lower() == 'es':
+            return {
+                'extra_info': {
+                    'hide_discount_button': True
+                }
+            }
+        return {}
 
     def _get_template(self, request):
         if request.LANGUAGE_CODE.lower() == 'br':
