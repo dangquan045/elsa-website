@@ -384,10 +384,10 @@ class BasePaymentView(BaseView, s3.Converter):
         _membership_amount = usd_amount
         self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                  price_reducing_code=price_reducing_code)
+                                  price_reducing_code=price_reducing_code, method=method)
         self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
-                            price_reducing_code=price_reducing_code)
+                            price_reducing_code=price_reducing_code, method=method)
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
