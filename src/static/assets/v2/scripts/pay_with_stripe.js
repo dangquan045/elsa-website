@@ -401,7 +401,7 @@ $("document").ready(function () {
     $('#stripe-form').on('submit', function (event) {
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
-        var cvc = Number($('#cvc').val());
+        var cvc = $('#cvc').val();
         var card = {
             "cvc": cvc,
             "exp_month": $('#month').val(),

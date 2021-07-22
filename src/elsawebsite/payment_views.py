@@ -1910,7 +1910,7 @@ class StripeNotify(BasePaymentView):
         logger.info(f'[StripeNotify] {body}')
 
         event = body.get('event', '')
-
+        method = self._method
         if body.get('event') == 'Succeeded':
             data = body['data']
             order_no = f"{self._method}{data['id']}"
@@ -1940,9 +1940,9 @@ class StripeNotify(BasePaymentView):
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                              membership, usd_amount, formatted_date=formatted_date, device=device)
+                                              membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                        membership, usd_amount, formatted_date=formatted_date, device=device)
+                                        membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
@@ -1955,6 +1955,10 @@ class StripeNotify(BasePaymentView):
                         if name == '':
                             name = self.get_name('')
                         self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
+
+                    subject = 'Lifetime ELSA Pro Purchase Confirmation'
+                    template = 'onetime-stripe-en'
+                    self.send_email_sub_stripe(name, c_email, template, subject)
             except Exception as e:
                 email.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
                 logger.exception(f'StripeNotify {str(e)}')

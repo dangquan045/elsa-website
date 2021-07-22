@@ -41,6 +41,9 @@ class InfluencerView(BaseLandingView):
                 influencer_id=str(influencer_id), active=1
             )
             country = request.GET.get('_country_', get_country(request))
+            if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
+                if country == 'VN':
+                    country = 'EN'
             user_language = request.GET.get('_lang_')
             if user_language:
                 try:
