@@ -45,6 +45,9 @@ function selectPackage(package) {
         } else if (package === 'one_month') {
             date = new Date(year, month + 1, day);
         }
+        else if (package === 'one_day') {
+            date = new Date(year, month + 1, day);
+        }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
         $('#stripe-form button').text(subscribe_text);
         $('.recurring-alert').hide();
