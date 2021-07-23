@@ -347,8 +347,9 @@
                             {%endif%}
 
                         </div>
-                        <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
-                            {%if country == 'VN'%}onclick="payment.step1()" {%endif%} data-toggle="modal"
+                        <a href="javascript:;"
+                              {%if country == 'VN'%}onclick="payment.step1()"
+                                        {%else%}onclick="selectPackage('life_time')" {%endif%} data-toggle="modal"
                             class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                             data-wow-delay="0.5s">{% blocktrans with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
                         </a>

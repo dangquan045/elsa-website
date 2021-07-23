@@ -1477,6 +1477,16 @@
 			</div>
 		</div>
 	</footer>
+
+		<!-- Modal Login-->
+
+	{% include "vn/payment/section/login_api_form.html" %}
+
+
+	<!-- Modal -->
+
+	{% include "vn/payment/section/upgrade_payment_form.html" %}
+	
 	{% include "pieces/loader.html" %}
 	<script>
 		{% autoescape off %}
@@ -1488,21 +1498,13 @@
 		var ENVIRON = "{{environ|default:'PROD'}}";
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
-		<!-- Modal Login-->
-
-	{% include "vn/payment/section/login_api_form.html" %}
-
-
-	<!-- Modal -->
-
-	{% include "vn/payment/section/upgrade_payment_form.html" %}
-
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
-    {% include "vn/payment/section/modal_mojo_bs.html" %}
+    {% comment %} {% include "vn/payment/section/modal_mojo_bs.html" %} {% endcomment %}
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 	<script type="text/javascript">
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");

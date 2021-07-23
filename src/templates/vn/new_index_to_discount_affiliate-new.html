@@ -1082,7 +1082,17 @@
 		</div>
 	</footer>
 	<!-- Modal Login-->
-
+	{% include "pieces/loader.html" %}
+	<script>
+		{% autoescape off %}
+		const prices = {{ prices }};
+		const order_description = {{ order_description|default:'{}' }};
+		{% endautoescape %}
+		var DISCOUNT_CODE = "{{discount_code|default:''}}";
+		var LEAD_SOURCE = "{{lead_source|default:''}}";
+		var ENVIRON = "{{environ|default:'PROD'}}";
+		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+	</script>
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
