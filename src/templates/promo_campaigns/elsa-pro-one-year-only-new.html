@@ -226,8 +226,9 @@
             </div>
             <br/>
             {% if country != 'VN'%}
-            <a href="#js-elsa-upgrade" data-toggle="modal"
-                class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
+            <a href="javascript:;" data-type="lifetime_membership"
+                onclick="selectPackage('life_time')" data-toggle="modal"
+                class="select-plan btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
                 {% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
             </a>
             {%endif%}
