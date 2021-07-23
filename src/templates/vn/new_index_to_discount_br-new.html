@@ -1014,6 +1014,7 @@
             {% include "vn/payment/section/FAQ_section.html" %}
         {% endif %}
 	{% endif %}
+	{% include "pieces/loader.html" %}
 	<script>
 		{% autoescape off %}
 		const prices = {{ prices }};
