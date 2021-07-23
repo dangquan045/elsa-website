@@ -177,21 +177,17 @@ var callback_create_stripe_order = function (data, membership) {
 
 function getProducts(membership, price) {
     var url_products = `${base_payment_url}/payments/products?type=` + type_product + '&codes=' + DISCOUNT_CODE;
-    const _membership = membership;
+    var _membership = membership;
+    var _price = prices.discount_prices[_membership];
+
     return $.get(
         url_products,
         function (data) {
-            var products = data;
-            var product = getMembershipByPackage(_membership, products)
-            // var packageProduct = convertMembershipToPackage(_membership, products);
-            // var product = data.find(x => {
-            //         return x.package == packageProduct;
-            //     }
-            // );
-            if (product && product.price == price) {
+            var product = getMembershipByPackage(_membership, data);
+            if (product && product.price == _price) {
                 sub_stripe_payment.productId = product.id
             } else {
-                console.log("price product: " + product.price + " price website: " + price)
+                console.log(membership, product.price, _price);
                 // can not found product
                 showUpgradeErrorModal();
             }
