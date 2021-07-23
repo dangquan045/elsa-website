@@ -100,7 +100,7 @@ function check_paypal(is_pay, button) {
             else
             {
                 let message = data['message'];
-                if ($('#apply-discount-message').length <=0)
+                if ($('#apply-discount-message').length <=0 && message)
                 {
                     showPayErrorAlert(message);
                 }

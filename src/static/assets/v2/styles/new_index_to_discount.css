@@ -907,3 +907,7 @@
     -moz-border-radius: .25rem;
     border-radius: .25rem;
 }
+
+#elsa-stripe:hover{
+    text-decoration: none !important;
+}
