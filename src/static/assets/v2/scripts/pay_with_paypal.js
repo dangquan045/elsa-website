@@ -76,11 +76,19 @@ function check_paypal(is_pay, button) {
                     $('#apply-discount-message').text(message);
                     $('#apply-discount-message').css("color", "green");
                     $('#apply-discount-message').show();
+                    if ($('#apply-discount-message').length <=0)
+                    {
+                        showPayErrorAlert(message);
+                    }
                 } else {
                     let message = data['message'];
                     $('#apply-discount-message').text(message);
                     $('#apply-discount-message').css("color", "red");
                     $('#apply-discount-message').show();
+                    if ($('#apply-discount-message').length <=0)
+                    {
+                        showPayErrorAlert(message);
+                    }
                 }
             }
             if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
@@ -89,14 +97,26 @@ function check_paypal(is_pay, button) {
                     $("#paypal-form").submit();
                 }
             }
+            else
+            {
+                if ($('#apply-discount-message').length <=0)
+                {
+                    showPayErrorAlert(message);
+                }
+                stopLoadingL();
+            }
         }
-    );
+    ).fail(function () {
+        stopLoadingL();
+        
+    });
 }
 
 
 $("document").ready(function () {
     $('#js-elsa-upgrade').on('shown.bs.modal', function () {
         if (!membership_) {
+            console.log($('.item.active'));
             membership_ = $('.item.active').data('type');
         }
     });

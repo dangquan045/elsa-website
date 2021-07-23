@@ -25,11 +25,7 @@ var payWithCard = function (token, json) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            $('#pay-error').show();
-            $('#pay-error').text(jqXhr.responseJSON.detail);
-            setTimeout(function () {
-                $("#pay-error").fadeOut(1500);
-            }, 4000);
+            showPayErrorAlert(jqXhr.responseJSON.detail);
         }
     });
 };
@@ -57,11 +53,7 @@ var payWithCardSubscription = function (token, json) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            $('#pay-error').show();
-            $('#pay-error').text(jqXhr.responseJSON.detail);
-            setTimeout(function () {
-                $("#pay-error").fadeOut(1500);
-            }, 4000);
+            showPayErrorAlert(jqXhr.responseJSON.detail);
         }
     });
 };

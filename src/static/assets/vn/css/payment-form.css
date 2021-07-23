@@ -97,7 +97,7 @@
 .final{
 /*   position: relative; */
 /*   bottom: 40px; */
-  z-index: 999999;
+  z-index: 999;
 }
 .btn-register{
   bottom: 25px !important;
