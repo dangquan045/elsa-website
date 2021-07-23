@@ -99,7 +99,6 @@ var showModal = function () {
     $("#js-elsa-upgrade").modal("show");
 
     var email = getSessionEmail();
-    console.log(email);
     if (email) {
         $("#js-elsa-upgrade #email").val(email)
         $("#email-form-group").hide()

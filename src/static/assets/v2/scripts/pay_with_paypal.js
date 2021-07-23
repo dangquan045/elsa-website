@@ -99,6 +99,7 @@ function check_paypal(is_pay, button) {
             }
             else
             {
+                let message = data['message'];
                 if ($('#apply-discount-message').length <=0)
                 {
                     showPayErrorAlert(message);
@@ -116,7 +117,6 @@ function check_paypal(is_pay, button) {
 $("document").ready(function () {
     $('#js-elsa-upgrade').on('shown.bs.modal', function () {
         if (!membership_) {
-            console.log($('.item.active'));
             membership_ = $('.item.active').data('type');
         }
     });
