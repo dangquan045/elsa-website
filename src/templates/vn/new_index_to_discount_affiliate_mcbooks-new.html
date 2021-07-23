@@ -1518,14 +1518,14 @@
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
 		<!-- Modal Login-->
-	{% if country != 'VN' %}
+
 	{% include "vn/payment/section/login_api_form.html" %}
-	{% endif %}
+
 
 	<!-- Modal -->
-	{% if country != 'VN' %}
+
 	{% include "vn/payment/section/upgrade_payment_form.html" %}
-	{% endif %}
+
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
@@ -1606,13 +1606,13 @@
 {% endif %}
 
 {% include "promo_campaigns/section/stripe_section.html" %}
-{% if country != 'VN' %}
+
 <script>
 
 $("document").ready(function () {
     $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
 });
 </script>
-{% endif %}
+
 </body>
 </html>

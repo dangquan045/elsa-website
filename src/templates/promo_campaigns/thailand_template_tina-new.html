@@ -31,6 +31,9 @@
 
 	<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
 	<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+	<link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
 	<!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"> -->
 
 	<style>
@@ -145,6 +148,17 @@
                 text-align: center;
             }
         }
+
+				.elsa-upgrade-container .decs {
+			font-size: 16px;
+		}
+
+		.elsa-upgrade-container .title {
+			font-size: 36px;
+		}
+		input[type="color"], input[type="email"], input[type="number"], input[type="password"], input[type="tel"], input[type="url"], input[type="text"], input[type="submit"], input[type="search"], button[type="submit"], textarea {
+			padding: .375rem .75rem;
+		}
 	</style>
 	{% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
 </head>
@@ -202,7 +216,7 @@
 										{% endif %}
 										<div class="cta">
 											<a id="three_months_credit" data-type="three_months_credit"
-												onclick="newSelectMembership('three_months_credit')"
+												onclick="selectOriginPackage('three_months_credit')"
 												class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
 												ซื้อ ELSA PRO 3 เดือน
 											</a>
@@ -253,7 +267,7 @@
 										{% endif %}
 										<div class="cta">
 											<a id="lifetime_membership" data-type="lifetime_membership"
-												onclick="newSelectMembership('lifetime_membership')"
+												onclick="selectOriginPackage('lifetime_membership')"
 												class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold">
 												ซื้อ ELSA PRO ตลอดชีพ
 											</a>
@@ -292,7 +306,7 @@
 										{% endif %}
 										<div class="cta">
 											<a id="one_year_credit" data-type="one_year_credit"
-												onclick="newSelectMembership('one_year_credit')"
+												onclick="selectOriginPackage('one_year_credit')"
 												class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
 												ซื้อ ELSA PRO 1 ปี
 											</a>
@@ -453,8 +467,8 @@
                                     อย่าลืมเช็คอีเมลล์ใน <span class="font-weight-semibold">Mailbox</span> และอีเมลล์สแปม <span class="font-weight-semibold">(Spam)</span> อยู่เสมอ
                                 </p>
 							</div>
-							<a href="#js-elsa-upgrade" id="modal" data-toggle="modal"
-								class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+							<a href="javascript:;" onclick="selectPackage('life_time')" id="modal" data-toggle="modal"
+								class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
 								data-wow-delay="0.5s">อัพเกรดเป็น Elsa Pro</a>
 						</div>
 					</div>
@@ -472,8 +486,8 @@
 							</h2>
                             {% if extra_info and extra_info.hide_download %}
                             <div class="pt-5" id="block-upgrade" >
-                                <a href="#js-elsa-upgrade" data-toggle="modal"
-								    class="btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                                <a href="javascript:;" onclick="selectPackage('life_time')" data-toggle="modal"
+								    class="select-plan btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
 								    data-wow-delay="0.5s">อัพเกรดเป็น Elsa Pro</a>
                             </div>
                             {% else %}
@@ -506,6 +520,15 @@
 				</div>
 			</div>
 		</section>
+			<!-- Modal Login-->
+
+{% include "vn/payment/section/login_api_form.html" %}
+
+
+<!-- Modal -->
+
+{% include "vn/payment/section/upgrade_payment_form.html" %}
+
 		<footer class="elsa-footer">
 			<div class="footer-info">
 				<div class="container">
@@ -568,19 +591,32 @@
 			</div>
 		</footer>
 	</div>
+	{% include "pieces/loader.html" %}
 	<script>
 		{% autoescape off %}
+		 const prices = {{prices}};
+		const order_description = {{ order_description|default:'{}' }};
 		const environ = "{{environ}}"; 
 		{% endautoescape %}
 		var DISCOUNT_CODE = "{{discount_code}}";
 		var LEAD_SOURCE = "{{lead_source|default:''}}";
+		var ENVIRON = "{{environ|default:'PROD'}}";
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
-
+	<script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
 	<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-	{% include "vn/payment/section/modal_paypal_bs.html" %}
+
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.1.2/jquery.bxslider.min.js"></script>
-	<script src="{% static "assets/vn/lp10/js/common_seac.js" %}?v=0.0.1"></script>
+
+
+
+	{% include "promo_campaigns/section/stripe_section.html" %}
+<script>
+
+$("document").ready(function () {
+    $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
+});
+</script>
 
 </body>
 

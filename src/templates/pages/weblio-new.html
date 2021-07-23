@@ -423,14 +423,14 @@
     </section>
 
     <!-- Modal Login-->
-    {% if country != 'VN' %}
+  
     {% include "vn/payment/section/login_api_form.html" %}
-    {% endif %}
+
 
     <!-- Modal -->
-    {% if country != 'VN' %}
+
     {% include "vn/payment/section/upgrade_payment_form.html" %}
-    {% endif %}
+
 
     <input type="hidden" name="paypal_code" value="{{paypal_ID}}">
     <input type="hidden" name="discount_code" value="{{discount_code}}">

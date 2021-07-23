@@ -919,14 +919,14 @@
 		</div>
 	</section>
 	<!-- Modal Login-->
-	{% if country != 'VN' %}
+
 	{% include "vn/payment/section/login_api_form.html" %}
-	{% endif %}
+
 
 	<!-- Modal -->
-	{% if country != 'VN' %}
+
 	{% include "vn/payment/section/upgrade_payment_form.html" %}
-	{% endif %}
+
 
 
 	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
@@ -1162,13 +1162,13 @@
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
 {% include "promo_campaigns/section/stripe_section.html" %}
-{% if country != 'VN' %}
+
 <script>
 
 $("document").ready(function () {
     $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
 });
 </script>
-{% endif %}
+
 </body>
 </html>
