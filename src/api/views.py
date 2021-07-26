@@ -685,7 +685,7 @@ class LandingPageB2BView(View):
         type_account = json_data.get("type_account", "")
 
         promotion_package = json_data.get("promotion_package", "")
-        _lead_source = json_data.get("lead_source", "")
+        _lead_source = json_data.get("lead_source", "Landing pages")  # set default to Landing pages if null
         lead_source = lead_source_mapper(_lead_source)
         sub_lead_source = json_data.get("sub_lead_source", "")
 
