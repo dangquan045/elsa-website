@@ -8,7 +8,7 @@ import math
 import urllib
 import uuid
 from urllib import parse
-
+from dateutil.relativedelta import relativedelta
 import requests
 import xmltodict
 from django.conf import settings
@@ -1289,18 +1289,21 @@ class StripeSubNotify(XenditNotify):
         end = data.get('end')
         payment_type = data.get('payment_type')
         order_no = self.get_order_no(payment_request_id, payment_info)
+        # order_no = "stripe_subNONZOHO-7d902468-89bc-4587-b3ba-652be9fd7a66"
         payment_info = self._tweak.get_user_info(order_no)
         payment_last_4_number = data.get('payment_last_4_number')
-        
         if len(payment_info) > 1:
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
             customer_name = name
+            # customer_email = "nguyenanhngoc.ftu@gmail.com"
+            # event = 'NewSubscription'
             if event == 'TrialStarted':
                 subject = 'Your Free Trial to Elsa Pro'
                 template = 'sub-stripe-trial'
                 membership_name = ''
-
+                alternative_start_date = datetime.datetime.utcnow()
+                alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
                 if membership == 'one_year_membership':
                     membership_name = 'annual'
                 elif membership == 'two_years_membership':
@@ -1314,31 +1317,40 @@ class StripeSubNotify(XenditNotify):
                 else:
                     membership_name = '1-day'
 
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'membership_name':membership_name,'start_trial_date':datetime.datetime.fromtimestamp(trial_start).strftime("%B %d, %Y"),'end_trial_date':datetime.datetime.fromtimestamp(trial_end).strftime("%B %d, %Y")})
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'membership_name':membership_name,'start_trial_date':alternative_start_date.strftime("%B %d, %Y"),'end_trial_date':alternative_next_billing_date.strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
                 subject = 'Purchase Confirmation'
                 template = 'sub-stripe-new'
                 price = amount
                 price_unit = price
                 package_name = 'ELSA PRO 1 DAY'
+                alternative_start_date = datetime.datetime.utcnow()
+                alternative_next_billing_date = datetime.datetime.utcnow()
                 if membership == 'one_year_membership':
                     price_unit = price/12
                     package_name = 'ELSA PRO 1 YEAR'
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
                 elif membership == 'two_years_membership':
                     price_unit = price/24
                     package_name = 'ELSA PRO 2 YEARS'
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
                 elif membership == 'six_months_credit':
-                    price_unit = price/6
+                    price_unit = price/6 
                     package_name = 'ELSA PRO 6 MONTHS'
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
                 elif membership == 'three_months_credit':
                     price_unit = price/3
                     package_name = 'ELSA PRO 3 MONTHS'
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
                 elif membership == 'one_month_credit':
                     price_unit = price
                     package_name = 'ELSA PRO 1 MONTH'
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
                 else:
                     price_unit = price*30
                     package_name = 'ELSA PRO 1 DAY'
+                    alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
+
                 payment_type_name = ''
                 if payment_type == 'amex':
                     payment_type_name = 'American Express'
@@ -1355,7 +1367,7 @@ class StripeSubNotify(XenditNotify):
                 elif payment_type == 'visa':
                     payment_type_name = 'Visa'
             
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'payment_type_name':payment_type_name,'package_name':package_name,'price_unit':price_unit,'price':price,'payment_last_4_number':payment_last_4_number,'order_no':order_no,'next_bill_date':datetime.datetime.fromtimestamp(next_bill).strftime("%B %d, %Y"),'start_date':datetime.datetime.fromtimestamp(start).strftime("%B %d, %Y"),'payment_type':payment_type,'membership':membership})
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'payment_type_name':payment_type_name,'package_name':package_name,'price_unit':price_unit,'price':price,'payment_last_4_number':payment_last_4_number,'order_no':order_no,'next_bill_date':alternative_next_billing_date.strftime("%B %d, %Y"),'start_date':alternative_start_date.strftime("%B %d, %Y"),'payment_type':payment_type,'membership':membership})
             
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
