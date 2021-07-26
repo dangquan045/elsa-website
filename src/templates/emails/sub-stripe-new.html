@@ -122,6 +122,14 @@
          .align-items-center{
             align-items: center;
          }
+
+         #customer-email {
+            margin-left: 0px;
+         }
+         #customer-email a{
+            color: #121131;
+            text-decoration:none;
+         }
       </style>
    </head>
    <body style="-moz-box-sizing:border-box;-ms-text-size-adjust:100%;-webkit-box-sizing:border-box;-webkit-text-size-adjust:100%;background:#F1F1F1!important;box-sizing:border-box;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;min-width:100%;padding:0;text-align:left;width:100%!important">
@@ -308,55 +316,72 @@
                                                              Billing Information
                                                       </p>
 
-                                                      <div style="margin-top:22px;padding: 24px 24px 16px 24px;background-color: #F8F8F8;border-radius:16px;">
-                                                            <div class="justify-content-space-between"  style="display: flex; justify-content: space-between;">
-                                                                  <div style="width:50%;float:left;">
+                                                      <div style="margin-top:8px;padding: 24px 24px 16px 24px;background-color: #F8F8F8;border-radius:16px;">
+                                                         <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">                                                      
+                                                               <tbody>
+                                                               <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
                                                                      {% if name %}
-                                                                     <p id="customer-name" style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:500;font-style: normal;line-height: 24px;text-align: left;margin: auto; color: #000;">{{name}}</p>
-                                                                     {% endif %}
-                                                                     <p id="customer-email" style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;font-style: normal;line-height: 24px;text-align: left;margin: auto; color: #121131;">{{customer_email}}</p>
-                                                                  </div>
-                                                                    <div style="width:50%; float:right;">
-                                                                     <div style="max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;font-style: normal;line-height: 21px;text-align: right;color: #121131;">Date Paid</div>
-                                                                     <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;margin: auto; color: #121131;">{{start_date}}</div>
-                                                                  </div>
-                                                            </div>
+                                                                        <p id="customer-name" style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:500;font-style: normal;line-height: 24px;text-align: left;margin: auto; color: #000;margin-left:0px;">{{name}}</p>
+                                                                        {% endif %}
+                                                                        <p id="customer-email" style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;font-style: normal;line-height: 24px;text-align: left;margin: auto; color: #121131;margin-left:0px;">{{customer_email}}</p>
+                                                                  </td>
+                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                                                  <div style="max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;font-style: normal;line-height: 21px;text-align: right;color: #121131;">Date Paid</div>
+                                                                        <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;margin: auto; color: #121131;">{{start_date}}</div>
+                                                                  </td>
+                                                               </tr>
+                                                            </tbody>
+                                                         </table>  
+                                                           
                                                             <div style="display:flex;margin-top: 18px;width: 100%;">
-                                                                  <div class="align-items-center" style="float:left; display:inline-block; align-items: center; margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: left; color: #121131;">
-                                                                     <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/mail-{{payment_type}}.png" height="20px" style="margin-right:16px; margin-top:0px; float:left;"/>
-                                                                     <p style="float: left;margin-top:0px">{{payment_type_name}} •••• {{payment_last_4_number}}
-                                                                        </p>
-                                                                     </div>
+                                                               <div class="align-items-center" style="float:left; display:inline-block; align-items: center; height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: left; color: #121131;">
+                                                               <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/mail-{{payment_type}}.png" height="20px" style="margin-right:16px; margin-top:0px; float:left;"/>
+                                                               <p style="float: left;margin-top:0px">{{payment_type_name}} •••• {{payment_last_4_number}}
+                                                                  </p>
+                                                               </div>
                                                             </div>
-                                                            <div class="justify-content-end" style="margin-top:18px;">
+                                                            <div class="justify-content-end" style="margin-top:8px;">
                                                                <div style="margin-top:18px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;font-style: normal;line-height: 21px;text-align: right;margin: auto; color: #121131;"> Order No.</div>
                                                                <div style="margin-top:18px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 24px;text-align: right;margin: auto; color: #121131;">{{order_no}}</div>
                                                             </div>
                                                       </div>
 
-                                                       <div class="justify-content-space-between"  style="overflow:auto;margin-top:22px;padding: 14px 24px 14px 24px;border-radius:16px;display: block;">
-                                                            <div style="width:50%; float:left;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: left;color: #121131;opacity:0.8;">
-                                                                PRODUCT NAME
-                                                            </div>
-                                                            <div style="width:50%; float:left;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;color: #121131;opacity:0.8;">
-                                                               TOTAL
-                                                            </div>
+                                                       <div class="justify-content-space-between"  style="overflow:auto;padding: 14px 24px 14px 24px;border-radius:16px;display: block;">
+                                                        <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">                                                        <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                            <tbody>
+                                                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                                               <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;float:left;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: left;color: #121131;opacity:0.8;">
+                                                                     PRODUCT NAME
+                                                               </td>
+                                                               <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;color: #121131;opacity:0.8;">
+                                                                  TOTAL
+                                                               </td>
+                                                            </tr>
+                                                         </tbody>
+                                                      </table>  
                                                       </div>
                                                       <hr style="border: solid 0.5px #E6E6E6;margin-top: 0em;margin-bottom: 0em;" />
 
                                                       <div class="justify-content-space-between"  style="padding: 16px 24px 16px 24px;border-radius:16px;display: flex; justify-content: space-between;">
-                                                         <div style="width:50%; float:left;">
-                                                            <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:600;font-style: normal;line-height: 20px;text-align: left;margin: auto; color: #121131;opacity:0.8;">
-                                                               {{package_name}}
-                                                            </div>
-                                                            <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;font-style: normal;line-height: 24px;text-align: left;margin: auto; color: #121131;"> 
-                                                               {{price_unit|intcomma:False|currency:currency }}/Month 
-                                                            </div>
-                                                         </div>
-                                                         <div style="width:50%;"> 
-                                                            <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;margin: auto; color: #121131;opacity:0.8;">{{ price|intcomma:False|currency:currency }}</div>
-                                                            <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;font-style: normal;line-height: 20px;text-align: right;margin: auto; color: #121131;opacity:0.8;">Next billing date: {{next_bill_date}}</div>
-                                                         </div>
+                                                         <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">                                                       
+                                                               <tbody>
+                                                               <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;float:left;">
+                                                                     <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:600;font-style: normal;line-height: 20px;text-align: left;margin: auto; color: #121131;opacity:0.8;">
+                                                                        {{package_name}}
+                                                                     </div>
+                                                                     <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;font-style: normal;line-height: 24px;text-align: left;margin: auto; color: #121131;"> 
+                                                                        {{price_unit|intcomma:False|currency:currency }}/Month 
+                                                                     </div>
+                                                                  </td>
+                                                                  <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;color: #121131;opacity:0.8;">
+                                                                     <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:600;font-style: normal;line-height: 20px;text-align: right;margin: auto; color: #121131;opacity:0.8;">{{ price|intcomma:False|currency:currency }}</div>
+                                                               <div style="margin-top:18px; max-width: 312px;height: 24px;font-family: SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;font-style: normal;line-height: 20px;text-align: right;margin: auto; color: #121131;opacity:0.8;">Next billing date: {{next_bill_date}}</div>
+                                                                  </td>
+                                                               </tr>
+                                                            </tbody>
+                                                         </table>  
                                                       </div>
                                                    </th>
                                                 </tr>
