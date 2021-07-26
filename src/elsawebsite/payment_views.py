@@ -1289,22 +1289,73 @@ class StripeSubNotify(XenditNotify):
         end = data.get('end')
         payment_type = data.get('payment_type')
         order_no = self.get_order_no(payment_request_id, payment_info)
-        order_no = 'stripe_subNONZOHO-001b0da5-1870-423b-8fa6-dba03f967b2b'
         payment_info = self._tweak.get_user_info(order_no)
         payment_last_4_number = data.get('payment_last_4_number')
+        
         if len(payment_info) > 1:
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
-            customer_email = 'nguyenanhngoc.ftu@gmail.com'
             customer_name = name
             if event == 'TrialStarted':
                 subject = 'Your Free Trial to Elsa Pro'
                 template = 'sub-stripe-trial'
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'start_trial_date':datetime.datetime.fromtimestamp(trial_start).strftime("%B %d, %Y"),'end_trial_date':datetime.datetime.fromtimestamp(trial_end).strftime("%B %d, %Y")})
+                membership_name = ''
+
+                if membership == 'one_year_membership':
+                    membership_name = 'annual'
+                elif membership == 'two_years_membership':
+                    membership_name = '2-year'
+                elif membership == 'six_months_credit':
+                    membership_name = '6-month'
+                elif membership == 'three_months_credit':
+                    membership_name = '3-month'
+                elif membership == 'one_month_credit':
+                    membership_name = '1-month'
+                else:
+                    membership_name = '1-day'
+
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'membership_name':membership_name,'start_trial_date':datetime.datetime.fromtimestamp(trial_start).strftime("%B %d, %Y"),'end_trial_date':datetime.datetime.fromtimestamp(trial_end).strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
                 subject = 'Purchase Confirmation'
                 template = 'sub-stripe-new'
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'price':amount,'payment_last_4_number':payment_last_4_number,'order_no':order_no,'next_bill_date':datetime.datetime.fromtimestamp(next_bill).strftime("%B %d, %Y"),'payment_type':payment_type,'membership':membership})
+                price = amount
+                price_unit = price
+                package_name = 'ELSA PRO 1 DAY'
+                if membership == 'one_year_membership':
+                    price_unit = price/12
+                    package_name = 'ELSA PRO 1 YEAR'
+                elif membership == 'two_years_membership':
+                    price_unit = price/24
+                    package_name = 'ELSA PRO 2 YEARS'
+                elif membership == 'six_months_credit':
+                    price_unit = price/6
+                    package_name = 'ELSA PRO 6 MONTHS'
+                elif membership == 'three_months_credit':
+                    price_unit = price/3
+                    package_name = 'ELSA PRO 3 MONTHS'
+                elif membership == 'one_month_credit':
+                    price_unit = price
+                    package_name = 'ELSA PRO 1 MONTH'
+                else:
+                    price_unit = price*30
+                    package_name = 'ELSA PRO 1 DAY'
+                payment_type_name = ''
+                if payment_type == 'amex':
+                    payment_type_name = 'American Express'
+                elif payment_type == 'diners':
+                    payment_type_name = 'Diners Club'
+                elif payment_type == 'discover':
+                    payment_type_name = 'Discover'
+                elif payment_type == 'jcb':
+                    payment_type_name = 'JCB'
+                elif payment_type == 'mastercard':
+                    payment_type_name = 'MasterCard'
+                elif payment_type == 'unionpay':
+                    payment_type_name = 'UnionPay'
+                elif payment_type == 'visa':
+                    payment_type_name = 'Visa'
+            
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'payment_type_name':payment_type_name,'package_name':package_name,'price_unit':price_unit,'price':price,'payment_last_4_number':payment_last_4_number,'order_no':order_no,'next_bill_date':datetime.datetime.fromtimestamp(next_bill).strftime("%B %d, %Y"),'start_date':datetime.datetime.fromtimestamp(start).strftime("%B %d, %Y"),'payment_type':payment_type,'membership':membership})
             
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
