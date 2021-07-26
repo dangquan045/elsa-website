@@ -69,15 +69,17 @@ class HubSpotTool:
         client_full_name: str,
         client_phone_number: str,
         job_title: str,
-        note: str,
+        message: str,
         ads_kwargs: dict,
+        contact_kwargs: dict,
+        cross_object: dict,
     ):
         if not company_name or not client_email:
             raise ValueError("company_name and client_email cannot be None")
 
-        companies = self.search_by_company_name(company_name)
-        if len(companies) > 0:
-            raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
+        # companies = self.search_by_company_name(company_name)
+        # if len(companies) > 0:
+        #     raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
 
         # Create company
         company = self.client.crm.companies.basic_api.create(
@@ -85,8 +87,9 @@ class HubSpotTool:
                 "properties" : {
                     "name": company_name,
                     "lifecyclestage": "marketingqualifiedlead",
-                    "lead_source": "Website / Landing page",
-                    **ads_kwargs
+                    # "lead_source": "Website / Landing page",
+                    **ads_kwargs,
+                    **cross_object,
                 }
             }
         )
@@ -110,7 +113,9 @@ class HubSpotTool:
                         "lastname": last_name,
                         "mobilephone": client_phone_number,
                         "jobtitle": job_title,
-                        "message": note,
+                        "message": message,
+                        **contact_kwargs,
+                        **cross_object,
                     }
                 }
             )
@@ -130,3 +135,30 @@ class HubSpotTool:
             batch_input_public_association=batch_input_public_association,
         )
         return company
+
+
+def lead_source_mapper(o: str):
+    _map = {
+        "Biz dev email": "Biz dev email",
+        "Channel Partners": "Channel Partners",
+        "Event": "Event",
+        "Hotline/inbox": "VN_Call center",
+        "IELTS 9": "IELTS 9",
+        "Internal / ELSAN": "Vu Van",
+        "Landing pages": "Website / Landing page",
+        "Outreach search (Liz)": "Outreach search (Liz)",
+        "Performance Marketing": "GoogleSEM",
+        "PR articles": "PR articles",
+        "Referral": "Referral",
+        "Telesales": "Telesales",
+        "Your network / research": "Your network / market research",
+        "ZoomInfo": "Contact data provider (ZoomInfo, etc)",
+    }
+
+    if o not in list(_map.keys()):
+        return o
+    else:
+        for k, v in _map.items():
+            if o == k:
+                return v
+

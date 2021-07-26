@@ -25,11 +25,7 @@ var payWithCard = function (token, json) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            $('#pay-error').show();
-            $('#pay-error').text(jqXhr.responseJSON.detail);
-            setTimeout(function () {
-                $("#pay-error").fadeOut(1500);
-            }, 4000);
+            showPayErrorAlert(jqXhr.responseJSON.detail);
         }
     });
 };
@@ -57,11 +53,7 @@ var payWithCardSubscription = function (token, json) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            $('#pay-error').show();
-            $('#pay-error').text(jqXhr.responseJSON.detail);
-            setTimeout(function () {
-                $("#pay-error").fadeOut(1500);
-            }, 4000);
+            showPayErrorAlert(jqXhr.responseJSON.detail);
         }
     });
 };
@@ -175,46 +167,60 @@ var callback_create_stripe_order = function (data, membership) {
     sub_stripe_payment.orderId = data
 };
 
-function getProducts(membership) {
+function getProducts(membership, price) {
     var url_products = `${base_payment_url}/payments/products?type=` + type_product + '&codes=' + DISCOUNT_CODE;
-    const _membership = membership;
+    var _membership = membership;
+    var _price = prices.discount_prices[_membership];
+
     return $.get(
         url_products,
         function (data) {
-            products = data;
-            var packageProduct = convertMembershipToPackage(_membership);
-            var product = data.find(x => {
-                    return x.package == packageProduct;
-                }
-            );
-            if (product) {
+            var product = getMembershipByPackage(_membership, data);
+            if (product && product.price == _price) {
                 sub_stripe_payment.productId = product.id
+            } else {
+                console.log(membership, product.price, _price);
+                // can not found product
+                showUpgradeErrorModal();
             }
-
         }
     ).fail(function () {
         showUpgradeErrorModal();
     });
 }
 
-function convertMembershipToPackage(membership) {
-    if (membership == 'lifetime_membership') {
-        return 'lifetime_membership'
-    } else if (membership == 'one_year_credit') {
-        return 'one_year_membership'
-    } else if (membership == 'two_years_credit') {
-        return 'two_years_membership'
-    } else if (membership == 'six_months_credit') {
-        return 'six_months_membership'
-    } else if (membership == 'three_months_credit') {
-        return 'three_months_membership'
-    } else if (membership == 'one_month_credit') {
-        return 'one_month_membership'
-    } else if (membership == 'one_day_credit') {
-        return 'one_day_membership'
-    } else {
-        return membership;
+// function convertMembershipToPackage(membership) {
+//     if (membership == 'lifetime_membership') {
+//         return 'lifetime_membership'
+//     } else if (membership == 'one_year_credit') {
+//         return 'one_year_membership'
+//     } else if (membership == 'two_years_credit') {
+//         return 'two_years_membership'
+//     } else if (membership == 'six_months_credit') {
+//         return 'six_months_membership'
+//     } else if (membership == 'three_months_credit') {
+//         return 'three_months_membership'
+//     } else if (membership == 'one_month_credit') {
+//         return 'one_month_membership'
+//     } else if (membership == 'one_day_credit') {
+//         return 'one_day_membership'
+//     } else {
+//         return membership;
+//     }
+// }
+
+function getMembershipByPackage(membership, products) {
+    var productSelected = {};
+    if (membership.indexOf('_credit') > 0) {
+        var package_name = membership.replace('_credit', '')
+        products.forEach(product => {
+            if (product.package.indexOf(package_name) >= 0 && product.package.indexOf('trial') < 0) {
+                productSelected = product;
+                return productSelected;
+            }
+        });
     }
+    return productSelected;
 }
 
 function getPayments() {
@@ -264,7 +270,7 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     loadingL();
     try {
-        await getProducts(_package);
+        await getProducts(_package, _price);
         await getPayments();
         await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } catch (error) {
@@ -316,6 +322,13 @@ function setPaymentMethodId(id) {
     }
 }
 
+function resetError() {
+    $('#exclamation-circle').addClass('hide');
+    $('#card-element').removeClass('card-element-error');
+    $('#card-error').text('');
+    $('#submit').attr('disabled', false);
+}
+
 $("document").ready(function () {
     $(document).on('change', '.card-number', function () {
         if (!isValid(this.value)) {
@@ -325,11 +338,8 @@ $("document").ready(function () {
             $(this).css('color', 'red');
             $('#submit').attr('disabled', true);
         } else {
-            $('#exclamation-circle').addClass('hide');
-            $('#card-element').removeClass('card-element-error');
-            $('#card-error').text('');
+            resetError();
             $(this).css('color', '#495057');
-            $('#submit').attr('disabled', false);
         }
         var card = getCreditCardNameByNumber(this.value);
         if (card === 'Visa') {
@@ -356,11 +366,8 @@ $("document").ready(function () {
             $('#card-error').text(cvc_invalid_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
-            $('#exclamation-circle').addClass('hide');
-            $('#card-element').removeClass('card-element-error');
+            resetError();
             $(this).css('color', '#495057');
-            $('#card-error').text('');
-            $('#submit').attr('disabled', false);
         }
     });
 
@@ -374,18 +381,15 @@ $("document").ready(function () {
             $('#card-error').text(card_expired_validate_msg);
             $('#submit').attr('disabled', true);
         } else {
-            $('#exclamation-circle').addClass('hide');
-            $('#card-element').removeClass('card-element-error');
+            resetError();
             $(this).css('color', '#495057');
-            $('#card-error').text('');
-            $('#submit').attr('disabled', false);
         }
     });
 
     $('#stripe-form').on('submit', function (event) {
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
-        var cvc = Number($('#cvc').val());
+        var cvc = $('#cvc').val();
         var card = {
             "cvc": cvc,
             "exp_month": $('#month').val(),
@@ -420,6 +424,7 @@ $("document").ready(function () {
 
     $('#payment-method-form select').on('change', function () {
         setPaymentMethodId(this.value);
+        resetError();
     });
 
 });

@@ -150,7 +150,6 @@ class ERG(View):
             'country': "US",
             'elsa_info': ELSA_INFO,
             'environ': settings.ENVIRON,
-            'prices': {'lang': 'en', 'currency': 'usd', 'base_prices': {'lifetime_membership': 494.99, 'one_year_credit': 74.99, 'six_months_credit': 33.99, 'three_months_credit': 25.99, 'one_month_credit': 11.99}, 'discount_percent': {'lifetime_membership': 79, 'one_year_credit': 0, 'six_months_credit': 0, 'three_months_credit': 0, 'one_month_credit': 0}, 'discount_prices': {'lifetime_membership': 98.99, 'one_year_credit': 74.99, 'six_months_credit': 33.99, 'three_months_credit': 25.99, 'one_month_credit': 11.99}, 'usd': {'lifetime_membership': 98.99, 'one_year_credit': 74.99, 'six_months_credit': 33.99, 'three_months_credit': 25.99, 'one_month_credit': 11.99}, 'base_usd': {'lifetime_membership': 494.99, 'one_year_credit': 74.99, 'six_months_credit': 33.99, 'three_months_credit': 25.99, 'one_month_credit': 11.99}}
         })
 
 
@@ -285,8 +284,7 @@ class SuperSaleVN(View):
 
 class ElsaProView(BaseLandingView):
     pixel_id = ''
-    # TODO: repair JP translation using weblio_new_paypal.html
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'  # TODO: repair JP translation using weblio_new_paypal.html
     prefix = 'WEBENPRO'
     prefix_map = {
         'VN': 'WEBVIPRO',
@@ -309,7 +307,7 @@ class ElsaProView(BaseLandingView):
         path = request.path
         if '/for-elsa-check-only/' in path:
             print('language')
-            language = translation.get_language()
+            language = request.GET.get('_lang_', translation.get_language())
             print(language)
             if language == 'vi':  # local currency (lang first)
                 self.country = 'VN'
@@ -326,24 +324,21 @@ class ElsaProView(BaseLandingView):
             elif language == 'en-us':
                 self.country = 'US'
         else:
-            country = get_ip(request)
+            country = request.GET.get('_country_', get_ip(request))
             self.country = country
         if self.specified_country:
             self.country = self.specified_country
         print(self.country)
-
         return self._get(request)
 
     def _get(self, request):
-        self.web_tracking_lead_source = request.GET.get(
-            'lead_source', self.web_tracking_lead_source)
+        self.web_tracking_lead_source = request.GET.get('lead_source', self.web_tracking_lead_source)
         self.prefix = self.prefix_map.get(self.country, self.prefix)
         return self.render(request, self.country)
 
     def render(self, request, country):
         if country == 'JP':
-            self.template = 'pages/weblio_new_paypal.html'
-        print(self.get_prices(request))
+            self.template = 'pages/weblio_new_paypal-new.html'
         return render(request, self.template, {
             'pixel_id': self.pixel_id,
             'extra_promotion': self.extra_promotion,
@@ -366,6 +361,7 @@ class ElsaProView(BaseLandingView):
 
 
 class ReferralView(ElsaProView):
+    template = 'promo_campaigns/elsa-pro.html'
     lead_source = 'REFERRAL'
     web_tracking_lead_source = 'REFERRAL'
     country = 'VN'
@@ -377,13 +373,11 @@ class ReferralView(ElsaProView):
 
     @pf.run_async_in_thread
     def save_referral_id(self, referral_id, user_id, referral_link):
-        obj, created = Referral.get_or_create(
-            referral_id=referral_id, user_id=user_id, referral_link=referral_link)
+        obj, created = Referral.get_or_create(referral_id=referral_id, user_id=user_id, referral_link=referral_link)
         if not created:
             old_user = obj.user_id
             if old_user != user_id:
-                logger.warning(
-                    f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
+                logger.warning(f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
                 email.send_mail(['hung.vu@elsanow.io', 'khoa.tran@elsanow.io'], 'REFFERAL',
                                 f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
 
@@ -428,7 +422,7 @@ class ReferralView(ElsaProView):
 
 
 class AppSpecialEN(ElsaProView):
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'APPEN01'
     prefix_map = {
         'VN': 'APPVI',
@@ -519,7 +513,7 @@ class Day7SpecialVN(Day7SpecialEN):
 
 class WelcomeSpecialEN(ElsaProView):
     pixel_id = "1932551870109661"
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAENWE'
     prefix_map = {
         'VN': 'EMAVIWE',
@@ -538,7 +532,7 @@ class WelcomeSpecialEN(ElsaProView):
 
 class CEOSpecialEN(ElsaProView):
     pixel_id = "1932551870109661"
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAENCE'
     prefix_map = {
         'VN': 'EMAVICE',
@@ -571,6 +565,7 @@ class AppSpecialnpl(ElsaProView):
     specified_language = 'ja'
     web_tracking_lead_source = 'AppSpecialnpl'
     hide_lifetime_membership = False
+    template = 'promo_campaigns/elsa-pro.html'
 
 
 class AppSpecialnph(ElsaProView):
@@ -586,6 +581,7 @@ class AppSpecialnph(ElsaProView):
     specified_language = 'ja'
     web_tracking_lead_source = 'AppSpecialnph'
     hide_lifetime_membership = False
+    template = 'promo_campaigns/elsa-pro.html'
 
 
 class Promembership(ElsaProView):

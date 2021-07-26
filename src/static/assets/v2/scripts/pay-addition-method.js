@@ -1,19 +1,15 @@
 function selectOriginPackage(package) {
     if (package === 'lifetime_membership') {
         selectPackage('life_time');
-    }
-    else if (package === 'two_years_credit') {
+    } else if (package === 'two_years_credit') {
         selectPackage('two_years')
-    }
-    else if (package === 'one_year_credit') {
+    } else if (package === 'one_year_credit') {
         selectPackage('one_year')
-    }
-    else if (package === 'six_months_credit') {
+    } else if (package === 'six_months_credit') {
         selectPackage('six_months')
     } else if (package === 'three_months_credit') {
         selectPackage('three_months')
-    }
-    else if (package === 'one_month_credit') {
+    } else if (package === 'one_month_credit') {
         selectPackage('one_month')
     }
 }
@@ -33,31 +29,31 @@ function selectPackage(package) {
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
-        var year  = new Date().getFullYear();
+        var year = new Date().getFullYear();
         var month = new Date().getMonth();
-        var day   = new Date().getDate();
-        var date  = '';
+        var day = new Date().getDate();
+        var date = '';
         var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         if (package === 'two_years') {
-            date  = new Date(year + 2, month, day);
-        }
-        else if (package === 'one_year') {
-            date  = new Date(year + 1, month, day);
-        }
-        else if (package === 'six_months') {
-            date  = new Date(year, month + 6, day);
+            date = new Date(year + 2, month, day);
+        } else if (package === 'one_year') {
+            date = new Date(year + 1, month, day);
+        } else if (package === 'six_months') {
+            date = new Date(year, month + 6, day);
         } else if (package === 'three_months') {
-            date  = new Date(year, month + 3, day);
+            date = new Date(year, month + 3, day);
+        } else if (package === 'one_month') {
+            date = new Date(year, month + 1, day);
         }
-        else if (package === 'one_month') {
-            date  = new Date(year, month + 1, day);
+        else if (package === 'one_day') {
+            date = new Date(year, month + 1, day);
         }
-        $('.date').text(date.getDate()+'th '+shortMonths[date.getMonth()]+' '+date.getFullYear());
+        $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
         $('#stripe-form button').text(subscribe_text);
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;
-        
+
         $("#only-stripe-payment-method-label").show();
         $("#all-payment-method-label").hide();
 
@@ -78,8 +74,16 @@ function selectPackage(package) {
     $('#stripe-form input[name="item_name"]').val(membership);
 }
 
+var showPayErrorAlert = function(message){
+    $('#pay-error').show();
+    $('#pay-error').text(message);
+    setTimeout(function () {
+        $("#pay-error").fadeOut(1500);
+    }, 4000);
+}
+
 var showModal = function () {
-    if($("#js-elsa-signup").length == 0) {
+    if ($("#js-elsa-signup").length == 0) {
         return;
     }
     $("#js-elsa-signup").modal('hide');
@@ -96,7 +100,7 @@ var showModal = function () {
 
     var email = getSessionEmail();
     if (email) {
-        $("#email").val(email)
+        $("#js-elsa-upgrade #email").val(email)
         $("#email-form-group").hide()
     } else {
         $("#email-form-group").show()
@@ -120,19 +124,17 @@ var afterLoginCallback = function () {
 var setLoadingStatus = function (loading) {
     if (loading) {
         loadingL();
-    }
-    else {
+    } else {
         stopLoadingL();
     }
 }
 
 var getEmailPaymentForm = function () {
     try {
-        var email_payment_form_val = $("#email").val();
+        var email_payment_form_val = $("#js-elsa-upgrade #email").val();
         var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
         return email_payment_form;
-    }
-    catch (error) {
+    } catch (error) {
         return ''
     }
 }
