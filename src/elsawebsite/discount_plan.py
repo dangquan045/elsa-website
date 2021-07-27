@@ -33,6 +33,7 @@ OXFORD_BOOKS = {
     'ALL': 'Oxford All Books'
 }
 
+
 def create_info(packages_info):
     data = {_: packages_info[i] for i, _ in enumerate(PACKAGES) if len(packages_info) > i}
     return data
@@ -106,9 +107,9 @@ class DiscountFirst:
     def get(self, membership):
         lang = self.plan['lang']
         if membership in ORDER_DESCRIPTION.get(lang, {}):
-            order_description = ORDER_DESCRIPTION.get(lang, {})[membership]
+            order_description = ORDER_DESCRIPTION.get(lang, {}).get(membership, membership.replace('_', ''))
         else:
-            order_description = ORDER_DESCRIPTION['en'][membership]
+            order_description = ORDER_DESCRIPTION['en'].get(membership, membership.replace('_', ''))
             logging.warning(f'Order description unavailable lang={lang} membership={membership} plan={self.plan}'
                             f'ORDER_DESCRIPTION={ORDER_DESCRIPTION.get(lang)}')
         if not self.plan['discount_prices'].get(membership):
@@ -123,7 +124,7 @@ class DiscountFirst:
             'base_price': self.plan['base_prices'][membership],
             'discount_percent': self.plan['discount_percent'][membership],
             'discount_price': self.plan['discount_prices'][membership],
-            'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en'])[membership],
+            'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en']).get(membership, membership.replace('_', '')),
         }
         if 'usd' in self.plan:
             data['usd'] = self.plan['usd'][membership]

@@ -13,6 +13,57 @@ from helper import profile as pf
 from api.models import Voucher
 from elsawebsite.utils.notification import backend_notification
 
+OXFORD_PACKAGES = [
+    "oxford_starter",
+    "oxford_elementary",
+    "oxford_pre_intermediate",
+    "oxford_intermediate",
+    "oxford_upper_intermediate",
+    "oxford_advanced",
+    "oxford_all_books"
+]
+
+OXFORD_BOOKS = {
+    '1': 'Oxford Starter',
+    '2': 'Oxford Elementary',
+    '3': 'Oxford Pre-Intermediate',
+    '4': 'Oxford Intermediate',
+    '5': 'Oxford Upper-Intermediate',
+    '6': 'Oxford Advanced',
+    'ALL': 'Oxford All Books'
+}
+
+OXFORD_PACKAGES_PREFIXES = {
+    "oxford_starter": {
+        "MKT": "TELVIOXFORD1",
+        "BD": "BDOXFORD1",
+    },
+    "oxford_elementary": {
+        "MKT": "TELVIOXFORD2",
+        "BD": "BDOXFORD2",
+    },
+    "oxford_pre_intermediate": {
+        "MKT": "TELVIOXFORD3",
+        "BD": "BDOXFORD3",
+    },
+    "oxford_intermediate": {
+        "MKT": "TELVIOXFORD4",
+        "BD": "BDOXFORD4",
+    },
+    "oxford_upper_intermediate": {
+        "MKT": "TELVIOXFORD5",
+        "BD": "BDOXFORD5",
+    },
+    "oxford_advanced": {
+        "MKT": "TELVIOXFORD6",
+        "BD": "BDOXFORD6",
+    },
+    "oxford_all_books": {
+        "MKT": "TELVIOXFORDALL",
+        "BD": "BDOXFORDALL",
+    },
+}
+
 logger = logging.getLogger(__name__)
 
 
@@ -229,18 +280,32 @@ def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, a
     return {membership: voucher_list}
 
 
+def prefix_convert(membership, discount_code):
+    if membership in OXFORD_PACKAGES:
+        if discount_code.startswith('BD'):
+            discount_code = OXFORD_PACKAGES_PREFIXES[membership]['BD']
+        else:
+            discount_code = OXFORD_PACKAGES_PREFIXES[membership]['MKT']
+        membership = 'lifetime_membership'
+    return membership, discount_code
+
+
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
                      prevent_multiple_free=False):
+
+    convert_membership, convert_discount_code = prefix_convert(membership, discount_code)
     try:
-        save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt,
+        save_reserved_voucher(convert_membership, quantity, discount_percent, convert_discount_code, amt,
                               prevent_multiple_free=prevent_multiple_free)  # duplicate voucher
-        return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt,
+        # Note: keep membership as the return key
+        return {membership: get_voucher_new(convert_membership, quantity, discount_percent, convert_discount_code, amt,
                                             expire_at=expire_at, is_new=is_new,
                                             prevent_multiple_free=prevent_multiple_free)}
     except Exception as e:
         logger.warning('Voucher service unavailable, try to get reserved vouchers')
-        vouchers = get_reserved_voucher(discount_code, membership, amt, quantity)
+        vouchers = get_reserved_voucher(convert_discount_code, convert_membership, amt, quantity)
         if vouchers:
+            # Note: keep membership as the return key
             return {membership: vouchers}
         else:
             raise e
