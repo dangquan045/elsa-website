@@ -116,7 +116,9 @@ class QuantityPayment(BaseLandingView):
     lang = 'vi'
     multiple = True
     memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit",
-                   "one_month_credit"]
+                   "one_month_credit",
+                   # "oxford_elementary",
+                   ]
 
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
