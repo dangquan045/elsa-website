@@ -1289,17 +1289,14 @@ class StripeSubNotify(XenditNotify):
         end = data.get('end')
         payment_type = data.get('payment_type')
         order_no = self.get_order_no(payment_request_id, payment_info)
-        # order_no = "stripe_subNONZOHO-7d902468-89bc-4587-b3ba-652be9fd7a66"
         payment_info = self._tweak.get_user_info(order_no)
         payment_last_4_number = data.get('payment_last_4_number')
         if len(payment_info) > 1:
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
             customer_name = name
-            # customer_email = "nguyenanhngoc.ftu@gmail.com"
-            # event = 'NewSubscription'
             if event == 'TrialStarted':
-                subject = 'Your Free Trial to Elsa Pro'
+                subject = 'Your Free Trial to Elsa Pro starts now!'
                 template = 'sub-stripe-trial'
                 membership_name = ''
                 alternative_start_date = datetime.datetime.utcnow()
@@ -1319,7 +1316,7 @@ class StripeSubNotify(XenditNotify):
 
                 self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'membership_name':membership_name,'start_trial_date':alternative_start_date.strftime("%B %d, %Y"),'end_trial_date':alternative_next_billing_date.strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
-                subject = 'Purchase Confirmation'
+                subject = 'ELSA Pro Purchase Confirmation'
                 template = 'sub-stripe-new'
                 price = amount
                 price_unit = price
