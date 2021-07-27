@@ -1282,15 +1282,10 @@ class StripeSubNotify(XenditNotify):
         amount = data.get('amount')
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
-        trial_start = data.get('trial_start')
-        trial_end = data.get('trial_end')
         next_bill = data.get('next_bill')
         start = data.get('start')
-        end = data.get('end')
-        payment_type = data.get('payment_type')
         order_no = self.get_order_no(payment_request_id, payment_info)
         payment_info = self._tweak.get_user_info(order_no)
-        payment_last_4_number = data.get('payment_last_4_number')
         if len(payment_info) > 1:
             crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = payment_info
             customer_email = c_email
@@ -1318,53 +1313,22 @@ class StripeSubNotify(XenditNotify):
             elif event == 'NewSubscription':
                 subject = 'ELSA Pro Purchase Confirmation'
                 template = 'sub-stripe-new'
-                price = amount
-                price_unit = price
-                package_name = 'ELSA PRO 1 DAY'
                 alternative_start_date = datetime.datetime.utcnow()
                 alternative_next_billing_date = datetime.datetime.utcnow()
                 if membership == 'one_year_membership':
-                    price_unit = price/12
-                    package_name = 'ELSA PRO 1 YEAR'
                     alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
                 elif membership == 'two_years_membership':
-                    price_unit = price/24
-                    package_name = 'ELSA PRO 2 YEARS'
                     alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
                 elif membership == 'six_months_credit':
-                    price_unit = price/6 
-                    package_name = 'ELSA PRO 6 MONTHS'
                     alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
                 elif membership == 'three_months_credit':
-                    price_unit = price/3
-                    package_name = 'ELSA PRO 3 MONTHS'
                     alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
                 elif membership == 'one_month_credit':
-                    price_unit = price
-                    package_name = 'ELSA PRO 1 MONTH'
                     alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
                 else:
-                    price_unit = price*30
-                    package_name = 'ELSA PRO 1 DAY'
                     alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
-
-                payment_type_name = ''
-                if payment_type == 'amex':
-                    payment_type_name = 'American Express'
-                elif payment_type == 'diners':
-                    payment_type_name = 'Diners Club'
-                elif payment_type == 'discover':
-                    payment_type_name = 'Discover'
-                elif payment_type == 'jcb':
-                    payment_type_name = 'JCB'
-                elif payment_type == 'mastercard':
-                    payment_type_name = 'MasterCard'
-                elif payment_type == 'unionpay':
-                    payment_type_name = 'UnionPay'
-                elif payment_type == 'visa':
-                    payment_type_name = 'Visa'
             
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'payment_type_name':payment_type_name,'package_name':package_name,'price_unit':price_unit,'price':price,'payment_last_4_number':payment_last_4_number,'order_no':order_no,'next_bill_date':alternative_next_billing_date.strftime("%B %d, %Y"),'start_date':alternative_start_date.strftime("%B %d, %Y"),'payment_type':payment_type,'membership':membership})
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'next_bill_date':alternative_next_billing_date.strftime("%B %d, %Y"),'start_date':alternative_start_date.strftime("%B %d, %Y")})
             
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
