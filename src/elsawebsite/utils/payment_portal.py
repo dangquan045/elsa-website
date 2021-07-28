@@ -18,7 +18,7 @@ from elsawebsite import settings
 
 logger = logging.getLogger(__name__)
 
-__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak']
+__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak', 'get_payment_product']
 
 
 class Tweak:
@@ -668,3 +668,19 @@ def voucher_auto_redeem(prefix, membership, user_id, price):
     data['message'] = "Successfully"
     data['response'] = resp_json
     return data
+
+
+def get_payment_product(code):
+    query = urllib.parse.urlencode({
+        'ts': int(time.time()),
+        'type': 'subscription',
+        'codes': code,
+    })
+    signature = str(hmac.new(settings.VOUCHER_SECRET_KEY.encode(), str(query).encode(), hashlib.sha256).hexdigest())
+    headers = {
+        "Content-Type": "application/json",
+        "Elsa-Signature": signature,
+        "Elsa-Access": settings.VOUCHER_ELSA_ACCESS
+    }
+    response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers)
+    return {'status_code': response.status_code, 'content': response.content}
