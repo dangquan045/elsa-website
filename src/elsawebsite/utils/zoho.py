@@ -177,6 +177,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Amount": order_info.get("Amount"),
 
     }
+    user_agent = cookie.get("user_agent", "")
+    if len(user_agent) > 255:
+        user_agent = user_agent[0:255]
 
     TRACKING_PARAMETERS = {
         "Lead_Source": post_data.get("lead_source") or order_info.get("Lead_source") or lead_source,
@@ -199,7 +202,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "gid": cookie.get("_gid", ""),
         "browser_id": cookie.get("browser_id", ""),
         "visits": cookie.get("visits", ""),
-        "user_agent": cookie.get("user_agent", ""),
+        "user_agent": user_agent,
         "user_ip": cookie.get("user_ip", ""),
         "assess_status": query_dict.get("status", ""),
     }
@@ -590,6 +593,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD"):
     quantity_package = field_value.get('quantity_package', '')
     amount_dict = field_value.get('amount_dict', {})
     quantity_check = is_quantity(quantity_package)
+    QUANTITY_PACKAGE = {}
 
     if quantity_check:
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)

@@ -1,4 +1,5 @@
 import hubspot
+import logging
 from hubspot.crm.companies import (
     PublicObjectSearchRequest,
     Filter,
@@ -21,6 +22,7 @@ from .exceptions import (
     DuplicateDataError,
 )
 from .settings import HUBSPOT_API_KEY
+logger = logging.getLogger(__name__)
 
 
 class HubSpotTool:
@@ -110,6 +112,8 @@ class HubSpotTool:
         #     raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
 
         # Create company
+        logger.info(f"Create new Hubspot company: email: {client_email}, phone: {client_phone_number},"
+                    f"{ads_kwargs}, {cross_object}")
         company = self.client.crm.companies.basic_api.create(
             simple_public_object_input={
                 "properties": {
@@ -133,6 +137,8 @@ class HubSpotTool:
                     last_name = split_names[1]
 
             # Create contact
+            logger.info(f"Create new Hubspot contact: email: {client_email}, phone: {client_phone_number},"
+                        f"{ads_kwargs}, {cross_object}")
             contact = self.client.crm.contacts.basic_api.create(
                 simple_public_object_input={
                     "properties": {

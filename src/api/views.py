@@ -654,6 +654,7 @@ class LandingPageB2BView(View):
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
+        logger.info(f"Hubspot DEBUG: {json_data}")  # This line is used for debugging in the PROD invironment
         contact_email = json_data.get("email")
         name = json_data.get("name", None)
         firstname = json_data.get("firstname")
@@ -729,6 +730,8 @@ class LandingPageB2BView(View):
 
         if not contact_id:
             # In case the contact does not exist
+            logger.info(f"Hubspot lead with informations: email: {contact_email}, phone: {phone_number},"
+                        f"{ads_kwargs}, {cross_object}")
             try:
                 company_obj = hubspot.create_new_company_and_contact(
                     company_name=organization_name,
