@@ -167,26 +167,15 @@ var callback_create_stripe_order = function (data, membership) {
     sub_stripe_payment.orderId = data
 };
 
-function getProducts(membership, price) {
-    var url_products = `${base_payment_url}/payments/products?type=` + type_product + '&codes=' + DISCOUNT_CODE;
+function getProducts(membership) {
     var _membership = membership;
-    var _price = prices.discount_prices[_membership];
-
-    return $.get(
-        url_products,
-        function (data) {
-            var product = getMembershipByPackage(_membership, data);
-            if (product && product.price == _price) {
-                sub_stripe_payment.productId = product.id
-            } else {
-                console.log(membership, product.price, _price);
-                // can not found product
-                showUpgradeErrorModal();
-            }
-        }
-    ).fail(function () {
+    if (prices.subscription && _membership in prices.subscription) {
+        sub_stripe_payment.productId = prices.subscription[_membership];
+    } else {
+        // if package not exist in subscription then show error
+        console.log(prices.subscription , _membership)
         showUpgradeErrorModal();
-    });
+    }
 }
 
 // function convertMembershipToPackage(membership) {
@@ -209,19 +198,19 @@ function getProducts(membership, price) {
 //     }
 // }
 
-function getMembershipByPackage(membership, products) {
-    var productSelected = {};
-    if (membership.indexOf('_credit') > 0) {
-        var package_name = membership.replace('_credit', '')
-        products.forEach(product => {
-            if (product.package.indexOf(package_name) >= 0 && product.package.indexOf('trial') < 0) {
-                productSelected = product;
-                return productSelected;
-            }
-        });
-    }
-    return productSelected;
-}
+// function getMembershipByPackage(membership, products) {
+//     var productSelected = {};
+//     if (membership.indexOf('_credit') > 0) {
+//         var package_name = membership.replace('_credit', '')
+//         products.forEach(product => {
+//             if (product.package.indexOf(package_name) >= 0 && product.package.indexOf('trial') < 0) {
+//                 productSelected = product;
+//                 return productSelected;
+//             }
+//         });
+//     }
+//     return productSelected;
+// }
 
 function getPayments() {
     var url_payment = `${base_payment_url}/account/payment-methods`;
@@ -270,9 +259,9 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
 async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     loadingL();
     try {
-        await getProducts(_package, _price);
         await getPayments();
         await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        getProducts(_package);
     } catch (error) {
         console.log(error);
     }

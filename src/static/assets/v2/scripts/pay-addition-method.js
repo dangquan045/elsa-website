@@ -19,7 +19,9 @@ function selectPackage(package) {
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
-        $('#stripe-form button').text(confirm_text);
+        if (typeof confirm_text != "undefined") {
+            $('#stripe-form button').text(confirm_text);
+        }
         membership = 'lifetime_membership';
 
         $("#only-stripe-payment-method-label").hide();
@@ -44,12 +46,13 @@ function selectPackage(package) {
             date = new Date(year, month + 3, day);
         } else if (package === 'one_month') {
             date = new Date(year, month + 1, day);
-        }
-        else if (package === 'one_day') {
+        } else if (package === 'one_day') {
             date = new Date(year, month + 1, day);
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
-        $('#stripe-form button').text(subscribe_text);
+        if (typeof subscribe_text != "undefined") {
+            $('#stripe-form button').text(subscribe_text);
+        }
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;
