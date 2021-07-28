@@ -30,18 +30,18 @@ def _inject_payment_prices(discount_code, products):
         if len(product_dict) > 0:
             for product in product_dict:
                 if product['type'] == 'subscription':
-                    # add new {'subscription': [], 'trial_period_days': []}
+                    # add new {'subscription': {}, 'trial_period_days': {}}
                     if 'subscription' not in products:
-                        products['subscription'] = []
-                        products['trial_period_days'] = []
+                        products['subscription'] = {}
+                        products['trial_period_days'] = {}
                     # rewrite price
                     package_name = product['interval'] + '_credit'
                     if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
                         products['base_prices'][package_name] = product['base_price']
                         products['discount_percent'][package_name] = product['discount_percent']
                         products['discount_prices'][package_name] = product['price']
-                        products['subscription'].append({package_name: product['id']})
-                        products['trial_period_days'].append({package_name: product['trial_period_days']})
+                        products['subscription'].update({package_name: product['id']})
+                        products['trial_period_days'].update({package_name: product['trial_period_days']})
                 elif product['type'] == 'onetime' and product['interval'] == 'lifetime':
                     # rewrite price
                     package_name = 'lifetime_membership'
