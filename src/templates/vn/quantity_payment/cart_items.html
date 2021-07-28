@@ -126,6 +126,7 @@
         'one_month_credit': '{{ member_quantity.one_month_credit }}' ? parseInt('{{ member_quantity.one_month_credit }}') : (
             order && 'one_month_credit' in order ? parseInt(order['one_month_credit']) : 0
         ),
+        'oxford_elementary': 0,
     }
     // var price_membership = prices.discount_prices;
     function calculateTotalMoney(discount_money) {

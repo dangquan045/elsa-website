@@ -2,11 +2,11 @@ from django.core.management.base import BaseCommand, CommandError
 
 
 class Command(BaseCommand):
-    help = 'Closes the specified poll for voting'
+    help = 'Description: this is dummy job'
 
     def add_arguments(self, parser):
         pass
 
     def handle(self, *args, **options):
-        # write code here
+        # write code here to do job, print, debug
         pass

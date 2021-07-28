@@ -19,7 +19,7 @@ from django.views import View
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
 from discount.models import DiscountCode
-from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION, OXFORD_BOOKS
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.utils import email, fpt
 from elsawebsite.utils import s3
 from elsawebsite.utils.province import get_vn_provinces
@@ -29,6 +29,7 @@ from zohoelsa.models import Leads, LeadsFake
 from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
+from .utils.voucher_util import OXFORD_BOOKS
 from .utils.affiliate_tracking import Affiliate
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
