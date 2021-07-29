@@ -11,7 +11,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i class="elsa-icon icon-close"></i>
                 </button>
-                <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
+                <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto" style="display: none;">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Create a free account' %}</h4>
                     <p class="decs" style="margin-top: 2px;">
@@ -70,8 +70,7 @@
                     <!-- email signup -->
                 </div>
                 <!-- login container start -->
-                <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto"
-                    style="display: none;">
+                <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <h4 class="font-weight-semibold title" >{% trans 'Login to your account' %}</h4>
                     <p class="decs" style="margin-top: 2px;">{% blocktrans %}Don't have an account?

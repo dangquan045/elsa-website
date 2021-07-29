@@ -10,6 +10,8 @@ from elsawebsite.baseviews import BaseView
 from elsawebsite.utils import ELSA_INFO, set_vi_language, set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 from elsawebsite.utils.province import get_vn_provinces
+from elsawebsite.utils.payment_portal import get_payment_product
+from elsawebsite.utils import s3
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +20,46 @@ NON_COD_PAYMENT = '/payment-noncod'
 # NO_ONLINE_PAYMENT = '/new-payment-no-online'
 NO_TRACKING_PAYMENT = '/new-payment-discount'
 DEFAULT_PREFIX = 'TELVI'
+
+
+def _format_number(num):
+    if num % 1 == 0:
+        return int(num)
+    else:
+        return num
+
+
+def _inject_payment_prices(discount_code, products):
+    json_data = get_payment_product(discount_code)
+    print(f'json_payment_products {json_data}')
+    if json_data['status_code'] == 200:
+        product_dict = json.loads(json_data['content'])
+        if len(product_dict) > 0:
+            for product in product_dict:
+                if product['type'] == 'subscription':
+                    # add new {'subscription': {}, 'trial_period_days': {}}
+                    if 'subscription' not in products:
+                        products['subscription'] = {}
+                        products['trial_period_days'] = {}
+                    # rewrite price
+                    package_name = product['interval'] + '_credit'
+                    if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
+                        products['base_prices'][package_name] = _format_number(product['base_price'])
+                        products['discount_percent'][package_name] = product['discount_percent']
+                        products['discount_prices'][package_name] = _format_number(product['price'])
+                        products['subscription'].update({package_name: product['id']})
+                        products['trial_period_days'].update({package_name: product['trial_period_days']})
+                elif product['type'] == 'onetime' and product['interval'] == 'lifetime':
+                    # rewrite price
+                    package_name = 'lifetime_membership'
+                    if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
+                        products['base_prices'][package_name] = _format_number(product['base_price'])
+                        products['discount_percent'][package_name] = product['discount_percent']
+                        products['discount_prices'][package_name] = _format_number(product['price'])
+            # convert usd
+            products = s3.update_usd_to_product_data(products)
+    print(f'inject_payment_prices {discount_code} {products}')
+    return products
 
 
 class BaseLandingView(BaseView):
@@ -73,12 +115,13 @@ class BaseLandingView(BaseView):
     def get_prices(self, request):
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         discount_code = self.get_discount_code(request)
-        print(discount_code)
-        discoun_first = DiscountFirst(discount_code, currency)
-        return discoun_first.plan
+        print(f'get_prices {discount_code}')
+        discount_first = DiscountFirst(discount_code, currency)
+        print(discount_first.plan)
+        return _inject_payment_prices(discount_code, discount_first.plan)
 
     def get_lead_source(self, request):
-        return request.GET.get('lead_source', self.lead_source) #if settings.ENVIRON == 'PROD' else 'DEV-TEST'
+        return request.GET.get('lead_source', self.lead_source)  # if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
     def _get_template(self, request):
         return self.get_template
@@ -89,25 +132,25 @@ class BaseLandingView(BaseView):
         lead_source = self.get_lead_source(request)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         memberships = self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
-        print (self._get_template(request))
+        print(self._get_template(request))
         return render(request, self._get_template(request), {**self.get_basic_param(request),
-                                                   **self.get_extra_param(request),
-                                                    # -----------------------------
-                                                    'environ': settings.ENVIRON,
-                                                    'discount_code': discount_code,
-                                                    'lead_source': lead_source,
-                                                    'currency': currency,
-                                                    'memberships': memberships,
-                                                    'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
-                                                    'payment_url': self.payment_url,
-                                                    'elsa_info': ELSA_INFO,
-                                                    **self.extra_param,
-                                                    'prices': self.get_prices(request),
-                                                    'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-                                                    'display_discount': self.display_discount(prefix=discount_code,
-                                                                                             currency=currency,
-                                                                                             lead_source=lead_source),
-                                                    })
+                                                             **self.get_extra_param(request),
+                                                             # -----------------------------
+                                                             'environ': settings.ENVIRON,
+                                                             'discount_code': discount_code,
+                                                             'lead_source': lead_source,
+                                                             'currency': currency,
+                                                             'memberships': memberships,
+                                                             'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
+                                                             'payment_url': self.payment_url,
+                                                             'elsa_info': ELSA_INFO,
+                                                             **self.extra_param,
+                                                             'prices': self.get_prices(request),
+                                                             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                                                             'display_discount': self.display_discount(prefix=discount_code,
+                                                                                                       currency=currency,
+                                                                                                       lead_source=lead_source),
+                                                             })
 
 
 class QuantityPayment(BaseLandingView):
@@ -134,12 +177,12 @@ class QuantityPayment(BaseLandingView):
             member_quantity = order
         is_extra_member = request.GET.get('is_extra_member', 0)
         member_quantity_json = json.loads(member_quantity)
-        return {'member_quantity': member_quantity_json, 
+        return {'member_quantity': member_quantity_json,
                 'check_discount_url': '/payment/check-discount-multi',
                 'is_extra_member': is_extra_member,
                 'vn_provinces': get_vn_provinces(),
                 'multiple': self.multiple,
-            }
+                }
 
 
 class QuantityPaymentAllPackages(QuantityPayment):

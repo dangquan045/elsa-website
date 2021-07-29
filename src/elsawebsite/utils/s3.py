@@ -7,6 +7,7 @@ import json
 import logging
 from django.conf import settings
 from elsawebsite.utils.redis import mem_cache
+
 logger = logging.getLogger(__name__)
 price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
 with open(settings.PRICE_FILE, 'r') as _data:
@@ -15,10 +16,9 @@ with open(settings.PRICE_FILE, 'r') as _data:
     except:
         raise
 
-
 s3 = boto3.client(
     "s3", region_name="us-west-2",
-     aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+    aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
     aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
 )
 
@@ -147,6 +147,27 @@ def update_usd_to_price_data(obj):
             })
 
 
+def update_usd_to_product_data(obj):
+    converter = Converter()
+    _currency = obj['currency']
+    usd = {}
+    base_usd = {}
+    _discount_prices = obj['discount_prices']
+    _base_prices = obj['base_prices']
+    for key in _discount_prices:
+        usd[key] = converter.convert_to_usd(_discount_prices[key], _currency)
+        base_usd[key] = converter.convert_to_usd(_base_prices[key], _currency)
+    obj.update({
+        'usd': usd,
+        'base_usd': base_usd,
+    })
+    if _currency not in settings.PAYPAL_SUPPORT_CURRENCIES:
+        obj.update({
+            'usd_require': 'yes'
+        })
+    return obj
+
+
 def update_price_data():
     global price_cache_last_time
     global price_data
@@ -183,6 +204,5 @@ try:
 except:  # avoid error in ci
     raise
 
-
-if __name__=="__main__":
+if __name__ == "__main__":
     print(get_file('ratio.json', 'elsa-config', 'catalog/ratio.json'))

@@ -222,11 +222,11 @@ $("document").ready(function () {
             password: {
                 required: true,
                 minlength: 6,
-                special_password: true,
-                notContainEmailPart: {
-                    target: "#signup_email",
-                    length: 5
-                },
+                // special_password: true,
+                // notContainEmailPart: {
+                //     target: "#signup_email",
+                //     length: 5
+                // },
                 normalizer: function (value) {
                     return $.trim(value);
                 }
@@ -246,8 +246,8 @@ $("document").ready(function () {
             password: {
                 required: required_validate_msg,
                 minlength: min_length_validate_msg,
-                special_password: special_password_validate_msg,
-                notContainEmailPart: notContainEmailPart_validate_msg
+                // special_password: special_password_validate_msg,
+                // notContainEmailPart: notContainEmailPart_validate_msg
             },
             email: {
                 required: required_validate_msg,
