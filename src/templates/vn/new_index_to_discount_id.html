@@ -1238,6 +1238,7 @@
 			payment_seac.information.email = $('#email_infor').val()
 			payment_seac.information.phone = $('#phone_infor').val()
 		}
+		var submited_emails = []
 		$('#btn-continute').on('click', function() {
 			payment_seac.information.membership = seac_membership
 			var msg_error = ''
@@ -1269,8 +1270,10 @@
 			
 			// TODO: prevent re-submit
 			if ($('#crm_id').val()) {
-				$("#js-elsa-information").modal("hide")
-				return xendit(seac_membership);
+				if (submited_emails.indexOf(payment_seac.information.email) > -1) {
+					$("#js-elsa-information").modal("hide")
+					return xendit(seac_membership);
+				}
 			}
 			if (localStorage.getItem("elsa-phone") && localStorage.getItem("elsa-phone")==payment_seac.information.phone) {
 				$("#js-elsa-information").modal("hide")
@@ -1289,6 +1292,7 @@
 						stopLoadingL();
 						$("#js-elsa-information").modal("hide")
 						$('#crm_id').val(result.record_id);
+						submited_emails.push(payment_seac.information.email);
 						xendit(seac_membership);
 					}else{
 						stopLoadingL();
