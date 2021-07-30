@@ -81,22 +81,40 @@
 				align-items: flex-end;
 				justify-content: center
 			}
+
+			#banner-br {
+				background: url(https://elsaspeak.com/wp-content/themes/elsatheme/images/br/ELSAHands_LP.png) no-repeat;
+				background-size: contain;
+				height: auto;
+				background-position: right;
+			}
 		}
 		.logo {
-			max-width: 42%;
+			//max-width: 42%;
+			max-width:240px;
 			/* margin-top: 10%; */
 			margin-top: 20px;
 			margin-right: 5%;
 		}
 		#dangki{
-			padding-top: 0px !important;
+			 padding-top: 300px !important;
 		}
 		#banner {
 			margin-bottom: 310px; 
 			/* in myscript.js (lin 50) it scroll 310px */
 		}
+
+	
 	</style>
 	<link rel="stylesheet" href="{% static "assets/v2/styles/new_index_to_discount.css" %}">
+	<style>
+	.buttonred{
+		display: inline-flex;
+		align-items: center;
+		height: 50px;
+		justify-content: center;
+	}
+	</style>
 </head>
 <body>
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
