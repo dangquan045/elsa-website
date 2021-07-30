@@ -91,8 +91,10 @@ class SmsService(BasePaymentViewVN):
 
     @staticmethod
     def equal(phone_sms, phone_db):
-        tmp = phone_sms[-9:]
-        if tmp != phone_db[-len(tmp):]:
+        _phone_sms = re.sub('[()\- ]', '', phone_sms)
+        _phone_db = re.sub('[()\- ]', '', phone_db)
+        tmp = _phone_sms[-9:]
+        if tmp != _phone_db[-len(tmp):]:
             return False
         return True
 

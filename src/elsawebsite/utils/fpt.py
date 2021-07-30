@@ -204,7 +204,7 @@ class FPT:
             response = cal_fpt_sms_api(fpt_api_url, body)
             return response
         except Exception as e:
-            logging.exception(e)
+            logging.exception('send_sms')
 
 
 if __name__ == "__main__":
