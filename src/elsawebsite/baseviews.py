@@ -1017,8 +1017,9 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
                 remaining_amt = max(0, remaining_amt - usd_amount_order)
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
+            _discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vn_amount_order), name)
             voucher_list.update(BasePaymentView.gen_voucher_list(name, memberships[name],
-                                                                 discount_percent, discount_code,
+                                                                 _discount_percent, discount_code,
                                                                  usd_amount_order, method=method,
                                                                  price_reducing_code=price_reducing_code,
                                                                  code=code))
