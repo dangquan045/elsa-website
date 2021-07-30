@@ -224,8 +224,11 @@ class FPTGetCode(ZohoCODStageChange):
         if voucher and phone and self.equal(phone_param, phone):
             return HttpResponse(json.dumps(
                 {'voucher': voucher}), content_type='application/json', status=200)
-        subprefix = 'LI'
-        if membership_param == 'one_year_credit':
+        subprefix = ''
+        if membership_param == 'lifetime_membership':
+            subprefix = 'LI'
+
+        elif membership_param == 'one_year_credit':
             subprefix = '1Y'
 
         elif membership_param == 'six_months_credit':
@@ -242,7 +245,8 @@ class FPTGetCode(ZohoCODStageChange):
 
         prefix = 'TELVI01%s' % subprefix
         quantity = 1
-        discount_percent = discount[membership_param]
+        # discount_percent = discount[membership_param]
+        discount_percent = 0
         discount_code = prefix
         data = zoho.get_amount_from_deal(deal_id)
         # TODO: call zoho api can fail -> retry 3 times?
@@ -325,7 +329,7 @@ class FPTGetCode(ZohoCODStageChange):
                                                  'lead_id': lead_id,
                                                  })
         except Exception as e:
-            logger.exception(e)
+            logger.exception('deal_cod_close_won')
 
 
 class WebhookZoho(FPTGetCode):
