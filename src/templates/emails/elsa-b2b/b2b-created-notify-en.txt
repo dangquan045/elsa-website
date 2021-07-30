@@ -17,6 +17,7 @@ Promotion package: {{ promotion_package }}
 Job function: {{ job_function }}
 Let us know how we can help you (if any): {{ note }}
 
-Copy this {{ company_hubspot_url }} url and paste to URL bar on browser to open in Hubspot
+Copy this {{ contact_hubspot_url }} url and paste to URL bar on browser to open in Contact Hubspot
+Copy this {{ company_hubspot_url }} url and paste to URL bar on browser to open in Company Hubspot
 
 Happy closing!

@@ -22,6 +22,13 @@ NO_TRACKING_PAYMENT = '/new-payment-discount'
 DEFAULT_PREFIX = 'TELVI'
 
 
+def _format_number(num):
+    if num % 1 == 0:
+        return int(num)
+    else:
+        return num
+
+
 def _inject_payment_prices(discount_code, products):
     json_data = get_payment_product(discount_code)
     print(f'json_payment_products {json_data}')
@@ -37,18 +44,18 @@ def _inject_payment_prices(discount_code, products):
                     # rewrite price
                     package_name = product['interval'] + '_credit'
                     if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
-                        products['base_prices'][package_name] = product['base_price']
+                        products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
-                        products['discount_prices'][package_name] = product['price']
+                        products['discount_prices'][package_name] = _format_number(product['price'])
                         products['subscription'].update({package_name: product['id']})
                         products['trial_period_days'].update({package_name: product['trial_period_days']})
                 elif product['type'] == 'onetime' and product['interval'] == 'lifetime':
                     # rewrite price
                     package_name = 'lifetime_membership'
                     if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
-                        products['base_prices'][package_name] = product['base_price']
+                        products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
-                        products['discount_prices'][package_name] = product['price']
+                        products['discount_prices'][package_name] = _format_number(product['price'])
             # convert usd
             products = s3.update_usd_to_product_data(products)
     print(f'inject_payment_prices {discount_code} {products}')
@@ -152,7 +159,9 @@ class QuantityPayment(BaseLandingView):
     lang = 'vi'
     multiple = True
     memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit",
-                   "one_month_credit"]
+                   "one_month_credit",
+                   # "oxford_elementary",
+                   ]
 
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')

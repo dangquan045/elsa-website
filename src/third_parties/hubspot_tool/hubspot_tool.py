@@ -1,4 +1,5 @@
 import hubspot
+import logging
 from hubspot.crm.companies import (
     PublicObjectSearchRequest,
     Filter,
@@ -21,10 +22,10 @@ from .exceptions import (
     DuplicateDataError,
 )
 from .settings import HUBSPOT_API_KEY
+logger = logging.getLogger(__name__)
 
 
 class HubSpotTool:
-
     client: hubspot.Client
 
     def __init__(self):
@@ -64,15 +65,44 @@ class HubSpotTool:
         )
         return contact_page.results
 
+    def search_by_contact_phone(self, phone_number: str) -> list:
+        if not phone_number:
+            raise ValueError("phone number cannot be None")
+        filter_phone = Filter(property_name="phone", operator="EQ", value=phone_number, )
+        filter_group = FilterGroup(filters=[filter_phone])
+        search_request = PublicObjectSearchRequest(
+            filter_groups=[filter_group],
+            sorts=[{"propertyName": "createdate", "direction": "DESCENDING", }]
+        )
+
+        contact_page = self.client.crm.contacts.search_api.do_search(
+            public_object_search_request=search_request
+        )
+        return contact_page.results
+
+    def get_contact_id(self, email: str, phone_number: str):
+        contact_obj = self.search_by_contact_email(email=email)
+        if contact_obj:
+            contact_id = contact_obj[0].to_dict().get("id")
+            return contact_id
+        else:
+            contact_obj = self.search_by_contact_phone(phone_number=phone_number)
+            if contact_obj:
+                contact_id = contact_obj[0].to_dict().get("id")
+                return contact_id
+            else:
+                return None
+
     def create_new_company_and_contact(
-        self, company_name: str, client_email: str,
-        client_full_name: str,
-        client_phone_number: str,
-        job_title: str,
-        message: str,
-        ads_kwargs: dict,
-        contact_kwargs: dict,
-        cross_object: dict,
+            self, company_name: str, client_email: str,
+            client_full_name: str,
+            client_phone_number: str,
+            job_title: str,
+            message: str,
+            ads_kwargs: dict,
+            company_kwargs: dict,
+            contact_kwargs: dict,
+            cross_object: dict,
     ):
         if not company_name or not client_email:
             raise ValueError("company_name and client_email cannot be None")
@@ -82,12 +112,14 @@ class HubSpotTool:
         #     raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
 
         # Create company
+        logger.info(f"Create new Hubspot company: email: {client_email}, phone: {client_phone_number},"
+                    f"{ads_kwargs}, {cross_object}")
         company = self.client.crm.companies.basic_api.create(
             simple_public_object_input={
-                "properties" : {
+                "properties": {
                     "name": company_name,
                     "lifecyclestage": "marketingqualifiedlead",
-                    # "lead_source": "Website / Landing page",
+                    **company_kwargs,
                     **ads_kwargs,
                     **cross_object,
                 }
@@ -105,6 +137,8 @@ class HubSpotTool:
                     last_name = split_names[1]
 
             # Create contact
+            logger.info(f"Create new Hubspot contact: email: {client_email}, phone: {client_phone_number},"
+                        f"{ads_kwargs}, {cross_object}")
             contact = self.client.crm.contacts.basic_api.create(
                 simple_public_object_input={
                     "properties": {
@@ -115,6 +149,7 @@ class HubSpotTool:
                         "jobtitle": job_title,
                         "message": message,
                         **contact_kwargs,
+                        **ads_kwargs,
                         **cross_object,
                     }
                 }
