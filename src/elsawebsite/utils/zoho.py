@@ -772,15 +772,16 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
             }
         ]
     }
-    if method == 'cod':
-        # Deal COD only closed manually
-        data = {
-            "data": [
-                {
-                    "Code": str(code)
-                }
-            ]
-        }
+    # 2021 July 30: CRM manual close flow will be removed -> can close automatically
+    # if method == 'cod':
+    #     # Deal COD only closed manually since
+    #     data = {
+    #         "data": [
+    #             {
+    #                 "Code": str(code)
+    #             }
+    #         ]
+    #     }
 
     try:
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")

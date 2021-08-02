@@ -91,8 +91,10 @@ class SmsService(BasePaymentViewVN):
 
     @staticmethod
     def equal(phone_sms, phone_db):
-        tmp = phone_sms[-9:]
-        if tmp != phone_db[-len(tmp):]:
+        _phone_sms = re.sub('[()\- ]', '', phone_sms)
+        _phone_db = re.sub('[()\- ]', '', phone_db)
+        tmp = _phone_sms[-9:]
+        if tmp != _phone_db[-len(tmp):]:
             return False
         return True
 
@@ -224,8 +226,11 @@ class FPTGetCode(ZohoCODStageChange):
         if voucher and phone and self.equal(phone_param, phone):
             return HttpResponse(json.dumps(
                 {'voucher': voucher}), content_type='application/json', status=200)
-        subprefix = 'LI'
-        if membership_param == 'one_year_credit':
+        subprefix = ''
+        if membership_param == 'lifetime_membership':
+            subprefix = 'LI'
+
+        elif membership_param == 'one_year_credit':
             subprefix = '1Y'
 
         elif membership_param == 'six_months_credit':
@@ -242,7 +247,8 @@ class FPTGetCode(ZohoCODStageChange):
 
         prefix = 'TELVI01%s' % subprefix
         quantity = 1
-        discount_percent = discount[membership_param]
+        # discount_percent = discount[membership_param]
+        discount_percent = 0
         discount_code = prefix
         data = zoho.get_amount_from_deal(deal_id)
         # TODO: call zoho api can fail -> retry 3 times?
@@ -252,10 +258,10 @@ class FPTGetCode(ZohoCODStageChange):
             logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponse(json.dumps(
                 {'msg': 'deal error'}), content_type='application/json', status=400)
-        if not self.equal(phone, phone_param):
-            logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
-            return HttpResponse(json.dumps(
-                {'msg': 'incorrect phone'}), content_type='application/json', status=400)
+        # if not self.equal(phone, phone_param):
+        #     logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
+        #     return HttpResponse(json.dumps(
+        #         {'msg': 'incorrect phone'}), content_type='application/json', status=400)
         if code and code != 'None':
             self.save_voucher(deal_id, code, phone_param)
             return HttpResponse(json.dumps(
@@ -271,10 +277,10 @@ class FPTGetCode(ZohoCODStageChange):
         #     logger.warning(f"{phone_param} membership from sms: {membership_param} != membership on CRM: {membership}")
         #     return HttpResponse(json.dumps(
         #         {'msg': 'membership error'}), content_type='application/json', status=400)
-        if not self.equal(phone, phone_param):
-            logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
-            return HttpResponse(json.dumps(
-                {'msg': 'incorrect phone'}), content_type='application/json', status=400)
+        # if not self.equal(phone, phone_param):
+        #     logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
+        #     return HttpResponse(json.dumps(
+        #         {'msg': 'incorrect phone'}), content_type='application/json', status=400)
         amt = self.convert_to_usd(amt, 'vnd')
         memberships = self.break_memberships(membership)
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='cod')
@@ -325,7 +331,7 @@ class FPTGetCode(ZohoCODStageChange):
                                                  'lead_id': lead_id,
                                                  })
         except Exception as e:
-            logger.exception(e)
+            logger.exception('deal_cod_close_won')
 
 
 class WebhookZoho(FPTGetCode):
