@@ -8,7 +8,7 @@ import math
 import urllib
 import uuid
 from urllib import parse
-
+from dateutil.relativedelta import relativedelta
 import requests
 import xmltodict
 from django.conf import settings
@@ -1282,6 +1282,8 @@ class StripeSubNotify(XenditNotify):
         amount = data.get('amount')
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
+        next_bill = data.get('next_bill')
+        start = data.get('start')
         order_no = self.get_order_no(payment_request_id, payment_info)
         payment_info = self._tweak.get_user_info(order_no)
         if len(payment_info) > 1:
@@ -1289,13 +1291,44 @@ class StripeSubNotify(XenditNotify):
             customer_email = c_email
             customer_name = name
             if event == 'TrialStarted':
-                subject = 'Your Free Trial to Elsa Pro'
+                subject = 'Your Free Trial to Elsa Pro starts now!'
                 template = 'sub-stripe-trial'
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject)
+                membership_name = ''
+                alternative_start_date = datetime.datetime.utcnow()
+                alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
+                if membership == 'one_year_membership':
+                    membership_name = 'annual'
+                elif membership == 'two_years_membership':
+                    membership_name = '2-year'
+                elif membership == 'six_months_credit':
+                    membership_name = '6-month'
+                elif membership == 'three_months_credit':
+                    membership_name = '3-month'
+                elif membership == 'one_month_credit':
+                    membership_name = '1-month'
+                else:
+                    membership_name = '1-day'
+
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'membership_name':membership_name,'start_trial_date':alternative_start_date.strftime("%B %d, %Y"),'end_trial_date':alternative_next_billing_date.strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
-                subject = 'Purchase Confirmation'
+                subject = 'ELSA Pro Purchase Confirmation'
                 template = 'sub-stripe-new'
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject)
+                alternative_start_date = datetime.datetime.utcnow()
+                alternative_next_billing_date = datetime.datetime.utcnow()
+                if membership == 'one_year_membership':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
+                elif membership == 'two_years_membership':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
+                elif membership == 'six_months_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
+                elif membership == 'three_months_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
+                elif membership == 'one_month_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
+                else:
+                    alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
+            
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'next_bill_date':alternative_next_billing_date.strftime("%B %d, %Y"),'start_date':alternative_start_date.strftime("%B %d, %Y")})
             
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':

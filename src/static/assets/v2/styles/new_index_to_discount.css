@@ -869,3 +869,45 @@
     }
 }
   
+#elsa-paypal-option-btn{
+    height:56px;
+}
+
+#elsa-paypal-option-btn .card{ 
+    height:56px;
+}
+
+#elsa-paypal{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card{
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    -moz-background-clip: border-box;
+    background-clip: border-box;
+    border: 1px solid #d1d8e0;
+    -webkit-border-radius: .25rem;
+    -moz-border-radius: .25rem;
+    border-radius: .25rem;
+}
+
+#elsa-stripe:hover{
+    text-decoration: none !important;
+}

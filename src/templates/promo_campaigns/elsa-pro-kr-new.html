@@ -442,6 +442,7 @@
     </div>
 </section>
 
+{% if country == 'VN' %}
 <section class="elsa-section section-guide">
     <div class="container">
         <div class="row">
@@ -455,7 +456,6 @@
                     <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
                         {% trans "Activate Elsa code" %}
                     </h2>
-
                     <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
                         {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
@@ -475,7 +475,6 @@
                                 {% blocktrans %}Please remember to check your MAILBOX/ SPAM regularly.{% endblocktrans %}
                             </p>
                         {% endif %}
-
                     </div>
                     <a href="javascript:;"
                        {%if country == 'VN'%}onclick="payment.step1()" {% else %} onclick="selectPackage('life_time')"{%endif%}  data-toggle="modal"
@@ -486,8 +485,7 @@
         </div>
     </div>
 </section>
-
-{#<section class="elsa-section section-member text-center"></section>#}
+{% endif %}
 
 <section class="elsa-section section-mobile-app">
     <div class="container">

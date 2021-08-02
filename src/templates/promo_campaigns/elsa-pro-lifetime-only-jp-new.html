@@ -452,8 +452,8 @@
                 <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												ELSA Speak(エルサスピーク)は、こんな人のために開発されました
-										</h2>
+                                ELSA Speak(エルサスピーク)は、こんな人のために開発されました
+                        </h2>
 
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
                             <ul>
@@ -472,7 +472,6 @@
         </div>
     </section>
 
-
     <section class="elsa-section section-guide" style="background:#EDF7F1;">
         <div class="container" style="margin-bottom: 70px;">
             <div class="row">
@@ -484,11 +483,13 @@
                 <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												発音は何度も何度も正しい音が出るまで、繰り返すことが大事。だからAIの発音コーチがいい
-										</h2>
-
+                            発音は何度も何度も正しい音が出るまで、繰り返すことが大事。だからAIの発音コーチがいい
+                        </h2>
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-<p>日本人にとって、英語の発音が難しい理由の一つしては、日本語に存在しない音が英語には多数あるということです。</p><p>つまり、今まで発生したことがない音をつくりだすための、口のと下の動きとポジションをやったことがないため、その音を出すための真似を聞いてすぐできないのです。</p><p>簡単な例の一つを挙げると、英語のRの発音と、日本語のラ行の発音は、別ものです。日本語の「らりるれろ」は、英語のLとRの発音の間ぐらいの舌の位置でつくられます。よって、Restaurantを発音をしてと言われても、日本語の「れ」で発音してしまい誤った発音になります。これは、英語のRの音を出すために、舌の位置がどこにあるべきかを、覚え込ませる必要があります。</p><p>人間の英会話講師やプライベートレッスンの場合、何度も正しい音が出るまで聞いてくれてフィードバックをしてくれる先生はいません。自身も遠慮をして、途中であきらめるケースがほとんどです。</p><p>ELSAはAIを搭載した発音コーチアプリです。あなたが正しい発音が出来るまで何度でも聞いてくれ、そして何度でも改善の道を示してくれます。</p>
+                            <p>日本人にとって、英語の発音が難しい理由の一つしては、日本語に存在しない音が英語には多数あるということです。</p>
+                            <p>つまり、今まで発生したことがない音をつくりだすための、口のと下の動きとポジションをやったことがないため、その音を出すための真似を聞いてすぐできないのです。</p>
+                            <p>簡単な例の一つを挙げると、英語のRの発音と、日本語のラ行の発音は、別ものです。日本語の「らりるれろ」は、英語のLとRの発音の間ぐらいの舌の位置でつくられます。よって、Restaurantを発音をしてと言われても、日本語の「れ」で発音してしまい誤った発音になります。これは、英語のRの音を出すために、舌の位置がどこにあるべきかを、覚え込ませる必要があります。</p><p>人間の英会話講師やプライベートレッスンの場合、何度も正しい音が出るまで聞いてくれてフィードバックをしてくれる先生はいません。自身も遠慮をして、途中であきらめるケースがほとんどです。</p>
+                            <p>ELSAはAIを搭載した発音コーチアプリです。あなたが正しい発音が出来るまで何度でも聞いてくれ、そして何度でも改善の道を示してくれます。</p>
                         </div>
                     </div>
                 </div>
@@ -496,9 +497,7 @@
         </div>
     </section>
 
-
-
-
+    {% if country == 'VN' %}
     <section class="elsa-section section-guide">
         <div class="container" style="margin-bottom: 70px;">
                     <div class="row">
@@ -510,9 +509,8 @@
                 <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												ELSA PROにアップグレードしよう
-										</h2>
-
+                                ELSA PROにアップグレードしよう
+                        </h2>
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
                             <p>
                                 支払い完了を確認してから 24時間以内に、ELSA チームから”アクティベーションコード”をお送りいたします (週末・休日は翌営業日になります)。
@@ -534,7 +532,7 @@
             </div>
         </div>
     </section>
-
+    {% endif %}
 
     <section class="elsa-section section-mobile-app">
         <div class="container">
@@ -631,31 +629,7 @@
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-    <script>
-        {% if environ != 'PROD' %}
-            var base_payment_url = "https://payment-stag.elsanow.co";
-        {% else %}
-            var base_payment_url = "https://payment.elsanow.co";
-        {% endif %}
-        var confirm_text = "{% trans 'Confirm' %}";
-        var subscribe_text = "{% trans 'Subscribe' %}";
-        var required_validate_msg = "{% trans 'This field is required.' %}";
-        var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
-        var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
-        var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
-        var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
-        var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
-        var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
-        var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
-        var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
-        var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
-    </script>
-    <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
-    <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.8"></script>
-    <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-    <script src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.6"></script>
-    <script src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.11"></script>
+    {% include "promo_campaigns/section/stripe_section.html" %}
     <script>
         $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();

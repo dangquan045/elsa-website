@@ -77,6 +77,14 @@ function selectPackage(package) {
     $('#stripe-form input[name="item_name"]').val(membership);
 }
 
+var showPayErrorAlert = function(message){
+    $('#pay-error').show();
+    $('#pay-error').text(message);
+    setTimeout(function () {
+        $("#pay-error").fadeOut(1500);
+    }, 4000);
+}
+
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
         return;
@@ -95,7 +103,7 @@ var showModal = function () {
 
     var email = getSessionEmail();
     if (email) {
-        $("#email").val(email)
+        $("#js-elsa-upgrade #email").val(email)
         $("#email-form-group").hide()
     } else {
         $("#email-form-group").show()
@@ -126,7 +134,7 @@ var setLoadingStatus = function (loading) {
 
 var getEmailPaymentForm = function () {
     try {
-        var email_payment_form_val = $("#email").val();
+        var email_payment_form_val = $("#js-elsa-upgrade #email").val();
         var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
         return email_payment_form;
     } catch (error) {

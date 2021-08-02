@@ -1152,13 +1152,24 @@
 			</div>
 		</div>
 	</footer>
-	
+	{% include "pieces/loader.html" %}
+	<script>
+		{% autoescape off %}
+		const prices = {{ prices }};
+		const order_description = {{ order_description|default:'{}' }};
+		{% endautoescape %}
+		var DISCOUNT_CODE = "{{discount_code|default:''}}";
+		var LEAD_SOURCE = "{{lead_source|default:''}}";
+		var ENVIRON = "{{environ|default:'PROD'}}";
+		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+	</script>
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
-	{% include "vn/payment/section/modal_xendit_bs.html" %}
+	{% comment %} {% include "vn/payment/section/modal_xendit_bs.html" %} {% endcomment %}
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 	<!-- Modal save information -->
 	<div class="elsa-modal modal fade" id="js-elsa-information" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered" role="document">
@@ -1403,13 +1414,13 @@
 {% endif %}
 
 {% include "promo_campaigns/section/stripe_section.html" %}
-{% if country != 'VN' %}
+
 <script>
 
 $("document").ready(function () {
     $("#cvc").closest('div').removeClass("col-xs-2").addClass("col-xs-3");
 });
 </script>
-{% endif %}
+
 </body>
 </html>
