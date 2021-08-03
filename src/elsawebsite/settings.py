@@ -113,6 +113,7 @@ INSTALLED_APPS = [
     "dhl.apps.DhlConfig",
     "api.apps.ApiConfig",
     "influencers.apps.InfluencersConfig",
+    "growth.apps.GrowthConfig",
     "corsheaders",
     "discount.apps.DiscountConfig",
     "payoo.apps.PayooConfig",

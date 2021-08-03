@@ -1,0 +1,223 @@
+import json
+
+from django.conf import settings
+from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
+from django.db import IntegrityError
+from django.shortcuts import render
+from django.utils.translation import ugettext_lazy
+from django.views import View
+from django.http import HttpResponseNotFound, HttpResponse
+
+from elsawebsite.discount_plan import ORDER_DESCRIPTION
+from elsawebsite.landing_views import BaseLandingView
+from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip
+from .models import PageConfig
+from elsawebsite.utils import ELSA_INFO
+import logging
+from django.utils import timezone
+
+
+def to_date(s):
+    x = timezone.datetime.fromisoformat(s)
+    if settings.USE_TZ:
+        return x.astimezone(timezone.utc)
+    else:
+        return x
+
+
+class GrowthLandingPage(BaseLandingView):
+    lang_by_country = {
+        'VN': 'vi',
+        'JP': 'ja',
+        'IN': 'ih',  # India
+        # 'EN': 'en',  # Global
+        'US': 'en',
+        'ID': 'id',  # Indoneisa
+        'TH': 'th',
+    }
+    template = 'promo_campaigns/growth/growth_1.html'
+
+    def get_language_code(self, request, country):
+        return self.lang_by_country.get(country, request.LANGUAGE_CODE)
+
+    def get(self, request, url_id):
+        print(url_id)
+        try:
+            config = PageConfig.objects.get(
+                url_id=str(url_id)
+            )
+            if not config.active:
+                raise ValueError('Inactive url!')
+            today = timezone.now().date()
+            if today < config.effective.date() or today > config.expire.date():
+                raise ValueError(f'Inactive url! {today}, {config.effective} {config.expire}')
+
+            country = request.GET.get('_country_') or config.info.get('country') or get_country(request)
+            user_language = request.GET.get('_lang_') or config.info.get('lang')
+            print(user_language)
+            try:
+                if user_language:
+                    set_lang(request, lang=user_language)
+                else:
+                    user_language = set_language_on_ip(request)
+            except:
+                logging.exception("set lang")
+            print(user_language)
+            template = config.info.get('template') or self.template
+            context = {
+                'elsa_info': ELSA_INFO,
+                'prices': self.get_prices(request),
+                'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                'environ': settings.ENVIRON,
+                'info': config.info,
+                'country': country,
+                'lang': user_language,
+                'content': config.info.get('content').get(user_language, {})
+            }
+
+            return render(request, template, context)
+
+        except:
+            logging.exception("Failed to retrieve page with id %s" % url_id)
+            return HttpResponseNotFound('<h1>Page not found</h1>')
+
+
+class ConfigEdit(View):
+    _models = PageConfig
+    keys = ['url_id', 'active', 'effective', 'expire', 'info']
+    _template = 'vn/edit_form.html'
+
+    def get(self, request, _id):
+
+        context = {
+            'title': 'Edit landing page',
+            'description': '',
+            'keys': self.keys,
+        }
+        try:
+            rows = self._models.objects.get(id=_id)
+        except:
+            return HttpResponseNotFound('<h1>Page not found</h1>')
+        context['rows'] = rows
+        return render(request, self._template, context)
+
+    def post(self, request, _id):
+        data = request.POST.dict()
+        data['info'] = json.loads(data['info'])
+        data['effective'] = to_date(data['effective'])
+        data['expire'] = to_date(data['expire'])
+        try:
+            self._models.objects.update_or_create(defaults=data, id=_id)
+        except IntegrityError as e:
+            return HttpResponse(json.dumps({'error': str(e)}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'success': _id}), content_type='application/json', status=200)
+
+
+class ConfigAdd(View):
+    _models = PageConfig
+    keys = ['url_id', 'active', 'effective', 'expire', 'info']
+    _template = 'vn/edit_form.html'
+
+    def get(self, request):
+        context = {
+            'title': 'Create landing page',
+            'description': '',
+            'keys': self.keys,
+
+        }
+        return render(request, self._template, context)
+
+    def post(self, request):
+        data = request.POST.dict()
+        data['info'] = json.loads(data['info'])
+        data['effective'] = to_date(data['effective'])
+        data['expire'] = to_date(data['expire'])
+        try:
+            p = self._models.objects.create(**data)
+        except IntegrityError as e:
+            return HttpResponse(json.dumps({'error': str(e)}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'success': p.id}), content_type='application/json', status=200)
+
+
+class ConfigTool(View):
+    _models = PageConfig
+    keys = ['url_id', 'active', 'effective', 'expire', 'created']
+    _template = 'vn/free_voucher.html'
+    edit_url = 'edit/'
+    add_url = 'new/'
+
+    def query(self):
+        return self._models.objects.all()
+
+    def process_paginator(self, rows, page, page_size):
+        paginator = Paginator(rows, page_size)
+
+        try:
+            data = paginator.page(page)
+        except PageNotAnInteger:
+            data = paginator.page(1)
+        except EmptyPage:
+            data = paginator.page(paginator.num_pages)
+
+        return data
+
+    def get_rows(self, request):
+        today = timezone.now().date()
+
+        page = request.GET.get('page', 1)
+        page_size = request.GET.get('page_size', 100)
+
+        rows = self.query().values('id', *self.keys).order_by('created')
+        print(rows)
+        if len(rows) == 0:
+            return []
+
+        data = self.process_paginator(rows, page, page_size)
+
+        return data
+
+    def get(self, request):
+
+        context = {
+            'title': 'Growth landing pages',
+            'description': 'List of landing page configurations',
+            'keys': self.keys,
+            'keys_more': self.keys,
+            'search_term': 'Seach url ...',
+            'date_filter': 'no',
+            'edit_url': self.edit_url,
+            'add_url': self.add_url,
+        }
+        rows = self.get_rows(request)
+        context['rows'] = rows
+        print(context)
+        return render(request, self._template, context)
+
+    def post(self, request):
+        context = {
+            'title': 'Growth landing pages',
+            'description': 'List of landing page configurations',
+            'keys': self.keys,
+            'keys_more': self.keys,
+            'search_term': 'Seach url ...',
+            'date_filter': 'no',
+            'edit_url': self.edit_url,
+            'add_url': self.add_url,
+        }
+        query = request.POST.get('query', '')
+
+        rows = self.query()
+
+        rows = rows.filter(url_id=query)
+        rows = rows.values(*self.keys).order_by('created')
+
+        context['rows'] = self.process_paginator(rows, 1, 100)
+
+        return render(request, self._template, context)
+
+    @staticmethod
+    def get_item(obj, field_name):
+        try:
+            return obj[field_name]
+        except (TypeError, KeyError):
+            return getattr(obj, field_name)
