@@ -86,7 +86,7 @@
                             {% endfor%}
                             {% if edit_url %}
                             <td>
-                                Edit
+                                Action
                             </td>
                             {% endif%}
                         </tr>
@@ -101,6 +101,9 @@
                             {% if edit_url %}
                             <td>
                                 <a class="btn btn-primary" href="{{edit_url}}{{ row|get_item:'id' }}">Edit</a>
+                                {% if dup_url %}
+                                <a class="btn btn-primary" href="{{dup_url}}{{ row|get_item:'id' }}">Duplicate</a>
+                                {% endif%}
                             </td>
                             {% endif%}
                         </tr>

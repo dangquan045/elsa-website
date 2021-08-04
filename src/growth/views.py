@@ -41,7 +41,6 @@ class GrowthLandingPage(BaseLandingView):
         return self.lang_by_country.get(country, request.LANGUAGE_CODE)
 
     def get(self, request, url_id):
-        print(url_id)
         try:
             config = PageConfig.objects.get(
                 url_id=str(url_id)
@@ -54,7 +53,6 @@ class GrowthLandingPage(BaseLandingView):
 
             country = request.GET.get('_country_') or config.info.get('country') or get_country(request)
             user_language = request.GET.get('_lang_') or config.info.get('lang')
-            print(user_language)
             try:
                 if user_language:
                     set_lang(request, lang=user_language)
@@ -62,8 +60,10 @@ class GrowthLandingPage(BaseLandingView):
                     user_language = set_language_on_ip(request)
             except:
                 logging.exception("set lang")
-            print(user_language)
             template = config.info.get('template') or self.template
+            self.prefix = config.info.get('price_discount_code', {}).get(country)
+            if not self.prefix:
+                raise ValueError('Missing price setting!')
             context = {
                 'elsa_info': ELSA_INFO,
                 'prices': self.get_prices(request),
@@ -72,13 +72,18 @@ class GrowthLandingPage(BaseLandingView):
                 'info': config.info,
                 'country': country,
                 'lang': user_language,
-                'content': config.info.get('content').get(user_language, {})
+                'content': config.info.get('content').get(user_language, {}),
+                'discount_code': self.prefix,
+                'lead_source': config.info.get('lead_source',  'Growth'),
+                'web_tracking_lead_source': config.info.get('lead_source',  'Growth'),
             }
 
             return render(request, template, context)
 
-        except:
+        except Exception as e:
             logging.exception("Failed to retrieve page with id %s" % url_id)
+            if str(e) == 'Missing price setting!':
+                return HttpResponseNotFound('<h1>Missing price setting!</h1>')
             return HttpResponseNotFound('<h1>Page not found</h1>')
 
 
@@ -113,6 +118,19 @@ class ConfigEdit(View):
         return HttpResponse(json.dumps({'success': _id}), content_type='application/json', status=200)
 
 
+class ConfigDuplicate(ConfigEdit):
+    def post(self, request, _id):
+        data = request.POST.dict()
+        data['info'] = json.loads(data['info'])
+        data['effective'] = to_date(data['effective'])
+        data['expire'] = to_date(data['expire'])
+        try:
+            p = self._models.objects.create(**data)
+        except IntegrityError as e:
+            return HttpResponse(json.dumps({'error': str(e)}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'success': p.id}), content_type='application/json', status=200)
+
+
 class ConfigAdd(View):
     _models = PageConfig
     keys = ['url_id', 'active', 'effective', 'expire', 'info']
@@ -145,6 +163,7 @@ class ConfigTool(View):
     _template = 'vn/free_voucher.html'
     edit_url = 'edit/'
     add_url = 'new/'
+    dup_url = 'dup/'
 
     def query(self):
         return self._models.objects.all()
@@ -187,6 +206,7 @@ class ConfigTool(View):
             'date_filter': 'no',
             'edit_url': self.edit_url,
             'add_url': self.add_url,
+            'dup_url': self.dup_url,
         }
         rows = self.get_rows(request)
         context['rows'] = rows
@@ -203,6 +223,7 @@ class ConfigTool(View):
             'date_filter': 'no',
             'edit_url': self.edit_url,
             'add_url': self.add_url,
+            'dup_url': self.dup_url,
         }
         query = request.POST.get('query', '')
 

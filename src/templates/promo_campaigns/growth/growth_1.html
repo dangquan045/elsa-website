@@ -690,9 +690,12 @@
     <!-- end -->
 </footer>
 {% include "pieces/loader.html" %}
+
 <script>
+    const True = true;
+    const False = false;
     {% autoescape off %}
-    const lang = {{lang}};
+    const lang = "{{lang}}";
     const info = {{info}};
     const content = {{content}};
     const prices = {{ prices }};
