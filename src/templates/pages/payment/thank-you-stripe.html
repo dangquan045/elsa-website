@@ -315,11 +315,7 @@
     </div>
     {% include "pieces/loader.html" %}
     <script type="text/javascript">
-        {% if environ != 'PROD' %}
-            var base_payment_url = "https://payment-stag.elsanow.co";
-        {% else %}
-            var base_payment_url = "https://payment.elsanow.co";
-        {% endif %}
+        var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.co{% else %}https://payment.elsanow.co{% endif %}";
         var checkVoucher;
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
         var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
@@ -404,11 +400,11 @@
 
         var getPaymentDetail = function () {
             loadingL();
-            var subId = getRawParams('id');
+            var paymentId = getRawParams('id');
             var token = getSessionToken();
-            if (subId != '') {
+            if (paymentId != '') {
                 $.ajax({
-                    url: `${base_payment_url}/account/payment/` + subId,
+                    url: `${base_payment_url}/account/payment/` + paymentId,
                     dataType: 'json',
                     type: 'get',
                     contentType: 'application/json',
@@ -437,15 +433,17 @@
         };
 
         var checkVoucherCreated = function () {
-            var subId = getParameterByName('id');
-            if (subId != '') {
+            var paymentId = getParameterByName('id');
+            var orderId = getParameterByName('order_id');
+            if (paymentId != '') {
                 $.ajax({
                     url: '/payment/thank-you/stripe',
                     dataType: 'json',
                     type: 'get',
                     contentType: 'application/json',
                     data: {
-                        id: subId,
+                        id: paymentId,
+                        order_id: orderId,
                         is_check_voucher: 1
                     },
                     success: function (data, textStatus, jQxhr) {

@@ -15,7 +15,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
-from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription
+from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription, SuccessPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -1886,21 +1886,15 @@ class StripeNotify(BasePaymentView):
         voucher_list = []
         voucher_created = False
         auto_redeem_failed = False
+        crm_id = order_no.replace(self._method, '')
 
         try:
-            data = Subscription.get(order_id=order_no)
+            data = SuccessPayment.get(crm_id=crm_id)
             if data is not None:
-                is_redeemed = data.is_success
-                voucher_created = self.check_voucher_created(order_no)
-                if voucher_created:
-                    vouchers = self.get_voucher_list(order_no)
-                    print(f'voucher_list {order_no} {vouchers}')
-                    if is_redeemed:
-                        vouchers.pop(0)
-                        voucher_list = vouchers
-                    elif len(data.reason) > 0:
-                        voucher_list = vouchers
-                        auto_redeem_failed = True
+                is_redeemed = True
+                voucher_created = True
+                discount_info = data.discount_info
+                voucher_list = discount_info.get('voucher')
         except Exception as e:
             logger.exception(f'Get StripeNotify {str(e)}')
             pass
@@ -1911,7 +1905,7 @@ class StripeNotify(BasePaymentView):
         page_template = 'pages/payment/thank-you-stripe.html'
         p_id = request.GET.get('id', '')
         is_check_voucher = request.GET.get('is_check_voucher', '0')
-        order_no = f"{self._method}{p_id}"
+        order_no = request.GET.get('order_id', '')
 
         is_redeemed = False
         voucher_list = []
@@ -1944,13 +1938,12 @@ class StripeNotify(BasePaymentView):
 
         event = body.get('event', '')
         method = self._method
-        if body.get('event') == 'Succeeded':
+        if event == 'Succeeded':
             data = body['data']
-            order_no = f"{self._method}{data['id']}"
+            order_no = data['order_id']
 
             try:
                 payment_info = self._tweak.get_user_info(order_no)
-
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
@@ -1961,19 +1954,13 @@ class StripeNotify(BasePaymentView):
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
 
-                    is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
-                    logger.info(f'Stripe {crm_id} {order_no} {voucher_dict} auto redeem {is_auto_redeem}')
-
-                    # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
-                    # to implement something like that
-                    if len(list(voucher_dict.keys())) > 1:
-                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-                    else:
-                        voucher_list = self.list_from_dict(voucher_dict)
-                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
+                    # is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
+                    # logger.info(f'Stripe {crm_id} {order_no} {voucher_dict} auto redeem {is_auto_redeem}')
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    # self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-                    self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                              membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
+                    # self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
+                    #                           membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,

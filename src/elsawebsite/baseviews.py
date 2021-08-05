@@ -647,7 +647,10 @@ class BasePaymentView(BaseView, s3.Converter):
     def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
                          code=None, lead_source=''):
         prefix = discount_code
-        voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
+        if method == settings.STRIPE_METHOD:
+            voucher_dict = {}
+        else:
+            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
         prefix = gsheet.modify_prefix(prefix, method=method)
         # if method.lower() == 'payoo':
