@@ -1279,7 +1279,7 @@ class StripeSubNotify(XenditNotify):
         device = ''
         method = self._method
         phone = ''
-        amount = data.get('amount')
+        amount = data.get('revenue') or data.get('amount')
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
         next_bill = data.get('next_bill')
