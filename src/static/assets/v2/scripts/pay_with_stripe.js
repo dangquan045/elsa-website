@@ -3,10 +3,9 @@
 var stripe_data = {};
 var sub_stripe_payment = {};
 var products = [];
-var type_product = 'subscription';
 var payment_method_id = '-1';
 
-var payWithCard = function (token, json) {
+var payWithCard = function (json) {
     $.ajax({
         url: `${base_payment_url}/account/payment`,
         dataType: 'json',
@@ -18,10 +17,13 @@ var payWithCard = function (token, json) {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (data, textStatus, jQxhr) {
-            if (data.status === 'pending')
+            if (data.status === 'pending') {
                 top.location.href = data.verify;
-            else
-                top.location.href = '/payment/thank-you/stripe?id=' + token;
+            } else if (data.id) {
+                top.location.href = `/payment/thank-you/stripe?id=${data.id}&order_id=${data.order_id}`;
+            } else {
+                window.location.href = `/payment/thank-you/stripe`;
+            }
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
@@ -59,10 +61,11 @@ var payWithCardSubscription = function (token, json) {
 };
 
 var prepareOnetimePayWithCard = function (order_no, card, payment_method_id) {
-    var token = order_no.replace('stripe', '');
+    var product_id = prices.onetime.lifetime_membership;
     var obj = {
         'card': card,
-        'id': token,
+        'product_id': product_id,
+        'order_id': order_no,
         'payment_method_id': payment_method_id,
         'return_url': `${location.origin}/payment/thank-you/stripe`
     };
@@ -73,7 +76,7 @@ var prepareOnetimePayWithCard = function (order_no, card, payment_method_id) {
         delete obj.card;
     }
 
-    payWithCard(token, obj);
+    payWithCard(obj);
 };
 
 var onetimeStripeOrder = function (card, payment_method_id) {
@@ -173,7 +176,7 @@ function getProducts(membership) {
         sub_stripe_payment.productId = prices.subscription[_membership];
     } else {
         // if package not exist in subscription then show error
-        console.log(prices.subscription , _membership)
+        console.log(prices.subscription, _membership)
         showUpgradeErrorModal();
     }
 }
