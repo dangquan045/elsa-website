@@ -1954,10 +1954,7 @@ class StripeNotify(BasePaymentView):
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
 
-                    # is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
-                    # logger.info(f'Stripe {crm_id} {order_no} {voucher_dict} auto redeem {is_auto_redeem}')
                     voucher_list = [str(membership)]
-                    # self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
@@ -1975,7 +1972,7 @@ class StripeNotify(BasePaymentView):
                     if len(list(voucher_dict.keys())) > 0:
                         if name == '':
                             name = self.get_name('')
-                        self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
+                        self.send_email(name, c_email, voucher_list, discount_code, '')
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
                     template = 'onetime-stripe-en'
