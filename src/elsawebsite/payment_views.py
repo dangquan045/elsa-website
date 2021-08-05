@@ -1959,8 +1959,8 @@ class StripeNotify(BasePaymentView):
                     voucher_list = [str(membership)]
                     # self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-                    # self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
-                    #                           membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
+                    self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
+                                              membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
