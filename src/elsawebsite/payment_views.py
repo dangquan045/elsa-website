@@ -1963,6 +1963,7 @@ class StripeNotify(BasePaymentView):
                                               membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
@@ -1974,7 +1975,6 @@ class StripeNotify(BasePaymentView):
                     if len(list(voucher_dict.keys())) > 0:
                         if name == '':
                             name = self.get_name('')
-                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                         self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
