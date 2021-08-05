@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
            'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime',
-           'set_language_on_ip']
+           'set_language_on_ip', 'get_country']
 
 
 # TODO: Bring this info to database, so we only need to update database to update website

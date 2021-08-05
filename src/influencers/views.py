@@ -38,8 +38,10 @@ class InfluencerView(BaseLandingView):
     def get(self, request, influencer_id):
         try:
             influencer = Influencer.objects.get(
-                influencer_id=str(influencer_id), active=1
+                influencer_id=str(influencer_id)
             )
+            if not influencer.active:
+                raise ValueError('Inactive influencer!')
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':

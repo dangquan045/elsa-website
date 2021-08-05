@@ -39,6 +39,7 @@ urlpatterns = [
     url(r"^discount/", include('discount.urls')),
     url(r"^api/", include('api.urls')),
     url(r'^inf/', include('influencers.urls')),
+    url(r'^ema/', include('growth.urls')),
     url(r'^zohoelsa/', include('zohoelsa.urls')),
     url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
@@ -114,6 +115,7 @@ urlpatterns += i18n_patterns(
 
 
     url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
+    url(r"^inf/$", landing_views.LandingPageDiscount.as_view(), name="inf"),
     url(r"^base/inf$", landing_views.LandingPageBaseInf.as_view(), name="base_inf"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
     url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),

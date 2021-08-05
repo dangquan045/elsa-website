@@ -106,7 +106,7 @@ data:
         proxy_set_header   X-Forwarded-Host $server_name;
       }
       # Views #  Groups
-      location ~ ^/(i18n|app|subscribes|base|inf|api|dhl|admin|reset|promo|payment|internal|discount|zohoelsa|auth|for-elsa-check-only)/ {
+      location ~ ^/(ema|i18n|app|subscribes|base|inf|api|dhl|admin|reset|promo|payment|internal|discount|zohoelsa|auth|for-elsa-check-only)/ {
         proxy_pass         http://127.0.0.1:8000;
         proxy_redirect     off;
         proxy_set_header   Host $host;

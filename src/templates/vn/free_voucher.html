@@ -13,7 +13,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ELSA - {{title}}</title>
-
+    <meta base="#">
     <!-- CSS -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
     <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
@@ -32,6 +32,13 @@
             </div>
         </div>
         <div class="row">
+            {% if date_filter and date_filter == 'no' %}
+            <div class="col-md-6">
+                {% if add_url %}
+                    <a class="btn btn-primary" href="{{add_url}}">Add new</a>
+                {% endif %}
+            </div>
+            {% else %}
             <div class="col-md-2 voucher_th" style="margin-bottom: 15px;">
                 <label>From Date: </label>
                 <div id="from_date" class="input-group date" data-date-format="mm-dd-yyyy">
@@ -52,12 +59,12 @@
                     Filter
                 </button>
             </div>
+            {% endif %}
             <div class="col-md-4 col-md-offset-2 box_search" style="margin-bottom: 15px; padding-right: 0;">
-                <label>Search: </label>
                 <form method="POST">
                     {% csrf_token %}
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Search phone or email..." name="query">
+                        <input type="text" class="form-control" placeholder="{{search_term|default:'Search phone or email...'}}" name="query">
                         <div class="input-group-btn">
                           <button class="btn btn-default" type="submit">
                             <i class="glyphicon glyphicon-search"></i>
@@ -77,6 +84,11 @@
                             {% for key in keys_more %}
                             <th>{{key}}</th>
                             {% endfor%}
+                            {% if edit_url %}
+                            <td>
+                                Action
+                            </td>
+                            {% endif%}
                         </tr>
                     </thead>
                     <tbody>
@@ -86,6 +98,14 @@
                             {% for key in keys_more %}
                             <td>{{ row|get_item:key }}</td>
                             {% endfor%}
+                            {% if edit_url %}
+                            <td>
+                                <a class="btn btn-primary" href="{{edit_url}}{{ row|get_item:'id' }}">Edit</a>
+                                {% if dup_url %}
+                                <a class="btn btn-primary" href="{{dup_url}}{{ row|get_item:'id' }}">Duplicate</a>
+                                {% endif%}
+                            </td>
+                            {% endif%}
                         </tr>
                         {%empty%}
                         <tr>

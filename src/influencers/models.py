@@ -1,8 +1,21 @@
+from django.conf import settings
 from django.db import models
 from django.contrib.postgres.fields import JSONField
 
 
 # Create your models here.
+from django.utils import timezone
+
+
+def no_expired():
+	if settings.USE_TZ:
+		# timeit shows that datetime.now(tz=utc) is 24% slower
+		return timezone.datetime(year=3000, month=1, day=1, tzinfo=timezone.utc)
+	else:
+		return timezone.datetime(year=3000, month=1, day=1)
+
+
+
 class Influencer(models.Model):
 	country = models.CharField(max_length=10, default='EN', null=True)
 	influencer_id = models.CharField(max_length=100, primary_key=True)
@@ -22,6 +35,9 @@ class Influencer(models.Model):
 	promotion_map = JSONField(null=True, blank=True)
 	lead_source = models.CharField(max_length=30, default=None, null=True, blank=True)
 	promotion = models.TextField(null=True, blank=True)
+
+	effective = models.DateTimeField(default=timezone.now)
+	expire = models.DateTimeField(default=no_expired)
 
 
 class MembershipPrice(models.Model):

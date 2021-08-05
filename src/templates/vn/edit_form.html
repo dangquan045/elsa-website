@@ -1,0 +1,184 @@
+{% load static %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - {{title}}</title>
+    <meta base="">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="{% static 'assets/jsonviewer/jsoneditor.css' %}" />
+    <script src="{% static 'assets/jsonviewer/jsoneditor.js' %}"></script>
+
+    <style type="text/css">
+        body {
+          font: 11pt arial;
+        }
+        #jsoneditor {
+          width: 100%;
+          height: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <a class="btn btn-default" href="/ema/internal/tool">Back</a>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h2>{{title}}</h2>
+                <p>{{description}}</p>    
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <form action="POST">
+                    <div class="form-row align-items-center">
+                        <div class="form-group col-8">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                  <div class="input-group-text">https://elsaspeak.com/ema/</div>
+                                </div>
+                                <input  type="text"  class="form-control" id="url_id" value={{rows.url_id}}>
+                            </div>
+                        </div>
+                          <div class="form-group col-4">
+                            <select type="number" class="form-control" id="active" value="{{rows.active}}">
+                              <option value="1">active</option>
+                              <option value="0">inactive</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+                    <div class="form-row align-items-center">
+                        <div class="form-group col-6">
+                            <label>From Date: </label>
+                            <div id="from_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                                <input class="form-control" id="value_from_date" name="from_date" type="text" readonly />
+                                <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                            </div>
+                        </div>
+                        <div class="form-group col-6">
+                            <label>To Date: </label>
+                            <div id="to_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                                <input class="form-control" id="value_to_date" name="to_date" type="text" readonly />
+                                <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <buttton class="btn btn-primary" id="save">Save</buttton>
+                    <div class="form-group">
+                        <!-- <textarea class="form-control" id="info" rows="3" value="{{rows.info}}" hidden></textarea> -->
+                        <small id="help" class="form-text text-muted">Json configuration</small>
+                    </div>
+                    
+                </form>
+                <div id="jsoneditor"></div>
+            </div>
+            
+        </div>
+        {% if rows %}
+
+        {% else %}
+        {% endif %}
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
+    {{ rows.info|json_script:"json" }}
+    <script>
+        $(function () {
+            const today = new Date().toISOString();
+            var start = new Date(Date.parse("{{rows.effective|date:'Y-m-d'}}" || today));
+            var end = new Date(Date.parse("{{rows.expire|date:'Y-m-d'|default:''}}" || today));
+            
+
+            $("#from_date").datepicker({ 
+                    autoclose: true, 
+                    todayHighlight: true,
+                    format: 'yyyy-mm-dd',
+            }).datepicker('update', new Date(start));
+            $("#to_date").datepicker({ 
+                    autoclose: true, 
+                    todayHighlight: true,
+                    format: 'yyyy-mm-dd',
+            }).datepicker('update', new Date(end));
+            
+        });
+        var container = document.getElementById('jsoneditor');
+      
+        var options = {
+            modes: ['code', 'tree']
+        };
+        // var label = `{{ xxx |default:'{}'|safe}}`;
+        // label = label.replace(/\\n/g, "\\n")  
+        //              .replace(/\\'/g, "\\'")
+        //              .replace(/\\"/g, '\\"')
+        //              .replace(/\\&/g, "\\&")
+        //              .replace(/\\r/g, "\\r")
+        //              .replace(/\\t/g, "\\t")
+        //              .replace(/\\b/g, "\\b")
+        //              .replace(/\\f/g, "\\f");
+        // // remove non-printable and other non-valid JSON chars
+        // label = label.replace(/[\u0000-\u0019]+/g,""); 
+        // console.log(label);
+        // var json = JSON.parse(label);
+        var json = JSON.parse(document.getElementById('json').textContent);
+        var editor = new JSONEditor(container, options, json);
+        var submit = document.getElementById('save');
+        submit.addEventListener('click', function() {
+            const url_id = document.getElementById('url_id').value;
+            const active = parseInt(document.getElementById('active').value);
+            const from_date = $('#value_from_date').val()
+            const to_date = $('#value_to_date').val()
+            var info = {};
+            try {
+                info = editor.get();
+            } catch (error) {
+                alert('Invalid JSON configuration!');
+                return;
+            }
+            if (!url_id) {
+                alert('Empty url id!');
+                return;
+            }
+            $.post(
+                '', // url
+                {
+                    'url_id': url_id,
+                    'active': active,
+                    'effective': from_date,
+                    'expire': to_date,
+                    'info': JSON.stringify(info)
+                }
+            ).done(function(res) {
+                if (res.error) {
+                    alert( res.error );
+                } else {
+                    location.href = '/ema/internal/tool'
+                }
+            })
+            .fail(function() {
+                alert( "Server error!" );
+            })
+        })
+    </script>
+</body>
+
+</html>
