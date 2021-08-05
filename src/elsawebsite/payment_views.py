@@ -1956,13 +1956,13 @@ class StripeNotify(BasePaymentView):
 
                     # is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
                     # logger.info(f'Stripe {crm_id} {order_no} {voucher_dict} auto redeem {is_auto_redeem}')
-                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    voucher_list = [str(membership)]
                     # self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                     # self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
-                    #                           membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
+                    #                           membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                        membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
+                                        membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
@@ -1971,9 +1971,10 @@ class StripeNotify(BasePaymentView):
                                                      'payment_amount': amount, 'payment_currency': currency,
                                                      'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                                       campaign_info={})
-                    if len(list(voucher_dict.keys())) > 1:
+                    if len(list(voucher_dict.keys())) > 0:
                         if name == '':
                             name = self.get_name('')
+                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                         self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
