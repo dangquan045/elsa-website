@@ -1,11 +1,9 @@
 {% load static %}
 {% load i18n %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
 <script>
-{% if environ != 'PROD' %}
-    var base_payment_url = "https://payment-stag.elsanow.co";
-{% else %}
-    var base_payment_url = "https://payment.elsanow.co";
-{% endif %}
+    var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.co{% else %}https://payment.elsanow.co{% endif %}";
     var confirm_text = "{% trans 'Confirm' %}";
     var subscribe_text = "{% trans 'Subscribe' %}";
     var required_validate_msg = "{% trans 'This field is required.' %}";
@@ -18,8 +16,8 @@
     var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
     var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+    var stripe = Stripe("pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r");
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
 <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
 <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.15"></script>
 <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
