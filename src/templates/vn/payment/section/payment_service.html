@@ -133,6 +133,17 @@
                         } else {
                             $('#cod_price_reducing_code').val(voucher);
                             message = message.replace('Applied', 'Áp dụng thành công!');
+                            if (payment.method == 7) {
+                                // method = 'fundiin'
+                                try {
+                                    var fundiin_price = data['new_price'];
+                                    fundiin_price = (Math.floor((+fundiin_price)/3000)*1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
+                                    $('#fundiin-price').text(fundiin_price);
+                                } catch (error) {
+                                    console.error(error);
+                                }
+                                
+                            }   
                         }
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
