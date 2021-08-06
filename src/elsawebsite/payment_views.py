@@ -1937,17 +1937,16 @@ class StripeNotify(BasePaymentView):
         logger.info(f'[StripeNotify] {body}')
 
         event = body.get('event', '')
-        method = self._method
         if event == 'Succeeded':
-            data = body['data']
-            order_no = data['order_id']
+            data = body.get('data', {})
+            order_no = data.get('order_id', '')
 
             try:
                 payment_info = self._tweak.get_user_info(order_no)
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
-                    amount = float(amount)
+                    amount = float(data.get('revenue') or data.get('amount'))
                     discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
                     usd_amount = self.convert_to_usd(amount, currency)
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
