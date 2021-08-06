@@ -1971,7 +1971,7 @@ class StripeNotify(BasePaymentView):
                     if len(list(voucher_dict.keys())) > 0:
                         if name == '':
                             name = self.get_name('')
-                        self.send_email(name, c_email, voucher_list, discount_code, '')
+                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
                     template = 'onetime-stripe-en'

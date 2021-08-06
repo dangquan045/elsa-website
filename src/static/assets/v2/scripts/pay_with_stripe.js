@@ -7,7 +7,7 @@ var payment_method_id = '-1';
 
 function stripePaymentMethodHandler(result) {
     if (result.error) {
-        showPayErrorAlert(result.error);
+        console.error(result.error);
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
         var token = result.token.id;
