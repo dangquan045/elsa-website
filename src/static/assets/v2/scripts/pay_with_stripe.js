@@ -6,7 +6,6 @@ var products = [];
 var payment_method_id = '-1';
 
 function stripePaymentMethodHandler(result) {
-    console.log(result);
     if (result.error) {
         // Show error in payment form
         console.error(error);
@@ -60,7 +59,7 @@ var initStripe = function () {
 
     };
 
-    var cardElement = elements.create("card", {style: style});
+    var cardElement = elements.create("card", { style: style });
     // Stripe injects an iframe into the DOM
     cardElement.mount("#card-element");
 
@@ -74,9 +73,15 @@ var initStripe = function () {
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
-        stripe.createToken(cardElement, {
-            name: $('#name').val()
-        }).then(stripePaymentMethodHandler);
+
+        if (payment_method_id === '-1') {
+            stripe.createToken(cardElement, {
+                name: $('#name').val()
+            }).then(stripePaymentMethodHandler);
+        } else {
+            stripePaymentMethodHandler({ token: { id: 'placeholder' } })
+        }
+
     });
 };
 
@@ -200,7 +205,7 @@ var onetimeStripeOrder = function (token) {
                         'order_no': order_no,
                         'crm_id': data['crm_id']
                     };
-                    Object.assign(stripe_data, {[_package]: json});
+                    Object.assign(stripe_data, { [_package]: json });
 
                     prepareOnetimePayWithCard(order_no, token);
                 } else {
@@ -377,13 +382,14 @@ function setPaymentMethodId(id) {
     payment_method_id = id;
     if (payment_method_id === '-1') {
         $(".name, .cardbox, #email-form-group").removeClass('hide');
-        $("#stripe-form .stripe-form-group input").prop('required', true);
+
+        $("#stripe-form .stripe-form-group  #name,#stripe-form .stripe-form-group  #email").prop('required', true);
         $("#stripe-form .stripe-form-group  #cvc").prop('required', false);
         $("#stripe-form .stripe-form-group ").css('opacity', '');
         $("#stripe-form .stripe-form-group input").prop('disabled', '');
     } else {
         $(".name, .cardbox, #email-form-group").addClass('hide');
-        $("#stripe-form .stripe-form-group  input").prop('required', false);
+        $("#stripe-form .stripe-form-group  #name,#stripe-form .stripe-form-group  #email").prop('required', false);
         $("#stripe-form .stripe-form-group input").prop('disabled', true);
         $("#stripe-form .stripe-form-group ").css('opacity', 0.5);
     }
