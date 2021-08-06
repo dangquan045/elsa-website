@@ -7,7 +7,7 @@ var payment_method_id = '-1';
 
 function stripePaymentMethodHandler(result) {
     if (result.error) {
-        showPayErrorAlert(result.error);
+        showPayErrorAlert(result.error.message);
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
         var token = result.token.id;
@@ -58,7 +58,7 @@ var initStripe = function () {
 
     };
 
-    var cardElement = elements.create("card", {style: style});
+    var cardElement = elements.create("card", {style: style,hidePostalCode:true});
     // Stripe injects an iframe into the DOM
     cardElement.mount("#card-element");
 
