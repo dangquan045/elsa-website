@@ -3,388 +3,339 @@
 {% load humanize %}
 {% load ui_filters %}
 <style>
-        #card-error {
-            text-align: left;
-            line-height: 17px;
-            width: 100%;
-            margin-top: -0.55rem;
-            font-size: 80%;
-            color: #dc3545;
-        }
+    #card-error {
+        text-align: left;
+        line-height: 17px;
+        width: 100%;
+        margin-top: -0.55rem;
+        font-size: 80%;
+        color: #dc3545;
+    }
 
+    .card-box {
+        margin-bottom: 5px;
+        flex-grow: 1;
+        padding-right: 3px;
+    }
+
+    .paypal-box {
+        padding-left: 3px;
+    }
+
+    .card-element {
+        border-radius: 4px 4px 0 0;
+        padding: 10px 0px 10px 0px;
+        display: flex;
+        border: 1px solid #d1d8e0;
+        height: 44px;
+        width: 100%;
+        background: white;
+        align-items: center;
+    }
+
+    .card-element-error {
+        border: 1px solid #dc3545 !important;
+        color: red !important;
+    }
+
+    .card-month {
+        width: 45%;
+        border: none;
+    }
+
+    .card-year {
+        width: 45%;
+        border: none;
+    }
+
+    .card-number {
+        border: none;
+        margin: auto auto auto -15px;
+        float: left;
+    }
+
+    .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+        box-shadow: none;
+    }
+
+    .card-cvc {
+        width: 80%;
+        border: none;
+        margin: auto;
+        background-color: #ffffff00;
+    }
+
+    #card-expired, #card-cvc {
+        display: flex;
+        align-items: center;
+    }
+
+    #payment-request-button {
+        margin-bottom: 32px;
+    }
+
+    /* Buttons and links */
+    #stripe-form button {
+        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+        border-radius: 28px;
+        border: 0;
+        padding: 12px 16px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: block;
+        transition: all 0.2s ease;
+        box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+        width: 100%;
+        margin-top: 24px;
+    }
+
+    #stripe-form button:hover {
+        filter: contrast(115%);
+    }
+
+    #stripe-form #submit:focus {
+        outline: none;
+    }
+
+    #stripe-form button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    #js-elsa-upgrade .active {
+        border: 3px solid #00c0fe;
+        background-color: #f1fbff;
+    }
+
+    .elsa-upgrade-error {
+        text-align: center;
+        color: white;
+        font-weight: 800;
+        font-size: 24px;
+    }
+
+    #js-elsa-upgrade .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+
+    #js-elsa-upgrade .alert {
+        position: relative;
+        padding: .75rem 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid transparent;
+        border-radius: .25rem;
+    }
+
+    .form-control:disabled, .form-control[readonly] {
+        background-color: #e9ecef00;
+        opacity: 1;
+    }
+
+    @media (max-width: 575px) {
         .card-box {
             margin-bottom: 5px;
             flex-grow: 1;
-            padding-right: 3px;
+            padding-right: 15px;
         }
 
         .paypal-box {
-            padding-left: 3px;
+            padding-left: 15px;
         }
 
         .card-element {
-            border-radius: 4px 4px 0 0;
-            padding: 10px 0px 10px 0px;
-            display: flex;
-            border: 1px solid #d1d8e0;
-            height: 44px;
-            width: 100%;
-            background: white;
-            align-items: center;
+            padding: 8px 0px 8px 0px;
+            height: 40px;
         }
 
-        .card-element-error {
-            border: 1px solid #dc3545 !important;
-            color: red !important;
-        }
-
-        .card-month {
-            width: 45%;
-            border: none;
+        .p-00 {
+            padding: 0px;
         }
 
         .card-year {
-            width: 45%;
-            border: none;
+            margin-left: -2px;
+        }
+
+        .card-month {
+            margin: 0px -8px 0px 4px;
+            height: 38px;
+        }
+
+        .elsa-modal .modal-body {
+            padding: 15px
         }
 
         .card-number {
-            border: none;
-            margin: auto auto auto -15px;
-            float: left;
+            margin-left: -36px;
+            width: 165%;
+            height: 38px;
         }
 
-        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
-            box-shadow: none;
-        }
-
-        .card-cvc {
-            width: 80%;
-            border: none;
-            margin: auto;
-            background-color: #ffffff00;
-        }
-
-        #card-expired, #card-cvc {
-            display: flex;
-            align-items: center;
-        }
-
-        #payment-request-button {
-            margin-bottom: 32px;
-        }
-
-        /* Buttons and links */
-        #stripe-form button {
-            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            border-radius: 28px;
-            border: 0;
-            padding: 12px 16px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: block;
-            transition: all 0.2s ease;
-            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
-            width: 100%;
-            margin-top: 24px;
-        }
-
-        #stripe-form button:hover {
-            filter: contrast(115%);
-        }
-
-        #stripe-form #submit:focus{
-            outline: none;
-        }
-
-        #stripe-form button:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
-
-        #js-elsa-upgrade .active {
-            border: 3px solid #00c0fe;
-            background-color: #f1fbff;
-        }
-
-        .elsa-upgrade-error {
-            text-align: center;
-            color: white;
-            font-weight: 800;
-            font-size: 24px;
-        }
-
-        #js-elsa-upgrade .alert-danger {
-            color: #721c24;
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-        }
-
-        #js-elsa-upgrade .alert {
-            position: relative;
-            padding: .75rem 1.25rem;
-            margin-bottom: 1rem;
-            border: 1px solid transparent;
-            border-radius: .25rem;
-        }
-
-        .form-control:disabled, .form-control[readonly] {
-            background-color: #e9ecef00;
-            opacity: 1;
-        }
-
-        @media (max-width: 575px) {
-            .card-box {
-                margin-bottom: 5px;
-                flex-grow: 1;
-                padding-right: 15px;
-            }
-
-            .paypal-box {
-                padding-left: 15px;
-            }
-
-            .card-element {
-                padding: 8px 0px 8px 0px;
-                height: 40px;
-            }
-
-            .p-00 {
-                padding:0px;
-            }
-
-            .card-year {
-                margin-left: -2px;
-            }
-
-            .card-month {
-                margin: 0px -8px 0px 4px;
-                height: 38px;
-            }
-
-            .elsa-modal .modal-body {
-                padding:15px
-            }
-
-            .card-number {
-                margin-left: -36px;
-                width: 165%;
-                height: 38px;
-            }
-
-        }
+    }
 </style>
-  <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
-         aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
-                        <i class="elsa-icon icon-close"></i>
-                    </button>
-                    <div class="elsa-upgrade-container">
-                        <!--
-                        <h3 class="title font-weight-semibold">{% trans 'Select the ELSA PRO package'%}</h3>
-                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
-                            <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
-                                <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
-                                    {%if country == 'VN'%}onclick="payment.step1()"
-                                    {%else%}onclick="selectPackage('life_time')" {%endif%}>
-                                    <div class="plan-checkbox">
-                                        <i class="elsa-icon icon-check"></i>
-                                    </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">
-                                        {% trans 'ELSA PRO pack for lifetime'%}</h4>
-                                    <div class="price clearfix">
-
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                            {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency}}
-                                        </span>
-
-                                        {% if prices.discount_percent.lifetime_membership %}
-                                        <span class="original-price text-secondary text-line-through float-left">
-
-                            {{prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency}}
-                                        </span>
-                                        {%endif%}
-                                    </div>
-                                    {% if prices.discount_percent.lifetime_membership %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Saving'%}
-                                        <span
-                                            class="text-success">{{prices.discount_percent.lifetime_membership}}%</span>
-                                    </div>
-                                    {%endif%}
-                                </a>
-                            </div>
-                            <div class="col-12 col-md-{%if hide_lifetime %}12{%else%}6{%endif%}">
-                                <a class="item item-info" href="javascript:;" data-type="one_year_credit"
-                                    {%if country == 'VN'%}onclick="payment.step1(1)"
-                                    {%else%}onclick="selectPackage('one_year')" {%endif%}>
-                                    <div class="plan-checkbox">
-                                        <i class="elsa-icon icon-check"></i>
-                                    </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year'%}
-                                    </h4>
-                                    <div class="price clearfix">
-
-                                        <span class="sale-price text-info font-weight-bold float-left mr-2">
-                                            {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}
-                                        </span>
-                                        {% if prices.discount_percent.one_year_credit %}
-
-                                        <span class="original-price text-secondary text-line-through float-left">
-
-                            {{prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
-                                        </span>
-                                        {%endif%}
-
-                                    </div>
-                                    {% if prices.discount_percent.one_year_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Saving'%}
-                                        <span class="text-info">{{prices.discount_percent.one_year_credit}}%</span>
-                                    </div>
-                                    {%endif%}
-                                </a>
-                            </div>
-                        </div>
-                        <div class="clearfix mt-4"></div>
-                        -->
-                        <div class="elsa-plan-chooser row" id="js-elsa-plan-summary" >
-                            <div class="col-12">
-                                <div class="item item-success active plan-summary" data-type="lifetime_membership" id="life_time_summary">
-
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for lifetime' %}</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</span>
-                                        <span class="original-price text-secondary text-line-through float-left">
-                                                            {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</span>
-                                    </div>
-                                    {% if prices.discount_percent.lifetime_membership %}
-                                        <div class="text font-weight-semibold mt-1">
-                                            {% trans 'Discount' %}
-                                            <span class="text-success">{{ prices.discount_percent.lifetime_membership }}%</span>
-                                        </div>
-                                    {% endif %}
+<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+                <div class="elsa-upgrade-container">
+                    <div class="elsa-plan-chooser row" id="js-elsa-plan-summary">
+                        <div class="col-12">
+                            <div class="item item-success active plan-summary" data-type="lifetime_membership" id="life_time_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for lifetime' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
+                                    </span>
+                                    <span class="original-price text-secondary text-line-through float-left">
+                                        {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
+                                    </span>
                                 </div>
-                                <div class="item item-success active plan-summary" data-type="two_years_credit" id="two_years_summary">
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 2-years' %}</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}</span>
-                                        {% if prices.discount_percent.two_years_credit %}
-                                            <span class="original-price text-secondary text-line-through float-left">
-                                            {{ prices.base_prices.two_years_credit|intcomma:False|currency:prices.currency}}</span>
-                                        {% endif %}
+                                {% if prices.discount_percent.lifetime_membership %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.lifetime_membership }}%</span>
                                     </div>
+                                {% endif %}
+                            </div>
+                            <div class="item item-success active plan-summary" data-type="two_years_credit"
+                                 id="two_years_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 2-years' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
+                                    </span>
                                     {% if prices.discount_percent.two_years_credit %}
-                                         <div class="text font-weight-semibold mt-1">
-                                            {% trans 'Discount' %}
-                                            <span class="text-success">{{ prices.discount_percent.two_years_credit }}%</span>
-                                        </div>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.two_years_credit|intcomma:False|currency:prices.currency}}
+                                        </span>
                                     {% endif %}
                                 </div>
-                                <div class="item item-success active plan-summary" data-type="one_year_credit" id="one_year_summary">
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year' %}</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</span>
-                                        {% if prices.discount_percent.one_year_credit %}
-                                            <span class="original-price text-secondary text-line-through float-left">
-                                            {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span>
-                                        {% endif %}
+                                {% if prices.discount_percent.two_years_credit %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.two_years_credit }}%</span>
                                     </div>
+                                {% endif %}
+                            </div>
+                            <div class="item item-success active plan-summary" data-type="one_year_credit"
+                                 id="one_year_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
+                                    </span>
                                     {% if prices.discount_percent.one_year_credit %}
-                                         <div class="text font-weight-semibold mt-1">
-                                            {% trans 'Discount' %}
-                                            <span class="text-success">{{ prices.discount_percent.one_year_credit }}%</span>
-                                        </div>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
+                                        </span>
                                     {% endif %}
                                 </div>
-                                <div class="item item-success active plan-summary" data-type="six_months_credit" id="six_months_summary">
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 6-months' %}</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</span>
-                                        {% if prices.discount_percent.six_months_credit %}
-                                            <span class="original-price text-secondary text-line-through float-left">
-                                            {{ prices.base_prices.six_months_credit|intcomma:False|currency:prices.currency}}</span>
-                                        {% endif %}
+                                {% if prices.discount_percent.one_year_credit %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.one_year_credit }}%</span>
                                     </div>
+                                {% endif %}
+                            </div>
+                            <div class="item item-success active plan-summary" data-type="six_months_credit"
+                                 id="six_months_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 6-months' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
+                                    </span>
                                     {% if prices.discount_percent.six_months_credit %}
-                                         <div class="text font-weight-semibold mt-1">
-                                            {% trans 'Discount' %}
-                                            <span class="text-success">{{ prices.discount_percent.six_months_credit }}%</span>
-                                        </div>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.six_months_credit|intcomma:False|currency:prices.currency}}
+                                        </span>
                                     {% endif %}
                                 </div>
-                                <div class="item item-success active plan-summary" data-type="three_months_credit" id="three_months_summary">
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 3-months' %}</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</span>
-                                        {% if prices.discount_percent.three_months_credit %}
-                                            <span class="original-price text-secondary text-line-through float-left">
-                                            {{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency}}</span>
-                                        {% endif %}
+                                {% if prices.discount_percent.six_months_credit %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.six_months_credit }}%</span>
                                     </div>
+                                {% endif %}
+                            </div>
+                            <div class="item item-success active plan-summary" data-type="three_months_credit"
+                                 id="three_months_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 3-months' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
+                                    </span>
                                     {% if prices.discount_percent.three_months_credit %}
-                                         <div class="text font-weight-semibold mt-1">
-                                            {% trans 'Discount' %}
-                                            <span class="text-success">{{ prices.discount_percent.three_months_credit }}%</span>
-                                        </div>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency}}
+                                        </span>
                                     {% endif %}
                                 </div>
-                                <div class="item item-success active plan-summary" data-type="one_month_credit" id="one_month_summary">
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-month' %}</h4>
-                                    <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}</span>
-                                        {% if prices.discount_percent.one_month_credit %}
-                                            <span class="original-price text-secondary text-line-through float-left">
-                                            {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}</span>
-                                        {% endif %}
+                                {% if prices.discount_percent.three_months_credit %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.three_months_credit }}%</span>
                                     </div>
+                                {% endif %}
+                            </div>
+                            <div class="item item-success active plan-summary" data-type="one_month_credit"
+                                 id="one_month_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-month' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
+                                    </span>
                                     {% if prices.discount_percent.one_month_credit %}
-                                         <div class="text font-weight-semibold mt-1">
-                                            {% trans 'Discount' %}
-                                            <span class="text-success">{{ prices.discount_percent.one_month_credit }}%</span>
-                                        </div>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}
+                                        </span>
                                     {% endif %}
                                 </div>
+                                {% if prices.discount_percent.one_month_credit %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.one_month_credit }}%</span>
+                                    </div>
+                                {% endif %}
                             </div>
                         </div>
-                        <div class="elsa-payment-method row" id="elsa-payment-method">
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <label for="card-element" id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
-                                <label for="card-element" id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
-                                <div class="card elsa-card active" style="height: 56px;">
-                                    <a class="card-header collapsed" href="javascript:;" id="elsa-stripe"
-                                       style="text-align: center;margin-top: -3px;">
-                                        <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
-                                        <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
-                                        <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
-                                        <span class="float-left text-body font-weight-semibold name"></span>
-                                        <span class="toggle-icon">
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
-                                <div class="card elsa-card">
-                                    <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-                                        <i class="elsa-svg icon-paypal mr-3"></i>
-                                        <span id="checkout-paypal"
-                                              class="float-left text-body font-weight-semibold name"></span>
-                                        <span class="toggle-icon">
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        
+                    </div>
+                    <div class="elsa-payment-method row" id="elsa-payment-method">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <label for="card-element"
+                                   id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
+                            <label for="card-element"
+                                   id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
                         </div>
-                        <!-- <div class="hint">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
+                            <div class="card elsa-card active" style="height: 56px;">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
+                                    <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
+                                    <span class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
+                            <div class="card elsa-card">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
+                                    <i class="elsa-svg icon-paypal mr-3"></i>
+                                    <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="hint">
                             <span class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
                         </div>
                         <div class="hint">
@@ -397,85 +348,127 @@
                             <input type="hidden" name="os0" value="lifetime_membership">
                             <input type="hidden" name="currency_code" value="USD">
                         </form> -->
-                        <div style="display: none;">
-                            {% include "vn/payment/section/paypal_new_form.html" %}
-                        </div>
-                        <!-- Stripe -->
-                        <div style="margin-top: 20px;">
-                            <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                              <select class="form-control" id="exampleFormControlSelect1"></select>
-                            </form>
-                            <form id="stripe-form">
-                                <input type="hidden" name="item_name">
-                                <input type="hidden" name="order_no">
-                                {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
-                                <div class="form-group" id="email-form-group">
-                                    <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
-                                    <input id="email" name="email" class="form-control" value="" required/>
-                                </div>
-                                <div class="form-group name hide">
-                                    <label for="name">{% trans 'Name (as appears on your card)' %}</label>
-                                    <input id="name" name="name" class="form-control" value="" required/>
-                                </div>
-                                <div class="form-group cardbox hide">
-                                    <label for="card-element">{% trans 'Card details' %}</label>
-                                    <div id="card-element" class="card-element">
-                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
-                                            <i class="fa fa-credit-card"></i>
-                                        </div>
-                                        <div class="col-md-5 col-lg-5 col-sm-5 col-xs-7 p-00">
-                                            <input type="text" id="card_number" name="card_number"
-                                                   class="form-control card-number p-00" placeholder="{% trans 'CARD NUMBER' %}" required/>
-                                        </div>
-                                        <div id="card-expired" class="col-md-3 col-lg-3 col-sm-3 col-xs-2 p-00">
-                                            <input type="text" id="month" pattern="[0-9]+"
-                                                   title="{% trans 'please enter number only' %}" maxlength="2" name="month"
-                                                   class="form-control card-month p-00" placeholder="{% trans 'MM' %}" required/>
-                                            <span class="mx-auto">/</span>
-                                            <input type="text" maxlength="2" pattern="[0-9]+"
-                                                   title="{% trans 'please enter number only' %}" id="year" name="year"
-                                                   class="form-control card-year p-00" placeholder="{% trans 'YY' %}" required/>
-                                        </div>
-                                        <div id="card-cvc" class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
-                                            <input type="text" pattern="[0-9]+" maxlength="4"
-                                                   title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
-                                                   class="form-control card-cvc p-00" placeholder="{% trans 'CVC' %}"/>
-                                                   <img src="{% static "assets/v2/images/alert-circle.svg" %}?v=0.0.13" width="20" class="hide" id="exclamation-circle" style="display: inline-block;float: right;">
-                                        </div>
+                    <div style="display: none;">
+                        {% include "vn/payment/section/paypal_new_form.html" %}
+                    </div>
+                    <!-- Stripe -->
+                    <div style="margin-top: 20px;">
+                        <form id="payment-method-form" style="display:none; margin-bottom:20px;">
+                            <select class="form-control" id="exampleFormControlSelect1"></select>
+                        </form>
+                        <form id="stripe-form">
+                            <input type="hidden" name="item_name">
+                            <input type="hidden" name="order_no">
+                            {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
+                            <div class="form-group" id="email-form-group">
+                                <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
+                                <input id="email" name="email" class="form-control" value="" required/>
+                            </div>
+
+                            <div class="form-group name hide">
+                                <label for="name">{% trans 'Name (as appears on your card)' %}</label>
+                                <input id="name" name="name" class="form-control" value="" required/>
+                            </div>
+
+                            <div id="card-element"><!--Stripe.js injects the Card Element--></div>
+<!--
+                            <div class="form-group cardbox hide">
+                                <label for="card-element">{% trans 'Card details' %}</label>
+                                <div id="card-element" class="card-element">
+                                    <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
+                                        <i class="fa fa-credit-card"></i>
+                                    </div>
+                                    <div class="col-md-5 col-lg-5 col-sm-5 col-xs-7 p-00">
+                                        <input type="text" id="card_number" name="card_number"
+                                               class="form-control card-number p-00"
+                                               placeholder="{% trans 'CARD NUMBER' %}" required/>
+                                    </div>
+                                    <div id="card-expired" class="col-md-3 col-lg-3 col-sm-3 col-xs-2 p-00">
+                                        <input type="text" id="month" pattern="[0-9]+"
+                                               title="{% trans 'please enter number only' %}" maxlength="2" name="month"
+                                               class="form-control card-month p-00" placeholder="{% trans 'MM' %}"
+                                               required/>
+                                        <span class="mx-auto">/</span>
+                                        <input type="text" maxlength="2" pattern="[0-9]+"
+                                               title="{% trans 'please enter number only' %}" id="year" name="year"
+                                               class="form-control card-year p-00" placeholder="{% trans 'YY' %}"
+                                               required/>
+                                    </div>
+                                    <div id="card-cvc" class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
+                                        <input type="text" pattern="[0-9]+" maxlength="4"
+                                               title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
+                                               class="form-control card-cvc p-00" placeholder="{% trans 'CVC' %}"/>
+                                        <img src="{% static "assets/v2/images/alert-circle.svg" %}?v=0.0.13" width="20"
+                                             class="hide" id="exclamation-circle"
+                                             style="display: inline-block;float: right;">
                                     </div>
                                 </div>
-                                <!-- We'll put the error messages in this element -->
-                                <p id="card-error" role="alert"></p>
-                                <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;">
-                                </div>
-                                <button id="submit">{% trans 'Confirm' %}</button>
-                                <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                                <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.</p>
-                            </form>
-                        </div>
+                            </div>
+-->
+                            <!-- We'll put the error messages in this element -->
+                            <p id="card-error" role="alert"></p>
+                            <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
+                            <button id="submit">
+                                <div class="spinner hidden" id="spinner"></div>
+                                <span id="button-text">{% trans 'Confirm' %}</span>
+                            </button>
+                            <p id="two_years_text" class="recurring-alert"
+                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                                {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
+                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
+                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                recurring charge.</p>
+                            <p id="one_year_text" class="recurring-alert"
+                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                                {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
+                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
+                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                recurring charge.</p>
+                            <p id="six_months_text" class="recurring-alert"
+                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                                {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
+                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
+                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                recurring charge.</p>
+                            <p id="three_months_text" class="recurring-alert"
+                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                                {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
+                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
+                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                recurring charge.</p>
+                            <p id="one_month_text" class="recurring-alert"
+                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                                {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
+                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
+                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                recurring charge.</p>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
-         aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content" >
-                <div class="modal-header  bg-danger text-white">
-                  <h5 class="modal-title">{% trans 'Error' %}</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <i class="elsa-icon icon-close"></i>
-                   </button>
-                </div>
-                <div class="modal-body">
-                    <div class="elsa-upgrade-container">
-                        <p >{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
-                    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header  bg-danger text-white">
+                <h5 class="modal-title">{% trans 'Error' %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
                 </div>
             </div>
         </div>
     </div>
+</div>
