@@ -43,19 +43,21 @@ var initStripe = function () {
     var elements = stripe.elements();
     var style = {
         base: {
-            color: "#32325d",
-            fontFamily: 'Arial, sans-serif',
+            color: "#495057",
+            fontFamily: "Source Sans Pro,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif",
             fontSmoothing: "antialiased",
-            fontSize: "16px",
+            fontSize: '1rem',
             "::placeholder": {
-                color: "#32325d"
-            }
+                color: "#687582"
+            },
+            fontWeight: 400,
         },
         invalid: {
-            fontFamily: 'Arial, sans-serif',
-            color: "#fa755a",
-            iconColor: "#fa755a"
-        }
+            fontFamily: "Source Sans Pro,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif",
+            color: "#dc3545",
+            iconColor: "#dc3545"
+        },
+
     };
 
     var cardElement = elements.create("card", {style: style});
@@ -69,9 +71,9 @@ var initStripe = function () {
     });
 
     var form = document.getElementById("stripe-form");
+
     form.addEventListener('submit', function (event) {
         event.preventDefault();
-
         stripe.createToken(cardElement, {
             name: $('#name').val()
         }).then(stripePaymentMethodHandler);
@@ -374,16 +376,16 @@ var checkStripe = function () {
 function setPaymentMethodId(id) {
     payment_method_id = id;
     if (payment_method_id === '-1') {
-        $(".name, .cardbox").removeClass('hide');
-        $("#stripe-form .form-group input").prop('required', true);
-        $("#stripe-form .form-group #cvc").prop('required', false);
-        $("#stripe-form .form-group").css('opacity', '');
-        $("#stripe-form .form-group input").prop('disabled', '');
+        $(".name, .cardbox, #email-form-group").removeClass('hide');
+        $("#stripe-form .stripe-form-group input").prop('required', true);
+        $("#stripe-form .stripe-form-group  #cvc").prop('required', false);
+        $("#stripe-form .stripe-form-group ").css('opacity', '');
+        $("#stripe-form .stripe-form-group input").prop('disabled', '');
     } else {
-        $(".name, .cardbox").addClass('hide');
-        $("#stripe-form .form-group input").prop('required', false);
-        $("#stripe-form .form-group input").prop('disabled', true);
-        $("#stripe-form .form-group").css('opacity', 0.5);
+        $(".name, .cardbox, #email-form-group").addClass('hide');
+        $("#stripe-form .stripe-form-group  input").prop('required', false);
+        $("#stripe-form .stripe-form-group input").prop('disabled', true);
+        $("#stripe-form .stripe-form-group ").css('opacity', 0.5);
     }
 }
 

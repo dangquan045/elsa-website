@@ -22,15 +22,28 @@
         padding-left: 3px;
     }
 
+    .stripe-form-group {
+        margin-bottom: 1rem;
+    }
+
     .card-element {
         border-radius: 4px 4px 0 0;
-        padding: 10px 0px 10px 0px;
+        padding: 10px 10px 10px 10px;
         display: flex;
         border: 1px solid #d1d8e0;
         height: 44px;
         width: 100%;
         background: white;
         align-items: center;
+    }
+
+    .card-element > div{
+        width:100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(3px);
     }
 
     .card-element-error {
@@ -360,17 +373,24 @@
                             <input type="hidden" name="item_name">
                             <input type="hidden" name="order_no">
                             {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
-                            <div class="form-group" id="email-form-group">
+                            <div class="form-group stripe-form-group  hide" id="email-form-group">
                                 <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                 <input id="email" name="email" class="form-control" value="" required/>
                             </div>
 
-                            <div class="form-group name hide">
+                            <div class="form-group stripe-form-group  name hide">
                                 <label for="name">{% trans 'Name (as appears on your card)' %}</label>
                                 <input id="name" name="name" class="form-control" value="" required/>
                             </div>
-
-                            <div id="card-element"><!--Stripe.js injects the Card Element--></div>
+                            <div class="stripe-form-group cardbox hide">
+                               <label>{% trans 'Card details' %}</label>
+                               <div id="card-element" class="card-element">
+                            </div>
+                            {% comment %} <-- <div class="form-group cardbox hide">
+                                <label>{% trans 'Card details' %}</label>
+                                <div id="card-element" class="card-element">
+                            </div> {% endcomment %}
+                            <!--Stripe.js injects the Card Element--></div>
 <!--
                             <div class="form-group cardbox hide">
                                 <label for="card-element">{% trans 'Card details' %}</label>
@@ -408,7 +428,7 @@
                             <!-- We'll put the error messages in this element -->
                             <p id="card-error" role="alert"></p>
                             <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                            <button id="submit">
+                            <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
                                 <span id="button-text">{% trans 'Confirm' %}</span>
                             </button>
