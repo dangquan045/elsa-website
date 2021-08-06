@@ -649,9 +649,9 @@ class LandingPageB2BView(View):
         try:
             json_data = json.loads(request_data)
         except json.JSONDecodeError as e:
-            logger.error(str(e))
-            return HttpResponse(status=400)
-
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
         if not self.check_capcha(request):
             json_resp = {
                 "success": False,
@@ -703,7 +703,7 @@ class LandingPageB2BView(View):
             message = note
 
         # ads params
-        search = request.POST.get('search', self.get_referrer(request))
+        search = json_data.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
         ads_params = ["utm_source",
                       "utm_medium",
