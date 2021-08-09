@@ -798,7 +798,13 @@ class LandingPageB2BView(View):
             self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
                                           company_size, job_title, contact_email, country, phone_number, message,
                                           type_of_contact, lead_source, promotion_package, job_function,
-                                          contact_id, company_id='', _type="Duplicated")
+                                          contact_id='', company_id='', _type="Duplicated")
+            json_resp = {
+                "success": False,
+                "msg": "Contact already exists"
+            }
+
+            return HttpResponse(status=400, content=json.dumps(json_resp))
 
         json_resp = {
             "success": True
