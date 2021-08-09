@@ -1296,9 +1296,9 @@ class StripeSubNotify(XenditNotify):
                 membership_name = ''
                 alternative_start_date = datetime.datetime.utcnow()
                 alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
-                if membership == 'one_year_membership':
+                if membership == 'one_year_credit':
                     membership_name = 'annual'
-                elif membership == 'two_years_membership':
+                elif membership == 'two_years_credit':
                     membership_name = '2-year'
                 elif membership == 'six_months_credit':
                     membership_name = '6-month'
@@ -1315,9 +1315,9 @@ class StripeSubNotify(XenditNotify):
                 template = 'sub-stripe-new'
                 alternative_start_date = datetime.datetime.utcnow()
                 alternative_next_billing_date = datetime.datetime.utcnow()
-                if membership == 'one_year_membership':
+                if membership == 'one_year_credit':
                     alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
-                elif membership == 'two_years_membership':
+                elif membership == 'two_years_credit':
                     alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
                 elif membership == 'six_months_credit':
                     alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
