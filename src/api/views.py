@@ -152,7 +152,16 @@ class ZohoCODStageChange(SmsService):
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             if web_tracking_lead_source == 'INFACCESSTRADE':
-                Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
+                try:
+                    Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
+                except:
+                    logger.exception('Affiliate.accesstrade_order_cod_close_lost')
+            if lead_source == 'Affiliate_ADPIA':
+                try:
+                    Affiliate.adpia_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership,
+                                                     price=amount, reason="")
+                except:
+                    logger.exception('Affiliate.adpia_order_cod_close_lost')
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
