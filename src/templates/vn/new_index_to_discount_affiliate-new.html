@@ -1173,7 +1173,9 @@
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
 {% include "promo_campaigns/section/stripe_section.html" %}
-
+{% if lead_source == 'Affiliate_ADPIA' %}
+{% include "vn/payment/section/ADPIA_integration_script.html" %}
+{% endif %}
 <script>
 
 $("document").ready(function () {
