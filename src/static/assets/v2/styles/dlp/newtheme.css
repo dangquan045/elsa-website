@@ -73,7 +73,7 @@ a {
     height: 850px;
 }
 #body-section .row {
-    justify-content: center;
+    justify-content: space-evenly;
 }
 #body-section h2 {
     font-size: 1.5rem;
@@ -277,6 +277,7 @@ td {
     padding-top: 12rem;
     position: absolute;
     width: 995px;
+    justify-content: space-evenly;
 }
 #body-section-4 {
     background: linear-gradient(180deg, #3321A3 -14.55%, #0D0D25 127.6%);
@@ -566,6 +567,9 @@ tr:first-child {
 .join {
     padding: 1.5rem 7rem 2.6rem;
     justify-content: center;
+}
+.plan-mobile {
+    display: none;
 }
 @media (min-width: 1500px) {
     .plans-list {
@@ -857,6 +861,12 @@ tr:first-child {
     }
 }
 @media (max-width: 576px) {
+    .plan-mobile {
+        display: block;
+    }
+    .plan-desktop {
+        display: none;
+    }
     .join-box {
         margin: 0 4rem 1rem;
     }
@@ -881,7 +891,7 @@ tr:first-child {
         padding: 12.5rem 0rem 4rem;
     }
     .plan-box { 
-        margin-bottom: 1rem;
+        margin-bottom: 2rem;
     }
     .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
         width: 125%;
