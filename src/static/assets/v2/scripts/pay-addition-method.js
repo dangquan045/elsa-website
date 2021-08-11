@@ -113,6 +113,7 @@ var showModal = function () {
 var showLoginModal = function () {
     var session_token = getSessionToken();
     if (!session_token) {
+        $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
     } else {
         $("#js-elsa-signup").modal('hide');
