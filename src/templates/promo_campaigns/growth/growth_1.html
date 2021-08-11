@@ -4,7 +4,6 @@
 {% load ui_filters %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -179,6 +178,24 @@
       <div class="row plans-list">
         <div class="col-lg-8 col-md-10 col-sm-12 col-10">
           <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
+              <div class="plan-box">
+                <div class="row" style="padding-top: 70px;">
+                  <div class="col-lg-12">
+                    <p class="plan-duration">1 months</p>
+                  </div>
+                  <div class="col-lg-12 ">
+                    <p class="plan-price">$11.99<span>/m</span></p>
+                  </div>
+                  <div class="col-lg-12 ">
+                    <a class="plan-button-white" data-toggle="modal" data-target="#form">Purchase</a>
+                  </div>
+                  <div class="col-lg-12 ">
+                    <p class="plan-info">Billed $11.99 monthly</p>
+                  </div>
+                </div>
+              </div>  
+            </div>
             <div class="col-lg-6 col-md-6 col-sm-6">
               <div class="plan-box">
                 <div class="row">
@@ -203,7 +220,7 @@
                 </div>
               </div>  
             </div>
-            <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="col-lg-6 col-md-6 col-sm-6 plan-mobile">
               <div class="plan-box">
                 <div class="row" style="padding-top: 70px;">
                   <div class="col-lg-12">
@@ -776,9 +793,9 @@ Cancel anytime!</p>
            
        $(document).ready(function() {
            $("#testimonial-slider").owlCarousel({
-               items : 3,
-               itemsDesktop:[1199,3],
-               itemsDesktopSmall:[980,2],
+               items : 4,
+               itemsDesktop:[1600,3],
+               itemsDesktopSmall:[1100,2],
                itemsMobile : [600,1],
                navigation:true,
                navigationText:["",""],
