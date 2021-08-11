@@ -239,7 +239,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('lifetime_membership')" type="button" class="select-plan mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -274,7 +274,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('two_years_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -309,7 +309,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_year_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -327,7 +327,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('six_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -345,7 +345,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('three_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -363,7 +363,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_month_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -451,7 +451,7 @@
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													<button onclick="selectOriginPackage('{{member}}')" type="button" class="select-plan select-package"
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
 													{% if member == "lifetime_membership" %}
 														{% trans "BUY ELSA PRO LIFETIME" %}
@@ -1075,7 +1075,7 @@
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
 		<!-- Modal Login-->
-	% include "vn/payment/section/login_api_form.html" %}
+	{% include "vn/payment/section/login_api_form.html" %}
 
 
 	<!-- Modal -->
@@ -1172,7 +1172,7 @@
 	<script>
 	function selectOriginPackage(member)
 	{
-		newSelectMembership(member);
+		selectOriginPackage(member);
 	}
 	</script>
 {% endif %}
