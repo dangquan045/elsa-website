@@ -482,31 +482,27 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
                 json_data['order_no'] = data['order_no']
                 return json_data
 
-        resp = self.get_stripe_token(amt, data["currency"])
-        if not resp.get('is_error'):
-            payment = resp.get('response')
-            token = payment.get('id')
-            session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'], data['phone'], data['email'], data['discount_code'],
-                                                                     data['voucher'], data['type'], data['name'], str(amt),
-                                                                     data["currency"], data['lead_source'], crm_id, data['device'])
-            json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(token, session)
+        session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'], data['phone'], data['email'], data['discount_code'],
+                                                                 data['voucher'], data['type'], data['name'], str(amt),
+                                                                 data["currency"], data['lead_source'], crm_id, data['device'])
+        json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(crm_id, session)
 
-            Subscription.new(crm_id=crm_id,
-                             email=data['email'],
-                             membership=data['membership'],
-                             name=data['name'],
-                             phone=data['phone'],
-                             session_token=data['session_token'],
-                             user_ip=data['user_ip'],
-                             discount_code=data['discount_code'],
-                             voucher=data['voucher'],
-                             type=data['type'],
-                             currency=data['currency'],
-                             lead_source=data['lead_source'],
-                             order_id=json_data['order_no'],
-                             amount=str(amt),
-                             method=settings.STRIPE_METHOD
-                             )
+        # Subscription.new(crm_id=crm_id,
+        #                  email=data['email'],
+        #                  membership=data['membership'],
+        #                  name=data['name'],
+        #                  phone=data['phone'],
+        #                  session_token=data['session_token'],
+        #                  user_ip=data['user_ip'],
+        #                  discount_code=data['discount_code'],
+        #                  voucher=data['voucher'],
+        #                  type=data['type'],
+        #                  currency=data['currency'],
+        #                  lead_source=data['lead_source'],
+        #                  order_id=json_data['order_no'],
+        #                  amount=str(amt),
+        #                  method=settings.STRIPE_METHOD
+        #                  )
         return json_data
 
 

@@ -396,6 +396,13 @@ class SuccessPayment(models.Model):
         unique_data = {key: kwargs.get(key, '') for key in unique_fields}
         return cls.objects.update_or_create(defaults=model_data, **unique_data)
 
+    @classmethod
+    def get(cls, **kwargs):
+        try:
+            return cls.objects.get(**kwargs)
+        except cls.DoesNotExist:
+            return None
+
 
 class ElsaModel(models.Model):
     unique_fields = ['id']

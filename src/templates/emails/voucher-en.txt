@@ -1,7 +1,7 @@
 {% load ui_filters %}
 Dear {{ name }}
 
-Thank you for your payment. Your transaction has been completed, and a receipt for your purchase has been emailed to you. You may log into your account at www.paypal.com to view details of this transaction.
+Thank you for your payment. Your transaction has been completed, and a receipt for your purchase has been emailed to you. {% if method is not None %}{% else %}You may log into your account at www.paypal.com to view details of this transaction.{% endif %}
 
 Thanks a lot for your subscription to ELSA Pro membership from {{ discount_code }}
 

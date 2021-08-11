@@ -15,7 +15,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
-from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription
+from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription, SuccessPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -1287,7 +1287,7 @@ class StripeSubNotify(XenditNotify):
         device = ''
         method = self._method
         phone = ''
-        amount = data.get('amount')
+        amount = data.get('revenue') or data.get('amount')
         currency = data.get('currency') or self._default_currency
         status = data.get('status')
         next_bill = data.get('next_bill')
@@ -1304,9 +1304,9 @@ class StripeSubNotify(XenditNotify):
                 membership_name = ''
                 alternative_start_date = datetime.datetime.utcnow()
                 alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
-                if membership == 'one_year_membership':
+                if membership == 'one_year_credit':
                     membership_name = 'annual'
-                elif membership == 'two_years_membership':
+                elif membership == 'two_years_credit':
                     membership_name = '2-year'
                 elif membership == 'six_months_credit':
                     membership_name = '6-month'
@@ -1323,9 +1323,9 @@ class StripeSubNotify(XenditNotify):
                 template = 'sub-stripe-new'
                 alternative_start_date = datetime.datetime.utcnow()
                 alternative_next_billing_date = datetime.datetime.utcnow()
-                if membership == 'one_year_membership':
+                if membership == 'one_year_credit':
                     alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
-                elif membership == 'two_years_membership':
+                elif membership == 'two_years_credit':
                     alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
                 elif membership == 'six_months_credit':
                     alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
@@ -1902,21 +1902,15 @@ class StripeNotify(BasePaymentView):
         voucher_list = []
         voucher_created = False
         auto_redeem_failed = False
+        crm_id = order_no.replace(self._method, '')
 
         try:
-            data = Subscription.get(order_id=order_no)
+            data = SuccessPayment.get(crm_id=crm_id)
             if data is not None:
-                is_redeemed = data.is_success
-                voucher_created = self.check_voucher_created(order_no)
-                if voucher_created:
-                    vouchers = self.get_voucher_list(order_no)
-                    print(f'voucher_list {order_no} {vouchers}')
-                    if is_redeemed:
-                        vouchers.pop(0)
-                        voucher_list = vouchers
-                    elif len(data.reason) > 0:
-                        voucher_list = vouchers
-                        auto_redeem_failed = True
+                is_redeemed = True
+                voucher_created = True
+                discount_info = data.discount_info
+                voucher_list = discount_info.get('voucher')
         except Exception as e:
             logger.exception(f'Get StripeNotify {str(e)}')
             pass
@@ -1927,7 +1921,7 @@ class StripeNotify(BasePaymentView):
         page_template = 'pages/payment/thank-you-stripe.html'
         p_id = request.GET.get('id', '')
         is_check_voucher = request.GET.get('is_check_voucher', '0')
-        order_no = f"{self._method}{p_id}"
+        order_no = request.GET.get('order_id', '')
 
         is_redeemed = False
         voucher_list = []
@@ -1959,39 +1953,29 @@ class StripeNotify(BasePaymentView):
         logger.info(f'[StripeNotify] {body}')
 
         event = body.get('event', '')
-        method = self._method
-        if body.get('event') == 'Succeeded':
-            data = body['data']
-            order_no = f"{self._method}{data['id']}"
+        if event == 'Succeeded':
+            data = body.get('data', {})
+            order_no = data.get('order_id', '')
 
             try:
                 payment_info = self._tweak.get_user_info(order_no)
-
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
-                    amount = float(amount)
+                    amount = float(data.get('revenue') or data.get('amount'))
                     discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
                     usd_amount = self.convert_to_usd(amount, currency)
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
 
-                    is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
-                    logger.info(f'Stripe {crm_id} {order_no} {voucher_dict} auto redeem {is_auto_redeem}')
-
-                    # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
-                    # to implement something like that
-                    if len(list(voucher_dict.keys())) > 1:
-                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-                    else:
-                        voucher_list = self.list_from_dict(voucher_dict)
-                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, c_email, discount_code, membership)
+                    voucher_list = [str(membership)]
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                              membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
+                                              membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                        membership, usd_amount, formatted_date=formatted_date, device=device, method=method)
+                                        membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
@@ -2000,10 +1984,10 @@ class StripeNotify(BasePaymentView):
                                                      'payment_amount': amount, 'payment_currency': currency,
                                                      'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                                       campaign_info={})
-                    if len(list(voucher_dict.keys())) > 1:
+                    if len(list(voucher_dict.keys())) > 0:
                         if name == '':
                             name = self.get_name('')
-                        self.send_email(name, c_email, voucher_list, discount_code, '', is_auto_redeem=is_auto_redeem)
+                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
                     template = 'onetime-stripe-en'
