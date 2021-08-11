@@ -840,7 +840,15 @@ class BasePaymentView(BaseView, s3.Converter):
                     'discount': _discount,
                     'phone': user_info.get('phone'),
                 }
-                Affiliate.accesstrade_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
+                try:
+                    Affiliate.accesstrade_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
+                except:
+                    logger.exception('Affiliate.accesstrade_order')
+            if lead_source == 'Affiliate_ADPIA':
+                try:
+                    Affiliate.adpia_order(web_tracking_lead_source, lead_id, payment_info,  method=method.upper())
+                except:
+                    logger.exception('Affiliate.adpia_order')
             logger.info(f'save_payment finish')
         except Exception as eee:
             email.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')

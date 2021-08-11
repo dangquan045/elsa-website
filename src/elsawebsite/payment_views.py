@@ -747,7 +747,7 @@ class PayooNotify(BasePaymentViewVN):
         order_no = request.GET.get('order_no', '')
         if order_no == '':
             logger.warning('Thankyou payoo is missing order_no')
-            return render(request, page_template,
+            return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
         crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
@@ -788,7 +788,11 @@ class PayooNotify(BasePaymentViewVN):
                 try:
                     self.wait_for_auto_redeem(order_no)
                     page_template = 'vn/subscribes/thankyou.html'
-                    return render(request, page_template)
+                    return render(request, page_template,
+                                  {
+                                      "amt": total_amount, "currency": "VND",
+                                      "facebook_pixel": ["325175681738700"],
+                                  })
                 except:
                     logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
@@ -797,8 +801,12 @@ class PayooNotify(BasePaymentViewVN):
             name = 'quý khách hàng'
             customer_email = 'EMAIL'
             return render(request, page_template,
-                          {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, "is_auto_redeem": False})
+                          {
+                              "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                              "discount_code": discount_code, "is_auto_redeem": False,
+                              "amt": total_amount, "currency": "VND",
+                              "facebook_pixel": ["325175681738700"],
+                          })
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1406,7 +1414,11 @@ class MomoReturn(BasePaymentViewVN):
                 try:
                     self.wait_for_auto_redeem(order_id)
                     page_template = 'vn/subscribes/thankyou.html'
-                    return render(request, page_template)
+                    return render(request, page_template,
+                                  {
+                                      "amt": amount, "currency": "VND",
+                                      "facebook_pixel": ["325175681738700"],
+                                  })
                 except:
                     logger.exception('wait_for_auto_redeem on momo thankyou api')
 
@@ -1415,8 +1427,12 @@ class MomoReturn(BasePaymentViewVN):
             name = 'quý khách hàng'
             customer_email = 'EMAIL'
             return render(request, page_template,
-                          {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, "is_auto_redeem": False})
+                          {
+                              "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                              "discount_code": discount_code, "is_auto_redeem": False,
+                              "amt": amount, "currency": "VND",
+                              "facebook_pixel": ["325175681738700"],
+                          })
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})

@@ -633,6 +633,9 @@ class PaymentCOD(BaseView):
                 logger.info(f'cod {web_tracking_lead_source} {record_id}')
                 Affiliate.accesstrade_create_order(web_tracking_lead_source, record_id, method='COD',
                                                    cookie=request.COOKIES)
+            if request.GET.get('lead_source') == 'Affiliate_ADPIA':
+                Affiliate.adpia_create_order(web_tracking_lead_source, record_id, method='COD',
+                                                   cookie=request.COOKIES)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
         except:
             logger.exception('/payment GET save_cod_info ')
@@ -864,6 +867,28 @@ class PaymentLead(BaseLeadView):
         else:
             logger.warning("can't get lead by id %s" % lead_id)
             return HttpResponseRedirect(redirect_url)
+
+
+class PaymentLeadSpecial(PaymentLead):
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment.html'
+    discount_code = 'TLSALE'
+    allow_paypal = True
+    allow_discount = True
+
+    # def get_amount(self, membership, discount_code='', currency=''):
+    #     order_description, amount_order =
+
+    # def get_first_discount_plan(self, membership, discount_code='', currency=''):
+    #     _ = super(PaymentLeadSpecial, self).get_first_discount_plan(membership, discount_code='', currency='')
+    #     _.update(
+    #         {
+    #             'discount_percent': discount_percent,
+    #             'discount_price': discount_price,
+    #             'usd': usd,
+    #         }
+    #     )
+    #     return _
 
 
 class AjaxVat(BaseLeadView):

@@ -152,7 +152,16 @@ class ZohoCODStageChange(SmsService):
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             if web_tracking_lead_source == 'INFACCESSTRADE':
-                Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
+                try:
+                    Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
+                except:
+                    logger.exception('Affiliate.accesstrade_order_cod_close_lost')
+            if lead_source == 'Affiliate_ADPIA':
+                try:
+                    Affiliate.adpia_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership,
+                                                     price=amount, reason="")
+                except:
+                    logger.exception('Affiliate.adpia_order_cod_close_lost')
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
@@ -649,9 +658,9 @@ class LandingPageB2BView(View):
         try:
             json_data = json.loads(request_data)
         except json.JSONDecodeError as e:
-            logger.error(str(e))
-            return HttpResponse(status=400)
-
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
         if not self.check_capcha(request):
             json_resp = {
                 "success": False,
@@ -703,7 +712,7 @@ class LandingPageB2BView(View):
             message = note
 
         # ads params
-        search = request.POST.get('search', self.get_referrer(request))
+        search = json_data.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
         ads_params = ["utm_source",
                       "utm_medium",
@@ -798,7 +807,13 @@ class LandingPageB2BView(View):
             self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
                                           company_size, job_title, contact_email, country, phone_number, message,
                                           type_of_contact, lead_source, promotion_package, job_function,
-                                          contact_id, company_id='', _type="Duplicated")
+                                          contact_id='', company_id='', _type="Duplicated")
+            json_resp = {
+                "success": False,
+                "msg": "Contact already exists"
+            }
+
+            return HttpResponse(status=400, content=json.dumps(json_resp))
 
         json_resp = {
             "success": True
