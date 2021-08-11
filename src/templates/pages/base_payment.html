@@ -42,7 +42,7 @@
             {% for p in facebook_pixel %}
                fbq('init', '{{p}}');
                fbq('trackSingle', '{{p}}', 'Purchase', {
-                     value: {{amt}}},
+                     value: {{amt}},
                      currency: "{{currency}}",
                });
             {% endfor %}
