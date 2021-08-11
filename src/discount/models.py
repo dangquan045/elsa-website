@@ -168,8 +168,13 @@ class DiscountCode(models.Model):
         else:
             _memberships = memberships
         return {
-            key: min(self.reduce_percent(float(price), float(str(mapping[key][0]))), self.reduce_money(float(price), mapping[key][1]))
-            for key in _memberships
+            **{
+                key: min(self.reduce_percent(float(price), float(str(mapping[key][0]))), self.reduce_money(float(price), mapping[key][1]))
+                for key in _memberships if key in mapping
+            },
+            **{
+                key: float(price) for key in _memberships if key not in mapping
+            }
         }
 
     def apply_discount_percent_only(self, price, memberships):
