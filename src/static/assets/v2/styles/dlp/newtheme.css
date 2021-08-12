@@ -176,7 +176,7 @@ a {
     line-height: 1.5rem;
     display: inline-block;
     margin-top: 1.5rem;
-    color: white !important;
+    color:white !important;
     text-transform: uppercase;
 }
 .plan-button-blue:hover {
@@ -237,6 +237,12 @@ a {
 }
 .mb-12 {
     margin-bottom: -12px;
+}
+.pt-3 {
+    padding-top: 3rem !important;
+}
+.m-150 {
+    margin-top: -10rem !important;
 }
 .none {
     display: none;
@@ -802,12 +808,15 @@ tr:first-child {
     }
 }
 @media (max-width: 768px) {
+    #body-section .mobile {
+        height: 535px;
+    }
     .carousel-item {
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        transition: -webkit-transform 1.5s ease-in-out;
-        transition: transform 1.5s ease-in-out;
-        transition: transform 1.5s ease-in-out,-webkit-transform 1.5s ease-in-out;
+        transition: -webkit-transform 2s ease-in-out;
+        transition: transform 2s ease-in-out;
+        transition: transform 2s ease-in-out,-webkit-transform 2s ease-in-out;
     }
     .appstore, .googleplay {
         height: 47px;
@@ -871,7 +880,7 @@ tr:first-child {
     #body-section-2 h2 {
         font-size: 0.9rem;
         line-height: 1.3rem;
-        padding-top: 5.25rem;
+        padding: 5.25rem 4rem;
     }
     .plan-elsa-pro-title {
         font-size: 2rem;
@@ -937,6 +946,9 @@ tr:first-child {
     }
 }
 @media (max-width: 576px) {
+    #body-section .mobile {
+        height: 850px;
+    }
     .plan-mobile {
         display: block;
     }
@@ -1008,3 +1020,4 @@ tr:first-child {
         width: 133%;
     }
 }
+
