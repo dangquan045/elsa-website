@@ -149,10 +149,10 @@
 
 <body>
     <div class="header-bg">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/desktop_banner.svg" class="desktop">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/mobile_banner.svg" class="mobile">
-      <h1>
-        Summer's Special Offer <br>50% OFF for new subscribers!
+      <img src="{{info.section_background_desktop}}" class="desktop">
+      <img src="{{info.section_background_mobile}}" class="mobile">
+      <h1 style="color:{{info.title_text_color}}">
+        {{ content.banner_title|safe }}
       </h1>
     </div>
     <section id="body-section" class="text-center">
