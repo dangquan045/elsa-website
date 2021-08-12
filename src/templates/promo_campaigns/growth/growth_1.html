@@ -758,8 +758,8 @@ Cancel anytime!</p>
            //do something later when date is reached
            if (distance < 0) {
              clearInterval(x);
-             document.getElementById("countdown").remove();
-             document.getElementById("countdown-text").remove();
+             document.getElementById("countdown").classList.add("none");
+             document.getElementById("countdown-text").classList.add("none");
              document.getElementById("countdown-margin").classList.add("m-150")
              document.getElementById("countdown-margin-2").classList.add("m-150")
              document.getElementById("plans-list").classList.add("pt-3")
