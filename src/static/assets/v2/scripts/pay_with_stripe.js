@@ -9,7 +9,10 @@ var emailOnPay = '';
 
 // call after pay stripe
 function stripePaymentMethodHandler(result) {
+    
     if (result.error) {
+        stopLoadingL();
+        unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
@@ -82,6 +85,8 @@ var initStripe = function () {
             showSigninRequiredModal();
         }
         else {
+            loadingL();
+            lockStripeSubmit();
             if (payment_method_id === '-1') {
                 stripe.createToken(cardElement, {
                     name: $('#name').val()
@@ -117,6 +122,7 @@ var payWithCard = function (json) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
+            unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
         }
     });
@@ -142,9 +148,11 @@ var payWithCardSubscription = function (token, json) {
                 window.location.href = `/payment/thank-you/sub_stripe`;
             }
             stopLoadingL();
+            unlockStripeSubmit();
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
+            unlockStripeSubmit();
             if (jqXhr.status == 409)
             {
                 // already subscription
@@ -221,11 +229,13 @@ var onetimeStripeOrder = function (token) {
                     prepareOnetimePayWithCard(order_no, token);
                 } else {
                     stopLoadingL();
+                    unlockStripeSubmit();
                     showUpgradeErrorModal();
                 }
             }
         ).fail(function () {
             stopLoadingL();
+            unlockStripeSubmit();
             showUpgradeErrorModal();
         });
     }
@@ -389,6 +399,16 @@ function resetError() {
     $('#card-element').removeClass('card-element-error');
     $('#card-error').text('');
     $('#submit').attr('disabled', false);
+}
+
+function lockStripeSubmit()
+{
+    $('#submit-stripe').attr('disabled', true);
+}
+
+function unlockStripeSubmit()
+{
+    $('#submit-stripe').attr('disabled', false);
 }
 
 $("document").ready(function () {
