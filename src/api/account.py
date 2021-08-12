@@ -217,7 +217,7 @@ class SignUp(LoginView):
                 {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id,'user_email':user_email,'server': server}), content_type='application/json', status=201)
 
         elif response.status_code == 409:
-            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
+            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Account already exists. Please log in.'
             return HttpResponse(json.dumps(
                 {'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx

@@ -145,7 +145,14 @@ var payWithCardSubscription = function (token, json) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (jqXhr.status == 409)
+            {
+                // already subscription
+                showSubscriptionConflictErrorAlert();
+            }else
+            {
+                showPayErrorAlert(jqXhr.responseJSON.detail);
+            }
         }
     });
 };

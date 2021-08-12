@@ -428,6 +428,10 @@
                             <!-- We'll put the error messages in this element -->
                             <p id="card-error" role="alert"></p>
                             <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
+                            <div id="pay-conflict-error" style="display:none;">
+                            <div class="alert alert-danger" role="alert" >Oops! There is already one subscription linked to this account. Please create a new account with a different email address to subscribe again.</div>
+                            <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and create a new account</a>
+                            </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
                                 <span id="button-text">{% trans 'Confirm' %}</span>

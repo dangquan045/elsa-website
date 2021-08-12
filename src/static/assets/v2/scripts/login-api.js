@@ -107,6 +107,10 @@ var saveSessionInfo = function (sessionToken, userId, email) {
     localStorage.setItem("session_token", JSON.stringify(object));
 }
 
+var removeSessionInfo = function() {
+    localStorage.removeItem("session_token");
+}
+
 var getActiveSession = function (object) {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
