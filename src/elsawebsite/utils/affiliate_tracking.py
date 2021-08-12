@@ -359,7 +359,7 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
       "clickid": click_id,
       "customer": name,
     }
-    token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}')
+    token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}'.encode('ascii')).decode('ascii')
     res = requests.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
                         headers={
                             'Authorization': f'Authorization {token}',
