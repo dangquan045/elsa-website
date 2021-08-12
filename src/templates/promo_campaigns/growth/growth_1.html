@@ -156,10 +156,10 @@
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile">
-      <h2>
-        First <span>100 users</span> with get this discount within
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop" id="countdown-margin">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile" id="countdown-margin-2">
+      <h2 id="countdown-text">
+        {{ content.countdown_title|safe }}
       </h2>
       <div id="countdown">
         <ul>
@@ -175,14 +175,14 @@
           <span>Mins</span>
         </div>
       </div>
-      <div class="row plans-list m-0">
+      <div class="row plans-list m-0" id="plans-list">
         <div class="col-lg-8 col-md-10 col-sm-12 col-10">
           <div class="row">
             <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
               <div class="plan-box">
                 <div class="row" style="padding-top: 70px;">
                   <div class="col-lg-12">
-                    <p class="plan-duration">1 months</p>
+                    <p class="plan-duration">1 month</p>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-price">$11.99<span>/m</span></p>
@@ -224,7 +224,7 @@
               <div class="plan-box">
                 <div class="row" style="padding-top: 70px;">
                   <div class="col-lg-12">
-                    <p class="plan-duration">1 months</p>
+                    <p class="plan-duration">1 month</p>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-price">$11.99<span>/m</span></p>
@@ -743,25 +743,26 @@ Cancel anytime!</p>
 </script>
 <script>
     (function () {
-     const second = 1000,
+      const second = 1000,
            minute = second * 60,
            hour = minute * 60,
            day = hour * 24;
-   
-     let birthday = "Aug 16, 2021 00:00:00",
-         countDown = new Date(birthday).getTime(),
-         x = setInterval(function() {    
-   
-           let now = new Date().getTime(),
-               distance = countDown - now;
-   
-           document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
-             document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
-             document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
-   
+      let endDate = info.countdown_end_date,
+          countDown = new Date(endDate).getTime(),
+          x = setInterval(function() {    
+            let now = new Date().getTime(),
+                distance = countDown - now;
+            document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
+            document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
+            document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
            //do something later when date is reached
            if (distance < 0) {
              clearInterval(x);
+             document.getElementById("countdown").remove();
+             document.getElementById("countdown-text").remove();
+             document.getElementById("countdown-margin").classList.add("m-150")
+             document.getElementById("countdown-margin-2").classList.add("m-150")
+             document.getElementById("plans-list").classList.add("pt-3")
            }
            //seconds
          }, 0)
