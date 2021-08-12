@@ -107,7 +107,7 @@ class InfluencerView(BaseLandingView):
                 'discount_code': self.prefix,
                 'online_code': self.prefix,
                 'lead_source': influencer.lead_source or '',
-                'web_tracking_lead_source': self.prefix,
+                'web_tracking_lead_source': influencer.lead_source or self.prefix,
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
                 'country': country,

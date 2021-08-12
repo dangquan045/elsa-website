@@ -98,6 +98,7 @@ def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', 
             phone = json_data['Phone']
             second_discount_code = json_data['Discount_Code']
             price = json_data['Amount']
+            discount_code = json_data['Discount_Code_Selling_Price']
         except Exception:
             logger.exception('accesstrade_create_order')
             raise
@@ -109,7 +110,7 @@ def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', 
     if not second_discount_code or second_discount_code == 'None':
         discount = 0
     else:
-        discount_code = 'INFACCESSTRADE'
+        # discount_code = 'INFACCESSTRADE'
         discount_first = DiscountFirst(discount_code, 'vnd')
         discount_price, list_price = discount_first.get_price_info(None, package)
         discount = round((discount_price - price)/discount_price)
