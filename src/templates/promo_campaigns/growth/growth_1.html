@@ -156,26 +156,28 @@
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop" id="countdown-margin">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile" id="countdown-margin-2">
-      <h2 id="countdown-text">
-        {{ content.countdown_title|safe }}
-      </h2>
-      <div id="countdown">
-        <ul>
-          <li><span id="days"></span></li>
-           <li><span>:</span></li>
-          <li><span id="hours"></span></li>
-          <li><span>:</span></li>
-          <li><span id="minutes"></span></li>
-        </ul>
-        <div>
-          <span>Days</span>
-          <span>Hours</span>
-          <span>Mins</span>
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
+      {% if distance_status == 1 %}
+        <h2 id="countdown-text">
+          {{ content.countdown_title|safe }}
+        </h2>
+        <div id="countdown">
+          <ul>
+            <li><span id="days"></span></li>
+            <li><span>:</span></li>
+            <li><span id="hours"></span></li>
+            <li><span>:</span></li>
+            <li><span id="minutes"></span></li>
+          </ul>
+          <div>
+            <span>Days</span>
+            <span>Hours</span>
+            <span>Mins</span>
+          </div>
         </div>
-      </div>
-      <div class="row plans-list m-0" id="plans-list">
+      {% endif %}
+      <div class="row plans-list m-0{% if distance_status == 0 %} pt-3{% endif %}" id="plans-list">
         <div class="col-lg-8 col-md-10 col-sm-12 col-10">
           <div class="row">
             <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
@@ -224,7 +226,7 @@
               <div class="plan-box">
                 <div class="row" style="padding-top: 70px;">
                   <div class="col-lg-12">
-                    <p class="plan-duration">1 month</p>
+                    <p class="plan-duration">1 months</p>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-price">$11.99<span>/m</span></p>
@@ -760,9 +762,9 @@ Cancel anytime!</p>
              clearInterval(x);
              document.getElementById("countdown").classList.add("none");
              document.getElementById("countdown-text").classList.add("none");
-             document.getElementById("countdown-margin").classList.add("m-150")
-             document.getElementById("countdown-margin-2").classList.add("m-150")
-             document.getElementById("plans-list").classList.add("pt-3")
+             document.getElementById("countdown-margin").classList.add("m-150");
+             document.getElementById("countdown-margin-2").classList.add("m-150");
+             document.getElementById("plans-list").classList.add("pt-3");
            }
            //seconds
          }, 0)
