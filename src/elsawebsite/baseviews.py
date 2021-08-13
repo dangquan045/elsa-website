@@ -1058,7 +1058,7 @@ class BaseLead(BasePaymentView):
     not_allow_cod = False
     allow_payoo_qr = True
     tracking_lead = True
-    check_discount_url = '/payment/check-discount'
+    check_discount_url = '/payment/check-discount-multi'
 
     def get_referrer(self, request):
         url = request.META.get('HTTP_REFERER', '')
