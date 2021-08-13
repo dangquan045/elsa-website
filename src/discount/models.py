@@ -70,7 +70,7 @@ class DiscountCode(models.Model):
     oxford_intermediate_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     oxford_upper_intermediate_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     oxford_advanced_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    oxford_all_books_money = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    oxford_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     # oxford_starter_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     # oxford_elementary_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
