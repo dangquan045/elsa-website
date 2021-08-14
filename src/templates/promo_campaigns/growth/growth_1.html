@@ -158,6 +158,7 @@
     <section id="body-section" class="text-center">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
+      
       {% if distance_status == 1 %}
         <h2 id="countdown-text">
           {{ content.countdown_title|safe }}
@@ -177,137 +178,290 @@
           </div>
         </div>
       {% endif %}
-      <div class="row plans-list m-0{% if distance_status == 0 %} pt-3{% endif %}" id="plans-list">
-        <div class="col-lg-8 col-md-10 col-sm-12 col-10">
-          <div class="row">
-            <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
-              <div class="plan-box">
-                <div class="row" style="padding-top: 70px;">
-                  <div class="col-lg-12">
-                    <p class="plan-duration">1 month</p>
+      <!--Display 2 offers-->
+      <div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
+        {% if info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.one_month_credit or info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.lifetime_membership %}
+          <div class="{% if info.pricing_boxes_setting.one_month_credit %}col-lg-8 {% else %}col-lg-10 {% endif %} col-md-10 col-sm-12 col-10">
+            <div class="row">
+              <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
+                <div class="plan-box">
+                   <!--2 offers - one month - desktop -->
+                  {% if info.pricing_boxes_setting.one_month_credit %}
+                    <div class="row" style="padding-top: 70px;">
+                      <div class="col-lg-12">
+                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <a class="plan-button-white" href="javascript:;" data-type="one_month_credit"
+                                {% if country == 'VN' %}onclick="payment.step1(1)"
+                                {% else %}onclick="selectPackage('one_month')"{% endif %}>{{ content.pricing_boxes.one_month_credit.button_text }}</a>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                  <!--2 offers - lifetime - desktop -->
+                  {% if info.pricing_boxes_setting.lifetime_membership %}
+                    <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
+                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                        <div class="col-lg-12  mt-16">
+                          <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
+                        </div>
+                      {% endif %} 
+                      <div class="col-lg-12 ">
+                        <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                          {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                            <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                          {% else %} 
+                            <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                          {% endif %} 
+                      </div>
+                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                        <div class="col-lg-12 ">
+                          <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                        </div>
+                      {% endif %} 
+                      <div class="col-lg-12 ">
+                        <a class="plan-button-blue" href="javascript:;" data-type="lifetime_membership"
+                        {% if country == 'VN' %}onclick="payment.step1()"
+                        {% else %}onclick="selectPackage('life_time')" {% endif %}>{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>  
+              </div>
+              <!--2 offers - one year -->
+              <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="plan-box">
+                  <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.one_year_credit.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
+                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                      <div class="col-lg-12  mt-16">
+                        {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
+                          <p class="plan-offer">{{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month | compare_monthly_prices:prices.base_prices.one_month_credit }}% OFF</p>
+                        {% else %} 
+                          <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
+                        {% endif %}  
+                      </div>
+                      {% if content.pricing_boxes.one_year_credit.box_title != '' and info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
+                        <div class="col-lg-12">
+                          <p class="plan-best">{{ content.pricing_boxes.one_year_credit.box_title }}</p>
+                        </div>
+                      {% endif %}
+                    {% endif %}
+                    <div class="col-lg-12 ">
+                      <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
+                    </div>
+                    <div class="col-lg-12 ">
+                      {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
+                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                        <p class="plan-price blue">{{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                        {% else %}
+                          <p class="plan-price blue">{{ prices.base_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                        {% endif %}
+                      {% else %}
+                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                          <p class="plan-price-2">{{ prices.discount_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
+                        {% else %}
+                          <p class="plan-price-2">{{ prices.base_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
+                        {% endif %}
+                      {% endif %}
+                    </div>
+                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.discount_type == 'on_base_price' and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                      <div class="col-lg-12 ">
+                        <p class="plan-price-strike">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                      </div>
+                    {% endif %} 
+                    <div class="col-lg-12 ">
+                      <a class="plan-button-blue" href="javascript:;" data-type="one_year_credit"
+                      {% if country == 'VN' %}onclick="payment.step1(1)"
+                      {% else %}onclick="selectPackage('one_year')"{% endif %}>{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                    </div>
+                    <div class="col-lg-12 ">
+                      <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
+                    </div>
                   </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-price">$11.99<span>/m</span></p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <a class="plan-button-white" data-toggle="modal" data-target="#form">Purchase</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">Billed $11.99 monthly</p>
-                  </div>
-                </div>
-              </div>  
-            </div>
-            <div class="col-lg-6 col-md-6 col-sm-6">
-              <div class="plan-box">
-                <div class="row">
-                  <div class="col-lg-12  mt-16">
-                    <p class="plan-offer">76% OFF</p>
-                  </div>
-                  <div class="col-lg-12">
-                    <p class="plan-best">Best value !</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-duration">12 months</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-price blue">$2.83<span>/m</span></p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">Purchase</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">Billed <span class="strike">$74.00</span> $34.00 annually</p>
-                  </div>
-                </div>
-              </div>  
-            </div>
-            <div class="col-lg-6 col-md-6 col-sm-6 plan-mobile">
-              <div class="plan-box">
-                <div class="row" style="padding-top: 70px;">
-                  <div class="col-lg-12">
-                    <p class="plan-duration">1 months</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-price">$11.99<span>/m</span></p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <a class="plan-button-white" data-toggle="modal" data-target="#form">Purchase</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">Billed $11.99 monthly</p>
-                  </div>
-                </div>
-              </div>  
+                </div>  
+              </div>
+              <div class="col-lg-6 col-md-6 col-sm-6 plan-mobile">
+                <div class="plan-box">
+                  <!--2 offers - one month - mobile -->
+                  {% if info.pricing_boxes_setting.one_month_credit %}
+                    <div class="row" style="padding-top: 70px;">
+                      <div class="col-lg-12">
+                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <a class="plan-button-white" href="javascript:;" data-type="one_month_credit"
+                        {% if country == 'VN' %}onclick="payment.step1(1)"
+                        {% else %}onclick="selectPackage('one_month')"{% endif %}>{{ content.pricing_boxes.one_month_credit.button_text }}</a>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                  <!--2 offers - lifetime - mobile -->
+                  {% if info.pricing_boxes_setting.lifetime_membership %}
+                    <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
+                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                        <div class="col-lg-12  mt-16">
+                          <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
+                        </div>
+                      {% endif %} 
+                        <div class="col-lg-12 ">
+                          <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
+                        </div>
+                      <div class="col-lg-12 ">
+                        {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                          <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                        {% else %} 
+                          <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                        {% endif %} 
+                      </div>
+                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                        <div class="col-lg-12 ">
+                          <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                        </div>
+                      {% endif %} 
+                      <div class="col-lg-12 ">
+                        <a class="plan-button-blue" href="javascript:;" data-type="lifetime_membership"
+                        {% if country == 'VN' %}onclick="payment.step1()"
+                        {% else %}onclick="selectPackage('life_time')" {% endif %}>{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>  
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-lg-6 col-md-8 col-sm-10 none">
-          <div class="plan-box">
-            <div class="row">
-              <div class="col-lg-12 mt-16">
-                <p class="plan-offer">76% OFF</p>
+        {% elif info.pricing_boxes_setting.free_trial %}
+          <!--1 offer - free trial -->
+          <div class="col-lg-8 col-md-10 col-sm-12">
+            <div class="plan-box mt-4">
+              <div class="row">
+                <div class="col-lg-12  mt-48">
+                  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg" class="plan-elsa-img">
+                </div>
+                <div class="col-lg-12 ">
+                  <p class="plan-elsa-pro-title">{{ content.pricing_boxes.free_trial.trial_title }}</p>
+                </div>
+                <div class="col-lg-12 ">
+                  <p class="plan-info">{{ content.pricing_boxes.free_trial.terms|safe }}</p>
+                </div>
+                <div class="col-lg-12 ">
+                  <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.free_trial.button_text }}</a>
+                </div>
               </div>
-              <div class="col-lg-12">
-                <p class="plan-duration">3 months</p>
+            </div>  
+          </div>
+        {% else %}
+          <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="plan-box">
+              <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.three_months_credit.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
+                <!--1 offer - 3 month -->
+                {% if info.pricing_boxes_setting.three_months_credit %}
+                  {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
+                    <div class="col-lg-12  mt-16">
+                      <p class="plan-offer">{{ prices.discount_percent.three_month_credit }}% OFF</p>
+                    </div>
+                  {% endif %} 
+                  <div class="col-lg-12">
+                    <p class="plan-duration">{{ content.pricing_boxes.three_months_credit.discount_title }}</p>
+                  </div>
+                  <div class="col-lg-12">
+                    {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
+                      <p class="plan-price-2">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
+                    {% else %} 
+                      <p class="plan-price-2">{{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
+                    {% endif %} 
+                  </div>
+                  <div class="col-lg-12">
+                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.three_months_credit.button_text }}</a>
+                  </div>
+                  <div class="col-lg-12">
+                    <p class="plan-info">{{ content.pricing_boxes.three_months_credit.terms|safe }}</p>
+                  </div>
+                {% endif %} 
+                {% if info.pricing_boxes_setting.one_year_credit %}
+                  <!--1 offer - lifetime -->
+                  {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                    <div class="col-lg-12  mt-16">
+                      <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
+                    </div>
+                  {% endif %} 
+                  <div class="col-lg-12 ">
+                    <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
+                  </div>
+                  <div class="col-lg-12 ">
+                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                      <p class="plan-price-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                    {% else %} 
+                      <p class="plan-price-2">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                    {% endif %} 
+                  </div>
+                  {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                    <div class="col-lg-12 ">
+                      <p class="plan-price-strike">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                    </div>
+                  {% endif %} 
+                  <div class="col-lg-12 ">
+                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                  </div>
+                  <div class="col-lg-12 ">
+                    <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
+                  </div>
+                {% endif %} 
+                {% if info.pricing_boxes_setting.lifetime_membership %}
+                  <!--1 offer - lifetime -->
+                  {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                    <div class="col-lg-12  mt-16">
+                      <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
+                    </div>
+                  {% endif %}
+                  <div class="col-lg-12 ">
+                    <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
+                  </div>
+                  <div class="col-lg-12 ">
+                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                      <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                    {% else %} 
+                      <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                    {% endif %} 
+                  </div>
+                  {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                    <div class="col-lg-12 ">
+                      <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                    </div>
+                  {% endif %}
+                  <div class="col-lg-12 ">
+                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                  </div>
+                  <div class="col-lg-12 ">
+                    <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
+                  </div>
+                {% endif %} 
               </div>
-              <div class="col-lg-12">
-                <p class="plan-price-2">$9.99</p>
-              </div>
-              <div class="col-lg-12">
-                <a class="plan-button-blue" data-toggle="modal" data-target="#form">Purchase</a>
-              </div>
-              <div class="col-lg-12">
-                <p class="plan-info">Then <span class="blue">26$</span> after the first 3 months, billed quarterly.  
-Cancel anytime!</p>
-              </div>
-            </div>
+            </div>  
           </div>  
-        </div> 
-        <div class="col-lg-6 col-md-8 col-sm-10 none">
-          <div class="plan-box">
-            <div class="row">
-              <div class="col-lg-12  mt-16">
-                <p class="plan-offer">76% OFF</p>
-              </div>
-              <div class="col-lg-12 ">
-                <p class="plan-duration">Lifetime Membership</p>
-              </div>
-              <div class="col-lg-12 ">
-                <p class="plan-price-2">$74.00</p>
-              </div>
-              <div class="col-lg-12 ">
-                <p class="plan-price-strike">$500.00</p>
-              </div>
-              <div class="col-lg-12 ">
-                <a class="plan-button-blue" data-toggle="modal" data-target="#form">Purchase</a>
-              </div>
-              <div class="col-lg-12 ">
-                <p class="plan-info">One-time purchase</p>
-              </div>
-            </div>
-          </div>  
-        </div>
-        <div class="col-lg-8 col-md-10 col-sm-12 none">
-          <div class="plan-box">
-            <div class="row">
-              <div class="col-lg-12  mt-48">
-                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg" class="plan-elsa-img">
-              </div>
-              <div class="col-lg-12 ">
-                <p class="plan-elsa-pro-title">Try Elsa Pro for 7 days for free</p>
-              </div>
-              <div class="col-lg-12 ">
-                <p class="plan-info">You’ll be charged <span class="blue">74$</span> after the free trial ended for one year membership. Cancel anytime!</p>
-              </div>
-              <div class="col-lg-12 ">
-                <a class="plan-button-blue" data-toggle="modal" data-target="#form">Start Now</a>
-              </div>
-            </div>
-          </div>  
-        </div> 
+        {% endif %} 
       </div>
     </section>
+
     <section id="body-section-1" class="text-center">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
       <h1>{% trans "Why ELSA Pro?" %}</h1>
@@ -754,17 +908,15 @@ Cancel anytime!</p>
           x = setInterval(function() {    
             let now = new Date().getTime(),
                 distance = countDown - now;
-            document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
-            document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
-            document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
+            if (distance > 0) {
+              document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
+              document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
+              document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
+            }
            //do something later when date is reached
            if (distance < 0) {
              clearInterval(x);
-             document.getElementById("countdown").classList.add("none");
-             document.getElementById("countdown-text").classList.add("none");
-             document.getElementById("countdown-margin").classList.add("m-150");
-             document.getElementById("countdown-margin-2").classList.add("m-150");
-             document.getElementById("plans-list").classList.add("pt-3");
+             location.reload()
            }
            //seconds
          }, 0)

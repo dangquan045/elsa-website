@@ -52,7 +52,7 @@ class GrowthLandingPage(BaseLandingView):
             if today < config.effective.date() or today > config.expire.date():
                 raise ValueError(f'Inactive url! {today}, {config.effective} {config.expire}')
 
-             if today >= datetime.strptime(config.info.get('countdown_end_date'), '%m/%d/%Y').date():
+            if today >= datetime.strptime(config.info.get('countdown_end_date'), '%m/%d/%Y').date():
                 distanceStatus = 0
             else:
                 distanceStatus = 1
