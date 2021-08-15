@@ -172,6 +172,6 @@ def division(value, arg):
 @register.filter
 def compare_monthly_prices(value1, value2):
 	try:
-		return int(round((value1 / value2)*100, 0))
+		return int(round(((value2-value1) / value2)*100, 0))
 	except Exception:
 		return ''
