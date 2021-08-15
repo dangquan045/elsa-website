@@ -17,136 +17,18 @@
     <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
     <title>ELSA {{ deal_name }} </title>
-        <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901">
-    {% if country == 'VN' %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
-    {% else %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    {% endif %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184901">
-        <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
-          rel="stylesheet">
-    <!-- Facebook Pixel Code -->
-    <script>
-        !function (f, b, e, v, n, t, s) {
-            if (f.fbq) return;
-            n = f.fbq = function () {
-                n.callMethod ?
-                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-            };
-            if (!f._fbq) f._fbq = n;
-            n.push = n;
-            n.loaded = !0;
-            n.version = '2.0';
-            n.queue = [];
-            t = b.createElement(e);
-            t.async = !0;
-            t.src = v;
-            s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-        {% if pixel_id %}
-            fbq('init', '{{pixel_id}}');
-        {% else %}
-            fbq('init', '198696830756566');
-            fbq('init', '1932551870109661');
-            fbq('init', '325175681738700');
-            fbq('init', '933148357219248');
-        {% endif %}
-
-        fbq('track', 'PageView');
-
-    </script>
-    {% if pixel_id %}
-        <noscript>
-            <img height="1" width="1" src="https://www.facebook.com/tr?id={{ pixel_id }}&ev=PageView&noscript=1"/>
-        </noscript>
-    {% else %}
-        <noscript>
-            <img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1"/>
-        </noscript>
-    {% endif %}
-
-
-    <!-- End Facebook Pixel Code -->
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'UA-122933283-1');
-    </script>
-    <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-            'gtm.start':
-                new Date().getTime(), event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src =
-            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');</script>
-
-    <script>(function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-            'gtm.start':
-                new Date().getTime(), event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src =
-            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-WDX5M62');</script>
-    <!-- End Google Tag Manager -->
-    <style>
-        .free-membership {
-            color: #5376ce !important;
-            text-transform: uppercase !important;
-        }
-
-        .hide {
-            display: None !important;
-        }
-    </style>
-
+    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184901">
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
 </head>
-
 <body class="">
-<!-- Google Tag Manager (noscript) -->
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5M62"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <body>
     <div class="header-bg">
       <img src="{{info.section_background_desktop}}" class="desktop">
@@ -871,94 +753,74 @@
 <script src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
-{% if country == 'VN' %}
-    <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
-    <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-    <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
-{% endif %}
-{% if country != 'VN' %}
-    <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
-{% endif %}
+<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
+<script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
+<script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
+<script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 {% include "promo_campaigns/section/stripe_section.html" %}
 
-<script>
-    $('.btn-cta').click(function () {
-        var buttonText = jQuery(this).text();
-        gtag('event', 'click', {
-            'event_category': 'CTA click',
-            'event_label': $.trim(buttonText),
-            'value': $.trim(buttonText)
+      <script>
+        (function () {
+          const second = 1000,
+                minute = second * 60,
+                hour = minute * 60,
+                day = hour * 24;
+            let endDate = info.countdown_end_date,
+                countDown = new Date(endDate).getTime(),
+                x = setInterval(function() {    
+                  let now = new Date().getTime(),
+                      distance = countDown - now;
+                  if (distance > 0) {
+                    document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
+                    document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
+                    document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
+                  }
+                //do something later when date is reached
+                if (distance == 0) {
+                    clearInterval(x);
+                    location.reload()
+                  }
+                //seconds
+                }, 0)
+        }());
+      </script>
+      <script type="text/javascript">
+        $(document).on('click', function () {
+          $('.collapse').collapse('hide');
+        })
+        $('#slider').on('slide.bs.carousel', function () {
+          toIndex = $('div.active').index();
+          $('.item-' + toIndex).removeClass("back-ground-active")
+          $('.item-' + toIndex).find('.title-item').removeClass("title-active")
+          $('.item-' + toIndex).find('.icon-active').hide()
+          $('.item-' + toIndex).find('.icon-inactive').show()
+        })
+        $('#slider').on('slid.bs.carousel', function () {
+          fromIndex = $('div.active').index();
+          $('.item-' + fromIndex).addClass("back-ground-active")
+          $('.item-' + fromIndex).find('.title-item').addClass('title-active')
+          $('.item-' + fromIndex).find('.icon-active').show()
+          $('.item-' + fromIndex).find('.icon-inactive').hide()
+        })
+        $(function () {
+          $('.lazy').Lazy();
         });
-    });
-
-    function _getParam(p) {
-        var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
-        return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
-    }
-</script>
-<script>
-    (function () {
-      const second = 1000,
-           minute = second * 60,
-           hour = minute * 60,
-           day = hour * 24;
-      let endDate = info.countdown_end_date,
-          countDown = new Date(endDate).getTime(),
-          x = setInterval(function() {    
-            let now = new Date().getTime(),
-                distance = countDown - now;
-            if (distance > 0) {
-              document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
-              document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
-              document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
-            }
-           //do something later when date is reached
-           if (distance == 0) {
-             clearInterval(x);
-             location.reload()
-           }
-           //seconds
-         }, 0)
-     }());
-   </script>
-     <script type="text/javascript">
-       $(document).on('click', function () {
-         $('.collapse').collapse('hide');
-       })
-       $('#slider').on('slide.bs.carousel', function () {
-         toIndex = $('div.active').index();
-         $('.item-' + toIndex).removeClass("back-ground-active")
-         $('.item-' + toIndex).find('.title-item').removeClass("title-active")
-         $('.item-' + toIndex).find('.icon-active').hide()
-         $('.item-' + toIndex).find('.icon-inactive').show()
-       })
-       $('#slider').on('slid.bs.carousel', function () {
-         fromIndex = $('div.active').index();
-         $('.item-' + fromIndex).addClass("back-ground-active")
-         $('.item-' + fromIndex).find('.title-item').addClass('title-active')
-         $('.item-' + fromIndex).find('.icon-active').show()
-         $('.item-' + fromIndex).find('.icon-inactive').hide()
-       })
-       $(function () {
-         $('.lazy').Lazy();
-       });
-     </script>
-     <script type="text/javascript">
-           
-       $(document).ready(function() {
-           $("#testimonial-slider").owlCarousel({
-               items : 4,
-               itemsDesktop:[1600,3],
-               itemsDesktopSmall:[1100,2],
-               itemsMobile : [600,1],
-               navigation:true,
-               navigationText:["",""],
-               pagination:true,
-               autoPlay:true
-           });
-       });
-     </script>
+      </script>
+      <script type="text/javascript">        
+        $(document).ready(function() {
+            $("#testimonial-slider").owlCarousel({
+                items : 4,
+                itemsDesktop:[1600,3],
+                itemsDesktopSmall:[1100,2],
+                itemsMobile : [600,1],
+                navigation:true,
+                navigationText:["",""],
+                pagination:true,
+                autoPlay:true
+            });
+        });
+      </script>
 </body>
 
 </html>
