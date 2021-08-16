@@ -160,3 +160,18 @@ def mul(value, arg):
 			return value * arg
 		except Exception:
 			return ''
+
+@register.filter
+def division(value, arg):
+	"""Division the arg with the value."""
+	try:
+		return round(value / arg, 2)
+	except Exception:
+		return ''
+
+@register.filter
+def compare_monthly_prices(value1, value2):
+	try:
+		return int(round(((value2-value1) / value2)*100, 0))
+	except Exception:
+		return ''
