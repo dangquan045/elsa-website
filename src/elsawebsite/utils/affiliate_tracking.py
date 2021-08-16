@@ -7,10 +7,12 @@ import base64
 import requests
 
 from datetime import timedelta, datetime
+
+from django.conf import settings
 from django.utils import timezone
 from api.models import AffiliateTracking, TrackingLeadSource
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
-from elsawebsite.utils import zoho
+from elsawebsite.utils import zoho, email
 from helper.profile import create_retry_decorator
 from helper import profile as pf
 logger = logging.getLogger(__name__)
@@ -367,6 +369,8 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
                         })
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
+        email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
+                              f'adpia api {body} {res.text} {res.status_code}')
         raise AffiliateException(f'status_code: {res.status_code}')
 
 
@@ -394,4 +398,6 @@ def adpia_close_order_api(transaction_id, price, close='won', reason=""):
                         })
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
+        email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
+                              f'adpia api {body} {res.text} {res.status_code}')
         raise AffiliateException(f'status_code: {res.status_code}')

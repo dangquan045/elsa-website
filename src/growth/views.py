@@ -15,7 +15,6 @@ from .models import PageConfig
 from elsawebsite.utils import ELSA_INFO
 import logging
 from django.utils import timezone
-from datetime import datetime
 
 
 def to_date(s):
@@ -52,11 +51,6 @@ class GrowthLandingPage(BaseLandingView):
             if today < config.effective.date() or today > config.expire.date():
                 raise ValueError(f'Inactive url! {today}, {config.effective} {config.expire}')
 
-            if today >= datetime.strptime(config.info.get('countdown_end_date'), '%m/%d/%Y').date():
-                distanceStatus = 0
-            else:
-                distanceStatus = 1
-
             country = request.GET.get('_country_') or config.info.get('country') or get_country(request)
             user_language = request.GET.get('_lang_') or config.info.get('lang')
             try:
@@ -78,7 +72,6 @@ class GrowthLandingPage(BaseLandingView):
                 'info': config.info,
                 'country': country,
                 'lang': user_language,
-                'distance_status': distanceStatus,
                 'content': config.info.get('content').get(user_language, {}),
                 'discount_code': self.prefix,
                 'lead_source': config.info.get('lead_source',  'Growth'),
