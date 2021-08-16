@@ -169,12 +169,16 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         }
         logger.info(f'Quantity DEBUG {phone}:: {QUANTITY_PACKAGE}')
 
+    # The total E3 expected to sell, default = 1
+    total_e3: int = sum(break_quantity_memberships(membership).values()) if quantity_check else 1
+
     LEAD_INFORMATION = {
         "Last_Name": last_name,
         "Phone": post_data.get("phone", phone),
         "Email": email,
         # "Package": post_data.get("membership", membership),
         "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
+        "total_e3": total_e3,
         "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
@@ -600,6 +604,8 @@ def update_crm_fields(record_id, field_value, _type="LEAD"):
 
     if quantity_check:
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
+
+    QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
 
     data = {
         "data": [{**field_value, **QUANTITY_PACKAGE}],
