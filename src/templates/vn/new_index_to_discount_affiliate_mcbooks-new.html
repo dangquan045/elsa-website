@@ -1507,6 +1507,7 @@
 		</div>
 	</footer>
 	{% include "pieces/loader.html" %}
+	{% if LANGUAGE_CODE != 'vi'%}
 	<script>
 		{% autoescape off %}
 		const prices = {{ prices }};
@@ -1517,6 +1518,7 @@
 		var ENVIRON = "{{environ|default:'PROD'}}";
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
+	{% endif %}
 		<!-- Modal Login-->
 
 	{% include "vn/payment/section/login_api_form.html" %}
@@ -1532,7 +1534,9 @@
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-	{% comment %} {% include "vn/payment/section/modal_paypal.html" %} {% endcomment %}
+	{% if LANGUAGE_CODE == 'vi'%}
+	{% include "vn/payment/section/modal_paypal.html" %}
+	{% endif %}
 	<script type="text/javascript">
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
@@ -1606,7 +1610,16 @@
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
 
-{% include "promo_campaigns/section/stripe_section.html" %}
+{% if LANGUAGE_CODE != 'vi'%}
+	{% include "promo_campaigns/section/stripe_section.html" %}
+{% else %}
+	<script>
+	function selectOriginPackage(member)
+	{
+		newSelectMembership(member);
+	}
+	</script>
+{% endif %}
 
 <script>
 

@@ -239,7 +239,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('lifetime_membership')" type="button" class="select-plan mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -274,7 +274,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('two_years_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -309,7 +309,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_year_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -327,7 +327,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('six_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -345,7 +345,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('three_months_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -363,7 +363,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="selectOriginPackage('one_month_credit')" type="button" class="select-plan mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -451,7 +451,7 @@
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													<button onclick="selectOriginPackage('{{member}}')" type="button" class="select-plan select-package"
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
 													{% if member == "lifetime_membership" %}
 														{% trans "BUY ELSA PRO LIFETIME" %}
@@ -1061,32 +1061,38 @@
 		</div>
 	</footer>
     {% include "pieces/loader.html" %}
+{% if LANGUAGE_CODE != 'vi'%}
+
 	<script>
 		{% autoescape off %}
 		const prices = {{ prices }};
 		const order_description = {{ order_description|default:'{}' }};
 		{% endautoescape %}
+		
 		var DISCOUNT_CODE = "{{discount_code|default:''}}";
 		var LEAD_SOURCE = "{{lead_source|default:''}}";
 		var ENVIRON = "{{environ|default:'PROD'}}";
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
 		<!-- Modal Login-->
-
 	{% include "vn/payment/section/login_api_form.html" %}
 
 
 	<!-- Modal -->
 
 	{% include "vn/payment/section/upgrade_payment_form.html" %}
+{% endif %}
+
 
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-	{% comment %} {% include "vn/payment/section/modal_paypal.html" %} {% endcomment %}
+		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+{% if LANGUAGE_CODE == 'vi'%}
+	{% include "vn/payment/section/modal_paypal.html" %}
+{% endif %}
 	<script type="text/javascript">
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
@@ -1160,7 +1166,16 @@
 {% include "vn/payment/section/AT_integration_script.html" %}
 {% endif %}
 
-{% include "promo_campaigns/section/stripe_section.html" %}
+{% if LANGUAGE_CODE != 'vi'%}
+	{% include "promo_campaigns/section/stripe_section.html" %}
+{% else %}
+	<script>
+	function selectOriginPackage(member)
+	{
+		selectOriginPackage(member);
+	}
+	</script>
+{% endif %}
 
 <script>
 

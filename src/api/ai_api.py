@@ -28,19 +28,3 @@ class SilentListener(View):
         res = requests.post('http://silent-listener.silent-listener/submit', files=request.FILES.dict(),
                             json=request.POST.dict())
         return HttpResponse(json.dumps(res.json()), status=200, content_type='application/json',)
-
-
-class ExternalApiToken(View):
-    def get(self, request):
-        # TODO: using cache
-        t = request.GET.get('expiration', '1d')
-        token_id = request.GET.get('token_id', '1234')
-        external_user_id = request.GET.get('external_user_id', 'vietcetera')
-        API_KEY = 'Bc4EWsyAxW5Y0eF0imva60kLs/sqikx27/2AIywn99k+BqCKCFZhCCt4Q3rZ1NAp8DiUWBxB6GUnSMV+MDns4Q=='
-        res = requests.post(f'https://api.elsanow.io/clients-gateway/token/create',
-                            data={'token_id': token_id, 'expiration': t, 'external_user_id': external_user_id},
-                            headers={'Authorization': f'ELSA {API_KEY}'})
-        if res:
-            return HttpResponse(json.dumps(res.json()), status=200, content_type='application/json', )
-        else:
-            return HttpResponse('Not Found!', status=400)
