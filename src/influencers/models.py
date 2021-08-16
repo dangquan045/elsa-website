@@ -35,6 +35,7 @@ class Influencer(models.Model):
 	promotion_map = JSONField(null=True, blank=True)
 	lead_source = models.CharField(max_length=30, default=None, null=True, blank=True)
 	promotion = models.TextField(null=True, blank=True)
+	inactive_redirect_link = models.CharField(max_length=300, null=True, blank=True)
 
 	effective = models.DateTimeField(default=timezone.now)
 	expire = models.DateTimeField(default=no_expired)

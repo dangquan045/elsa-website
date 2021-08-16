@@ -629,11 +629,11 @@ class PaymentCOD(BaseView):
             payment_method = self.update_lead_cod(request)
             web_tracking_lead_source = request.GET.get('web_tracking_lead_source')
             record_id = request.GET.get('record_id')
-            if request.GET.get('web_tracking_lead_source') == 'INFACCESSTRADE':
+            if request.GET.get('web_tracking_lead_source') in ('INFACCESSTRADE', 'Affiliate_ACCESSTRADE') or request.GET.get('lead_source') == 'Affiliate_ACCESSTRADE':
                 logger.info(f'cod {web_tracking_lead_source} {record_id}')
                 Affiliate.accesstrade_create_order(web_tracking_lead_source, record_id, method='COD',
                                                    cookie=request.COOKIES)
-            if request.GET.get('lead_source') == 'Affiliate_ADPIA':
+            if request.GET.get('lead_source') == 'Affiliate_ADPIA' or request.GET.get('web_tracking_lead_source') == 'Affiliate_ADPIA':
                 Affiliate.adpia_create_order(web_tracking_lead_source, record_id, method='COD',
                                                    cookie=request.COOKIES)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})

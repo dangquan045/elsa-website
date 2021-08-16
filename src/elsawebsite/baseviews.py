@@ -829,7 +829,7 @@ class BasePaymentView(BaseView, s3.Converter):
                 except:
                     logger.error('post_to_tracking_vat fail')
 
-            if web_tracking_lead_source == 'INFACCESSTRADE':
+            if web_tracking_lead_source == 'INFACCESSTRADE' or lead_source == 'Affiliate_ACCESSTRADE':
                 # TODO: correct
                 # _discount = round((discount_price - price) / discount_price)
                 _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
@@ -1058,7 +1058,7 @@ class BaseLead(BasePaymentView):
     not_allow_cod = False
     allow_payoo_qr = True
     tracking_lead = True
-    check_discount_url = '/payment/check-discount'
+    check_discount_url = '/payment/check-discount-multi'
 
     def get_referrer(self, request):
         url = request.META.get('HTTP_REFERER', '')

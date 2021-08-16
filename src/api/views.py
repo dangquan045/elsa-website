@@ -151,7 +151,7 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            if web_tracking_lead_source == 'INFACCESSTRADE':
+            if web_tracking_lead_source == 'INFACCESSTRADE' or lead_source == 'Affiliate_ACCESSTRADE':
                 try:
                     Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
                 except:
