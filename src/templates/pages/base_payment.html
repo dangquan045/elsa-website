@@ -35,19 +35,20 @@
          fbq('init', '933148357219248');
          fbq('track', 'PageView');
          fbq('track', 'CompletePayment');
-         fbq('track', 'Purchase');
-      </script> 
-      <script>
-         {%if amt and currency and facebook_pixel %}
+         {%if facebook_pixel %}
             {% for p in facebook_pixel %}
                fbq('init', '{{p}}');
-               fbq('trackSingle', '{{p}}', 'Purchase', {
-                     value: {{amt}}},
-                     currency: "{{currency}}",
-               });
             {% endfor %}
          {%endif%}
-      </script>
+         {% if amt and currency %}
+            fbq('track', 'Purchase', {
+                  value: {{amt}},
+                  currency: "{{currency}}",
+            });
+         {% else %} 
+            fbq('track', 'Purchase');
+         {%endif%}
+      </script> 
       <noscript> <img height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
          &noscript=1"/></noscript>
       {%block scriptFB%}

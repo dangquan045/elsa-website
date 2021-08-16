@@ -19,6 +19,21 @@ from . import zoho_fake, zoho_v1, zoho_helpers
 logger = logging.getLogger(__name__)
 token_updater.zoho_token_updater()
 zoho_helpers.save_maillist_to_db()
+PACAKGES = [
+    "lifetime_membership",
+    "two_years_credit",
+    "one_year_credit",
+    "six_months_credit",
+    "three_months_credit",
+    "one_month_credit",
+    "oxford_starter",
+    "oxford_elementary",
+    "oxford_pre_intermediate",
+    "oxford_intermediate",
+    "oxford_upper_intermediate",
+    "oxford_advanced",
+    "oxford_all_books"
+]
 
 
 def fake_zoho(func):
@@ -111,34 +126,23 @@ def is_quantity(membership):
 
 
 def parse_quantity_package(membership, amount_dict):
+    """
+    membership: "2 x one_year_credit and 1 x lifetime_membership"
+    amount_dict: {'one_year_credit': 895, 'lifetime_membership': 1499}
+    """
     _membership = break_quantity_memberships(membership)
 
-    lifetime_quantity = _membership.get("lifetime_membership", 0)
-    lifetime_amount = amount_dict.get("lifetime_membership", 0)
-    two_years_quantity = _membership.get("two_years_credit", 0)
-    two_years_amount = amount_dict.get("two_years_credit", 0)
-    one_year_quantity = _membership.get("one_year_credit", 0)
-    one_year_amount = amount_dict.get("one_year_credit", 0)
-    six_months_quantity = _membership.get("six_months_credit", 0)
-    six_months_amount = amount_dict.get("six_months_credit", 0)
-    three_months_quantity = _membership.get("three_months_credit", 0)
-    three_months_amount = amount_dict.get("three_months_credit", 0)
-    one_month_quantity = _membership.get("one_month_credit", 0)
-    one_month_amount = amount_dict.get("one_month_credit", 0)
+    # This line return {'lifetime_membership_quantity': 1, 'two_years_credit_quantity': 0, }
+    _quantity_dict = {k + "_quantity": _membership.get(k, 0) for k in PACAKGES}
+
+    # This line return {'one_year_credit': 1790, 'lifetime_membership': 1499}
+    _multiply_amount: dict = {k: _membership[k] * amount_dict[k] for k in _membership}
+    # This line return {'lifetime_membership_amount': 1499, 'one_year_credit_amount': 1790}
+    multiply_amount: dict = {k+"_amount": _multiply_amount.get(k, 0) for k in PACAKGES}
 
     quantity_dict = {
-        "lifetime_quantity": lifetime_quantity,
-        "lifetime_amount": int(lifetime_amount)*int(lifetime_quantity),
-        "two_years_quantity": two_years_quantity,
-        "two_years_amount": int(two_years_amount)*int(two_years_quantity),
-        "one_year_quantity": one_year_quantity,
-        "one_year_amount": int(one_year_amount)*int(one_year_quantity),
-        "six_months_quantity": six_months_quantity,
-        "six_months_amount": int(six_months_amount)*int(six_months_quantity),
-        "three_months_quantity": three_months_quantity,
-        "three_months_amount": int(three_months_amount)*int(three_months_quantity),
-        "one_month_quantity": one_month_quantity,
-        "one_month_amount": int(one_month_amount)*int(one_month_quantity),
+        **_quantity_dict,
+        **multiply_amount
     }
 
     return quantity_dict
@@ -159,12 +163,14 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     amount_dict = order_info.get('amount_dict', {})
 
     if quantity_check:
-        # TODO: @Tomia -> go with quantity function, remember to add **QUANTITY_PACKAGE to crm_insert_data
         QUANTITY_PACKAGE = {
             **QUANTITY_PACKAGE,
             **parse_quantity_package(membership, amount_dict)
         }
-        # print(f'Quantity! {QUANTITY_PACKAGE}')
+        logger.info(f'Quantity DEBUG {phone}:: {QUANTITY_PACKAGE}')
+
+    # The total E3 expected to sell, default = 1
+    total_e3: int = sum(break_quantity_memberships(membership).values()) if quantity_check else 1
 
     LEAD_INFORMATION = {
         "Last_Name": last_name,
@@ -172,6 +178,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Email": email,
         # "Package": post_data.get("membership", membership),
         "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
+        "total_e3": total_e3,
         "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
@@ -597,6 +604,8 @@ def update_crm_fields(record_id, field_value, _type="LEAD"):
 
     if quantity_check:
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
+
+    QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
 
     data = {
         "data": [{**field_value, **QUANTITY_PACKAGE}],

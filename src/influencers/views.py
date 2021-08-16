@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.utils.translation import ugettext_lazy
 from django.views import View
 from django.http import HttpResponseNotFound
@@ -41,6 +41,10 @@ class InfluencerView(BaseLandingView):
                 influencer_id=str(influencer_id)
             )
             if not influencer.active:
+                if influencer.inactive_redirect_link:
+                    return redirect(
+                        influencer.inactive_redirect_link, permanent=True
+                    )
                 raise ValueError('Inactive influencer!')
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
@@ -103,7 +107,7 @@ class InfluencerView(BaseLandingView):
                 'discount_code': self.prefix,
                 'online_code': self.prefix,
                 'lead_source': influencer.lead_source or '',
-                'web_tracking_lead_source': self.prefix,
+                'web_tracking_lead_source': influencer.lead_source or self.prefix,
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
                 'country': country,

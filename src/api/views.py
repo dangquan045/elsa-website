@@ -22,7 +22,7 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from hubspot.crm.companies.exceptions import ApiException
+import hubspot.crm as b2bcrm
 # from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
 # from discount.models import UniqueDiscountCode
@@ -151,7 +151,7 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            if web_tracking_lead_source == 'INFACCESSTRADE':
+            if web_tracking_lead_source == 'INFACCESSTRADE' or lead_source == 'Affiliate_ACCESSTRADE':
                 try:
                     Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
                 except:
@@ -720,7 +720,7 @@ class LandingPageB2BView(View):
                       "utm_content",
                       "utm_term"]
         ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
-        hubspot = HubSpotTool()
+        hubspot_tool = HubSpotTool()
         company_obj = None
 
         company_kwargs = {
@@ -741,14 +741,14 @@ class LandingPageB2BView(View):
         }
 
         # search email/phone_number before create new hubspot contact object
-        contact_id = hubspot.get_contact_id(email=contact_email, phone_number=phone_number)
+        contact_id = hubspot_tool.get_contact_id(email=contact_email, phone_number=phone_number)
 
         if not contact_id:
             # In case the contact does not exist
             logger.info(f"Hubspot lead with informations: email: {contact_email}, phone: {phone_number},"
                         f"{ads_kwargs}, {cross_object}")
             try:
-                company_obj = hubspot.create_new_company_and_contact(
+                company_obj = hubspot_tool.create_new_company_and_contact(
                     company_name=organization_name,
                     client_email=contact_email,
                     client_full_name=name,
@@ -768,7 +768,7 @@ class LandingPageB2BView(View):
                     "msg": str(e)
                 }
                 return HttpResponse(status=400, content=json.dumps(json_resp))
-            except ApiException as ee:
+            except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
                 logger.exception('hubspot error')
                 try:
                     _ = json.loads(ee.body)

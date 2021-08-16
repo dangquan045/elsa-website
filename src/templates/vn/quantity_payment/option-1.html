@@ -416,7 +416,9 @@
 									<div class="payment-info">
 										<h3>Địa chỉ nhận hàng</h3>
 										<form action='/payment/payment' id="leadsForm" method='GET' accept-charset='UTF-8'>
-											<input type="hidden" id="cod_price_reducing_code" name="cod_price_reducing_code" value=''>
+											<input type="hidden" id="cod_price_reducing_code" name="price_reducing_code" value=''>
+											<input type="hidden" id="cod_web_tracking_lead_source" name="web_tracking_lead_source" value="{{web_tracking_lead_source}}">
+											<input type="hidden" id="cod_lead_source" name="lead_source" value="{{lead_source}}">
 											<input type="hidden" id="cod_record_id" name="record_id" value="">
 											<input type="hidden" id="cod_payment_method" name="payment_method" value="CODPayment">
 											<input type="hidden" id="cod_fname" name="name" value="" placeholder="">
@@ -569,8 +571,8 @@
 	}
 	payment.payoo_qr = null;
 	payment.paypal = payWithPaypal;
-	payment.getPayooForm = getPayooForm;
-	payment.getMomoUrl = getMomoUrl;
+	payment.payWithPayoo = payWithPayoo;
+	payment.payWithMomo = payWithMomo;
 	payment.submitCod = submitCod;
 	payment.showBank = function (bank) {
 		if (bank === 'ACB') {
@@ -593,12 +595,12 @@
 		// 	return false;
 		// }
 		if (payment.method === 'payoo') {
-			payment.getPayooForm(payment.orderInformation);
+			payment.payWithPayoo(payment.orderInformation);
 		} else if (payment.method === 'momo') {
 			if (payment.orderInformation.momo_url) {
 				location.href = payment.orderInformation.momo_url;
 			} else {
-				payment.getMomoUrl(payment.orderInformation);
+				payment.payWithMomo(payment.orderInformation);
 			}
 		} else if (payment.method === 'paypal') {
 			payment.paypal(payment.orderInformation);
