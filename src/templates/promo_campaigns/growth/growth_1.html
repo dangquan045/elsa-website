@@ -236,7 +236,7 @@
                   <p class="plan-info">{{ content.pricing_boxes.free_trial.terms|safe }}</p>
                 </div>
                 <div class="col-lg-12 ">
-                  <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.free_trial.button_text }}</a>
+                  <a class="plan-button-blue">{{ content.pricing_boxes.free_trial.button_text }}</a>
                 </div>
               </div>
             </div>  
@@ -263,7 +263,7 @@
                     {% endif %} 
                   </div>
                   <div class="col-lg-12">
-                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.three_months_credit.button_text }}</a>
+                    <a class="select-plan plan-button-blue" data-type="three_months_credit" onclick="selectPackage('three_months')" >{{ content.pricing_boxes.three_months_credit.button_text }}</a>
                   </div>
                   <div class="col-lg-12">
                     <p class="plan-info">{{ content.pricing_boxes.three_months_credit.terms|safe }}</p>
@@ -292,7 +292,7 @@
                     </div>
                   {% endif %} 
                   <div class="col-lg-12 ">
-                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                    <a class="select-plan plan-button-blue" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
@@ -321,7 +321,7 @@
                     </div>
                   {% endif %}
                   <div class="col-lg-12 ">
-                    <a class="plan-button-blue" data-toggle="modal" data-target="#form">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                    <a class="select-plan plan-button-blue" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
