@@ -428,6 +428,10 @@
                             <!-- We'll put the error messages in this element -->
                             <p id="card-error" role="alert"></p>
                             <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
+                            <div id="pay-conflict-error" style="display:none;">
+                            <div class="alert alert-danger" role="alert" >Oops! There is already one subscription linked to this account. Please create a new account with a different email address to subscribe again.</div>
+                            <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and create a new account</a>
+                            </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
                                 <span id="button-text">{% trans 'Confirm' %}</span>
@@ -487,6 +491,24 @@
             <div class="modal-body">
                 <div class="elsa-upgrade-container">
                     <p>{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-signin-required" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header  bg-danger text-white">
+                <h5 class="modal-title">{% trans 'Error' %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% trans 'Please login and try again later.' %}</p>
                 </div>
             </div>
         </div>
