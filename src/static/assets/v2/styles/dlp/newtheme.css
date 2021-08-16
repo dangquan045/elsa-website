@@ -25,9 +25,6 @@ body {
     margin: 0;
     color: #121131;
 }
-a {
-    color: #FFFFFF;
-}
 .header-bg, #body-section, #body-section-1, #body-section-2, #body-section-3{
     position: relative;
     display: flex;
