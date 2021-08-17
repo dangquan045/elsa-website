@@ -853,7 +853,8 @@ class PaymentLead(BaseLeadView):
                 if not membership:
                     membership = json_data.get('Package')
                     if not membership:
-                        membership = zoho.package_sold_to_membership(json_data.get('Package_sold'))
+                        membership = zoho.get_membership(json_data)
+                        # membership = zoho.package_sold_to_membership(json_data.get('Package_sold'))
                 membership = membership or 'lifetime_membership'
                 name = json_data['Full_Name']
                 phone = json_data['Phone']

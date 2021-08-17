@@ -180,3 +180,22 @@ def write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_ema
     row = [deal_id, deal_name, deal_phone, deal_email, package_sold,
            deal_owner, deal_link, closed_lost_count, updated_time]
     ws.append_row(values=row)
+
+
+QUANTITY_PACKAGES_NAME = {
+    'book 1 - oxford starter': 'oxford_starter',
+    'book 2 - oxford elementary': 'oxford_elementary',
+    'book 3 - oxford pre-intermediate': 'oxford_pre_intermediate',
+    'book 4 - oxford intermediate': 'oxford_intermediate',
+    'book 5 - oxford upper-intermediate': 'oxford_upper_intermediate',
+    'book 6 - oxford advanced': 'oxford_advanced',
+    'khóa học nói tiếng anh elsa 1 năm': 'one_year_credit',
+    'khóa học nói tiếng anh elsa 1 tháng': 'one_month_credit',
+    'khóa học nói tiếng anh elsa 2 năm': 'two_years_credit',
+    'khóa học nói tiếng anh elsa 3 tháng': 'three_months_credit',
+    'khóa học nói tiếng anh elsa 6 tháng': 'six_months_credit',
+    'khóa học nói tiếng anh elsa không giới hạn': 'lifetime_membership',
+    'oxford all books': 'oxford_all_books'
+}
+
+
