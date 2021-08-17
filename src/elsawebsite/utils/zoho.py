@@ -139,7 +139,7 @@ def parse_quantity_package(membership, amount_dict):
     # This line return {'one_year_credit': 1790, 'lifetime_membership': 1499}
     _multiply_amount: dict = {k: _membership[k] * amount_dict[k] for k in _membership}
     # This line return {'lifetime_membership_amount': 1499, 'one_year_credit_amount': 1790}
-    _multiply_amount: dict = {k+"_amount": _multiply_amount.get(k, 0) for k in PACAKGES}
+    _multiply_amount: dict = {k+"_amount": _multiply_amount.get(k, None) for k in PACAKGES}
     _multiply_amount = {k: v for k, v in _multiply_amount.items() if v is not None}
 
     quantity_dict = {
