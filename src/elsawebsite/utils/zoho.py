@@ -133,16 +133,18 @@ def parse_quantity_package(membership, amount_dict):
     _membership = break_quantity_memberships(membership)
 
     # This line return {'lifetime_membership_quantity': 1, 'two_years_credit_quantity': 0, }
-    _quantity_dict = {k + "_quantity": _membership.get(k, 0) for k in PACAKGES}
+    _quantity_dict = {k + "_quantity": _membership.get(k, None) for k in PACAKGES}
+    _quantity_dict = {k: v for k, v in _quantity_dict.items() if v is not None}
 
     # This line return {'one_year_credit': 1790, 'lifetime_membership': 1499}
     _multiply_amount: dict = {k: _membership[k] * amount_dict[k] for k in _membership}
     # This line return {'lifetime_membership_amount': 1499, 'one_year_credit_amount': 1790}
-    multiply_amount: dict = {k+"_amount": _multiply_amount.get(k, 0) for k in PACAKGES}
+    _multiply_amount: dict = {k+"_amount": _multiply_amount.get(k, 0) for k in PACAKGES}
+    _multiply_amount = {k: v for k, v in _multiply_amount.items() if v is not None}
 
     quantity_dict = {
         **_quantity_dict,
-        **multiply_amount
+        **_multiply_amount
     }
 
     return quantity_dict
@@ -176,8 +178,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Last_Name": last_name,
         "Phone": post_data.get("phone", phone),
         "Email": email,
-        # "Package": post_data.get("membership", membership),
-        "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
+        "Package": post_data.get("membership", membership),
+        # "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
         "total_e3": total_e3,
         "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
@@ -362,7 +364,8 @@ def get_client_info(record_id):
         logger.info(f"get_client_info(): getting record ID {record_id} - response {json_response}")
 
         client_info["membership"] = json_response['Package_sold']
-        client_info["package"] = package_sold_to_membership(json_response['Package_sold'])
+        # client_info["package"] = package_sold_to_membership(json_response['Package_sold'])
+        client_info["package"] = get_membership(json_response)
         client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
         client_info["client_name"] = json_response['Contact_Name']['name']
         client_info["client_city"] = json_response['City_Th_nh_Ph']
@@ -463,26 +466,12 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
-def package_sold_to_membership(package_sold, allow_multiple_package=True):
+def package_sold_to_membership(package_sold, allow_multiple_package=True) -> str:
     membership = 'lifetime_membership'
     _package_solds = break_quantity_package_sold(package_sold)
     memberships = {}
     for package_sold in _package_solds:
-        membership = 'lifetime_membership'
-        if package_sold.lower().endswith('1 năm') or package_sold.lower() == 'one_year_credit':
-            membership = 'one_year_credit'
-
-        elif package_sold.lower().endswith('6 tháng') or package_sold.lower() == 'six_months_credit':
-            membership = 'six_months_credit'
-
-        elif package_sold.lower().endswith('3 tháng') or package_sold.lower() == 'three_months_credit':
-            membership = 'three_months_credit'
-
-        elif package_sold.lower().endswith('1 tháng') or package_sold.lower() == 'one_month_credit':
-            membership = 'one_month_credit'
-
-        elif package_sold.lower().endswith('2 năm') or package_sold.lower() == 'two_years_credit':
-            membership = 'two_years_credit'
+        membership = zoho_helpers.QUANTITY_PACKAGES_NAME.get(package_sold.lower())
 
         memberships[membership] = _package_solds[package_sold]
     if allow_multiple_package and sum(memberships.values()) > 1:
@@ -503,14 +492,26 @@ def get_data_from_deal_v0(crm_id):
     return name, email, phone, membership, crm_id, deal_info['Stage']
 
 
-def get_membership(crm_info):
-    membership = crm_info.get('quantity_package')
+def get_membership(crm_info: dict):
+    """
+    LEAD: Field `Package` is mandatory
+    DEAL: Field `Package_sold` is mandatory
+    """
+    # LEAD
+    membership = crm_info.get('Package')
     if not membership:
-        membership = crm_info.get('Package')
-        if not membership or membership.lower() == 'quantity_package':
-            membership = package_sold_to_membership(crm_info.get('Package_sold'))
+        # DEAL
+        membership = package_sold_to_membership(crm_info.get('Package_sold'))
     membership = membership or 'lifetime_membership'
     return membership
+
+    # membership = crm_info.get('quantity_package')
+    # if not membership:
+    #     membership = crm_info.get('Package')
+    #     if not membership or membership.lower() == 'quantity_package':
+    #         membership = package_sold_to_membership(crm_info.get('Package_sold'))
+
+
 
 def extract_deal_info_for_sms(crm_id, deal_info):
     if deal_info:
@@ -559,7 +560,8 @@ def get_amount_from_deal(crm_id):
         stage = deal_info['Stage']
         # membership = get_membership(deal_info)
         # Should use package sold for COD since quantity_package field may not be update
-        membership = package_sold_to_membership(deal_info.get('Package_sold'))
+        membership = get_membership(deal_info)
+        # membership = package_sold_to_membership(deal_info.get('Package_sold'))
         return code, amount, name, email, phone, membership, crm_id, stage
 
     return None
