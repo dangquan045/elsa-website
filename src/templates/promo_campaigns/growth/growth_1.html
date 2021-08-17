@@ -54,16 +54,16 @@
             <li><span id="minutes">00</span></li>
           </ul>
           <div>
-            <span>Days</span>
-            <span>Hours</span>
-            <span>Mins</span>
+            <span>{% trans "Days" %}</span>
+            <span>{% trans "Hours" %}</span>
+            <span>{% trans "Mins" %}</span>
           </div>
         </div>
       {% endif %}
       <!--Display 2 offers-->
       <div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
         {% if info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.one_month_credit or info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.lifetime_membership %}
-          <div class="{% if info.pricing_boxes_setting.one_month_credit %}col-lg-8 {% else %}col-lg-10 {% endif %} col-md-10 col-sm-12 col-10">
+          <div class="{% if info.pricing_boxes_setting.one_month_credit %}col-lg-8 col-10 {% else %}col-lg-10 col-12{% endif %} col-md-10 col-sm-12">
             <div class="row">
               <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
                 <div class="plan-box">
@@ -337,7 +337,7 @@
     <section id="body-section-1" class="text-center">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
       <h1>{% trans "Why ELSA Pro?" %}</h1>
-      <h2>{% trans "What the key benefits are?" %}</h2>
+      <h2>{% trans "What the key benefits are" %}</h2>
       <div class="row m-0"> 
         <table>
           <tr>
@@ -351,7 +351,7 @@
             <td class="table-inner-box-middle">{% trans "3000+" %}</td>
           </tr>
           <tr>
-            <td class="text-left">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
+            <td class="text-left">{% trans "Ad-Free to Stay Focused on Your Learning" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
             <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
           </tr>
