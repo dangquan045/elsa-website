@@ -27,7 +27,27 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184921">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
-</head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'UA-123524315-1');
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
+    <!-- End Google Tag Manager -->
+  </head>
 <body class="">
 <body>
     <div class="header-bg">
@@ -77,7 +97,7 @@
                         <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
                       </div>
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-white" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
+                        <a class="select-plan plan-button-white btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
                       </div>
                       <div class="col-lg-12 ">
                         <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
@@ -108,7 +128,7 @@
                         </div>
                       {% endif %} 
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
                       </div>
                       <div class="col-lg-12 ">
                         <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
@@ -159,7 +179,7 @@
                       </div>
                     {% endif %} 
                     <div class="col-lg-12 ">
-                      <a class="select-plan plan-button-blue" href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                      <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
                     </div>
                     <div class="col-lg-12 ">
                       <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
@@ -179,7 +199,7 @@
                         <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
                       </div>
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-white" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
+                        <a class="select-plan plan-button-white btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
                       </div>
                       <div class="col-lg-12 ">
                         <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
@@ -210,7 +230,7 @@
                         </div>
                       {% endif %} 
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
                       </div>
                       <div class="col-lg-12 ">
                         <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
@@ -263,7 +283,7 @@
                     {% endif %} 
                   </div>
                   <div class="col-lg-12">
-                    <a class="select-plan plan-button-blue" data-type="three_months_credit" onclick="selectPackage('three_months')" >{{ content.pricing_boxes.three_months_credit.button_text }}</a>
+                    <a class="select-plan plan-button-blue btn-cta" data-type="three_months_credit" onclick="selectPackage('three_months')" >{{ content.pricing_boxes.three_months_credit.button_text }}</a>
                   </div>
                   <div class="col-lg-12">
                     <p class="plan-info">{{ content.pricing_boxes.three_months_credit.terms|safe }}</p>
@@ -292,7 +312,7 @@
                     </div>
                   {% endif %} 
                   <div class="col-lg-12 ">
-                    <a class="select-plan plan-button-blue" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                    <a class="select-plan plan-button-blue btn-cta" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
@@ -321,7 +341,7 @@
                     </div>
                   {% endif %}
                   <div class="col-lg-12 ">
-                    <a class="select-plan plan-button-blue" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                    <a class="select-plan plan-button-blue btn-cta" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
                   </div>
                   <div class="col-lg-12 ">
                     <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
@@ -724,6 +744,15 @@
 {% include "promo_campaigns/section/stripe_section.html" %}
 
 <script>
+
+    $('.btn-cta').click(function () {
+      var packageText = jQuery(this).data('type');
+      gtag('event', 'click', {
+        'event_category': 'CTA click',
+        'event_label': $.trim(packageText),
+        'value': $.trim(packageText)
+      });
+    });
     (function () {
       const second = 1000,
            minute = second * 60,
