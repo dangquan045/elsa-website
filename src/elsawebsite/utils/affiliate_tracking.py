@@ -21,6 +21,30 @@ ADPIA_MERCHANT_ID = os.getenv('ADPIA_MERCHANT_ID', '')
 ADPIA_MERCHANT_PASSWORD = os.getenv('ADPIA_MERCHANT_PASSWORD', '')
 
 
+from requests.adapters import HTTPAdapter
+from requests.packages.urllib3.util.ssl_ import create_urllib3_context
+
+# This is the 2.11 Requests cipher string, containing 3DES.
+CIPHERS = (
+    'ALL:@SECLEVEL=1'
+)
+
+
+class DESAdapter(HTTPAdapter):
+    """
+    A TransportAdapter that re-enables 3DES support in Requests.
+    """
+    def init_poolmanager(self, *args, **kwargs):
+        context = create_urllib3_context(ciphers=CIPHERS)
+        kwargs['ssl_context'] = context
+        return super(DESAdapter, self).init_poolmanager(*args, **kwargs)
+
+    def proxy_manager_for(self, *args, **kwargs):
+        context = create_urllib3_context(ciphers=CIPHERS)
+        kwargs['ssl_context'] = context
+        return super(DESAdapter, self).proxy_manager_for(*args, **kwargs)
+
+
 def last_exception_handler(func_name, except_str, *args, **kwargs):
     logger.warning('Affiliate tracking exception, saving the case to database')
     AffiliateTracking.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs), reason=except_str[:100])
@@ -251,7 +275,7 @@ class Affiliate:
 
     @staticmethod
     def adpia_create_order(web_tracking_lead_source, record_id, method="COD", cookie={}):
-        logger.info('adpia_create_order')
+        print('adpia_create_order')
         adpia_create_order(web_tracking_lead_source, record_id, method=method, cookie=cookie)
 
     @staticmethod
@@ -362,7 +386,9 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
       "customer": name,
     }
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}'.encode('ascii')).decode('ascii')
-    res = requests.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
+    s = requests.Session()
+    s.mount('https://api.adpia.vn', DESAdapter())
+    res = s.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
                         headers={
                             'Authorization': f'Authorization {token}',
                             'Content-Type': 'application/json'
@@ -391,7 +417,9 @@ def adpia_close_order_api(transaction_id, price, close='won', reason=""):
         }
 
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}')
-    res = requests.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
+    s = requests.Session()
+    s.mount('https://api.adpia.vn', DESAdapter())
+    res = s.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
                         headers={
                             'Authorization': f'Authorization {token}',
                             'Content-Type': 'application/json'
