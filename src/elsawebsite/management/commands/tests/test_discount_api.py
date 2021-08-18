@@ -94,6 +94,10 @@ class Command(BaseCommand):
         assert DiscountSecond(x).code
         assert not DiscountSecond(x).code
 
+    def test_discount(self):
+        x = 'BOGO_OXFORD'
+        print(DiscountSecond(x).price('TELVI', 'vnd', 'one_year_credit'))
+
     def handle(self, *args, **options):
         # self.test_discount_unique()
         # self.test_discount_unique_used()
@@ -101,4 +105,5 @@ class Command(BaseCommand):
         # UniqueDiscountCode.clean_using_ten_mins()
         # UniqueDiscountCode.mark_used('8f5418c1')
         # self.test_api_2()
-        self.test_using()
+        # self.test_using()
+        self.test_discount()

@@ -38,6 +38,7 @@ class DiscountCode(models.Model):
     six_months_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     lifetime_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    two_years_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     three_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
@@ -45,7 +46,6 @@ class DiscountCode(models.Model):
     one_year_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     two_years_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    two_years_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     three_months_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
@@ -53,6 +53,32 @@ class DiscountCode(models.Model):
     one_year_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     two_years_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     lifetime_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+
+    oxford_starter_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    oxford_elementary_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    oxford_pre_intermediate_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    oxford_intermediate_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    oxford_upper_intermediate_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    oxford_advanced_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent],
+                                                  default=0)
+    oxford_all_books_percent = models.DecimalField(max_digits=5, decimal_places=2,
+                                                            validators=[validate_percent], default=0)
+
+    oxford_starter_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    oxford_elementary_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    oxford_pre_intermediate_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    oxford_intermediate_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    oxford_upper_intermediate_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    oxford_advanced_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    oxford_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
+    # oxford_starter_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # oxford_elementary_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # oxford_pre_intermediate_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # oxford_intermediate_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # oxford_upper_intermediate_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # oxford_advanced_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # oxford_all_books_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
     # IF YOU WANT TO SET NOT ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD not_allow_methods
@@ -162,14 +188,27 @@ class DiscountCode(models.Model):
             'one_month_credit': [self.one_month_percent, self.one_month_money],
             'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
             'two_years_credit': [self.two_years_percent, self.two_years_money],
+            # --------
+            "oxford_starter": [self.oxford_starter_percent, self.oxford_starter_money],
+            "oxford_elementary": [self.oxford_elementary_percent, self.oxford_elementary_money],
+            "oxford_pre_intermediate": [self.oxford_pre_intermediate_percent, self.oxford_pre_intermediate_money],
+            "oxford_intermediate": [self.oxford_intermediate_percent, self.oxford_intermediate_money],
+            "oxford_upper_intermediate": [self.oxford_upper_intermediate_percent, self.oxford_upper_intermediate_money],
+            "oxford_advanced": [self.oxford_advanced_percent, self.oxford_advanced_money],
+            "oxford_all_books": [self.oxford_all_books_percent, self.oxford_all_books_money],
         }
         if type(memberships) is str:
             _memberships = [memberships]
         else:
             _memberships = memberships
         return {
-            key: min(self.reduce_percent(float(price), float(str(mapping[key][0]))), self.reduce_money(float(price), mapping[key][1]))
-            for key in _memberships
+            **{
+                key: min(self.reduce_percent(float(price), float(str(mapping[key][0]))), self.reduce_money(float(price), mapping[key][1]))
+                for key in _memberships if key in mapping
+            },
+            **{
+                key: float(price) for key in _memberships if key not in mapping
+            }
         }
 
     def apply_discount_percent_only(self, price, memberships):
