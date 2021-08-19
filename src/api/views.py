@@ -215,38 +215,40 @@ class FPTGetCode(ZohoCODStageChange):
         if voucher and phone and self.equal(phone_param, phone):
             return HttpResponse(json.dumps(
                 {'voucher': voucher}), content_type='application/json', status=200)
-        subprefix = ''
-        if membership_param == 'lifetime_membership':
-            subprefix = 'LI'
+        # subprefix = ''
+        # if membership_param == 'lifetime_membership':
+        #     subprefix = 'LI'
 
-        elif membership_param == 'one_year_credit':
-            subprefix = '1Y'
+        # elif membership_param == 'one_year_credit':
+        #     subprefix = '1Y'
 
-        elif membership_param == 'six_months_credit':
-            subprefix = '6M'
+        # elif membership_param == 'six_months_credit':
+        #     subprefix = '6M'
 
-        elif membership_param == 'three_months_credit':
-            subprefix = '3M'
+        # elif membership_param == 'three_months_credit':
+        #     subprefix = '3M'
 
-        elif membership_param == 'one_month_credit':
-            subprefix = '1M'
+        # elif membership_param == 'one_month_credit':
+        #     subprefix = '1M'
 
-        elif membership_param == 'two_years_credit':
-            subprefix = '2Y'
+        # elif membership_param == 'two_years_credit':
+        #     subprefix = '2Y'
 
-        prefix = 'TELVI01%s' % subprefix
+        # prefix = 'TELVI01%s' % subprefix
+        prefix = 'TELVI'
         quantity = 1
         # discount_percent = discount[membership_param]
         discount_percent = 0
-        discount_code = prefix
+        # discount_code = prefix
         data = zoho.get_amount_from_deal(deal_id)
         # TODO: call zoho api can fail -> retry 3 times?
         if data:
-            code, amount, name, email, phone, membership, crm_id, stage = data
+            code, amount, name, email, phone, membership, crm_id, stage, discount_code = data
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponse(json.dumps(
                 {'msg': 'deal error'}), content_type='application/json', status=400)
+        discount_code = discount_code or prefix
         # if not self.equal(phone, phone_param):
         #     logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
         #     return HttpResponse(json.dumps(

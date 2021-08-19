@@ -112,6 +112,7 @@ var payWithCard = function (json) {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (data, textStatus, jQxhr) {
+            trackPayment();
             if (data.status === 'pending') {
                 top.location.href = data.verify;
             } else if (data.id) {
@@ -140,6 +141,7 @@ var payWithCardSubscription = function (token, json) {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (data, textStatus, jQxhr) {
+            trackPayment();
             if (data.verify) {
                 window.location.href = data.verify
             } else if (data.id) {
@@ -422,3 +424,16 @@ $("document").ready(function () {
 
     initStripe();
 });
+
+function trackPayment() {
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    var _price = (prices.usd_require || _getParam('currency') === 'usd') ? prices.usd[_package] : prices.discount_prices[_package];
+    var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        'event': 'confirmed_payment',
+        'price': _price,
+        'currency':_currency,
+        'product': _package
+    });
+}
