@@ -2801,20 +2801,14 @@ msgid "Why ELSA Pro?"
 msgstr "Tại sao nên chọn ELSA PRO?"
 
 #: templates/promo_campaigns/growth/growth_1.html:363
-#, fuzzy
-#| msgid "New Feature"
 msgid "Features"
 msgstr "Tính năng"
 
 #: templates/promo_campaigns/growth/growth_1.html:364
-#, fuzzy
-#| msgid "ELSA Speak"
 msgid "ELSA Free"
 msgstr "Học Tiếng Anh cùng ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:365
-#, fuzzy
-#| msgid "GET ELSA PRO"
 msgid "ELSA Pro"
 msgstr "MUA ELSA PRO"
 
@@ -2828,21 +2822,21 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:373
 msgid "Ad-Free to Stay Focused on Your Learning"
-msgstr ""
+msgstr "Không có quảng cáo giúp bạn tập trung học tốt hơn."
 
 #: templates/promo_campaigns/growth/growth_1.html:378
 #: templates/promo_campaigns/growth/growth_1.html:428
 #: templates/promo_campaigns/growth/growth_1.html:527
 msgid "Detailed Analysis of Your Speaking Score"
-msgstr ""
+msgstr "Phân tích chi tiết về Điểm số Phát âm"
 
 #: templates/promo_campaigns/growth/growth_1.html:383
 msgid "Daily Customized Coaching Program"
-msgstr ""
+msgstr "Chương trình học mỗi ngày được cá nhân hóa."
 
 #: templates/promo_campaigns/growth/growth_1.html:388
 msgid "Track Your Progress and Achievements"
-msgstr ""
+msgstr "Theo dõi Kết quả và Tiến Độ Học."
 
 #: templates/promo_campaigns/growth/growth_1.html:397
 msgid "ELSA Pro Benefits"
@@ -2859,21 +2853,19 @@ msgid ""
 "We’ve created over 3,000 lessons that are organized into the 22 key skills "
 "needed to master English pronunciation. Our team is constantly developing "
 "more lessons!"
-msgstr ""
+msgstr "Chúng tôi đã thiết kế hơn 3000 bài học tập trung vào 22 kỹ năng trọng yếu để bạn thành thạo kỹ năng phát âm tiếng Anh. Đội ngũ ELSA hiện vẫn liên tục phát triển nhiều bài học hơn nữa!"
 
 #: templates/promo_campaigns/growth/growth_1.html:418
 #: templates/promo_campaigns/growth/growth_1.html:513
-#, fuzzy
-#| msgid "Free"
 msgid "Ad-Free"
-msgstr "Miễn Phí"
+msgstr "Không có quảng cáo"
 
 #: templates/promo_campaigns/growth/growth_1.html:419
 #: templates/promo_campaigns/growth/growth_1.html:514
 msgid ""
 "Your time is valuable. ELSA Pro’s ad-free experience will help you stay "
 "focused and complete lessons faster."
-msgstr ""
+msgstr "Thời gian của bạn hết sức quý giá. Trải nghiệm không quảng cáo với gói học ELSA Pro sẽ mang đến cho bạn sự tập trung cao độ để hoàn thành các bài học thật nhanh."
 
 #: templates/promo_campaigns/growth/growth_1.html:429
 #: templates/promo_campaigns/growth/growth_1.html:528
@@ -2881,14 +2873,12 @@ msgid ""
 "With ELSA Pro, you will gain deep insights into your speaking strengths and "
 "weaknesses. Leveraging our AI technology, you will be able to quickly "
 "identify your top areas for improvement."
-msgstr ""
+msgstr "Với ELSA Pro, bạn sẽ hiểu rõ hơn về điểm mạnh và điểm yếu về khả năng phát âm của mình. Với công nghệ AI, bạn sẽ nhanh chóng xác định được các vấn đề cần được tập trung cải thiện."
 
 #: templates/promo_campaigns/growth/growth_1.html:438
 #: templates/promo_campaigns/growth/growth_1.html:541
-#, fuzzy
-#| msgid "Get your customized learning path"
 msgid "Daily Customized Learning Plans"
-msgstr "Thiết lập lộ trình học phù hợp riêng của bạn"
+msgstr "Kế hoạch học tập được tùy chỉnh mỗi ngày "
 
 #: templates/promo_campaigns/growth/growth_1.html:439
 #: templates/promo_campaigns/growth/growth_1.html:542
@@ -2896,25 +2886,23 @@ msgid ""
 "ELSA is constantly reassessing your English pronunciation. Every day, ELSA "
 "delivers a customized learning plan developed uniquely for you to help you "
 "make progress quickly."
-msgstr ""
+msgstr "ELSA liên tục đánh giá khả năng phát âm tiếng Anh của bạn. Mỗi ngày, ELSA sẽ cung cấp một kế hoạch học được thiết kế cá nhân hóa nhằm giúp bạn tiến bộ nhanh chóng hơn."
 
 #: templates/promo_campaigns/growth/growth_1.html:448
 #: templates/promo_campaigns/growth/growth_1.html:555
 msgid "Track Your Progress"
-msgstr ""
+msgstr "Theo dõi Tiến độ Học tập"
 
 #: templates/promo_campaigns/growth/growth_1.html:449
 #: templates/promo_campaigns/growth/growth_1.html:556
 msgid ""
 "ELSA tracks your progress so you can see how far you’ve come. You might just "
 "surprise yourself with how quickly you’ll grow."
-msgstr ""
+msgstr "ELSA theo dõi tiến độ học để cho thấy sự tiến bộ của bạn. Bạn sẽ ngạc nhiên khi biết mình sẽ tiến bộ nhanh chóng như thế nào"
 
 #: templates/promo_campaigns/growth/growth_1.html:569
-#, fuzzy
-#| msgid "Anyone can speak English!"
 msgid "Anybody can speak English confidently"
-msgstr "Ai cũng có thể nói Tiếng Anh hay!"
+msgstr "Bất cứ ai cũng có thể giao tiếp tiếng Anh một cách tự tin nhất"
 
 #: templates/promo_campaigns/growth/growth_1.html:579
 #: templates/promo_campaigns/growth/growth_1.html:615
@@ -2923,17 +2911,16 @@ msgid ""
 "Then I discovered this app. It helped me identify issues with my "
 "pronunciation that I was not aware of... There’s already a vast improvement "
 "with my speech."
-msgstr ""
+msgstr "Tôi chưa bao giờ nghĩ rằng mình có thể loại bỏ được chất giọng nặng của mình khi nói tiếng Anh... Nhờ tìm ra ứng dụng này, tôi đã có thể xác định rõ các vấn đề cần khắc phục với phát âm tiếng Anh của mình mà trước đây tôi không nhận ra. Tôi đang bắt đầu nhận thấy được sự tiến bộ to lớn trong giao tiếp của mình. "
 
 #: templates/promo_campaigns/growth/growth_1.html:588
 #: templates/promo_campaigns/growth/growth_1.html:624
-#, python-format
 msgid ""
 "I love this app!! It helps me speak English fluently and fix my strong "
 "accent. I can see my improvement clearly after 3 months of use... when I try "
 "to speak in Google Translate, it is correct nearly 85%% of the time, which "
 "is much more than before."
-msgstr ""
+msgstr "Tôi vô cùng yêu ứng dụng này! Nhờ có công cụ này, tôi đã có thể giao tiếp lưu loát và cải thiện chất giọng nặng của mình. Tôi có thể nhận thấy sự tiến bộ chỉ sau 3 tháng sử dụng.... khi tôi nói vào ứng dụng Google Dịch, kết quả cho thấy tôi nói đúng đến 85%, tốt hơn nhiều so với trước đây. "
 
 #: templates/promo_campaigns/growth/growth_1.html:597
 #: templates/promo_campaigns/growth/growth_1.html:633
@@ -2941,7 +2928,7 @@ msgid ""
 "This app is great. I’m that person that NEVER writes reviews. It’s that "
 "good... Amazing easy interface for everyday use, and great discounts; I "
 "bought the full version for a year. God bless you developers ❤️"
-msgstr ""
+msgstr "Ứng dụng này thật tuyệt vời. Tôi không bao giờ viết đánh giá cho ứng dụng nào. Nhưng ứng dụng này thì thật sự để lại ấn tượng lớn với tôi, thiết kế thân thiện với người dùng, nhiều khuyến mãi. Tôi đã mua gói học 1 năm. Rất cảm ơn đội ngũ phát triển ứng dụng này! "
 
 #: templates/promo_campaigns/growth/growth_1.html:606
 #: templates/promo_campaigns/growth/growth_1.html:642
@@ -2949,7 +2936,7 @@ msgid ""
 "My English teacher recommend me this app. I tried and it really works! My "
 "pronunciation was very bad. After using the app, I find that my speking "
 "skill improves day by day. Thank you team!"
-msgstr ""
+msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
 
 #: templates/promo_campaigns/growth/growth_1.html:652
 msgid "Join millions speaking English more confidently with ELSA"
@@ -2957,27 +2944,23 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:656
 msgid "4.6 Stars"
-msgstr ""
+msgstr "4.6 Sao"
 
 #: templates/promo_campaigns/growth/growth_1.html:657
-#, fuzzy
-#| msgid "users rating"
 msgid "Average rating"
 msgstr "người dùng xếp hạng"
 
 #: templates/promo_campaigns/growth/growth_1.html:661
 msgid "175K+ Ratings"
-msgstr ""
+msgstr "175K Đánh giá"
 
 #: templates/promo_campaigns/growth/growth_1.html:662
 msgid "On iOS and Goole Play"
 msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:666
-#, fuzzy
-#| msgid "Download app"
 msgid "13M+ Downloads"
-msgstr "Tải ngay"
+msgstr "13M+ lượt tải về"
 
 #: templates/promo_campaigns/growth/growth_1.html:667
 msgid "On iOS and Google Play"
@@ -2985,7 +2968,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:709
 msgid "The best way to improve your English speaking skills"
-msgstr ""
+msgstr "Phương pháp tốt nhất để cải thiện kỹ năng nói tiếng Anh"
 
 #: templates/promo_campaigns/growth/growth_1.html:712
 #, fuzzy
