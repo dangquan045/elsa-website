@@ -744,15 +744,39 @@
 {% include "promo_campaigns/section/stripe_section.html" %}
 
 <script>
+//GTM custom events
+        $('.name').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'input',
+            'label':'card_name'
+          });
+        });
 
-    $('.btn-cta').click(function () {
-      var packageText = jQuery(this).data('type');
-      gtag('event', 'click', {
-        'event_category': 'CTA click',
-        'event_label': $.trim(packageText),
-        'value': $.trim(packageText)
-      });
-    });
+        $('#login-form').find('input').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'input',
+          });
+        });
+
+        $('#signup-form').find('input').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'input',
+          });
+        });
+
+        $('.btn-cta').click(function () {
+          var packageText = jQuery(this).data('type');
+          gtag('event', 'click', {
+            'event_category': 'CTA click',
+            'event_label': $.trim(packageText),
+            'value': $.trim(packageText)
+          });
+        });
+
+        
     (function () {
       const second = 1000,
            minute = second * 60,
