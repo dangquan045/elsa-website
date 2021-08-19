@@ -2809,14 +2809,10 @@ msgid "Why ELSA Pro?"
 msgstr "なぜELSAプロ？"
 
 #: templates/promo_campaigns/growth/growth_1.html:363
-#, fuzzy
-#| msgid "New Feature"
 msgid "Features"
 msgstr "機能"
 
 #: templates/promo_campaigns/growth/growth_1.html:364
-#, fuzzy
-#| msgid "ELSA Speak"
 msgid "ELSA Free"
 msgstr "ELSAスピーク"
 
@@ -2840,15 +2836,15 @@ msgstr "広告なしで英語学習に集中できる"
 #: templates/promo_campaigns/growth/growth_1.html:428
 #: templates/promo_campaigns/growth/growth_1.html:527
 msgid "Detailed Analysis of Your Speaking Score"
-msgstr ""
+msgstr "あなたのスピーキングスコア・英語レベル分析"
 
 #: templates/promo_campaigns/growth/growth_1.html:383
 msgid "Daily Customized Coaching Program"
-msgstr ""
+msgstr "毎日あなたに合ったコーチングプログラムの活用"
 
 #: templates/promo_campaigns/growth/growth_1.html:388
 msgid "Track Your Progress and Achievements"
-msgstr ""
+msgstr "英語の学習状況や学習成果の把握が可能"
 
 #: templates/promo_campaigns/growth/growth_1.html:397
 msgid "ELSA Pro Benefits"
@@ -2865,12 +2861,10 @@ msgid ""
 "We’ve created over 3,000 lessons that are organized into the 22 key skills "
 "needed to master English pronunciation. Our team is constantly developing "
 "more lessons!"
-msgstr ""
+msgstr "正しい英語の発音をマスターするために必要な22種類の主要スキルが網羅された3,000以上のレッスンを作成しました。私たちのELSAは、さらに多くのレッスンを開発しております。"
 
 #: templates/promo_campaigns/growth/growth_1.html:418
 #: templates/promo_campaigns/growth/growth_1.html:513
-#, fuzzy
-#| msgid "Free"
 msgid "Ad-Free"
 msgstr "無料"
 
@@ -2879,7 +2873,7 @@ msgstr "無料"
 msgid ""
 "Your time is valuable. ELSA Pro’s ad-free experience will help you stay "
 "focused and complete lessons faster."
-msgstr ""
+msgstr "広告表示がないELSA プロは、あなたの限られた時間の中で集中力を維持し、より効率よく英語学習を実施することが可能となります。"
 
 #: templates/promo_campaigns/growth/growth_1.html:429
 #: templates/promo_campaigns/growth/growth_1.html:528
@@ -2887,14 +2881,12 @@ msgid ""
 "With ELSA Pro, you will gain deep insights into your speaking strengths and "
 "weaknesses. Leveraging our AI technology, you will be able to quickly "
 "identify your top areas for improvement."
-msgstr ""
+msgstr "ELSA プロ では、あなたのスピーキングの「強み」と「弱み」を知ることができます。またELSAのAI技術を活用し、改善すべくスキルを素早く特定し、効率よく理想の発音を手に入れることができます。"
 
 #: templates/promo_campaigns/growth/growth_1.html:438
 #: templates/promo_campaigns/growth/growth_1.html:541
-#, fuzzy
-#| msgid "Get your customized learning path"
 msgid "Daily Customized Learning Plans"
-msgstr "あなただけの学習プランを作成"
+msgstr "あなたに合ったコーチングプログラム"
 
 #: templates/promo_campaigns/growth/growth_1.html:439
 #: templates/promo_campaigns/growth/growth_1.html:542
@@ -2902,25 +2894,23 @@ msgid ""
 "ELSA is constantly reassessing your English pronunciation. Every day, ELSA "
 "delivers a customized learning plan developed uniquely for you to help you "
 "make progress quickly."
-msgstr ""
+msgstr "常にELSAはあなたの英語の発音を分析しています。毎日あなた専用の学習プランを提供し、効果的に、且つ効率的に学習を続けることが可能です。"
 
 #: templates/promo_campaigns/growth/growth_1.html:448
 #: templates/promo_campaigns/growth/growth_1.html:555
 msgid "Track Your Progress"
-msgstr ""
+msgstr "学習の進捗状況の把握"
 
 #: templates/promo_campaigns/growth/growth_1.html:449
 #: templates/promo_campaigns/growth/growth_1.html:556
 msgid ""
 "ELSA tracks your progress so you can see how far you’ve come. You might just "
 "surprise yourself with how quickly you’ll grow."
-msgstr ""
+msgstr "ELSAはあなたの学習進捗状況を記録しているので、どれだけ進歩したかを確認することができます。自分でも驚くほどの速さで成長することができるかもしれません。"
 
 #: templates/promo_campaigns/growth/growth_1.html:569
-#, fuzzy
-#| msgid "Speak English fluently and confidently."
 msgid "Anybody can speak English confidently"
-msgstr "自信を持って英語を流暢に話す。"
+msgstr "誰でも自信を持って英語を話すことができます。"
 
 #: templates/promo_campaigns/growth/growth_1.html:579
 #: templates/promo_campaigns/growth/growth_1.html:615
@@ -2929,7 +2919,7 @@ msgid ""
 "Then I discovered this app. It helped me identify issues with my "
 "pronunciation that I was not aware of... There’s already a vast improvement "
 "with my speech."
-msgstr ""
+msgstr "英語を喋っている時に、自分の強い中国語のアクセントを消すことはできないと思っていました。そんな時にこのアプリに出会いました。自分では気づけない発音の問題点を指摘してくれます。おかげで私の話し方は大幅に改善されています。"
 
 #: templates/promo_campaigns/growth/growth_1.html:588
 #: templates/promo_campaigns/growth/growth_1.html:624
@@ -2939,7 +2929,7 @@ msgid ""
 "accent. I can see my improvement clearly after 3 months of use... when I try "
 "to speak in Google Translate, it is correct nearly 85%% of the time, which "
 "is much more than before."
-msgstr ""
+msgstr "このアプリが大好きです。英語を流暢に話せるようになり、強い訛りを直すのに役立ちました。3ヶ月間使っただけで、自分の上達がはっきりとわかります。Google翻訳を使って話しても、85％の確率で正しく翻訳され、以前よりもスムーズに多くのことができるようになりました。"
 
 #: templates/promo_campaigns/growth/growth_1.html:597
 #: templates/promo_campaigns/growth/growth_1.html:633
@@ -2947,7 +2937,7 @@ msgid ""
 "This app is great. I’m that person that NEVER writes reviews. It’s that "
 "good... Amazing easy interface for everyday use, and great discounts; I "
 "bought the full version for a year. God bless you developers ❤️"
-msgstr ""
+msgstr "このアプリは素晴らしいです。いつもは絶対にレビューは書かないのですが、つい書いてしまうほどに良いアプリだと思います。アプリの操作は簡単で、毎日スキマ時間に使えますし、割引もありがたいです。アプリ開発者の皆様にとても感謝しています❤️"
 
 #: templates/promo_campaigns/growth/growth_1.html:606
 #: templates/promo_campaigns/growth/growth_1.html:642
@@ -2955,7 +2945,7 @@ msgid ""
 "My English teacher recommend me this app. I tried and it really works! My "
 "pronunciation was very bad. After using the app, I find that my speking "
 "skill improves day by day. Thank you team!"
-msgstr ""
+msgstr "英語の先生がこのアプリを勧めてくれて使いましたが、本当に効果がありました。以前の私の発音は、独特の訛りが強かったのですが、このアプリを使用した後は、訛りも改善され日に日に成長しているのが実感できます。本当にありがとうございます。"
 
 #: templates/promo_campaigns/growth/growth_1.html:652
 msgid "Join millions speaking English more confidently with ELSA"
@@ -2963,7 +2953,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:656
 msgid "4.6 Stars"
-msgstr ""
+msgstr "4.6 評価"
 
 #: templates/promo_campaigns/growth/growth_1.html:657
 #, fuzzy
@@ -2973,17 +2963,15 @@ msgstr "ユーザー評価"
 
 #: templates/promo_campaigns/growth/growth_1.html:661
 msgid "175K+ Ratings"
-msgstr ""
+msgstr "175K+ レビュー"
 
 #: templates/promo_campaigns/growth/growth_1.html:662
 msgid "On iOS and Goole Play"
 msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:666
-#, fuzzy
-#| msgid "Download app"
 msgid "13M+ Downloads"
-msgstr "アプリをダウンロード"
+msgstr "13M+ ダウンロード"
 
 #: templates/promo_campaigns/growth/growth_1.html:667
 msgid "On iOS and Google Play"
@@ -2991,7 +2979,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:709
 msgid "The best way to improve your English speaking skills"
-msgstr ""
+msgstr "英語スピーキング力を向上させるための最適な方法"
 
 #: templates/promo_campaigns/growth/growth_1.html:712
 msgid "Copyright ©2021 ELSA, All rights reserved"
