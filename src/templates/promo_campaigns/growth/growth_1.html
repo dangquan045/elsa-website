@@ -718,6 +718,30 @@
 {% include "promo_campaigns/section/stripe_section.html" %}
 
 <script>
+
+
+        $('.name').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'input',
+            'label':'card_name'
+          });
+        });
+
+        $('#login-form').find('input').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'input',
+          });
+        });
+
+        $('#signup-form').find('input').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'input',
+          });
+        });
+        
     $('.btn-cta').click(function () {
             var packageText = jQuery(this).data('type');
             gtag('event', 'click', {
