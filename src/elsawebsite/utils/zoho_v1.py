@@ -378,7 +378,8 @@ def get_amount_from_deal(crm_id):
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
         membership = package_sold_to_membership(deal_info['Package_sold'])
-        return code, amount, name, email, phone, membership, crm_id, stage
+        discount_code = deal_info.get('Discount_Code_Selling_Price')
+        return code, amount, name, email, phone, membership, crm_id, stage, discount_code
     return None
 
 

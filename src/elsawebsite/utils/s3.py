@@ -97,8 +97,8 @@ def price():
     global price_cache_last_time
     global price_data
     _price_cache_last_time = mem_cache.get('price_cache_last_time')
-    print('_cache_object_time', _price_cache_last_time)
-    print('price_cache_last_time', price_cache_last_time)
+    # print('_cache_object_time', _price_cache_last_time)
+    # print('price_cache_last_time', price_cache_last_time)
     if _price_cache_last_time > price_cache_last_time:
         _cache_object = mem_cache.hgetall("price_data") or {}
         price_cache_last_time = _cache_object.get('time', '')

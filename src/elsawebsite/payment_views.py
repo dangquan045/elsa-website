@@ -1690,7 +1690,8 @@ class PaymentFix(BasePaymentViewVN):
                 if not price_reducing_code:
                     price_reducing_code = deal_info.get('Discount_Code', '') if deal_info.get('Discount_Code') != 'null' else ''
 
-                membership = zoho.package_sold_to_membership(deal_info['Package_sold'])
+                # membership = zoho.package_sold_to_membership(deal_info['Package_sold'])
+                membership = zoho.get_membership(deal_info)
             else:
                 flag = 0
         if not flag:

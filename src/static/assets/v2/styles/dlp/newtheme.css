@@ -185,8 +185,8 @@ body {
     background-color: white;
     border-radius: 20px;
     padding: 0.5rem 3.75rem;
-    color: #121131;
-    border:1px solid #121131;
+    color: #3DB0FF;
+    border: 3px solid #3DB0FF;
     font-weight: 700;
     font-size: 0.9rem;
     line-height: 1.25rem;
@@ -291,7 +291,6 @@ td {
     width: 100%;
 }
 #body-section-1 h1 {
-    color: #5856D6;
     font-weight: 700;
     font-size: 2.25rem;
     line-height: 3rem;
@@ -973,7 +972,7 @@ tr:first-child {
         padding: 12.5rem 0rem 4rem;
     }
     .plan-box { 
-        margin-bottom: 1rem;
+        margin-bottom: 2rem;
     }
     .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
         width: 125%;
