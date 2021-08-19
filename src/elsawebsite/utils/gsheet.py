@@ -427,9 +427,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
                 if len(package_dict) > 0:
                     for package in package_dict:
-                        vouchers = voucher_dict[package]
-                        _membership = package_dict[package]['description']
-                        _voucher = ', '.join(vouchers)
+                        _voucher = ', '.join(package_dict[package]['vouchers'])
+                        _membership = package
                         _amt = package_dict[package]['amount']
                         row = [_membership, _voucher, customer_email,
                                formatted_date, month, discount_percent, _amt, year, note, rev_share, method]
@@ -453,7 +452,7 @@ def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_addre
     tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
     if len(package_dict) > 0:
         for package in package_dict:
-            _membership = package_dict[package]['description']
+            _membership = package
             _price = package_dict[package]['price']
             _quantity = package_dict[package]['quantity']
             _amt = package_dict[package]['amount']
