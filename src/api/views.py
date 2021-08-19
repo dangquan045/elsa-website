@@ -1,60 +1,40 @@
-import csv
+import hashlib
+import json
+import logging
 import random
 import re
-import os
-import uuid
-import subprocess
-import time as tm
+from datetime import datetime
 from urllib import parse
 
-import boto3
-import gspread
-import ast
-
-from boto3.dynamodb.conditions import Key
+import hubspot.crm as b2bcrm
+import requests
+from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
-from datetime import timedelta, datetime, time
-
 from django.template import Template, RequestContext
-from django.utils import timezone
-from django.conf import settings
-from django.views import View
 from django.template.loader import get_template
+from django.views import View
 
-import hubspot.crm as b2bcrm
-# from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
-from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
-# from discount.models import UniqueDiscountCode
-from elsawebsite import utils
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
-from elsawebsite.payment_views import NewPayPal
-from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho_helpers
-from elsawebsite.utils.affiliate_tracking import Affiliate
-from elsawebsite.utils.gsheet import GsheetWriter
-# from zohoelsa.models import Leads
-from api.config import voucher_json, prices, discount
-from helper import profile as pf
-from elsawebsite.utils import (
-    send_to_fpt_cod, Shipment,
-    zoho, s3, email
-)
+from api.config import prices
+from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (
     LCProvinceModel,
     LCDistrictModel, LCWardModel
 )
+from elsawebsite import utils
+from elsawebsite.baseviews import BasePaymentViewVN, BaseView
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.payment_views import NewPayPal
+from elsawebsite.utils import fpt, voucher_util, payment_portal
+from elsawebsite.utils import (
+    send_to_fpt_cod, Shipment,
+    zoho, s3, email
+)
+from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.throttling import real_ip
-from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership, BaseView
-
+from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
-
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-import hashlib
-import json
-import logging
-import requests
-from elsawebsite.elsa_dw.facebook.ads.postback_events import postback_data_to_facebook_pixels
 from zohoelsa.models import LeadsGlobal
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
