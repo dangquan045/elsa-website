@@ -334,22 +334,28 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
+            multi_membership = MultiMembership()
+            package_dict = multi_membership.get_package_dict(membership=membership,
+                                                             discount_code=discount_code,
+                                                             currency='usd',
+                                                             price_reducing_code=price_reducing_code)
+
             if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code, method=method)
+                                          price_reducing_code=price_reducing_code, method=method, package_dict=package_dict)
                 self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                    price_reducing_code=price_reducing_code, method=method)
+                                    price_reducing_code=price_reducing_code, method=method, package_dict=package_dict)
             else:
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, device, phone, method,
                                           formatted_date=formatted_date, month=month,
-                                          price_reducing_code=price_reducing_code)
+                                          price_reducing_code=price_reducing_code, package_dict=package_dict)
                 self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                     str(membership), _membership_amount, device, phone, method,
                                     formatted_date=formatted_date, month=month,
-                                    price_reducing_code=price_reducing_code)
+                                    price_reducing_code=price_reducing_code, package_dict=package_dict)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -729,27 +735,31 @@ class BasePaymentView(BaseView, s3.Converter):
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
         month = now.strftime("%m")
-        self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-                              str(membership))
+        self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+        multi_membership = MultiMembership()
+        package_dict = multi_membership.get_package_dict(membership=membership,
+                                                         discount_code=discount_code,
+                                                         currency='usd',
+                                                         price_reducing_code=price_reducing_code)
         # payoo - momo
         if method.lower() in ('momo', 'payoo'):
             self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership), _membership_amount, device, phone, method=method.upper(),
                                       formatted_date=formatted_date, month=month,
-                                      price_reducing_code=price_reducing_code)
+                                      price_reducing_code=price_reducing_code, package_dict=package_dict)
             self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                 str(membership), _membership_amount, device, phone, method=method.upper(),
                                 formatted_date=formatted_date, month=month,
-                                price_reducing_code=price_reducing_code)
+                                price_reducing_code=price_reducing_code, package_dict=package_dict)
 
         else:
             # paypal
             self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                       membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                      price_reducing_code=price_reducing_code)
+                                      price_reducing_code=price_reducing_code, package_dict=package_dict)
             self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                 membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                price_reducing_code=price_reducing_code)
+                                price_reducing_code=price_reducing_code, package_dict=package_dict)
         gsheet.special_sheets(membership, voucher_list, customer_email, discount_code,
                               _membership_amount, discount_percent, formatted_date=formatted_date)
 
@@ -796,8 +806,10 @@ class BasePaymentView(BaseView, s3.Converter):
                                    discount_info=discount_info, payment_info=payment_info,
                                    campaign_info=campaign_info)
             # For VN only
-            membership = discount_info.get('membership')
-            discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
+            membership = discount_info.get('membership', '')
+            discount_code = discount_info.get('discount_code', '')
+            price_reducing_code = discount_info.get('price_reducing_code', '')
+            # discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
             price = float(discount_info.get('vnd', 0))
             if not price:
                 price = self.convert_usd_to_vnd(discount_info.get('amount'))
@@ -812,6 +824,12 @@ class BasePaymentView(BaseView, s3.Converter):
                     payment_method = user_info.get('cod_partner') if method == 'cod' else method
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
+                    multi_membership = MultiMembership()
+                    package_dict = multi_membership.get_package_dict(membership=membership,
+                                                                     discount_code=discount_code,
+                                                                     currency='vnd',
+                                                                     price_reducing_code=price_reducing_code)
+                    # print(f'package_dict: {package_dict}')
                     gsheet.post_to_tracking_vat(vat_address=vat.address,
                                                 vat_company=vat.company,
                                                 vat_email=vat.email,
@@ -822,7 +840,8 @@ class BasePaymentView(BaseView, s3.Converter):
                                                 base_price=price,
                                                 quantity=1,
                                                 total_price=price,
-                                                deal_date=formatted_date
+                                                deal_date=formatted_date,
+                                                package_dict=package_dict
                                                 )
                     vat.is_tracked = True
                     vat.save()
@@ -846,7 +865,7 @@ class BasePaymentView(BaseView, s3.Converter):
                     logger.exception('Affiliate.accesstrade_order')
             if lead_source == 'Affiliate_ADPIA':
                 try:
-                    Affiliate.adpia_order(web_tracking_lead_source, lead_id, payment_info,  method=method.upper())
+                    Affiliate.adpia_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
                 except:
                     logger.exception('Affiliate.adpia_order')
             logger.info(f'save_payment finish')
@@ -935,8 +954,51 @@ class MultiMembership:
 
         return amount_dict
 
-    def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='',
-                                   method=''):
+    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None):
+        # membership: 2 x one_year_credit and 2 x six_months_credit
+        memberships = self.break_memberships(membership)
+        # memberships: {'one_year_credit': 2, 'six_months_credit': 2}
+        packages = {}
+
+        for name in memberships:
+            quantity = memberships[name]
+            order_description, amount_per_package = self.get_base_amount(name,
+                                                                         discount_code=discount_code,
+                                                                         currency=currency)
+            # print(f'{name}: {amount_per_package}')
+            if price_reducing_code != '':
+                discount_second = DiscountSecond(price_reducing_code)
+                if discount_second.code:
+                    amount_per_package = discount_second.price(discount_code, currency, name)
+                    # print(f'after_discount_second: {amount_per_package}')
+
+            vouchers = []
+            if voucher_dict is not None:
+                vouchers = voucher_dict[name]
+
+            packages[name] = {
+                'quantity': quantity,
+                'price': amount_per_package,
+                'amount': amount_per_package * quantity,
+                'vouchers': vouchers,
+            }
+
+        if voucher_dict is not None:
+            for name in voucher_dict:
+                if name not in packages:
+                    packages[name] = {
+                        'quantity': 1,
+                        'price': 0,
+                        'amount': 0,
+                        'vouchers': voucher_dict[name],
+                    }
+
+        # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
+        #            'six_months_credit': {'quantity': 2, 'price': 25.8, 'amount': 51.6, 'description': '2 x six_months_credit'}}
+        # print(f'get_package_dict: {packages}')
+        return packages
+
+    def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='', method=''):
         memberships = self.break_memberships(membership)
         result = {}
         discount_payoo_momo = 0
@@ -983,7 +1045,7 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
                                                                  usd_amount_order, method=method,
                                                                  price_reducing_code=price_reducing_code,
                                                                  code=code))
-            print(name, voucher_list)
+            # print(name, voucher_list)
         try:
             if total_amt != float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd != {total_amt} usd'
