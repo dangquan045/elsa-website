@@ -2485,15 +2485,15 @@ msgstr "機能"
 
 #: templates/promo_campaigns/growth/growth_1.html:365
 msgid "ELSA Free"
-msgstr "ELSAスピーク"
+msgstr "ELSA無料"
 
 #: templates/promo_campaigns/growth/growth_1.html:366
 msgid "ELSA Pro"
-msgstr ""
+msgstr "ELSAプロ"
 
 #: templates/promo_campaigns/growth/growth_1.html:369
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
-msgstr "44種類の英語の正しい発音練習と様々なトピックを網羅したレッスンの受講が可能"
+msgstr "レッスンはさまざまなトピックをカバーしています"
 
 #: templates/promo_campaigns/growth/growth_1.html:371
 msgid "3000+"
@@ -2519,11 +2519,11 @@ msgstr "英語の学習状況や学習成果の把握が可能"
 
 #: templates/promo_campaigns/growth/growth_1.html:398
 msgid "ELSA Pro Benefits"
-msgstr ""
+msgstr "ELSAProのメリット"
 
 #: templates/promo_campaigns/growth/growth_1.html:399
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
-msgstr ""
+msgstr "ELSAから最新かつ最高のものへのフルアクセスでより速い進歩を遂げる"
 
 #: templates/promo_campaigns/growth/growth_1.html:410
 #: templates/promo_campaigns/growth/growth_1.html:501
@@ -2563,7 +2563,7 @@ msgstr "学習の進捗状況の把握"
 #: templates/promo_campaigns/growth/growth_1.html:450
 #: templates/promo_campaigns/growth/growth_1.html:557
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
-msgstr ""
+msgstr "ELSAはあなたの学習進捗状況を記録しているので、どれだけ進歩したかを確認することができます。自分でも驚くほどの速さで成長することができるかもしれません。"
 
 #: templates/promo_campaigns/growth/growth_1.html:570
 msgid "Anybody can speak English confidently"
@@ -2588,17 +2588,15 @@ msgstr "英語の先生がこのアプリを勧めてくれて使いましたが
 
 #: templates/promo_campaigns/growth/growth_1.html:626
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr ""
+msgstr "ELSAでより自信を持って英語を話す何百万人もの人々に加わってください"
 
 #: templates/promo_campaigns/growth/growth_1.html:630
 msgid "4.6 Stars"
 msgstr "4.6 評価"
 
 #: templates/promo_campaigns/growth/growth_1.html:631
-#, fuzzy
-#| msgid "users rating"
 msgid "Average rating"
-msgstr "ユーザー評価"
+msgstr "平均評価"
 
 #: templates/promo_campaigns/growth/growth_1.html:635
 msgid "175K+ Ratings"
@@ -2607,7 +2605,7 @@ msgstr "175K+ レビュー"
 #: templates/promo_campaigns/growth/growth_1.html:636
 #: templates/promo_campaigns/growth/growth_1.html:641
 msgid "On iOS and Google Play"
-msgstr ""
+msgstr "iOSとGooglePlayの場合"
 
 #: templates/promo_campaigns/growth/growth_1.html:640
 msgid "13M+ Downloads"
