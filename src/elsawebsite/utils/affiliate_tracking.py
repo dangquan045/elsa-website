@@ -118,7 +118,7 @@ def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', 
     if lead_info:
         try:
             json_data = json.loads(lead_info)["data"][0]
-            package = zoho.package_sold_to_membership(json_data['Package'])
+            package = zoho.get_membership(json_data)
             if not package:
                 package = 'lifetime_membership'
             phone = json_data['Phone']
@@ -339,7 +339,7 @@ def adpia_create_order(web_tracking_lead_source, record_id, method='COD', cookie
     if lead_info:
         try:
             json_data = json.loads(lead_info)["data"][0]
-            package = zoho.package_sold_to_membership(json_data['Package'])
+            package = zoho.get_membership(json_data)
             if not package:
                 package = 'lifetime_membership'
             phone = json_data['Phone']

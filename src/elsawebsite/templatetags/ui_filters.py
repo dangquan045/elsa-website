@@ -8,35 +8,35 @@ register = template.Library()
 logger = logging.getLogger(__name__)
 
 ORIGINAL_PRICE_MAP = {
-	'IN': {
-		'$29.99': 'INR 20,00',
-		'$399.99': 'INR 28,500'
-	},
-	'TH': {
-		'$494.99': '฿ 14,989',
-		'$74.99': '฿ 1,599',
-		'$44.99': '฿ 1,599' # lower global price, map to same thai price
-	},
-	'US': {
-		'$494.99': '$494.99',
-		'$44.99': '$74.99'
-	}
+    'IN': {
+        '$29.99': 'INR 20,00',
+        '$399.99': 'INR 28,500'
+    },
+    'TH': {
+        '$494.99': '฿ 14,989',
+        '$74.99': '฿ 1,599',
+        '$44.99': '฿ 1,599'  # lower global price, map to same thai price
+    },
+    'US': {
+        '$494.99': '$494.99',
+        '$44.99': '$74.99'
+    }
 }
 
 DISCOUNT_PRICE_MAP = {
-	'IN': {
-		'$23.99': 'INR 1,599',
-		'$79.99': 'INR 5,699'
-	},
-	'TH': {
-		'$98.99': '฿ 2,973',
-		'$59.99': '฿ 1,439',
-		'$35.99': '฿ 1,439' #lower global price, map to same thai price
-	},
-	'US': {
-		'$98.99': '$98.99',
-		'$35.99': '$59.99'
-	}
+    'IN': {
+        '$23.99': 'INR 1,599',
+        '$79.99': 'INR 5,699'
+    },
+    'TH': {
+        '$98.99': '฿ 2,973',
+        '$59.99': '฿ 1,439',
+        '$35.99': '฿ 1,439'  # lower global price, map to same thai price
+    },
+    'US': {
+        '$98.99': '$98.99',
+        '$35.99': '$59.99'
+    }
 }
 CUSTOM_COUNTRY_LIST = ['IN', 'TH', 'US']
 
@@ -44,134 +44,136 @@ CUSTOM_COUNTRY_LIST = ['IN', 'TH', 'US']
 @register.filter
 @stringfilter
 def convert_original_price(value, country):
-	if country in CUSTOM_COUNTRY_LIST:
-		return ORIGINAL_PRICE_MAP[country][value]
-	return value
+    if country in CUSTOM_COUNTRY_LIST:
+        return ORIGINAL_PRICE_MAP[country][value]
+    return value
 
 
 @register.filter
 @stringfilter
 def convert_discount_price(value, country):
-	if country in CUSTOM_COUNTRY_LIST:
-		return DISCOUNT_PRICE_MAP[country][value]
-	return value
+    if country in CUSTOM_COUNTRY_LIST:
+        return DISCOUNT_PRICE_MAP[country][value]
+    return value
 
 
 @register.filter()
 def currency(value, currency):
-	# switcher = {
-	# 	'vnd': lambda value: "%sĐ" % (value),
-	# 	'usd': lambda value: "$%s" % (value),
-	# 	'jpy': lambda value: "¥%s" % (value),
-	# 	'Rp': lambda value: "Rp %s" % (value),
-	# 	'inr': lambda value: "INR %s" % (value),
-	# 	'brl': lambda value: "R$%s" % (value),
-	# 	'thb': lambda value: "฿%s" % (value),
-	# 	'cad': lambda value: "C$%s" % (value),
-	# }
-	# return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
-	currencies_json =  get_currency_json()
-	currency_string = ""
-	currency_obj = currencies_json.get(currency)
-	if currency_obj:
-		gap = ""
-		if currency_obj['has_space'] == True:
-			gap = " "
-		if currency_obj['left_or_right'] == 'left':
-			currency_string = f'{currency_obj["symbol"]}{gap}{value}'
-		else:
-			currency_string = f'{value}{gap}{currency_obj["symbol"]}'
-	else:
-		currency_string = f'{value} {currency}'
+    # switcher = {
+    # 	'vnd': lambda value: "%sĐ" % (value),
+    # 	'usd': lambda value: "$%s" % (value),
+    # 	'jpy': lambda value: "¥%s" % (value),
+    # 	'Rp': lambda value: "Rp %s" % (value),
+    # 	'inr': lambda value: "INR %s" % (value),
+    # 	'brl': lambda value: "R$%s" % (value),
+    # 	'thb': lambda value: "฿%s" % (value),
+    # 	'cad': lambda value: "C$%s" % (value),
+    # }
+    # return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
+    currencies_json = get_currency_json()
+    currency_string = ""
+    currency_obj = currencies_json.get(currency)
+    if currency_obj:
+        gap = ""
+        if currency_obj['has_space'] == True:
+            gap = " "
+        if currency_obj['left_or_right'] == 'left':
+            currency_string = f'{currency_obj["symbol"]}{gap}{value}'
+        else:
+            currency_string = f'{value}{gap}{currency_obj["symbol"]}'
+    else:
+        currency_string = f'{value} {currency}'
 
-	return currency_string
+    return currency_string
 
 
 def get_currency_json():
-	try:
-		from elsawebsite.utils.s3 import price
-		data = price()
-		return data['CURRENCY']
-	except:
-		logger.warning(
-			'Can not get currency'
-		)
-		return {}
+    try:
+        from elsawebsite.utils.s3 import price
+        data = price()
+        return data['CURRENCY']
+    except:
+        logger.warning(
+            'Can not get currency'
+        )
+        return {}
 
 
 @register.filter()
 def get_item(obj, field_name):
-	try:
-		return obj[field_name]
-	except (TypeError, KeyError):
-		try:
-			return getattr(obj, field_name)
-		except AttributeError:
-			return None
+    try:
+        return obj[field_name]
+    except (TypeError, KeyError):
+        try:
+            return getattr(obj, field_name)
+        except AttributeError:
+            return None
 
 
 @register.filter()
 def split_voucher(voucher_and_description):
-	return voucher_and_description.split(' (')[0]
+    return voucher_and_description.split(' (')[0]
 
 
 @register.filter()
 def split_description(voucher_and_description):
-	_ = voucher_and_description.split(' (')
-	if len(_) == 1:
-		return ''
-	return _[1].split(')')[0]
+    _ = voucher_and_description.split(' (')
+    if len(_) == 1:
+        return ''
+    return _[1].split(')')[0]
 
 
 def valid_numeric(arg):
-	if isinstance(arg, (int, float, Decimal)):
-		return arg
-	try:
-		return int(arg)
-	except ValueError:
-		return float(arg)
+    if isinstance(arg, (int, float, Decimal)):
+        return arg
+    try:
+        return int(arg)
+    except ValueError:
+        return float(arg)
 
 
 def handle_float_decimal_combinations(value, arg, operation):
-	if isinstance(value, float) and isinstance(arg, Decimal):
-		logger.warning(
-			'Unsafe operation: {0!r} {1} {2!r}.'.format(value, operation, arg)
-		)
-		value = Decimal(str(value))
-	if isinstance(value, Decimal) and isinstance(arg, float):
-		logger.warning(
-			'Unsafe operation: {0!r} {1} {2!r}.'.format(value, operation, arg)
-		)
-		arg = Decimal(str(arg))
-	return value, arg
+    if isinstance(value, float) and isinstance(arg, Decimal):
+        logger.warning(
+            'Unsafe operation: {0!r} {1} {2!r}.'.format(value, operation, arg)
+        )
+        value = Decimal(str(value))
+    if isinstance(value, Decimal) and isinstance(arg, float):
+        logger.warning(
+            'Unsafe operation: {0!r} {1} {2!r}.'.format(value, operation, arg)
+        )
+        arg = Decimal(str(arg))
+    return value, arg
 
 
 @register.filter
 def mul(value, arg):
-	"""Multiply the arg with the value."""
+    """Multiply the arg with the value."""
 
-	try:
-		nvalue, narg = handle_float_decimal_combinations(
-			valid_numeric(value), valid_numeric(arg), '*'
-		)
-		return nvalue * narg
-	except (ValueError, TypeError):
-		try:
-			return value * arg
-		except Exception:
-			return ''
+    try:
+        nvalue, narg = handle_float_decimal_combinations(
+            valid_numeric(value), valid_numeric(arg), '*'
+        )
+        return nvalue * narg
+    except (ValueError, TypeError):
+        try:
+            return value * arg
+        except Exception:
+            return ''
+
 
 @register.filter
 def division(value, arg):
-	"""Division the arg with the value."""
-	try:
-		return round(value / arg, 2)
-	except Exception:
-		return ''
+    """Division the arg with the value."""
+    try:
+        return int(round(value / arg))
+    except Exception:
+        return ''
+
 
 @register.filter
 def compare_monthly_prices(value1, value2):
-	try:
-		return int(round(((value2-value1) / value2)*100, 0))
-	except Exception:
-		return ''
+    try:
+        return int(round(((value2 - value1) / value2) * 100, 0))
+    except Exception:
+        return ''

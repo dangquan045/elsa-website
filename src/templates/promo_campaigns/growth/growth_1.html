@@ -24,9 +24,10 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184921">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1629459370878">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
+          rel="stylesheet">
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
     <script>
@@ -41,654 +42,712 @@
         gtag('config', 'UA-123524315-1');
     </script>
     <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PV9MWL5');</script>
     <!-- End Google Tag Manager -->
-  </head>
-<body class="">
+    <style>
+        {% if distance_status == 1 %}
+            @media (max-width: 576px) {
+                #body-section .mobile {
+                    height: 535px;
+                }
+            }
+        {% endif %}
+    </style>
+</head>
 <body>
-    <div class="header-bg">
-      <img src="{{info.section_background_desktop}}" class="desktop">
-      <img src="{{info.section_background_mobile}}" class="mobile">
-      <h1 style="color:{{info.title_text_color}}">
+<div class="header-bg">
+    <img src="{{ info.section_background_desktop }}" class="desktop">
+    <img src="{{ info.section_background_mobile }}" class="mobile">
+    <h1 style="color:{{ info.title_text_color }}">
         {{ content.banner_title|safe }}
-      </h1>
-    </div>
-    <section id="body-section" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
-      
-      {% if distance_status == 1 %}
+    </h1>
+</div>
+<section id="body-section" class="text-center">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg"
+         class="desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg"
+         class="mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
+
+    {% if distance_status == 1 %}
         <h2 id="countdown-text">
-          {{ content.countdown_title|safe }}
+            {{ content.countdown_title|safe }}
         </h2>
         <div id="countdown">
-          <ul>
-            <li><span id="days">00</span></li>
-            <li><span>:</span></li>
-            <li><span id="hours">00</span></li>
-            <li><span>:</span></li>
-            <li><span id="minutes">00</span></li>
-          </ul>
-          <div>
-            <span>{% trans "Days" %}</span>
-            <span>{% trans "Hours" %}</span>
-            <span>{% trans "Mins" %}</span>
-          </div>
+            <ul>
+                <li><span id="days">00</span></li>
+                <li><span>:</span></li>
+                <li><span id="hours">00</span></li>
+                <li><span>:</span></li>
+                <li><span id="minutes">00</span></li>
+            </ul>
+            <div>
+                <span>Days</span>
+                <span>Hours</span>
+                <span>Mins</span>
+            </div>
         </div>
-      {% endif %}
-      <!--Display 2 offers-->
-      <div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
+    {% endif %}
+    <!--Display 2 offers-->
+    <div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
         {% if info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.one_month_credit or info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.lifetime_membership %}
-          <div class="{% if info.pricing_boxes_setting.one_month_credit %}col-lg-8 col-10 {% else %}col-lg-10 col-12{% endif %} col-md-10 col-sm-12">
-            <div class="row">
-              <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
-                <div class="plan-box">
-                   <!--2 offers - one month - desktop -->
-                  {% if info.pricing_boxes_setting.one_month_credit %}
-                    <div class="row" style="padding-top: 70px;">
-                      <div class="col-lg-12">
-                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-white btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                  <!--2 offers - lifetime - desktop -->
-                  {% if info.pricing_boxes_setting.lifetime_membership %}
-                    <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12  mt-16">
-                          <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
+            <div class="{% if info.pricing_boxes_setting.one_month_credit %}col-lg-8 {% else %}col-lg-10 {% endif %} col-md-10 col-sm-12 col-10">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
+                        <div class="plan-box">
+                            <!--2 offers - one month - desktop -->
+                            {% if info.pricing_boxes_setting.one_month_credit %}
+                                <div class="row" style="padding-top: 70px;">
+                                    <div class="col-lg-12">
+                                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-price">
+                                            {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span>
+                                        </p>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <a class="select-plan plan-button-white btn-cta" href="javascript:;"
+                                           data-type="one_month_credit"
+                                           onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <!--2 offers - lifetime - desktop -->
+                            {% if info.pricing_boxes_setting.lifetime_membership %}
+                                <div class="row"
+                                        {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %}
+                                     style="padding-top: 70px;" {% endif %}>
+                                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                        <div class="col-lg-12  mt-16">
+                                            <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}%
+                                                OFF</p>
+                                        </div>
+                                    {% endif %}
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                            <p class="plan-price-2">
+                                                {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                        {% else %}
+                                            <p class="plan-price-2">
+                                                {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                        {% endif %}
+                                    </div>
+                                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                        <div class="col-lg-12 ">
+                                            <p class="plan-price-strike">
+                                                {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                        </div>
+                                    {% endif %}
+                                    <div class="col-lg-12 ">
+                                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;"
+                                           data-type="lifetime_membership"
+                                           onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
                         </div>
-                      {% endif %} 
-                      <div class="col-lg-12 ">
-                        <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
-                      </div>
-                      <div class="col-lg-12 ">
-                          {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                            <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                          {% else %} 
-                            <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                          {% endif %} 
-                      </div>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12 ">
-                          <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                    </div>
+                    <!--2 offers - one year -->
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="plan-box">
+                            <div class="row"
+                                    {% if distance_status == 0 or info.pricing_boxes_setting.one_year_credit.show_discount == 0 %}
+                                 style="padding-top: 70px;" {% endif %}>
+                                {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                    <div class="col-lg-12  mt-16">
+                                        {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
+                                            <p class="plan-offer">
+                                                {{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month | compare_monthly_prices:prices.base_prices.one_month_credit }}%
+                                                OFF</p>
+                                        {% else %}
+                                            <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
+                                        {% endif %}
+                                    </div>
+                                    {% if content.pricing_boxes.one_year_credit.box_title != '' and info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
+                                        <div class="col-lg-12">
+                                            <p class="plan-best">{{ content.pricing_boxes.one_year_credit.box_title }}</p>
+                                        </div>
+                                    {% endif %}
+                                {% endif %}
+                                <div class="col-lg-12 ">
+                                    <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
+                                </div>
+                                <div class="col-lg-12 ">
+                                    {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
+                                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                            <p class="plan-price blue">
+                                                {{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span>
+                                            </p>
+                                        {% else %}
+                                            <p class="plan-price blue">
+                                                {{ prices.base_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span>
+                                            </p>
+                                        {% endif %}
+                                    {% else %}
+                                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                            <p class="plan-price-2">
+                                                {{ prices.discount_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
+                                        {% else %}
+                                            <p class="plan-price-2">
+                                                {{ prices.base_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                                {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.discount_type == 'on_base_price' and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-price-strike">
+                                            {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                                    </div>
+                                {% endif %}
+                                <div class="col-lg-12 ">
+                                    <a class="select-plan plan-button-blue btn-cta" href="javascript:;"
+                                       data-type="one_year_credit"
+                                       onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                                </div>
+                                <div class="col-lg-12 ">
+                                    <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
+                                </div>
+                            </div>
                         </div>
-                      {% endif %} 
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
-                      </div>
                     </div>
-                  {% endif %}
-                </div>  
-              </div>
-              <!--2 offers - one year -->
-              <div class="col-lg-6 col-md-6 col-sm-6">
-                <div class="plan-box">
-                  <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.one_year_credit.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                      <div class="col-lg-12  mt-16">
-                        {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
-                          <p class="plan-offer">{{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month | compare_monthly_prices:prices.base_prices.one_month_credit }}% OFF</p>
-                        {% else %} 
-                          <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
-                        {% endif %}  
-                      </div>
-                      {% if content.pricing_boxes.one_year_credit.box_title != '' and info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
-                        <div class="col-lg-12">
-                          <p class="plan-best">{{ content.pricing_boxes.one_year_credit.box_title }}</p>
+                    <div class="col-lg-6 col-md-6 col-sm-6 plan-mobile">
+                        <div class="plan-box">
+                            <!--2 offers - one month - mobile -->
+                            {% if info.pricing_boxes_setting.one_month_credit %}
+                                <div class="row" style="padding-top: 70px;">
+                                    <div class="col-lg-12">
+                                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-price">
+                                            {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span>
+                                        </p>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <a class="select-plan plan-button-white btn-cta" href="javascript:;"
+                                           data-type="one_month_credit"
+                                           onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <!--2 offers - lifetime - mobile -->
+                            {% if info.pricing_boxes_setting.lifetime_membership %}
+                                <div class="row"
+                                        {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %}
+                                     style="padding-top: 70px;" {% endif %}>
+                                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                        <div class="col-lg-12  mt-16">
+                                            <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}%
+                                                OFF</p>
+                                        </div>
+                                    {% endif %}
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                            <p class="plan-price-2">
+                                                {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                        {% else %}
+                                            <p class="plan-price-2">
+                                                {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                        {% endif %}
+                                    </div>
+                                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                        <div class="col-lg-12 ">
+                                            <p class="plan-price-strike">
+                                                {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                        </div>
+                                    {% endif %}
+                                    <div class="col-lg-12 ">
+                                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;"
+                                           data-type="lifetime_membership"
+                                           onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                                    </div>
+                                    <div class="col-lg-12 ">
+                                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
                         </div>
-                      {% endif %}
-                    {% endif %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
                     </div>
-                    <div class="col-lg-12 ">
-                      {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
-                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                        <p class="plan-price blue">{{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
-                        {% else %}
-                          <p class="plan-price blue">{{ prices.base_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
-                        {% endif %}
-                      {% else %}
-                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                          <p class="plan-price-2">{{ prices.discount_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
-                        {% else %}
-                          <p class="plan-price-2">{{ prices.base_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
-                        {% endif %}
-                      {% endif %}
-                    </div>
-                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.discount_type == 'on_base_price' and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                      <div class="col-lg-12 ">
-                        <p class="plan-price-strike">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                      </div>
-                    {% endif %} 
-                    <div class="col-lg-12 ">
-                      <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
-                    </div>
-                    <div class="col-lg-12 ">
-                      <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
-                    </div>
-                  </div>
-                </div>  
-              </div>
-              <div class="col-lg-6 col-md-6 col-sm-6 plan-mobile">
-                <div class="plan-box">
-                  <!--2 offers - one month - mobile -->
-                  {% if info.pricing_boxes_setting.one_month_credit %}
-                    <div class="row" style="padding-top: 70px;">
-                      <div class="col-lg-12">
-                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-white btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                  <!--2 offers - lifetime - mobile -->
-                  {% if info.pricing_boxes_setting.lifetime_membership %}
-                    <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12  mt-16">
-                          <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
-                        </div>
-                      {% endif %} 
-                        <div class="col-lg-12 ">
-                          <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
-                        </div>
-                      <div class="col-lg-12 ">
-                        {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                          <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        {% else %} 
-                          <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        {% endif %} 
-                      </div>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12 ">
-                          <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        </div>
-                      {% endif %} 
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                </div>  
-              </div>
+                </div>
             </div>
-          </div>
         {% elif info.pricing_boxes_setting.free_trial %}
-          <!--1 offer - free trial -->
-          <div class="col-lg-8 col-md-10 col-sm-12">
-            <div class="plan-box mt-4">
-              <div class="row">
-                <div class="col-lg-12  mt-48">
-                  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg" class="plan-elsa-img">
+            <!--1 offer - free trial -->
+            <div class="col-lg-8 col-md-10 col-sm-12">
+                <div class="plan-box mt-4">
+                    <div class="row">
+                        <div class="col-lg-12  mt-48">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg"
+                                 class="plan-elsa-img">
+                        </div>
+                        <div class="col-lg-12 ">
+                            <p class="plan-elsa-pro-title">{{ content.pricing_boxes.free_trial.trial_title }}</p>
+                        </div>
+                        <div class="col-lg-12 ">
+                            <p class="plan-info">{{ content.pricing_boxes.free_trial.terms|safe }}</p>
+                        </div>
+                        <div class="col-lg-12 ">
+                            <a class="plan-button-blue">{{ content.pricing_boxes.free_trial.button_text }}</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-lg-12 ">
-                  <p class="plan-elsa-pro-title">{{ content.pricing_boxes.free_trial.trial_title }}</p>
-                </div>
-                <div class="col-lg-12 ">
-                  <p class="plan-info">{{ content.pricing_boxes.free_trial.terms|safe }}</p>
-                </div>
-                <div class="col-lg-12 ">
-                  <a class="plan-button-blue">{{ content.pricing_boxes.free_trial.button_text }}</a>
-                </div>
-              </div>
-            </div>  
-          </div>
+            </div>
         {% else %}
-          <div class="col-lg-6 col-md-8 col-sm-10">
-            <div class="plan-box">
-              <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.three_months_credit.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                <!--1 offer - 3 month -->
-                {% if info.pricing_boxes_setting.three_months_credit %}
-                  {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      <p class="plan-offer">{{ prices.discount_percent.three_month_credit }}% OFF</p>
+            <div class="col-lg-6 col-md-8 col-sm-10">
+                <div class="plan-box">
+                    <div class="row"
+                            {% if distance_status == 0 or info.pricing_boxes_setting.three_months_credit.show_discount == 0 %}
+                         style="padding-top: 70px;" {% endif %}>
+                        <!--1 offer - 3 month -->
+                        {% if info.pricing_boxes_setting.three_months_credit %}
+                            {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
+                                <div class="col-lg-12  mt-16">
+                                    <p class="plan-offer">{{ prices.discount_percent.three_month_credit }}% OFF</p>
+                                </div>
+                            {% endif %}
+                            <div class="col-lg-12">
+                                <p class="plan-duration">{{ content.pricing_boxes.three_months_credit.discount_title }}</p>
+                            </div>
+                            <div class="col-lg-12">
+                                {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
+                                    <p class="plan-price-2">
+                                        {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
+                                {% else %}
+                                    <p class="plan-price-2">
+                                        {{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="col-lg-12">
+                                <a class="select-plan plan-button-blue btn-cta" data-type="three_months_credit"
+                                   onclick="selectPackage('three_months')">{{ content.pricing_boxes.three_months_credit.button_text }}</a>
+                            </div>
+                            <div class="col-lg-12">
+                                <p class="plan-info">{{ content.pricing_boxes.three_months_credit.terms|safe }}</p>
+                            </div>
+                        {% endif %}
+                        {% if info.pricing_boxes_setting.one_year_credit %}
+                            <!--1 offer - lifetime -->
+                            {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                <div class="col-lg-12  mt-16">
+                                    <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
+                                </div>
+                            {% endif %}
+                            <div class="col-lg-12 ">
+                                <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
+                            </div>
+                            <div class="col-lg-12 ">
+                                {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                    <p class="plan-price-2">
+                                        {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                                {% else %}
+                                    <p class="plan-price-2">
+                                        {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                                {% endif %}
+                            </div>
+                            {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
+                                <div class="col-lg-12 ">
+                                    <p class="plan-price-strike">
+                                        {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
+                                </div>
+                            {% endif %}
+                            <div class="col-lg-12 ">
+                                <a class="select-plan plan-button-blue btn-cta" data-type="one_year_credit"
+                                   onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
+                            </div>
+                            <div class="col-lg-12 ">
+                                <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
+                            </div>
+                        {% endif %}
+                        {% if info.pricing_boxes_setting.lifetime_membership %}
+                            <!--1 offer - lifetime -->
+                            {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                <div class="col-lg-12  mt-16">
+                                    <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
+                                </div>
+                            {% endif %}
+                            <div class="col-lg-12 ">
+                                <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
+                            </div>
+                            <div class="col-lg-12 ">
+                                {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                    <p class="plan-price-2">
+                                        {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                {% else %}
+                                    <p class="plan-price-2">
+                                        {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                {% endif %}
+                            </div>
+                            {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
+                                <div class="col-lg-12 ">
+                                    <p class="plan-price-strike">
+                                        {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
+                                </div>
+                            {% endif %}
+                            <div class="col-lg-12 ">
+                                <a class="select-plan plan-button-blue btn-cta" data-type="lifetime_membership"
+                                   onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
+                            </div>
+                            <div class="col-lg-12 ">
+                                <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
+                            </div>
+                        {% endif %}
                     </div>
-                  {% endif %} 
-                  <div class="col-lg-12">
-                    <p class="plan-duration">{{ content.pricing_boxes.three_months_credit.discount_title }}</p>
-                  </div>
-                  <div class="col-lg-12">
-                    {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
-                      <p class="plan-price-2">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% else %} 
-                      <p class="plan-price-2">{{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% endif %} 
-                  </div>
-                  <div class="col-lg-12">
-                    <a class="select-plan plan-button-blue btn-cta" data-type="three_months_credit" onclick="selectPackage('three_months')" >{{ content.pricing_boxes.three_months_credit.button_text }}</a>
-                  </div>
-                  <div class="col-lg-12">
-                    <p class="plan-info">{{ content.pricing_boxes.three_months_credit.terms|safe }}</p>
-                  </div>
-                {% endif %} 
-                {% if info.pricing_boxes_setting.one_year_credit %}
-                  <!--1 offer - lifetime -->
-                  {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
-                    </div>
-                  {% endif %} 
-                  <div class="col-lg-12 ">
-                    <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                      <p class="plan-price-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% else %} 
-                      <p class="plan-price-2">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% endif %} 
-                  </div>
-                  {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-price-strike">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                    </div>
-                  {% endif %} 
-                  <div class="col-lg-12 ">
-                    <a class="select-plan plan-button-blue btn-cta" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
-                  </div>
-                {% endif %} 
-                {% if info.pricing_boxes_setting.lifetime_membership %}
-                  <!--1 offer - lifetime -->
-                  {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
-                    </div>
-                  {% endif %}
-                  <div class="col-lg-12 ">
-                    <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                      <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                    {% else %} 
-                      <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                    {% endif %} 
-                  </div>
-                  {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                    </div>
-                  {% endif %}
-                  <div class="col-lg-12 ">
-                    <a class="select-plan plan-button-blue btn-cta" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
-                  </div>
-                {% endif %} 
-              </div>
-            </div>  
-          </div>  
-        {% endif %} 
-      </div>
-    </section>
-
-    <section id="body-section-1" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
-      <h1>{% trans "Why ELSA Pro?" %}</h1>
-      <div class="row m-0"> 
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+<section id="body-section-1" class="text-center">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
+    <h1>{% trans "Why ELSA Pro?" %}</h1>
+    <div class="row m-0">
         <table>
-          <tr>
-            <th class="float-left pb-0 mb-12">{% trans "Features" %}</th>
-            <th class="p-0" width="17.5%">{% trans "ELSA Free" %}</th>
-            <th class="p-0 green table-inner-box-top" width="17%"><p class="elsa-pro">{% trans "ELSA Pro" %}</p></th>
-          </tr>
-          <tr>
-            <td class="text-left">{% trans "Lessons cover 44 English Languague Sounds and Various  Topics" %}</td>
-            <td>25</td>
-            <td class="table-inner-box-middle">{% trans "3000+" %}</td>
-          </tr>
-          <tr>
-            <td class="text-left">{% trans "Ad-Free to Stay Focused on Your Learning" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-          </tr>
-          <tr>
-            <td class="text-left">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-          </tr>
-          <tr>
-            <td class="text-left">{% trans "Daily Customized Coaching Program" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-          </tr>
-          <tr>
-            <td class="text-left">{% trans "Track Your Progress and Achievements" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-            <td class="table-inner-box-bottom"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-          </tr>  
+            <tr>
+                <th class="float-left pb-0 mb-12">{% trans "Features" %}</th>
+                <th class="p-0 pr-2" style="min-width: 70px;">{% trans "ELSA Free" %}</th>
+                <th class="p-0 green table-inner-box-top" width="17%"><p class="elsa-pro">{% trans "ELSA Pro" %}</p>
+                </th>
+            </tr>
+            <tr>
+                <td class="text-left">{% trans "Lessons cover 44 English Languague Sounds and Various  Topics" %}</td>
+                <td>25</td>
+                <td class="table-inner-box-middle">{% trans "3000+" %}</td>
+            </tr>
+            <tr>
+                <td class="text-left">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+                <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            </tr>
+            <tr>
+                <td class="text-left">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
+                <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            </tr>
+            <tr>
+                <td class="text-left">{% trans "Daily Customized Coaching Program" %}</td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
+                <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            </tr>
+            <tr>
+                <td class="text-left">{% trans "Track Your Progress and Achievements" %}</td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
+                <td class="table-inner-box-bottom"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            </tr>
         </table>
-      </div>
-    </section>
-    <section id="body-section-2" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="slider-img"/>
-      <h1>{% trans "ELSA Pro Benefits" %}</h1>
-      <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
-      <div class="row text-left desktop-flex slider-box">
+    </div>
+</section>
+<section id="body-section-2" class="text-center">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="slider-img"/>
+    <h1>{% trans "ELSA Pro Benefits" %}</h1>
+    <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
+    <div class="row text-left desktop-flex slider-box">
         <div class="col-lg-6 col-md-6">
-          <div class="row margin-left-side">
-            <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="icon-inactive none" />
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon_active.svg" class="icon-active"/>
-              </div>
-              <div class="col-md-10">
-                <p class="title-item title-active">{% trans "Lessons" %}</p>
-                <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
-              </div>
+            <div class="row margin-left-side">
+                <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg"
+                             class="icon-inactive none"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon_active.svg"
+                             class="icon-active"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item title-active">{% trans "Lessons" %}</p>
+                        <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg"
+                             class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans "Ad-Free" %}</p>
+                        <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon_active.svg"
+                             class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
+                        <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon_active.svg"
+                             class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans "Daily Customized Learning Plans" %}</p>
+                        <p class="slider-text">{% trans "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly." %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon_active.svg"
+                             class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans "Track Your Progress" %}</p>
+                        <p class="slider-text">{% trans "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow." %}</p>
+                    </div>
+                </div>
             </div>
-            <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive" />
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg" class="icon-active none"/>
-              </div>
-              <div class="col-md-10">
-                <p class="title-item" >{% trans "Ad-Free" %}</p>
-                <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
-              </div>
-            </div>
-            <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon_active.svg" class="icon-active none"/>
-              </div>
-              <div class="col-md-10">
-                <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
-                <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
-              </div>
-            </div>
-            <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon_active.svg" class="icon-active none" />
-              </div>
-              <div class="col-md-10">
-                <p class="title-item">{% trans "Daily Customized Learning Plans" %}</p>
-                <p class="slider-text">{% trans "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly." %}</p>
-              </div>
-            </div>
-            <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive" />
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon_active.svg" class="icon-active none" />
-              </div>
-              <div class="col-md-10">
-                <p class="title-item">{% trans "Track Your Progress" %}</p>
-                <p class="slider-text">{% trans "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow." %}</p>
-              </div>
-            </div>
-          </div>
         </div>
         <div class="col-lg-6 col-md-6 slider-block">
-          <div id="slider" class="carousel slide carousel-fade" data-ride="carousel">
-            <ol class="carousel-indicators none">
-              <li data-target="#slider" data-slide-to="0" class="active"></li>
-              <li data-target="#slider" data-slide-to="1"></li>
-              <li data-target="#slider" data-slide-to="2"></li>
-              <li data-target="#slider" data-slide-to="3"></li>
-              <li data-target="#slider" data-slide-to="4"></li>
-              <li data-target="#slider" data-slide-to="5"></li>
-            </ol>
-            <div class="carousel-inner m-auto">
-              <div class="carousel-item active">
-                <img class="d-block w-image lazy" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-1.png?v=1">
-              </div>
-              <div class="carousel-item">
-                <img class="d-block w-image lazy" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-2.png">
-              </div>
-              <div class="carousel-item">
-                <img class="d-block w-image lazy" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-3.png">
-              </div>
-              <div class="carousel-item">
-                <img class="d-block w-image lazy" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-4.png">
-              </div>
-              <div class="carousel-item">
-                <img class="d-block w-image lazy" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-5.png">
-              </div>
+            <div id="slider" class="carousel slide carousel-fade" data-ride="carousel">
+                <ol class="carousel-indicators none">
+                    <li data-target="#slider" data-slide-to="0" class="active"></li>
+                    <li data-target="#slider" data-slide-to="1"></li>
+                    <li data-target="#slider" data-slide-to="2"></li>
+                    <li data-target="#slider" data-slide-to="3"></li>
+                    <li data-target="#slider" data-slide-to="4"></li>
+                    <li data-target="#slider" data-slide-to="5"></li>
+                </ol>
+                <div class="carousel-inner m-auto">
+                    <div class="carousel-item active">
+                        <img class="d-block w-image lazy"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-1.png?v=1">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="d-block w-image lazy"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-2.png">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="d-block w-image lazy"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-3.png">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="d-block w-image lazy"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-4.png">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="d-block w-image lazy"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-desk-5.png">
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-      <div id="carouselBulletImage" class="carousel slide m-auto mobile-2 carousel-fade" data-ride="carousel">
+    </div>
+    <div id="carouselBulletImage" class="carousel slide m-auto mobile-2 carousel-fade" data-ride="carousel">
         <ol class="carousel-indicators">
-          <li data-target="#carouselBulletImage" data-slide-to="0" class="active"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="1"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="2"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="3"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="4"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="1"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="2"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="3"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="4"></li>
         </ol>
         <div class="carousel-inner m-auto">
-          <div class="carousel-item active">
-            <div class="row item-slide-width item-0">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="icon-inactive"/>
-              </div>
-              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
-                <p class="title-item">{% trans "Lessons" %}</p>
-                <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
-              </div>
-              <div class="m-auto">
-                <img class="d-block w-image lazy slider-mob-img" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-1.png?v=1">
-              </div>
+            <div class="carousel-item active">
+                <div class="row item-slide-width item-0">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="icon-inactive"/>
+                    </div>
+                    <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                        <p class="title-item">{% trans "Lessons" %}</p>
+                        <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
+                    </div>
+                    <div class="m-auto">
+                        <img class="d-block w-image lazy slider-mob-img"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-1.png?v=1">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="carousel-item">
-            <div class="row item-slide-width item-1">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive"/>
-              </div>
-              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
-                <p class="title-item">{% trans "Ad-Free" %}</p>
-                <p class="slider-text" >{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
-              </div>
-              <div class="m-auto">
-                <img class="d-block w-image lazy slider-mob-img" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-2.png">
-              </div>
+            <div class="carousel-item">
+                <div class="row item-slide-width item-1">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive"/>
+                    </div>
+                    <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                        <p class="title-item">{% trans "Ad-Free" %}</p>
+                        <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
+                    </div>
+                    <div class="m-auto">
+                        <img class="d-block w-image lazy slider-mob-img"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-2.png">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="carousel-item">
-            <div class="row item-slide-width item-2">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
-              </div>
-              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
-                <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
-                <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
-              </div>
-              <div class="m-auto">
-                <img class="d-block w-image lazy slider-mob-img" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-3.png">
-              </div>
+            <div class="carousel-item">
+                <div class="row item-slide-width item-2">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
+                    </div>
+                    <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                        <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
+                        <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
+                    </div>
+                    <div class="m-auto">
+                        <img class="d-block w-image lazy slider-mob-img"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-3.png">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="carousel-item">
-            <div class="row item-slide-width item-3">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
-              </div>
-              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
-                <p class="title-item"> {% trans "Daily Customized Learning Plans" %}</p>
-                <p class="slider-text">{% trans "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly." %}</p>
-              </div>
-              <div class="m-auto">
-                <img class="d-block w-image lazy slider-mob-img" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-4.png">
-              </div>
+            <div class="carousel-item">
+                <div class="row item-slide-width item-3">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
+                    </div>
+                    <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                        <p class="title-item"> {% trans "Daily Customized Learning Plans" %}</p>
+                        <p class="slider-text">{% trans "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly." %}</p>
+                    </div>
+                    <div class="m-auto">
+                        <img class="d-block w-image lazy slider-mob-img"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-4.png">
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="carousel-item">
-            <div class="row item-slide-width item-4">
-              <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive"/>
-              </div>
-              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
-                <p class="title-item"> {% trans "Track Your Progress" %}</p> 
-                <p class="slider-text"> {% trans "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow." %}</p>
-              </div>
-              <div class="m-auto">
-                <img class="d-block w-image lazy slider-mob-img" data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-5.png">
-              </div>
+            <div class="carousel-item">
+                <div class="row item-slide-width item-4">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive"/>
+                    </div>
+                    <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                        <p class="title-item"> {% trans "Track Your Progress" %}</p>
+                        <p class="slider-text"> {% trans "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow." %}</p>
+                    </div>
+                    <div class="m-auto">
+                        <img class="d-block w-image lazy slider-mob-img"
+                             data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-5.png">
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-    </section>
-    <section id="body-section-3" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile">
-      <h2>{% trans "Anybody can speak English confidently" %}</h2>
-      <div class="container-fluid">
+    </div>
+</section>
+<section id="body-section-3" class="text-center">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop" alt="">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile" alt="">
+    <h2>{% trans "Anybody can speak English confidently" %}</h2>
+    <div class="container-fluid">
         <div class="row">
-          <div class="col-md-12">
-            <div id="testimonial-slider" class="owl-carousel">
-              <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
-                  <p class="post-name">John</p>
+            <div class="col-md-12">
+                <div id="testimonial-slider" class="owl-carousel">
+                    <div class="post-slide">
+                        <div class="post-content">
+                            <div class="post-img">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
+                                     class="double-quote"/>
+                            </div>
+                            <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
+                            <p class="post-name">John</p>
+                        </div>
+                    </div>
+                    <div class="post-slide">
+                        <div class="post-content">
+                            <div class="post-img">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
+                                     class="double-quote"/>
+                            </div>
+                            <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before." %}</p>
+                            <p class="post-name">Guany</p>
+                        </div>
+                    </div>
+                    <div class="post-slide">
+                        <div class="post-content">
+                            <div class="post-img">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
+                                     class="double-quote"/>
+                            </div>
+                            <p class="post-description">{% trans "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️" %}</p>
+                            <p class="post-name">My</p>
+                        </div>
+                    </div>
+                    <div class="post-slide">
+                        <div class="post-content">
+                            <div class="post-img">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
+                                     class="double-quote"/>
+                            </div>
+                            <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
+                            <p class="post-name">Dun</p>
+                        </div>
+                    </div>
+                    <div class="post-slide">
+                        <div class="post-content">
+                            <div class="post-img">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
+                                     class="double-quote"/>
+                            </div>
+                            <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
+                            <p class="post-name">Joy</p>
+                        </div>
+                    </div>
                 </div>
-              </div>  
-              <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before." %}</p>
-                  <p class="post-name">Guany</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️" %}</p>
-                  <p class="post-name">My</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
-                  <p class="post-name">Dun</p>
-                </div>
-              </div>
-              <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
-                  <p class="post-name">John</p>
-                </div>
-              </div>  
-              <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before." %}</p>
-                  <p class="post-name">Guany</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️" %}</p>
-                  <p class="post-name">My</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
-                  <p class="post-name">Dun</p>
-                </div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
-    </section>  
-    <section id="body-section-4" class="text-center">
-      <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
-      <div class="row text-center text-white join m-0">
+    </div>
+</section>
+<section id="body-section-4" class="text-center">
+    <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
+    <div class="row text-center text-white join m-0">
         <div class="col-lg-3 col-md-3 join-box">
-          <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" />
-          <p class="join-box-text">{% trans "4.6 Stars" %}</p>
-          <p class="join-box-sub-text">{% trans "Average rating" %}</p>
-        </div>
-        <div class="col-lg-3 col-md-3 join-box">
-          <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" />
-          <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
-          <p class="join-box-sub-text">{% trans "On iOS and Goole Play" %}</p>
+            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg"/>
+            <p class="join-box-text">{% trans "4.6 Stars" %}</p>
+            <p class="join-box-sub-text">{% trans "Average rating" %}</p>
         </div>
         <div class="col-lg-3 col-md-3 join-box">
-          <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" />
-          <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
-          <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
+            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg"/>
+            <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
+            <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
         </div>
-      </div>
-      <div class="row justify-content-center m-0">
+        <div class="col-lg-3 col-md-3 join-box">
+            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg"/>
+            <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
+            <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
+        </div>
+    </div>
+    <div class="row justify-content-center m-0">
         <div class="col-lg-6 col-md-12">
-          <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" class="appstore" />
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" class="googleplay" />
-          </a>
+            <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" class="appstore" alt=""/>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" class="googleplay" alt=""/>
+            </a>
         </div>
-      </div>
-    </section>
-  
+    </div>
+</section>
+
 <!-- Modal Login-->
-
-    {% include "vn/payment/section/login_api_form.html" %}
-
+{% include "vn/payment/section/login_api_form.html" %}
 
 <!-- Modal -->
-
-    {% include "vn/payment/section/upgrade_payment_form.html" %}
-
-
+{% include "vn/payment/section/upgrade_payment_form.html" %}
 
 <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
 <input type="hidden" name="discount_code" value="{{ discount_code }}">
@@ -697,24 +756,24 @@
 <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
 <input type="hidden" name="utm_source" value="{{ utm_source }}">
 <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-bg">
+<footer class="footer">
+    <div class="footer-bg">
         <div class="row m-0">
-          <div class="col-lg-2 col-md-2 col-sm-12 footer-text-center">
-            <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
-              <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo" />
-            </a>
-          </div>
-          <div class="col-lg-5 col-md-6 col-sm-12 footer-text-center">
-              <p>{% trans "The best way to improve your English speaking skills" %}</p>
-          </div>
-          <div class="col-lg-5 col-md-4 col-sm-12 footer-text-center">
-              <p class="footer-float pl-0">{% trans "Copyright ©2021 ELSA, All rights reserved" %}</p>
-          </div>
+            <div class="col-lg-2 col-md-2 col-sm-12 footer-text-center">
+                <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo"/>
+                </a>
+            </div>
+            <div class="col-lg-5 col-md-6 col-sm-12 footer-text-center">
+                <p>{% trans "The best way to improve your English speaking skills" %}</p>
+            </div>
+            <div class="col-lg-5 col-md-4 col-sm-12 footer-text-center">
+                <p class="footer-float pl-0">{% trans "Copyright ©2021 ELSA, All rights reserved" %}</p>
+            </div>
         </div>
-      </div>
-    </footer>
+    </div>
 </footer>
+
 {% include "pieces/loader.html" %}
 
 <script>
@@ -737,108 +796,96 @@
 <script src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <!--<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>-->
+    <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
+    <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>-->
 <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 {% include "promo_campaigns/section/stripe_section.html" %}
 
-<script>
-//GTM custom events
-        $('.name').change(function () {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
+<script type="text/javascript">
+    $('.name').change(function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
             'event': 'input',
-            'label':'card_name'
-          });
+            'label': 'card_name'
         });
-
-        $('#login-form').find('input').change(function () {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
+    });
+    $('#login-form').find('input').change(function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
             'event': 'input',
-          });
         });
-
-        $('#signup-form').find('input').change(function () {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
+    });
+    $('#signup-form').find('input').change(function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
             'event': 'input',
-          });
         });
-
-        $('.btn-cta').click(function () {
-          var packageText = jQuery(this).data('type');
-          gtag('event', 'click', {
+    });
+    $('.btn-cta').click(function () {
+        var packageText = jQuery(this).data('type');
+        gtag('event', 'click', {
             'event_category': 'CTA click',
             'event_label': $.trim(packageText),
             'value': $.trim(packageText)
-          });
         });
-
-        
+    });
     (function () {
-      const second = 1000,
-           minute = second * 60,
-           hour = minute * 60,
-           day = hour * 24;
-      let endDate = info.countdown_end_date,
-          countDown = new Date(endDate).getTime(),
-          x = setInterval(function() {    
-            let now = new Date().getTime(),
-                distance = countDown - now;
-            if (distance > 0) {
-              document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
-              document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
-              document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
-            }
-           //do something later when date is reached
-           if (distance == 0) {
-             clearInterval(x);
-             location.reload()
-           }
-           //seconds
-         }, 0)
-     }());
-   </script>
-     <script type="text/javascript">
-       $(document).on('click', function () {
-         $('.collapse').collapse('hide');
-       })
-       $('#slider').on('slide.bs.carousel', function () {
-         toIndex = $('div.active').index();
-         $('.item-' + toIndex).removeClass("back-ground-active")
-         $('.item-' + toIndex).find('.title-item').removeClass("title-active")
-         $('.item-' + toIndex).find('.icon-active').hide()
-         $('.item-' + toIndex).find('.icon-inactive').show()
-       })
-       $('#slider').on('slid.bs.carousel', function () {
-         fromIndex = $('div.active').index();
-         $('.item-' + fromIndex).addClass("back-ground-active")
-         $('.item-' + fromIndex).find('.title-item').addClass('title-active')
-         $('.item-' + fromIndex).find('.icon-active').show()
-         $('.item-' + fromIndex).find('.icon-inactive').hide()
-       })
-       $(function () {
-         $('.lazy').Lazy();
-       });
-     </script>
-     <script type="text/javascript">
-           
-       $(document).ready(function() {
-           $("#testimonial-slider").owlCarousel({
-               items : 4,
-               itemsDesktop:[1600,3],
-               itemsDesktopSmall:[1100,2],
-               itemsMobile : [600,1],
-               navigation:true,
-               navigationText:["",""],
-               pagination:true,
-               autoPlay:true,
-               rewindNav:false
-           });
-       });
-     </script>
+        const second = 1000,
+            minute = second * 60,
+            hour = minute * 60,
+            day = hour * 24;
+        let endDate = info.countdown_end_date,
+            countDown = new Date(endDate).getTime(),
+            x = setInterval(function () {
+                let now = new Date().getTime(),
+                    distance = countDown - now;
+                if (distance > 0) {
+                    document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
+                        document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
+                        document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
+                }
+                //do something later when date is reached
+                if (distance == 0) {
+                    clearInterval(x);
+                    location.reload()
+                }
+                //seconds
+            }, 0)
+    }());
+    $(document).on('click', function () {
+        $('.collapse').collapse('hide');
+    });
+    $('#slider').on('slide.bs.carousel', function () {
+        toIndex = $('div.active').index();
+        $('.item-' + toIndex).removeClass("back-ground-active");
+        $('.item-' + toIndex).find('.title-item').removeClass("title-active");
+        $('.item-' + toIndex).find('.icon-active').hide();
+        $('.item-' + toIndex).find('.icon-inactive').show();
+    });
+    $('#slider').on('slid.bs.carousel', function () {
+        fromIndex = $('div.active').index();
+        $('.item-' + fromIndex).addClass("back-ground-active");
+        $('.item-' + fromIndex).find('.title-item').addClass('title-active');
+        $('.item-' + fromIndex).find('.icon-active').show();
+        $('.item-' + fromIndex).find('.icon-inactive').hide();
+    });
+    $(function () {
+        $('.lazy').Lazy();
+    });
+    $(document).ready(function () {
+        $("#testimonial-slider").owlCarousel({
+            items: 4,
+            itemsDesktop: [1600, 3],
+            itemsDesktopSmall: [1100, 2],
+            itemsMobile: [600, 1],
+            navigation: true,
+            navigationText: ["", ""],
+            pagination: true,
+            autoPlay: true
+        });
+    });
+</script>
 </body>
 
 </html>
