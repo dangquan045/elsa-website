@@ -338,7 +338,8 @@ class BasePaymentView(BaseView, s3.Converter):
             package_dict = multi_membership.get_package_dict(membership=membership,
                                                              discount_code=discount_code,
                                                              currency='usd',
-                                                             price_reducing_code=price_reducing_code)
+                                                             price_reducing_code=price_reducing_code,
+                                                             voucher_dict=voucher_dict)
 
             if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
