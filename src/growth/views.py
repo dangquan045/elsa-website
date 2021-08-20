@@ -35,6 +35,8 @@ class GrowthLandingPage(BaseLandingView):
         'US': 'en',
         'ID': 'id',  # Indoneisa
         'TH': 'th',
+        'BR': 'br',
+        'ES': 'es',
     }
     template = 'promo_campaigns/growth/growth_1.html'
 
@@ -53,10 +55,10 @@ class GrowthLandingPage(BaseLandingView):
                 raise ValueError(f'Inactive url! {today}, {config.effective} {config.expire}')
 
             if today >= datetime.strptime(config.info.get('countdown_end_date'), '%m/%d/%Y').date():
-                distanceStatus = 0
+                distance_status = 0
             else:
-                distanceStatus = 1
-
+                distance_status = 1
+            # print(f'[ip_country] {get_country(request)} [LANGUAGE_CODE] {request.LANGUAGE_CODE}')
             country = request.GET.get('_country_') or config.info.get('country') or get_country(request)
             user_language = request.GET.get('_lang_') or config.info.get('lang')
             try:
@@ -66,6 +68,7 @@ class GrowthLandingPage(BaseLandingView):
                     user_language = set_language_on_ip(request)
             except:
                 logging.exception("set lang")
+            # print(f'[country] {country} [user_language] {user_language}')
             template = config.info.get('template') or self.template
             self.prefix = config.info.get('price_discount_code', {}).get(country)
             if not self.prefix:
@@ -78,11 +81,11 @@ class GrowthLandingPage(BaseLandingView):
                 'info': config.info,
                 'country': country,
                 'lang': user_language,
-                'distance_status': distanceStatus,
+                'distance_status': distance_status,
                 'content': config.info.get('content').get(user_language, {}),
                 'discount_code': self.prefix,
-                'lead_source': config.info.get('lead_source',  'Growth'),
-                'web_tracking_lead_source': config.info.get('lead_source',  'Growth'),
+                'lead_source': config.info.get('lead_source', 'Growth'),
+                'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
             }
 
             return render(request, template, context)
@@ -100,7 +103,6 @@ class ConfigEdit(View):
     _template = 'vn/edit_form.html'
 
     def get(self, request, _id):
-
         context = {
             'title': 'Edit landing page',
             'description': '',
@@ -203,7 +205,6 @@ class ConfigTool(View):
         return data
 
     def get(self, request):
-
         context = {
             'title': 'Growth landing pages',
             'description': 'List of landing page configurations',
