@@ -2441,7 +2441,7 @@ msgstr "Recursos"
 
 #: templates/promo_campaigns/growth/growth_1.html:365
 msgid "ELSA Free"
-msgstr ""
+msgstr "ELSA grátis"
 
 #: templates/promo_campaigns/growth/growth_1.html:366
 msgid "ELSA Pro"
@@ -2475,16 +2475,16 @@ msgstr "Acompanhe o seu progresso e realizações"
 
 #: templates/promo_campaigns/growth/growth_1.html:398
 msgid "ELSA Pro Benefits"
-msgstr ""
+msgstr "Benefícios do ELSA Pro"
 
 #: templates/promo_campaigns/growth/growth_1.html:399
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
-msgstr ""
+msgstr "Avance mais rápido com acesso total ao que há de melhor e mais recente do ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:410
 #: templates/promo_campaigns/growth/growth_1.html:501
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "Criamos mais de 3.000 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês. Nossa equipe está constantemente desenvolvendo mais aulas! "
+msgstr "Criamos mais de 3.000 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês"
 
 #: templates/promo_campaigns/growth/growth_1.html:419
 #: templates/promo_campaigns/growth/growth_1.html:514
@@ -2499,7 +2499,7 @@ msgstr "Seu tempo é valioso. A experiência sem anúncios do ELSA Pro ajudará 
 #: templates/promo_campaigns/growth/growth_1.html:430
 #: templates/promo_campaigns/growth/growth_1.html:529
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
-msgstr "Com o ELSA Pro, você terá uma visão profunda de seus pontos fortes e fracos de fala. Aproveitando nossa tecnologia de IA, você será capaz de identificar rapidamente suas principais áreas de melhoria. "
+msgstr "Aproveitando nossa tecnologia de IA, você será capaz de identificar rapidamente suas principais áreas de melhoria. "
 
 #: templates/promo_campaigns/growth/growth_1.html:439
 #: templates/promo_campaigns/growth/growth_1.html:542
@@ -2509,7 +2509,7 @@ msgstr "Planos de aprendizagem personalizados diários."
 #: templates/promo_campaigns/growth/growth_1.html:440
 #: templates/promo_campaigns/growth/growth_1.html:543
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
-msgstr "ELSA está constantemente reavaliando sua pronúncia em inglês. Todos os dias, o ELSA oferece um plano de aprendizado personalizado desenvolvido exclusivamente para você, para ajudá-lo a progredir rapidamente."
+msgstr "ELSA oferece um plano de aprendizado personalizado desenvolvido exclusivamente para você, para ajudá-lo a progredir rapidamente. "
 
 #: templates/promo_campaigns/growth/growth_1.html:449
 #: templates/promo_campaigns/growth/growth_1.html:556
@@ -2535,7 +2535,7 @@ msgstr "Eu amo esse app!! Me ajuda a falar inglês fluentemente e a corrigir meu
 
 #: templates/promo_campaigns/growth/growth_1.html:598
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
-msgstr ""
+msgstr "Esta aplicación es genial. Soy una persona que NUNCA escribe reseñas. Es así de buena... Interfaz increíblemente fácil para el uso diario y grandes descuentos. Compré la versión completa durante un año. Dios os bendiga, desarrolladores ❤️"
 
 #: templates/promo_campaigns/growth/growth_1.html:607
 #: templates/promo_campaigns/growth/growth_1.html:616
@@ -2544,7 +2544,7 @@ msgstr "Meu professor de inglês me recomendou este aplicativo. Eu tentei e real
 
 #: templates/promo_campaigns/growth/growth_1.html:626
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr ""
+msgstr "Junte-se a milhões de pessoas que falam inglês com mais confiança com o ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:630
 msgid "4.6 Stars"
@@ -2552,7 +2552,7 @@ msgstr "4,6 estrelas"
 
 #: templates/promo_campaigns/growth/growth_1.html:631
 msgid "Average rating"
-msgstr ""
+msgstr "Classificação média"
 
 #: templates/promo_campaigns/growth/growth_1.html:635
 msgid "175K+ Ratings"
@@ -2561,7 +2561,7 @@ msgstr "Mais de 175 mil avaliações"
 #: templates/promo_campaigns/growth/growth_1.html:636
 #: templates/promo_campaigns/growth/growth_1.html:641
 msgid "On iOS and Google Play"
-msgstr ""
+msgstr "No iOS e Google Play"
 
 #: templates/promo_campaigns/growth/growth_1.html:640
 msgid "13M+ Downloads"

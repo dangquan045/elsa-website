@@ -2461,7 +2461,7 @@ msgstr "Características"
 
 #: templates/promo_campaigns/growth/growth_1.html:365
 msgid "ELSA Free"
-msgstr ""
+msgstr "Libre de ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:366
 msgid "ELSA Pro"
@@ -2483,23 +2483,23 @@ msgstr "Sin anuncios, para mantenerse centrado en el aprendizaje"
 #: templates/promo_campaigns/growth/growth_1.html:429
 #: templates/promo_campaigns/growth/growth_1.html:528
 msgid "Detailed Analysis of Your Speaking Score"
-msgstr "Análisis detallado de tu puntuación al hablar"
+msgstr "Análisis detallado de tu puntuación de expresión oral"
 
 #: templates/promo_campaigns/growth/growth_1.html:384
 msgid "Daily Customized Coaching Program"
-msgstr "Programa diario de entrenamiento personalizado"
+msgstr "Planes de aprendizaje personalizados diarios"
 
 #: templates/promo_campaigns/growth/growth_1.html:389
 msgid "Track Your Progress and Achievements"
-msgstr "Sigue tu progreso y logros"
+msgstr "Sigue tu progreso"
 
 #: templates/promo_campaigns/growth/growth_1.html:398
 msgid "ELSA Pro Benefits"
-msgstr ""
+msgstr "Beneficios de ELSA Pro"
 
 #: templates/promo_campaigns/growth/growth_1.html:399
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
-msgstr ""
+msgstr "Progrese más rápido con acceso completo a lo último y lo mejor de ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:410
 #: templates/promo_campaigns/growth/growth_1.html:501
@@ -2519,7 +2519,7 @@ msgstr "Tu tiempo es valioso. El uso sin publicidad de ELSA Pro te ayudará a co
 #: templates/promo_campaigns/growth/growth_1.html:430
 #: templates/promo_campaigns/growth/growth_1.html:529
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
-msgstr "Con ELSA Pro, obtendrás una visión profunda de tus fortalezas y debilidades al hablar. Aprovechando nuestra tecnología de inteligencia artificial, podrás identificar rápidamente tus principales áreas de mejora."
+msgstr "Aprovechando nuestra tecnología de inteligencia artificial, podrás identificar rápidamente tus principales áreas de mejora."
 
 #: templates/promo_campaigns/growth/growth_1.html:439
 #: templates/promo_campaigns/growth/growth_1.html:542
@@ -2529,7 +2529,7 @@ msgstr "Planes de aprendizaje personalizados diarios"
 #: templates/promo_campaigns/growth/growth_1.html:440
 #: templates/promo_campaigns/growth/growth_1.html:543
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
-msgstr "ELSA reevalua constantemente tu Pronunciación en inglés. Cada día, ELSA te ofrece un plan de aprendizaje personalizado desarrollado unicamente para ayudarte a progresar de manera más rápida"
+msgstr "ELSA te ofrece un plan de aprendizaje personalizado desarrollado unicamente para ayudarte a progresar de manera más rápida"
 
 #: templates/promo_campaigns/growth/growth_1.html:449
 #: templates/promo_campaigns/growth/growth_1.html:556
@@ -2564,7 +2564,7 @@ msgstr "Mi profesor de inglés me recomendó esta aplicación. ¡La probé y rea
 
 #: templates/promo_campaigns/growth/growth_1.html:626
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr ""
+msgstr "Únase a millones de personas que hablan inglés con más confianza con ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:630
 msgid "4.6 Stars"
@@ -2572,7 +2572,7 @@ msgstr "4,6 estrellas"
 
 #: templates/promo_campaigns/growth/growth_1.html:631
 msgid "Average rating"
-msgstr ""
+msgstr "Puntuación media"
 
 #: templates/promo_campaigns/growth/growth_1.html:635
 msgid "175K+ Ratings"
@@ -2581,7 +2581,7 @@ msgstr "Más 175 000 valoraciones"
 #: templates/promo_campaigns/growth/growth_1.html:636
 #: templates/promo_campaigns/growth/growth_1.html:641
 msgid "On iOS and Google Play"
-msgstr ""
+msgstr "En iOS y Google Play"
 
 #: templates/promo_campaigns/growth/growth_1.html:640
 msgid "13M+ Downloads"

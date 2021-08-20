@@ -2448,7 +2448,7 @@ msgstr "Tính năng"
 
 #: templates/promo_campaigns/growth/growth_1.html:365
 msgid "ELSA Free"
-msgstr ""
+msgstr "ELSA miễn phí"
 
 #: templates/promo_campaigns/growth/growth_1.html:366
 msgid "ELSA Pro"
@@ -2482,11 +2482,11 @@ msgstr "Theo dõi Kết quả và Tiến Độ Học."
 
 #: templates/promo_campaigns/growth/growth_1.html:398
 msgid "ELSA Pro Benefits"
-msgstr ""
+msgstr "Lợi ích của ELSA Pro"
 
 #: templates/promo_campaigns/growth/growth_1.html:399
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
-msgstr ""
+msgstr "Tiến bộ nhanh hơn với quyền truy cập đầy đủ vào những thứ mới nhất và tuyệt vời nhất từ ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:410
 #: templates/promo_campaigns/growth/growth_1.html:501
@@ -2551,7 +2551,7 @@ msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi
 
 #: templates/promo_campaigns/growth/growth_1.html:626
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr ""
+msgstr "Tham gia cùng hàng triệu người nói tiếng Anh tự tin hơn với ELSA"
 
 #: templates/promo_campaigns/growth/growth_1.html:630
 msgid "4.6 Stars"
@@ -2559,7 +2559,7 @@ msgstr "4.6 Sao"
 
 #: templates/promo_campaigns/growth/growth_1.html:631
 msgid "Average rating"
-msgstr "người dùng xếp hạng"
+msgstr "Đánh giá trung bình"
 
 #: templates/promo_campaigns/growth/growth_1.html:635
 msgid "175K+ Ratings"
@@ -2568,7 +2568,7 @@ msgstr "175K Đánh giá"
 #: templates/promo_campaigns/growth/growth_1.html:636
 #: templates/promo_campaigns/growth/growth_1.html:641
 msgid "On iOS and Google Play"
-msgstr ""
+msgstr "Trên iOS và Google Play"
 
 #: templates/promo_campaigns/growth/growth_1.html:640
 msgid "13M+ Downloads"
