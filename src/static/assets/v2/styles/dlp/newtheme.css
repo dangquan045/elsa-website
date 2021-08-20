@@ -889,14 +889,14 @@ tr:first-child {
         display: block;
     }
     .header-bg h1 {
-        font-size: 2rem;
+        font-size: 1.7rem;
         padding: 1rem;
-        line-height: 3.5rem;
+        line-height: 3rem;
     }
     #body-section h2 {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         line-height: 2rem;
-        padding-top: 1.5rem;
+        padding: 1.5rem;
     }
     #countdown {
        padding-top: 4rem;
@@ -978,7 +978,7 @@ tr:first-child {
         width: 125%;
     }
     th {
-        width: 24%;
+        width: auto;
     }
     .post-slide .post-content{
         min-height: 330px;
