@@ -310,7 +310,7 @@ def adpia_order(web_tracking_lead_source, record_id, payment_info, method='COD',
         transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
         adpia_create_order_api(transaction_id, package, click_id, price, discount, phone,
                                      transaction_time=transaction_time)
-        return adpia_close_order_api(transaction_id, price, close=close)
+        return adpia_close_order_api(transaction_id, price, close=close, product_code=package)
     except:
         logger.exception('accesstrade_order')
         raise
@@ -321,7 +321,7 @@ def adpia_order_cod_close_lost(web_tracking_lead_source, lead_id, membership='',
     package = membership
     # _ = TrackingLeadSource.get_tracking(lead_id)
     # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
-    return adpia_close_order_api(transaction_id, price, close='lost', reason=reason)
+    return adpia_close_order_api(transaction_id, price, close='lost', reason=reason, product_code=membership)
 
 
 @pf.run_async_in_thread
@@ -384,6 +384,7 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
       "order_value": price,
       "clickid": click_id,
       "customer": name,
+      "product_code": package,
     }
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}'.encode('ascii')).decode('ascii')
     s = requests.Session()
@@ -400,13 +401,14 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
         raise AffiliateException(f'status_code: {res.status_code}')
 
 
-def adpia_close_order_api(transaction_id, price, close='won', reason=""):
+def adpia_close_order_api(transaction_id, price, close='won', reason='', product_code=''):
     if close == 'won':
         body = {
             "order_code": transaction_id,  # -- Mã đơn hàng
             "order_value": price,
             "order_status": "approved",
             "reject_reason": reason,
+            "product_code": product_code,
         }
     else:
         body = {
@@ -414,6 +416,7 @@ def adpia_close_order_api(transaction_id, price, close='won', reason=""):
             "order_value": price,
             "order_status": "rejected",
             "reject_reason": reason or "cancelled by customer",
+            "product_code": product_code,
         }
 
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}')

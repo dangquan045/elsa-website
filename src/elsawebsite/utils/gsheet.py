@@ -64,8 +64,7 @@ REV_TRACKING_ID: {REV_TRACKING_ID}
 class GsheetWriter:
     @staticmethod
     def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
-                             phone,
-                             method, formatted_date='', month='', price_reducing_code=''):
+                             phone, method, formatted_date='', month='', price_reducing_code=''):
         return post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, amt, device, phone,
                                     method, formatted_date=formatted_date, month=month,
@@ -73,8 +72,7 @@ class GsheetWriter:
 
     @staticmethod
     def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
-                                   device, phone,
-                                   method, formatted_date='', month='', price_reducing_code=''):
+                                   device, phone, method, formatted_date='', month='', price_reducing_code=''):
         return post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, amt, device, phone,
                                           method, formatted_date=formatted_date, month=month,
@@ -89,11 +87,9 @@ class GsheetWriter:
 
     @staticmethod
     def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                                    amt='', formatted_date='',
-                                    device='', price_reducing_code=''):
+                                    amt='', formatted_date='', device='', price_reducing_code=''):
         return post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                           membership,
-                                           amt=amt, formatted_date=formatted_date,
+                                           membership, amt=amt, formatted_date=formatted_date,
                                            device=device, price_reducing_code=price_reducing_code)
 
     @staticmethod
@@ -104,8 +100,7 @@ class GsheetWriter:
 
     @staticmethod
     def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity,
-                             base_price,
-                             total_price, payment_method, vat_email):
+                             base_price, total_price, payment_method, vat_email):
         return post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity,
                                     base_price, total_price, payment_method, vat_email)
 
@@ -219,54 +214,90 @@ def modify_prefix(discount_code, method):
 
 @_retry
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
-                         phone,
-                         method, formatted_date='', month='', price_reducing_code=''):
+                         phone, method, formatted_date='', month='', price_reducing_code='',
+                         package_dict=None):
+    if package_dict is None:
+        package_dict = {}
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
                               worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
-    # for voucher in voucher_list:
-    voucher = ', '.join(voucher_list)
-    prefix = modify_prefix(discount_code, method)
-    row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
-           (discount_percent * .01), prefix,
-           amt, amt, method, price_reducing_code]
-    sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    if len(package_dict) > 0:
+        prefix = modify_prefix(discount_code, method)
+        for package in package_dict:
+            _voucher = ', '.join(package_dict[package]['vouchers'])
+            _membership = package
+            _amt = package_dict[package]['amount']
+            row = [tx, _membership, _voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
+                   (discount_percent * .01), prefix, _amt, _amt, method, price_reducing_code]
+            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    else:
+        # for voucher in voucher_list:
+        voucher = ', '.join(voucher_list)
+        prefix = modify_prefix(discount_code, method)
+        row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
+               (discount_percent * .01), prefix, amt, amt, method, price_reducing_code]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
-                               device, phone,
-                               method, formatted_date='', month='', price_reducing_code=''):
+                               device, phone, method, formatted_date='', month='', price_reducing_code='',
+                               package_dict=None):
+    if package_dict is None:
+        package_dict = {}
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
-    # for voucher in voucher_list:
-    voucher = ', '.join(voucher_list)
-    prefix = modify_prefix(discount_code, method)
-    row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
-           prefix, amt,
-           amt, '', method, price_reducing_code]
-    rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    if len(package_dict) > 0:
+        prefix = modify_prefix(discount_code, method)
+        for package in package_dict:
+            _voucher = ', '.join(package_dict[package]['vouchers'])
+            _membership = package
+            _amt = package_dict[package]['amount']
+            row = [_membership, _voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
+                   prefix, _amt, _amt, '', method, price_reducing_code]
+            rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    else:
+        # for voucher in voucher_list:
+        voucher = ', '.join(voucher_list)
+        prefix = modify_prefix(discount_code, method)
+        row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
+               prefix, amt, amt, '', method, price_reducing_code]
+        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
                    amt, discount_percent, formatted_date=formatted_date)
 
 
 @_retry
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date='', device='', price_reducing_code='', method='paypal'):
+                          amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
+                          package_dict=None):
+    if package_dict is None:
+        package_dict = {}
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
                        worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
-    # for voucher in voucher_list:
-    voucher = ', '.join(voucher_list)
-    row = [tx, membership, discount_percent, discount_code,
-           voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code, method]
-    sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    if len(package_dict) > 0:
+        for package in package_dict:
+            _voucher = ', '.join(package_dict[package]['vouchers'])
+            _membership = package
+            _amt = package_dict[package]['amount']
+            row = [tx, _membership, discount_percent, discount_code,
+                   _voucher, parse.unquote(customer_email), formatted_date, month, "", _amt, price_reducing_code, method]
+            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    else:
+        # for voucher in voucher_list:
+        voucher = ', '.join(voucher_list)
+        row = [tx, membership, discount_percent, discount_code,
+               voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code, method]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                                amt='', formatted_date='',
-                                device='', price_reducing_code='', method='paypal'):
+                                amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
+                                package_dict=None):
+    if package_dict is None:
+        package_dict = {}
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     month = str(datetime.datetime.now().month)
@@ -281,18 +312,29 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
     else:
         device = 'iOS'
     customer_email = parse.unquote(customer_email)
-    # for voucher in voucher_list:
-    voucher = ', '.join(voucher_list)
-    row = [membership, voucher, customer_email, formatted_date, month,
-           (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code, method]
-    rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    if len(package_dict) > 0:
+        for package in package_dict:
+            _voucher = ', '.join(package_dict[package]['vouchers'])
+            _membership = package
+            _amt = package_dict[package]['amount']
+            row = [_membership, _voucher, customer_email, formatted_date, month,
+                   (discount_percent * .01), discount_code, _amt, _amt, device, price_reducing_code, method]
+            rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    else:
+        voucher = ', '.join(voucher_list)
+        row = [membership, voucher, customer_email, formatted_date, month,
+               (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code, method]
+        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
-                   amt, discount_percent, formatted_date=formatted_date, method=method)
+                   amt, discount_percent, formatted_date=formatted_date, method=method,
+                   package_dict=package_dict)
 
 
 @_retry
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
-                   method='paypal'):
+                   method='paypal', package_dict=None):
+    if package_dict is None:
+        package_dict = {}
     month = str(datetime.datetime.now().month)
     year = str(datetime.datetime.now().year)
     if formatted_date:
@@ -325,11 +367,19 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code], worksheet=0)
         note = ""
         rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
-        # for voucher in voucher_list:
-        voucher = ', '.join(voucher_list)
-        row = [membership, voucher, customer_email,
-               formatted_date, month, discount_percent, amt, year, note, rev_share, method]
-        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+        if len(package_dict) > 0:
+            for package in package_dict:
+                _voucher = ', '.join(package_dict[package]['vouchers'])
+                _membership = package
+                _amt = package_dict[package]['amount']
+                row = [_membership, _voucher, customer_email,
+                       formatted_date, month, discount_percent, _amt, year, note, rev_share, method]
+                sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+        else:
+            voucher = ', '.join(voucher_list)
+            row = [membership, voucher, customer_email,
+                   formatted_date, month, discount_percent, amt, year, note, rev_share, method]
+            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
         if settings.ENVIRON != 'PROD':
             return
@@ -352,10 +402,17 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             if settings.ENVIRON != 'PROD':
                 return
             sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
-            # for voucher in voucher_list:
-            voucher = ', '.join(voucher_list)
-            row = [membership, voucher, formatted_date, amt, discount_percent, month, method]
-            sheet.insert_row(row, index=2)
+            if len(package_dict) > 0:
+                for package in package_dict:
+                    _voucher = ', '.join(package_dict[package]['vouchers'])
+                    _membership = package
+                    _amt = package_dict[package]['amount']
+                    row = [_membership, _voucher, formatted_date, _amt, discount_percent, month, method]
+                    sheet.insert_row(row, index=2)
+            else:
+                voucher = ', '.join(voucher_list)
+                row = [membership, voucher, formatted_date, amt, discount_percent, month, method]
+                sheet.insert_row(row, index=2)
         else:
             try:
                 # influencer = Influencer.objects.get(discount_code=discount_code)
@@ -368,11 +425,19 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
                 note = ""
                 rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
-                # for voucher in voucher_list:
-                voucher = ', '.join(voucher_list)
-                row = [membership, voucher, customer_email,
-                       formatted_date, month, discount_percent, amt, year, note, rev_share, method]
-                sheet.insert_row(row, index=2)
+                if len(package_dict) > 0:
+                    for package in package_dict:
+                        _voucher = ', '.join(package_dict[package]['vouchers'])
+                        _membership = package
+                        _amt = package_dict[package]['amount']
+                        row = [_membership, _voucher, customer_email,
+                               formatted_date, month, discount_percent, _amt, year, note, rev_share, method]
+                        sheet.insert_row(row, index=2)
+                else:
+                    voucher = ', '.join(voucher_list)
+                    row = [membership, voucher, customer_email,
+                           formatted_date, month, discount_percent, amt, year, note, rev_share, method]
+                    sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
             except IndexError:
@@ -381,20 +446,23 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
 
 @_retry
 def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
-                         total_price, payment_method, vat_email):
+                         total_price, payment_method, vat_email, package_dict=None):
+    if package_dict is None:
+        package_dict = {}
     tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
-    row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
-           total_price, payment_method, vat_email]
-    tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
-
-@_retry
-def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
-                         total_price, payment_method, vat_email):
-    tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
-    row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
-           total_price, payment_method, vat_email]
-    tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    if len(package_dict) > 0:
+        for package in package_dict:
+            _membership = package
+            _price = package_dict[package]['price']
+            _quantity = package_dict[package]['quantity']
+            _amt = package_dict[package]['amount']
+            row = [deal_date, vat_number, vat_company, vat_name, vat_address, _membership, _quantity, _price,
+                   _amt, payment_method, vat_email]
+            tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    else:
+        row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
+               total_price, payment_method, vat_email]
+        tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry

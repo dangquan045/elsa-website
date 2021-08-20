@@ -179,15 +179,20 @@ class NewPayPal(BasePaymentViewPP):
                     return self.fail_case(request)
             # since amount is set via form, need to check it is correct.
             # To avoid that using create-order api method (amount is set via api)
-            if price_reducing_code:
-                usd_amount = self.convert_to_usd(amt, currency)
-                # prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
-                prefix = discount_code
-                discount_second = DiscountSecond(price_reducing_code, used=True, membership=_membership,
-                                                 method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
-                if not discount_second.check_price(amt, discount_code, currency, membership):
-                    logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
-                    return self.fail_case(request)
+            # if price_reducing_code:
+            #     usd_amount = self.convert_to_usd(amt, currency)
+            #     prefix = discount_code
+            #     discount_second = DiscountSecond(price_reducing_code)
+            #     order_description, amount = self.get_amount_second_discount(membership,
+            #                                                                 discount_second=discount_second,
+            #                                                                 discount_code=discount_code,
+            #                                                                 currency=currency,
+            #                                                                 method='paypal',
+            #                                                                 )
+            #     if abs(float(amount) - float(amt)) / float(amount) > 0.01:
+            #         logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
+            #         return self.fail_case(request)
+
             # auto redeem
             auto_redeem = Subscription.get(order_id=order_no)
             if auto_redeem is not None:
@@ -257,6 +262,7 @@ class NewPayPal(BasePaymentViewPP):
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount,
                                              method=PAYPAL_METHOD, price_reducing_code=price_reducing_code,
                                              lead_source=lead_source)
+        # print(f"voucher_dict {voucher_dict}")
         # prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         # prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         self.code_applied(price_reducing_code)
@@ -269,15 +275,18 @@ class NewPayPal(BasePaymentViewPP):
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-            # voucher_list = self.list_from_dict(voucher_dict)
+        # print(f"voucher_list {voucher_list}")
 
-        self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
-                              membership)
+        self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+        package_dict = self.get_package_dict(membership, discount_code, currency, price_reducing_code, voucher_dict)
+        # print(f'package_dict {package_dict}')
         self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                  membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                  price_reducing_code=price_reducing_code, package_dict=package_dict)
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                            membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            price_reducing_code=price_reducing_code, package_dict=package_dict)
 
         # auto redeem
         is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, tx, membership)
@@ -575,20 +584,21 @@ class PayPal(NewPayPal):
 
         # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
         # to implement something like that
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
-                                             method='paypal')
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount, method='paypal')
         _membership_amount = usd_amount
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
             voucher_list = self.list_from_dict(voucher_dict)
-        self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
-                              membership)
+        self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+        package_dict = self.get_package_dict(membership, discount_code, currency, '', voucher_dict)
         self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                  membership, _membership_amount, formatted_date=formatted_date, device=device)
+                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                  package_dict=package_dict)
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                            membership, _membership_amount, formatted_date=formatted_date, device=device)
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            package_dict=package_dict)
         self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
         self.save_payment(f'HOSTED_PAYPAL_BUTTON_{tx}', '', 'hosted_paypal_button',
                           user_info={'name': name, 'email': customer_email, 'country': customer_country},
@@ -950,16 +960,16 @@ class PayooNotify(BasePaymentViewVN):
                     else:
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                         # voucher_list = self.list_from_dict(voucher_dict)
-                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-                                          str(membership))
+                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+                    package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
                     self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
-                                              price_reducing_code=price_reducing_code)
+                                              price_reducing_code=price_reducing_code, package_dict=package_dict)
                     self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                         str(membership), _membership_amount, device, phone, 'PAYOO',
                                         formatted_date=formatted_date, month=month,
-                                        price_reducing_code=price_reducing_code)
+                                        price_reducing_code=price_reducing_code, package_dict=package_dict)
 
                     self.save_payment(crm_id, lead_source, 'payoo',
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
@@ -1317,7 +1327,8 @@ class StripeSubNotify(XenditNotify):
                 else:
                     membership_name = '1-day'
 
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'membership':membership,'membership_name':membership_name,'start_trial_date':alternative_start_date.strftime("%B %d, %Y"),'end_trial_date':alternative_next_billing_date.strftime("%B %d, %Y")})
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject, **{'membership': membership, 'membership_name': membership_name, 'start_trial_date': alternative_start_date.strftime("%B %d, %Y"),
+                                                                                                'end_trial_date': alternative_next_billing_date.strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
                 subject = 'ELSA Pro Purchase Confirmation'
                 template = 'sub-stripe-new'
@@ -1335,9 +1346,10 @@ class StripeSubNotify(XenditNotify):
                     alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
                 else:
                     alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
-            
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,**{ 'currency':currency,'next_bill_date':alternative_next_billing_date.strftime("%B %d, %Y"),'start_date':alternative_start_date.strftime("%B %d, %Y")})
-            
+
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,
+                                           **{'currency': currency, 'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"), 'start_date': alternative_start_date.strftime("%B %d, %Y")})
+
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
                 if status == 'active':
                     self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
@@ -1538,16 +1550,16 @@ class MomoReturn(BasePaymentViewVN):
                 else:
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     # voucher_list = self.list_from_dict(voucher_dict)
-                self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                      str(membership))
+                self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+                package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership), _membership_amount, device, phone, 'MOMO',
                                           formatted_date=formatted_date, month=month,
-                                          price_reducing_code=price_reducing_code)
+                                          price_reducing_code=price_reducing_code, package_dict=package_dict)
                 self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                     str(membership), _membership_amount, device, phone, 'MOMO',
                                     formatted_date=formatted_date, month=month,
-                                    price_reducing_code=price_reducing_code)
+                                    price_reducing_code=price_reducing_code, package_dict=package_dict)
                 self.save_payment(crm_id, lead_source, 'momo',
                                   user_info={'name': name, 'email': customer_email, 'phone': phone,
                                              'type': _type, 'country': 'VN'},
@@ -1619,16 +1631,16 @@ class PaymentFix(BasePaymentViewVN):
             else:
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 # voucher_list = self.list_from_dict(voucher_dict)
-            self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                  str(membership))
+            self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+            package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
             self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership), _membership_amount, 'IPN', phone, method,
                                       formatted_date=formatted_date, month=month,
-                                      price_reducing_code=price_reducing_code)
+                                      price_reducing_code=price_reducing_code, package_dict=package_dict)
             self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                 str(membership), _membership_amount, 'IPN', phone, method,
                                 formatted_date=formatted_date, month=month,
-                                price_reducing_code=price_reducing_code)
+                                price_reducing_code=price_reducing_code, package_dict=package_dict)
             self.save_payment(crm_id, lead_source, f'{method.lower()}_manual',
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': 'VN'},
