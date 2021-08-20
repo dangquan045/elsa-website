@@ -1673,7 +1673,7 @@ class PaymentFix(BasePaymentViewVN):
                 email = json_data.get('Email')
                 if not email:
                     flag = 0
-                membership = zoho.package_sold_to_membership(json_data['Package'])
+                membership = zoho.get_membership(json_data)
                 lead_status = json_data['Lead_Status']
                 assert f"Already Paid - {method}".lower() == lead_status.lower()
                 if not membership:
