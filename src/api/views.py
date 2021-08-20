@@ -354,9 +354,10 @@ class WebhookZoho(FPTGetCode):
         #     # bundle of packages -> multiple sms orders???
         #    for i in range(int(memberships[package_sold])):
         #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-        # TODO: discuss 1 order or multiple order
-
-        membership = zoho.package_sold_to_membership(package_sold, allow_multiple_package=False)
+        # discuss 1 order or multiple order -> Working: 1 order
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+        # membership = zoho.package_sold_to_membership(package_sold, allow_multiple_package=False)
+        membership = zoho.get_membership(deal_info)
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
