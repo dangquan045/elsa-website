@@ -961,7 +961,7 @@ class PayooNotify(BasePaymentViewVN):
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                         # voucher_list = self.list_from_dict(voucher_dict)
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-                    package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
+                    package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
                     self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
@@ -1551,7 +1551,7 @@ class MomoReturn(BasePaymentViewVN):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     # voucher_list = self.list_from_dict(voucher_dict)
                 self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-                package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
+                package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership), _membership_amount, device, phone, 'MOMO',
                                           formatted_date=formatted_date, month=month,
@@ -1632,7 +1632,7 @@ class PaymentFix(BasePaymentViewVN):
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 # voucher_list = self.list_from_dict(voucher_dict)
             self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-            package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
+            package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
             self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership), _membership_amount, 'IPN', phone, method,
                                       formatted_date=formatted_date, month=month,

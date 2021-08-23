@@ -219,14 +219,27 @@ class DiscountCode(models.Model):
             'one_month_credit': [self.one_month_percent, self.one_month_money],
             'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
             'two_years_credit': [self.two_years_percent, self.two_years_money],
+            # --------
+            "oxford_starter": [self.oxford_starter_percent, self.oxford_starter_money],
+            "oxford_elementary": [self.oxford_elementary_percent, self.oxford_elementary_money],
+            "oxford_pre_intermediate": [self.oxford_pre_intermediate_percent, self.oxford_pre_intermediate_money],
+            "oxford_intermediate": [self.oxford_intermediate_percent, self.oxford_intermediate_money],
+            "oxford_upper_intermediate": [self.oxford_upper_intermediate_percent, self.oxford_upper_intermediate_money],
+            "oxford_advanced": [self.oxford_advanced_percent, self.oxford_advanced_money],
+            "oxford_all_books": [self.oxford_all_books_percent, self.oxford_all_books_money],
         }
         if type(memberships) is str:
             _memberships = [memberships]
         else:
             _memberships = memberships
         return {
-            key: self.reduce_percent(float(price), float(str(mapping[key][0])))
-            for key in _memberships
+            **{
+                key: self.reduce_percent(float(price), float(str(mapping[key][0])))
+                for key in _memberships if key in mapping
+            },
+            **{
+                key: float(price) for key in _memberships if key not in mapping
+            }
         }
 
     @classmethod
