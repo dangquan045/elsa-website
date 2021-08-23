@@ -45,13 +45,18 @@ function processResponse(response, type) {
 }
 
 
-function submitGetTokenRequest(type, url, data, email) {
+function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
     $.ajax({
         type: "POST",
         url: url,
         data: data,
         success: function (response) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': event,
+                'label': label
+            });
             setLoadingStatus(false);
 
             saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email);
@@ -77,7 +82,7 @@ function fbSubmitSignupForm(facebook_token) {
         finish_onboard: false,
         facebook_token: facebook_token,
         server: '',
-    }), '')
+    }), '','confirmed_signup','fb')
 }
 
 function fbSubmitloginForm(facebook_token) {
@@ -89,7 +94,7 @@ function fbSubmitloginForm(facebook_token) {
         finish_onboard: false,
         facebook_token: facebook_token,
         server: '',
-    }), '')
+    }), '','confirmed_login','fb')
 }
 
 function isUppercase(str) {
@@ -105,6 +110,10 @@ var saveSessionInfo = function (sessionToken, userId, email) {
     window.session_token = sessionToken
     var object = { value: sessionToken, profile: { email: email, userId: userId }, timestamp: new Date().getTime() }
     localStorage.setItem("session_token", JSON.stringify(object));
+}
+
+var removeSessionInfo = function() {
+    localStorage.removeItem("session_token");
 }
 
 var getActiveSession = function (object) {
@@ -327,7 +336,7 @@ $("document").ready(function () {
                 finish_onboard: false,
                 facebook_token: '',
                 server: '',
-            }), document.getElementById('signup_email').value);
+            }), document.getElementById('signup_email').value,'confirmed_signup','email');
             $('#email').val(email);
         }
     });
@@ -345,7 +354,7 @@ $("document").ready(function () {
                 finish_onboard: false,
                 facebook_token: '',
                 server: '',
-            }), document.getElementById('login_email').value);
+            }), document.getElementById('login_email').value,'confirmed_login','email');
             $('#email').val(email);
         }
     });

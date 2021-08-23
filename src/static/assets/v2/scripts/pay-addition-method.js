@@ -85,6 +85,14 @@ var showPayErrorAlert = function(message){
     }, 4000);
 }
 
+var showSubscriptionConflictErrorAlert = function(message){
+    $('#pay-conflict-error').show();
+    $('#pay-conflict-error').text(message);
+    setTimeout(function () {
+        $("#pay-conflict-error").fadeOut(1500);
+    }, 4000);
+}
+
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
         return;
@@ -113,11 +121,18 @@ var showModal = function () {
 var showLoginModal = function () {
     var session_token = getSessionToken();
     if (!session_token) {
+        $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
     } else {
         $("#js-elsa-signup").modal('hide');
         showModal();
     }
+}
+
+var logoutAndShowLoginModal = function() {
+    removeSessionInfo();
+    $("#js-elsa-upgrade").modal("hide");
+    $("#js-elsa-signup").modal("show");
 }
 
 var afterLoginCallback = function () {

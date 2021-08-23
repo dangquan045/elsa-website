@@ -180,8 +180,8 @@ class DiscountCode(models.Model):
         #     raise BadDiscountReducePercent(f'{percent} not in [0, 100]')
         return max((100.0 - percent) * price / 100, 0)
 
-    def apply_discount(self, price, memberships):
-        mapping = {
+    def get_discount_mapping(self):
+        return {
             'one_year_credit': [self.one_year_percent, self.one_year_money],
             'six_months_credit': [self.six_months_percent, self.six_months_money],
             'three_months_credit': [self.three_month_percent, self.three_month_money],
@@ -197,6 +197,9 @@ class DiscountCode(models.Model):
             "oxford_advanced": [self.oxford_advanced_percent, self.oxford_advanced_money],
             "oxford_all_books": [self.oxford_all_books_percent, self.oxford_all_books_money],
         }
+
+    def apply_discount(self, price, memberships):
+        mapping = self.get_discount_mapping()
         if type(memberships) is str:
             _memberships = [memberships]
         else:
@@ -212,21 +215,19 @@ class DiscountCode(models.Model):
         }
 
     def apply_discount_percent_only(self, price, memberships):
-        mapping = {
-            'one_year_credit': [self.one_year_percent, self.one_year_money],
-            'six_months_credit': [self.six_months_percent, self.six_months_money],
-            'three_months_credit': [self.three_month_percent, self.three_month_money],
-            'one_month_credit': [self.one_month_percent, self.one_month_money],
-            'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
-            'two_years_credit': [self.two_years_percent, self.two_years_money],
-        }
+        mapping = self.get_discount_mapping()
         if type(memberships) is str:
             _memberships = [memberships]
         else:
             _memberships = memberships
         return {
-            key: self.reduce_percent(float(price), float(str(mapping[key][0])))
-            for key in _memberships
+            **{
+                key: self.reduce_percent(float(price), float(str(mapping[key][0])))
+                for key in _memberships if key in mapping
+            },
+            **{
+                key: float(price) for key in _memberships if key not in mapping
+            }
         }
 
     @classmethod

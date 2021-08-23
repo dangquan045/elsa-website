@@ -361,7 +361,7 @@ class ElsaProView(BaseLandingView):
 
 
 class ReferralView(ElsaProView):
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     lead_source = 'REFERRAL'
     web_tracking_lead_source = 'REFERRAL'
     country = 'VN'
@@ -445,7 +445,7 @@ class AppSpecialVN(AppSpecialEN):
 
 
 class HolidaySpecial(ElsaProView):
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAENHO'
     prefix_map = {
         'VN': 'EMAVIHO',
@@ -468,7 +468,7 @@ class HolidaySpecialVN(HolidaySpecial):
 
 class EmailSpecialEN(ElsaProView):
     pixel_id = "1932551870109661"
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAENEM'
     prefix_map = {
         'VN': 'EMAVIEM',
@@ -491,7 +491,7 @@ class EmailSpecialVN(EmailSpecialEN):
 
 class Day7SpecialEN(ElsaProView):
     pixel_id = "1932551870109661"
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
     prefix = 'EMAEND7'
     prefix_map = {
         'VN': 'EMAVID7',
@@ -565,7 +565,7 @@ class AppSpecialnpl(ElsaProView):
     specified_language = 'ja'
     web_tracking_lead_source = 'AppSpecialnpl'
     hide_lifetime_membership = False
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
 
 
 class AppSpecialnph(ElsaProView):
@@ -581,7 +581,7 @@ class AppSpecialnph(ElsaProView):
     specified_language = 'ja'
     web_tracking_lead_source = 'AppSpecialnph'
     hide_lifetime_membership = False
-    template = 'promo_campaigns/elsa-pro.html'
+    template = 'promo_campaigns/elsa-pro-new.html'
 
 
 class Promembership(ElsaProView):

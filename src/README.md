@@ -22,23 +22,22 @@ Discount Links:
 - All -VN endpoints have separate classes (e.g HolidaySpecialVN) which does not depend on the getIP function to localize the app
 **
 
-
-Templates that need new design:
-
-```
-templates/promo_campaigns/facebook-template.html
-templates/promo_campaigns/facebook-vn_template.html
-templates/promo_campaigns/new-holiday-vn_template.html
-templates/promo_campaigns/new-holidayspecial-template.html
-templates/promo_campaigns/singleSpecialVN_template.html
-```
-
 Feel free to create new CSS, JS, and Template files as needed.
 
 
-### Command
+### Note for translation
     
     # Make messages (avoid line break/ clear fuzzy line)
     python manage.py makemessages --no-wrap -l vi 
     
+    # Remember to check the change on .po file carefully before compiling
     python manage.py compilemessages -l vi 
+
+
+### Note on payment view related development
+
+    Do not deploy on Friday or after 5p.m
+    
+    Put your code inside try except to avoid flow break
+    
+    Do enough test

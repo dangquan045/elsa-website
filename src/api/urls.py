@@ -40,7 +40,7 @@ urlpatterns = [
 	# url(r"^union/district", youth_union.UnionDistrictView.as_view(), name="union-district"),
 	# url(r"^union/school", youth_union.UnionSchoolView.as_view(), name="union-school"),
 	# url(r"^union/university", youth_union.UnionUniversityView.as_view(), name="union-university"),
-	url(r"^assessment/action", assessment_test.SaveAction.as_view(), name="assessment-test-action"),
+	# url(r"^assessment/action", assessment_test.SaveAction.as_view(), name="assessment-test-action"),
 	url(r"^voucher-free$", login_required(report_views.ModelFreeVoucherView.as_view()), name="list-voucher-free"),
 	url(r"^voucher-free-null$", login_required(report_views.ModelFreeVoucherNullView.as_view()), name="list-voucher-free-null"),
 	url(r"^voucher-free-th$", login_required(report_views.ModelFreeVoucherThView.as_view()), name="list-voucher-free-th"),
@@ -67,5 +67,6 @@ urlpatterns = [
 	url(r"^check_dup_and_junk_lead", crm_related.CheckDuplicatedAndJunkLead.as_view(), name="check_dup_and_junk_lead"),
 	url(r"^signup", account.SignUp.as_view(), name="signup"),
 	url(r"^login", account.LoginView.as_view(), name="login"),
+	url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
 ]
 

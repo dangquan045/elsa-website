@@ -7,16 +7,42 @@ import base64
 import requests
 
 from datetime import timedelta, datetime
+
+from django.conf import settings
 from django.utils import timezone
 from api.models import AffiliateTracking, TrackingLeadSource
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
-from elsawebsite.utils import zoho
+from elsawebsite.utils import zoho, email
 from helper.profile import create_retry_decorator
 from helper import profile as pf
 logger = logging.getLogger(__name__)
 ACCESSTRADE_KEY = os.getenv('ACCESSTRADE_KEY', '')
 ADPIA_MERCHANT_ID = os.getenv('ADPIA_MERCHANT_ID', '')
 ADPIA_MERCHANT_PASSWORD = os.getenv('ADPIA_MERCHANT_PASSWORD', '')
+
+
+from requests.adapters import HTTPAdapter
+from requests.packages.urllib3.util.ssl_ import create_urllib3_context
+
+# This is the 2.11 Requests cipher string, containing 3DES.
+CIPHERS = (
+    'ALL:@SECLEVEL=1'
+)
+
+
+class DESAdapter(HTTPAdapter):
+    """
+    A TransportAdapter that re-enables 3DES support in Requests.
+    """
+    def init_poolmanager(self, *args, **kwargs):
+        context = create_urllib3_context(ciphers=CIPHERS)
+        kwargs['ssl_context'] = context
+        return super(DESAdapter, self).init_poolmanager(*args, **kwargs)
+
+    def proxy_manager_for(self, *args, **kwargs):
+        context = create_urllib3_context(ciphers=CIPHERS)
+        kwargs['ssl_context'] = context
+        return super(DESAdapter, self).proxy_manager_for(*args, **kwargs)
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
@@ -92,7 +118,7 @@ def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', 
     if lead_info:
         try:
             json_data = json.loads(lead_info)["data"][0]
-            package = zoho.package_sold_to_membership(json_data['Package'])
+            package = zoho.get_membership(json_data)
             if not package:
                 package = 'lifetime_membership'
             phone = json_data['Phone']
@@ -249,7 +275,7 @@ class Affiliate:
 
     @staticmethod
     def adpia_create_order(web_tracking_lead_source, record_id, method="COD", cookie={}):
-        logger.info('adpia_create_order')
+        print('adpia_create_order')
         adpia_create_order(web_tracking_lead_source, record_id, method=method, cookie=cookie)
 
     @staticmethod
@@ -284,7 +310,7 @@ def adpia_order(web_tracking_lead_source, record_id, payment_info, method='COD',
         transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
         adpia_create_order_api(transaction_id, package, click_id, price, discount, phone,
                                      transaction_time=transaction_time)
-        return adpia_close_order_api(transaction_id, price, close=close)
+        return adpia_close_order_api(transaction_id, price, close=close, product_code=package)
     except:
         logger.exception('accesstrade_order')
         raise
@@ -295,7 +321,7 @@ def adpia_order_cod_close_lost(web_tracking_lead_source, lead_id, membership='',
     package = membership
     # _ = TrackingLeadSource.get_tracking(lead_id)
     # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
-    return adpia_close_order_api(transaction_id, price, close='lost', reason=reason)
+    return adpia_close_order_api(transaction_id, price, close='lost', reason=reason, product_code=membership)
 
 
 @pf.run_async_in_thread
@@ -313,7 +339,7 @@ def adpia_create_order(web_tracking_lead_source, record_id, method='COD', cookie
     if lead_info:
         try:
             json_data = json.loads(lead_info)["data"][0]
-            package = zoho.package_sold_to_membership(json_data['Package'])
+            package = zoho.get_membership(json_data)
             if not package:
                 package = 'lifetime_membership'
             phone = json_data['Phone']
@@ -358,25 +384,31 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
       "order_value": price,
       "clickid": click_id,
       "customer": name,
+      "product_code": package,
     }
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}'.encode('ascii')).decode('ascii')
-    res = requests.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
+    s = requests.Session()
+    s.mount('https://api.adpia.vn', DESAdapter())
+    res = s.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
                         headers={
                             'Authorization': f'Authorization {token}',
                             'Content-Type': 'application/json'
                         })
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
+        email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
+                              f'adpia api {body} {res.text} {res.status_code}')
         raise AffiliateException(f'status_code: {res.status_code}')
 
 
-def adpia_close_order_api(transaction_id, price, close='won', reason=""):
+def adpia_close_order_api(transaction_id, price, close='won', reason='', product_code=''):
     if close == 'won':
         body = {
             "order_code": transaction_id,  # -- Mã đơn hàng
             "order_value": price,
             "order_status": "approved",
             "reject_reason": reason,
+            "product_code": product_code,
         }
     else:
         body = {
@@ -384,14 +416,19 @@ def adpia_close_order_api(transaction_id, price, close='won', reason=""):
             "order_value": price,
             "order_status": "rejected",
             "reject_reason": reason or "cancelled by customer",
+            "product_code": product_code,
         }
 
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}')
-    res = requests.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
+    s = requests.Session()
+    s.mount('https://api.adpia.vn', DESAdapter())
+    res = s.post('https://api.adpia.vn/merchant/postback/elsa', json=body,
                         headers={
                             'Authorization': f'Authorization {token}',
                             'Content-Type': 'application/json'
                         })
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
+        email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
+                              f'adpia api {body} {res.text} {res.status_code}')
         raise AffiliateException(f'status_code: {res.status_code}')

@@ -1,60 +1,40 @@
-import csv
+import hashlib
+import json
+import logging
 import random
 import re
-import os
-import uuid
-import subprocess
-import time as tm
+from datetime import datetime
 from urllib import parse
 
-import boto3
-import gspread
-import ast
-
-from boto3.dynamodb.conditions import Key
+import hubspot.crm as b2bcrm
+import requests
+from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
-from datetime import timedelta, datetime, time
-
 from django.template import Template, RequestContext
-from django.utils import timezone
-from django.conf import settings
-from django.views import View
 from django.template.loader import get_template
+from django.views import View
 
-import hubspot.crm as b2bcrm
-# from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
-from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
-# from discount.models import UniqueDiscountCode
-from elsawebsite import utils
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
-from elsawebsite.payment_views import NewPayPal
-from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho_helpers
-from elsawebsite.utils.affiliate_tracking import Affiliate
-from elsawebsite.utils.gsheet import GsheetWriter
-# from zohoelsa.models import Leads
-from api.config import voucher_json, prices, discount
-from helper import profile as pf
-from elsawebsite.utils import (
-    send_to_fpt_cod, Shipment,
-    zoho, s3, email
-)
+from api.config import prices
+from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (
     LCProvinceModel,
     LCDistrictModel, LCWardModel
 )
+from elsawebsite import utils
+from elsawebsite.baseviews import BasePaymentViewVN, BaseView
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.payment_views import NewPayPal
+from elsawebsite.utils import fpt, voucher_util, payment_portal
+from elsawebsite.utils import (
+    send_to_fpt_cod, Shipment,
+    zoho, s3, email
+)
+from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.throttling import real_ip
-from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership, BaseView
-
+from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
-
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-import hashlib
-import json
-import logging
-import requests
-from elsawebsite.elsa_dw.facebook.ads.postback_events import postback_data_to_facebook_pixels
 from zohoelsa.models import LeadsGlobal
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
@@ -235,38 +215,40 @@ class FPTGetCode(ZohoCODStageChange):
         if voucher and phone and self.equal(phone_param, phone):
             return HttpResponse(json.dumps(
                 {'voucher': voucher}), content_type='application/json', status=200)
-        subprefix = ''
-        if membership_param == 'lifetime_membership':
-            subprefix = 'LI'
+        # subprefix = ''
+        # if membership_param == 'lifetime_membership':
+        #     subprefix = 'LI'
 
-        elif membership_param == 'one_year_credit':
-            subprefix = '1Y'
+        # elif membership_param == 'one_year_credit':
+        #     subprefix = '1Y'
 
-        elif membership_param == 'six_months_credit':
-            subprefix = '6M'
+        # elif membership_param == 'six_months_credit':
+        #     subprefix = '6M'
 
-        elif membership_param == 'three_months_credit':
-            subprefix = '3M'
+        # elif membership_param == 'three_months_credit':
+        #     subprefix = '3M'
 
-        elif membership_param == 'one_month_credit':
-            subprefix = '1M'
+        # elif membership_param == 'one_month_credit':
+        #     subprefix = '1M'
 
-        elif membership_param == 'two_years_credit':
-            subprefix = '2Y'
+        # elif membership_param == 'two_years_credit':
+        #     subprefix = '2Y'
 
-        prefix = 'TELVI01%s' % subprefix
+        # prefix = 'TELVI01%s' % subprefix
+        prefix = 'TELVI'
         quantity = 1
         # discount_percent = discount[membership_param]
         discount_percent = 0
-        discount_code = prefix
+        # discount_code = prefix
         data = zoho.get_amount_from_deal(deal_id)
         # TODO: call zoho api can fail -> retry 3 times?
         if data:
-            code, amount, name, email, phone, membership, crm_id, stage = data
+            code, amount, name, email, phone, membership, crm_id, stage, discount_code = data
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponse(json.dumps(
                 {'msg': 'deal error'}), content_type='application/json', status=400)
+        discount_code = discount_code or prefix
         # if not self.equal(phone, phone_param):
         #     logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
         #     return HttpResponse(json.dumps(
@@ -372,9 +354,10 @@ class WebhookZoho(FPTGetCode):
         #     # bundle of packages -> multiple sms orders???
         #    for i in range(int(memberships[package_sold])):
         #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-        # TODO: discuss 1 order or multiple order
-
-        membership = zoho.package_sold_to_membership(package_sold, allow_multiple_package=False)
+        # discuss 1 order or multiple order -> Working: 1 order
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+        # membership = zoho.package_sold_to_membership(package_sold, allow_multiple_package=False)
+        membership = zoho.get_membership(deal_info)
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
