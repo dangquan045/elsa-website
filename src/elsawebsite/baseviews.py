@@ -972,6 +972,7 @@ class MultiMembership:
                 if discount_second.code:
                     amount_per_package = discount_second.price(discount_code, currency, name)
                     # print(f'after_discount_second: {amount_per_package}')
+            amount_per_package = BasePaymentView().convert_to_usd(amount_per_package, currency)
 
             vouchers = []
             if voucher_dict is not None:
