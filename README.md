@@ -24,3 +24,7 @@ on your .env file, set `DATABASES_HOST=host.docker.internal`
 ```bash
 docker-compose up
 ```
+
+Note
+------------------
+Read src/README.md before you work on code
