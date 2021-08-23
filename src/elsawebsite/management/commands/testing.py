@@ -20,6 +20,7 @@
 # from .tests.test_payoo_session import Command
 # from .tests.test_dhl_cronjob import Command
 # from .tests.test_payoo_order import Command
+# from .tests.test_momo_order import Command
 # from .tests.test_signup_login import Command
 # from .tests.test_api import Command
 # from .tests.test_youth import Command
@@ -33,4 +34,4 @@
 # from .tests.test_create_attempts_lead import Command
 # from .tests.test_close_cod import Command
 # from .tests.test_prefix_oxford import Command
-from .tests.test_gen_voucher import Command
+# from .tests.test_gen_voucher import Command
