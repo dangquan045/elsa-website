@@ -10,7 +10,7 @@ Below is your activation code to unlock your access:
 {% for voucher in voucher_list %}
     {% if forloop.first %}
         {% if is_auto_redeem %}
-	        {{ voucher }} is redeemed to your account
+	        Voucher code {{ voucher }} has been redeemed to your account automatically
         {% else %}
             {{ voucher }}
         {% endif %}
