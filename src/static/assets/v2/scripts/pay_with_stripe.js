@@ -421,13 +421,11 @@ $("document").ready(function () {
 
 function trackPayment() {
     var _package = $('#stripe-form input[name="item_name"]').val();
-    var _price = (prices.usd_require || _getParam('currency') === 'usd') ? prices.usd[_package] : prices.discount_prices[_package];
-    var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
+    var _price =  prices.usd[_package];
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
         'event': 'confirmed_payment',
         'price': _price,
-        'currency': _currency,
         'product': _package
     });
 }
