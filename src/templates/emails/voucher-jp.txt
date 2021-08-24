@@ -5,8 +5,16 @@
 ELSA PRO へのアクセスのロックを解除するためのアクティベーションコードは次のとおりです。
 
 {% for voucher in voucher_list %}
-	{{voucher}}
-{%endfor%}
+    {% if forloop.first %}
+        {% if is_auto_redeem %}
+	        このコード{{ voucher }}は既に貴方のアカウントにアクティベーションされました。
+        {% else %}
+            {{ voucher }}
+        {% endif %}
+	{% else %}
+	    {{ voucher }}
+	{% endif %}
+{% endfor %}
 
 
 重要な注意：このコードは、一つのアカウントにて、１回のみ使用することができます。また、ELSA PRO アカウントには、所有している全てのデバイス (Android/iPhone/iPad) でログインすることができます。もしパスワードや登録したメールアドレスを忘れてアカウントにログインできない場合、ELSA チームから新しいアクティベーションコードを発行することはできませんので、ご注意ください。(ご質問は support@elsanow.io までご連絡ください)
