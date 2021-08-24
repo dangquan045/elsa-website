@@ -200,6 +200,15 @@ def get_voucher_dict(tx):
             voucher_dict[key].extend(item['voucher'].split(', '))
         else:
             voucher_dict[key] = item['voucher'].split(', ')
+        # TODO: handle multi case: 1 x one_year_credit and 1 x oxford_starter
+        # _memberships = key.split(' and ')
+        # for _ in _memberships:
+        #     info = _.split(' x ')
+        #     number, name = info if len(info) > 1 else (1, info[0])
+        #     if name in voucher_dict:
+        #         voucher_dict[name].extend(item['voucher'].split(', '))
+        #     else:
+        #         voucher_dict[name] = item['voucher'].split(', ')
     return voucher_dict
 
 
