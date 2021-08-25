@@ -102,7 +102,7 @@
             </div>  
           </div>
         {% else %}
-        <div class="col-lg-10 col-md-10 col-sm-12 col-10">
+        <div class="col-md-10 col-sm-12 {% if info.display_type != 'comparing' %} col-lg-10 col-12 {% else %} col-10 col-lg-8 {% endif %}">
           <div class="row">
             {% for membership in info.pricing_boxes_setting  %}
               {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
