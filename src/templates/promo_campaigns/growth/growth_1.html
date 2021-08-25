@@ -80,169 +80,9 @@
           </div>
         </div>
       {% endif %}
-      <!--Display 2 offers-->
       <div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
-        {% if info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.one_month_credit or info.pricing_boxes_setting.one_year_credit and info.pricing_boxes_setting.lifetime_membership %}
-          <div class="{% if info.pricing_boxes_setting.one_month_credit %}col-lg-8 {% else %}col-lg-10 {% endif %} col-md-10 col-sm-12 col-10">
-            <div class="row">
-              <div class="col-lg-6 col-md-6 col-sm-6 plan-desktop">
-                <div class="plan-box">
-                   <!--2 offers - one month - desktop -->
-                  {% if info.pricing_boxes_setting.one_month_credit %}
-                    <div class="row" style="padding-top: 70px;">
-                      <div class="col-lg-12">
-                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-white btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                  <!--2 offers - lifetime - desktop -->
-                  {% if info.pricing_boxes_setting.lifetime_membership %}
-                    <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12  mt-16">
-                          <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
-                        </div>
-                      {% endif %} 
-                      <div class="col-lg-12 ">
-                        <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
-                      </div>
-                      <div class="col-lg-12 ">
-                          {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                            <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                          {% else %} 
-                            <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                          {% endif %} 
-                      </div>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12 ">
-                          <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        </div>
-                      {% endif %} 
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                </div>  
-              </div>
-              <!--2 offers - one year -->
-              <div class="col-lg-6 col-md-6 col-sm-6">
-                <div class="plan-box">
-                  <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.one_year_credit.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                      <div class="col-lg-12  mt-16">
-                        {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
-                          <p class="plan-offer">{{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month | compare_monthly_prices:prices.base_prices.one_month_credit }}% OFF</p>
-                        {% else %} 
-                          <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
-                        {% endif %}  
-                      </div>
-                      {% if content.pricing_boxes.one_year_credit.box_title != '' and info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
-                        <div class="col-lg-12">
-                          <p class="plan-best">{{ content.pricing_boxes.one_year_credit.box_title }}</p>
-                        </div>
-                      {% endif %}
-                    {% endif %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
-                    </div>
-                    <div class="col-lg-12 ">
-                      {% if info.pricing_boxes_setting.one_year_credit.discount_type == 'comparing' %}
-                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                        <p class="plan-price blue">{{ prices.discount_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
-                        {% else %}
-                          <p class="plan-price blue">{{ prices.base_prices.one_year_credit | division:info.pricing_boxes_setting.one_year_credit.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
-                        {% endif %}
-                      {% else %}
-                        {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                          <p class="plan-price-2">{{ prices.discount_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
-                        {% else %}
-                          <p class="plan-price-2">{{ prices.base_prices.one_year_credit | intcomma:False|currency:prices.currency }}</p>
-                        {% endif %}
-                      {% endif %}
-                    </div>
-                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.discount_type == 'on_base_price' and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                      <div class="col-lg-12 ">
-                        <p class="plan-price-strike">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                      </div>
-                    {% endif %} 
-                    <div class="col-lg-12 ">
-                      <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
-                    </div>
-                    <div class="col-lg-12 ">
-                      <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
-                    </div>
-                  </div>
-                </div>  
-              </div>
-              <div class="col-lg-6 col-md-6 col-sm-6 plan-mobile">
-                <div class="plan-box">
-                  <!--2 offers - one month - mobile -->
-                  {% if info.pricing_boxes_setting.one_month_credit %}
-                    <div class="row" style="padding-top: 70px;">
-                      <div class="col-lg-12">
-                        <p class="plan-duration">{{ content.pricing_boxes.one_month_credit.discount_title }}</p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-price">{{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency }}<span>/m</span></p>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-white btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">{{ content.pricing_boxes.one_month_credit.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.one_month_credit.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                  <!--2 offers - lifetime - mobile -->
-                  {% if info.pricing_boxes_setting.lifetime_membership %}
-                    <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.lifetime_membership.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12  mt-16">
-                          <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
-                        </div>
-                      {% endif %} 
-                        <div class="col-lg-12 ">
-                          <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
-                        </div>
-                      <div class="col-lg-12 ">
-                        {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                          <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        {% else %} 
-                          <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        {% endif %} 
-                      </div>
-                      {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                        <div class="col-lg-12 ">
-                          <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                        </div>
-                      {% endif %} 
-                      <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
-                      </div>
-                      <div class="col-lg-12 ">
-                        <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
-                      </div>
-                    </div>
-                  {% endif %}
-                </div>  
-              </div>
-            </div>
-          </div>
-        {% elif info.pricing_boxes_setting.free_trial %}
-          <!--1 offer - free trial -->
+        {% if info.pricing_boxes_setting.free_trial %}
+          <!-- free trial -->
           <div class="col-lg-8 col-md-10 col-sm-12">
             <div class="plan-box mt-4">
               <div class="row">
@@ -262,97 +102,68 @@
             </div>  
           </div>
         {% else %}
-          <div class="col-lg-6 col-md-8 col-sm-10">
-            <div class="plan-box">
-              <div class="row" {% if distance_status == 0 or info.pricing_boxes_setting.three_months_credit.show_discount == 0 %} style="padding-top: 70px;" {% endif %}>
-                <!--1 offer - 3 month -->
-                {% if info.pricing_boxes_setting.three_months_credit %}
-                  {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      <p class="plan-offer">{{ prices.discount_percent.three_month_credit }}% OFF</p>
+        <div class="col-lg-10 col-md-10 col-sm-12 col-10">
+          <div class="row">
+            {% for membership in info.pricing_boxes_setting  %}
+              {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                  <div class="plan-box">
+                    <div class="row" {% if distance_status == 1 and settings.show_discount %}{% else %}style="padding-top: 70px;"{% endif %} >
+                      {% if distance_status == 1 and settings.show_discount %}
+                        <div class="col-lg-12  mt-16">
+                          {% if settings.compared_to != "" %}
+                            {% with compare_price=prices.base_prices|get_item:settings.compared_to %}
+                              <p class="plan-offer">{{ discount_price|division:settings.number_of_month | compare_monthly_prices:compare_price }}% OFF</p>
+                            {% endwith %}
+                        {% else %} 
+                          <p class="plan-offer">{{ discount_percent }}% OFF</p>
+                        {% endif %} 
+                        </div>
+                        {% if texts.box_title != "" %}
+                          <div class="col-lg-12">
+                            <p class="plan-best">{{ content.pricing_boxes.one_year_credit.box_title }}</p>
+                          </div>
+                        {% endif %}
+                      {% endif %} 
+                      <div class="col-lg-12">
+                        <p class="plan-duration">{{ texts.discount_title }}</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        {% if distance_status == 1 and settings.show_discount  %}
+                          {% if settings.price_per == "m" %}
+                            <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                          {% else %} 
+                            <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                          {% endif %} 
+                        {% else %} 
+                          {% if settings.price_per == "m" %}
+                            <p class="plan-price">{{ price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span> </p>
+                          {% else %} 
+                            <p class="plan-price-2">{{ price|intcomma:False|currency:prices.currency }}</p>
+                          {% endif %} 
+                        {% endif %} 
+                      </div>
+                      {% if distance_status == 1 and settings.show_discount and info.display_type != "comparing" and info.display_type != "intro" %}
+                        <div class="col-lg-12 ">
+                          <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                        </div>
+                      {% endif %}
+                      <div class="col-lg-12 ">
+                        <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectPackage('one_month')">{{ texts.button_text }}</a>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">{{ texts.terms|safe }}</p>
+                      </div>
                     </div>
-                  {% endif %} 
-                  <div class="col-lg-12">
-                    <p class="plan-duration">{{ content.pricing_boxes.three_months_credit.discount_title }}</p>
                   </div>
-                  <div class="col-lg-12">
-                    {% if distance_status == 1 and info.pricing_boxes_setting.three_months_credit.show_discount %}
-                      <p class="plan-price-2">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% else %} 
-                      <p class="plan-price-2">{{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% endif %} 
-                  </div>
-                  <div class="col-lg-12">
-                    <a class="select-plan plan-button-blue btn-cta" data-type="three_months_credit" onclick="selectPackage('three_months')" >{{ content.pricing_boxes.three_months_credit.button_text }}</a>
-                  </div>
-                  <div class="col-lg-12">
-                    <p class="plan-info">{{ content.pricing_boxes.three_months_credit.terms|safe }}</p>
-                  </div>
-                {% endif %} 
-                {% if info.pricing_boxes_setting.one_year_credit %}
-                  <!--1 offer - lifetime -->
-                  {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      <p class="plan-offer">{{ prices.discount_percent.one_year_credit }}% OFF</p>
-                    </div>
-                  {% endif %} 
-                  <div class="col-lg-12 ">
-                    <p class="plan-duration">{{ content.pricing_boxes.one_year_credit.discount_title }}</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                      <p class="plan-price-2">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% else %} 
-                      <p class="plan-price-2">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                    {% endif %} 
-                  </div>
-                  {% if distance_status == 1 and info.pricing_boxes_setting.one_year_credit.show_discount %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-price-strike">{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</p>
-                    </div>
-                  {% endif %} 
-                  <div class="col-lg-12 ">
-                    <a class="select-plan plan-button-blue btn-cta" data-type="one_year_credit" onclick="selectPackage('one_year')">{{ content.pricing_boxes.one_year_credit.button_text }}</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">{{ content.pricing_boxes.one_year_credit.terms|safe }}</p>
-                  </div>
-                {% endif %} 
-                {% if info.pricing_boxes_setting.lifetime_membership %}
-                  <!--1 offer - lifetime -->
-                  {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      <p class="plan-offer">{{ prices.discount_percent.lifetime_membership }}% OFF</p>
-                    </div>
-                  {% endif %}
-                  <div class="col-lg-12 ">
-                    <p class="plan-duration">{{ content.pricing_boxes.lifetime_membership.discount_title }}</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                      <p class="plan-price-2">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                    {% else %} 
-                      <p class="plan-price-2">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                    {% endif %} 
-                  </div>
-                  {% if distance_status == 1 and info.pricing_boxes_setting.lifetime_membership.show_discount %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-price-strike">{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</p>
-                    </div>
-                  {% endif %}
-                  <div class="col-lg-12 ">
-                    <a class="select-plan plan-button-blue btn-cta" data-type="lifetime_membership" onclick="selectPackage('life_time')">{{ content.pricing_boxes.lifetime_membership.button_text }}</a>
-                  </div>
-                  <div class="col-lg-12 ">
-                    <p class="plan-info">{{ content.pricing_boxes.lifetime_membership.terms|safe }}</p>
-                  </div>
-                {% endif %} 
-              </div>
-            </div>  
-          </div>  
-        {% endif %} 
-      </div>
-    </section>
+                </div>      
+              {% endwith %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
 
     <section id="body-section-1" class="text-center">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
