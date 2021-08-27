@@ -70,6 +70,7 @@ class GrowthLandingPage(BaseLandingView):
                 logging.exception("set lang")
             # print(f'[country] {country} [user_language] {user_language}')
             template = config.info.get('template') or self.template
+            packages = config.info.get('pricing_boxes_setting')
             self.prefix = config.info.get('price_discount_code', {}).get(country)
             if not self.prefix:
                 self.prefix = config.info.get('default_discount_code')
@@ -81,6 +82,7 @@ class GrowthLandingPage(BaseLandingView):
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
                 'info': config.info,
+                'package_count':len(packages),
                 'country': country,
                 'lang': user_language,
                 'distance_status': distance_status,
