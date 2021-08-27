@@ -72,6 +72,8 @@ class GrowthLandingPage(BaseLandingView):
             template = config.info.get('template') or self.template
             self.prefix = config.info.get('price_discount_code', {}).get(country)
             if not self.prefix:
+                self.prefix = config.info.get('default_discount_code')
+            if not self.prefix:
                 raise ValueError('Missing price setting!')
             context = {
                 'elsa_info': ELSA_INFO,
