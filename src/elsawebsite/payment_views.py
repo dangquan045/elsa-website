@@ -816,6 +816,7 @@ class PayooNotify(BasePaymentViewVN):
                               "discount_code": discount_code, "is_auto_redeem": False,
                               "amt": total_amount, "currency": "VND",
                               "facebook_pixel": ["325175681738700"],
+                              "data_layer_id": crm_id, "data_layer_amount": total_amount
                           })
         else:
             return render(request, fail_template,
@@ -1578,7 +1579,8 @@ class MomoReturn(BasePaymentViewVN):
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_auto_redeem": False})
+                               'discount_code': discount_code, "is_auto_redeem": False,
+                               "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
             else:
                 # voucher_list = self.get_voucher_list(crm_id)
                 # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
@@ -1586,7 +1588,8 @@ class MomoReturn(BasePaymentViewVN):
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_auto_redeem": False})
+                               'discount_code': discount_code, "is_auto_redeem": False,
+                               "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
         else:
             logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,

@@ -829,7 +829,8 @@ class BasePaymentView(BaseView, s3.Converter):
                     package_dict = multi_membership.get_package_dict(membership=membership,
                                                                      discount_code=discount_code,
                                                                      currency='vnd',
-                                                                     price_reducing_code=price_reducing_code)
+                                                                     price_reducing_code=price_reducing_code,
+                                                                     convert_to_usd=False)
                     # print(f'package_dict: {package_dict}')
                     gsheet.post_to_tracking_vat(vat_address=vat.address,
                                                 vat_company=vat.company,
@@ -955,7 +956,7 @@ class MultiMembership:
 
         return amount_dict
 
-    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None):
+    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True):
         try:
             # membership: 2 x one_year_credit and 2 x six_months_credit
             memberships = self.break_memberships(membership)
@@ -973,7 +974,9 @@ class MultiMembership:
                     if discount_second.code:
                         amount_per_package = discount_second.price(discount_code, currency, name)
                         # print(f'after_discount_second: {amount_per_package}')
-                amount_per_package = BasePaymentView().convert_to_usd(amount_per_package, currency)
+
+                if convert_to_usd:
+                    amount_per_package = BasePaymentView().convert_to_usd(amount_per_package, currency)
 
                 vouchers = []
                 if voucher_dict is not None:
