@@ -6,28 +6,28 @@ import json
 import logging
 import math
 import urllib
-import uuid
 from urllib import parse
-from dateutil.relativedelta import relativedelta
+
 import requests
 import xmltodict
+from dateutil.relativedelta import relativedelta
 from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
 from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription, SuccessPayment
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
+from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak
+from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
-from .utils import get_ip, get_device
-from .utils import fpt
-from .utils import zoho
-from .utils import payment_portal
-from helper import profile as pf
 from .exception import UnimplementedPrice
+from .utils import fpt
+from .utils import get_ip, get_device
+from .utils import payment_portal
+from .utils import zoho
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -1975,20 +1975,22 @@ class StripeNotify(BasePaymentView):
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
+                    # get amount / currency from webhook
                     amount = float(data.get('revenue') or data.get('amount'))
+                    currency = data.get('currency')
                     discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
                     usd_amount = self.convert_to_usd(amount, currency)
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
-
                     voucher_list = [str(membership)]
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
-                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
