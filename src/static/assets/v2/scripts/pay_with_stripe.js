@@ -124,7 +124,7 @@ var payWithCard = function (json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
-            if (jqXhr.responseJSON.error_code) {
+            if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
                 $('#pay-conflict-error').show();
             }
         }
@@ -158,7 +158,7 @@ var payWithCardSubscription = function (token, json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
-            if (jqXhr.responseJSON.error_code) {
+            if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
                 $('#pay-conflict-error').show();
             }
         }
