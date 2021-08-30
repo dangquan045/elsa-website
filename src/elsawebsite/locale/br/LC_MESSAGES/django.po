@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-29 12:23+0000\n"
+"POT-Creation-Date: 2021-08-30 05:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,106 +18,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=5; plural=((n%10 == 1) && (n%100 != 11) && (n%100 !=71) && (n%100 !=91) ? 0 :(n%10 == 2) && (n%100 != 12) && (n%100 !=72) && (n%100 !=92) ? 1 :(n%10 ==3 || n%10==4 || n%10==9) && (n%100 < 10 || n% 100 > 19) && (n%100 < 70 || n%100 > 79) && (n%100 < 90 || n%100 > 99) ? 2 :(n != 0 && n % 1000000 == 0) ? 3 : 4);\n"
 
-#: api/account.py:33 elsawebsite/account_views.py:14
+#: api/account.py:33 elsawebsite/account_views.py:13
 #: elsawebsite/subscribes_views.py:18
 #: templates/vn/payment/section/upgrade_payment_form.html:495
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
-msgstr ""
+msgstr "O serviço não está disponível. Pedimos desculpas por este inconveniente. Por favor, tente novamente mais tarde."
 
-#: api/account.py:35 elsawebsite/account_views.py:15
+#: api/account.py:35 elsawebsite/account_views.py:14
 #: elsawebsite/subscribes_views.py:19
 msgid "Sorry, we can not find your account, please try again later!"
-msgstr ""
+msgstr "Não conseguimos encontrar sua conta. Por favor, tente novamente mais tarde."
 
-#: api/account.py:80 elsawebsite/account_views.py:209
+#: api/account.py:80 elsawebsite/account_views.py:210
 #: elsawebsite/subscribes_views.py:77
 msgid "Fail to login with facebook, please try again!"
-msgstr ""
+msgstr "Não faça o login com o facebook, por favor tente novamente."
 
-#: api/account.py:85 elsawebsite/account_views.py:213
+#: api/account.py:85 elsawebsite/account_views.py:214
 #: elsawebsite/subscribes_views.py:81
 msgid "Missing email or password"
-msgstr ""
+msgstr "E-mail ou senha em falta"
 
-#: elsawebsite/account_views.py:51 elsawebsite/account_views.py:93
+#: elsawebsite/account_views.py:50 elsawebsite/account_views.py:94
 msgid "Losing session, please login again!"
-msgstr ""
+msgstr "Sessão expirada, favor fazer o login novamente."
 
-#: elsawebsite/account_views.py:54
+#: elsawebsite/account_views.py:53
 msgid "Missing voucher"
 msgstr ""
 
-#: elsawebsite/account_views.py:89
+#: elsawebsite/account_views.py:90
 msgid "Guest user are not allowed to perform this action, please login again!"
-msgstr ""
+msgstr "Os usuários convidados não estão autorizados a realizar esta ação, por favor, faça o login novamente."
 
-#: elsawebsite/account_views.py:100
+#: elsawebsite/account_views.py:101
 msgid "Sorry, you already redeem a free voucher recently, you can not redeem more"
-msgstr ""
+msgstr "Você já resgatou um código de voucher recentemente. Você não pode resgatar outro código."
 
-#: elsawebsite/account_views.py:104
+#: elsawebsite/account_views.py:105
 #, python-format
 msgid "Invalid Code or expired %(voucher)s"
-msgstr ""
+msgstr "O código %(voucher)s é inválido ou expirado."
 
-#: elsawebsite/account_views.py:110
+#: elsawebsite/account_views.py:111
 #, python-format
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
-msgstr ""
+msgstr "O vale vale %(voucher)s foi resgatado. Se você precisar de suporte, favor entrar em contato com support@elsanow.io"
 
-#: elsawebsite/account_views.py:114
+#: elsawebsite/account_views.py:115
 #, python-format
 msgid "Voucher %(voucher)s does not exist"
-msgstr ""
+msgstr "Este código de voucher %(voucher)s não existe."
 
-#: elsawebsite/account_views.py:125
+#: elsawebsite/account_views.py:126
 msgid "Invalid Code"
-msgstr ""
+msgstr "Código Inválido"
 
-#: elsawebsite/account_views.py:190 elsawebsite/account_views.py:261
-#: elsawebsite/account_views.py:285 elsawebsite/subscribes_views.py:57
+#: elsawebsite/account_views.py:191 elsawebsite/account_views.py:262
+#: elsawebsite/account_views.py:286 elsawebsite/subscribes_views.py:57
 #: elsawebsite/subscribes_views.py:164
 msgid "Invalid captcha"
 msgstr ""
 
-#: elsawebsite/account_views.py:245 elsawebsite/account_views.py:501
-#: elsawebsite/account_views.py:580
+#: elsawebsite/account_views.py:246 elsawebsite/account_views.py:502
+#: elsawebsite/account_views.py:581
 msgid "Invalid email/password"
-msgstr ""
+msgstr "E-mail ou senha inválidos"
 
-#: elsawebsite/account_views.py:327 templates/pages/redeem.html:97
+#: elsawebsite/account_views.py:328 templates/pages/redeem.html:97
 msgid "Welcome to Elsa!"
-msgstr ""
+msgstr "Bem-vindo à Elsa"
 
-#: elsawebsite/account_views.py:336
+#: elsawebsite/account_views.py:337
 msgid "Email already exists. Please sign in."
-msgstr ""
+msgstr "Este e-mail já existe. Por favor, faça o login."
 
-#: elsawebsite/account_views.py:343
+#: elsawebsite/account_views.py:344
 msgid "Please try again without special characters in your password."
-msgstr ""
+msgstr "Por favor, tente novamente sem caracteres especiais em sua senha."
 
-#: elsawebsite/account_views.py:361
+#: elsawebsite/account_views.py:362
 msgid "Missing email"
 msgstr ""
 
-#: elsawebsite/account_views.py:385
+#: elsawebsite/account_views.py:386
 msgid "Invalid Email Address"
-msgstr ""
+msgstr "Endereço de e-mail inválido"
 
-#: elsawebsite/account_views.py:518
+#: elsawebsite/account_views.py:519
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
-#: elsawebsite/account_views.py:547
+#: elsawebsite/account_views.py:548
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr ""
 
-#: elsawebsite/account_views.py:555
+#: elsawebsite/account_views.py:556
 msgid "Your account was not deleted. Please try again."
 msgstr ""
 
-#: elsawebsite/account_views.py:573
+#: elsawebsite/account_views.py:574
 msgid "Only humans allowed!"
 msgstr ""
 
@@ -1036,7 +1036,7 @@ msgstr ""
 #: templates/pages/login.html:143
 #: templates/vn/payment/section/login_api_form.html:86
 msgid "Login with facebook"
-msgstr ""
+msgstr "Login com facebook"
 
 #: templates/pages/login.html:155 templates/pages/login.html:225
 #: templates/vn/subscribes/process.html:350
@@ -1049,52 +1049,52 @@ msgstr ""
 
 #: templates/pages/login.html:157 templates/pages/login.html:220
 msgid "Forgot your password?"
-msgstr ""
+msgstr "Esqueceu sua senha?"
 
 #: templates/pages/login.html:161 templates/pages/login.html:198
 msgid "Log In"
-msgstr ""
+msgstr "Login"
 
 #: templates/pages/login.html:166 templates/pages/login.html:196
 msgid "Sign Up"
-msgstr ""
+msgstr "Cadastre-se"
 
 #: templates/pages/login.html:172
 msgid "Welcome! Sign up now to start learning!"
-msgstr ""
+msgstr "Bem-vindo. Cadastre-se agora para começar a aprender."
 
 #: templates/pages/login.html:181
 #: templates/vn/payment/section/login_api_form.html:30
 msgid "Sign up with facebook"
-msgstr ""
+msgstr "Cadastre-se com facebook"
 
 #: templates/pages/login.html:192
 msgid "Your name"
-msgstr ""
+msgstr "Seu nome"
 
 #: templates/pages/login.html:193 templates/pages/v2/contact.html:65
 #: templates/vn/payment/section/login_api_form.html:45
 #: templates/vn/payment/section/login_api_form.html:95
 msgid "Your email"
-msgstr ""
+msgstr "Seu e-mail"
 
 #: templates/pages/login.html:194
 msgid "Confirm your email"
-msgstr ""
+msgstr "Confirme seu e-mail"
 
 #: templates/pages/login.html:195
 #: templates/vn/payment/section/login_api_form.html:50
 #: templates/vn/payment/section/login_api_form.html:100
 msgid "Your password"
-msgstr ""
+msgstr "Sua senha"
 
 #: templates/pages/login.html:199
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
-msgstr ""
+msgstr "Ao se inscrever, você concorda com nossos <a href=\"/terms\">termos de serviço</a>."
 
 #: templates/pages/login.html:229
 msgid "Send"
-msgstr ""
+msgstr "Mandar"
 
 #: templates/pages/login.html:303
 msgid "Email didn't match. Please try again."
@@ -1106,15 +1106,19 @@ msgstr ""
 
 #: templates/pages/redeem.html:98
 msgid "Have a voucher? Redeem it here!"
-msgstr ""
+msgstr "Você tem um código de voucher? Redima-o aqui."
 
 #: templates/pages/redeem.html:104
 msgid "Voucher Code: "
-msgstr ""
+msgstr "Código do Voucher: "
+
+#: templates/pages/redeem.html:105
+msgid "Enter your code here"
+msgstr "Digite seu código aqui"
 
 #: templates/pages/redeem.html:107
 msgid "Redeem"
-msgstr ""
+msgstr "Redimir"
 
 #: templates/pages/shared/nav_title.html:4
 msgid "World's Best English<br/>Pronunciation App"

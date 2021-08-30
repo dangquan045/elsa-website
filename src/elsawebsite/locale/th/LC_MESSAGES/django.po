@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-29 12:22+0000\n"
+"POT-Creation-Date: 2021-08-30 06:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,106 +18,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: api/account.py:33 elsawebsite/account_views.py:14
+#: api/account.py:33 elsawebsite/account_views.py:13
 #: elsawebsite/subscribes_views.py:18
 #: templates/vn/payment/section/upgrade_payment_form.html:495
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
-msgstr ""
+msgstr "ไม่มีบริการ ขออภัยในความไม่สะดวก โปรดลองอีกครั้งในภายหลัง."
 
-#: api/account.py:35 elsawebsite/account_views.py:15
+#: api/account.py:35 elsawebsite/account_views.py:14
 #: elsawebsite/subscribes_views.py:19
 msgid "Sorry, we can not find your account, please try again later!"
-msgstr ""
+msgstr "เราไม่พบบัญชีของคุณ โปรดลองอีกครั้งในภายหลัง."
 
-#: api/account.py:80 elsawebsite/account_views.py:209
+#: api/account.py:80 elsawebsite/account_views.py:212
 #: elsawebsite/subscribes_views.py:77
 msgid "Fail to login with facebook, please try again!"
-msgstr ""
+msgstr "เข้าสู่ระบบด้วย facebook ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
 
-#: api/account.py:85 elsawebsite/account_views.py:213
+#: api/account.py:85 elsawebsite/account_views.py:216
 #: elsawebsite/subscribes_views.py:81
 msgid "Missing email or password"
-msgstr ""
+msgstr "ไม่มีอีเมลหรือรหัสผ่าน"
 
-#: elsawebsite/account_views.py:51 elsawebsite/account_views.py:93
+#: elsawebsite/account_views.py:50 elsawebsite/account_views.py:94
 msgid "Losing session, please login again!"
-msgstr ""
+msgstr "เซสชั่นหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง"
 
-#: elsawebsite/account_views.py:54
+#: elsawebsite/account_views.py:53
 msgid "Missing voucher"
 msgstr ""
 
-#: elsawebsite/account_views.py:89
+#: elsawebsite/account_views.py:90
 msgid "Guest user are not allowed to perform this action, please login again!"
-msgstr ""
+msgstr "ผู้ใช้ทั่วไปไม่ได้รับอนุญาตให้ดำเนินการนี้ โปรดเข้าสู่ระบบอีกครั้ง"
 
-#: elsawebsite/account_views.py:100
+#: elsawebsite/account_views.py:101
 msgid "Sorry, you already redeem a free voucher recently, you can not redeem more"
-msgstr ""
+msgstr "คุณได้แลกรหัสบัตรกำนัลไปแล้วเมื่อเร็วๆ นี้ คุณไม่สามารถพูดแบบอื่นได้"
 
-#: elsawebsite/account_views.py:104
+#: elsawebsite/account_views.py:105
 #, python-format
 msgid "Invalid Code or expired %(voucher)s"
-msgstr ""
+msgstr "รหัส %(voucher)s ไม่ถูกต้องหรือหมดอายุ"
 
-#: elsawebsite/account_views.py:110
+#: elsawebsite/account_views.py:111
 #, python-format
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
-msgstr ""
+msgstr "บัตรกำนัล %(voucher)s ได้รับการแลกแล้ว หากคุณต้องการความช่วยเหลือ โปรดติดต่อ support@elsanow.io"
 
-#: elsawebsite/account_views.py:114
+#: elsawebsite/account_views.py:115
 #, python-format
 msgid "Voucher %(voucher)s does not exist"
-msgstr ""
+msgstr "รหัสบัตรกำนัลนี้ %(voucher)s ไม่มีอยู่"
 
-#: elsawebsite/account_views.py:125
+#: elsawebsite/account_views.py:126
 msgid "Invalid Code"
-msgstr ""
+msgstr "รหัสไม่ถูกต้อง"
 
-#: elsawebsite/account_views.py:190 elsawebsite/account_views.py:261
-#: elsawebsite/account_views.py:285 elsawebsite/subscribes_views.py:57
+#: elsawebsite/account_views.py:193 elsawebsite/account_views.py:266
+#: elsawebsite/account_views.py:292 elsawebsite/subscribes_views.py:57
 #: elsawebsite/subscribes_views.py:164
 msgid "Invalid captcha"
 msgstr ""
 
-#: elsawebsite/account_views.py:245 elsawebsite/account_views.py:501
-#: elsawebsite/account_views.py:580
+#: elsawebsite/account_views.py:248 elsawebsite/account_views.py:508
+#: elsawebsite/account_views.py:587
 msgid "Invalid email/password"
-msgstr ""
+msgstr "อีเมลหรือรหัสผ่านไม่ถูกต้อง"
 
-#: elsawebsite/account_views.py:327 templates/pages/redeem.html:97
+#: elsawebsite/account_views.py:334 templates/pages/redeem.html:97
 msgid "Welcome to Elsa!"
-msgstr ""
-
-#: elsawebsite/account_views.py:336
-msgid "Email already exists. Please sign in."
-msgstr ""
+msgstr "ยินดีต้อนรับสู่เอลซ่า!"
 
 #: elsawebsite/account_views.py:343
-msgid "Please try again without special characters in your password."
-msgstr ""
+msgid "Email already exists. Please sign in."
+msgstr "อีเมลนี้มีอยู่แล้ว กรุณาเข้าสู่ระบบ."
 
-#: elsawebsite/account_views.py:361
+#: elsawebsite/account_views.py:350
+msgid "Please try again without special characters in your password."
+msgstr "โปรดลองอีกครั้งโดยไม่ใช้อักขระพิเศษในรหัสผ่านของคุณ"
+
+#: elsawebsite/account_views.py:368
 msgid "Missing email"
 msgstr ""
 
-#: elsawebsite/account_views.py:385
+#: elsawebsite/account_views.py:392
 msgid "Invalid Email Address"
 msgstr "อีเมลแอดเดรส"
 
-#: elsawebsite/account_views.py:518
+#: elsawebsite/account_views.py:525
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
-#: elsawebsite/account_views.py:547
+#: elsawebsite/account_views.py:554
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr ""
 
-#: elsawebsite/account_views.py:555
+#: elsawebsite/account_views.py:562
 msgid "Your account was not deleted. Please try again."
 msgstr ""
 
-#: elsawebsite/account_views.py:573
+#: elsawebsite/account_views.py:580
 msgid "Only humans allowed!"
 msgstr ""
 
@@ -571,7 +571,7 @@ msgstr ""
 
 #: templates/pages/base.html:319 templates/pages/base.html:336
 #: templates/pages/base.html:353 templates/pages/base.html:575
-#: templates/pages/lang/app_menu.html:30 templates/pages/v2/404.html:69
+#: templates/pages/lang/app_menu.html:29 templates/pages/v2/404.html:69
 #: templates/pages/v2/404.html:71 templates/pages/v2/404.html:73
 msgid "FAQs"
 msgstr ""
@@ -640,7 +640,7 @@ msgstr ""
 msgid "For Business"
 msgstr ""
 
-#: templates/pages/base.html:504 templates/pages/lang/app_menu.html:41
+#: templates/pages/base.html:504 templates/pages/lang/app_menu.html:40
 #: templates/pages/v2/404.html:153
 #: templates/vn/new_index_to_discount-new.html:121
 #: templates/vn/new_index_to_discount.html:115
@@ -1031,12 +1031,12 @@ msgstr ""
 #: templates/pages/login.html:134
 #: templates/vn/payment/section/login_api_form.html:106
 msgid "Login"
-msgstr ""
+msgstr "เข้าสู่ระบบ"
 
 #: templates/pages/login.html:143
 #: templates/vn/payment/section/login_api_form.html:86
 msgid "Login with facebook"
-msgstr ""
+msgstr "เข้าสู่ระบบด้วยเฟสบุ๊ค"
 
 #: templates/pages/login.html:155 templates/pages/login.html:225
 #: templates/vn/subscribes/process.html:350
@@ -1049,52 +1049,52 @@ msgstr ""
 
 #: templates/pages/login.html:157 templates/pages/login.html:220
 msgid "Forgot your password?"
-msgstr ""
+msgstr "ลืมรหัสผ่านหรือไม่?"
 
 #: templates/pages/login.html:161 templates/pages/login.html:198
 msgid "Log In"
-msgstr ""
+msgstr "เข้าสู่ระบบ"
 
 #: templates/pages/login.html:166 templates/pages/login.html:196
 msgid "Sign Up"
-msgstr ""
+msgstr "ลงชื่อ"
 
 #: templates/pages/login.html:172
 msgid "Welcome! Sign up now to start learning!"
-msgstr ""
+msgstr "ยินดีต้อนรับ. ลงทะเบียนตอนนี้เพื่อเริ่มต้นการเรียนรู้"
 
 #: templates/pages/login.html:181
 #: templates/vn/payment/section/login_api_form.html:30
 msgid "Sign up with facebook"
-msgstr ""
+msgstr "สมัครสมาชิกด้วยเฟสบุ๊ค"
 
 #: templates/pages/login.html:192
 msgid "Your name"
-msgstr ""
+msgstr "ชื่อของคุณ"
 
 #: templates/pages/login.html:193 templates/pages/v2/contact.html:65
 #: templates/vn/payment/section/login_api_form.html:45
 #: templates/vn/payment/section/login_api_form.html:95
 msgid "Your email"
-msgstr ""
+msgstr "อีเมลของคุณ"
 
 #: templates/pages/login.html:194
 msgid "Confirm your email"
-msgstr ""
+msgstr "ยืนยันอีเมลของคุณ"
 
 #: templates/pages/login.html:195
 #: templates/vn/payment/section/login_api_form.html:50
 #: templates/vn/payment/section/login_api_form.html:100
 msgid "Your password"
-msgstr ""
+msgstr "รหัสผ่านของคุณ"
 
 #: templates/pages/login.html:199
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
-msgstr ""
+msgstr "การลงทะเบียนแสดงว่าคุณยอมรับ<a href=\"/terms\">ข้อกำหนดในการให้บริการของเรา</a>"
 
 #: templates/pages/login.html:229
 msgid "Send"
-msgstr ""
+msgstr "ส่ง"
 
 #: templates/pages/login.html:303
 msgid "Email didn't match. Please try again."
@@ -1106,15 +1106,19 @@ msgstr ""
 
 #: templates/pages/redeem.html:98
 msgid "Have a voucher? Redeem it here!"
-msgstr ""
+msgstr "คุณมีรหัสบัตรกำนัลหรือไม่? แลกได้ที่นี่"
 
 #: templates/pages/redeem.html:104
 msgid "Voucher Code: "
-msgstr ""
+msgstr "รหัสบัตรกำนัล: "
+
+#: templates/pages/redeem.html:105
+msgid "Enter your code here"
+msgstr "ใส่รหัสของคุณที่นี่"
 
 #: templates/pages/redeem.html:107
 msgid "Redeem"
-msgstr ""
+msgstr "ไถ่ถอน"
 
 #: templates/pages/shared/nav_title.html:4
 msgid "World's Best English<br/>Pronunciation App"

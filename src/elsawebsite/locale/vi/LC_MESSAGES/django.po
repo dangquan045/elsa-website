@@ -27,7 +27,7 @@ msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự
 #: api/account.py:35 elsawebsite/account_views.py:15
 #: elsawebsite/subscribes_views.py:19
 msgid "Sorry, we can not find your account, please try again later!"
-msgstr ""
+msgstr "Chúng tôi không thể tìm thấy tài khoản của bạn. Vui lòng thử lại sau."
 
 #: api/account.py:80 elsawebsite/account_views.py:209
 #: elsawebsite/subscribes_views.py:77
