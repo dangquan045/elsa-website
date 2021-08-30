@@ -77,19 +77,11 @@ function selectPackage(package) {
     $('#stripe-form input[name="item_name"]').val(membership);
 }
 
-var showPayErrorAlert = function(message){
+var showPayErrorAlert = function (message) {
     $('#pay-error').show();
     $('#pay-error').text(message);
     setTimeout(function () {
         $("#pay-error").fadeOut(1500);
-    }, 4000);
-}
-
-var showSubscriptionConflictErrorAlert = function(message){
-    $('#pay-conflict-error').show();
-    $('#pay-conflict-error').text(message);
-    setTimeout(function () {
-        $("#pay-conflict-error").fadeOut(1500);
     }, 4000);
 }
 
@@ -129,8 +121,9 @@ var showLoginModal = function () {
     }
 }
 
-var logoutAndShowLoginModal = function() {
+var logoutAndShowLoginModal = function () {
     removeSessionInfo();
+    $('#pay-conflict-error').hide();
     $("#js-elsa-upgrade").modal("hide");
     $("#js-elsa-signup").modal("show");
 }

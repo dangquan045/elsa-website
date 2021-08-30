@@ -15,6 +15,9 @@ Type of contact: {{ type_of_contact }}
 Lead source: {{ lead_source }}
 Promotion package: {{ promotion_package }}
 Job function: {{ job_function }}
+Website URL: {{ website_url }}
+Fanpage URL: {{ fanpage_url }}
+Distributor experience: {{ distributor_experience }}
 Let us know how we can help you (if any): {{ note }}
 
 Copy this {{ contact_hubspot_url }} url and paste to URL bar on browser to open in Contact Hubspot
