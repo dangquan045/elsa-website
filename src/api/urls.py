@@ -1,7 +1,7 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views, assessment_test, fundiin, cron_views, campaign_views, crm_related, report_views, b2b_payment, account
+from api import views, assessment_test, fundiin, cron_views, campaign_views, report_views, b2b_payment, account
 
 # from api import ai_api
 
@@ -60,11 +60,6 @@ urlpatterns = [
 	url(r"^campaign/referral-count$", campaign_views.ReferralCount.as_view(), name="campaign-referral-count"),
 	url(r"^campaign/invite-friend-email$", campaign_views.EmailInviteFriend.as_view(), name="invite-friend-email"),
 	url(r"^campaign/invite-friend-tmp$", campaign_views.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
-	url(r"^postback_lead_to_facebook", crm_related.PostbackLeadToFacebookPixels.as_view(), name="postback_lead_to_facebook"),
-	url(r"^postback_deal_to_facebook", crm_related.PostbackDealToFacebookPixels.as_view(), name="postback_deal_to_facebook"),
-	url(r"^failed_deal_notify", crm_related.FailedDealNotification.as_view(), name="failed_deal_notify"),
-	url(r"^clone_deal_from_deal_lost", crm_related.CloneDealFromDealLost.as_view(), name="clone_deal_from_deal_lost"),
-	url(r"^check_dup_and_junk_lead", crm_related.CheckDuplicatedAndJunkLead.as_view(), name="check_dup_and_junk_lead"),
 	url(r"^signup", account.SignUp.as_view(), name="signup"),
 	url(r"^login", account.LoginView.as_view(), name="login"),
 	url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),

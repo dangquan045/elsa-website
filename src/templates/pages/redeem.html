@@ -3,144 +3,149 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
+<head>
 
-			<meta charset="UTF-8">
-			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
-			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
-			<meta name="author" content="ELSA Corporation">
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
 
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% trans 'ELSA - Redeem Your Voucher!' %}</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% trans 'ELSA - Redeem Your Voucher!' %}</title>
 
-        <!-- CSS -->
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-      	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
+    <!-- Google Analytics -->
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-        <!-- Google Analytics -->
-        <script>
-            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-64202623-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <!-- End Google Analytics -->
 
-            ga('create', 'UA-64202623-2', 'auto');
-            ga('send', 'pageview');
-        </script>
-        <!-- End Google Analytics -->
+    <script>
+        /**
+         * Function that tracks a click on an outbound link in Analytics
+         * This function takes a valid URL string as an argument, and uses that URL string
+         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+         * using 'navigator.sendBeacon' in browser that support it.
+         */
+        var trackOutboundLink = function (url) {
+            ga('send', 'event', 'outbound', 'click', url, {
+                'transport': 'beacon',
+                'hitCallback': function () {
+                    document.location = url;
+                }
+            });
+        }
+    </script>
 
-        <script>
-            /**
-             * Function that tracks a click on an outbound link in Analytics
-             * This function takes a valid URL string as an argument, and uses that URL string
-             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-             * using 'navigator.sendBeacon' in browser that support it.
-             */
-            var trackOutboundLink = function(url) {
-                ga('send', 'event', 'outbound', 'click', url, {
-                    'transport': 'beacon',
-                    'hitCallback': function(){document.location = url;}
-                });
+    <style>
+        /* from media-queries.css */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .top-content .text {
+                padding-top: 40px;
             }
-        </script>
-        <style>
-          /* from media-queries.css */
-          @media (min-width: 768px) and (max-width: 991px) {
-            .top-content .text { padding-top: 40px; }
-          }
-          @media (max-width: 767px) {
-            .top-content .text { padding-top: 30px; text-align: center; }
-            .top-content .text h1 { font-weight: 500; font-size: 36px; margin-bottom: 20px;}
-          }
-        </style>
-    </head>
+        }
 
-    <body style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url('https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg'); background-size: cover;">
-    <!-- <body style="background: url('/Users/VienVonVan/Desktop/profile-bg.jpg'); background-size: cover;"> -->
-    
-    {% include "pages/lang/app_menu.html" %}
+        @media (max-width: 767px) {
+            .top-content .text {
+                padding-top: 30px;
+                text-align: center;
+            }
 
-      <!-- Top content -->
-    <div class="top-content">
-        <div class="container">
-          <div class="row">
+            .top-content .text h1 {
+                font-weight: 500;
+                font-size: 36px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url('https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg'); background-size: cover;">
+<!-- <body style="background: url('/Users/VienVonVan/Desktop/profile-bg.jpg'); background-size: cover;"> -->
+
+{% include "pages/lang/app_menu.html" %}
+
+<!-- Top content -->
+<div class="top-content">
+    <div class="container">
+        <div class="row">
             <div class="col-sm-12 text wow fadeInUp">
                 <div class="screen">
-                  <img alt src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
-                  <div id="redeem-voucher-screen">
-                    <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
-                    <h3 style="color: black;"><strong>{% trans 'Have a voucher? Redeem it here!' %}</strong></h3>
-                    <p style="color: red; font-weight: bold;">{{error}}</p>
-                    <form action="/app/redeem" method="post" id="frm">
-                      <div class="input-group">
-                        <input type="hidden" name="server" value={{server}}>
-                        <input type="hidden" name="session_token" value={{session_token}}>
-                        <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
-                        <input type="text" class="form-control" name="voucher" required placeholder="Enter your code here" style="margin: 0;" autofocus>
-                      </div>
-                      <button class='screen-btn' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
-                    </form>
-
-
-                  </div>
-
-                  <!-- <div id="result-screen">
-                    <h3>Congratulations! You have successfully redeemed your voucher.</h3>
-                    <h5>Head to the <a href="">Elsa app</a> to start learning!</h5>
-                  </div> -->
-
-
+                    <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
+                    <div id="redeem-voucher-screen">
+                        <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
+                        <h3 style="color: black;"><strong>{% trans 'Have a voucher? Redeem it here!' %}</strong></h3>
+                        <p style="color: red; font-weight: bold;">{{ error }}</p>
+                        <form action="/app/redeem" method="post" id="frm">
+                            <div class="input-group">
+                                <input type="hidden" name="server" value={{ server }}>
+                                <input type="hidden" name="session_token" value={{ session_token }}>
+                                <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
+                                <input type="text" class="form-control" name="voucher" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
+                            </div>
+                            <button class='screen-btn' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
+                        </form>
+                    </div>
+                    <!-- <div id="result-screen">
+                      <h3>Congratulations! You have successfully redeemed your voucher.</h3>
+                      <h5>Head to the <a href="">Elsa app</a> to start learning!</h5>
+                    </div> -->
+                </div>
             </div>
-            </div>
-
-          </div>
         </div>
+    </div>
+</div><!-- end of top content -->
+{% include "pieces/loader.html" %}
+<!-- Javascript -->
+<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
 
+<script>
+    $('#frm').bind('submit', function (e) {
+        loadingL();
+        var button = $('#redeem-btn');
 
-    </div><!-- end of top content -->
-    {% include "pieces/loader.html" %}
-      <!-- Javascript -->
-      <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-      <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-      <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-      <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-      <!-- <script src="{% static "assets/js/wow.min.js" %}"></script> -->
-      <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-      <!-- <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script> -->
-      <!-- <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script> -->
-      <!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
-      <!-- <script src="{% static "assets/js/login.js" %}"></script> -->
+        // Disable the submit button while evaluating if the form should be submitted
+        button.prop('disabled', true);
+        button.button('loading');
+        var valid = true;
 
-      <script>
-        $('#frm').bind('submit', function (e) {
-          loadingL();
-          var button = $('#redeem-btn');
+        // TODO: Do stuff (validations, etc) here and set
+        // "valid" to false if the validation fails
 
-          // Disable the submit button while evaluating if the form should be submitted
-          button.prop('disabled', true);
-          button.button('loading');
-          var valid = true;    
-
-          // TODO: Do stuff (validations, etc) here and set
-          // "valid" to false if the validation fails
-
-          if (!valid) { 
-            stopLoadingL()
+        if (!valid) {
+            stopLoadingL();
             // Prevent form from submitting if validation failed
             e.preventDefault();
 
             // Reactivate the button if the form was not submitted
             button.prop('disabled', false);
             button.button('reset');
-          }
-      });
-      </script>
-    </body>
+        }
+    });
+</script>
+</body>
 
 </html>

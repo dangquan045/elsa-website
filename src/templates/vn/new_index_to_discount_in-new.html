@@ -489,7 +489,7 @@
 														<ul style="text-align:left;">
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% blocktrans with number=elsa_info.number_of_lessons_format %}{{ number }}+ lessons covering 37 topics{% endblocktrans %}</li>
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
 														</ul>
 													</section>
@@ -576,21 +576,21 @@
 					<div class="col-md-12 col-xs-12 text-center">
 						<h2 class="bancobiet"><strong>{% trans "DO YOU KNOW" %} ?</strong></h2>
 						<p class="desktop">
-							{% trans "People with advanced English communication skills have <br/>48% higher income than those with basic English skills?" %}
+							{% trans "People with advanced English communication skills have <br/>48&#37; higher income than those with basic English skills?" %}
 							{% if LANGUAGE_CODE == 'vi' %}
 								<br/><br/>
-								{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
+								{% trans "Only 22&#37; of Vietnamese staff have high English proficiency?" %}
 							{% endif %}
 						</p>
 						<p class="mobile">
-							{% trans "People with advanced English communication skills have 48% higher income than those with basic English skills?" %}
+							{% trans "People with advanced English communication skills have 48&#37; higher income than those with basic English skills?" %}
 							{% if LANGUAGE_CODE == 'vi' %}
 							<br/><br/>
-							{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
+							{% trans "Only 22&#37; of Vietnamese staff have high English proficiency?" %}
 							{% endif %}
 						</p>
 						{% if LANGUAGE_CODE == 'vi' %}
-						<p class="greennote"><strong>{% trans "Are you in the 22%, or in the remaining 78%?" %}</strong></p>
+						<p class="greennote"><strong>{% trans "Are you in the 22&#37;, or in the remaining 78&#37;?" %}</strong></p>
 						{% endif %}
 					</div>
 				</div>
@@ -633,7 +633,7 @@
 									<i class="fa fa-check"></i>&nbsp;{% trans "Study anytime, anywhere you like, with optimal cost." %}
 								</p>
 								<p style="min-height: 167px;">
-									<i class="fa fa-check"></i>&nbsp;{% trans "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48% - 100%; make international sales calls for investment." %}
+									<i class="fa fa-check"></i>&nbsp;{% trans "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48&#37; - 100&#37;; make international sales calls for investment." %}
 								</p>
 								<p style="min-height: 80px;">
 									<i class="fa fa-check"></i>&nbsp;{% trans "Travel the world and explore new horizons across the continents." %}
@@ -1251,7 +1251,7 @@
 																{% trans "ELSA Dictionary" %}
 															</li>
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% blocktrans with number=elsa_info.number_of_lessons_format %}{{ number }}+ lessons covering 37 topics{% endblocktrans %}</li>
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
 														</ul>
 													</section>
@@ -1488,7 +1488,6 @@
 	{% include "vn/payment/section/upgrade_payment_form.html" %}
 	
 	{% include "pieces/loader.html" %}
-	{% if LANGUAGE_CODE != 'vi'%}
 	<script>
 		{% autoescape off %}
 		const prices = {{ prices }};
@@ -1499,19 +1498,14 @@
 		var ENVIRON = "{{environ|default:'PROD'}}";
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 	</script>
-	{% endif %}
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
+    {% comment %} {% include "vn/payment/section/modal_mojo_bs.html" %} {% endcomment %}
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-	{% if LANGUAGE_CODE == 'vi'%}
-    	{% include "vn/payment/section/modal_mojo_bs.html" %}
-	{% endif %}
-	
 	<script type="text/javascript">
-		console.log('in-new');
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
 			$('#countdown').countdown(tomorrow, function(event) {
@@ -1584,17 +1578,8 @@
 	{% include "vn/payment/section/AT_integration_script.html" %}
 	{% endif %}
 
+{% include "promo_campaigns/section/stripe_section.html" %}
 
-{% if LANGUAGE_CODE != 'vi'%}
-	{% include "promo_campaigns/section/stripe_section.html" %}
-{% else %}
-	<script>
-	function selectOriginPackage(member)
-	{
-		newSelectMembership(member);
-	}
-	</script>
-{% endif %}
 <script>
 
 $("document").ready(function () {

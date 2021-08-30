@@ -16,8 +16,7 @@
                     <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Create a free account' %}</h4>
                     <p class="decs" style="margin-top: 2px;">
                     {% trans 'This is the same account you use for the ELSA app.' %}<br />
-                    {% blocktrans %}Already have an account?
-                        <a href="#" id="change2-login-btn">Login</a>{% endblocktrans %}
+                    {% blocktrans %}Already have an account?<a href="#" id="change2-login-btn">Login</a>{% endblocktrans %}
                     </p>
 
                     <!-- facebook signup -->
@@ -58,8 +57,7 @@
                             </div>
                         </form>
                         <p class="footer-signup" style="width: 60%; margin:auto; font-size: 13px; margin-top:32px; text-align: center;">
-                            {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and
-                            <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}
+                            {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}
                         </p>
                         <div class="alert alert-danger" role="alert" id="signup-error" style="margin-bottom:0px;display:none;" class="hidden"></div>
                         <button
@@ -73,8 +71,8 @@
                 <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <h4 class="font-weight-semibold title" >{% trans 'Login to your account' %}</h4>
-                    <p class="decs" style="margin-top: 2px;">{% blocktrans %}Don't have an account?
-                        <a href="#" id="change2-signup-btn">Sign Up</a>{% endblocktrans %}
+                    <p class="decs" style="margin-top: 2px;">
+                        {% blocktrans %}Don't have an account?<a href="#" id="change2-signup-btn">Sign Up</a>{% endblocktrans %}
                     </p>
 
                     <!-- facebook signup -->

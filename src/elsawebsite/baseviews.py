@@ -338,7 +338,8 @@ class BasePaymentView(BaseView, s3.Converter):
             package_dict = multi_membership.get_package_dict(membership=membership,
                                                              discount_code=discount_code,
                                                              currency='usd',
-                                                             price_reducing_code=price_reducing_code)
+                                                             price_reducing_code=price_reducing_code,
+                                                             voucher_dict=voucher_dict)
 
             if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
@@ -542,25 +543,25 @@ class BasePaymentView(BaseView, s3.Converter):
         return discount.bonus(price_reducing_code, membership)
 
     # remove this when event expired on 30/04/2021
-    def send_mail_coupon_fpt(self, to_list, to_email):
-        coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
-        if not coupon_interval.is_valid():
-            return
-        try:
-            coupon_instance = CouponCodeFpt.get_coupon_instance()
-            if coupon_instance:
-                if coupon_instance.type_code == 'coupon':
-                    subject = '[ELSAxFPT] QUÀ TẶNG GIẢM 20% GÓI FPT PLAY'
-                    htmly = get_template(f'{self.email_template_folder}/coupon-fpt.html')
-                else:
-                    htmly = get_template(f'{self.email_template_folder}/gift-fpt.html')
-                    subject = '[ELSAxFPT] QUÀ TẶNG SỬ DỤNG GÓI FPT PLAY 1 THÁNG'
-                from_email = settings.EMAIL_HOST_USER
-                d = {'coupon_code': coupon_instance.code, 'customer_email': to_email}
-                html_content = htmly.render(d)
-                email.send_mail_v2_async(to_list, subject, html_content, html_content)
-        except:
-            pass
+    # def send_mail_coupon_fpt(self, to_list, to_email):
+    #     coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
+    #     if not coupon_interval.is_valid():
+    #         return
+    #     try:
+    #         coupon_instance = CouponCodeFpt.get_coupon_instance()
+    #         if coupon_instance:
+    #             if coupon_instance.type_code == 'coupon':
+    #                 subject = '[ELSAxFPT] QUÀ TẶNG GIẢM 20% GÓI FPT PLAY'
+    #                 htmly = get_template(f'{self.email_template_folder}/coupon-fpt.html')
+    #             else:
+    #                 htmly = get_template(f'{self.email_template_folder}/gift-fpt.html')
+    #                 subject = '[ELSAxFPT] QUÀ TẶNG SỬ DỤNG GÓI FPT PLAY 1 THÁNG'
+    #             from_email = settings.EMAIL_HOST_USER
+    #             d = {'coupon_code': coupon_instance.code, 'customer_email': to_email}
+    #             html_content = htmly.render(d)
+    #             email.send_mail_v2_async(to_list, subject, html_content, html_content)
+    #     except:
+    #         pass
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
@@ -583,8 +584,8 @@ class BasePaymentView(BaseView, s3.Converter):
             html_content = htmly.render(d)
             email.send_mail_v2_async(to_list, subject, text_content, html_content)
             # remove this when event expired on 30/04/2021
-            if country == 'VN':
-                self.send_mail_coupon_fpt(to_list, to_email)
+            # if country == 'VN':
+            #     self.send_mail_coupon_fpt(to_list, to_email)
 
         except Exception as e:
             logger.exception("Send Email failed")
@@ -828,7 +829,8 @@ class BasePaymentView(BaseView, s3.Converter):
                     package_dict = multi_membership.get_package_dict(membership=membership,
                                                                      discount_code=discount_code,
                                                                      currency='vnd',
-                                                                     price_reducing_code=price_reducing_code)
+                                                                     price_reducing_code=price_reducing_code,
+                                                                     convert_to_usd=False)
                     # print(f'package_dict: {package_dict}')
                     gsheet.post_to_tracking_vat(vat_address=vat.address,
                                                 vat_company=vat.company,
@@ -954,48 +956,56 @@ class MultiMembership:
 
         return amount_dict
 
-    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None):
-        # membership: 2 x one_year_credit and 2 x six_months_credit
-        memberships = self.break_memberships(membership)
-        # memberships: {'one_year_credit': 2, 'six_months_credit': 2}
-        packages = {}
+    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True):
+        try:
+            # membership: 2 x one_year_credit and 2 x six_months_credit
+            memberships = self.break_memberships(membership)
+            # memberships: {'one_year_credit': 2, 'six_months_credit': 2}
+            packages = {}
 
-        for name in memberships:
-            quantity = memberships[name]
-            order_description, amount_per_package = self.get_base_amount(name,
-                                                                         discount_code=discount_code,
-                                                                         currency=currency)
-            # print(f'{name}: {amount_per_package}')
-            if price_reducing_code != '':
-                discount_second = DiscountSecond(price_reducing_code)
-                if discount_second.code:
-                    amount_per_package = discount_second.price(discount_code, currency, name)
-                    # print(f'after_discount_second: {amount_per_package}')
+            for name in memberships:
+                quantity = memberships[name]
+                order_description, amount_per_package = self.get_base_amount(name,
+                                                                             discount_code=discount_code,
+                                                                             currency=currency)
+                # print(f'{name}: {amount_per_package}')
+                if price_reducing_code != '':
+                    discount_second = DiscountSecond(price_reducing_code)
+                    if discount_second.code:
+                        amount_per_package = discount_second.price(discount_code, currency, name)
+                        # print(f'after_discount_second: {amount_per_package}')
 
-            vouchers = []
+                if convert_to_usd:
+                    amount_per_package = BasePaymentView().convert_to_usd(amount_per_package, currency)
+
+                vouchers = []
+                if voucher_dict is not None:
+                    vouchers = voucher_dict[name]
+
+                packages[name] = {
+                    'quantity': quantity,
+                    'price': amount_per_package,
+                    'amount': amount_per_package * quantity,
+                    'vouchers': vouchers,
+                }
+
             if voucher_dict is not None:
-                vouchers = voucher_dict[name]
+                for name in voucher_dict:
+                    if name not in packages:
+                        packages[name] = {
+                            'quantity': 1,
+                            'price': 0,
+                            'amount': 0,
+                            'vouchers': voucher_dict[name],
+                        }
 
-            packages[name] = {
-                'quantity': quantity,
-                'price': amount_per_package,
-                'amount': amount_per_package * quantity,
-                'vouchers': vouchers,
-            }
+            # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
+            #            'six_months_credit': {'quantity': 2, 'price': 25.8, 'amount': 51.6, 'description': '2 x six_months_credit'}}
+            # print(f'[get_package_dict]: {packages}')
+        except Exception as e:
+            logger.exception("get_package_dict")
+            packages = None
 
-        if voucher_dict is not None:
-            for name in voucher_dict:
-                if name not in packages:
-                    packages[name] = {
-                        'quantity': 1,
-                        'price': 0,
-                        'amount': 0,
-                        'vouchers': voucher_dict[name],
-                    }
-
-        # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
-        #            'six_months_credit': {'quantity': 2, 'price': 25.8, 'amount': 51.6, 'description': '2 x six_months_credit'}}
-        # print(f'get_package_dict: {packages}')
         return packages
 
     def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='', method=''):

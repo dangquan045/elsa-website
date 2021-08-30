@@ -195,7 +195,19 @@ QUANTITY_PACKAGES_NAME = {
     'khóa học nói tiếng anh elsa 3 tháng': 'three_months_credit',
     'khóa học nói tiếng anh elsa 6 tháng': 'six_months_credit',
     'khóa học nói tiếng anh elsa không giới hạn': 'lifetime_membership',
-    'oxford all books': 'oxford_all_books'
+    'oxford all books': 'oxford_all_books',
+    'lifetime_membership': 'lifetime_membership',
+    'one_month_credit': 'one_month_credit',
+    'one_year_credit': 'one_year_credit',
+    'oxford_advanced': 'oxford_advanced',
+    'oxford_elementary': 'oxford_elementary',
+    'oxford_intermediate': 'oxford_intermediate',
+    'oxford_pre_intermediate': 'oxford_pre_intermediate',
+    'oxford_starter': 'oxford_starter',
+    'oxford_upper_intermediate': 'oxford_upper_intermediate',
+    'six_months_credit': 'six_months_credit',
+    'three_months_credit': 'three_months_credit',
+    'two_years_credit': 'two_years_credit',
 }
 
 

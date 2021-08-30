@@ -6,28 +6,28 @@ import json
 import logging
 import math
 import urllib
-import uuid
 from urllib import parse
-from dateutil.relativedelta import relativedelta
+
 import requests
 import xmltodict
+from dateutil.relativedelta import relativedelta
 from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
 from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment, Subscription, SuccessPayment
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
+from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak
+from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
-from .utils import get_ip, get_device
-from .utils import fpt
-from .utils import zoho
-from .utils import payment_portal
-from helper import profile as pf
 from .exception import UnimplementedPrice
+from .utils import fpt
+from .utils import get_ip, get_device
+from .utils import payment_portal
+from .utils import zoho
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -802,6 +802,7 @@ class PayooNotify(BasePaymentViewVN):
                                   {
                                       "amt": total_amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
+                                      "data_layer_id": crm_id, "data_layer_amount": total_amount
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on payoo thankyou api')
@@ -816,6 +817,7 @@ class PayooNotify(BasePaymentViewVN):
                               "discount_code": discount_code, "is_auto_redeem": False,
                               "amt": total_amount, "currency": "VND",
                               "facebook_pixel": ["325175681738700"],
+                              "data_layer_id": crm_id, "data_layer_amount": total_amount
                           })
         else:
             return render(request, fail_template,
@@ -961,7 +963,7 @@ class PayooNotify(BasePaymentViewVN):
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                         # voucher_list = self.list_from_dict(voucher_dict)
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-                    package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
+                    package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
                     self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
@@ -1430,6 +1432,7 @@ class MomoReturn(BasePaymentViewVN):
                                   {
                                       "amt": amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
+                                      "data_layer_id": crm_id, "data_layer_amount": amount
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on momo thankyou api')
@@ -1444,6 +1447,7 @@ class MomoReturn(BasePaymentViewVN):
                               "discount_code": discount_code, "is_auto_redeem": False,
                               "amt": amount, "currency": "VND",
                               "facebook_pixel": ["325175681738700"],
+                              "data_layer_id": crm_id, "data_layer_amount": amount
                           })
         else:
             return render(request, fail_template,
@@ -1551,7 +1555,7 @@ class MomoReturn(BasePaymentViewVN):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     # voucher_list = self.list_from_dict(voucher_dict)
                 self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-                package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
+                package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership), _membership_amount, device, phone, 'MOMO',
                                           formatted_date=formatted_date, month=month,
@@ -1578,7 +1582,8 @@ class MomoReturn(BasePaymentViewVN):
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_auto_redeem": False})
+                               'discount_code': discount_code, "is_auto_redeem": False,
+                               "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
             else:
                 # voucher_list = self.get_voucher_list(crm_id)
                 # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
@@ -1586,7 +1591,8 @@ class MomoReturn(BasePaymentViewVN):
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_auto_redeem": False})
+                               'discount_code': discount_code, "is_auto_redeem": False,
+                               "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
         else:
             logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,
@@ -1632,7 +1638,7 @@ class PaymentFix(BasePaymentViewVN):
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 # voucher_list = self.list_from_dict(voucher_dict)
             self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-            package_dict = self.get_package_dict(membership, discount_code, 'usd', price_reducing_code, voucher_dict)
+            package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
             self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership), _membership_amount, 'IPN', phone, method,
                                       formatted_date=formatted_date, month=month,
@@ -1673,7 +1679,7 @@ class PaymentFix(BasePaymentViewVN):
                 email = json_data.get('Email')
                 if not email:
                     flag = 0
-                membership = zoho.package_sold_to_membership(json_data['Package'])
+                membership = zoho.get_membership(json_data)
                 lead_status = json_data['Lead_Status']
                 assert f"Already Paid - {method}".lower() == lead_status.lower()
                 if not membership:
@@ -1975,20 +1981,21 @@ class StripeNotify(BasePaymentView):
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, lead_source, crm_id, device = payment_info
                     quantity = 1
+                    # get amount / currency from webhook
                     amount = float(data.get('revenue') or data.get('amount'))
+                    currency = data.get('currency')
                     discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
                     usd_amount = self.convert_to_usd(amount, currency)
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
-
-                    voucher_list = [str(membership)]
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
-                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
