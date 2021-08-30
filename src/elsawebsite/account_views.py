@@ -152,8 +152,6 @@ class LoginView(View):
 
     @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
-        if self.lang == '':
-            self.lang = request.LANGUAGE_CODE
         set_lang(request, self.lang)
         print(f'[lang] {self.lang} {request.LANGUAGE_CODE}')
         self.country = get_ip(request)
@@ -197,6 +195,7 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
+
         headers = {
             "x-access-token": TOKEN,
             "X-Forwarded-For": user_ip,
@@ -240,9 +239,6 @@ class LoginView(View):
             backend_notification(LOGIN_URL, response.status_code)
             return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
-            # if country == 'VN':
-            #     error = 'Không đúng email hoặc mật khẩu đăng nhập'
-            # else:
             error = ugettext_lazy('Invalid email/password')
             return self.error_case(request, error)
 
