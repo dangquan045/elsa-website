@@ -688,6 +688,9 @@ class LandingPageB2BView(View):
         _lead_source = json_data.get("lead_source", "Landing pages")  # set default to Landing pages if null
         lead_source = lead_source_mapper(_lead_source)
         sub_lead_source = json_data.get("sub_lead_source", "")
+        website_url = json_data.get("website_url")
+        fanpage_url = json_data.get("fanpage_url")
+        distributor_experience = json_data.get("distributor_experience")
 
         if number_of_accounts:
             message = str(number_of_accounts) + ". " + type_account + ". " + note
@@ -714,6 +717,9 @@ class LandingPageB2BView(View):
         contact_kwargs = {
             "type_of_contact": type_of_contact,
             "job_function": job_function,
+            "website": website_url,
+            "fanpage_url": fanpage_url,
+            "distributor_experience": distributor_experience,
         }
 
         cross_object = {
@@ -772,6 +778,7 @@ class LandingPageB2BView(View):
                 self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
                                               company_size, job_title, contact_email, country, phone_number, message,
                                               type_of_contact, lead_source, promotion_package, job_function,
+                                              website_url, fanpage_url, distributor_experience,
                                               contact_id, company_id)
                 # TODO: send to client
                 plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
@@ -789,7 +796,8 @@ class LandingPageB2BView(View):
             # In case the contact already exist
             self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
                                           company_size, job_title, contact_email, country, phone_number, message,
-                                          type_of_contact, lead_source, promotion_package, job_function,
+                                          type_of_contact, lead_source, promotion_package, job_function, website_url,
+                                          fanpage_url, distributor_experience,
                                           contact_id='', company_id='', _type="Duplicated")
             json_resp = {
                 "success": False,
@@ -805,7 +813,8 @@ class LandingPageB2BView(View):
 
     def send_email_to_b2bsupport(self, portal_type, organization_name, name, expected_number_of_learner,
                                  company_size, job_title, contact_email, country, phone_number, message,
-                                 type_of_contact, lead_source, promotion_package, job_function,
+                                 type_of_contact, lead_source, promotion_package, job_function, website_url,
+                                 fanpage_url, distributor_experience,
                                  contact_id, company_id='', _type="New"):
         plaintext = get_template(f'{self.email_template_folder}/b2b-created-notify-en.txt')
         htmly = get_template(f'{self.email_template_folder}/b2b-created-notify-en.html')
@@ -827,6 +836,9 @@ class LandingPageB2BView(View):
             "lead_source": lead_source,
             "promotion_package": promotion_package,
             "job_function": job_function,
+            "website_url": website_url,
+            "fanpage_url": fanpage_url,
+            "distributor_experience": distributor_experience,
             "contact_hubspot_url": self.base_hubspot_contact_url.format(contact_id),
             "company_hubspot_url": self.base_hubspot_company_url.format(company_id),
         }
