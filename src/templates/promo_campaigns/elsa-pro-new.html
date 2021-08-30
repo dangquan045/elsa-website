@@ -19,7 +19,7 @@
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
     <title>ELSA {{ deal_name }} </title>
 
-    {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+    {% if country == 'VN' and prices.currency == 'vnd' %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
         <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
     {% else %}
@@ -160,7 +160,6 @@
         <a href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')"
            class="select-plan btn btn-success text-uppercase font-weight-bold"
            style="padding: 15px 30px;" data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
-
     {% endif %}
 </header>
 
@@ -237,8 +236,11 @@
                             </div>
                             <div class="cta">
                                 <a href="javascript:;" data-type="lifetime_membership"
-                                   {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()"
-                                   {% else %}onclick="selectPackage('life_time')" {% endif %}
+                                   {% if country == 'VN' and prices.currency == 'vnd' %}
+                                        onclick="payment.step1()"
+                                   {% else %}
+                                        onclick="selectPackage('life_time')"
+                                   {% endif %}
                                    class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                     {% trans 'Purchase lifetime pack' %}
                                 </a>
@@ -294,8 +296,11 @@
                         {% endif %}
                         <div class="cta">
                             <a href="javascript:;" data-type="one_year_credit"
-                               {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1(1)"
-                               {% else %}onclick="selectPackage('one_year')"{% endif %}
+                               {% if country == 'VN' and prices.currency == 'vnd' %}
+                                    onclick="payment.step1(1)"
+                               {% else %}
+                                    onclick="selectPackage('one_year')"
+                               {% endif %}
                                class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                 {% trans 'Purchase 1-year pack' %}
                             </a>
@@ -454,7 +459,7 @@
                     </h2>
                     {% if extra_info and extra_info.hide_download %}
                         <div class="text-center pt-5">
-                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+                            {% if country == 'VN' and prices.currency == 'vnd' %}
                                 <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
                                 class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                 style="padding: 15px 30px;"
@@ -680,15 +685,15 @@
     </script>
 {% endif %}
 
-{% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+{% if country == 'VN' and prices.currency == 'vnd' %}
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
+    <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
 {% else %}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+    {% include "promo_campaigns/section/stripe_section.html" %}
 {% endif %}
-
-{% include "promo_campaigns/section/stripe_section.html" %}
 
 <script>
     $('.btn-cta').click(function () {
