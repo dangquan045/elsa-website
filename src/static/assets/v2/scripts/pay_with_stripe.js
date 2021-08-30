@@ -124,6 +124,9 @@ var payWithCard = function (json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (jqXhr.responseJSON.error_code) {
+                $('#pay-conflict-error').show();
+            }
         }
     });
 };
@@ -154,12 +157,10 @@ var payWithCardSubscription = function (token, json) {
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
             unlockStripeSubmit();
-            // if (jqXhr.status == 409) {
-            //     // already subscription
-            //     showSubscriptionConflictErrorAlert();
-            // } else {
-                showPayErrorAlert(jqXhr.responseJSON.detail);
-            // }
+            showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (jqXhr.responseJSON.error_code) {
+                $('#pay-conflict-error').show();
+            }
         }
     });
 };
