@@ -91,13 +91,19 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
+
+            prices = self.get_prices(request)
+            if prices.get('currency') != 'vnd' and user_language == 'vi':
+                user_language = 'en'
+                set_lang(request, lang=user_language)
+
             context = {
                 "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
                 "paypal_ID": influencer.paypal_id,
                 "discount": discount,
                 'elsa_info': ELSA_INFO,
-                'prices': self.get_prices(request),
+                'prices': prices,
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
                 'extra_info': influencer.extra_info,

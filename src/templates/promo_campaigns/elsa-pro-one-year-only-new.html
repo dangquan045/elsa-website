@@ -19,7 +19,7 @@
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
     <title>ELSA {{ deal_name }} </title>
 
-    {%if country == 'VN'%}
+    {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
     <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
     {%else%}
@@ -202,8 +202,7 @@
                                 </div>
                                 <div class="cta">
                                     <a href="javascript:;" data-type="one_year_credit"
-                                        {%if country == 'VN'%}onclick="payment.step1(1)"
-                                        {%else%}onclick="selectPackage('one_year')" {%endif%}
+                                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1(1)"{% else %}onclick="selectPackage('one_year')"{% endif %}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% blocktrans   with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
                                     </a>
@@ -305,7 +304,7 @@
             </div>
         </div>
     </section>
-{% if country == 'VN' %}
+{% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
     <section class="elsa-section section-guide">
         <div class="container">
             <div class="row">
@@ -321,21 +320,6 @@
                         </h2>
 
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-                            {% if country != 'VN'%}
-                            {% blocktrans %}
-                            <p>
-                                After completing payment transaction, Elsa team would send you a confirmation email
-                                with<span class="font-weight-semibold">"activation code"</span>
-                                <span class="text-danger">
-                                    <span class="font-weight-semibold">within 24 hours (except weekend/
-                                        holiday)</span></span> to continue using ELSA application
-                            </p>
-                            <p>
-                                Please remember to check your <span class="font-weight-semibold">MAILBOX/ SPAM</span>
-                                regularly.
-                            </p>
-                            {% endblocktrans %}
-                            {%else%}
                             <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
                                 <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
                                     (Trừ cuối tuần/ngày lễ)</span>
@@ -345,11 +329,9 @@
                             <p>Hãy chú ý check
                                 <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
                                 thường xuyên nhé!</p>
-                            {%endif%}
-
                         </div>
-                        <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
-                            {%if country == 'VN'%}onclick="payment.step1(1)" {%endif%} data-toggle="modal"
+                        <a href="javascript:;"
+                            onclick="payment.step1(1)" data-toggle="modal"
                             class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                             data-wow-delay="0.5s">{% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
                         </a>
@@ -399,14 +381,13 @@
         </div>
     </section>
 
-    <!-- Modal Login-->
-    {% if country != 'VN' %}
-    {% include "vn/payment/section/login_api_form.html" %}
-    {% endif %}
+    {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+    {% else %}
+        <!-- Modal Login-->
+        {% include "vn/payment/section/login_api_form.html" %}
 
-    <!-- Modal -->
-    {% if country != 'VN' %}
-    {% include "vn/payment/section/upgrade_payment_form.html" %}
+        <!-- Modal -->
+        {% include "vn/payment/section/upgrade_payment_form.html" %}
     {% endif %}
 
     <input type="hidden" name="paypal_code" value="{{paypal_code}}">
@@ -429,7 +410,7 @@
                         </div>
                         <div class="content">
                             <p>121 Day Street, San Francisco, CA 94131</p>
-                            {%if country == 'VN'%}
+                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <p class="mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
                             {%endif%}
                         </div>
@@ -445,7 +426,7 @@
                                 <span class="font-weight-semibold">Email:</span>
                                 <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
                             </p>
-                            {%if country == 'VN'%}
+                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <p class="has-icon">
                                 <i class="elsa-icon icon-phone"></i>
                                 <span class="font-weight-semibold">Tư vấn chương trình học:</span>
@@ -536,16 +517,17 @@
     </script>
     {%endif%}
 
-    {%if country == 'VN'%}
-    <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
-    <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-    <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
-    {%endif%}
-    {%if country != 'VN'%}
-    <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
-    {%endif%}
+    {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+        <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
+        <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
+        <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
+        <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
+    {% else %}
+        <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
+        {% include "promo_campaigns/section/stripe_section.html" %}
+    {% endif %}
 
-    {% include "promo_campaigns/section/stripe_section.html" %}
+
     <script>
         $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();
