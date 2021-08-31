@@ -3,322 +3,338 @@
 <!DOCTYPE html>
 <html lang="en">
 
-	<head>
+<head>
 
-			<meta charset="UTF-8">
-			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
-			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
-			<meta name="author" content="ELSA Corporation">
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
 
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>{% trans 'ELSA - Your virtual pronunciation coach' %}</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% trans 'ELSA - Your virtual pronunciation coach' %}</title>
 
-		<!-- CSS -->
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-		<!-- <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}"> -->
-		<!-- <link rel="stylesheet" href="{% static "assets/css/animate.css" %}"> -->
-		<!-- <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}"> -->
-		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-		<!-- <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}"> -->
-		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300" type="text/css">
+    <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
-		<!-- Google Analytics -->
-		<script>
-			(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-						(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-					m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-			})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+    <!-- Google Analytics -->
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-			ga('create', 'UA-64202623-2', 'auto');
-			ga('send', 'pageview');
-		</script>
-		<!-- End Google Analytics -->
+        ga('create', 'UA-64202623-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <!-- End Google Analytics -->
 
-		<script>
-			/**
-			 * Function that tracks a click on an outbound link in Analytics
-			 * This function takes a valid URL string as an argument, and uses that URL string
-			 * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-			 * using 'navigator.sendBeacon' in browser that support it.
-			 */
-			var trackOutboundLink = function(url) {
-				ga('send', 'event', 'outbound', 'click', url, {
-					'transport': 'beacon',
-					'hitCallback': function(){document.location = url;}
-				});
-			}
-		</script>
-	{% if captcha %}
-		<script src="https://www.google.com/recaptcha/api.js"></script>
-	{% endif %}
-	<style>
-		#signup-btn {
-			margin: 15px 0 15px 0;
-		}
-	</style>
-	</head>
+    <script>
+        /**
+         * Function that tracks a click on an outbound link in Analytics
+         * This function takes a valid URL string as an argument, and uses that URL string
+         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+         * using 'navigator.sendBeacon' in browser that support it.
+         */
+        var trackOutboundLink = function (url) {
+            ga('send', 'event', 'outbound', 'click', url, {
+                'transport': 'beacon',
+                'hitCallback': function () {
+                    document.location = url;
+                }
+            });
+        }
+    </script>
+    {% if captcha %}
+        <script src="https://www.google.com/recaptcha/api.js"></script>
+    {% endif %}
+    <style>
+        #signup-btn {
+            margin: 15px 0 15px 0;
+        }
+    </style>
+</head>
 
-	<body>
-	  <!-- facebook oauth -->
-	  <script>
-		window.fbAsyncInit = function() {
-		  FB.init({
-			appId      : '817185751731429',
-			cookie     : true,  // enable cookies to allow the server to access
-								// the session
-			xfbml      : true,  // parse social plugins on this page
-			version    : 'v2.4' // use graph api version 2.5
-		  });
-		};
-		function checkLoginState(type){
-		  // prompt user to login via facebook
-		  FB.login(function(response) {
-			  if (response.authResponse) {
-				  processResponse(response, type);
-			  } else {
-				  console.log('User cancelled login or did not fully authorize.');
-			  }
-		  },
-		  {
-			  scope: 'email'
-		  }
-		);
-	  }
-		// Load the SDK asynchronously
-		(function(d, s, id) {
-		  var js, fjs = d.getElementsByTagName(s)[0];
-		  if (d.getElementById(id)) return;
-		  js = d.createElement(s); js.id = id;
-		  js.src = "//connect.facebook.net/en_US/sdk.js";
-		  fjs.parentNode.insertBefore(js, fjs);
-		}(document, 'script', 'facebook-jssdk'));
+<body>
+<!-- facebook oauth -->
+<script>
+    window.fbAsyncInit = function () {
+        FB.init({
+            appId: '817185751731429',
+            cookie: true,  // enable cookies to allow the server to access
+                           // the session
+            xfbml: true,  // parse social plugins on this page
+            version: 'v2.4' // use graph api version 2.5
+        });
+    };
 
-		// Add access token as hidden fields, submit forms to backend
-		function processResponse(response,type) {
+    function checkLoginState(type) {
+        // prompt user to login via facebook
+        FB.login(function (response) {
+                if (response.authResponse) {
+                    processResponse(response, type);
+                } else {
+                    console.log('User cancelled login or did not fully authorize.');
+                }
+            },
+            {
+                scope: 'email'
+            }
+        );
+    }
 
-		  document.getElementById('fb_login_token').value = response.authResponse.accessToken;
-		  document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+    // Load the SDK asynchronously
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "//connect.facebook.net/en_US/sdk.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
 
-		  FB.api('/me', function(response) {
-			if (type === "login") {
-			  document.getElementById("fb_login").submit();
-			}
-			else if(type === "signup") {
-			  document.getElementById("fb_signup").submit();
-			}
-		  });
-		}
-	  </script> <!-- end facebook oauth -->
+    // Add access token as hidden fields, submit forms to backend
+    function processResponse(response, type) {
 
-	{% include "pages/lang/app_menu.html" %}
-	<!-- Top content -->
-	<div class="top-content">
-		<div class="container">
-		  <div class="row">
-			<div class="col-sm-12 text wow fadeInUp">
-				<div class="screen">
+        document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+        document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
-				  <!-- login screen   -->
-				  <div id="login-screen">
-					<h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
+        FB.api('/me', function (response) {
+            if (type === "login") {
+                document.getElementById("fb_login").submit();
+            } else if (type === "signup") {
+                document.getElementById("fb_signup").submit();
+            }
+        });
+    }
+</script> <!-- end facebook oauth -->
 
-					<!-- facebook login -->
-					<form action="/app/login" method="post" id="fb_login">
-					  <input type="hidden" id="fb_voucher" name="voucher">
-					  <input type="hidden" class="server" name="server">
-					  <input type="hidden" id="fb_login_token" name="facebook_token">
-					  <input type="hidden" name="type" value="fb_login">
-					</form>
-					<button class="screen-btn facebook-btn" onclick="checkLoginState('login');">{% trans 'Login with facebook' %}</button><br>
-					<!-- facebook login -->
+{% include "pages/lang/app_menu.html" %}
+<!-- Top content -->
+<div class="top-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 text wow fadeInUp">
+                <div class="screen">
 
-					<img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img><br>
-					<p>{{error}}</p>
+                    <!-- login screen   -->
+                    <div id="login-screen">
+                        <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
 
-					<!-- email login -->
-					<div class="input-group" style="display: block; margin: auto;">
-					  <form action="/app/login" method="post" id="login-form">
-						<input type="hidden" name="voucher" id="voucher">
-						<input type="hidden" class="server" name="server">
-						<input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
-						<input type="password" placeholder="Password" name="password" required="required"><br>
-						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot your password?' %}</a><br>
-						{% if captcha %}
-						<div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
-						{% endif %}
-						<button class="screen-btn" id="login-btn">{% trans 'Log In' %}</button>
-					  </form>
-					</div>
-					<!-- email login -->
+                        <!-- facebook login -->
+                        <form action="/app/login" method="post" id="fb_login">
+                            <input type="hidden" id="fb_voucher" name="voucher">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" id="fb_login_token" name="facebook_token">
+                            <input type="hidden" name="type" value="fb_login">
+                        </form>
+                        <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">{% trans 'Login with facebook' %}</button>
+                        <br>
+                        <!-- facebook login -->
 
-					<a href="javascript:showSignUp();" style="font-weight: bold;">{% trans 'Sign Up' %}</a>
-				  </div> <!-- end login screen !-->
+                        <img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"/><br>
+                        <p>{{ error }}</p>
 
-				  <!-- signup screen -->
-				  <div id="sign-up-screen" style="display:none">
-					<img alt src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
-					<p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
+                        <!-- email login -->
+                        <div class="input-group" style="display: block; margin: auto;">
+                            <form action="/app/login" method="post" id="login-form">
+                                <input type="hidden" name="voucher" id="voucher">
+                                <input type="hidden" class="server" name="server">
+                                <input type="email" placeholder="{% trans 'Email' %}" name="email" autofocus autocomplete="off" required="required"><br>
+                                <input type="password" placeholder="{% trans 'Password' %}" name="password" required="required"><br>
+                                <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot your password?' %}</a><br>
+                                {% if captcha %}
+                                    <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                                {% endif %}
+                                <button class="screen-btn" id="login-btn">{% trans 'Log In' %}</button>
+                            </form>
+                        </div>
+                        <!-- email login -->
 
-					<!-- facebook signup -->
-					<form action="/app/signup" method="post" id="fb_signup">
-					  <input type="hidden" id="fb_signup_token" name="facebook_token">
-					  <input type="hidden" name="type" value="fb_signup">
-					  <input type="hidden" class="server" name="server">
-					  <input type="hidden" name="finish_onboard" value="false">
-					</form>
-					<button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">{% trans 'Sign up with facebook' %}</button><br>
-					<!-- facebook signup -->
+                        <a href="javascript:showSignUp();" style="font-weight: bold;">{% trans 'Sign Up' %}</a>
+                    </div> <!-- end login screen !-->
 
-					<img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img>
-					<!-- email signup -->
-					<div class="input-group" style="display: block; margin: auto;">
-					  <p id="pw-error"></p>
-					  <form id="signup-form" method="POST" >
-						<input type="hidden" name="finish_onboard" value="false">
-						<input type="hidden" class="server" name="server">
-						<input type="text" placeholder="{% trans 'Your name' %}" name="username" autofocus><br>
-						<input type="email" placeholder="{% trans 'Your email' %}" name="email" id="signup_email" required="required"><br>
-						<input type="email" placeholder="{% trans 'Confirm your email' %}" id="signup_conf_email" name="confirm_email" required="required"><br>
-						<input type="password" placeholder="{% trans 'Your password' %}" required="required" class="password" name="password" minlength="6"><br>
-						<button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">{% trans 'Sign Up' %}</button>
-					  </form>
-					  <a href="javascript:showLogIn();" style="font-weight: bold;">{% trans 'Log In' %}</a>
-					  <p style="width: 60%; margin:auto; font-size: 80%;">{% blocktrans %}By signing up, you agree to our <a href="/terms">terms of service.</a>{% endblocktrans %}</p>
-					</div>
-					<!-- email signup -->
+                    <!-- signup screen -->
+                    <div id="sign-up-screen" style="display:none">
+                        <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
+                        <p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
-				  </div><!-- end signup screen -->
+                        <!-- facebook signup -->
+                        <form action="/app/signup" method="post" id="fb_signup">
+                            <input type="hidden" id="fb_signup_token" name="facebook_token">
+                            <input type="hidden" name="type" value="fb_signup">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" name="finish_onboard" value="false">
+                        </form>
+                        <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">{% trans 'Sign up with facebook' %}</button>
+                        <br>
+                        <!-- facebook signup -->
 
-			</div>
-			</div>
+                        <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"/>
+                        <!-- email signup -->
+                        <div class="input-group" style="display: block; margin: auto;">
+                            <p id="pw-error"></p>
+                            <form id="signup-form" method="POST">
+                                <input type="hidden" name="finish_onboard" value="false">
+                                <input type="hidden" class="server" name="server">
+                                <input type="text" placeholder="{% trans 'Your name' %}" name="username" autofocus required="required"><br>
+                                <input type="email" placeholder="{% trans 'Your email' %}" name="email" id="signup_email" required="required"><br>
+                                <input type="email" placeholder="{% trans 'Confirm your email' %}" id="signup_conf_email" name="confirm_email" required="required"><br>
+                                <input type="password" placeholder="{% trans 'Your password' %}" required="required" class="password" name="password" minlength="6"><br>
+                                <button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">{% trans 'Sign Up' %}</button>
+                            </form>
+                            <a href="javascript:showLogIn();" style="font-weight: bold;">{% trans 'Log In' %}</a>
+                            <p style="/*width: 60%; */margin:auto; font-size: 80%;">{% blocktrans %}By signing up, you agree to our <a href="/terms">terms of service.</a>{% endblocktrans %}</p>
+                        </div>
+                        <!-- email signup -->
 
-		  </div>
-		</div>
+                    </div><!-- end signup screen -->
 
-	  <!-- Modal -->
-	  <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-		<div class="modal-dialog" role="document" style="transform: translateY(50%);">
-		  <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
-			<div class="modal-header">
-			  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-			  <h3 style="color: white;">{% trans 'Forgot your password?' %}</h3>
-			</div>
-			<div class="modal-body">
-			  <div class="input-group" style="display: block; margin: auto;">
-				<form action="/passwordReset" method="post" id="password-form">
-				  <input type="hidden" name="pw-server" id="pw-server">
-				  <input type="email" placeholder="{% trans 'Email' %}" required name="email" autofocus style="width: 100%;"><br>
-			  </div>
-			</div>
-			<div class="modal-footer">
-			  <button id="password-btn" type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">{% trans 'Send' %}</button>
-			</div>
-		  </form>
-		  </div>
-		</div>
-	  </div> <!-- end modal -->
+                </div>
+            </div>
 
-	</div><!-- end of top content -->
+        </div>
+    </div>
 
-		<!-- Javascript -->
-		<script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
-		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-		<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
-		<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-		<!-- <script src={% static "assets/js/wow.min.js" %}></script> -->
-		<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-		<!-- <script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script> -->
-		<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script> -->
-		<script src={% static "assets/js/signup.js" %}></script>
-		<!-- <script src={% static "assets/js/scripts.js" %}></script> -->
-		<script type="text/javascript">
-		$('#password-form').bind('submit', function (e) {
-			var button = $('#password-btn');
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="transform: translateY(50%);">
+            <form action="/passwordReset" method="post" id="password-form">
+                <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h3 style="color: white;">{% trans 'Forgot your password?' %}</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="input-group" style="display: block; margin: auto;">
+                            <input type="hidden" name="pw-server" id="pw-server">
+                            <input type="email" placeholder="{% trans 'Email' %}" required name="email" autofocus style="width: 100%;"><br>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="password-btn" type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">{% trans 'Send' %}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div> <!-- end modal -->
 
-			// Disable the submit button while evaluating if the form should be submitted
-			button.prop('disabled', true);
-			button.button('loading');
-			var valid = true;    
+</div><!-- end of top content -->
 
-			// TODO: Do stuff (validations, etc) here and set
-			// "valid" to false if the validation fails
+<!-- Javascript -->
+<script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
+<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+<script src={% static "assets/js/signup.js" %}></script>
+{% comment %}
+    <script src=
+            {% static "/js/jquery.backstretch.min.js"></script> <script src={% static "assets/js/wow.min.js" %}></script>
+    <script src=
+            {% static "/js/retina-1.1.0.min.js"></script> <script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+    <script src={% static "assets/js/scripts.js" %}></script>
+{% endcomment %}
 
-			if (!valid) { 
-				// Prevent form from submitting if validation failed
-				e.preventDefault();
+<script type="text/javascript">
+    $('#password-form').bind('submit', function (e) {
+        var button = $('#password-btn');
 
-				// Reactivate the button if the form was not submitted
-				button.prop('disabled', false);
-				button.button('reset');
-			}
-		});
-		$('#login-form').bind('submit', function (e) {
-			var button = $('#login-btn');
+        // Disable the submit button while evaluating if the form should be submitted
+        button.prop('disabled', true);
+        button.button('loading');
+        var valid = true;
 
-			// Disable the submit button while evaluating if the form should be submitted
-			button.prop('disabled', true);
-			button.button('loading');
-			var valid = true;    
+        // TODO: Do stuff (validations, etc) here and set
+        // "valid" to false if the validation fails
 
-			// TODO: Do stuff (validations, etc) here and set
-			// "valid" to false if the validation fails
+        if (!valid) {
+            // Prevent form from submitting if validation failed
+            e.preventDefault();
 
-			if (!valid) { 
-				// Prevent form from submitting if validation failed
-				e.preventDefault();
+            // Reactivate the button if the form was not submitted
+            button.prop('disabled', false);
+            button.button('reset');
+        }
+    });
 
-				// Reactivate the button if the form was not submitted
-				button.prop('disabled', false);
-				button.button('reset');
-			}
-		});
-		function registerForm(myself, event) {
-			// 2020/09/04 hung: need to disable the button (and show loading) or user can click twice then bug: WEB-765
-			$(myself).button('loading');
-			event.preventDefault();
-			const email = document.getElementById('signup_email').value;
-			const conf_email = document.getElementById('signup_conf_email').value;
-			if (email != conf_email) {
-				alert('Email của bạn không khớp! Vui lòng nhập lại.')
-				$(myself).button('reset');
-				return;
-			}
-			const form = document.getElementById('signup-form');
-			form.action = '/app/signup';
-			form.submit();
-		}
-		function checkUrl() {
+    $('#login-form').bind('submit', function (e) {
+        var button = $('#login-btn');
 
-		  var url = window.location.href;
-		  // var field = "voucher";
-		  if(url.indexOf('?') != -1) {
-			if(window.location.search.split("=")[0] == "?voucher")
-			{
-			  sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
-			  document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
-			  document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
-			}
-			else if(window.location.search.split("=")[0] == "?server")
-			{
-			  sessionStorage.setItem("server", window.location.search.split("=")[1]);
-			  document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
-			  document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
-			  document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
-			  document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
-			  document.getElementById("pw-server").value = sessionStorage.getItem("server");
-			}
-		  }
-		  else {
-			sessionStorage.clear();
-		  }
-		}
-		window.onload = checkUrl;
-		</script>
+        // Disable the submit button while evaluating if the form should be submitted
+        button.prop('disabled', true);
+        button.button('loading');
+        var valid = true;
 
-	</body>
+        // TODO: Do stuff (validations, etc) here and set
+        // "valid" to false if the validation fails
+
+        if (!valid) {
+            // Prevent form from submitting if validation failed
+            e.preventDefault();
+
+            // Reactivate the button if the form was not submitted
+            button.prop('disabled', false);
+            button.button('reset');
+        }
+    });
+
+    function registerForm(myself, event) {
+        var $myForm = $('#signup-form');
+        if (!$myForm[0].checkValidity()) return;
+
+        const email = document.getElementById('signup_email').value;
+        const conf_email = document.getElementById('signup_conf_email').value;
+        if (email === '' || conf_email === '') return;
+        if (email !== conf_email) {
+            alert("{% blocktrans %}Email didn't match. Please try again.{% endblocktrans %}");
+            return;
+        }
+        // 2020/09/04 hung: need to disable the button (and show loading) or user can click twice then bug: WEB-765
+        $(myself).button('loading');
+        event.preventDefault();
+        const form = document.getElementById('signup-form');
+        form.action = '/app/signup';
+        form.submit();
+    }
+
+    function checkUrl() {
+        var url = window.location.href;
+        // var field = "voucher";
+        if (url.indexOf('?') != -1) {
+            if (window.location.search.split("=")[0] == "?voucher") {
+                sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
+                document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
+                document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
+            } else if (window.location.search.split("=")[0] == "?server") {
+                sessionStorage.setItem("server", window.location.search.split("=")[1]);
+                document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
+                document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
+                document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
+                document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
+                document.getElementById("pw-server").value = sessionStorage.getItem("server");
+            }
+        } else {
+            sessionStorage.clear();
+        }
+    }
+
+    window.onload = checkUrl;
+</script>
+
+</body>
 
 </html>

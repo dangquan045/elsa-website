@@ -445,69 +445,6 @@
     </div>
 </section>
 
-<!--
-<section class="elsa-section section-guide">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
-                <div class="thumbnail w-100 wow fadeInLeft">
-                    <img src="{% static "assets/v2/images/guide.svg" %}" alt="Activate Elsa code" class="img-fluid">
-                </div>
-            </div>
-            <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
-                <div class="info w-100">
-                    <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-                        {% trans "Activate Elsa code" %}
-                    </h2>
-
-                    <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-                        {% if country != 'VN' or LANGUAGE_CODE != 'vi' %}
-                            {% blocktrans %}
-                                <p>
-                                    After completing payment transaction, Elsa team would send you a confirmation email
-                                    with<span class="font-weight-semibold">"activation code"</span>
-                                    <span class="text-danger">
-                                    <span class="font-weight-semibold">within 24 hours (except weekend/
-                                        holiday)</span></span> to continue using ELSA application
-                                </p>
-                                <p>
-                                    Please remember to check your <span
-                                        class="font-weight-semibold">MAILBOX/ SPAM</span>
-                                    regularly.
-                                </p>
-                            {% endblocktrans %}
-                        {% else %}
-                            <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
-                                <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
-                                    (Trừ cuối tuần/ngày lễ)</span>
-                                với một
-                                <span class="font-weight-semibold">“Mã kích hoạt”</span>
-                                để bạn có thể dùng tiếp app ELSA.</p>
-                            <p>Hãy chú ý check
-                                <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
-                                thường xuyên nhé!</p>
-                        {% endif %}
-
-                    </div>
-                    {% if country == 'VN' %}
-                        <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
-                        class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                        style="padding: 15px 30px;"
-                        data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
-                    {% else %}
-                        <button href="javascript:;" data-toggle="modal"
-                        onclick="selectPackage('life_time')"
-                        class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                        style="padding: 15px 30px;"
-                        data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
-                     {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
--->
-
 <section class="elsa-section section-mobile-app">
     <div class="container">
         <div class="row">
@@ -517,8 +454,7 @@
                         {% if extra_info and extra_info.download_text %}
                             {{ extra_info.download_text|safe }}
                         {% else %}
-                            {% blocktrans %}Practice your pronunciation more easily,<br/>100% accurately with Elsa Speak
-                            {% endblocktrans %}
+                            {% blocktrans %}Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak{% endblocktrans %}
                         {% endif %}
                     </h2>
                     {% if extra_info and extra_info.hide_download %}

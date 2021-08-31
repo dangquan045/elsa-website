@@ -1,16 +1,14 @@
-from django.conf import settings
+from django.http import (HttpResponse)
 from django.shortcuts import (redirect, render)
-from django.views import View, defaults
-from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
+from django.utils.translation import ugettext_lazy
+from django.views import View
 from ratelimit.decorators import ratelimit
+
 from elsawebsite.utils.notification import backend_notification
+from .utils import *
 from .utils.throttling import real_ip
 
-from .utils import *
-from django.utils.translation import ugettext_lazy
-
 logger = logging.getLogger(__name__)
-
 
 sorry_message = ugettext_lazy('Service is not available! We are sorry for this inconvenient. Please try again later.')
 not_found_message = ugettext_lazy('Sorry, we can not find your account, please try again later!')
@@ -41,9 +39,11 @@ def handle_redeem(voucher, user_ip, session_token):
 
 
 def redeem(request, voucher, user_ip, session_token, country=''):
-    logger.info(f'Redem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
-    template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
-    template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+    logger.info(f'Redeem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
+    # template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
+    template_redeem = 'pages/redeem.html'
+    # template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+    template_login = 'pages/login.html'
     server = request.POST.get('server')
     if not session_token:
         return render(request, template_login,
@@ -59,11 +59,13 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     else:
         TOKEN = settings.PRODUCTION_TOKEN
         VOUCHER_BASE_URL = settings.VOUCHER_URL
+
     headers = {"x-access-token": TOKEN,
                "x-session-token": session_token,
                "X-Forwarded-For": user_ip,
                "cf-connecting-ip": user_ip}
     VOUCHER_URL = VOUCHER_BASE_URL + voucher.strip()
+
     try:
         response = requests.post(VOUCHER_URL, headers=headers)
     except:
@@ -94,20 +96,23 @@ def redeem(request, voucher, user_ip, session_token, country=''):
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
         if 'Not able to redeem multiple FREE vouchers' in error:
-            error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
-                else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
+            # error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
+            #     else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
+            error = ugettext_lazy('Sorry, you already redeem a free voucher recently, you can not redeem more')
         elif 'depleted' in error:
-            error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
-                else f"Invalid Code or expired {voucher}"
+            # error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN' \
+            #     else f"Invalid Code or expired {voucher}"
+            error = ugettext_lazy('Invalid Code or expired %(voucher)s') % {'voucher': voucher}
         elif 'already' in error:
-            if country == 'VN':
-                error = f"Mã kích hoạt {voucher} đã được sử dụng. Nếu bạn cần hỗ trợ," \
-                        f" xin vui lòng liên hệ với support@elsanow.io"
-            else:
-                error = f"Voucher {voucher} has been redeemed. If you need support, please contact support@elsanow.io"
+            # if country == 'VN':
+            #     error = f"Mã kích hoạt {voucher} đã được sử dụng. Nếu bạn cần hỗ trợ," \
+            #             f" xin vui lòng liên hệ với support@elsanow.io"
+            # else:
+            error = ugettext_lazy('Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io') % {'voucher': voucher}
         elif 'do not exist' in error:
-            if country == 'VN':
-                error = f"Mã kích hoạt {voucher} không tồn tại."
+            # if country == 'VN':
+            #     error = f"Mã kích hoạt {voucher} không tồn tại."
+            error = ugettext_lazy('Voucher %(voucher)s does not exist') % {'voucher': voucher}
         session_context['error'] = error
         return render(request, template_redeem, session_context)
     elif 500 <= response.status_code < 600:  # 5xx
@@ -115,10 +120,10 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
     else:  # or response.status_code == 404
-        if country == 'VN':
-            session_context['error'] = 'Mã kích hoạt không chính xác'
-        else:
-            session_context['error'] = 'Invalid Code'
+        # if country == 'VN':
+        #     session_context['error'] = 'Mã kích hoạt không chính xác'
+        # else:
+        session_context['error'] = ugettext_lazy('Invalid Code')
         return render(request, template_redeem, session_context)
 
 
@@ -148,6 +153,7 @@ class LoginView(View):
     @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
         set_lang(request, self.lang)
+        print(f'[lang] {self.lang} {request.LANGUAGE_CODE}')
         self.country = get_ip(request)
         template_login, _ = self.get_template()
         return render(request, template_login, {**self.captcha_context})
@@ -189,6 +195,7 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
+
         headers = {
             "x-access-token": TOKEN,
             "X-Forwarded-For": user_ip,
@@ -215,7 +222,7 @@ class LoginView(View):
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']
-                print(session_token)
+                print(f'[session_token] {session_token}')
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
@@ -231,12 +238,8 @@ class LoginView(View):
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
             return self.error_case(request, sorry_message)
-
         else:  # or response.status_code == 404
-            if country == 'VN':
-                error = 'Không đúng email hoặc mật khẩu đăng nhập'
-            else:
-                error = 'Invalid email/password'
+            error = ugettext_lazy('Invalid email/password')
             return self.error_case(request, error)
 
 
@@ -316,23 +319,26 @@ class SignUp(LoginView):
                 if session_token.strip() == '':
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')
-                session_context = {"server": server, "session_token": session_token}
-                if country == 'VN':
-                    session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
-                else:
-                    session_context['welcome_message'] = 'Welcome to Elsa!'
+                session_context = {"server": server,
+                                   "session_token": session_token,
+                                   'welcome_message': ugettext_lazy('Welcome to Elsa!')}
+                # if country == 'VN':
+                #     session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
+                # else:
                 return render(request, template_redeem, session_context)
             except:
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
         elif response.status_code == 409:
-            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
+            _error = ugettext_lazy('Email already exists. Please sign in.')
+            # 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập'
             return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
             return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
-            _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            _error = ugettext_lazy('Please try again without special characters in your password.')
+            # 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
             return self.error_case(request, _error)
 
 
@@ -371,9 +377,9 @@ def resetPassword(request):
             backend_notification(PASSWORD_RESET_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
-                      {"error": sorry_message})
+                          {"error": sorry_message})
         else:  # or response.status_code == 404
-            error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
+            error = ugettext_lazy('Invalid Email Address')
             return render(request, template_login, {"error": error})
 
 
@@ -397,8 +403,8 @@ class ResetPassView(View):
 
         TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN,
-                                        "X-Forwarded-For": user_ip,
-                                        "cf-connecting-ip": user_ip}
+                   "X-Forwarded-For": user_ip,
+                   "cf-connecting-ip": user_ip}
         data = {
             "hash": hash,
             "password": password
