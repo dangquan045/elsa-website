@@ -125,7 +125,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
 class LoginView(View):
     lang = ''
     country = ''
-    captcha = False
+    captcha = True
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
         'captcha': captcha
@@ -453,7 +453,9 @@ class Dashboard(View):
             result = json.loads(captcha_response.text)['success']
         else:
             result = True
-
+        if not result:
+            login_context['error'] = ugettext_lazy('Only humans allowed!')
+            return render(request, 'pages/user-dash.html', login_context)
         # change urls and tokens if there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
             LOGIN_URL = settings.STAGING_LOGIN_URL
