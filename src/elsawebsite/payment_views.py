@@ -1989,9 +1989,8 @@ class StripeNotify(BasePaymentView):
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                                          price_reducing_code=price_reducing_code,
                                                          method=self._method, lead_source=lead_source)
-                    voucher_list = [str(membership)]
-                    formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
 
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)

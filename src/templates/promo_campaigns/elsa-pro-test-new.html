@@ -564,8 +564,7 @@
                         {% if extra_info and extra_info.download_text %}
                             {{ extra_info.download_text|safe }}
                         {% else %}
-                            {% blocktrans %}Practice your pronunciation more easily,<br/>100% accurately with Elsa Speak
-                            {% endblocktrans %}
+                            {% blocktrans %}Practice your pronunciation more easily,<br/>100% accurately with Elsa Speak{% endblocktrans %}
                         {% endif %}
                     </h2>
                     {% if extra_info and extra_info.hide_download %}
@@ -577,7 +576,7 @@
                                    data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
                             {% else %}
                                 <button href="javascript:;"
-                                        nclick="selectPackage('life_time')"
+                                        onclick="selectPackage('life_time')"
                                         class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                         style="padding: 15px 30px;"
                                         data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
