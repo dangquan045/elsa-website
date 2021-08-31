@@ -23,6 +23,20 @@ s3 = boto3.client(
 )
 
 
+def is_captcha():
+    return mem_cache.get("is_captcha") == 'on'
+
+
+IS_CAPTCHA = {
+    'captcha': is_captcha()
+}
+
+
+def set_captcha(status):
+    mem_cache.set('is_captcha', status)
+    IS_CAPTCHA['captcha'] = status == 'on'
+
+
 def currency_ratio():
     try:
         return {
