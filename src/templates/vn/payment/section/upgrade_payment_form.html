@@ -37,8 +37,8 @@
         align-items: center;
     }
 
-    .card-element > div{
-        width:100%;
+    .card-element > div {
+        width: 100%;
         height: 100%;
         display: flex;
         align-items: center;
@@ -348,19 +348,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="hint">
-                            <span class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
-                        </div>
-                        <div class="hint">
-                            <span class="text-danger">*</span>
-                            {% trans "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."%}
-                        </div>
-                        <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                            <input type="hidden" name="cmd" value="_s-xclick">
-                            <input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-                            <input type="hidden" name="os0" value="lifetime_membership">
-                            <input type="hidden" name="currency_code" value="USD">
-                        </form> -->
                     <div style="display: none;">
                         {% include "vn/payment/section/paypal_new_form.html" %}
                     </div>
@@ -377,99 +364,59 @@
                                 <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                 <input id="email" name="email" class="form-control" value="" required/>
                             </div>
-
                             <div class="form-group stripe-form-group  name hide">
                                 <label for="name">{% trans 'Name (as appears on your card)' %}</label>
                                 <input id="name" name="name" class="form-control" value="" required/>
                             </div>
                             <div class="stripe-form-group cardbox hide">
-                               <label>{% trans 'Card details' %}</label>
-                               <div id="card-element" class="card-element">
-                            </div>
-                            {% comment %} <-- <div class="form-group cardbox hide">
                                 <label>{% trans 'Card details' %}</label>
-                                <div id="card-element" class="card-element">
-                            </div> {% endcomment %}
-                            <!--Stripe.js injects the Card Element--></div>
-<!--
-                            <div class="form-group cardbox hide">
-                                <label for="card-element">{% trans 'Card details' %}</label>
-                                <div id="card-element" class="card-element">
-                                    <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
-                                        <i class="fa fa-credit-card"></i>
-                                    </div>
-                                    <div class="col-md-5 col-lg-5 col-sm-5 col-xs-7 p-00">
-                                        <input type="text" id="card_number" name="card_number"
-                                               class="form-control card-number p-00"
-                                               placeholder="{% trans 'CARD NUMBER' %}" required/>
-                                    </div>
-                                    <div id="card-expired" class="col-md-3 col-lg-3 col-sm-3 col-xs-2 p-00">
-                                        <input type="text" id="month" pattern="[0-9]+"
-                                               title="{% trans 'please enter number only' %}" maxlength="2" name="month"
-                                               class="form-control card-month p-00" placeholder="{% trans 'MM' %}"
-                                               required/>
-                                        <span class="mx-auto">/</span>
-                                        <input type="text" maxlength="2" pattern="[0-9]+"
-                                               title="{% trans 'please enter number only' %}" id="year" name="year"
-                                               class="form-control card-year p-00" placeholder="{% trans 'YY' %}"
-                                               required/>
-                                    </div>
-                                    <div id="card-cvc" class="col-md-3 col-lg-3 col-sm-3 col-xs-2">
-                                        <input type="text" pattern="[0-9]+" maxlength="4"
-                                               title="{% trans 'please enter number only' %}" id="cvc" name="cvc"
-                                               class="form-control card-cvc p-00" placeholder="{% trans 'CVC' %}"/>
-                                        <img src="{% static "assets/v2/images/alert-circle.svg" %}?v=0.0.13" width="20"
-                                             class="hide" id="exclamation-circle"
-                                             style="display: inline-block;float: right;">
-                                    </div>
-                                </div>
+                                <div id="card-element" class="card-element"><!--Stripe.js injects the Card Element--></div>
                             </div>
--->
                             <!-- We'll put the error messages in this element -->
                             <p id="card-error" role="alert"></p>
                             <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                            <div id="pay-conflict-error" style="display:none;">
-                            <div class="alert alert-danger" role="alert" >Oops! There is already one subscription linked to this account. Please create a new account with a different email address to subscribe again.</div>
-                            <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and create a new account</a>
+                            <div id="pay-conflict-error" style="display: none;">
+                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and use another account.</a>
                             </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
                                 <span id="button-text">{% trans 'Confirm' %}</span>
                             </button>
-                            <p id="two_years_text" class="recurring-alert"
-                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                            <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                                A recurring charge of
                                 {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
-                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at
+                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
+                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="one_year_text" class="recurring-alert"
-                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                            <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                                A recurring charge of
                                 {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
-                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at
+                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
+                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="six_months_text" class="recurring-alert"
-                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                            <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                                A recurring charge of
                                 {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
-                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at
+                                any time before the next billing date. By clicking 'Subscribe’, you agree to our <a
+                                    href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="three_months_text" class="recurring-alert"
-                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                            <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                                A recurring charge of
                                 {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at
+                                any
                                 time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                    href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="one_month_text" class="recurring-alert"
-                               style="margin-top: 0.5rem;display:none;text-align: justify;">A recurring charge of
+                            <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                                A recurring charge of
                                 {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at any
-                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                        href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at
+                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
+                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
                         </form>
                     </div>
