@@ -41,3 +41,13 @@ Feel free to create new CSS, JS, and Template files as needed.
     Put your code inside try except to avoid flow break
     
     Do enough test
+    
+ 
+ ### How to test on local
+    
+    go to src/elsawebsite/management/command
+    
+    use example files, write your own test file, import correct Command on testing.py file
+    
+    run: `python manage.py testing`
+    
