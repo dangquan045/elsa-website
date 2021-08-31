@@ -71,7 +71,8 @@ class GrowthLandingPage(BaseLandingView):
             # print(f'[country] {country} [user_language] {user_language}')
             template = config.info.get('template') or self.template
             packages = config.info.get('pricing_boxes_setting')
-            self.prefix = config.info.get('price_discount_code', {}).get(country)
+            ROTW = config.info.get('price_discount_code', {}).get('ROTW')  # rest of the world
+            self.prefix = config.info.get('price_discount_code', {}).get(country, ROTW)
             if not self.prefix:
                 self.prefix = config.info.get('default_discount_code')
             if not self.prefix:
