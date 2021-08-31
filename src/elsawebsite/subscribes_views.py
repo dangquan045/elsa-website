@@ -136,17 +136,17 @@ class ProcessView(BaseLandingView):
             session_token = json.loads(response.text)['session']
             if session_token.strip() == '':
                 logger.warning('Login return empty session')
-                return redirect('process')
+                return redirect('subscribes-process')
             session_context = {"server": server, "session_token": session_token}
             return self.after_login(request, template=template_redeem, context=session_context)
         except:
             logger.exception('Login return empty session')
-            return redirect('process')
+            return redirect('subscribes-process')
 
 
 class SignUpView(ProcessView):
     def get(self, request):
-        return redirect('process')
+        return redirect('subscribes-process')
 
     def handle_signup(self, request):
         username = request.POST.get('username')
@@ -204,12 +204,12 @@ class SignUpView(ProcessView):
         if response['status'] == 'error':
             return self.error_case(request, response['message'])
         else:
-            return redirect('process')
+            return redirect('subscribes-process')
 
 
 def package(request):
     if request.method == 'GET':
-        return redirect('process')
+        return redirect('subscribes-process')
 
     if request.method == 'POST':
         data = request.POST.dict()
@@ -229,7 +229,7 @@ def package(request):
 
 def resetPassword(request):
     if request.method == 'GET':
-        return redirect('process')
+        return redirect('subscribes-process')
 
     if request.method == 'POST':
         set_lang(request)
