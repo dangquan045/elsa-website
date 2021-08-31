@@ -58,7 +58,7 @@
         }
     </script>
     {% if captcha %}
-        <script src="https://www.google.com/recaptcha/api.js"></script>
+        <script src="https://www.google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit" async defer></script>
     {% endif %}
     <style>
         #signup-btn {
@@ -156,8 +156,9 @@
                                 <input type="password" placeholder="{% trans 'Password' %}" name="password" required="required"><br>
                                 <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot your password?' %}</a><br>
                                 {% if captcha %}
-                                    <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
-                                {% endif %}
+								<div id="RecaptchaField1" class="g-recaptcha"></div>
+								<!-- <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div> -->
+								{% endif %}
                                 <button class="screen-btn" id="login-btn">{% trans 'Log In' %}</button>
                             </form>
                         </div>
@@ -193,7 +194,11 @@
                                 <input type="email" placeholder="{% trans 'Your email' %}" name="email" id="signup_email" required="required"><br>
                                 <input type="email" placeholder="{% trans 'Confirm your email' %}" id="signup_conf_email" name="confirm_email" required="required"><br>
                                 <input type="password" placeholder="{% trans 'Your password' %}" required="required" class="password" name="password" minlength="6"><br>
-                                <button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">{% trans 'Sign Up' %}</button>
+                                {% if captcha %}
+								<div id="RecaptchaField2" class="g-recaptcha"></div>
+								<!-- <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div> -->
+								{% endif %}
+								<button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">{% trans 'Sign Up' %}</button>
                             </form>
                             <a href="javascript:showLogIn();" style="font-weight: bold;">{% trans 'Log In' %}</a>
                             <p style="/*width: 60%; */margin:auto; font-size: 80%;">{% blocktrans %}By signing up, you agree to our <a href="/terms">terms of service.</a>{% endblocktrans %}</p>
@@ -248,7 +253,14 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
     <script src={% static "assets/js/scripts.js" %}></script>
 {% endcomment %}
-
+{% if captcha %}
+<script type="text/javascript">
+	var CaptchaCallback = function() {
+		grecaptcha.render('RecaptchaField1', {'sitekey' : '6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0'});
+		grecaptcha.render('RecaptchaField2', {'sitekey' : '6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0'});
+	};
+</script>
+{% endif %}
 <script type="text/javascript">
     $('#password-form').bind('submit', function (e) {
         var button = $('#password-btn');
@@ -281,7 +293,13 @@
 
         // TODO: Do stuff (validations, etc) here and set
         // "valid" to false if the validation fails
-
+		{% if captcha %}
+			v = grecaptcha.getResponse(0)
+			if (!v) {
+				alert("{{captcha_invalid|default:'Invalid captcha'}}")
+				valid = false;
+			}
+		{% endif %}
         if (!valid) {
             // Prevent form from submitting if validation failed
             e.preventDefault();
@@ -308,6 +326,13 @@
         event.preventDefault();
         const form = document.getElementById('signup-form');
         form.action = '/app/signup';
+        {% if captcha %}
+			v = grecaptcha.getResponse(1)
+			if (!v) {
+				alert("{{captcha_invalid|default:'Invalid captcha'}}")
+				return;
+			}
+		{% endif %}
         form.submit();
     }
 
