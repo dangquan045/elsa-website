@@ -19,7 +19,7 @@
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
     <title>ELSA {{ deal_name }} </title>
 
-    {% if country == 'VN' and prices.currency == 'vnd' %}
+    {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
         <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
     {% else %}
@@ -236,11 +236,7 @@
                             </div>
                             <div class="cta">
                                 <a href="javascript:;" data-type="lifetime_membership"
-                                   {% if country == 'VN' and prices.currency == 'vnd' %}
-                                        onclick="payment.step1()"
-                                   {% else %}
-                                        onclick="selectPackage('life_time')"
-                                   {% endif %}
+                                   {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackage('life_time')" {% endif %}
                                    class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                     {% trans 'Purchase lifetime pack' %}
                                 </a>
@@ -296,7 +292,7 @@
                         {% endif %}
                         <div class="cta">
                             <a href="javascript:;" data-type="one_year_credit"
-                               {% if country == 'VN' and prices.currency == 'vnd' %}
+                               {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                                     onclick="payment.step1(1)"
                                {% else %}
                                     onclick="selectPackage('one_year')"
@@ -459,7 +455,7 @@
                     </h2>
                     {% if extra_info and extra_info.hide_download %}
                         <div class="text-center pt-5">
-                            {% if country == 'VN' and prices.currency == 'vnd' %}
+                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                                 <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
                                 class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                 style="padding: 15px 30px;"
@@ -505,17 +501,14 @@
     </div>
 </section>
 
+{% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
+{% else %}
+    <!-- Modal Login-->
+    {% include "vn/payment/section/login_api_form.html" %}
 
-<!-- Modal Login-->
-{% if country != 'VN' %}
-  {% include "vn/payment/section/login_api_form.html" %}
+    <!-- Modal -->
+    {% include "vn/payment/section/upgrade_payment_form.html" %}
 {% endif %}
-
-<!-- Modal -->
-{% if country != 'VN' %}
-  {% include "vn/payment/section/upgrade_payment_form.html" %}
-{% endif %}
-
 
 <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
 <input type="hidden" name="discount_code" value="{{ discount_code }}">
@@ -685,7 +678,7 @@
     </script>
 {% endif %}
 
-{% if country == 'VN' and prices.currency == 'vnd' %}
+{% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
