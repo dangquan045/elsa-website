@@ -60,15 +60,15 @@
 <body class="">
 <body>
     <div class="header-bg">
-      <img src="{{info.section_background_desktop}}" class="desktop">
-      <img src="{{info.section_background_mobile}}" class="mobile">
+      <img src="{{info.section_background_desktop}}" class="lazy desktop">
+      <img src="{{info.section_background_mobile}}" class="lazy mobile">
       <h1 style="color:{{info.title_text_color}}">
         {{ content.banner_title|safe }}
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="lazy desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="lazy mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
       
       {% if distance_status == 1 %}
         <h2 id="countdown-text">
@@ -96,7 +96,7 @@
             <div class="plan-box mt-4">
               <div class="row">
                 <div class="col-lg-12  mt-48">
-                  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg" class="plan-elsa-img">
+                  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg" class="lazy plan-elsa-img">
                 </div>
                 <div class="col-lg-12 ">
                   <p class="plan-elsa-pro-title">{{ content.pricing_boxes.free_trial.trial_title }}</p>
@@ -175,7 +175,7 @@
   </section>
 
     <section id="body-section-1" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="lazy table-img"/>
       <h1>{% trans "Why ELSA Pro?" %}</h1>
       <div class="row m-0">
         <table>
@@ -213,7 +213,7 @@
       </div>
     </section>
     <section id="body-section-2" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="slider-img"/>
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="lazy slider-img"/>
       <h1>{% trans "ELSA Pro Benefits" %}</h1>
       <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
       <div class="row text-left desktop-flex slider-box">
@@ -384,8 +384,8 @@
       </div>
     </section>
     <section id="body-section-3" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop" alt="">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile" alt="">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="lazy desktop" alt="">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="lazy mobile" alt="">
       <h2>{% trans "Anybody can speak English confidently" %}</h2>
       <div class="container-fluid">
         <div class="row">
