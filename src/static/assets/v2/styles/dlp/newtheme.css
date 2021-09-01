@@ -32,7 +32,7 @@ body {
     text-align: center;
     overflow: hidden;
 }
-.header-bg img, picture {
+.header-bg img, .header-bg picture {
     width:100%;
     z-index: 1;
 }
@@ -52,7 +52,7 @@ body {
 .mobile {
     display: none;
 }
-#body-section img, #body-section-3 img {
+#body-section img, #body-section-3 img, #body-section picture, #body-section-3 picture {
     width: 100%;
     object-fit: cover;
     -webkit-filter: blur(1rem); 

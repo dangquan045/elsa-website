@@ -48,12 +48,23 @@
         })(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
     <!-- End Google Tag Manager -->
     <style>
-      {% if package_count == 1 %}
-          @media (max-width: 576px) {
-              #body-section .mobile {
-                  height: 535px;
-              }
+      @media (min-width: 575px) {
+          #body-section picture {
+            height: 570px;
           }
+        }
+      {% if package_count == 1 %}
+        @media (max-width: 575px) {
+          #body-section picture {
+            height: 570px;
+          }
+        }
+      {% else %}
+        @media (max-width: 575px) {
+          #body-section picture {
+            height: 850px;
+          }
+        }
       {% endif %}
   </style>
 </head>
@@ -70,9 +81,11 @@
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="lazy desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="lazy mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
-      
+      <picture class="{% if distance_status == 0 %} m-150{% endif %}">
+        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" media="(max-width: 768px)">
+        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" media="(min-width: 769px)">
+        <img src="" alt="">
+      </picture>
       {% if distance_status == 1 %}
         <h2 id="countdown-text">
           {{ content.countdown_title|safe }}
