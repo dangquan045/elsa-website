@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184901">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184921">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -60,8 +60,11 @@
 <body class="">
 <body>
     <div class="header-bg">
-      <img src="{{info.section_background_desktop}}" class="lazy desktop">
-      <img src="{{info.section_background_mobile}}" class="lazy mobile">
+      <picture>
+        <source srcset="{{info.section_background_mobile}}" media="(max-width: 768px)">
+        <source srcset="{{info.section_background_desktop}}" media="(min-width: 769px)">
+        <img src="" alt="">
+      </picture>
       <h1 style="color:{{info.title_text_color}}">
         {{ content.banner_title|safe }}
       </h1>
@@ -520,14 +523,14 @@
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
-<script src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
+<script async src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+<script async src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+<script async src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
+<script async src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <!--<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>-->
-<script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+<script async src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 {% include "promo_campaigns/section/stripe_section.html" %}
 

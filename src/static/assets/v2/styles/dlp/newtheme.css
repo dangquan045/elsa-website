@@ -32,7 +32,7 @@ body {
     text-align: center;
     overflow: hidden;
 }
-.header-bg img {
+.header-bg img, picture {
     width:100%;
     z-index: 1;
 }
