@@ -523,18 +523,19 @@
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
-<script async src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
-<script async src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
-<script async src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
-<script async src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
+<script  src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <!--<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>-->
-<script async src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+<script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 {% include "promo_campaigns/section/stripe_section.html" %}
 
 <script>
+  $(document).ready(function () {
     $('.name').change(function () {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
@@ -585,8 +586,10 @@
                 //seconds
             }, 0)
     }());
+  })
 </script>
     <script type="text/javascript">
+      $(document).ready(function () {
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
         });
@@ -607,8 +610,7 @@
         $(function () {
             $('.lazy').Lazy();
         });
-        $(document).ready(function () {
-            $("#testimonial-slider").owlCarousel({
+        $("#testimonial-slider").owlCarousel({
                 items: 4,
                 itemsDesktop: [1600, 3],
                 itemsDesktopSmall: [1100, 2],
@@ -617,8 +619,8 @@
                 navigationText: ["", ""],
                 pagination: true,
                 autoPlay: true
-            });
         });
+      });
     </script>
 </body>
 
