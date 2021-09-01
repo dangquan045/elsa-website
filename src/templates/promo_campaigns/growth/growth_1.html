@@ -68,17 +68,17 @@
 </head>
 <body>
 <div class="header-bg">
-    <img src="{{ info.section_background_desktop }}" class="desktop">
-    <img src="{{ info.section_background_mobile }}" class="mobile">
+    <img src="{{ info.section_background_desktop }}" class="lazy desktop">
+    <img src="{{ info.section_background_mobile }}" class="lazy mobile">
     <h1 style="color:{{ info.title_text_color }}">
         {{ content.banner_title|safe }}
     </h1>
 </div>
 <section id="body-section" class="text-center">
     <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg"
-         class="desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
+         class="lazy desktop{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin">
     <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg"
-         class="mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
+         class="lazy mobile{% if distance_status == 0 %} m-150{% endif %}" id="countdown-margin-2">
 
     {% if distance_status == 1 %}
         <h2 id="countdown-text">
@@ -304,7 +304,7 @@
                     <div class="row">
                         <div class="col-lg-12  mt-48">
                             <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg"
-                                 class="plan-elsa-img">
+                                 class="lazy plan-elsa-img">
                         </div>
                         <div class="col-lg-12 ">
                             <p class="plan-elsa-pro-title">{{ content.pricing_boxes.free_trial.trial_title }}</p>
@@ -424,7 +424,7 @@
     </div>
 </section>
 <section id="body-section-1" class="text-center">
-    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="table-img"/>
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="lazy table-img"/>
     <h1>{% trans "Why ELSA Pro?" %}</h1>
     <div class="row m-0">
         <table>
@@ -441,29 +441,29 @@
             </tr>
             <tr>
                 <td class="text-left">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
-                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-                <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" class="lazy"/></td>
+                <td class="table-inner-box-middle"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
             </tr>
             <tr>
                 <td class="text-left">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
-                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-                <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" class="lazy"/></td>
+                <td class="table-inner-box-middle"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
             </tr>
             <tr>
                 <td class="text-left">{% trans "Daily Customized Coaching Program" %}</td>
-                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-                <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" class="lazy"/></td>
+                <td class="table-inner-box-middle"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
             </tr>
             <tr>
                 <td class="text-left">{% trans "Track Your Progress and Achievements" %}</td>
-                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-                <td class="table-inner-box-bottom"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+                <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" class="lazy"/></td>
+                <td class="table-inner-box-bottom"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
             </tr>
         </table>
     </div>
 </section>
 <section id="body-section-2" class="text-center">
-    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="slider-img"/>
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="lazy slider-img"/>
     <h1>{% trans "ELSA Pro Benefits" %}</h1>
     <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
     <div class="row text-left desktop-flex slider-box">
@@ -472,9 +472,9 @@
                 <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
                     <div class="icon">
                         <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg"
-                             class="icon-inactive none"/>
+                             class="lazy icon-inactive none"/>
                         <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon_active.svg"
-                             class="icon-active"/>
+                             class="lazy icon-active"/>
                     </div>
                     <div class="col-md-10">
                         <p class="title-item title-active">{% trans "Lessons" %}</p>
@@ -483,9 +483,9 @@
                 </div>
                 <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="lazy icon-inactive"/>
                         <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg"
-                             class="icon-active none"/>
+                             class="lazy icon-active none"/>
                     </div>
                     <div class="col-md-10">
                         <p class="title-item">{% trans "Ad-Free" %}</p>
@@ -494,9 +494,9 @@
                 </div>
                 <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class=" lazy icon-inactive"/>
                         <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon_active.svg"
-                             class="icon-active none"/>
+                             class="lazy icon-active none"/>
                     </div>
                     <div class="col-md-10">
                         <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
@@ -505,9 +505,9 @@
                 </div>
                 <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="lazy icon-inactive"/>
                         <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon_active.svg"
-                             class="icon-active none"/>
+                             class="lazy icon-active none"/>
                     </div>
                     <div class="col-md-10">
                         <p class="title-item">{% trans "Daily Customized Learning Plans" %}</p>
@@ -516,9 +516,9 @@
                 </div>
                 <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="lazy icon-inactive"/>
                         <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon_active.svg"
-                             class="icon-active none"/>
+                             class="lazy icon-active none"/>
                     </div>
                     <div class="col-md-10">
                         <p class="title-item">{% trans "Track Your Progress" %}</p>
@@ -574,14 +574,14 @@
             <div class="carousel-item active">
                 <div class="row item-slide-width item-0">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="lazy icon-inactive"/>
                     </div>
                     <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                         <p class="title-item">{% trans "Lessons" %}</p>
                         <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
                     </div>
                     <div class="m-auto">
-                        <img class="d-block w-image lazy slider-mob-img"
+                        <img class="d-block w-image slider-mob-img lazy"
                              data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-1.png?v=1">
                     </div>
                 </div>
@@ -589,7 +589,7 @@
             <div class="carousel-item">
                 <div class="row item-slide-width item-1">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="lazy icon-inactive"/>
                     </div>
                     <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                         <p class="title-item">{% trans "Ad-Free" %}</p>
@@ -604,14 +604,14 @@
             <div class="carousel-item">
                 <div class="row item-slide-width item-2">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="lazy icon-inactive"/>
                     </div>
                     <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                         <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
                         <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
                     </div>
                     <div class="m-auto">
-                        <img class="d-block w-image lazy slider-mob-img"
+                        <img class="d-block w-image slider-mob-img lazy"
                              data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-3.png">
                     </div>
                 </div>
@@ -619,14 +619,14 @@
             <div class="carousel-item">
                 <div class="row item-slide-width item-3">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="lazy icon-inactive"/>
                     </div>
                     <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                         <p class="title-item"> {% trans "Daily Customized Learning Plans" %}</p>
                         <p class="slider-text">{% trans "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly." %}</p>
                     </div>
                     <div class="m-auto">
-                        <img class="d-block w-image lazy slider-mob-img"
+                        <img class="d-block w-image slider-mob-img lazy"
                              data-src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-mob-4.png">
                     </div>
                 </div>
@@ -634,7 +634,7 @@
             <div class="carousel-item">
                 <div class="row item-slide-width item-4">
                     <div class="icon">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive lazy"/>
                     </div>
                     <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                         <p class="title-item"> {% trans "Track Your Progress" %}</p>
@@ -650,8 +650,8 @@
     </div>
 </section>
 <section id="body-section-3" class="text-center">
-    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop" alt="">
-    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile" alt="">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" class="desktop lazy" alt="">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" class="mobile lazy" alt="">
     <h2>{% trans "Anybody can speak English confidently" %}</h2>
     <div class="container-fluid">
         <div class="row">
@@ -661,7 +661,7 @@
                         <div class="post-content">
                             <div class="post-img">
                                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
-                                     class="double-quote"/>
+                                     class="lazy double-quote"/>
                             </div>
                             <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
                             <p class="post-name">John</p>
@@ -671,7 +671,7 @@
                         <div class="post-content">
                             <div class="post-img">
                                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
-                                     class="double-quote"/>
+                                     class=" lazy double-quote"/>
                             </div>
                             <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before." %}</p>
                             <p class="post-name">Guany</p>
@@ -681,7 +681,7 @@
                         <div class="post-content">
                             <div class="post-img">
                                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
-                                     class="double-quote"/>
+                                     class="lazy double-quote"/>
                             </div>
                             <p class="post-description">{% trans "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️" %}</p>
                             <p class="post-name">My</p>
@@ -691,7 +691,7 @@
                         <div class="post-content">
                             <div class="post-img">
                                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
-                                     class="double-quote"/>
+                                     class="lazy double-quote"/>
                             </div>
                             <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
                             <p class="post-name">Dun</p>
@@ -701,7 +701,7 @@
                         <div class="post-content">
                             <div class="post-img">
                                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg"
-                                     class="double-quote"/>
+                                     class="lazy double-quote"/>
                             </div>
                             <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
                             <p class="post-name">Joy</p>
@@ -716,17 +716,17 @@
     <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
     <div class="row text-center text-white join m-0">
         <div class="col-lg-3 col-md-3 join-box">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg"/>
+            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" class="lazy"/>
             <p class="join-box-text">{% trans "4.6 Stars" %}</p>
             <p class="join-box-sub-text">{% trans "Average rating" %}</p>
         </div>
         <div class="col-lg-3 col-md-3 join-box">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg"/>
+            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" class="lazy"/>
             <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
             <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
         </div>
         <div class="col-lg-3 col-md-3 join-box">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg"/>
+            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" class="lazy"/>
             <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
             <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
         </div>
@@ -734,10 +734,10 @@
     <div class="row justify-content-center m-0">
         <div class="col-lg-6 col-md-12">
             <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" class="appstore" alt=""/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" class="lazy appstore" alt=""/>
             </a>
             <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" class="googleplay" alt=""/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" class="lazy googleplay" alt=""/>
             </a>
         </div>
     </div>
@@ -761,7 +761,7 @@
         <div class="row m-0">
             <div class="col-lg-2 col-md-2 col-sm-12 footer-text-center">
                 <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo"/>
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo" class="lazy"/>
                 </a>
             </div>
             <div class="col-lg-5 col-md-6 col-sm-12 footer-text-center">
