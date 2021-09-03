@@ -7,8 +7,17 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         pass
+    def test(self):
+        data = 'BODY data notify_xendit'
+        info = 'POST data check_discount_xendit'
+        session = '__'.join([
+            data['id'],
+            info['membership'], info['phone'], info['email'], info['discount_code'],
+            '', 'LEAD',
+            info['name'], info['lead_source']
+        ])
 
-    def handle(self, *args, **options):
+    def full_flow(self):
         from xendit import Xendit
 
         api_key = settings.XENDIT_API_KEY
@@ -37,3 +46,6 @@ class Command(BaseCommand):
             otp_code="333000",
         )
         print(linked_account)
+
+    def handle(self, *args, **options):
+        self.test()
