@@ -180,7 +180,8 @@
                     {% endif %}
                 {% endif %}
             </h2>
-
+            {%if not extra_info or not extra_info.no_count_down %}
+            
             <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                 {% trans "Hurry! Offer expires in" %}:
             </div>
@@ -204,6 +205,7 @@
             <!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                             Extensive discount for you
                     </div> -->
+            {% else %}
         </div>
         <div class="elsa-pricing text-center">
             <div class="row no-gutters">
