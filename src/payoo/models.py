@@ -1,5 +1,8 @@
+import logging
+
 from django.db import models, IntegrityError
 from django.contrib.postgres.fields import JSONField
+logger = logging.getLogger(__name__)
 
 
 class PaymentOrder(models.Model):
@@ -17,6 +20,7 @@ class PaymentOrder(models.Model):
         try:
             return cls.objects.get(order_no=order_no)
         except cls.DoesNotExist:
+            logger.warning(f'[DoesNotExist] order no: {order_no} does not exist in table {cls.__name__}')
             return None
 
     @classmethod
@@ -24,6 +28,7 @@ class PaymentOrder(models.Model):
         try:
             return cls.objects.update_or_create(defaults=kwargs, order_no=kwargs.get('order_no', ''))
         except IntegrityError:
+            logger.exception(f'[IntegrityError] update_or_create: {kwargs} to table {cls.__name__}')
             return None
 
 
@@ -50,8 +55,10 @@ class MojoOrder(PaymentOrder):
 class XenditOrder(PaymentOrder):
     pass
 
+
 class StripeSubOrder(PaymentOrder):
     pass
+
 
 class StripeOnetimeOrder(PaymentOrder):
     pass
