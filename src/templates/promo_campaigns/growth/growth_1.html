@@ -131,7 +131,7 @@
                   <p class="plan-info">{{ content.pricing_boxes.free_trial.terms|safe }}</p>
                 </div>
                 <div class="col-lg-12 ">
-                  <a class="plan-button-blue">{{ content.pricing_boxes.free_trial.button_text }}</a>
+                  <a class="plan-button-blue select-plan btn-cta" data-type="{{ info.pricing_boxes_setting.free_trial.package }}" onclick="selectOriginPackage('{{ info.pricing_boxes_setting.free_trial.package }}')">{{ content.pricing_boxes.free_trial.button_text }}</a>
                 </div>
               </div>
             </div>  
