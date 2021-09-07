@@ -165,13 +165,13 @@
                       </div>
                       <div class="col-lg-12 ">
                         {% if distance_status == 1 and settings.show_discount  %}
-                          {% if settings.price_per == "m" %}
+                          {% if settings.price_per and settings.price_per == "m" %}
                             <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
                           {% else %} 
                             <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
                           {% endif %} 
                         {% else %} 
-                          {% if settings.price_per == "m" %}
+                          {% if settings.price_per and settings.price_per == "m" %}
                             <p class="plan-price">{{ price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span> </p>
                           {% else %} 
                             <p class="plan-price-2">{{ price|intcomma:False|currency:prices.currency }}</p>
@@ -464,7 +464,7 @@
                   <div class="post-img">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
                   </div>
-                  <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before." %}</p>
+                  <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before." %}</p>
                   <p class="post-name">Guany</p>
                 </div>
               </div>
@@ -484,15 +484,6 @@
                   </div>
                   <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
                   <p class="post-name">Dun</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
-                  <p class="post-name">Joy</p>
                 </div>
               </div>
             </div>
