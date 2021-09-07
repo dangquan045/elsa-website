@@ -32,7 +32,7 @@ body {
     text-align: center;
     overflow: hidden;
 }
-.header-bg img {
+.header-bg img, .header-bg picture {
     width:100%;
     z-index: 1;
 }
@@ -52,7 +52,7 @@ body {
 .mobile {
     display: none;
 }
-#body-section img, #body-section-3 img {
+#body-section img, #body-section-3 img, #body-section picture, #body-section-3 picture {
     width: 100%;
     object-fit: cover;
     -webkit-filter: blur(1rem); 
@@ -461,8 +461,8 @@ tr:first-child {
     position: absolute;
     padding-top: 9rem;
 }
-#body-section-3 .desktop {
-    height: 700px;
+#body-section-3 picture {
+    height: 870px;
 }
 .double-quote {
     width:auto !important;
@@ -592,8 +592,8 @@ tr:first-child {
     .post-slide .post-description{
         min-height: 255px;
     }
-    #body-section-3 .desktop {
-        height: 725px;
+    #body-section-3 picture {
+        height: 870px;
     }
 }
 @media (min-width: 1800px) {
@@ -622,8 +622,8 @@ tr:first-child {
     .margin-left-side {
         margin-left: 50%;
     }
-    #body-section-3 .desktop {
-        height: 660px;
+    #body-section-3 picture {
+        height: 830px;
     }
     .post-slide .post-content{
         min-height: 370px;
@@ -650,8 +650,8 @@ tr:first-child {
     .join {
         padding: 1.5rem 2rem;
     }
-    #body-section-3 .desktop {
-        height: 730px;
+    #body-section-3 picture {
+        height: 890px;
     }
     .post-slide .post-content{
         min-height: 445px;
@@ -670,8 +670,8 @@ tr:first-child {
     .slider-img {
         height: 1400px;
     }
-    #body-section-3 .desktop {
-        height: 760px;
+    #body-section-3 picture {
+        height: 920px;
     }
     .post-slide .post-content{
         min-height: 455px;
@@ -708,8 +708,8 @@ tr:first-child {
     #slider.carousel {
         margin-top: 6rem;
     }
-    #body-section-3 .desktop {
-        height: 675px;
+    #body-section-3 picture {
+        height: 830px;
     }
     .post-slide .post-content{
         min-height: 380px;
@@ -793,8 +793,8 @@ tr:first-child {
     .carousel.carousel-fade .carousel-item.active {
         opacity: 1 !important;
     }
-    #body-section-3 .desktop {
-        height: 760px;
+    #body-section-3 picture {
+        height: 920px;
     }
     .post-slide .post-content{
         min-height: 480px;
@@ -845,8 +845,8 @@ tr:first-child {
         line-height: 2.25rem;
         padding: 2.5rem 1rem;
     }
-    #body-section-3 .mobile {
-        height: 690px;
+    #body-section-3 picture {
+        height: 850px;
     }
     .post-slide .post-content{
         min-height: 415px;
@@ -986,8 +986,8 @@ tr:first-child {
     .post-slide .post-description{
         min-height: 155px;
     }
-    #body-section-3 .mobile {
-        height: 610px;
+    #body-section-3 picture {
+        height: 780px;
     }
 }
 @media (max-width: 414px) {
@@ -997,8 +997,8 @@ tr:first-child {
     .join-box {
         margin: 0 1rem 1rem;
     }
-    #body-section-3 .mobile {
-        height: 660px;
+    #body-section-3 picture {
+        height: 820px;
     }
     .post-slide .post-content{
         min-height: 390px;
