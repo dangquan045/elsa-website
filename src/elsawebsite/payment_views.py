@@ -283,10 +283,10 @@ class NewPayPal(BasePaymentViewPP):
         # print(f'package_dict {package_dict}')
         self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                  price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                  price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
-                            price_reducing_code=price_reducing_code, package_dict=package_dict)
+                            price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
         # auto redeem
         is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, tx, membership)
@@ -967,11 +967,13 @@ class PayooNotify(BasePaymentViewVN):
                     self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
-                                              price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                              price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                              lead_source=lead_source)
                     self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                         str(membership), _membership_amount, device, phone, 'PAYOO',
                                         formatted_date=formatted_date, month=month,
-                                        price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                        price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                        lead_source=lead_source)
 
                     self.save_payment(crm_id, lead_source, 'payoo',
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
@@ -1559,11 +1561,13 @@ class MomoReturn(BasePaymentViewVN):
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership), _membership_amount, device, phone, 'MOMO',
                                           formatted_date=formatted_date, month=month,
-                                          price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                          price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                          lead_source=lead_source)
                 self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                     str(membership), _membership_amount, device, phone, 'MOMO',
                                     formatted_date=formatted_date, month=month,
-                                    price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                    price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                    lead_source=lead_source)
                 self.save_payment(crm_id, lead_source, 'momo',
                                   user_info={'name': name, 'email': customer_email, 'phone': phone,
                                              'type': _type, 'country': 'VN'},
@@ -1642,11 +1646,13 @@ class PaymentFix(BasePaymentViewVN):
             self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership), _membership_amount, 'IPN', phone, method,
                                       formatted_date=formatted_date, month=month,
-                                      price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                      price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                      lead_source=lead_source)
             self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                 str(membership), _membership_amount, 'IPN', phone, method,
                                 formatted_date=formatted_date, month=month,
-                                price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                lead_source=lead_source)
             self.save_payment(crm_id, lead_source, f'{method.lower()}_manual',
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': 'VN'},
@@ -1993,9 +1999,11 @@ class StripeNotify(BasePaymentView):
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
 
                     self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                              membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
+                                              membership, usd_amount, formatted_date=formatted_date, device=device,
+                                              method=self._method, lead_source=lead_source)
                     self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                        membership, usd_amount, formatted_date=formatted_date, device=device, method=self._method)
+                                        membership, usd_amount, formatted_date=formatted_date, device=device,
+                                        method=self._method, lead_source=lead_source)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},

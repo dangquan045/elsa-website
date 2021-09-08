@@ -344,19 +344,23 @@ class BasePaymentView(BaseView, s3.Converter):
             if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code, method=method, package_dict=package_dict)
+                                          price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
+                                          lead_source=lead_source)
                 self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                    price_reducing_code=price_reducing_code, method=method, package_dict=package_dict)
+                                    price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
+                                    lead_source=lead_source)
             else:
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, device, phone, method,
                                           formatted_date=formatted_date, month=month,
-                                          price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                          price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                          lead_source=lead_source)
                 self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                     str(membership), _membership_amount, device, phone, method,
                                     formatted_date=formatted_date, month=month,
-                                    price_reducing_code=price_reducing_code, package_dict=package_dict)
+                                    price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                    lead_source=lead_source)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -392,10 +396,10 @@ class BasePaymentView(BaseView, s3.Converter):
         _membership_amount = usd_amount
         self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                  price_reducing_code=price_reducing_code, method=method)
+                                  price_reducing_code=price_reducing_code, method=method, lead_source=lead_source)
         self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
-                            price_reducing_code=price_reducing_code, method=method)
+                            price_reducing_code=price_reducing_code, method=method, lead_source=lead_source)
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -730,39 +734,39 @@ class BasePaymentView(BaseView, s3.Converter):
         else:
             return data
 
-    def save_voucher(self, order_no, crm_id, membership, voucher_list, customer_email, discount_code, discount_percent,
-                     price_reducing_code, device, phone, _membership_amount, method):
-        # TODO: decide to use this function or not
-        now = datetime.datetime.now()
-        formatted_date = now.strftime("%Y-%m-%d")
-        month = now.strftime("%m")
-        self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-        multi_membership = MultiMembership()
-        package_dict = multi_membership.get_package_dict(membership=membership,
-                                                         discount_code=discount_code,
-                                                         currency='usd',
-                                                         price_reducing_code=price_reducing_code)
-        # payoo - momo
-        if method.lower() in ('momo', 'payoo'):
-            self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                      str(membership), _membership_amount, device, phone, method=method.upper(),
-                                      formatted_date=formatted_date, month=month,
-                                      price_reducing_code=price_reducing_code, package_dict=package_dict)
-            self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                str(membership), _membership_amount, device, phone, method=method.upper(),
-                                formatted_date=formatted_date, month=month,
-                                price_reducing_code=price_reducing_code, package_dict=package_dict)
-
-        else:
-            # paypal
-            self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                      membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                      price_reducing_code=price_reducing_code, package_dict=package_dict)
-            self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                price_reducing_code=price_reducing_code, package_dict=package_dict)
-        gsheet.special_sheets(membership, voucher_list, customer_email, discount_code,
-                              _membership_amount, discount_percent, formatted_date=formatted_date)
+    # TODO: decide to use this function or not
+    # def save_voucher(self, order_no, crm_id, membership, voucher_list, customer_email, discount_code, discount_percent,
+    #                  price_reducing_code, device, phone, _membership_amount, method):
+    #     now = datetime.datetime.now()
+    #     formatted_date = now.strftime("%Y-%m-%d")
+    #     month = now.strftime("%m")
+    #     self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+    #     multi_membership = MultiMembership()
+    #     package_dict = multi_membership.get_package_dict(membership=membership,
+    #                                                      discount_code=discount_code,
+    #                                                      currency='usd',
+    #                                                      price_reducing_code=price_reducing_code)
+    #     # payoo - momo
+    #     if method.lower() in ('momo', 'payoo'):
+    #         self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+    #                                   str(membership), _membership_amount, device, phone, method=method.upper(),
+    #                                   formatted_date=formatted_date, month=month,
+    #                                   price_reducing_code=price_reducing_code, package_dict=package_dict)
+    #         self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+    #                             str(membership), _membership_amount, device, phone, method=method.upper(),
+    #                             formatted_date=formatted_date, month=month,
+    #                             price_reducing_code=price_reducing_code, package_dict=package_dict)
+    #
+    #     else:
+    #         # paypal
+    #         self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+    #                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
+    #                                   price_reducing_code=price_reducing_code, package_dict=package_dict)
+    #         self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+    #                             membership, _membership_amount, formatted_date=formatted_date, device=device,
+    #                             price_reducing_code=price_reducing_code, package_dict=package_dict)
+    #     gsheet.special_sheets(membership, voucher_list, customer_email, discount_code, _membership_amount,
+    #                           discount_percent, formatted_date=formatted_date, price_reducing_code=price_reducing_code)
 
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
