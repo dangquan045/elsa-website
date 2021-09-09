@@ -43,8 +43,10 @@ def handle_redeem(voucher, user_ip, session_token):
 
 def redeem(request, voucher, user_ip, session_token, country=''):
     logger.info(f'Redem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
-    template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
-    template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+    # template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
+    template_redeem = 'pages/redeem.html'
+    # template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+    template_login = 'pages/login.html'
     server = request.POST.get('server')
     if not session_token:
         return render(request, template_login,
@@ -99,20 +101,24 @@ def redeem(request, voucher, user_ip, session_token, country=''):
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
         if 'Not able to redeem multiple FREE vouchers' in error:
-            error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
-                else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
+            # error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
+            #     else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
+            error = ugettext_lazy('Sorry, you already redeem a free voucher recently, you can not redeem more')
         elif 'depleted' in error:
-            error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
-                else f"Invalid Code or expired {voucher}"
+            # error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
+            #     else f"Invalid Code or expired {voucher}"
+            error = ugettext_lazy('Invalid Code or expired %(voucher)s') % {'voucher': voucher}
         elif 'already' in error:
-            if country == 'VN':
-                error = f"Mã kích hoạt {voucher} đã được sử dụng. Nếu bạn cần hỗ trợ," \
-                        f" xin vui lòng liên hệ với support@elsanow.io"
-            else:
-                error = f"Voucher {voucher} has been redeemed. If you need support, please contact support@elsanow.io"
+            # if country == 'VN':
+            #     error = f"Mã kích hoạt {voucher} đã được sử dụng. Nếu bạn cần hỗ trợ," \
+            #             f" xin vui lòng liên hệ với support@elsanow.io"
+            # else:
+            #     error = f"Voucher {voucher} has been redeemed. If you need support, please contact support@elsanow.io"
+            error = ugettext_lazy('Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io') % {'voucher': voucher}
         elif 'do not exist' in error:
-            if country == 'VN':
-                error = f"Mã kích hoạt {voucher} không tồn tại."
+            # if country == 'VN':
+            #     error = f"Mã kích hoạt {voucher} không tồn tại."
+            error = ugettext_lazy('Voucher %(voucher)s does not exist') % {'voucher': voucher}
         session_context['error'] = error
         return render(request, template_redeem, session_context)
     elif 500 <= response.status_code < 600:  # 5xx
@@ -120,10 +126,11 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
     else:  # or response.status_code == 404
-        if country == 'VN':
-            session_context['error'] = 'Mã kích hoạt không chính xác'
-        else:
-            session_context['error'] = 'Invalid Code'
+        # if country == 'VN':
+        #     session_context['error'] = 'Mã kích hoạt không chính xác'
+        # else:
+        #     session_context['error'] = 'Invalid Code'
+        session_context['error'] = ugettext_lazy('Invalid Code')
         return render(request, template_redeem, session_context)
 
 
@@ -247,10 +254,11 @@ class LoginView(View):
             return self.error_case(request, sorry_message)
 
         else:  # or response.status_code == 404
-            if country == 'VN':
-                error = 'Không đúng email hoặc mật khẩu đăng nhập'
-            else:
-                error = 'Invalid email/password'
+            # if country == 'VN':
+            #     error = 'Không đúng email hoặc mật khẩu đăng nhập'
+            # else:
+            #     error = 'Invalid email/password'
+            error = ugettext_lazy('Invalid email/password')
             return self.error_case(request, error)
 
 
@@ -336,22 +344,25 @@ class SignUp(LoginView):
                     return redirect('login')
                 session_context = {"server": server, "session_token": session_token,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
-                if country == 'VN':
-                    session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
-                else:
-                    session_context['welcome_message'] = 'Welcome to Elsa!'
+                # if country == 'VN':
+                #     session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
+                # else:
+                #     session_context['welcome_message'] = 'Welcome to Elsa!'
+                session_context['welcome_message'] = ugettext_lazy('Welcome to Elsa!')
                 return render(request, template_redeem, session_context)
             except:
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
         elif response.status_code == 409:
-            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
+            # _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
+            _error = ugettext_lazy('Email already exists. Please sign in.')
             return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
             return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
-            _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            _error = ugettext_lazy('Please try again without special characters in your password.')
             return self.error_case(request, _error)
 
 
@@ -395,7 +406,8 @@ def resetPassword(request):
                       {"error": sorry_message,
                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
         else:  # or response.status_code == 404
-            error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
+            # error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
+            error = ugettext_lazy('Invalid Email Address')
             return render(request, template_login, {"error": error,
                                                     'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
