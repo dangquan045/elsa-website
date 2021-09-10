@@ -32,7 +32,7 @@
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184921" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184921"></noscript>
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184928"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
@@ -58,6 +58,9 @@
         })(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
     <!-- End Google Tag Manager -->
     <style>
+        .td {
+            width: 655px;
+        }
       @media (min-width: 575px) {
           #body-section picture {
             height: 570px;
@@ -75,6 +78,11 @@
             height: 850px;
           }
         }
+      {% endif %}
+      {% if lang == 'ja' %}
+      .slider-img {
+            height: 1441px;
+          }
       {% endif %}
   </style>
 </head>
@@ -211,27 +219,27 @@
             <th class="p-0 green table-inner-box-top" width="17%"><p class="elsa-pro">{% trans "ELSA Pro" %}</p></th>
           </tr>
           <tr>
-            <td class="text-left">{% trans "Lessons cover 44 English Languague Sounds and Various  Topics" %}</td>
+            <td class="text-left td">{% trans "Lessons cover 44 English Languague Sounds and Various  Topics" %}</td>
             <td>25</td>
             <td class="table-inner-box-middle">{% trans "3000+" %}</td>
           </tr>
           <tr>
-            <td class="text-left">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
+            <td class="text-left td">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
             <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
           </tr>
           <tr>
-            <td class="text-left">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
+            <td class="text-left td">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
             <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
           </tr>
           <tr>
-            <td class="text-left">{% trans "Daily Customized Coaching Program" %}</td>
+            <td class="text-left td">{% trans "Daily Customized Coaching Program" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
             <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
           </tr>
           <tr>
-            <td class="text-left">{% trans "Track Your Progress and Achievements" %}</td>
+            <td class="text-left td">{% trans "Track Your Progress and Achievements" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
             <td class="table-inner-box-bottom"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
           </tr>  

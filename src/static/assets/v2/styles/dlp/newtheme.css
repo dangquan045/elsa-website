@@ -2,19 +2,19 @@
     font-family: 'SF Pro Display';
     font-weight: normal;
     font-style: normal;
-    src: url('../../fonts/dlp/SFUIDisplay-Regular.ttf');
+    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf');
 }
 @font-face {
     font-family: 'SF Pro Display';
     font-weight: 500;
     font-style: normal;
-    src: url('../../fonts/dlp/SFUIDisplay-Medium.ttf');
+    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf');
 }
 @font-face {
     font-family: 'SF Pro Display';
     font-weight: 600;
     font-style: normal;
-    src: url('../../fonts/dlp/SFUIDisplay-Semibold.ttf');
+    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
 }
 body {
     background: #ffffff;
