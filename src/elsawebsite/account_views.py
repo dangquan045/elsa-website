@@ -199,8 +199,9 @@ class LoginView(View):
 
         # user_ip based on utils/throttling.py
         user_ip = real_ip(request)
-        if not self.check_capcha(request):
-            return self.error_case(request, ugettext_lazy('Invalid captcha'))
+        if not facebook_token:
+            if not self.check_capcha(request):
+                return self.error_case(request, ugettext_lazy('Invalid captcha'))
 
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
