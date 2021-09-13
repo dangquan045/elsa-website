@@ -25,7 +25,6 @@ stages:
       --set-string website.image.tag=$CI_COMMIT_SHORT_SHA
       -f deploy/$environment/values.yaml
       -f deploy/$environment/secrets.yaml
-    - deploy/scripts/healthcheck.sh
 
 helm_lint:
   stage: helm_lint
