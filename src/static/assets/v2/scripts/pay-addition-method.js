@@ -31,23 +31,27 @@ function selectPackage(package) {
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
+        membership = `${package}_credit`;
+        var trial_days = 0;
+        if(prices.trial_period_days[membership])
+            trial_days = prices.trial_period_days[membership];
         var year = new Date().getFullYear();
         var month = new Date().getMonth();
         var day = new Date().getDate();
         var date = '';
         var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         if (package === 'two_years') {
-            date = new Date(year + 2, month, day);
+            date = new Date(year + 2, month, day + trial_days);
         } else if (package === 'one_year') {
-            date = new Date(year + 1, month, day);
+            date = new Date(year + 1, month, day + trial_days);
         } else if (package === 'six_months') {
-            date = new Date(year, month + 6, day);
+            date = new Date(year, month + 6, day + trial_days);
         } else if (package === 'three_months') {
-            date = new Date(year, month + 3, day);
+            date = new Date(year, month + 3, day + trial_days);
         } else if (package === 'one_month') {
-            date = new Date(year, month + 1, day);
+            date = new Date(year, month + 1, day + trial_days);
         } else if (package === 'one_day') {
-            date = new Date(year, month + 1, day);
+            date = new Date(year, month, day + 1 + trial_days);
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
         if (typeof subscribe_text != "undefined") {
