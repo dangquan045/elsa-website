@@ -137,10 +137,10 @@ def redeem(request, voucher, user_ip, session_token, country=''):
 class LoginView(View):
     lang = ''
     country = ''
-    captcha = False
+    captcha = s3.IS_CAPTCHA
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
-        'captcha': captcha
+        'captcha': s3.IS_CAPTCHA
     }
 
     def check_capcha(self, request):
@@ -268,6 +268,9 @@ class RedeemVoucherView(LoginView):
     def post(self, request):
         self.captcha_context.update(s3.IS_CAPTCHA)
         self.captcha = self.captcha_context['captcha']
+        # temporary: do not require user to click captcha more
+        # if not self.check_capcha(request):
+        #     return self.error_case(request, ugettext_lazy('Invalid captcha'))
         set_lang(request, self.lang)
         logger.info(f"RedeemVoucherView: {request.POST.dict()}")
         # Params to post to user server
@@ -275,8 +278,6 @@ class RedeemVoucherView(LoginView):
         voucher = request.POST.get('voucher')
         user_ip = real_ip(request)
         country = get_ip(request)
-        if not self.check_capcha(request):
-            return self.error_case(request, ugettext_lazy('Invalid captcha'))
         return redeem(request, voucher, user_ip, session_token, country=country)
 
 
