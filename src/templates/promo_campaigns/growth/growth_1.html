@@ -32,7 +32,7 @@
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184921" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184953"></noscript>
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184928"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
@@ -148,7 +148,7 @@
         <div class="col-md-10 col-sm-12 {% if info.display_type != 'comparing' %} col-lg-10 col-12 {% else %} col-10 col-lg-8 {% endif %}">
           <div class="row">
             {% for membership in info.pricing_boxes_setting  %}
-              {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
+              {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
                 <div class="col-lg-6 col-md-6 col-sm-6">
                   <div class="plan-box">
                     <div class="row" {% if distance_status == 1 and settings.show_discount %}{% else %}style="padding-top: 70px;"{% endif %} >
@@ -159,7 +159,11 @@
                               <p class="plan-offer">{{ discount_price|division:settings.number_of_month | compare_monthly_prices:compare_price }}% OFF</p>
                             {% endwith %}
                         {% else %} 
-                          <p class="plan-offer">{{ discount_percent }}% OFF</p>
+                          {% if info.display_type == "intro" %}
+                            <p class="plan-offer">{{ intro_percent }}% OFF</p>
+                          {% else %} 
+                            <p class="plan-offer">{{ discount_percent }}% OFF</p>
+                          {% endif %} 
                         {% endif %} 
                         </div>
                         {% if texts.box_title != "" %}
@@ -174,9 +178,17 @@
                       <div class="col-lg-12 ">
                         {% if distance_status == 1 and settings.show_discount  %}
                           {% if settings.price_per and settings.price_per == "m" %}
-                            <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                            {% if info.display_type == "intro" %}
+                              <p class="plan-price blue"> {{ intro_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                            {% else %}
+                              <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                            {% endif %} 
                           {% else %} 
-                            <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                            {% if info.display_type == "intro" %}
+                              <p class="plan-price-2"> {{ intro_price|intcomma:False|currency:prices.currency }}</p>
+                            {% else %}  
+                              <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                            {% endif %} 
                           {% endif %} 
                         {% else %} 
                           {% if settings.price_per and settings.price_per == "m" %}
@@ -448,7 +460,7 @@
       </div>
     </section>
     <section id="body-section-3" class="text-center">
-      <picture class="{% if distance_status == 0 %} m-150{% endif %}">
+      <picture class="m-150">
         <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" media="(max-width: 768px)">
         <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" media="(min-width: 769px)">
         <img src="" alt="">
