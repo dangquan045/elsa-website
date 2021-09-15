@@ -637,7 +637,7 @@
             day = hour * 24;
             if(info.countdown_option == 'magic_countdown') {
               var date = new Date();
-              var endDate = date.setDate(date.getDate() + 1);
+              var endDate = date.setHours(23,59,59,999);
             }
             else
             {
