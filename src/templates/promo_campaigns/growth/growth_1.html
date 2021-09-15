@@ -99,12 +99,12 @@
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <picture class="{% if distance_status == 0 %} m-150{% endif %}">
+      <picture class="{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} m-150{% endif %}">
         <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" media="(max-width: 768px)">
         <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" media="(min-width: 769px)">
         <img src="" alt="">
       </picture>
-      {% if distance_status == 1 %}
+      {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
         <h2 id="countdown-text">
           {{ content.countdown_title|safe }}
         </h2>
@@ -123,7 +123,7 @@
           </div>
         </div>
       {% endif %}
-      <div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
+      <div class="row plans-list m-0{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} pt-3 {% endif %}" id="plans-list">
         {% if info.pricing_boxes_setting.free_trial %}
           <!-- free trial -->
           <div class="col-lg-8 col-md-10 col-sm-12">
@@ -635,8 +635,15 @@
             minute = second * 60,
             hour = minute * 60,
             day = hour * 24;
-        let endDate = info.countdown_end_date,
-            countDown = new Date(endDate).getTime(),
+            if(info.countdown_option == 'magic_countdown') {
+              var date = new Date();
+              var endDate = date.setDate(date.getDate() + 1);
+            }
+            else
+            {
+              var endDate = info.countdown_end_date
+            }
+            let countDown = new Date(endDate).getTime(),
             x = setInterval(function () {
                 let now = new Date().getTime(),
                     distance = countDown - now;
