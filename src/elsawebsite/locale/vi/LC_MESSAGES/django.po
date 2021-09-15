@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-29 12:22+0000\n"
+"POT-Creation-Date: 2021-09-15 02:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,107 +18,116 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: api/account.py:33 elsawebsite/account_views.py:14
+#: api/account.py:33 elsawebsite/account_views.py:16
 #: elsawebsite/subscribes_views.py:18
-#: templates/vn/payment/section/upgrade_payment_form.html:495
+#: templates/vn/payment/section/upgrade_payment_form.html:487
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau."
 
-#: api/account.py:35 elsawebsite/account_views.py:15
+#: api/account.py:35 elsawebsite/account_views.py:17
 #: elsawebsite/subscribes_views.py:19
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr "Chúng tôi không thể tìm thấy tài khoản của bạn. Vui lòng thử lại sau."
 
-#: api/account.py:80 elsawebsite/account_views.py:209
+#: api/account.py:80 elsawebsite/account_views.py:223
 #: elsawebsite/subscribes_views.py:77
 msgid "Fail to login with facebook, please try again!"
 msgstr "Đăng nhập bằng facebook thất bại, xin hãy thử lại!"
 
-#: api/account.py:85 elsawebsite/account_views.py:213
+#: api/account.py:85 elsawebsite/account_views.py:227
 #: elsawebsite/subscribes_views.py:81
 msgid "Missing email or password"
 msgstr "Thiếu email hoặc mật khẩu"
 
-#: elsawebsite/account_views.py:51 elsawebsite/account_views.py:93
+#: elsawebsite/account_views.py:53 elsawebsite/account_views.py:98
 msgid "Losing session, please login again!"
 msgstr "Phiên đăng nhập của bạn hết hạn, xin hãy đăng nhập lại!"
 
-#: elsawebsite/account_views.py:54
+#: elsawebsite/account_views.py:54 elsawebsite/account_views.py:56
+#: elsawebsite/account_views.py:95 elsawebsite/account_views.py:99
+#: elsawebsite/account_views.py:170 elsawebsite/account_views.py:182
+#: elsawebsite/account_views.py:204 elsawebsite/account_views.py:245
+#: elsawebsite/account_views.py:307 elsawebsite/account_views.py:348
+#: elsawebsite/account_views.py:385 elsawebsite/account_views.py:403
+#: elsawebsite/account_views.py:409 elsawebsite/account_views.py:414
+#: elsawebsite/account_views.py:424 elsawebsite/account_views.py:451
+#: elsawebsite/account_views.py:466 elsawebsite/account_views.py:483
+#: elsawebsite/account_views.py:555 elsawebsite/account_views.py:561
+#: elsawebsite/account_views.py:587 elsawebsite/account_views.py:610
+#: elsawebsite/subscribes_views.py:57 elsawebsite/subscribes_views.py:164
+msgid "Invalid captcha"
+msgstr "Mã xác thực captcha không hiệu lực"
+
+#: elsawebsite/account_views.py:58
 msgid "Missing voucher"
 msgstr "Bạn quên điền mã kích hoạt"
 
-#: elsawebsite/account_views.py:89
+#: elsawebsite/account_views.py:93
 msgid "Guest user are not allowed to perform this action, please login again!"
 msgstr "Tài khoản chưa đăng nhập không thể thực hiện việc này, xin hãy đăng nhập lại!"
 
-#: elsawebsite/account_views.py:100
+#: elsawebsite/account_views.py:106
 msgid "Sorry, you already redeem a free voucher recently, you can not redeem more"
 msgstr "Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm"
 
-#: elsawebsite/account_views.py:104
+#: elsawebsite/account_views.py:110
 #, python-format
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "Mã kích hoạt %(voucher)s không chính xác hoặc đã hết hạn"
 
-#: elsawebsite/account_views.py:110
+#: elsawebsite/account_views.py:117
 #, python-format
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 msgstr "Mã kích hoạt %(voucher)s đã được sử dụng. Nếu bạn cần hỗ trợ, xin vui lòng liên hệ với support@elsanow.io"
 
-#: elsawebsite/account_views.py:114
+#: elsawebsite/account_views.py:121
 #, python-format
 msgid "Voucher %(voucher)s does not exist"
 msgstr "Mã kích hoạt %(voucher)s không tồn tại."
 
-#: elsawebsite/account_views.py:125
+#: elsawebsite/account_views.py:133
 msgid "Invalid Code"
 msgstr "Mã kích hoạt không chính xác"
 
-#: elsawebsite/account_views.py:190 elsawebsite/account_views.py:261
-#: elsawebsite/account_views.py:285 elsawebsite/subscribes_views.py:57
-#: elsawebsite/subscribes_views.py:164
-msgid "Invalid captcha"
-msgstr "Mã xác thực captcha không hiệu lực"
-
-#: elsawebsite/account_views.py:245 elsawebsite/account_views.py:501
-#: elsawebsite/account_views.py:580
+#: elsawebsite/account_views.py:262 elsawebsite/account_views.py:536
+#: elsawebsite/account_views.py:619
 msgid "Invalid email/password"
 msgstr "Không đúng email hoặc mật khẩu đăng nhập"
 
-#: elsawebsite/account_views.py:327 templates/pages/redeem.html:97
+#: elsawebsite/account_views.py:353 templates/pages/redeem.html:97
 msgid "Welcome to Elsa!"
 msgstr "Chào mừng đã đến với Elsa!"
 
-#: elsawebsite/account_views.py:336
+#: elsawebsite/account_views.py:360
 msgid "Email already exists. Please sign in."
 msgstr "Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập"
 
-#: elsawebsite/account_views.py:343
+#: elsawebsite/account_views.py:367
 msgid "Please try again without special characters in your password."
 msgstr "Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn"
 
-#: elsawebsite/account_views.py:361
+#: elsawebsite/account_views.py:384
 msgid "Missing email"
 msgstr "Bạn quên điền email"
 
-#: elsawebsite/account_views.py:385
+#: elsawebsite/account_views.py:412
 msgid "Invalid Email Address"
 msgstr "Địa chỉ email không chính xác"
 
-#: elsawebsite/account_views.py:518
+#: elsawebsite/account_views.py:499 elsawebsite/account_views.py:612
+msgid "Only humans allowed!"
+msgstr ""
+
+#: elsawebsite/account_views.py:553
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
-#: elsawebsite/account_views.py:547
+#: elsawebsite/account_views.py:584
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr ""
 
-#: elsawebsite/account_views.py:555
+#: elsawebsite/account_views.py:593
 msgid "Your account was not deleted. Please try again."
-msgstr ""
-
-#: elsawebsite/account_views.py:573
-msgid "Only humans allowed!"
 msgstr ""
 
 #: elsawebsite/free_campaign_views.py:308
@@ -571,7 +580,7 @@ msgstr "Liên hệ"
 
 #: templates/pages/base.html:319 templates/pages/base.html:336
 #: templates/pages/base.html:353 templates/pages/base.html:575
-#: templates/pages/lang/app_menu.html:30 templates/pages/v2/404.html:69
+#: templates/pages/lang/app_menu.html:29 templates/pages/v2/404.html:69
 #: templates/pages/v2/404.html:71 templates/pages/v2/404.html:73
 msgid "FAQs"
 msgstr "Câu hỏi thường gặp"
@@ -604,7 +613,7 @@ msgstr "Luyện nói Tiếng Anh"
 
 #: templates/pages/base.html:385 templates/pages/base.html:402
 #: templates/pages/base.html:419
-#: templates/promo_campaigns/elsa-pro-score-new.html:504
+#: templates/promo_campaigns/elsa-pro-score-new.html:488
 #: templates/promo_campaigns/elsa-pro-score.html:598
 msgid "ELSA Speak"
 msgstr "Học Tiếng Anh cùng ELSA"
@@ -1029,16 +1038,17 @@ msgid "ELSA - Your virtual pronunciation coach"
 msgstr "ELSA - Trợ lý cá nhân hướng dẫn phát âm chuyên biệt"
 
 #: templates/pages/login.html:134
-#: templates/vn/payment/section/login_api_form.html:106
+#: templates/vn/payment/section/login_api_form.html:20
+#: templates/vn/payment/section/login_api_form.html:110
 msgid "Login"
 msgstr "Đăng nhập"
 
 #: templates/pages/login.html:143
-#: templates/vn/payment/section/login_api_form.html:86
+#: templates/vn/payment/section/login_api_form.html:89
 msgid "Login with facebook"
 msgstr "Đăng nhập với tài khoản Facebook"
 
-#: templates/pages/login.html:155 templates/pages/login.html:225
+#: templates/pages/login.html:155 templates/pages/login.html:230
 #: templates/vn/subscribes/process.html:350
 msgid "Email"
 msgstr ""
@@ -1047,56 +1057,57 @@ msgstr ""
 msgid "Password"
 msgstr "Mật khẩu của bạn"
 
-#: templates/pages/login.html:157 templates/pages/login.html:220
+#: templates/pages/login.html:157 templates/pages/login.html:225
 msgid "Forgot your password?"
 msgstr "Quên mật khẩu?"
 
-#: templates/pages/login.html:161 templates/pages/login.html:198
+#: templates/pages/login.html:162 templates/pages/login.html:203
 msgid "Log In"
 msgstr "Đăng nhập"
 
-#: templates/pages/login.html:166 templates/pages/login.html:196
+#: templates/pages/login.html:167 templates/pages/login.html:201
+#: templates/vn/payment/section/login_api_form.html:78
 msgid "Sign Up"
 msgstr "Đăng ký"
 
-#: templates/pages/login.html:172
+#: templates/pages/login.html:173
 msgid "Welcome! Sign up now to start learning!"
 msgstr "Xin chào! Đăng ký ngay để bắt đầu học!"
 
-#: templates/pages/login.html:181
-#: templates/vn/payment/section/login_api_form.html:30
+#: templates/pages/login.html:182
+#: templates/vn/payment/section/login_api_form.html:31
 msgid "Sign up with facebook"
 msgstr "Đăng ký với tài khoản Facebook"
 
-#: templates/pages/login.html:192
+#: templates/pages/login.html:193
 msgid "Your name"
 msgstr "Tên của bạn"
 
-#: templates/pages/login.html:193 templates/pages/v2/contact.html:65
-#: templates/vn/payment/section/login_api_form.html:45
-#: templates/vn/payment/section/login_api_form.html:95
+#: templates/pages/login.html:194 templates/pages/v2/contact.html:65
+#: templates/vn/payment/section/login_api_form.html:46
+#: templates/vn/payment/section/login_api_form.html:98
 msgid "Your email"
 msgstr "Email của bạn"
 
-#: templates/pages/login.html:194
+#: templates/pages/login.html:195
 msgid "Confirm your email"
 msgstr "Xác nhận email của bạn"
 
-#: templates/pages/login.html:195
-#: templates/vn/payment/section/login_api_form.html:50
-#: templates/vn/payment/section/login_api_form.html:100
+#: templates/pages/login.html:196
+#: templates/vn/payment/section/login_api_form.html:51
+#: templates/vn/payment/section/login_api_form.html:103
 msgid "Your password"
 msgstr "Mật khẩu của bạn"
 
-#: templates/pages/login.html:199
+#: templates/pages/login.html:204
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
 msgstr "Đồng ý với <a href=\"/terms\">điều khoản của chúng tôi.</a>"
 
-#: templates/pages/login.html:229
+#: templates/pages/login.html:234
 msgid "Send"
 msgstr "Gửi yêu cầu"
 
-#: templates/pages/login.html:303
+#: templates/pages/login.html:321
 msgid "Email didn't match. Please try again."
 msgstr "Email của bạn không khớp! Vui lòng nhập lại."
 
@@ -1111,6 +1122,10 @@ msgstr "Bạn đã có mã khoá học? Kích hoạt mã tại đây!"
 #: templates/pages/redeem.html:104
 msgid "Voucher Code: "
 msgstr "Mã kích hoạt: "
+
+#: templates/pages/redeem.html:105
+msgid "Enter your code here"
+msgstr ""
 
 #: templates/pages/redeem.html:107
 msgid "Redeem"
@@ -1424,18 +1439,17 @@ msgstr " Bài học thú vị"
 msgid "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
 msgstr "ELSA chỉ cho bạn cách phát âm các thành ngữ, các câu, mẩu hội thoại phổ biến trong tiếng Anh. Hay cả những câu 'cưa cẩm' sến sẩm."
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:161
-#: templates/promo_campaigns/elsa-pro-kr-new.html:482
-#: templates/promo_campaigns/elsa-pro-kr-new.html:507
+#: templates/promo_campaigns/elsa-pro-kr-new.html:158
+#: templates/promo_campaigns/elsa-pro-kr-new.html:442
 #: templates/promo_campaigns/elsa-pro-kr.html:159
 #: templates/promo_campaigns/elsa-pro-kr.html:481
 #: templates/promo_campaigns/elsa-pro-kr.html:508
 #: templates/promo_campaigns/elsa-pro-new.html:162
-#: templates/promo_campaigns/elsa-pro-new.html:461
-#: templates/promo_campaigns/elsa-pro-new.html:467
+#: templates/promo_campaigns/elsa-pro-new.html:462
+#: templates/promo_campaigns/elsa-pro-new.html:468
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:140
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:440
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:467
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:422
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:450
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:137
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:439
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:466
@@ -1459,9 +1473,9 @@ msgstr "ELSA chỉ cho bạn cách phát âm các thành ngữ, các câu, mẩu
 msgid "Upgrade to ELSA PRO"
 msgstr "NÂNG CẤP ELSA PRO"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:169
+#: templates/promo_campaigns/elsa-pro-kr-new.html:166
 #: templates/promo_campaigns/elsa-pro-kr.html:167
-#: templates/promo_campaigns/elsa-pro-new.html:170
+#: templates/promo_campaigns/elsa-pro-new.html:169
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:147
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:145
 #: templates/promo_campaigns/elsa-pro-score-new.html:138
@@ -1472,9 +1486,9 @@ msgstr "NÂNG CẤP ELSA PRO"
 msgid "72 HOUR FLASH SALE!"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:180
+#: templates/promo_campaigns/elsa-pro-kr-new.html:177
 #: templates/promo_campaigns/elsa-pro-kr.html:178
-#: templates/promo_campaigns/elsa-pro-new.html:181
+#: templates/promo_campaigns/elsa-pro-new.html:180
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:158
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:156
 #: templates/promo_campaigns/elsa-pro-test-new.html:188
@@ -1483,9 +1497,9 @@ msgstr ""
 msgid "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 msgstr "Nói tiếng Anh hay hơn <br/>với <span class=\"text-success\">ELSA PRO</span>"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:188
+#: templates/promo_campaigns/elsa-pro-kr-new.html:186
 #: templates/promo_campaigns/elsa-pro-kr.html:186
-#: templates/promo_campaigns/elsa-pro-new.html:189
+#: templates/promo_campaigns/elsa-pro-new.html:188
 #: templates/promo_campaigns/elsa-pro-score-new.html:155
 #: templates/promo_campaigns/elsa-pro-score.html:153
 #: templates/promo_campaigns/elsa-pro-test-new.html:196
@@ -1494,9 +1508,9 @@ msgstr "Nói tiếng Anh hay hơn <br/>với <span class=\"text-success\">ELSA P
 msgid "Hurry! Offer expires in"
 msgstr "Khuyến mãi cực lớn dành cho bạn"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:194
+#: templates/promo_campaigns/elsa-pro-kr-new.html:192
 #: templates/promo_campaigns/elsa-pro-kr.html:192
-#: templates/promo_campaigns/elsa-pro-new.html:194
+#: templates/promo_campaigns/elsa-pro-new.html:193
 #: templates/promo_campaigns/elsa-pro-score-new.html:161
 #: templates/promo_campaigns/elsa-pro-score.html:159
 #: templates/promo_campaigns/elsa-pro-test-new.html:201
@@ -1505,9 +1519,9 @@ msgstr "Khuyến mãi cực lớn dành cho bạn"
 msgid "Hours"
 msgstr "Giờ"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:199
+#: templates/promo_campaigns/elsa-pro-kr-new.html:197
 #: templates/promo_campaigns/elsa-pro-kr.html:197
-#: templates/promo_campaigns/elsa-pro-new.html:199
+#: templates/promo_campaigns/elsa-pro-new.html:198
 #: templates/promo_campaigns/elsa-pro-score-new.html:166
 #: templates/promo_campaigns/elsa-pro-score.html:164
 #: templates/promo_campaigns/elsa-pro-test-new.html:206
@@ -1516,9 +1530,9 @@ msgstr "Giờ"
 msgid "Minutes"
 msgstr "Phút"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:203
+#: templates/promo_campaigns/elsa-pro-kr-new.html:201
 #: templates/promo_campaigns/elsa-pro-kr.html:201
-#: templates/promo_campaigns/elsa-pro-new.html:203
+#: templates/promo_campaigns/elsa-pro-new.html:202
 #: templates/promo_campaigns/elsa-pro-score-new.html:170
 #: templates/promo_campaigns/elsa-pro-score.html:168
 #: templates/promo_campaigns/elsa-pro-test-new.html:210
@@ -1527,16 +1541,16 @@ msgstr "Phút"
 msgid "Seconds"
 msgstr "Giây"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:218
-#: templates/promo_campaigns/elsa-pro-kr-new.html:279
+#: templates/promo_campaigns/elsa-pro-kr-new.html:217
+#: templates/promo_campaigns/elsa-pro-kr-new.html:270
 #: templates/promo_campaigns/elsa-pro-kr.html:216
 #: templates/promo_campaigns/elsa-pro-kr.html:277
 #: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:180
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:177
-#: templates/promo_campaigns/elsa-pro-new.html:218
-#: templates/promo_campaigns/elsa-pro-new.html:278
+#: templates/promo_campaigns/elsa-pro-new.html:217
+#: templates/promo_campaigns/elsa-pro-new.html:276
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:172
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:232
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:230
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:170
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:230
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:177
@@ -1546,7 +1560,7 @@ msgstr "Giây"
 #: templates/promo_campaigns/elsa-pro-one-year-only-new.html:180
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:177
 #: templates/promo_campaigns/elsa-pro-score-new.html:188
-#: templates/promo_campaigns/elsa-pro-score-new.html:251
+#: templates/promo_campaigns/elsa-pro-score-new.html:250
 #: templates/promo_campaigns/elsa-pro-score.html:186
 #: templates/promo_campaigns/elsa-pro-score.html:249
 #: templates/promo_campaigns/elsa-pro-test-new.html:224
@@ -1564,17 +1578,18 @@ msgstr "Giây"
 #: templates/promo_campaigns/elsa-pro.html:191
 #: templates/promo_campaigns/elsa-pro.html:250
 #: templates/vn/payment/section/upgrade_payment_form.html:216
-#: templates/vn/payment/section/upgrade_payment_form.html:236
-#: templates/vn/payment/section/upgrade_payment_form.html:256
-#: templates/vn/payment/section/upgrade_payment_form.html:276
-#: templates/vn/payment/section/upgrade_payment_form.html:296
-#: templates/vn/payment/section/upgrade_payment_form.html:316
+#: templates/vn/payment/section/upgrade_payment_form.html:240
+#: templates/vn/payment/section/upgrade_payment_form.html:264
+#: templates/vn/payment/section/upgrade_payment_form.html:288
+#: templates/vn/payment/section/upgrade_payment_form.html:307
+#: templates/vn/payment/section/upgrade_payment_form.html:331
+#: templates/vn/payment/section/upgrade_payment_form.html:355
 msgid "Discount"
 msgstr "Giảm"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:227
+#: templates/promo_campaigns/elsa-pro-kr-new.html:226
 #: templates/promo_campaigns/elsa-pro-kr.html:225
-#: templates/promo_campaigns/elsa-pro-new.html:227
+#: templates/promo_campaigns/elsa-pro-new.html:226
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:180
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:178
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:185
@@ -1589,19 +1604,19 @@ msgstr "Giảm"
 msgid "Favorite pack"
 msgstr "GÓI PHỔ BIẾN NHẤT"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:230
+#: templates/promo_campaigns/elsa-pro-kr-new.html:229
 #: templates/promo_campaigns/elsa-pro-kr.html:228
 msgid "ELSA PRO <br>pack for lifetime"
 msgstr "Gói ELSA PRO/Không giới hạn"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:243
+#: templates/promo_campaigns/elsa-pro-kr-new.html:241
 #: templates/promo_campaigns/elsa-pro-kr.html:241
-#: templates/promo_campaigns/elsa-pro-new.html:243
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:196
+#: templates/promo_campaigns/elsa-pro-new.html:241
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:195
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:194
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:202
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:202
-#: templates/promo_campaigns/elsa-pro-score-new.html:213
+#: templates/promo_campaigns/elsa-pro-score-new.html:212
 #: templates/promo_campaigns/elsa-pro-score.html:211
 #: templates/promo_campaigns/elsa-pro-test-new.html:248
 #: templates/promo_campaigns/elsa-pro-test.html:248
@@ -1611,26 +1626,26 @@ msgstr "Gói ELSA PRO/Không giới hạn"
 msgid "Purchase lifetime pack"
 msgstr "MUA GÓI TRỌN ĐỜI"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:250
-#: templates/promo_campaigns/elsa-pro-kr-new.html:308
-#: templates/promo_campaigns/elsa-pro-kr-new.html:381
+#: templates/promo_campaigns/elsa-pro-kr-new.html:248
+#: templates/promo_campaigns/elsa-pro-kr-new.html:298
+#: templates/promo_campaigns/elsa-pro-kr-new.html:361
 #: templates/promo_campaigns/elsa-pro-kr.html:248
 #: templates/promo_campaigns/elsa-pro-kr.html:306
 #: templates/promo_campaigns/elsa-pro-kr.html:379
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:244
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:243
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:241
-#: templates/promo_campaigns/elsa-pro-new.html:250
-#: templates/promo_campaigns/elsa-pro-new.html:307
-#: templates/promo_campaigns/elsa-pro-new.html:379
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:203
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:260
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:331
+#: templates/promo_campaigns/elsa-pro-new.html:248
+#: templates/promo_campaigns/elsa-pro-new.html:308
+#: templates/promo_campaigns/elsa-pro-new.html:380
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:202
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:258
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:329
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:201
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:258
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:330
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:281
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:281
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:245
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:244
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:241
 #: templates/promo_campaigns/elsa-pro-test-new.html:255
 #: templates/promo_campaigns/elsa-pro-test-new.html:307
@@ -1650,26 +1665,26 @@ msgstr "MUA GÓI TRỌN ĐỜI"
 msgid "Elsa dictionary"
 msgstr "Từ điển ELSA"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:254
-#: templates/promo_campaigns/elsa-pro-kr-new.html:312
-#: templates/promo_campaigns/elsa-pro-kr-new.html:391
+#: templates/promo_campaigns/elsa-pro-kr-new.html:252
+#: templates/promo_campaigns/elsa-pro-kr-new.html:302
+#: templates/promo_campaigns/elsa-pro-kr-new.html:371
 #: templates/promo_campaigns/elsa-pro-kr.html:252
 #: templates/promo_campaigns/elsa-pro-kr.html:310
 #: templates/promo_campaigns/elsa-pro-kr.html:389
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:254
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:253
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:251
-#: templates/promo_campaigns/elsa-pro-new.html:254
-#: templates/promo_campaigns/elsa-pro-new.html:311
-#: templates/promo_campaigns/elsa-pro-new.html:389
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:207
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:264
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:341
+#: templates/promo_campaigns/elsa-pro-new.html:252
+#: templates/promo_campaigns/elsa-pro-new.html:312
+#: templates/promo_campaigns/elsa-pro-new.html:390
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:206
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:262
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:339
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:205
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:262
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:340
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:291
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:291
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:255
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:254
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:251
 #: templates/promo_campaigns/elsa-pro-test-new.html:259
 #: templates/promo_campaigns/elsa-pro-test-new.html:311
@@ -1689,18 +1704,18 @@ msgstr "Từ điển ELSA"
 msgid "Lessons' contents are updated constantly"
 msgstr "Nội dung bài học cập nhật liên tục"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:258
-#: templates/promo_campaigns/elsa-pro-kr-new.html:316
+#: templates/promo_campaigns/elsa-pro-kr-new.html:256
+#: templates/promo_campaigns/elsa-pro-kr-new.html:306
 #: templates/promo_campaigns/elsa-pro-kr.html:256
 #: templates/promo_campaigns/elsa-pro-kr.html:314
-#: templates/promo_campaigns/elsa-pro-new.html:258
-#: templates/promo_campaigns/elsa-pro-new.html:315
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:211
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:268
+#: templates/promo_campaigns/elsa-pro-new.html:256
+#: templates/promo_campaigns/elsa-pro-new.html:316
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:210
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:266
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:209
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:266
-#: templates/promo_campaigns/elsa-pro-score-new.html:229
-#: templates/promo_campaigns/elsa-pro-score-new.html:288
+#: templates/promo_campaigns/elsa-pro-score-new.html:228
+#: templates/promo_campaigns/elsa-pro-score-new.html:287
 #: templates/promo_campaigns/elsa-pro-score.html:227
 #: templates/promo_campaigns/elsa-pro-score.html:286
 #: templates/promo_campaigns/elsa-pro-test-new.html:263
@@ -1714,34 +1729,34 @@ msgstr "Nội dung bài học cập nhật liên tục"
 msgid "lessons"
 msgstr " bài học"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:286
+#: templates/promo_campaigns/elsa-pro-kr-new.html:277
 #: templates/promo_campaigns/elsa-pro-kr.html:284
 msgid "ELSA PRO <br>pack for 1-year"
 msgstr "Gói ELSA PRO một năm"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:301
+#: templates/promo_campaigns/elsa-pro-kr-new.html:291
 #: templates/promo_campaigns/elsa-pro-kr.html:299
-#: templates/promo_campaigns/elsa-pro-new.html:300
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:253
+#: templates/promo_campaigns/elsa-pro-new.html:301
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:251
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:251
-#: templates/promo_campaigns/elsa-pro-score-new.html:273
+#: templates/promo_campaigns/elsa-pro-score-new.html:272
 #: templates/promo_campaigns/elsa-pro-score.html:271
 #: templates/promo_campaigns/elsa-pro.html:271
 msgid "Purchase 1-year pack"
 msgstr "MUA GÓI 1 NĂM"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:359
+#: templates/promo_campaigns/elsa-pro-kr-new.html:341
 #: templates/promo_campaigns/elsa-pro-kr.html:357
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:222
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:221
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:219
-#: templates/promo_campaigns/elsa-pro-new.html:357
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:310
+#: templates/promo_campaigns/elsa-pro-new.html:358
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:308
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:308
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:259
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:259
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:222
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:221
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:219
-#: templates/promo_campaigns/elsa-pro-score-new.html:308
+#: templates/promo_campaigns/elsa-pro-score-new.html:307
 #: templates/promo_campaigns/elsa-pro-score.html:306
 #: templates/promo_campaigns/elsa-pro-test-new.html:409
 #: templates/promo_campaigns/elsa-pro-test.html:409
@@ -1754,18 +1769,18 @@ msgstr "MUA GÓI 1 NĂM"
 msgid "Learn English 100%% more effectively with ELSA PRO"
 msgstr "Học tiếng anh 100%% hiệu quả với ELSA PRO"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:362
+#: templates/promo_campaigns/elsa-pro-kr-new.html:344
 #: templates/promo_campaigns/elsa-pro-kr.html:360
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:225
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:224
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:222
-#: templates/promo_campaigns/elsa-pro-new.html:360
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:313
+#: templates/promo_campaigns/elsa-pro-new.html:361
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:311
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:311
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:262
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:262
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:225
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:224
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:222
-#: templates/promo_campaigns/elsa-pro-score-new.html:311
+#: templates/promo_campaigns/elsa-pro-score-new.html:310
 #: templates/promo_campaigns/elsa-pro-score.html:309
 #: templates/promo_campaigns/elsa-pro-test-new.html:412
 #: templates/promo_campaigns/elsa-pro-test.html:412
@@ -1777,14 +1792,14 @@ msgstr "Học tiếng anh 100%% hiệu quả với ELSA PRO"
 msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
 msgstr "Với ELSA PRO, chúng tôi giúp bạn phát âm <span class=\"font-weight-semibold\">từ vựng tốt hơn</span>, mọi người <span class=\"font-weight-semibold\">hiểu bạn hơn</span>, mang đến cho bạn <span class=\"font-weight-semibold\">sự tự tin</span>."
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:368
+#: templates/promo_campaigns/elsa-pro-kr-new.html:349
 #: templates/promo_campaigns/elsa-pro-kr.html:366
-#: templates/promo_campaigns/elsa-pro-new.html:366
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:319
+#: templates/promo_campaigns/elsa-pro-new.html:367
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:317
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:317
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:268
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:268
-#: templates/promo_campaigns/elsa-pro-score-new.html:317
+#: templates/promo_campaigns/elsa-pro-score-new.html:316
 #: templates/promo_campaigns/elsa-pro-score.html:315
 #: templates/promo_campaigns/elsa-pro-test-new.html:418
 #: templates/promo_campaigns/elsa-pro-test.html:418
@@ -1794,18 +1809,18 @@ msgstr "Với ELSA PRO, chúng tôi giúp bạn phát âm <span class=\"font-wei
 msgid "Upgrade now"
 msgstr "NÂNG CẤP NGAY"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:374
+#: templates/promo_campaigns/elsa-pro-kr-new.html:354
 #: templates/promo_campaigns/elsa-pro-kr.html:372
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:237
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:236
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:234
-#: templates/promo_campaigns/elsa-pro-new.html:372
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:324
+#: templates/promo_campaigns/elsa-pro-new.html:373
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:322
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:323
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:274
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:274
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:238
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:237
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:234
-#: templates/promo_campaigns/elsa-pro-score-new.html:323
+#: templates/promo_campaigns/elsa-pro-score-new.html:322
 #: templates/promo_campaigns/elsa-pro-score.html:321
 #: templates/promo_campaigns/elsa-pro-test-new.html:424
 #: templates/promo_campaigns/elsa-pro-test.html:424
@@ -1817,18 +1832,18 @@ msgstr "NÂNG CẤP NGAY"
 msgid "Functions"
 msgstr "Tính năng"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:375
+#: templates/promo_campaigns/elsa-pro-kr-new.html:355
 #: templates/promo_campaigns/elsa-pro-kr.html:373
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:238
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:237
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:235
-#: templates/promo_campaigns/elsa-pro-new.html:373
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:325
+#: templates/promo_campaigns/elsa-pro-new.html:374
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:323
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:324
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:275
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:275
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:239
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:238
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:235
-#: templates/promo_campaigns/elsa-pro-score-new.html:324
+#: templates/promo_campaigns/elsa-pro-score-new.html:323
 #: templates/promo_campaigns/elsa-pro-score.html:322
 #: templates/promo_campaigns/elsa-pro-test-new.html:425
 #: templates/promo_campaigns/elsa-pro-test.html:425
@@ -1840,18 +1855,18 @@ msgstr "Tính năng"
 msgid "Free"
 msgstr "Miễn Phí"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:376
+#: templates/promo_campaigns/elsa-pro-kr-new.html:356
 #: templates/promo_campaigns/elsa-pro-kr.html:374
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:239
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:238
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:236
-#: templates/promo_campaigns/elsa-pro-new.html:374
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:326
+#: templates/promo_campaigns/elsa-pro-new.html:375
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:324
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:325
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:276
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:276
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:240
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:239
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:236
-#: templates/promo_campaigns/elsa-pro-score-new.html:325
+#: templates/promo_campaigns/elsa-pro-score-new.html:324
 #: templates/promo_campaigns/elsa-pro-score.html:323
 #: templates/promo_campaigns/elsa-pro-test-new.html:426
 #: templates/promo_campaigns/elsa-pro-test.html:426
@@ -1863,18 +1878,18 @@ msgstr "Miễn Phí"
 msgid "PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:401
+#: templates/promo_campaigns/elsa-pro-kr-new.html:381
 #: templates/promo_campaigns/elsa-pro-kr.html:399
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:264
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:263
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:261
-#: templates/promo_campaigns/elsa-pro-new.html:399
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:351
+#: templates/promo_campaigns/elsa-pro-new.html:400
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:349
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:350
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:301
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:301
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:265
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:264
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:261
-#: templates/promo_campaigns/elsa-pro-score-new.html:350
+#: templates/promo_campaigns/elsa-pro-score-new.html:349
 #: templates/promo_campaigns/elsa-pro-score.html:348
 #: templates/promo_campaigns/elsa-pro-test-new.html:451
 #: templates/promo_campaigns/elsa-pro-test.html:451
@@ -1883,23 +1898,23 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas-new.html:257
 #: templates/promo_campaigns/elsa-pro-xmas.html:253
 #: templates/promo_campaigns/elsa-pro.html:370
-#: templates/promo_campaigns/growth/growth_1.html:480
-#: templates/promo_campaigns/growth/growth_1.html:580
+#: templates/promo_campaigns/growth/growth_1.html:274
+#: templates/promo_campaigns/growth/growth_1.html:380
 msgid "Lessons"
 msgstr " Bài học thú vị"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:418
+#: templates/promo_campaigns/elsa-pro-kr-new.html:398
 #: templates/promo_campaigns/elsa-pro-kr.html:416
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:281
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:280
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:278
-#: templates/promo_campaigns/elsa-pro-new.html:416
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:368
+#: templates/promo_campaigns/elsa-pro-new.html:417
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:366
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:367
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:318
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:318
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:282
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:281
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:278
-#: templates/promo_campaigns/elsa-pro-score-new.html:367
+#: templates/promo_campaigns/elsa-pro-score-new.html:366
 #: templates/promo_campaigns/elsa-pro-score.html:365
 #: templates/promo_campaigns/elsa-pro-test-new.html:468
 #: templates/promo_campaigns/elsa-pro-test.html:468
@@ -1911,18 +1926,18 @@ msgstr " Bài học thú vị"
 msgid "Pronounce<br /> more clearly"
 msgstr "Phát âm <br/> rõ hơn"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:427
+#: templates/promo_campaigns/elsa-pro-kr-new.html:407
 #: templates/promo_campaigns/elsa-pro-kr.html:425
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:290
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:289
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:287
-#: templates/promo_campaigns/elsa-pro-new.html:425
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:377
+#: templates/promo_campaigns/elsa-pro-new.html:426
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:375
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:376
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:327
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:327
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:291
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:290
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:287
-#: templates/promo_campaigns/elsa-pro-score-new.html:376
+#: templates/promo_campaigns/elsa-pro-score-new.html:375
 #: templates/promo_campaigns/elsa-pro-score.html:374
 #: templates/promo_campaigns/elsa-pro-test-new.html:477
 #: templates/promo_campaigns/elsa-pro-test.html:477
@@ -1934,18 +1949,18 @@ msgstr "Phát âm <br/> rõ hơn"
 msgid "Easier<br /> to talk"
 msgstr "Nói chuyện <br /> dễ dàng hơn"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:436
+#: templates/promo_campaigns/elsa-pro-kr-new.html:416
 #: templates/promo_campaigns/elsa-pro-kr.html:434
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:299
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:298
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:296
-#: templates/promo_campaigns/elsa-pro-new.html:434
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:386
+#: templates/promo_campaigns/elsa-pro-new.html:435
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:384
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:385
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:336
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:336
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:300
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:299
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:296
-#: templates/promo_campaigns/elsa-pro-score-new.html:385
+#: templates/promo_campaigns/elsa-pro-score-new.html:384
 #: templates/promo_campaigns/elsa-pro-score.html:383
 #: templates/promo_campaigns/elsa-pro-test-new.html:486
 #: templates/promo_campaigns/elsa-pro-test.html:486
@@ -1957,45 +1972,15 @@ msgstr "Nói chuyện <br /> dễ dàng hơn"
 msgid "More confident"
 msgstr "<br/> Tự tin hơn"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:457
-#: templates/promo_campaigns/elsa-pro-kr.html:454
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:319
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:316
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:406
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:405
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:356
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:356
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:320
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:316
-#: templates/promo_campaigns/elsa-pro-test-new.html:506
-#: templates/promo_campaigns/elsa-pro-test.html:506
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:356
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:356
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:312
-#: templates/promo_campaigns/elsa-pro-xmas.html:308
-#: templates/promo_campaigns/elsa-pro.html:425
-msgid "Activate Elsa code"
-msgstr "Kích Hoạt Mã Code Elsa"
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:472
-#: templates/promo_campaigns/elsa-pro-kr.html:470
-msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
-msgstr "Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn"
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:475
-#: templates/promo_campaigns/elsa-pro-kr.html:473
-msgid "Please remember to check your MAILBOX/ SPAM regularly."
-msgstr ""
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:499
+#: templates/promo_campaigns/elsa-pro-kr-new.html:434
 #: templates/promo_campaigns/elsa-pro-kr.html:499
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:370
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:352
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:368
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:458
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:440
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:457
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:407
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:407
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:371
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:353
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:368
 #: templates/promo_campaigns/elsa-pro-thankgiving-new.html:407
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:407
@@ -2006,16 +1991,16 @@ msgstr ""
 msgid "Practice your pronunciation more easily,<br />100%% accurately with Elsa Speak"
 msgstr "Luyện phát âm dễ dàng,<br />chính xác 100%% với Elsa Speak"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:567
+#: templates/promo_campaigns/elsa-pro-kr-new.html:498
 #: templates/promo_campaigns/elsa-pro-kr.html:667
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:427
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:408
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:512
-#: templates/promo_campaigns/elsa-pro-new.html:531
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:526
+#: templates/promo_campaigns/elsa-pro-new.html:529
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:508
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:625
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:590
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:590
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:428
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:409
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:512
 #: templates/promo_campaigns/elsa-pro-test-new.html:646
 #: templates/promo_campaigns/elsa-pro-test.html:646
@@ -2027,18 +2012,18 @@ msgstr "Luyện phát âm dễ dàng,<br />chính xác 100%% với Elsa Speak"
 msgid "Elsa Speak"
 msgstr "Học Tiếng Anh cùng ELSA"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:578
+#: templates/promo_campaigns/elsa-pro-kr-new.html:509
 #: templates/promo_campaigns/elsa-pro-kr.html:678
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:438
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:419
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:523
-#: templates/promo_campaigns/elsa-pro-new.html:542
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:537
+#: templates/promo_campaigns/elsa-pro-new.html:540
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:519
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:636
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:601
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:601
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:439
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:420
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:523
-#: templates/promo_campaigns/elsa-pro-score-new.html:515
+#: templates/promo_campaigns/elsa-pro-score-new.html:499
 #: templates/promo_campaigns/elsa-pro-score.html:609
 #: templates/promo_campaigns/elsa-pro-test-new.html:657
 #: templates/promo_campaigns/elsa-pro-test.html:657
@@ -2049,6 +2034,33 @@ msgstr "Học Tiếng Anh cùng ELSA"
 #: templates/promo_campaigns/elsa-pro.html:656
 msgid "Support"
 msgstr "Hỗ trợ"
+
+#: templates/promo_campaigns/elsa-pro-kr.html:454
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:318
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:316
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:404
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:405
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:356
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:356
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:319
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:316
+#: templates/promo_campaigns/elsa-pro-test-new.html:506
+#: templates/promo_campaigns/elsa-pro-test.html:506
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:356
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:356
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:312
+#: templates/promo_campaigns/elsa-pro-xmas.html:308
+#: templates/promo_campaigns/elsa-pro.html:425
+msgid "Activate Elsa code"
+msgstr "Kích Hoạt Mã Code Elsa"
+
+#: templates/promo_campaigns/elsa-pro-kr.html:470
+msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
+msgstr "Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn"
+
+#: templates/promo_campaigns/elsa-pro-kr.html:473
+msgid "Please remember to check your MAILBOX/ SPAM regularly."
+msgstr ""
 
 #: templates/promo_campaigns/elsa-pro-kr.html:553
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:410
@@ -2066,7 +2078,7 @@ msgstr "Chọn gói học"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:563
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:443
-#: templates/promo_campaigns/elsa-pro-new.html:230
+#: templates/promo_campaigns/elsa-pro-new.html:229
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:183
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:181
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:520
@@ -2088,7 +2100,7 @@ msgstr "Chọn gói học"
 #: templates/promo_campaigns/elsa-pro.html:540
 #: templates/vn/payment/section/upgrade_payment_form.html:205
 msgid "ELSA PRO pack for lifetime"
-msgstr "Gói ELSA PRO/Không giới hạn"
+msgstr "Gói ELSA PRO không giới hạn"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:578
 #: templates/promo_campaigns/elsa-pro-kr.html:609
@@ -2113,16 +2125,16 @@ msgid "Saving"
 msgstr "Giảm"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:592
-#: templates/promo_campaigns/elsa-pro-new.html:285
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:239
+#: templates/promo_campaigns/elsa-pro-new.html:283
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:237
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:237
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:549
-#: templates/promo_campaigns/elsa-pro-score-new.html:259
+#: templates/promo_campaigns/elsa-pro-score-new.html:258
 #: templates/promo_campaigns/elsa-pro-score.html:257
 #: templates/promo_campaigns/elsa-pro-score.html:528
 #: templates/promo_campaigns/elsa-pro.html:257
 #: templates/promo_campaigns/elsa-pro.html:569
-#: templates/vn/payment/section/upgrade_payment_form.html:243
+#: templates/vn/payment/section/upgrade_payment_form.html:246
 msgid "ELSA PRO pack for 1-year"
 msgstr "Gói ELSA PRO một năm"
 
@@ -2151,7 +2163,6 @@ msgstr "Thanh toán với Paypal"
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:552
 #: templates/promo_campaigns/elsa-pro-xmas.html:472
 #: templates/promo_campaigns/elsa-pro.html:607
-#: templates/vn/payment/section/upgrade_payment_form.html:352
 msgid "Please don't refresh the page after you make your purchase"
 msgstr "Sau khi thanh toán xong hãy đợi chúng tôi xử lý, xin đừng đóng/làm mới trang web"
 
@@ -2165,7 +2176,6 @@ msgstr "Sau khi thanh toán xong hãy đợi chúng tôi xử lý, xin đừng �
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:557
 #: templates/promo_campaigns/elsa-pro-xmas.html:477
 #: templates/promo_campaigns/elsa-pro.html:612
-#: templates/vn/payment/section/upgrade_payment_form.html:356
 msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr "Chú ý: Đối với chuyển khoản vào cuối tuần, vì các ngân hàng đóng cửa nên ELSA chỉ nhận được thanh toán vào thứ hai, vì vậy chúng tôi sẽ xử lý đơn hàng của bạn vào cuối ngày hôm đó."
 
@@ -2193,9 +2203,9 @@ msgstr "Ưu đãi duy nhất<br> cho 300 người đầu tiên!"
 msgid "ELSA Pro Lifetime membership"
 msgstr "Học phí gói không giới hạn"
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:208
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:231
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:354
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:207
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:230
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:336
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:205
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:228
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:350
@@ -2209,13 +2219,10 @@ msgstr "Học phí gói không giới hạn"
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
 msgstr "Nhận %(discount)s%% giảm giá <br>gói trọn đời!"
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:324
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:321
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:411
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:410
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:361
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:361
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:325
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:321
 #: templates/promo_campaigns/elsa-pro-thankgiving-new.html:361
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:361
@@ -2288,7 +2295,7 @@ msgstr "Tổng tiền thanh toán"
 msgid "Plus applicable taxes"
 msgstr "Đã bao gồm thuế"
 
-#: templates/promo_campaigns/elsa-pro-new.html:452
+#: templates/promo_campaigns/elsa-pro-new.html:453
 msgid "Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak"
 msgstr "Luyện phát âm dễ dàng,<br />chính xác 100%% với Elsa Speak"
 
@@ -2350,9 +2357,9 @@ msgstr "<strong class=\"free-membership\">Một lần duy nhất giảm %(discou
 msgid "ELSA Pro Annual membership"
 msgstr "Gói ELSA Pro một năm"
 
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:208
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:232
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:354
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:207
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:231
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:336
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:205
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:228
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:350
@@ -2369,42 +2376,42 @@ msgstr "Gói ELSA PRO một năm"
 msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 msgstr "Cải thiện kỹ năng nói Tiếng Anh <br/>với <span class=\"text-success\">ELSA PRO</span>"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:221
-#: templates/promo_campaigns/elsa-pro-score-new.html:280
-#: templates/promo_campaigns/elsa-pro-score-new.html:330
+#: templates/promo_campaigns/elsa-pro-score-new.html:220
+#: templates/promo_campaigns/elsa-pro-score-new.html:279
+#: templates/promo_campaigns/elsa-pro-score-new.html:329
 #: templates/promo_campaigns/elsa-pro-score.html:219
 #: templates/promo_campaigns/elsa-pro-score.html:278
 #: templates/promo_campaigns/elsa-pro-score.html:328
 msgid "ELSA dictionary"
 msgstr "Từ điển ELSA"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:225
-#: templates/promo_campaigns/elsa-pro-score-new.html:284
-#: templates/promo_campaigns/elsa-pro-score-new.html:340
+#: templates/promo_campaigns/elsa-pro-score-new.html:224
+#: templates/promo_campaigns/elsa-pro-score-new.html:283
+#: templates/promo_campaigns/elsa-pro-score-new.html:339
 #: templates/promo_campaigns/elsa-pro-score.html:223
 #: templates/promo_campaigns/elsa-pro-score.html:282
 #: templates/promo_campaigns/elsa-pro-score.html:338
 msgid "Constantly updated lesson content"
 msgstr "Liên tục cải tiến nội dung bài học"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:405
+#: templates/promo_campaigns/elsa-pro-score-new.html:404
 #: templates/promo_campaigns/elsa-pro-score.html:403
 msgid "Activate ELSA code"
 msgstr "Kích Hoạt Mã Code Elsa"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:438
-#: templates/promo_campaigns/elsa-pro-score-new.html:463
+#: templates/promo_campaigns/elsa-pro-score-new.html:422
+#: templates/promo_campaigns/elsa-pro-score-new.html:448
 #: templates/promo_campaigns/elsa-pro-score.html:436
 #: templates/promo_campaigns/elsa-pro-score.html:463
 msgid "GET ELSA PRO"
 msgstr "MUA ELSA PRO"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:453
+#: templates/promo_campaigns/elsa-pro-score-new.html:437
 #: templates/promo_campaigns/elsa-pro-score.html:453
 msgid "Practice your pronunciation"
 msgstr "Luyện tập phát âm"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:454
+#: templates/promo_campaigns/elsa-pro-score-new.html:438
 #: templates/promo_campaigns/elsa-pro-score.html:454
 msgid "improve your accuracy with ELSA PRO"
 msgstr "Nâng cao độ chính xác của bạn với ELSA PRO"
@@ -2415,9 +2422,9 @@ msgstr "Chú ý: Đối với chuyển khoản vào cuối tuần, vì các ngâ
 
 #: templates/promo_campaigns/elsa-pro-test-new.html:285
 #: templates/promo_campaigns/elsa-pro-test.html:285
-#: templates/vn/payment/section/upgrade_payment_form.html:303
+#: templates/vn/payment/section/upgrade_payment_form.html:313
 msgid "ELSA PRO pack for 1-month"
-msgstr "Gói ELSA PRO một năm"
+msgstr "Gói ELSA PRO một tháng"
 
 #: templates/promo_campaigns/elsa-pro-test-new.html:300
 #: templates/promo_campaigns/elsa-pro-test.html:300
@@ -2426,6 +2433,7 @@ msgstr "MUA GÓI 1 THÁNG"
 
 #: templates/promo_campaigns/elsa-pro-test-new.html:338
 #: templates/promo_campaigns/elsa-pro-test.html:338
+#: templates/vn/payment/section/upgrade_payment_form.html:337
 msgid "ELSA PRO pack for 1-day"
 msgstr "Gói ELSA PRO một ngày"
 
@@ -2459,152 +2467,151 @@ msgstr ""
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
 msgstr "Luyện phát âm dễ dàng,<br />chính xác 100%% với Elsa Speak"
 
-#: templates/promo_campaigns/growth/growth_1.html:428
+#: templates/promo_campaigns/growth/growth_1.html:225
 msgid "Why ELSA Pro?"
 msgstr "Tại sao nên chọn ELSA PRO?"
 
-#: templates/promo_campaigns/growth/growth_1.html:432
+#: templates/promo_campaigns/growth/growth_1.html:229
 msgid "Features"
 msgstr "Tính năng"
 
-#: templates/promo_campaigns/growth/growth_1.html:433
+#: templates/promo_campaigns/growth/growth_1.html:230
 msgid "ELSA Free"
 msgstr "ELSA miễn phí"
 
-#: templates/promo_campaigns/growth/growth_1.html:434
+#: templates/promo_campaigns/growth/growth_1.html:231
 msgid "ELSA Pro"
 msgstr ""
 
-#: templates/promo_campaigns/growth/growth_1.html:438
+#: templates/promo_campaigns/growth/growth_1.html:234
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
 
-#: templates/promo_campaigns/growth/growth_1.html:440
+#: templates/promo_campaigns/growth/growth_1.html:236
 msgid "3000+"
 msgstr ""
 
-#: templates/promo_campaigns/growth/growth_1.html:443
+#: templates/promo_campaigns/growth/growth_1.html:239
 msgid "Ad-Free to Stay Focuses on Your Learning"
 msgstr "Không có quảng cáo giúp bạn tập trung học tốt hơn."
 
-#: templates/promo_campaigns/growth/growth_1.html:448
-#: templates/promo_campaigns/growth/growth_1.html:502
-#: templates/promo_campaigns/growth/growth_1.html:610
+#: templates/promo_campaigns/growth/growth_1.html:244
+#: templates/promo_campaigns/growth/growth_1.html:294
+#: templates/promo_campaigns/growth/growth_1.html:414
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr "Phân tích chi tiết về Điểm số Phát âm"
 
-#: templates/promo_campaigns/growth/growth_1.html:453
+#: templates/promo_campaigns/growth/growth_1.html:249
 msgid "Daily Customized Coaching Program"
 msgstr "Chương trình học mỗi ngày được cá nhân hóa."
 
-#: templates/promo_campaigns/growth/growth_1.html:458
+#: templates/promo_campaigns/growth/growth_1.html:254
 msgid "Track Your Progress and Achievements"
 msgstr "Theo dõi Kết quả và Tiến Độ Học."
 
-#: templates/promo_campaigns/growth/growth_1.html:467
+#: templates/promo_campaigns/growth/growth_1.html:263
 msgid "ELSA Pro Benefits"
 msgstr "Lợi ích của ELSA Pro"
 
-#: templates/promo_campaigns/growth/growth_1.html:468
+#: templates/promo_campaigns/growth/growth_1.html:264
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Tiến bộ nhanh hơn với quyền truy cập đầy đủ vào những thứ mới nhất và tuyệt vời nhất từ ELSA"
 
-#: templates/promo_campaigns/growth/growth_1.html:481
-#: templates/promo_campaigns/growth/growth_1.html:581
+#: templates/promo_campaigns/growth/growth_1.html:275
+#: templates/promo_campaigns/growth/growth_1.html:381
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "Chúng tôi đã thiết kế hơn 3000 bài học tập trung vào 22 kỹ năng trọng yếu để bạn thành thạo kỹ năng phát âm tiếng Anh. Đội ngũ ELSA hiện vẫn liên tục phát triển nhiều bài học hơn nữa!"
 
-#: templates/promo_campaigns/growth/growth_1.html:491
-#: templates/promo_campaigns/growth/growth_1.html:595
+#: templates/promo_campaigns/growth/growth_1.html:284
+#: templates/promo_campaigns/growth/growth_1.html:397
 msgid "Ad-Free"
 msgstr "Không có quảng cáo"
 
-#: templates/promo_campaigns/growth/growth_1.html:492
-#: templates/promo_campaigns/growth/growth_1.html:596
+#: templates/promo_campaigns/growth/growth_1.html:285
+#: templates/promo_campaigns/growth/growth_1.html:398
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Thời gian của bạn hết sức quý giá. Trải nghiệm không quảng cáo với gói học ELSA Pro sẽ mang đến cho bạn sự tập trung cao độ để hoàn thành các bài học thật nhanh."
 
-#: templates/promo_campaigns/growth/growth_1.html:503
-#: templates/promo_campaigns/growth/growth_1.html:611
+#: templates/promo_campaigns/growth/growth_1.html:295
+#: templates/promo_campaigns/growth/growth_1.html:415
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "Với ELSA Pro, bạn sẽ hiểu rõ hơn về điểm mạnh và điểm yếu về khả năng phát âm của mình. Với công nghệ AI, bạn sẽ nhanh chóng xác định được các vấn đề cần được tập trung cải thiện."
 
-#: templates/promo_campaigns/growth/growth_1.html:513
-#: templates/promo_campaigns/growth/growth_1.html:625
+#: templates/promo_campaigns/growth/growth_1.html:304
+#: templates/promo_campaigns/growth/growth_1.html:431
 msgid "Daily Customized Learning Plans"
 msgstr "Kế hoạch học tập được tùy chỉnh mỗi ngày "
 
-#: templates/promo_campaigns/growth/growth_1.html:514
-#: templates/promo_campaigns/growth/growth_1.html:626
+#: templates/promo_campaigns/growth/growth_1.html:305
+#: templates/promo_campaigns/growth/growth_1.html:432
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "ELSA liên tục đánh giá khả năng phát âm tiếng Anh của bạn. Mỗi ngày, ELSA sẽ cung cấp một kế hoạch học được thiết kế cá nhân hóa nhằm giúp bạn tiến bộ nhanh chóng hơn."
 
-#: templates/promo_campaigns/growth/growth_1.html:524
-#: templates/promo_campaigns/growth/growth_1.html:640
+#: templates/promo_campaigns/growth/growth_1.html:314
+#: templates/promo_campaigns/growth/growth_1.html:448
 msgid "Track Your Progress"
 msgstr "Theo dõi Tiến độ Học tập"
 
-#: templates/promo_campaigns/growth/growth_1.html:525
-#: templates/promo_campaigns/growth/growth_1.html:641
+#: templates/promo_campaigns/growth/growth_1.html:315
+#: templates/promo_campaigns/growth/growth_1.html:449
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA theo dõi tiến độ học để cho thấy sự tiến bộ của bạn. Bạn sẽ ngạc nhiên khi biết mình sẽ tiến bộ nhanh chóng như thế nào"
 
-#: templates/promo_campaigns/growth/growth_1.html:655
+#: templates/promo_campaigns/growth/growth_1.html:468
 msgid "Anybody can speak English confidently"
 msgstr "Bất cứ ai cũng có thể giao tiếp tiếng Anh một cách tự tin nhất"
 
-#: templates/promo_campaigns/growth/growth_1.html:666
+#: templates/promo_campaigns/growth/growth_1.html:478
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Tôi chưa bao giờ nghĩ rằng mình có thể loại bỏ được chất giọng nặng của mình khi nói tiếng Anh... Nhờ tìm ra ứng dụng này, tôi đã có thể xác định rõ các vấn đề cần khắc phục với phát âm tiếng Anh của mình mà trước đây tôi không nhận ra. Tôi đang bắt đầu nhận thấy được sự tiến bộ to lớn trong giao tiếp của mình. "
 
-#: templates/promo_campaigns/growth/growth_1.html:676
+#: templates/promo_campaigns/growth/growth_1.html:487
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
 msgstr "Tôi vô cùng yêu ứng dụng này! Nhờ có công cụ này, tôi đã có thể giao tiếp lưu loát và cải thiện chất giọng nặng của mình. Tôi có thể nhận thấy sự tiến bộ chỉ sau 3 tháng sử dụng.... khi tôi nói vào ứng dụng Google Dịch, kết quả cho thấy tôi nói đúng đến 85%, tốt hơn nhiều so với trước đây. "
 
-#: templates/promo_campaigns/growth/growth_1.html:686
+#: templates/promo_campaigns/growth/growth_1.html:496
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr "Ứng dụng này thật tuyệt vời. Tôi không bao giờ viết đánh giá cho ứng dụng nào. Nhưng ứng dụng này thì thật sự để lại ấn tượng lớn với tôi, thiết kế thân thiện với người dùng, nhiều khuyến mãi. Tôi đã mua gói học 1 năm. Rất cảm ơn đội ngũ phát triển ứng dụng này! "
 
-#: templates/promo_campaigns/growth/growth_1.html:696
-#: templates/promo_campaigns/growth/growth_1.html:706
+#: templates/promo_campaigns/growth/growth_1.html:505
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
 
-#: templates/promo_campaigns/growth/growth_1.html:716
+#: templates/promo_campaigns/growth/growth_1.html:515
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Tham gia cùng hàng triệu người nói tiếng Anh tự tin hơn với ELSA"
 
-#: templates/promo_campaigns/growth/growth_1.html:720
+#: templates/promo_campaigns/growth/growth_1.html:519
 msgid "4.6 Stars"
 msgstr "4.6 Sao"
 
-#: templates/promo_campaigns/growth/growth_1.html:721
+#: templates/promo_campaigns/growth/growth_1.html:520
 msgid "Average rating"
 msgstr "Đánh giá trung bình"
 
-#: templates/promo_campaigns/growth/growth_1.html:725
+#: templates/promo_campaigns/growth/growth_1.html:524
 msgid "175K+ Ratings"
 msgstr "175K Đánh giá"
 
-#: templates/promo_campaigns/growth/growth_1.html:726
-#: templates/promo_campaigns/growth/growth_1.html:731
+#: templates/promo_campaigns/growth/growth_1.html:525
+#: templates/promo_campaigns/growth/growth_1.html:530
 msgid "On iOS and Google Play"
 msgstr "Trên iOS và Google Play"
 
-#: templates/promo_campaigns/growth/growth_1.html:730
+#: templates/promo_campaigns/growth/growth_1.html:529
 msgid "13M+ Downloads"
 msgstr "13M+ lượt tải về"
 
-#: templates/promo_campaigns/growth/growth_1.html:768
+#: templates/promo_campaigns/growth/growth_1.html:567
 msgid "The best way to improve your English speaking skills"
 msgstr "Phương pháp tốt nhất để cải thiện kỹ năng nói tiếng Anh"
 
-#: templates/promo_campaigns/growth/growth_1.html:771
+#: templates/promo_campaigns/growth/growth_1.html:570
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
 
 #: templates/promo_campaigns/section/stripe_section.html:13
-#: templates/vn/payment/section/upgrade_payment_form.html:439
+#: templates/vn/payment/section/upgrade_payment_form.html:423
 msgid "Confirm"
 msgstr ""
 
@@ -5316,36 +5323,36 @@ msgid "This is the same account you use for the ELSA app."
 msgstr ""
 
 #: templates/vn/payment/section/login_api_form.html:19
-msgid "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
+msgid "Already have an account?"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:34
-#: templates/vn/payment/section/login_api_form.html:90
+#: templates/vn/payment/section/login_api_form.html:35
+#: templates/vn/payment/section/login_api_form.html:93
 msgid "OR"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:42
+#: templates/vn/payment/section/login_api_form.html:43
 msgid "Name"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:55
+#: templates/vn/payment/section/login_api_form.html:56
 msgid "Confirm your password"
 msgstr "Quên mật khẩu?"
 
-#: templates/vn/payment/section/login_api_form.html:60
+#: templates/vn/payment/section/login_api_form.html:61
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
 msgstr "Đồng ý với <a href=\"/terms\">điều khoản của chúng tôi.</a>"
 
-#: templates/vn/payment/section/login_api_form.html:65
+#: templates/vn/payment/section/login_api_form.html:66
 msgid "Create My Free Account"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:73
+#: templates/vn/payment/section/login_api_form.html:75
 msgid "Login to your account"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:75
-msgid "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
+#: templates/vn/payment/section/login_api_form.html:77
+msgid "Don't have an account?"
 msgstr ""
 
 #: templates/vn/payment/section/modal_mojo_bs.html:13
@@ -5378,67 +5385,62 @@ msgstr ""
 msgid "Pay with xendit"
 msgstr "Thanh toán với xendit"
 
-#: templates/vn/payment/section/upgrade_payment_form.html:223
+#: templates/vn/payment/section/upgrade_payment_form.html:222
 msgid "ELSA PRO pack for 2-years"
-msgstr "Gói ELSA PRO một năm"
+msgstr "Gói ELSA PRO hai năm"
 
-#: templates/vn/payment/section/upgrade_payment_form.html:263
+#: templates/vn/payment/section/upgrade_payment_form.html:234
+#: templates/vn/payment/section/upgrade_payment_form.html:258
+#, python-format
+msgid "Discounted first year price is %(dprice)s"
+msgstr "Thanh toán năm đầu tiên chỉ %(dprice)s"
+
+#: templates/vn/payment/section/upgrade_payment_form.html:270
 msgid "ELSA PRO pack for 6-months"
-msgstr "Gói ELSA PRO một năm"
+msgstr "Gói ELSA PRO 6 tháng"
 
-#: templates/vn/payment/section/upgrade_payment_form.html:283
+#: templates/vn/payment/section/upgrade_payment_form.html:282
+#: templates/vn/payment/section/upgrade_payment_form.html:301
+#: templates/vn/payment/section/upgrade_payment_form.html:325
+#, python-format
+msgid "Discounted first month price is %(dprice)s"
+msgstr "Thanh toán tháng đầu tiên chỉ %(dprice)s"
+
+#: templates/vn/payment/section/upgrade_payment_form.html:294
 msgid "ELSA PRO pack for 3-months"
-msgstr "Gói ELSA PRO một năm"
+msgstr "Gói ELSA PRO 3 tháng"
 
-#: templates/vn/payment/section/upgrade_payment_form.html:326
+#: templates/vn/payment/section/upgrade_payment_form.html:349
+#, python-format
+msgid "Discounted first day price is %(dprice)s"
+msgstr "Thanh toán ngày đầu tiên chỉ %(dprice)s"
+
+#: templates/vn/payment/section/upgrade_payment_form.html:365
 msgid "Enter your credit card information"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:328
+#: templates/vn/payment/section/upgrade_payment_form.html:367
 msgid "Select a payment method"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:378
+#: templates/vn/payment/section/upgrade_payment_form.html:404
 msgid "Email (Add email address to receives invoices)"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:383
+#: templates/vn/payment/section/upgrade_payment_form.html:408
 msgid "Name (as appears on your card)"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:387
-#: templates/vn/payment/section/upgrade_payment_form.html:398
+#: templates/vn/payment/section/upgrade_payment_form.html:412
 msgid "Card details"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:406
-msgid "CARD NUMBER"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:410
-#: templates/vn/payment/section/upgrade_payment_form.html:415
-#: templates/vn/payment/section/upgrade_payment_form.html:421
-msgid "please enter number only"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:411
-msgid "MM"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:416
-msgid "YY"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:422
-msgid "CVC"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:488
-#: templates/vn/payment/section/upgrade_payment_form.html:506
+#: templates/vn/payment/section/upgrade_payment_form.html:480
+#: templates/vn/payment/section/upgrade_payment_form.html:498
 msgid "Error"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:513
+#: templates/vn/payment/section/upgrade_payment_form.html:505
 msgid "Please login and try again later."
 msgstr ""
 

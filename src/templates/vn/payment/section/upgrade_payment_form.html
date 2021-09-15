@@ -218,8 +218,7 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="item item-success active plan-summary" data-type="two_years_credit"
-                                 id="two_years_summary">
+                            <div class="item item-success active plan-summary" data-type="two_years_credit" id="two_years_summary">
                                 <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 2-years' %}</h4>
                                 <div class="price clearfix">
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
@@ -230,6 +229,11 @@
                                             {{ prices.base_prices.two_years_credit|intcomma:False|currency:prices.currency}}
                                         </span>
                                     {% endif %}
+                                    {% if prices.first_cycle_percent.two_years_credit %}
+                                        <span class="original-price text-danger float-left pl-1">
+                                            {% blocktrans with dprice=prices.first_cycle_prices.two_years_credit|intcomma:False|currency:prices.currency %}Discounted first year price is {{ dprice }}{% endblocktrans %}
+                                        </span>
+                                    {% endif %}
                                 </div>
                                 {% if prices.discount_percent.two_years_credit %}
                                     <div class="text font-weight-semibold mt-1">
@@ -238,8 +242,7 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="item item-success active plan-summary" data-type="one_year_credit"
-                                 id="one_year_summary">
+                            <div class="item item-success active plan-summary" data-type="one_year_credit" id="one_year_summary">
                                 <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year' %}</h4>
                                 <div class="price clearfix">
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
@@ -250,6 +253,11 @@
                                             {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
                                         </span>
                                     {% endif %}
+                                    {% if prices.first_cycle_percent.one_year_credit %}
+                                        <span class="original-price text-danger float-left pl-1">
+                                            {% blocktrans with dprice=prices.first_cycle_prices.one_year_credit|intcomma:False|currency:prices.currency %}Discounted first year price is {{ dprice }}{% endblocktrans %}
+                                        </span>
+                                    {% endif %}
                                 </div>
                                 {% if prices.discount_percent.one_year_credit %}
                                     <div class="text font-weight-semibold mt-1">
@@ -258,8 +266,7 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="item item-success active plan-summary" data-type="six_months_credit"
-                                 id="six_months_summary">
+                            <div class="item item-success active plan-summary" data-type="six_months_credit" id="six_months_summary">
                                 <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 6-months' %}</h4>
                                 <div class="price clearfix">
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
@@ -270,6 +277,11 @@
                                             {{ prices.base_prices.six_months_credit|intcomma:False|currency:prices.currency}}
                                         </span>
                                     {% endif %}
+                                    {% if prices.first_cycle_percent.six_months_credit %}
+                                        <span class="original-price text-danger float-left pl-1">
+                                            {% blocktrans with dprice=prices.first_cycle_prices.six_months_credit|intcomma:False|currency:prices.currency %}Discounted first month price is {{ dprice }}{% endblocktrans %}
+                                        </span>
+                                    {% endif %}
                                 </div>
                                 {% if prices.discount_percent.six_months_credit %}
                                     <div class="text font-weight-semibold mt-1">
@@ -278,16 +290,15 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="item item-success active plan-summary" data-type="three_months_credit"
-                                 id="three_months_summary">
+                            <div class="item item-success active plan-summary" data-type="three_months_credit" id="three_months_summary">
                                 <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 3-months' %}</h4>
                                 <div class="price clearfix">
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
                                         {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
                                     </span>
-                                    {% if prices.discount_percent.three_months_credit %}
-                                        <span class="original-price text-secondary text-line-through float-left">
-                                            {{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency}}
+                                    {% if prices.first_cycle_percent.three_months_credit %}
+                                        <span class="original-price text-danger float-left pl-1">
+                                            {% blocktrans with dprice=prices.first_cycle_prices.three_months_credit|intcomma:False|currency:prices.currency %}Discounted first month price is {{ dprice }}{% endblocktrans %}
                                         </span>
                                     {% endif %}
                                 </div>
@@ -298,8 +309,7 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="item item-success active plan-summary" data-type="one_month_credit"
-                                 id="one_month_summary">
+                            <div class="item item-success active plan-summary" data-type="one_month_credit" id="one_month_summary">
                                 <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-month' %}</h4>
                                 <div class="price clearfix">
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
@@ -310,11 +320,40 @@
                                             {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}
                                         </span>
                                     {% endif %}
+                                    {% if prices.first_cycle_percent.one_month_credit %}
+                                        <span class="original-price text-danger float-left pl-1">
+                                            {% blocktrans with dprice=prices.first_cycle_prices.one_month_credit|intcomma:False|currency:prices.currency %}Discounted first month price is {{ dprice }}{% endblocktrans %}
+                                        </span>
+                                    {% endif %}
                                 </div>
                                 {% if prices.discount_percent.one_month_credit %}
                                     <div class="text font-weight-semibold mt-1">
                                         {% trans 'Discount' %}
                                         <span class="text-success">{{ prices.discount_percent.one_month_credit }}%</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="item item-success active plan-summary" data-type="one_day_credit" id="one_day_summary">
+                                <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-day' %}</h4>
+                                <div class="price clearfix">
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
+                                    </span>
+                                    {% if prices.discount_percent.one_day_credit %}
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            {{ prices.base_prices.one_day_credit|intcomma:False|currency:prices.currency}}
+                                        </span>
+                                    {% endif %}
+                                    {% if prices.first_cycle_percent.one_day_credit %}
+                                        <span class="original-price text-danger float-left">
+                                            {% blocktrans with dprice=prices.first_cycle_prices.one_day_credit|intcomma:False|currency:prices.currency %}Discounted first day price is {{ dprice }}{% endblocktrans %}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                {% if prices.discount_percent.one_day_credit %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">{{ prices.discount_percent.one_day_credit }}%</span>
                                     </div>
                                 {% endif %}
                             </div>
@@ -360,11 +399,11 @@
                             <input type="hidden" name="item_name">
                             <input type="hidden" name="order_no">
                             {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
-                            <div class="form-group stripe-form-group  hide" id="email-form-group">
+                            <div class="form-group stripe-form-group hide" id="email-form-group">
                                 <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                 <input id="email" name="email" class="form-control" value="" required/>
                             </div>
-                            <div class="form-group stripe-form-group  name hide">
+                            <div class="form-group stripe-form-group name hide">
                                 <label for="name">{% trans 'Name (as appears on your card)' %}</label>
                                 <input id="name" name="name" class="form-control" value="" required/>
                             </div>
@@ -382,28 +421,28 @@
                                 <div class="spinner hidden" id="spinner"></div>
                                 <span id="button-text">{% trans 'Confirm' %}</span>
                             </button>
-                            <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                            <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                 A recurring charge of
                                 {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
                                 will automatically apply, starting on <span class="date"></span>. You may cancel at
                                 any time before the next billing date. By clicking 'Subscribe’, you agree to our
                                 <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                            <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                 A recurring charge of
                                 {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
                                 will automatically apply, starting on <span class="date"></span>. You may cancel at
                                 any time before the next billing date. By clicking 'Subscribe’, you agree to our
                                 <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                            <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                 A recurring charge of
                                 {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
                                 will automatically apply, starting on <span class="date"></span>. You may cancel at
                                 any time before the next billing date. By clicking 'Subscribe’, you agree to our <a
                                     href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                            <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                 A recurring charge of
                                 {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
                                 will automatically apply, starting on <span class="date"></span>. You may cancel at
@@ -411,9 +450,16 @@
                                 time before the next billing date. By clicking 'Subscribe’, you agree to our <a
                                     href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                 recurring charge.</p>
-                            <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem;display:none;text-align: justify;">
+                            <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                 A recurring charge of
                                 {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
+                                will automatically apply, starting on <span class="date"></span>. You may cancel at
+                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
+                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
+                                recurring charge.</p>
+                            <p id="one_day_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
+                                A recurring charge of
+                                {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
                                 will automatically apply, starting on <span class="date"></span>. You may cancel at
                                 any time before the next billing date. By clicking 'Subscribe’, you agree to our
                                 <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
