@@ -11,6 +11,8 @@ function selectOriginPackage(package) {
         selectPackage('three_months')
     } else if (package === 'one_month_credit') {
         selectPackage('one_month')
+    } else if (package === 'one_day_credit') {
+        selectPackage('one_day')
     }
 }
 
