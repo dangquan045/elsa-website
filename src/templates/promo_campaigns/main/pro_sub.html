@@ -374,7 +374,7 @@
                         <p class="plan-info">Billed $11.99 monthly</p>
                       </div>
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="jkh" onclick="selectOriginPackage('jhk')">Start Free 7-Day Trial</a>
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectOriginPackage('one_month')">Start Free 7-Day Trial</a>
                       </div>
 
                     </div>
@@ -393,7 +393,7 @@
                         <p class="plan-info">Billed $25.99 quarterly</p>
                       </div>
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="jkh" onclick="selectOriginPackage('jhk')">Start Free 7-Day Trial</a>
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="three_month_credit" onclick="selectOriginPackage('three_month')">Start Free 7-Day Trial</a>
                       </div>
 
                     </div>
@@ -415,7 +415,7 @@
                         <p class="plan-info">Billed $74.99 annually</p>
                       </div>
                       <div class="col-lg-12 ">
-                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="jkh" onclick="selectOriginPackage('jhk')">Start Free 7-Day Trial</a>
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectOriginPackage('one_year')">Start Free 7-Day Trial</a>
                       </div>
 
                     </div>
@@ -923,7 +923,7 @@
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {% include "promo_campaigns/section/stripe_section.html" %}
 {% endif %}
-
+    {% include "promo_campaigns/main/stripe_checkout.html" %}
  <script>
     $('.btn-cta').click(function () {
         var buttonText = jQuery(this).text();
