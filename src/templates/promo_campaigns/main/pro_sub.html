@@ -19,24 +19,33 @@
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
     <title>ELSA {{ deal_name }} </title>
 
-    {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
-    {% else %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    {% endif %}
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/bootstrap.min.css" %}?t=1539184901"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/owl.carousel.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/owl.carousel.min.css" %}?t=1539184901"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/style.css" %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/countdown.css" %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/flex.css" %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}"></noscript>
+    <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184921" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184928"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
+    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
           rel="stylesheet">
     <!-- Facebook Pixel Code -->
-    <script>
+    <!--   <script>
         !function (f, b, e, v, n, t, s) {
             if (f.fbq) return;
             n = f.fbq = function () {
@@ -66,22 +75,22 @@
 
         fbq('track', 'PageView');
 
-    </script>
+    </script>-->
     {% if pixel_id %}
-        <noscript>
+       <!--   <noscript>
             <img height="1" width="1" src="https://www.facebook.com/tr?id={{ pixel_id }}&ev=PageView&noscript=1"/>
-        </noscript>
+        </noscript>-->
     {% else %}
-        <noscript>
+       <!--   <noscript>
             <img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1"/>
-        </noscript>
+        </noscript>-->
     {% endif %}
 
 
     <!-- End Facebook Pixel Code -->
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
-    <script>
+  <!--    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>-->
+   <!--   <script>
         window.dataLayer = window.dataLayer || [];
 
         function gtag() {
@@ -91,9 +100,9 @@
         gtag('js', new Date());
 
         gtag('config', 'UA-122933283-1');
-    </script>
+    </script>-->
     <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
+    <!--   <script>(function (w, d, s, l, i) {
         w[l] = w[l] || [];
         w[l].push({
             'gtm.start':
@@ -119,387 +128,689 @@
         j.src =
             'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
         f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-WDX5M62');</script>
+    })(window, document, 'script', 'dataLayer', 'GTM-WDX5M62');</script>-->
     <!-- End Google Tag Manager -->
     <style>
-        .free-membership {
-            color: #5376ce !important;
-            text-transform: uppercase !important;
+        .td {
+            width: 655px;
         }
-
-        .hide {
-            display: None !important;
+      @media (min-width: 575px) {
+        #body-section picture {
+            height: 570px;
+          }
         }
+      {% if package_count == 1 %}
+        @media (max-width: 575px) {
+          #body-section picture {
+            height: 570px;
+          }
+        }
+      {% else %}
+        @media (max-width: 575px) {
+          #body-section picture {
+            height: 850px;
+          }
+        }
+      {% endif %}
+      {% if lang == 'ja' %}
+        .slider-img {
+            height: 1441px;
+        }
+      {% endif %}
     </style>
 
 </head>
 
+</head>
 <body class="">
-<!-- Google Tag Manager (noscript) -->
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5M62"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
-<header class="navbar elsa-navbar bg-white"
-        style="{% if extra_info and extra_info.header_style %}{{ extra_info.header_style }}{% endif %}">
-    <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI" style="display: contents">
-        <img src="{% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}"
-             alt="Elsa Speak AI" class="navbar-logo">
-        {% if partner_logo != '' %}
-            <img src="{{ partner_logo }}" alt="" class="logo" style="
-                    {% if extra_info and extra_info.partner_logo_style %}{{ extra_info.partner_logo_style }}{% else %}max-height: 40px{% endif %}">
-        {% endif %}
-    </a>
-    <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-    {% if country != 'VN' %}
-        <a href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')"
-           class="select-plan btn btn-success text-uppercase font-weight-bold"
-           style="padding: 15px 30px;" data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
-    {% endif %}
-</header>
-
-{% if extra_promotion != '' %}
-    <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
-        <h3 style="margin: 0 !important;"><strong class="free-membership">{{ extra_promotion }}</strong></h3>
-        <h5 style="margin: 0; color: #f9636a"><strong>{% trans '72 HOUR FLASH SALE!' %}</strong></h5>
-    </section>
-{% endif %}
-
-<section class="elsa-section section-pricing">
-    <div class="container">
-        <div class="elsa-banner text-center">
-            <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
-                {% if extra_info and extra_info.header_text %}
-                    {{ extra_info.header_text|safe }}
-                {% else %}
-                    {% trans 'Speak Better English <br/>with <span class="text-success">ELSA PRO</span>' %}
-                    {% if extra_promotion != '' %}
-                        <br>
-                    {% endif %}
-                {% endif %}
-            </h2>
-            {% if country != 'VN' %}
-                <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
-                    {% trans "Hurry! Offer expires in" %}:
-                </div>
-                <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
-                    <div class="hour col-4 col-lg-4">
-                        <h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
-                        <h4 class="time-caption">{% trans "Hours" %}</h4>
-
-                    </div>
-                    <div class="minutes col-4 col-lg-4">
-                        <h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
-                        <h4 class="time-caption">{% trans "Minutes" %}</h4>
-                    </div>
-                    <div class="seconds col-4 col-lg-4">
-                        <h1 class="time-digit" id="seconds">0</h1>
-                        <h4 class="time-caption">{% trans "Seconds" %}</h4>
-                    </div>
-                </div>
-            {% endif %}
-            <!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
-                            Extensive discount for you
-                    </div> -->
-        </div>
-        <div class="elsa-pricing text-center">
-            <div class="row no-gutters">
-                <div class="{% if hide_lifetime %}hide {% endif %}col-12 col-lg-6 order-lg-2 order-1 package_lifetime_membership">
-                    <div class="item item-2 item-highlighted bg-white wow fadeInUp">
-                        {% if prices.discount_percent.lifetime_membership %}
-                            <div
-                                    class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
-                                {% trans 'Discount' %}
-                                <br/>
-                                <span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>
-                            </div>
-                        {% endif %}
-                        <div class="elsa-pricing-info"
-                             {% if extra_info and extra_info.lifetime_background %}style="{{ extra_info.lifetime_background }}"{% endif %}>
-                            <div
-                                    class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
-                                {% trans 'Favorite pack' %}
-                            </div>
-                            <div class="name text-dark font-weight-semibold">
-                                {% trans 'ELSA PRO pack for lifetime' %}
-                            </div>
-                            <div class="sale-price text-info font-weight-bold">
-                                {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
-                            </div>
-                            <div class="original-price text-line-through text-secondary">
-                                {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
-                            </div>
-                            <div class="cta">
-                                <a href="javascript:;" data-type="lifetime_membership"
-                                   {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackage('life_time')" {% endif %}
-                                   class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
-                                    {% trans 'Purchase lifetime pack' %}
-                                </a>
-                            </div>
-                        </div>
-                        <ul class="elsa-plan-features list-unstyled text-left">
-                            <li>
-                                <i class="elsa-icon icon-check"></i>
-                                {% trans 'Elsa dictionary' %}
-                            </li>
-                            <li>
-                                <i class="elsa-icon icon-check"></i>
-                                {% trans "Lessons' contents are updated constantly" %}
-                            </li>
-                            <li>
-                                <i class="elsa-icon icon-check"></i>
-                                {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
-                            </li>
-                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-                                <li>
-                                    <i class="elsa-icon icon-check"></i>
-                                    Thời gian học KHÔNG GIỚI HẠN
-                                </li>
-                            {% endif %}
-                        </ul>
-                    </div>
-                </div>
-                {% if hide_lifetime %}
-                    <div class="col-12 col-lg-12 order-lg-12 order-1">
-                {% else %}
-                    <div class="col-12 col-lg-6 order-lg-3 order-2 package_one_year_credit">
-                {% endif %}
-
-                <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
-                    {% if prices.discount_percent.one_year_credit %}
-                        <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                            {% trans 'Discount' %}
-                            <br/>
-                            <span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
-                        </div>
-                    {% endif %}
-                    <div class="elsa-pricing-info">
-                        <div class="name text-dark font-weight-semibold">
-                            {% trans 'ELSA PRO pack for 1-year' %}
-                        </div>
-                        <div class="sale-price text-info font-weight-bold">
-                            {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                        </div>
-                        {% if prices.discount_percent.one_year_credit %}
-                            <div class="original-price text-line-through text-secondary">
-                                {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
-                            </div>
-                        {% endif %}
-                        <div class="cta">
-                            <a href="javascript:;" data-type="one_year_credit"
-                               {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-                                    onclick="payment.step1(1)"
-                               {% else %}
-                                    onclick="selectPackage('one_year')"
-                               {% endif %}
-                               class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
-                                {% trans 'Purchase 1-year pack' %}
+  <nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
+    <div class="container-fluid">           
+      <a class="navbar-brand mr-4" href="" hreflang="en">
+        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" height="41" alt="">
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div id="download-box" class="d-md-flex align-items-center ml-auto">
+          <ul id="nav-menu" class="navbar-nav mr-auto">
+            <li id="menu-item-3216" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3216">
+              <a href="https://elsaspeak.com/en/elsa-pro" class="nav-link">Product</a>
+            </li>
+            <li id="menu-item-3261" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-3261">
+              <a class="dropdown-toggle nav-link" data-toggle="dropdown" href="#">Learn English </a>
+              <ul class="dropdown-menu">
+                <li id="menu-item-3217" class="none menu-item menu-item-type-custom menu-item-object-custom menu-item-3217">
+                  <a href="https://elsaspeak.com/pronounce-sitemap" class="nav-link"><i class="fa fa-microphone"></i>&nbsp;&nbsp;How to Pronounce</a>
+                </li>
+                <li id="menu-item-3217" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3217">
+                  <a href="https://elsaspeak.com/experience" class="nav-link"><i class="fa fa-comments"></i>&nbsp;&nbsp;Experience ELSA</a>
+                </li>
+              </ul>
+            </li>
+            <li id="menu-item-3263" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-3263"><a class="dropdown-toggle nav-link" target="_blank" href="https://elsaspeak.com/b2b/homepage">ELSA for Companies </a>
+              <ul class="dropdown-menu">
+                <li id="menu-item-3225" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3225">
+                  <a href="https://elsaspeak.com/b2b/plans" class="nav-link"><i class="fa fa-paper-plane"></i>&nbsp;&nbsp;Plans</a>
+                </li>
+                <li id="menu-item-3228" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3228">
+                  <a href="https://partner.elsaspeak.com/login" class="nav-link"><i class="fa fa-sign-in"></i>&nbsp;&nbsp;Partner Login</a>
+                </li>
+              </ul>
+            </li>
+            <li id="menu-item-3229" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-3229">
+              <a class="dropdown-toggle nav-link" href="https://elsaspeak.com/en/schools/homepage" target="_blank">ELSA for Schools</a>
+              <ul class="dropdown-menu">
+                <li id="menu-item-13662" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13662">
+                  <a href="https://elsaspeak.com/en/schools/plans" class="nav-link"><i class="fa fa-paper-plane"></i>&nbsp;&nbsp;Plans</a>
+                </li>
+                <li id="menu-item-13663" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13663">
+                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEYuyD0KXCv8tBjcr6-Y-DN8sOTm1Xx6b2iLvhNaqaKVR4_g/viewform" class="nav-link"><i class="fa fa-gift"></i>&nbsp;&nbsp;Free Gifts for Educators</a>
+                </li>
+              </ul>
+            </li>
+            <li id="menu-item-8100" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8100">
+                <a href="https://blog.elsaspeak.com/en/" class="nav-link">Blogs</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ">
+            <ul id="menu-language-menu" class="nav line-height25">
+                <li id="menu-item-228" class="pll-parent-menu-item menu-item menu-item-type-custom menu-item-object-custom current-menu-parent menu-item-has-children dropdown menu-item-228">
+                  <a class="dropdown-toggle nav-link" data-toggle="dropdown" href="#pll_switcher">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAHzSURBVHjaYkxOP8IAB//+Mfz7w8Dwi4HhP5CcJb/n/7evb16/APL/gRFQDiAAw3JuAgAIBEDQ/iswEERjGzBQLEru97ll0g0+3HvqMn1SpqlqGsZMsZsIe0SICA5gt5a/AGIEarCPtFh+6N/ffwxA9OvP/7//QYwff/6fZahmePeB4dNHhi+fGb59Y4zyvHHmCEAAAW3YDzQYaJJ93a+vX79aVf58//69fvEPlpIfnz59+vDhw7t37968efP3b/SXL59OnjwIEEAsDP+YgY53b2b89++/awvLn98MDi2cVxl+/vl6mituCtBghi9f/v/48e/XL86krj9XzwEEEENy8g6gu22rfn78+NGs5Ofr16+ZC58+fvyYwX8rxOxXr169fPny+fPn1//93bJlBUAAsQADZMEBxj9/GBxb2P/9+S/R8u3vzxuyaX8ZHv3j8/YGms3w8ycQARmi2eE37t4ACCDGR4/uSkrKAS35B3TT////wADOgLOBIaXIyjBlwxKAAGKRXjCB0SOEaeu+/y9fMnz4AHQxCP348R/o+l+//sMZQBNLEvif3AcIIMZbty7Ly6t9ZmXl+fXj/38GoHH/UcGfP79//BBiYHjy9+8/oUkNAAHEwt1V/vI/KBY/QSISFqM/GBg+MzB8A6PfYC5EFiDAABqgW776MP0rAAAAAElFTkSuQmCC" title="English" alt="English" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">English</span> 
+                  </a>
+                  <ul class="dropdown-menu">
+                 <!--       <li class="lang-item lang-item-3 lang-item-en current-lang lang-item-first menu-item menu-item-type-custom menu-item-object-custom current_page_item menu-item-home menu-item-228-en">
+                            <a href="https://elsaspeak.com/en/" hreflang="en-US" lang="en-US" class="nav-link">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAHzSURBVHjaYkxOP8IAB//+Mfz7w8Dwi4HhP5CcJb/n/7evb16/APL/gRFQDiAAw3JuAgAIBEDQ/iswEERjGzBQLEru97ll0g0+3HvqMn1SpqlqGsZMsZsIe0SICA5gt5a/AGIEarCPtFh+6N/ffwxA9OvP/7//QYwff/6fZahmePeB4dNHhi+fGb59Y4zyvHHmCEAAAW3YDzQYaJJ93a+vX79aVf58//69fvEPlpIfnz59+vDhw7t37968efP3b/SXL59OnjwIEEAsDP+YgY53b2b89++/awvLn98MDi2cVxl+/vl6mituCtBghi9f/v/48e/XL86krj9XzwEEEENy8g6gu22rfn78+NGs5Ofr16+ZC58+fvyYwX8rxOxXr169fPny+fPn1//93bJlBUAAsQADZMEBxj9/GBxb2P/9+S/R8u3vzxuyaX8ZHv3j8/YGms3w8ycQARmi2eE37t4ACCDGR4/uSkrKAS35B3TT////wADOgLOBIaXIyjBlwxKAAGKRXjCB0SOEaeu+/y9fMnz4AHQxCP348R/o+l+//sMZQBNLEvif3AcIIMZbty7Ly6t9ZmXl+fXj/38GoHH/UcGfP79//BBiYHjy9+8/oUkNAAHEwt1V/vI/KBY/QSISFqM/GBg+MzB8A6PfYC5EFiDAABqgW776MP0rAAAAAElFTkSuQmCC" title="English" alt="English" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">English</span>
                             </a>
-                        </div>
-                    </div>
-                    <ul class="elsa-plan-features list-unstyled text-left">
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {% trans 'Elsa dictionary' %}
-                        </li>
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {% trans "Lessons' contents are updated constantly" %}
-                        </li>
-                        <li>
-                            <i class="elsa-icon icon-check"></i>
-                            {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
-                        </li>
-                        <!-- TODO: check this -->
-                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-                            <li>
-                                <i class="elsa-icon icon-check"></i>
-                                Thời gian học 1 năm
-                            </li>
-                        {% endif %}
-                    </ul>
-                </div>
-                </div>
-                </div>
-            </div>
+                        </li> -->
+                    <li class="lang-item lang-item-6 lang-item-vi menu-item menu-item-type-custom menu-item-object-custom menu-item-228-vi">
+                      <a href="https://elsaspeak.com/vi/" hreflang="vi" lang="vi" class="nav-link">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAFsSURBVHjaYvzPgAD/UNlYEUAAmuTYAAAQhAEYqF/zFbe50RZ1cMmS9TLi0pJLRjZohAMTGFUN9HdnHgEE1sDw//+Tp0ClINW/f4NI9d////3+f+b3/1+////+9f/XL6A4o6ws0AaAAGIBm/0fRTVQ2v3Pf97f/4/9Aqv+DdHA8Ps3UANAALEAMSNQNdDGP3+ALvnf8vv/t9//9X/////7f+uv/4K//iciNABNBwggsJP+/IW4kuH3n//1v/8v+wVSDURmv/57//7/CeokoKFA0wECiAnkpL9/wH4CO+DNr/+VQA1A9PN/w6//j36CVIMRxEkAAQR20m+QpSBXgU0CuSTj9/93v/8v//V/xW+48UBD/zAwAAQQSAMzOMiABoBUswCd8ev/M7A669//OX7///Lr/x+gBlCoAJ0DEEAgDUy//zBISoKNAfoepJNRFmQkyJecfxj4/kDCEIiAigECiPErakTiiWMIAAgwAB4ZUlqMMhQQAAAAAElFTkSuQmCC" title="Tiếng Việt" alt="Tiếng Việt" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">Tiếng Việt</span>
+                      </a>
+                    </li>
+                    <li class="lang-item lang-item-10 lang-item-ja menu-item menu-item-type-custom menu-item-object-custom menu-item-228-ja">
+                      <a href="https://elsaspeak.com/ja/" hreflang="ja" lang="ja" class="nav-link">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAE2SURBVHjaYvz69SsDEvj37x+ERGbAwZ9//wACiAUoysXFBST///8P0QOm//+HU0jgxYsXAAHEAlP0H8HYt+//4SP/f//6b2b238sLrpqRkRFoCUAAsaCrXrv2/8KF///8+f/r9//Dh/8/ffI/OQWiAeJCgABigrseJPT27f/Vq////v3/1y8oWrzk/+PHcEv+/PkDEEBMEM/B3fj/40eo0t9g8suX/w8f/odZAVQMEEAsQAzj/2cQFf3PxARWCrYEaBXQLCkpqB/+/wcqBgggJrjxQPX/hYX/+/v///kLqhpIBgf/l5ODhxiQBAggFriToDoTEv5zcf3ftQuk2s7uf0wM3MdAAPQDQAAxvn37lo+PDy4KZUDcycj4/z9CBojv3r0LEEAgG969eweLSBDEBSCWAAQYACaTbJ/kuok9AAAAAElFTkSuQmCC" title="日本語" alt="日本語" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">日本語</span>
+                      </a>
+                    </li>
+                    <li class="lang-item lang-item-58 lang-item-id menu-item menu-item-type-custom menu-item-object-custom menu-item-228-id">
+                      <a href="https://elsaspeak.com/id/" hreflang="id-ID" lang="id-ID" class="nav-link">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAFASURBVHjaYrwvyMzw6S8DGPwD0//ACAj+wNj/kNgAAcTC8P6vUF87UPr/v38M//79//v3/18g+Yfh35//v//++/vn/x8g+v3/N4hxe9YigABiYWAGG/biOQNI6V+wNBj9/f0PqOj3738g1b////rFLCUNtAEggFgY/jIAjYSo/gdWygBU8ec3iP37z7/fv0DsXyARxj9AOQaAAGIBOe7b179fPv3/85cBah5Q6a9/v8HafoOM//frF1CckYf3FwMDQACxCOSmctjY//34EeSef2AEchiY8QfsB4jlf/8yCwiKnT8LEECMf/+CguY/EDCAIW7AxMT0/v17gABi+ffvHyMjI0g9Az7VEFmgLwACiAmoAb9SNG0AAQSyAWgXRA8DDADtZEABQC5IFqgYIIBAGn78+PEPAhjAEAeAaAUIMAD/YnbumkL3sQAAAABJRU5ErkJggg==" title="Indonesia" alt="Indonesia" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">Indonesia</span>
+                      </a>
+                    </li>
+                    <li class="lang-item lang-item-71 lang-item-pt menu-item menu-item-type-custom menu-item-object-custom menu-item-228-pt">
+                      <a href="https://elsaspeak.com/pt/" hreflang="pt-BR" lang="pt-BR" class="nav-link">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAHjSURBVHjaYmRIZkCAfwwMf2DkLzCCMyDoBwNAALEAlTVGN/5nYPj//x8Q/P3/9++/vzZa31gY/mw5z/Tn3x8g98+f37///fn99/eq2lUAAQTS8J/h/7NPz/9C5P79WRj89f9/zv//fztLvPVezPzrz+8/f3//+vtLhl8GaANAAIE1/P8PVA1U6qn7NVTqb1XVpAv/JH7/+a/848XmtpBlj39PO8gM1PP7z2+gqwACiAnoYpC9TF9nB34NVf5z4XpoZJbEjJKfWaEfL7KLlbaURKj8Opj08RfIVb+BNgAEEBPQW1L8P+b6/mb6//s/w+/+nc4F0/9P2cj65xdHc+p/QR39//9/AdHJ9A/60l8YvjIABBAT0JYH75jStv75zwCSMBY8BXTMxXv/21ezfHj9X5/3BESDy5JfBy7/ZuBnAAggkA1//vx594kpaCnLloe/smLaVT9/ff3y/+/P/w+u/+JuW7fhwS/tSayPXrOycrEyfGQACCAWoA1//oOCDIgm72fu4vy6b4LD/9/S/3///s9+S28yy+9/LEAf//kLChVgCAEEEEjD7z9/JHgkQeHwD8gUjV79O9r6CzPLv6lr1OUFwWH9Fxjcv//9BcYoA0AAMTI4ImIROUYRMf2XARkABBgA8kMvQf3q+24AAAAASUVORK5CYII=" title="Português" alt="Português" width="16" height="11" style="width: 16px; height: 11px;"><span style="margin-left:0.3em;">Português</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>                    
+            </ul>
+          </div>
         </div>
-    </div>
-</section>
-
-{% if extra_info and extra_info.testimonial_text or extra_info.testimonial_photo %}
-    <section class="elsa-section section-about mt-3">
-        <div class="container">
+      </div>
+    </nav>
+    <div class="header-bg">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/hero-banner.svg" class="">
+      <div class="row header-boxes">
+        <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+          <div class="header-box">
             <div class="row">
-                <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
-                    <div class="thumbnail w-100 wow fadeInLeft">
-                        <img src="{{ extra_info.testimonial_photo }}" alt="" class="img-fluid" style="max-width: 300px">
-                    </div>
-                </div>
-                <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
-                    <div class="info w-100">
-                        <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-                            {{ extra_info.testimonial_text|safe }}
-                        </div>
-                    </div>
-                </div>
+              <div class="col-lg-12 ">
+                <p class="header-title">ELSA Pro</p>
+              </div>
+              <div class="col-lg-12 mb-2">
+                <p class="header-description">ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time, and more.</p>
+              </div>
+              <div class="col-lg-12 mt-4">
+                <a class="elsa-pro-button" href="https://elsaspeak.com/en/elsa-pro" target="_blank">Start Free 7-Day Trial</a>
+              </div>
             </div>
+          </div>  
         </div>
-    </section>
-{% endif %}
-
-<section class="elsa-section section-plan">
-    <div class="container">
-        <h2 class="elsa-title-2 title font-weight-bold">
-            {% trans 'Learn English 100% more effectively with ELSA PRO' %}
-        </h2>
-        <div class="description text-secondary">
-            {% trans 'With ELSA PRO, we help you pronounce <span class="font-weight-semibold">words better</span>, people <span class="font-weight-semibold">understand you better</span>, bring you more<span class="font-weight-semibold"> confidence</span>.' %}
+        <div class="col-lg-6 col-md-6 col-sm-12 col-12 desktop">
+          <embed src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/hero-img.svg" class="float-left" width="490" height="478" type="image/svg+xml">
         </div>
-        <br/>
-        {% if country != 'VN' %}
-            <a href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')"
-               class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
-                {% trans "Upgrade now" %}
-            </a>
-        {% endif %}
-        <table class="table elsa-plans-table">
-            <thead>
-            <tr>
-                <th>{% trans "Functions" %}</th>
-                <th class="text-center">{% trans "Free" %}</th>
-                <th class="text-center">{% trans "PRO" %}</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td class="text-secondary">{% trans "Elsa dictionary" %}</td>
-                <td class="text-center">
-                    <i class="elsa-icon icon-check"></i>
-                </td>
-                <td class="text-center">
-                    <i class="elsa-icon icon-check"></i>
-                </td>
-            </tr>
-            <tr>
-                <td class="text-secondary">
-                    {% trans "Lessons' contents are updated constantly" %}
-                </td>
-                <td class="text-center">
-                    <i class="elsa-icon icon-lock"></i>
-                </td>
-                <td class="text-center">
-                    <i class="elsa-icon icon-check"></i>
-                </td>
-            </tr>
-            <tr>
-                <td class="text-secondary">{% trans "Lessons" %}</td>
-                <td class="text-center font-weight-bold">
-                    30
-                </td>
-                <td class="text-center font-weight-bold">
-                    {{ elsa_info.number_of_lessons_format }}+
-                </td>
-            </tr>
-            </tbody>
+      </div>
+    </div>
+    <section id="body-section-1" class="text-center">
+      <h1>Compare</h1>
+      <div class="row m-0">
+        <table>
+          <tr>
+            <th class="float-left pb-0 mb-12">Features</th>
+            <th class="p-0" width="17.5%">ELSA Free</th>
+            <th class="p-0 green table-inner-box-top" width="17%"><p class="elsa-pro">ELSA Pro</p></th>
+          </tr>
+          <tr>
+            <td class="text-left td">Lessons cover 44 English Languague Sounds and Various  Topics</td>
+            <td>25</td>
+            <td class="table-inner-box-middle">3000+</td>
+          </tr>
+          <tr>
+            <td class="text-left td">Ad-Free to Stay Focuses on Your Learning</td>
+            <td>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </td>
+            <td class="table-inner-box-middle">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </td>
+          </tr>
+          <tr>
+            <td class="text-left td">Detailed Analysis of Your Speaking Score</td>
+            <td>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"/>
+                <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"/>
+                <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"/>
+              </svg>
+            </td>
+            <td class="table-inner-box-middle">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </td>
+          </tr>
+          <tr>
+            <td class="text-left td">Daily Customized Coaching Program</td>
+            <td>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"/>
+                <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"/>
+                <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"/>
+              </svg>
+            </td>
+            <td class="table-inner-box-middle">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </td>
+          </tr>
+          <tr>
+            <td class="text-left td">Track Your Progress and Achievements</td>
+            <td>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"/>
+                <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"/>
+                <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"/>
+              </svg>
+            </td>
+            <td class="table-inner-box-bottom">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </td>
+          </tr>  
         </table>
-        <div class="elsa-benefits">
-            <div class="row">
-                <div class="col-4">
-                    <div class="item bg-info h-100 text-white font-weight-bold">
-                        <i class="elsa-icon icon-mic"></i>
-                        <div class="text">
-                            90%<br/>
-                            {% trans "Pronounce<br /> more clearly" %}
-                        </div>
+      </div>
+    </section>
+    <section id="body-section" class="text-center">
+      <h1>ELSA Pro Plans</h1>
+      <div class="row plans-list m-0" id="plans-list">
+        <div class="col-md-10 col-sm-12 col-lg-10 col-12 col-10">
+          <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                  <div class="plan-box">
+                    <div class="row">
+                      <div class="col-lg-12">
+                        <p class="plan-duration">1 month</p>
+                      </div>
+                      <div class="col-lg-12 p-0">
+                        <p class="plan-price">$11.99/month</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">Billed $11.99 monthly</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectOriginPackage('one_month')">Start Free 7-Day Trial</a>
+                      </div>
+
                     </div>
+                  </div>
                 </div>
-                <div class="col-4">
-                    <div class="item bg-warning h-100 text-white font-weight-bold">
-                        <i class="elsa-icon icon-chat"></i>
-                        <div class="text">
-                            68%<br/>
-                            {% trans "Easier<br /> to talk" %}
-                        </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                  <div class="plan-box">
+                    <div class="row">
+                      <div class="col-lg-12">
+                        <p class="plan-duration">3 months</p>
+                      </div>
+                      <div class="col-lg-12 p-0">
+                        <p class="plan-price">$8.66/month</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">Billed $25.99 quarterly</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="three_month_credit" onclick="selectOriginPackage('three_month')">Start Free 7-Day Trial</a>
+                      </div>
+
                     </div>
+                  </div>
                 </div>
-                <div class="col-4">
-                    <div class="item bg-danger h-100 text-white font-weight-bold">
-                        <i class="elsa-icon icon-love"></i>
-                        <div class="text">
-                            100%<br/>
-                            {% trans "More confident" %}
-                        </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                  <div class="plan-box best-balue">
+                    <div class="row">
+                      <div class="col-lg-12  ml-4"> 
+                        <p class="plan-offer">50% OFF</p>
+                      </div>
+                      <div class="col-lg-12">
+                        <p class="plan-duration">1 year</p>
+                      </div>
+                      <div class="col-lg-12 p-0">
+                        <p class="plan-price">$6.25/month</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <p class="plan-info">Billed $74.99 annually</p>
+                      </div>
+                      <div class="col-lg-12 ">
+                        <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectOriginPackage('one_year')">Start Free 7-Day Trial</a>
+                      </div>
+
                     </div>
+                  </div>
                 </div>
-            </div>
+                     
+          </div>
         </div>
     </div>
-</section>
+  </section>
 
-<section class="elsa-section section-mobile-app">
-    <div class="container">
+    
+    <section id="body-section-2" class="text-center">
+      <h1>ELSA Pro Benefits</h1>
+      <h2>Make faster progress with full access to the latest and greatest from ELSA</h2>
+      <div class="row text-left desktop-flex slider-box">
+        <div class="col-lg-6 col-md-6">
+          <div class="row margin-left-side">
+            <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon.svg" class="icon-inactive none" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active"/>
+              </div>
+              <div class="col-md-10">
+                <p class="title-item title-active">Lessons</p>
+                <p class="slider-text">We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!</p>
+              </div>
+            </div>
+            <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon.svg" class="icon-inactive" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active none"/>
+              </div>
+              <div class="col-md-10">
+                <p class="title-item" >Ad-Free</p>
+                <p class="slider-text">Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.</p>
+              </div>
+            </div>
+            <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active none"/>
+              </div>
+              <div class="col-md-10">
+                <p class="title-item">Detailed Analysis of Your Speaking Score</p>
+                <p class="slider-text">With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement.</p>
+              </div>
+            </div>
+            <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active none" />
+              </div>
+              <div class="col-md-10">
+                <p class="title-item">Daily Customized Learning Plans</p>
+                <p class="slider-text">ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly.</p>
+              </div>
+            </div>
+            <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon.svg" class="icon-inactive" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active none" />
+              </div>
+              <div class="col-md-10">
+                <p class="title-item">Track Your Progress</p>
+                <p class="slider-text">ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6 slider-block">
+          <div id="slider" class="carousel slide carousel-fade" data-ride="carousel">
+            <ol class="carousel-indicators none">
+              <li data-target="#slider" data-slide-to="0" class="active"></li>
+              <li data-target="#slider" data-slide-to="1"></li>
+              <li data-target="#slider" data-slide-to="2"></li>
+              <li data-target="#slider" data-slide-to="3"></li>
+              <li data-target="#slider" data-slide-to="4"></li>
+              <li data-target="#slider" data-slide-to="5"></li>
+            </ol>
+            <div class="carousel-inner m-auto">
+              <div class="carousel-item active">
+                <picture class="d-block w-image lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(min-width: 993px)">
+                  <img class="d-block w-image lazyload" alt="">
+                </picture>
+              </div>
+              <div class="carousel-item">
+                <picture class="d-block w-image lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(min-width: 993px)">
+                  <img class="d-block w-image lazyload" alt="">
+                </picture>
+              </div>
+              <div class="carousel-item">
+                <picture class="d-block w-image lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3.png?v=1" media="(min-width: 993px)">
+                  <img class="d-block w-image lazyload" alt="">
+                </picture>
+              </div>
+              <div class="carousel-item">
+                <picture class="d-block w-image lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(min-width: 993px)">
+                  <img class="d-block w-image lazyload" alt="">
+                </picture>
+              </div>
+              <div class="carousel-item">
+                <picture class="d-block w-image lazy lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5.png?v=1" media="(min-width: 993px)">
+                  <img class="d-block w-image lazyload" alt="">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="carouselBulletImage" class="carousel slide m-auto mobile-2 carousel-fade" data-ride="carousel">
+        <ol class="carousel-indicators">
+          <li data-target="#carouselBulletImage" data-slide-to="0" class="active"></li>
+          <li data-target="#carouselBulletImage" data-slide-to="1"></li>
+          <li data-target="#carouselBulletImage" data-slide-to="2"></li>
+          <li data-target="#carouselBulletImage" data-slide-to="3"></li>
+          <li data-target="#carouselBulletImage" data-slide-to="4"></li>
+        </ol>
+        <div class="carousel-inner m-auto">
+          <div class="carousel-item active">
+            <div class="row item-slide-width item-0">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon.svg" class="icon-inactive"/>
+              </div>
+              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                <p class="title-item">Lessons</p>
+                <p class="slider-text">We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!</p>
+              </div>
+              <div class="m-auto">
+                <picture class="d-block w-image slider-mob-img lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(max-width: 992px)">
+                  <img class="d-block w-image slider-mob-img lazyload" alt="">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row item-slide-width item-1">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon.svg" class="icon-inactive"/>
+              </div>
+              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                <p class="title-item">Ad-Free</p>
+                <p class="slider-text" >Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.</p>
+              </div>
+              <div class="m-auto">
+                <picture class="d-block w-image slider-mob-img lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(max-width: 992px)">
+                  <img class="d-block w-image slider-mob-img lazyload" alt="">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row item-slide-width item-2">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon.svg" class="icon-inactive"/>
+              </div>
+              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                <p class="title-item">Detailed Analysis of Your Speaking Score</p>
+                <p class="slider-text">With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement.</p>
+              </div>
+              <div class="m-auto">
+                <picture class="d-block w-image slider-mob-img lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3.png?v=1" media="(max-width: 992px)">
+                  <img class="d-block w-image slider-mob-img lazyload" alt="">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row item-slide-width item-3">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon.svg" class="icon-inactive"/>
+              </div>
+              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                <p class="title-item">Daily Customized Learning Plans</p>
+                <p class="slider-text">ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly.</p>
+              </div>
+              <div class="m-auto">
+                <picture class="d-block w-image slider-mob-img lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(max-width: 992px)">
+                  <img class="d-block w-image slider-mob-img lazyload" alt="">
+                </picture>             
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row item-slide-width item-4">
+              <div class="icon">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon.svg" class="icon-inactive"/>
+              </div>
+              <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
+                <p class="title-item"> Track Your Progress</p> 
+                <p class="slider-text">ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow.</p>
+              </div>
+              <div class="m-auto">
+                <picture class="d-block w-image slider-mob-img lazyload">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5.png?v=1" media="(max-width: 992px)">
+                  <img class="d-block w-image slider-mob-img lazyload" alt="">
+                </picture>              
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="body-section-3" class="text-center">
+      <h2>Anybody can speak English confidently</h2>
+      <div class="container-fluid">
         <div class="row">
-            <div class="col-12 col-md-6 d-flex align-items-center">
-                <div class="info w-100">
-                    <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-                        {% if extra_info and extra_info.download_text %}
-                            {{ extra_info.download_text|safe }}
-                        {% else %}
-                            {% blocktrans %}Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak{% endblocktrans %}
-                        {% endif %}
-                    </h2>
-                    {% if extra_info and extra_info.hide_download %}
-                        <div class="text-center pt-5">
-                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-                                <a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
-                                class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                                style="padding: 15px 30px;"
-                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
-                            {% else %}
-                               <button href="javascript:;"
-                                onclick="selectPackage('life_time')"
-                                class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                                style="padding: 15px 30px;"
-                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
-                            {% endif %}
-
-                        </div>
-                    {% else %}
-                        <div class="cta">
-                            <div class="row">
-                                <div class="col-12 col-sm-6">
-                                    <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
-                                       class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
-                                        <img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play"
-                                             class="img-fluid">
-                                    </a>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct=
-                                            {{ web_tracking_lead_source|default:''}}&mt=8"
-                                       class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
-                                        <img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store"
-                                             class="img-fluid">
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
+          <div class="col-md-12">
+            <div id="testimonial-slider" class="owl-carousel">
+              <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech.</p>
+                  <p class="post-name">John</p>
                 </div>
-            </div>
-            <div class="col-12 col-md-6">
-                <div class="thumbnail w-100 wow fadeInRight">
-                    <img src="{% static "assets/v2/images/phone.png" %}" class="img-fluid">
+              </div>  
+              <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before.</p>
+                  <p class="post-name">Guany</p>
                 </div>
+              </div>
+               <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️</p>
+                  <p class="post-name">My</p>
+                </div>
+              </div>
+               <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!</p>
+                  <p class="post-name">Dun</p>
+                </div>
+              </div>
+              <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">I like it so far.<br>Thank you for the really good application.<br>Highly recommend</p>
+                  <p class="post-name">nadhee123</p>
+                </div>
+              </div>  
+              <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">never regret that i bought their lifetime pack. i enjoyed learning now.had rosetta stone but it was super basic and boring,i just wasted money there.but with this elsa speak youll never get bored coz had lots of features and videos that help you more be confident in speaking english.thanks i found this! highly recommended.</p>
+                  <p class="post-name">panangers</p>
+                </div>
+              </div>
+               <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">This is my first time to try this app but I find it very enjoyable and helpful to correct my pronunciation problems , thank you very much</p>
+                  <p class="post-name"> Ismail Inmaaz</p>
+                </div>
+              </div>
+               <div class="post-slide">
+                <div class="post-content">
+                  <div class="post-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
+                  </div>
+                  <p class="post-description">I think elsa is the best app ever. It's brilliant and influential, I make my pronounce, intonation and other abilities far better than before by using elsa. I wish someday all of learners be able to use it.</p>
+                  <p class="post-name">Hessam Aghababaei</p>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
+    <section id="body-section-9" class="text-center">
+        <div class="row elsa-pro-sec">
+          <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-bg.svg" class="lazy"/>
+          <div class="col-lg-12 col-md-12 col-sm-12 position-absolute pl-4 pr-4 d-flex justify-content-center">
+            <div class="elsa-pro-box">
+              <div class="row">
+                <div class="col-lg-12 col-xs-12">
+                   <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro.svg" class="lazy"/>
+                </div>
+                <div class="col-lg-12 col-xs-12 elsa-pro-textbox">
+                  <p class="elsa-pro-title">Improve your pronunciation with ELSA Pro</p>
+                  <a class="elsa-pro-button" target="_blank" href="https://elsaspeak.com/en/elsa-pro">Start Free 7-Day Trial</a>
+                </div>
+              </div>
+            </div>  
+          </div> 
+        </div>
+      </section>
+    <section id="body-section-10">
+      <div class="row footer-section">
+        <div class="col-lg-4 col-md-12 col-sm-12">
+          <div class="mt-4 mb-4">
+            <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
+              <img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo-white.png" alt="logo" />
+            </a>
+          </div>
+          <div class="mb-5 pb-3">
+            <p class="footer-text pt-2 mb-2">Sign up for our newsletter</p>
+            <div class="newsletter">
+              <form name="form" method="post" id="form">
+                <input type="text" name="email" placeholder="Your email address" id="email"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/send-message.svg" id="subscribe-img" onclick="subscribe(document.form.email)">
+              </form>
+            </div>
+            <p class="success-subscribe none"><i class="fa fa-check-circle"></i>&nbsp;Please check your inbox for confirmation.</p>
+            <p class="error-subscribe none"><i class="fa fa-exclamation-circle"></i>&nbsp;This email address is not available.Choose a different address.</p>
+          </div>
+          <div class="row d-inline-block">
+            <a href="https://vnelsaspeak.onelink.me/CAwv/e6566c93" id="download-ios" class="ml-3">
+              <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/Appstore.png" class="appstore lazy" />
+            </a>
+            <a href="https://vnelsaspeak.onelink.me/CAwv/e6566c93" id="download-android" class="ml-3">
+              <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/GooglePlay.png" class="googleplay lazy" />
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-6 col-xs-12">
+          <p class="footer-text">For Individuals</p>
+       <!--      <p class="footer-sub-text"><a href="https://elsaspeak.com/" target="_blank">ELSA for Individuals</a></p> -->
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/en/promembership/" target="_blank">ELSA Pro Subscription</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/en/promembership/" target="_blank">ELSA as a Gift</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/elsa-instant" target="_blank">ELSA Instant<span><br>(Chrome plug-in)</span></a></p>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-6 col-xs-12">
+          <p class="footer-text">For Organizations</p>
+     <!--     <p class="footer-sub-text"><a href="https://elsaspeak.com/b2b/homepage" target="_blank">ELSA for Teams</a></p> -->
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/en/schools/homepage" target="_blank">ELSA for Schools</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/b2b/homepage" target="_blank">ELSA for Business</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/b2b/booking-demo?lang=en" target="_blank">ELSA API</a></p>
+       <!--   <p class="footer-sub-text"><a href="https://elsaspeak.com/affiliates" target="_blank">Affiliate Program</a></p>-->
+      <!--    <p class="footer-sub-text"><a href="https://partner.elsaspeak.com/login" target="_blank">Admin Portal Login</a></p> -->
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-6 col-xs-12">
+          <p class="footer-text">Company</p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/introduce" target="_blank">About Us</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/careers" target="_blank">Careers</a></p>
+           <p class="footer-sub-text"><a href="https://elsaspeak.com/introduce" target="_blank">Team</a></p>
+        <!--    <p class="footer-sub-text"><a href="https://elsaspeak.com/careers" target="_blank">Channel Partner</a></p> -->
+         <!--    <p class="footer-sub-text"><a href="https://elsaspeak.com/see-how-we-do-it" target="_blank">See How We Do It</a></p> -->
+       <!--      <p class="footer-sub-text"><a href="https://elsaspeak.com/proof-that-it-works" target="_blank">Proof That It Works</a></p> -->
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/blog" target="_blank">Blogs</a></p>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-6 col-xs-12">
+          <p class="footer-text">Customer Help</p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/faq" target="_blank">FAQs</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/contact" target="_blank">Contact Us</a></p>
+          <p class="footer-sub-text"><a href="https://elsaspeak.com/app/redeem" target="_blank">Redeem Code</a></p>
+        </div>
+      </div>
+    </section>
+<!-- Footer -->
+    <footer class="footer">
+      <div class="footer-bg footer-text-center">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12">
+              <p>© 2021 ELSA. All Rights Reserved&nbsp;&nbsp;   |   &nbsp;&nbsp;<a href="https://elsaspeak.com/privacy" target="_blank">Privacy</a></p>
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-12">
+            <div class="row float-desk-right">
+              <p>
+                <a href="https://www.facebook.com/elsaspeak/" target="_blank"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/facebook.png"></a>
+                <a href="https://twitter.com/elsa_speak?lang=en" target="_blank"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/twitter.png"></a>
+                <a href="https://www.instagram.com/elsa_speak/" target="_blank"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instagram.png"></a>
+                <a href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ" target="_blank"><img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/youtube.png"></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 
 {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
 {% else %}
@@ -517,84 +828,6 @@
 <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
 <input type="hidden" name="utm_source" value="{{ utm_source }}">
 <footer class="elsa-footer">
-    <div class="footer-info">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
-                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI"
-                         class="elsa-footer-logo">
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
-                    <div class="title text-uppercase font-weight-semibold">
-                        {% trans 'Elsa Speak' %}
-                    </div>
-                    <div class="content">
-                        <p>121 Day Street, San Francisco, CA 94131</p>
-                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-                            <p class="mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
-                    <div class="title text-uppercase font-weight-semibold">
-                        {% trans 'Support' %}
-
-                    </div>
-                    <div class="content">
-                        <p class="has-icon">
-                            <i class="elsa-icon icon-email"></i>
-                            <span class="font-weight-semibold">Email:</span>
-                            <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
-                        </p>
-                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-                            <p class="has-icon">
-                                <i class="elsa-icon icon-phone"></i>
-                                <span class="font-weight-semibold">Tư vấn chương trình học:</span>
-                                <a href="tel:+84904065063" class="text-body">+84 904 065 063</a>
-
-                            </p>
-                            <p class="has-icon">
-                                <i class="elsa-icon icon-phone"></i>
-                                <span class="font-weight-semibold">Tổng đài CSKH:</span>
-                                <a href="tel:1900 633 413" class="text-body">1900 633 413</a>
-
-                            </p>
-                        {% else %}
-                            <p class="has-icon">
-                                <i class="elsa-icon icon-phone"></i>
-                                <span class="font-weight-semibold">Phone:</span>
-                                <a href="tel:+84904065063" class="text-body">+84 904 065 063</a>
-                            </p>
-                        {% endif %}
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <div class="footer-copyright d-flex">
-        <p class="copyright">
-            Elsa Speak 2020 All rights reserved
-        </p>
-        <ul class="footer-social list-unstyled d-flex mb-0">
-            <li>
-                <a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
-                    <i class="elsa-icon icon-facebook"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
-                    <i class="elsa-icon icon-twitter"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
-                    <i class="elsa-icon icon-instagram"></i>
-                </a>
-            </li>
-        </ul>
-    </div>
-
 
 
     <div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="message-modal" aria-hidden="true" id="message-modal">
@@ -677,7 +910,10 @@
         });
     </script>
 {% endif %}
-
+    <script  src="{% static "assets/v2/scripts/pro-sub/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+    <script defer src="{% static "assets/v2/scripts/pro-sub/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+    <script defer src="{% static "assets/v2/scripts/pro-sub/jquery.lazy.min.js" %}?t=1539184848"></script>
+    <script defer src="{% static "assets/v2/scripts/pro-sub/owl.carousel.min.js" %}?t=1539184848"></script>
 {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
@@ -687,8 +923,8 @@
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {% include "promo_campaigns/section/stripe_section.html" %}
 {% endif %}
-
-<script>
+    {% include "promo_campaigns/main/stripe_checkout.html" %}
+ <script>
     $('.btn-cta').click(function () {
         var buttonText = jQuery(this).text();
         gtag('event', 'click', {
@@ -703,6 +939,76 @@
         return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
     }
 </script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+      $(document).on('click', function () {
+          $('.collapse').collapse('hide');
+      });
+      $('#slider').on('slide.bs.carousel', function () {
+          toIndex = $('div.active').index();
+          $('.item-' + toIndex).removeClass("back-ground-active");
+          $('.item-' + toIndex).find('.title-item').removeClass("title-active");
+          $('.item-' + toIndex).find('.icon-active').hide();
+          $('.item-' + toIndex).find('.icon-inactive').show();
+      });
+      $('#slider').on('slid.bs.carousel', function () {
+          fromIndex = $('div.active').index();
+          $('.item-' + fromIndex).addClass("back-ground-active");
+          $('.item-' + fromIndex).find('.title-item').addClass('title-active');
+          $('.item-' + fromIndex).find('.icon-active').show();
+          $('.item-' + fromIndex).find('.icon-inactive').hide();
+      });
+      $(function () {
+          $('.lazy').Lazy();
+      });
+      $("#testimonial-slider").owlCarousel({
+            loop: true,
+            nav: true,
+            autoplay: true,
+            margin: 10,
+            smartSpeed: 250,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 2
+                },
+                1101: {
+                    items: 3
+                },
+                1600: {
+                    items: 4
+                }
+            }
+        });
+    });
+    $(document).ready(function() {
+        $('#email').on('keyup', function () {
+        $("#subscribe-img").attr("src","https://d1t11jpd823i7r.cloudfront.net/pro-subscription/send-message-active.svg");
+    });
+    function subscribe(inputText)
+    {
+        $("#subscribe-img").attr("src","https://d1t11jpd823i7r.cloudfront.net/pro-subscription/send-message.svg");
+        var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+        if(inputText.value.match(mailformat))
+        {
+          $('.success-subscribe').removeClass('none')
+          $('.error-subscribe').addClass('none')
+          //document.form.submit();
+          return true;
+        }
+        else
+        {
+          $('.error-subscribe').removeClass('none')
+          $('.success-subscribe').addClass('none')
+          document.form.email.focus();
+          return false;
+        }
+    }
+    });
+  </script>
 </body>
 
 </html>
