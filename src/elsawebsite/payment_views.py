@@ -23,6 +23,7 @@ from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
+from .landing_views import BaseLandingView
 from .exception import UnimplementedPrice
 from .utils import fpt
 from .utils import get_ip, get_device
@@ -2026,3 +2027,11 @@ class StripeNotify(BasePaymentView):
                 pass
 
         return HttpResponse(json.dumps(body), content_type='application/json')
+
+class StripeCheckout(BaseLandingView):
+    def get(self, request):
+        page_template = 'pages/payment/stripe/checkout.html'
+        return render(request, page_template,{
+                'environ': settings.ENVIRON,
+                'prices': self.get_prices(request),  # base on self.prefix
+            })
