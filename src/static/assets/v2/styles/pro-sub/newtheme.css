@@ -28,10 +28,10 @@ body {
 a {
     color: #FFFFFF;
 }
-.change2-login-btn {
+#change2-login-btn {
     color:#007bff !important;
 }
-.change2-signup-btn {
+#change2-signup-btn {
     color:#007bff !important;
 }
 .header-bg, #body-section, #body-section-1, #body-section-2, #body-section-3, #body-section-9, #body-section-10{
