@@ -118,7 +118,12 @@ var goToCheckoutPage = function() {
     //     return;
     // }
     // $("#js-elsa-signup").modal('hide');
-    var base_payment_url = "{% if environ != 'PROD' %}https://web-stag.elsanow.co{% else %}https://elsaspeak.com{% endif %}";
+    var base_payment_url;
+    if (ENVIRON != 'PROD') {
+        base_payment_url = 'https://web-stag.elsanow.co'
+    } else {
+        base_payment_url = 'https://elsaspeak.com'
+    }
     // base_payment_url = 'http://localhost:5000'
     membershipSelected = $('#paypal-form input[name="item_name"]').val();;
     var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected;
