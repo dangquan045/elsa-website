@@ -70,6 +70,9 @@ class GrowthLandingPage(BaseLandingView):
                 logging.exception("set lang")
             # print(f'[country] {country} [user_language] {user_language}')
             template = config.info.get('template') or self.template
+            if country.lower() == 'vn':
+                if config.info.get('use_vietnam_local_payment'):
+                    template = 'promo_campaigns/growth/growth_vn.html'
             packages = config.info.get('pricing_boxes_setting')
             ROTW = config.info.get('price_discount_code', {}).get('ROTW')  # rest of the world
             self.prefix = config.info.get('price_discount_code', {}).get(country, ROTW)
