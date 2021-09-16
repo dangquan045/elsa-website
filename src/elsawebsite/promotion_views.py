@@ -586,3 +586,6 @@ class AppSpecialnph(ElsaProView):
 
 class Promembership(ElsaProView):
     pass
+
+class MainPro(ElsaProView):
+    template = 'promo_campaigns/main/pro_sub.html'
