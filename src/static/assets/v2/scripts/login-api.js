@@ -119,11 +119,7 @@ var removeSessionInfo = function() {
 var getActiveSession = function (object) {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
-        var dateString = object.timestamp;
-        var now = new Date().getTime();
-        if (now - dateString < 15 * 60000) {
-            return object;
-        }
+        return object;
     }
     return null;
 }
