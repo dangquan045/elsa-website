@@ -56,9 +56,6 @@ function selectPackage(package) {
             date = new Date(year, month, day + 1 + trial_days);
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
-        if (typeof subscribe_text != "undefined") {
-            $('#stripe-form button').text(subscribe_text);
-        }
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;
