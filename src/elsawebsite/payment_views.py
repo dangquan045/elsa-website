@@ -1588,14 +1588,14 @@ class MomoReturn(BasePaymentViewVN):
 
             if not voucher_list:
                 logger.info('Payment %s by Momo success' % _type)
-                name = 'quý khách hàng'
-                customer_email = 'EMAIL'
                 voucher_list, page_template, is_auto_redeem = \
                     self.gen_voucher_for_new_case(order_id, crm_id, membership, quantity,
                                                   discount_percent, discount_code,
                                                   amount, vnd_amount, price_reducing_code, lead_source,
                                                   name, phone, customer_email, device=device,
                                                   _type=_type, country=country, data_post=data_post)
+                name = 'quý khách hàng'
+                customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                'discount_code': discount_code, "is_auto_redeem": False,
