@@ -312,7 +312,7 @@
         <div class="desktop">
             <a href="https://elsaspeak.com"><img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" alt=""></a>
             <div class="header-text">
-                <p class="email">charlie.puth@gmail.com</p>
+                <p class="email"></p>
                 <p class="log-out" href="javascript:;" onclick="logoutAndShowLoginModal()">Log out</p>
             </div>
         </div>
@@ -535,6 +535,9 @@
 
         $( "#package-form select" ).change(function() {
             membership = $(this).val();
+            const url = new URL(window.location);
+            url.searchParams.set('membership', membership);
+            window.history.pushState({}, '', url);
             initCheckout()
         });
         
