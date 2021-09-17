@@ -81,6 +81,7 @@
         .header-text .log-out {
             color: #EB5757;
             text-align: right;
+            cursor: pointer;
         }
 
         #card-error {
@@ -213,7 +214,9 @@
             opacity: 0.5;
             cursor: default;
         }
-
+        #js-elsa-upgrade .modal-dialog-centered {
+            width: 100%;
+        }
         #js-elsa-upgrade .active {
             border: 3px solid #00c0fe;
             background-color: #f1fbff;
@@ -310,7 +313,7 @@
             <a href="https://elsaspeak.com"><img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" alt=""></a>
             <div class="header-text">
                 <p class="email">charlie.puth@gmail.com</p>
-                <p class="log-out">Log out</p>
+                <p class="log-out" href="javascript:;" onclick="logoutAndShowLoginModal()">Log out</p>
             </div>
         </div>
     </nav>
