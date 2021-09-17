@@ -84,6 +84,11 @@
             height: 1441px;
           }
       {% endif %}
+      {% if lang == 'vi' %}
+      .vn-padder {
+            padding:2rem 2rem;
+          }
+      {% endif %}
   </style>
   {% block CustomStyle %}{% endblock %}
 </head>
@@ -140,7 +145,7 @@
           <tr>
             <td class="text-left td">{% trans "Lessons cover 44 English Languague Sounds and Various  Topics" %}</td>
             <td>25</td>
-            <td class="table-inner-box-middle">{% trans "3000+" %}</td>
+            <td class="table-inner-box-middle vn-padder">{% trans "3000+" %}</td>
           </tr>
           <tr>
             <td class="text-left td">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
