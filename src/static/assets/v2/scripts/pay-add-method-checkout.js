@@ -145,8 +145,12 @@ var showLoginModal = function () {
 var logoutAndShowLoginModal = function () {
     removeSessionInfo();
     $('#pay-conflict-error').hide();
-    $("#js-elsa-upgrade").modal("hide");
+    Previous()
     $("#js-elsa-signup").modal("show");
+}
+
+function Previous() {
+    window.history.back()
 }
 
 var afterLoginCallback = function () {
