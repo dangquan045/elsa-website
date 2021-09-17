@@ -471,6 +471,7 @@
     }
     var available_list_plan = [];  // Object.keys(info.pricing_boxes_setting);
     for(var key in info.pricing_boxes_setting) available_list_plan.push( key );
+    available_list_plan = info.vietnam_allow_package || available_list_plan;
     var _membership = available_list_plan.join();
 </script>
 <!-- Modal Login-->
