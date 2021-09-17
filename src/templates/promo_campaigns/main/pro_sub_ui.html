@@ -45,7 +45,7 @@
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
           rel="stylesheet">
     <!-- Facebook Pixel Code -->
-    <!--   <script>
+      <script>
         !function (f, b, e, v, n, t, s) {
             if (f.fbq) return;
             n = f.fbq = function () {
@@ -75,15 +75,15 @@
 
         fbq('track', 'PageView');
 
-    </script>-->
+    </script>
     {% if pixel_id %}
-       <!--   <noscript>
+       <noscript>
             <img height="1" width="1" src="https://www.facebook.com/tr?id={{ pixel_id }}&ev=PageView&noscript=1"/>
-        </noscript>-->
+        </noscript>
     {% else %}
-       <!--   <noscript>
+        <noscript>
             <img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1"/>
-        </noscript>-->
+        </noscript>
     {% endif %}
 
 

@@ -81,6 +81,7 @@
         .header-text .log-out {
             color: #EB5757;
             text-align: right;
+            cursor: pointer;
         }
 
         #card-error {
@@ -213,7 +214,9 @@
             opacity: 0.5;
             cursor: default;
         }
-
+        #js-elsa-upgrade .modal-dialog-centered {
+            width: 100%;
+        }
         #js-elsa-upgrade .active {
             border: 3px solid #00c0fe;
             background-color: #f1fbff;
@@ -309,8 +312,8 @@
         <div class="desktop">
             <a href="https://elsaspeak.com"><img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" alt=""></a>
             <div class="header-text">
-                <p class="email">charlie.puth@gmail.com</p>
-                <p class="log-out">Log out</p>
+                <p class="email"></p>
+                <p class="log-out" href="javascript:;" onclick="logoutAndShowLoginModal()">Log out</p>
             </div>
         </div>
     </nav>
@@ -401,9 +404,6 @@
                                     <!-- We'll put the error messages in this element -->
                                     <p id="card-error" role="alert"></p>
                                     <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                                    <div id="pay-conflict-error" style="display: none;">
-                                        <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and use another account.</a>
-                                    </div>
                                     <button id="submit-stripe" type="submit">
                                         <div class="spinner hidden" id="spinner"></div>
                                         <span id="button-text">Start My Free 7 Day Trial</span>
@@ -511,7 +511,6 @@
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
-        var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.co{% else %}https://payment.elsanow.co{% endif %}";
 
         var initCheckout = function(){
             selectOriginPackage(membership);
@@ -535,8 +534,10 @@
         }
 
         $( "#package-form select" ).change(function() {
-            console.log($(this).val())
             membership = $(this).val();
+            const url = new URL(window.location);
+            url.searchParams.set('membership', membership);
+            window.history.pushState({}, '', url);
             initCheckout()
         });
         
