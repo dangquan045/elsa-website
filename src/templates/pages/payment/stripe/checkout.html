@@ -341,9 +341,18 @@
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
                                         <select class="form-control form-select active" style="">
-                                            <option value="one_year_credit">{% trans 'ELSA PRO pack for 1-year' %}</option>
-                                            <option value="three_months_credit">{% trans 'ELSA PRO pack for 3-months' %}</option>
-                                            <option value="one_month_credit">{% trans 'ELSA PRO pack for 1-month' %}</option>
+                                            <option value="one_year_credit">
+                                                {% trans 'ELSA PRO pack for 1-year' %}
+                                                ({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})
+                                            </option>
+                                            <option value="three_months_credit">
+                                                {% trans 'ELSA PRO pack for 3-months' %}
+                                                ({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})
+                                            </option>
+                                            <option value="one_month_credit">
+                                                {% trans 'ELSA PRO pack for 1-month' %}
+                                                ({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})
+                                            </option>
                                         </select>
                                         <label class="input-group-text label-change" for="inputGroupSelect02">Change</label>
                                     </form>
