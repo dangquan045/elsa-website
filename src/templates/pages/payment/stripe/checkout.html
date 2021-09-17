@@ -70,11 +70,17 @@
         }
 
         .header-text {
-            font-size: 16px;
-            line-height: 21px;
-            font-weight: 700;
+            font-size: 14px;
+            line-height: 22px;
             float: right;
-            margin: 30px 60px 30px 0px;
+            margin: 0px 60px 30px 0px;
+        }
+        .header-text .email {
+            margin: auto;
+        }
+        .header-text .log-out {
+            color: #EB5757;
+            text-align: right;
         }
 
         #card-error {
@@ -302,7 +308,10 @@
     <nav class="navbar">
         <div class="desktop">
             <a href="https://elsaspeak.com"><img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" alt=""></a>
-            <!-- <p class="header-text">Đăng xuất</p> -->
+            <div class="header-text">
+                <p class="email">charlie.puth@gmail.com</p>
+                <p class="log-out">Log out</p>
+            </div>
         </div>
     </nav>
     <div class="alert alert-success" role="alert">
@@ -519,6 +528,7 @@
             if (email) {
                 $("#js-elsa-upgrade #email").val(email)
                 $("#email-form-group").hide()
+                $('.header-text .email').text(email)
             } else {
                 $("#email-form-group").show()
             }
