@@ -29,6 +29,7 @@ function getParamURL(param) {
 //Default: one_year_credit,lifetime_membership
 var membership = getParamURL('membership') ? getParamURL('membership') : '';
 try {
+	// _membership: 'one_year_credit,lifetime_membership' to split to list of available memberships
 	membership = membership? membership: _membership;
 } catch (error) {
 	console.log('Missing _membership variable, using default')
@@ -72,8 +73,8 @@ payment.init = function () {
 	payment.lead_source = $('input[name=lead_source]').val();
 	payment.web_tracking_lead_source = $('input[name=web_tracking_lead_source]').val() || payment.web_tracking_lead_source;
 	payment.source = $('input[name=utm_source]').val();
-	//TODO init package in page
-	payment.showPackageNextStep(membership)
+	//TODO init package in page: 
+	payment.showPackageNextStep(membership) // split membership to list of available memberships
 }
 payment.step1 = function (select_package, step2 = false) {
 	// console.log(select_package)
@@ -246,6 +247,7 @@ payment.tooglePackage = function (list_plan) {
 }
 payment.showPackageNextStep = function (list_plan) {
 	if (list_plan) {
+		// split membership to list of available memberships
 		let tempPlan = list_plan.split(',')
 		payment.tooglePackage(tempPlan)	
 	} else {

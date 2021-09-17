@@ -442,8 +442,8 @@
     function selectOriginPackage(membership) {
         $('#paypal-form input[name="item_name"]').val(membership);
             // // we using currency USD for currency not support paypal
-        $('#paypal-form input[name="amount"]').val((prices.usd_require=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
-        $('#paypal-form input[name="currency_code"]').val((prices.usd_require=='usd') ? 'USD' : prices.currency.toUpperCase());
+        $('#paypal-form input[name="amount"]').val(prices.usd_require ? prices.usd[membership] : prices.discount_prices[membership]);
+        $('#paypal-form input[name="currency_code"]').val(prices.usd_require ? 'USD' : prices.currency.toUpperCase());
         
         // Logic inside payment.js
         // if (select_package === 1) {
@@ -469,6 +469,9 @@
         else if (membership == 'two_years_credit') payment.step1(6);
         else alert ('Sản phẩm không tồn tại!')
     }
+    var available_list_plan = [];  // Object.keys(info.pricing_boxes_setting);
+    for(var key in info.pricing_boxes_setting) available_list_plan.push( key );
+    var _membership = available_list_plan.join();
 </script>
 <!-- Modal Login-->
 <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
