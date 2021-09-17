@@ -41,7 +41,7 @@
 
         .navbar {
             position: relative;
-            min-height: 90px;
+            min-height: 64px;
             border: 1px solid transparent;
             border-bottom: 1px solid #C4C4C4;
             margin-bottom: 32px;
@@ -60,9 +60,8 @@
             padding: 25px;
         }
         nav img {
-            width: 150px;
-            height: 50px;
-            margin: 16px 0 16px 60px;
+            height: 41px;
+            margin: 2px 0 16px 60px;
             float: left;
         }
 
@@ -223,15 +222,23 @@
             border-color: #f5c6cb;
         }
         .alert-success {
-            position: relative;
+            position: absolute;
             padding: 9px 20px;
             color: #fff;
             width: 380px;
             margin: auto;
             height: 40px;
-            top: -20px;
+            margin-left: auto;
+            margin-right: auto;
+            left: 0px;
+            right: 0px;
+            top: 65px;
             background: #27AE60;
             border-radius: 8px;
+            z-index: 99;
+        }
+        .alert-success img {
+            vertical-align: bottom;
         }
         #js-elsa-upgrade .alert {
             position: relative;
@@ -295,6 +302,7 @@
         </div>
     </nav>
     <div class="alert alert-success" role="alert">
+        <img width="24px" height="24px" src="{% static "assets/v2/images/circle-check.png" %}" alt="">
         Your account has been successfully created
     </div>
     <div class="center-content-2">
