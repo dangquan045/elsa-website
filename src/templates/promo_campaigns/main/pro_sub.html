@@ -425,7 +425,7 @@
           </div>
         </div>
     </div>
-  </section>
+    </section>
 
     
     <section id="body-section-2" class="text-center">
@@ -728,7 +728,7 @@
             </div>  
           </div> 
         </div>
-      </section>
+    </section>
     <section id="body-section-10">
       <div class="row footer-section">
         <div class="col-lg-4 col-md-12 col-sm-12">
@@ -791,7 +791,7 @@
         </div>
       </div>
     </section>
-<!-- Footer -->
+    <!-- Footer -->
     <footer class="footer">
       <div class="footer-bg footer-text-center">
         <div class="row">
@@ -811,15 +811,6 @@
         </div>
       </div>
     </footer>
-
-{% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-{% else %}
-    <!-- Modal Login-->
-    {% include "vn/payment/section/login_api_form.html" %}
-
-    <!-- Modal -->
-    {% include "vn/payment/section/upgrade_payment_form.html" %}
-{% endif %}
 
 <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
 <input type="hidden" name="discount_code" value="{{ discount_code }}">
@@ -858,88 +849,81 @@
 </footer>
 {% include "pieces/loader.html" %}
 <script>
-    {% autoescape off %}
-    const prices = {{ prices }};
-    const order_description = {{ order_description|default:'{}' }};
-    {% endautoescape %}
-    var DISCOUNT_CODE = "{{discount_code|default:''}}";
-    var LEAD_SOURCE = "{{lead_source|default:''}}";
-    var ENVIRON = "{{environ|default:'PROD'}}";
-    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+  const True = true;
+  const False = false;
+  {% autoescape off %}
+  const lang = "{{lang}}";
+  const info = {{info}};
+  const content = {{content}};
+  const prices = {{ prices }};
+  const order_description = {{ order_description|default:'{}' }};
+  {% endautoescape %}
+  var DISCOUNT_CODE = "{{discount_code|default:''}}";
+  var LEAD_SOURCE = "{{lead_source|default:''}}";
+  var ENVIRON = "{{environ|default:'PROD'}}";
+  var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
-<script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
-<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-{% if web_tracking_lead_source == "REFERRAL" %}
-    <form method="POST" id="referral_form">
-        <input type="text" hidden name="user_id" value="" id="user_id">
-        <input type="text" hidden name="referral_link" value="" id="referral_link">
-    </form>
-    <script src="https://cdn.branch.io/branch-2.52.5.min.js"></script>
-    <script>
-        // load Branch
-        (function (b, r, a, n, c, h, _, s, d, k) {
-            if (!b[n] || !b[n]._q) {
-                for (; s < _.length;) c(h, _[s++]);
-                d = r.createElement(a);
-                d.async = 1;
-                d.src = "https://cdn.branch.io/branch-latest.min.js";
-                k = r.getElementsByTagName(a)[0];
-                k.parentNode.insertBefore(d, k);
-                b[n] = h
-            }
-        })(window, document, "script", "branch", function (b, r) {
-            b[r] = function () {
-                b._q.push([r, arguments])
-            }
-        }, {
-            _q: [],
-            _v: 1
-        }, "addListener applyCode autoAppIndex banner closeBanner closeJourney creditHistory credits data deepview deepviewCta first getCode init link logout redeem referrals removeListener sendSMS setBranchViewData setIdentity track validateCode trackCommerceEvent logEvent disableTracking".split(" "), 0);
-        // init Branch
-        branch.init("{{ branch_io_key }}", function (err, data) {
-            // console.log(data);
-            if (data.data) {
-                const data_parsed = JSON.parse(data.data);
-                // console.log(data_parsed);
-                if (data_parsed.data && data_parsed.data.user_id) {
-                    $('#user_id').val(data_parsed.data.user_id);
-                    $('#referral_link').val(data_parsed['~referring_link'] || '');
-                    $('#referral_form').submit();
-                }
-            }
-        });
-    </script>
-{% endif %}
-    <script  src="{% static "assets/v2/scripts/pro-sub/jquery-3.6.0.min.js" %}?t=1539184848"></script>
-    <script defer src="{% static "assets/v2/scripts/pro-sub/bootstrap.bundle.min.js" %}?t=1539184848"></script>
-    <script defer src="{% static "assets/v2/scripts/pro-sub/jquery.lazy.min.js" %}?t=1539184848"></script>
-    <script defer src="{% static "assets/v2/scripts/pro-sub/owl.carousel.min.js" %}?t=1539184848"></script>
-{% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
-    <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
-    <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-    <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
-    <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
-{% else %}
-    <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
-    {% include "promo_campaigns/main/stripe_checkout.html" %}
-{% endif %}
- <script>
-    $('.btn-cta').click(function () {
-        var buttonText = jQuery(this).text();
-        gtag('event', 'click', {
-            'event_category': 'CTA click',
-            'event_label': $.trim(buttonText),
-            'value': $.trim(buttonText)
-        });
-    });
+<script  src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
-    function _getParam(p) {
-        var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
-        return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
-    }
+<script>
+$(document).ready(function () {
+  $('.name').change(function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+          'event': 'input',
+          'label': 'card_name'
+      });
+  });
+  $('#login-form').find('input').change(function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+          'event': 'input',
+      });
+  });
+  $('#signup-form').find('input').change(function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+          'event': 'input',
+      });
+  });
+  $('.btn-cta').click(function () {
+      var packageText = jQuery(this).data('type');
+      gtag('event', 'click', {
+          'event_category': 'CTA click',
+          'event_label': $.trim(packageText),
+          'value': $.trim(packageText)
+      });
+  });
+  (function () {
+      const second = 1000,
+          minute = second * 60,
+          hour = minute * 60,
+          day = hour * 24;
+      let endDate = info.countdown_end_date,
+          countDown = new Date(endDate).getTime(),
+          x = setInterval(function () {
+              let now = new Date().getTime(),
+                  distance = countDown - now;
+              if (distance > 0) {
+                  document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
+                      document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
+                      document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
+              }
+              //do something later when date is reached
+              if (distance == 0) {
+                  clearInterval(x);
+                  location.reload()
+              }
+              //seconds
+          }, 0)
+  }());
+})
 </script>
-
-<script type="text/javascript">
+  <script type="text/javascript">
     $(document).ready(function () {
       $(document).on('click', function () {
           $('.collapse').collapse('hide');
@@ -962,52 +946,25 @@
           $('.lazy').Lazy();
       });
       $("#testimonial-slider").owlCarousel({
-            loop: true,
-            nav: true,
-            autoplay: true,
-            margin: 10,
-            smartSpeed: 250,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                600: {
-                    items: 2
-                },
-                1101: {
-                    items: 3
-                },
-                1600: {
-                    items: 4
-                }
-            }
-        });
-    });
-    $(document).ready(function() {
-        $('#email').on('keyup', function () {
-        $("#subscribe-img").attr("src","https://d1t11jpd823i7r.cloudfront.net/pro-subscription/send-message-active.svg");
-    });
-    function subscribe(inputText)
-    {
-        $("#subscribe-img").attr("src","https://d1t11jpd823i7r.cloudfront.net/pro-subscription/send-message.svg");
-        var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-        if(inputText.value.match(mailformat))
-        {
-          $('.success-subscribe').removeClass('none')
-          $('.error-subscribe').addClass('none')
-          //document.form.submit();
-          return true;
-        }
-        else
-        {
-          $('.error-subscribe').removeClass('none')
-          $('.success-subscribe').addClass('none')
-          document.form.email.focus();
-          return false;
-        }
-    }
+              items: 4,
+              itemsDesktop: [1600, 3],
+              itemsDesktopSmall: [1100, 2],
+              itemsMobile: [576, 1],
+              navigation: true,
+              navigationText: ["", ""],
+              pagination: true,
+              autoPlay: true
+      });
     });
   </script>
+  <!-- Modal Login-->
+  {% include "vn/payment/section/login_api_form.html" %}
+
+  <!-- Modal -->
+  {% include "vn/payment/section/upgrade_payment_form.html" %}
+
+
+  {% include "promo_campaigns/main/stripe_checkout.html" %}
 </body>
 
 </html>
