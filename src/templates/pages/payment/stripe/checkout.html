@@ -404,9 +404,6 @@
                                     <!-- We'll put the error messages in this element -->
                                     <p id="card-error" role="alert"></p>
                                     <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                                    <div id="pay-conflict-error" style="display: none;">
-                                        <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and use another account.</a>
-                                    </div>
                                     <button id="submit-stripe" type="submit">
                                         <div class="spinner hidden" id="spinner"></div>
                                         <span id="button-text">Start My Free 7 Day Trial</span>
@@ -514,7 +511,6 @@
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
-        var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.co{% else %}https://payment.elsanow.co{% endif %}";
 
         var initCheckout = function(){
             selectOriginPackage(membership);
@@ -538,7 +534,6 @@
         }
 
         $( "#package-form select" ).change(function() {
-            console.log($(this).val())
             membership = $(this).val();
             initCheckout()
         });
