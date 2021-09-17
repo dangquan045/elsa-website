@@ -7,6 +7,8 @@
     <div class="col-md-10 col-sm-12 {% if info.display_type != 'comparing' %} col-lg-10 col-12 {% else %} col-10 col-lg-8 {% endif %}">
       <div class="row">
         {% for membership in info.pricing_boxes_setting  %}
+          {% if info.vietnam_allow_package and membership not in info.vietnam_allow_package %}
+          {%else %}
           {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
             <div class="col-lg-6 col-md-6 col-sm-6">
               <div class="plan-box">
@@ -69,6 +71,7 @@
               </div>
             </div>      
           {% endwith %}
+          {% endif %}
         {% endfor %}
       </div>
     </div>

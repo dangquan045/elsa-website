@@ -100,12 +100,12 @@
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <picture class="{% if distance_status == 0 %} m-150{% endif %}">
+      <picture class="{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} m-150{% endif %}">
         <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" media="(max-width: 768px)">
         <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" media="(min-width: 769px)">
         <img src="" alt="">
       </picture>
-      {% if distance_status == 1 %}
+      {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
         <h2 id="countdown-text">
           {{ content.countdown_title|safe }}
         </h2>
@@ -451,7 +451,7 @@
 
 <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
 <input type="hidden" name="discount_code" value="{{ discount_code }}">
-<input type="hidden" name="online_code" value="{{ online_code }}">
+<input type="hidden" name="online_code" value="{{ discount_code }}">
 <input type="hidden" name="lead_source" value="{{ lead_source }}">
 <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
 <input type="hidden" name="utm_source" value="{{ utm_source }}">
@@ -531,8 +531,15 @@
             minute = second * 60,
             hour = minute * 60,
             day = hour * 24;
-        let endDate = info.countdown_end_date,
-            countDown = new Date(endDate).getTime(),
+            if(info.countdown_option == 'magic_countdown') {
+              var date = new Date();
+              var endDate = date.setHours(23,59,59,999);
+            }
+            else
+            {
+              var endDate = info.countdown_end_date
+            }
+            let countDown = new Date(endDate).getTime(),
             x = setInterval(function () {
                 let now = new Date().getTime(),
                     distance = countDown - now;

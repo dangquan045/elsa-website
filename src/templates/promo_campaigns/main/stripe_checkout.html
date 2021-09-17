@@ -1,0 +1,30 @@
+{% load static %}
+{% load i18n %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+{% if environ != 'PROD' %}
+    var base_payment_url = "https://payment-stag.elsanow.co";
+    var stripe = Stripe("pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r");
+{% else %}
+    var base_payment_url = "https://payment.elsanow.co";
+    var stripe = Stripe("pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1");
+{% endif %}
+    var confirm_text = "{% trans 'Confirm' %}";
+    var subscribe_text = "Start My Free 7 Day Trial";
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+</script>
+<script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
+<script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.25"></script>
+<script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
+<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.0.81"></script>
+<script defer src="{% static "assets/v2/scripts/pay-add-method-checkout.js" %}?v=0.0.9"></script>

@@ -35,6 +35,7 @@ urlpatterns = [
     # Stripe
     url(r"^thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
     url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
+    url(r"^stripe/checkout$", payment_views.StripeCheckout.as_view(), name="stripe_checkout"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
     url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),

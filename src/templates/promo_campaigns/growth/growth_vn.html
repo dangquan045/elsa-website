@@ -440,8 +440,39 @@
 </div>
 <script>
     function selectOriginPackage(membership) {
-        payment.step1()
+        $('#paypal-form input[name="item_name"]').val(membership);
+            // // we using currency USD for currency not support paypal
+        $('#paypal-form input[name="amount"]').val(prices.usd_require ? prices.usd[membership] : prices.discount_prices[membership]);
+        $('#paypal-form input[name="currency_code"]').val(prices.usd_require ? 'USD' : prices.currency.toUpperCase());
+        
+        // Logic inside payment.js
+        // if (select_package === 1) {
+        //     payment.package = 'one_year_credit'
+        // } else if (select_package === 2){
+        //     payment.package = 'group_membership'
+        // } else if (select_package === 3)  {
+        //     payment.package = 'six_months_credit'
+        // } else if (select_package === 4)  {
+        //     payment.package = 'three_months_credit'
+        // } else if (select_package === 5)  {
+        //     payment.package = 'one_month_credit'
+        // } else if (select_package === 6)  {
+        //     payment.package = 'two_years_credit'
+        // } else {
+        //     payment.package = 'lifetime_membership'
+        // }
+        if (membership == 'one_year_credit') payment.step1(1);
+        else if (membership == 'lifetime_membership') payment.step1();
+        else if (membership == 'six_months_credit') payment.step1(3);
+        else if (membership == 'three_months_credit') payment.step1(4);
+        else if (membership == 'one_month_credit') payment.step1(5);
+        else if (membership == 'two_years_credit') payment.step1(6);
+        else alert ('Sản phẩm không tồn tại!')
     }
+    var available_list_plan = [];  // Object.keys(info.pricing_boxes_setting);
+    for(var key in info.pricing_boxes_setting) available_list_plan.push( key );
+    available_list_plan = info.vietnam_allow_package || available_list_plan;
+    var _membership = available_list_plan.join();
 </script>
 <!-- Modal Login-->
 <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>

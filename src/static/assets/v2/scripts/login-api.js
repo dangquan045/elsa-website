@@ -124,6 +124,7 @@ var getActiveSession = function (object) {
         if (now - dateString < 15 * 60000) {
             return object;
         }
+
     }
     return null;
 }
