@@ -368,10 +368,10 @@
                         <p class="plan-duration">1 month</p>
                       </div>
                       <div class="col-lg-12 p-0">
-                        <p class="plan-price">$11.99/month</p>
+                        <p class="plan-price">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/month</p>
                       </div>
                       <div class="col-lg-12 ">
-                        <p class="plan-info">Billed $11.99 monthly</p>
+                        <p class="plan-info">Billed {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} monthly</p>
                       </div>
                       <div class="col-lg-12 ">
                         <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackage('one_month')">Start Free 7-Day Trial</a>
@@ -387,10 +387,10 @@
                         <p class="plan-duration">3 months</p>
                       </div>
                       <div class="col-lg-12 p-0">
-                        <p class="plan-price">$8.66/month</p>
+                        <p class="plan-price">{{ prices.discount_prices.three_months_credit|division:3|intcomma:False|currency:prices.currency }}/month</p>
                       </div>
                       <div class="col-lg-12 ">
-                        <p class="plan-info">Billed $25.99 quarterly</p>
+                        <p class="plan-info">Billed {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} quarterly</p>
                       </div>
                       <div class="col-lg-12 ">
                         <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="three_month_credit" onclick="selectPackage('three_months')">Start Free 7-Day Trial</a>
@@ -409,10 +409,10 @@
                         <p class="plan-duration">1 year</p>
                       </div>
                       <div class="col-lg-12 p-0">
-                        <p class="plan-price">$6.25/month</p>
+                        <p class="plan-price">{{ prices.discount_prices.three_months_credit|division:12|intcomma:False|currency:prices.currency }}/month</p>
                       </div>
                       <div class="col-lg-12 ">
-                        <p class="plan-info">Billed $74.99 annually</p>
+                        <p class="plan-info">Billed {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} annually</p>
                       </div>
                       <div class="col-lg-12 ">
                         <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackage('one_year')">Start Free 7-Day Trial</a>
