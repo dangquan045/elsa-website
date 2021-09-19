@@ -170,6 +170,13 @@ def division(value, arg):
     except Exception:
         return ''
 
+@register.filter
+def divisionByMonth(value, arg):
+    """Division the arg with the value."""
+    try:
+        return float(round((value / arg),2))
+    except Exception:
+        return ''
 
 @register.filter
 def compare_monthly_prices(value1, value2):
