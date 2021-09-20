@@ -114,7 +114,7 @@ body {
 .plans-list {
     position: absolute;
     width: 100%;
-    padding: 14rem 15rem 4rem;
+    padding: 14rem 9rem 4rem;
 }
 .plan-box {
     background: #FFFFFF;
@@ -570,7 +570,7 @@ tr:first-child {
 }
 @media (min-width: 1500px) {
     .plans-list {
-        padding: 14rem 19rem 4rem;
+        padding: 14rem 10rem 4rem;
     }
     .margin-left-side {
         margin-left: 30%;
@@ -584,7 +584,7 @@ tr:first-child {
 }
 @media (min-width: 1650px) {
     .plans-list {
-        padding: 14rem 22rem 4rem;
+        padding: 14rem 14rem 4rem;
     }
     .margin-left-side {
         margin-left: 30%;
@@ -604,7 +604,7 @@ tr:first-child {
 }
 @media (min-width: 1800px) {
     .plans-list {
-        padding: 14rem 27rem 4rem;
+        padding: 14rem 22rem 4rem;
     }
     .margin-left-side {
         margin-left: 37%;
@@ -629,7 +629,7 @@ tr:first-child {
 }
 @media (min-width: 2400px) {
     .plans-list {
-        padding: 14rem 46rem 4rem;
+        padding: 14rem 38rem 4rem;
     }
     .margin-left-side {
         margin-left: 50%;
@@ -646,7 +646,7 @@ tr:first-child {
 }
 @media (max-width: 1400px) {
     .plans-list {
-        padding: 14rem 11rem 4rem;
+        padding: 14rem 7rem 4rem;
     }
     .margin-left-side {
         margin-left: 15%;
@@ -660,7 +660,7 @@ tr:first-child {
 }
 @media (max-width: 1300px) {
     .plans-list {
-        padding: 14rem 8rem 4rem;
+        padding: 14rem 4rem 4rem;
     }
     .margin-left-side {
         margin-left: 9%;
@@ -680,7 +680,7 @@ tr:first-child {
 }
 @media (max-width: 1200px) {
     .plans-list {
-        padding: 14rem 5rem 4rem;
+        padding: 14rem 0rem 4rem;
     }
     .margin-left-side {
         margin-left: 5%;
@@ -709,7 +709,7 @@ tr:first-child {
         padding-left: 1rem;
     }
     .plans-list {
-        padding: 14rem 2rem 4rem;
+        padding: 14rem 0rem 4rem;
     }
     .slider-block {
         padding-left: 3rem;
@@ -788,7 +788,7 @@ tr:first-child {
         line-height: 2rem;
     }
     .plans-list {
-        padding: 14rem 1rem 4rem;
+        padding: 14rem 0rem 4rem;
     }
     #body-section-1 .row {
         width: 750px;
