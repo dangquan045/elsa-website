@@ -1044,4 +1044,64 @@ tr:first-child {
 .justify-center {
     justify-content: center;
 }
+@media (min-width: 576px) {
+    .modal-dialog {
+        max-width: 770px;
+        margin: 1.75rem auto;
+    }
+}
+@media (min-width: 992px) {
+    .elsa-modal .modal-body {
+        padding: 3.125rem 6.25rem;
+    }
+}
+
+#js-elsa-signup .btn, #js-elsa-signin .btn {
+    padding: 0;
+}
+
+.elsa-modal .modal-body button.close {
+    position: absolute;
+    outline: none;
+    top: 1.25rem;
+    right: 1.25rem;
+}
+
+.elsa-icon {
+    display: inline-block;
+    font-family: elsa-icon;
+    speak: none;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button.close {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    -webkit-appearance: none;
+}
+
+.close {
+    float: right;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #687582;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .5;
+}
+
+.icon-close:before {
+    content: "\EA06";
+}
+
+.icon-close {
+    content: "\EA06";
+}
 
