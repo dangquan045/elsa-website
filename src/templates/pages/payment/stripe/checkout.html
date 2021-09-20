@@ -34,7 +34,7 @@
             font-style: normal;
             src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
         }
-        body {
+        body, html {
             background: #ffffff;
             font-family: 'SF Pro Display' !important;
             font-style: normal;
@@ -189,12 +189,12 @@
             cursor: pointer;
             font-size: 18px;
         }
-
+        
         /* Buttons and links */
         #stripe-form button {
             background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
             color: #ffffff;
-            font-family: Arial, sans-serif;
+            font-family: 'SF Pro Display' !important;
             border-radius: 28px;
             border: 0;
             padding: 12px 16px;
@@ -360,15 +360,15 @@
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
                                         <select class="form-control form-select active" style="">
                                             <option value="one_year_credit">
-                                                {% trans 'ELSA PRO pack for 1-year' %}
+                                                {% trans 'ELSA Pro for 1-year' %}
                                                 ({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})
                                             </option>
                                             <option value="three_months_credit">
-                                                {% trans 'ELSA PRO pack for 3-months' %}
+                                                {% trans 'ELSA Pro for 3-months' %}
                                                 ({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})
                                             </option>
                                             <option value="one_month_credit">
-                                                {% trans 'ELSA PRO pack for 1-month' %}
+                                                {% trans 'ELSA Pro for 1-month' %}
                                                 ({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})
                                             </option>
                                         </select>
