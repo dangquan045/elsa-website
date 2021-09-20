@@ -596,4 +596,5 @@ class MainPro(ElsaProView):
         'IN': 'PROSUBEN',
         'ID': 'PROSUBEN'
     }
+    specified_language = 'en'
     template = 'promo_campaigns/main/pro_sub.html'
