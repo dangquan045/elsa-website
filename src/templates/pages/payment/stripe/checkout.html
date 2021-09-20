@@ -11,34 +11,39 @@
 {% endblock %}
 {% block style %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?v=1.0.2">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}">
         
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <style>
-        
-        @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
-
         @font-face {
-            font-family: 'SF Display';
+            font-family: 'SF Pro Display' !important;
             font-weight: normal;
             font-style: normal;
-            src: url('{% static "assets/v2/fonts/appspecial/sf-ui-display-medium-58646be638f96.otf" %}') format("opentype");
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf');
         }
-
         @font-face {
-            font-family: GraublauWeb;
-            src: url("path/GraublauWeb.otf") format("opentype");
+            font-family: 'SF Pro Display' !important;
+            font-weight: 500;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf');
         }
-
+        @font-face {
+            font-family: 'SF Pro Display' !important;
+            font-weight: 600;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
+        }
         body {
-            font-family: "SF Display";
-            width: 100%;
-            color: #222326;
+            background: #ffffff;
+            font-family: 'SF Pro Display' !important;
+            font-style: normal;
+            font-weight: normal;
             min-height: 100%;
+            margin: 0;
+            width: 100%;
+            color: #121131;
         }
-
         .navbar {
             position: relative;
             min-height: 64px;
@@ -182,6 +187,7 @@
             background: none;
             border: none;
             cursor: pointer;
+            font-size: 18px;
         }
 
         /* Buttons and links */
@@ -224,7 +230,10 @@
         #js-elsa-upgrade .form-select {
             filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
         }
-
+        #tooltip-question {
+            float: right;
+            opacity: 1 !important;
+        }
         .elsa-upgrade-error {
             text-align: center;
             color: white;
@@ -262,6 +271,11 @@
             margin-bottom: 1rem;
             border: 1px solid transparent;
             border-radius: .25rem;
+        }
+        #js-elsa-upgrade label {
+            font-size: 14px;
+            color: #121131;
+            opacity: 0.6;
         }
 
         .form-control:disabled, .form-control[readonly] {
@@ -316,7 +330,7 @@
             <a href="https://elsaspeak.com"><img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" alt=""></a>
             <div class="header-text">
                 <p class="email"></p>
-                <p class="log-out" href="javascript:;" onclick="logoutAndShowLoginModal()">Log out</p>
+                <p class="log-out" onclick="logOut()">Log out</p>
             </div>
         </div>
     </nav>
@@ -339,7 +353,7 @@
                             <div class="elsa-payment-method row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element"
-                                        id="only-stripe-payment-method-label">Your plan after 7-day free trial</label>
+                                        id="sub-title-label">Your plan after 7-day free trial</label>
                                 </div>
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
@@ -365,6 +379,17 @@
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element"
                                         id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
+                                    <label for="card-element" id="tooltip-question">
+                                        <div class="tooltip">
+                                            <img width="16px" height="16px" title="" src="{% static "assets/v2/images/help.svg" %}" alt="">
+                                            <span class="tooltiptext">
+                                                We ask for your payment information now so you can enjoy ELSA uninterruptedly after your 7-day trial ends.
+                                                <br />
+                                                If you cancel anytime before the end of the 7-day trial, you won’t be charged.
+                                            </span>
+                                          </div>
+                                          Why do we ask for your payment now?
+                                    </label>
                                     <label for="card-element"
                                         id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
                                 </div>
@@ -577,7 +602,6 @@
             setTimeout(function () {
                 $('.alert-success').alert('close');
             }, 5000);
-            
             // initCheckout();
         })
     </script>
