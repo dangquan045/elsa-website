@@ -221,6 +221,9 @@
             border: 3px solid #00c0fe;
             background-color: #f1fbff;
         }
+        #js-elsa-upgrade .form-select {
+            filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+        }
 
         .elsa-upgrade-error {
             text-align: center;
@@ -317,7 +320,7 @@
             </div>
         </div>
     </nav>
-    <div class="alert alert-success" role="alert">
+    <div class="alert alert-success" style="display:none;" role="alert">
         <img width="24px" height="24px" src="{% static "assets/v2/images/circle-check.png" %}" alt="">
         Your account has been successfully created
     </div>
@@ -528,7 +531,7 @@
                 e = $(this).attr('data-type');
             }
             paypal(e);
-            checkStripe();
+            // checkStripe();
             var t = $("#js-elsa-plan");
             t.find(".item.active").removeClass("active");
             $(".item").filter('[data-type="' + e + '"]').addClass("active");
@@ -540,6 +543,14 @@
             } else {
                 $("#email-form-group").show()
             }
+        }
+
+        var getTypeUser = function () {
+            var object = getActiveSession();
+            if (object && object.profile && object.profile.type) {
+                return object.profile.type;
+            }
+            return '';
         }
 
         $( "#package-form select" ).change(function() {
@@ -559,6 +570,10 @@
             console.log(prices)
             $('#stripe-form input[name="item_name"]').val(membership);
             $("#package-form select").val(membership).change();
+            var typeUser = getTypeUser();
+            if (typeUser == 'signup' || typeUser == 'fb-signup') {
+                $('.alert-success').show();
+            }
             setTimeout(function () {
                 $('.alert-success').alert('close');
             }, 5000);
