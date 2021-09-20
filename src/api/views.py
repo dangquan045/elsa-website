@@ -851,6 +851,134 @@ class LandingPageB2BView(View):
         )
 
 
+class PartnerRegistry(View):
+    base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
+    base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
+    def post(self, request):
+        request_data = request.body
+        json_data = None
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
+
+        logger.info(f"Hubspot DEBUG: {json_data}")  # This line is used for debugging in the PROD invironment
+        contact_email = json_data.get("email")
+        name = json_data.get("name", None)
+        firstname = json_data.get("firstname")
+        lastname = json_data.get("lastname")
+        if not name:
+            name = firstname + " " + lastname
+
+        company_name = json_data.get("company_name")
+        phone_number = json_data.get("phone_number") or json_data.get("phone")
+
+        if not contact_email or not name or not company_name or not phone_number:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+                "msg": "Missing \"email\", \"name\", \"company_name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        country = json_data.get('country', '')
+        job_title = json_data.get("job_title") or 'optional'
+        detail_inquiry = json_data.get("detail_inquiry") or 'hello'
+        portal_type = json_data.get('type', 'Partnerships')
+
+        # request demo form
+        type_of_contact = json_data.get("type_of_contact", "")
+        job_function = json_data.get("job_function", "")
+        number_of_accounts = json_data.get("number_of_accounts", 0)
+        type_account = json_data.get("type_account", "")
+
+        promotion_package = json_data.get("promotion_package", "")
+        _lead_source = json_data.get("lead_source", "Landing pages")  # set default to Landing pages if null
+        lead_source = lead_source_mapper(_lead_source)
+        sub_lead_source = json_data.get("sub_lead_source", "")
+        website_url = json_data.get("website_url")
+        fanpage_url = json_data.get("fanpage_url")
+        distributor_experience = json_data.get("distributor_experience")
+
+        if number_of_accounts:
+            message = str(number_of_accounts) + ". " + type_account + ". " + detail_inquiry
+        else:
+            message = detail_inquiry
+
+        # ads params
+        search = json_data.get('search', self.get_referrer(request))
+        query_dict = self.search_to_json(search)
+        ads_params = ["utm_source",
+                      "utm_medium",
+                      "utm_campaign",
+                      "utm_content",
+                      "utm_term"]
+        ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
+        hubspot_tool = HubSpotTool()
+        company_obj = None
+
+        contact_kwargs = {
+            "type_of_contact": type_of_contact,
+            "job_function": job_function,
+            "website": website_url,
+            "fanpage_url": fanpage_url,
+            "distributor_experience": distributor_experience,
+        }
+
+        cross_object = {
+            "country": country,
+            "promotion_package": promotion_package,
+            "lead_source": lead_source,
+            "sub_lead_source": sub_lead_source
+        }
+        # search email/phone_number before create new hubspot contact object
+        contact_id = hubspot_tool.get_contact_id(email=contact_email, phone_number=phone_number)
+        if not contact_id:
+            # In case the contact does not exist
+            logger.info(f"Hubspot lead with informations: email: {contact_email}, phone: {phone_number},"
+                        f"{ads_kwargs}, {cross_object}")
+            try:
+                company_obj = hubspot_tool.create_new_company_and_contact(
+                    company_name=company_name,
+                    client_email=contact_email,
+                    client_full_name=name,
+                    client_phone_number=phone_number,
+                    job_title=job_title,
+                    message=message,
+                    ads_kwargs=ads_kwargs,
+                    company_kwargs={},
+                    contact_kwargs=contact_kwargs,
+                    cross_object=cross_object,
+                )
+            except DuplicateDataError as e:
+                json_resp = {
+                    "success": False,
+                    "error_code": "DUPLICATE_COMPANY",
+                    "msg": str(e)
+                }
+                return HttpResponse(status=400, content=json.dumps(json_resp))
+            except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
+                logger.exception('hubspot error')
+                try:
+                    _ = json.loads(ee.body)
+                except:
+                    raise ee
+                if _.get('category'):
+                    json_resp = {
+                        "success": False,
+                        "error_code": _.get('category'),
+                        "msg": _.get('message')
+                    }
+                    return HttpResponse(status=400, content=json.dumps(json_resp))
+                else:
+                    raise ee
+        
+        json_resp = {
+            "success": True
+        }
+        return HttpResponse(status=200, content=json.dumps(json_resp))
 class DownloadFilePrice(View):
     def get(self, request):
         try:
