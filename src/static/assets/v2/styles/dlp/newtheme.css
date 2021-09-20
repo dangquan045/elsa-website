@@ -1032,3 +1032,16 @@ tr:first-child {
     }
 }
 
+.items-center {
+    align-items: center;
+}
+.flex-col {
+    flex-direction: column;
+}
+.flex {
+    display: flex;
+}
+.justify-center {
+    justify-content: center;
+}
+
