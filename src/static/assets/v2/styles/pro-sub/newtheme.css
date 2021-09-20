@@ -1461,10 +1461,9 @@ button.close {
     opacity: .5;
 }
 
-.icon-close:before {
-    content: "\EA06";
-}
 
-.icon-close {
-    content: "\EA06";
+.btn-info:hover {
+    color: #fff;
+    background-color: #3352b2;
+    border-color: #304da9;
 }
