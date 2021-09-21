@@ -154,9 +154,10 @@ a {
     min-height: 290px;
     width: 264px;
 }
-.best-balue {
+.plan-box:hover {
     border: 6px solid #33B6FF;
 }
+
 .plan-best {
     font-size: 0.9rem;
     line-height: 1.25rem;
