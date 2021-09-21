@@ -11,34 +11,39 @@
 {% endblock %}
 {% block style %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?v=1.0.2">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}">
         
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <style>
-        
-        @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
-
         @font-face {
-            font-family: 'SF Display';
+            font-family: 'SF Pro Display' !important;
             font-weight: normal;
             font-style: normal;
-            src: url('{% static "assets/v2/fonts/appspecial/sf-ui-display-medium-58646be638f96.otf" %}') format("opentype");
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf');
         }
-
         @font-face {
-            font-family: GraublauWeb;
-            src: url("path/GraublauWeb.otf") format("opentype");
+            font-family: 'SF Pro Display' !important;
+            font-weight: 500;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf');
         }
-
-        body {
-            font-family: "SF Display";
-            width: 100%;
-            color: #222326;
+        @font-face {
+            font-family: 'SF Pro Display' !important;
+            font-weight: 600;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
+        }
+        body, html {
+            background: #ffffff;
+            font-family: 'SF Pro Display' !important;
+            font-style: normal;
+            font-weight: normal;
             min-height: 100%;
+            margin: 0;
+            width: 100%;
+            color: #121131;
         }
-
         .navbar {
             position: relative;
             min-height: 64px;
@@ -174,6 +179,7 @@
             font-weight: 600; 
             font-size: 20px;
             line-height: 30px;
+            
         }
         #package-form .label-change {
             margin-left: -97px;
@@ -182,17 +188,19 @@
             background: none;
             border: none;
             cursor: pointer;
+            font-size: 18px;
         }
-
+        
         /* Buttons and links */
         #stripe-form button {
             background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
             color: #ffffff;
-            font-family: Arial, sans-serif;
+            font-family: 'SF Pro Display' !important;
             border-radius: 28px;
             border: 0;
             padding: 12px 16px;
-            font-size: 16px;
+            font-size: 18px;
+            height: 56px;
             font-weight: 600;
             cursor: pointer;
             display: block;
@@ -218,10 +226,16 @@
             width: 100%;
         }
         #js-elsa-upgrade .active {
-            border: 3px solid #00c0fe;
-            background-color: #f1fbff;
+            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%) border-box;
+            border: 2px solid transparent;
         }
-
+        #js-elsa-upgrade .form-select {
+            filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+        }
+        #tooltip-question {
+            float: right;
+            opacity: 1 !important;
+        }
         .elsa-upgrade-error {
             text-align: center;
             color: white;
@@ -259,6 +273,11 @@
             margin-bottom: 1rem;
             border: 1px solid transparent;
             border-radius: .25rem;
+        }
+        #js-elsa-upgrade label {
+            font-size: 14px;
+            color: #121131;
+            opacity: 0.6;
         }
 
         .form-control:disabled, .form-control[readonly] {
@@ -313,11 +332,11 @@
             <a href="https://elsaspeak.com"><img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/logo.svg" alt=""></a>
             <div class="header-text">
                 <p class="email"></p>
-                <p class="log-out" href="javascript:;" onclick="logoutAndShowLoginModal()">Log out</p>
+                <p class="log-out" onclick="logOut()">Log out</p>
             </div>
         </div>
     </nav>
-    <div class="alert alert-success" role="alert">
+    <div class="alert alert-success" style="display:none;" role="alert">
         <img width="24px" height="24px" src="{% static "assets/v2/images/circle-check.png" %}" alt="">
         Your account has been successfully created
     </div>
@@ -336,21 +355,21 @@
                             <div class="elsa-payment-method row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element"
-                                        id="only-stripe-payment-method-label">Your plan after 7-day free trial</label>
+                                        id="sub-title-label">Your plan after 7-day free trial</label>
                                 </div>
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
                                         <select class="form-control form-select active" style="">
                                             <option value="one_year_credit">
-                                                {% trans 'ELSA PRO pack for 1-year' %}
+                                                {% trans 'ELSA Pro for 1-year' %}
                                                 ({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})
                                             </option>
                                             <option value="three_months_credit">
-                                                {% trans 'ELSA PRO pack for 3-months' %}
+                                                {% trans 'ELSA Pro for 3-months' %}
                                                 ({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})
                                             </option>
                                             <option value="one_month_credit">
-                                                {% trans 'ELSA PRO pack for 1-month' %}
+                                                {% trans 'ELSA Pro for 1-month' %}
                                                 ({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})
                                             </option>
                                         </select>
@@ -362,12 +381,23 @@
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element"
                                         id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
+                                    <label for="card-element" id="tooltip-question">
+                                        <div class="tooltip">
+                                            <img width="16px" height="16px" title="" src="{% static "assets/v2/images/help.svg" %}" alt="">
+                                            <span class="tooltiptext">
+                                                We ask for your payment information now so you can enjoy ELSA uninterruptedly after your 7-day trial ends.
+                                                <br />
+                                                If you cancel anytime before the end of the 7-day trial, you won’t be charged.
+                                            </span>
+                                          </div>
+                                          Why do we ask for your payment now?
+                                    </label>
                                     <label for="card-element"
                                         id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
                                     <div class="card elsa-card active" style="height: 56px;">
-                                        <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
+                                        <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: 0px;">
                                             <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
                                             <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
                                             <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
@@ -542,6 +572,14 @@
             }
         }
 
+        var getTypeUser = function () {
+            var object = getActiveSession();
+            if (object && object.profile && object.profile.type) {
+                return object.profile.type;
+            }
+            return '';
+        }
+
         $( "#package-form select" ).change(function() {
             membership = $(this).val();
             const url = new URL(window.location);
@@ -559,10 +597,13 @@
             console.log(prices)
             $('#stripe-form input[name="item_name"]').val(membership);
             $("#package-form select").val(membership).change();
+            var typeUser = getTypeUser();
+            if (typeUser == 'signup' || typeUser == 'fb-signup') {
+                $('.alert-success').show();
+            }
             setTimeout(function () {
                 $('.alert-success').alert('close');
             }, 5000);
-            
             // initCheckout();
         })
     </script>

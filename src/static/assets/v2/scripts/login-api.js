@@ -59,7 +59,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             });
             setLoadingStatus(false);
 
-            saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email);
+            saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
             afterLoginCallback();
         },
         contentType: 'application/json',
@@ -106,9 +106,9 @@ function isLowerCase(str) {
     return str == str.toLowerCase() && str != str.toUpperCase();
 }
 
-var saveSessionInfo = function (sessionToken, userId, email) {
+var saveSessionInfo = function (sessionToken, userId, email, type) {
     window.session_token = sessionToken
-    var object = { value: sessionToken, profile: { email: email, userId: userId }, timestamp: new Date().getTime() }
+    var object = { value: sessionToken, profile: { email: email, userId: userId, type: type }, timestamp: new Date().getTime() }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
 

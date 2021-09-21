@@ -65,3 +65,16 @@ class MembershipPrice(models.Model):
 # 	extra_info = JSONField(null=True, blank=True)
 # 	created = models.DateTimeField(auto_now_add=True)
 # 	updated = models.DateTimeField(auto_now=True)
+
+class Partnership(models.Model):
+	first_name = models.CharField(max_length=100, null=True)
+	last_name = models.CharField(max_length=100, null=True)
+	email = models.CharField(max_length=200, null=True, blank=True)
+	phone = models.CharField(max_length=20, null=True, blank=True)
+	company_name = models.CharField(max_length=256, null=True, blank=True)
+	job_title = models.CharField(max_length=200, null=True)
+	city = models.CharField(max_length=200, null=True, blank=True)
+	country = models.CharField(max_length=128)
+	detail_inquiry = models.TextField(null=True, blank=True)
+	created = models.DateTimeField(auto_now_add=True)
+	updated = models.DateTimeField(auto_now=True)

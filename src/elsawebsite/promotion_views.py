@@ -588,12 +588,13 @@ class Promembership(ElsaProView):
     pass
 
 class MainPro(ElsaProView):
-    prefix = 'PROSUBSCRIPTION'
+    prefix = 'PROSUBEN'
     prefix_map = {
-        'VN': 'PROSUBSCRIPTION',
-        'US': 'PROSUBSCRIPTION',
-        'JP': 'PROSUBSCRIPTION',
-        'IN': 'PROSUBSCRIPTION',
-        'ID': 'PROSUBSCRIPTION'
+        'VN': 'PROSUBEN',
+        'US': 'PROSUBEN',
+        'JP': 'PROSUBEN',
+        'IN': 'PROSUBEN',
+        'ID': 'PROSUBEN'
     }
+    specified_language = 'en'
     template = 'promo_campaigns/main/pro_sub.html'
