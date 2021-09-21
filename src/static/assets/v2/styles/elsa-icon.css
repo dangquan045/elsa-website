@@ -1,0 +1,107 @@
+@font-face {
+    font-family: elsa-icon;
+    src: url(../fonts/elsa-icon.eot);
+    src: url(../fonts/elsa-icon.eot?#iefix) format("eot"), url(../fonts/elsa-icon.woff2) format("woff2"), url(../fonts/elsa-icon.woff) format("woff"), url(../fonts/elsa-icon.ttf) format("truetype"), url(../fonts/elsa-icon.svg#elsa-icon) format("svg");
+    font-weight: 400;
+    font-style: normal
+}
+
+.elsa-icon {
+    display: inline-block;
+    font-family: elsa-icon;
+    speak: none;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+
+.icon-lg {
+    font-size: 1.3333333333333333em;
+    line-height: .75em;
+    vertical-align: -15%
+}
+
+.icon-2x {
+    font-size: 2em
+}
+
+.icon-3x {
+    font-size: 3em
+}
+
+.icon-4x {
+    font-size: 4em
+}
+
+.icon-5x {
+    font-size: 5em
+}
+
+.icon-fw {
+    width: 1.2857142857142858em;
+    text-align: center
+}
+
+.icon-test:before {
+    content: "\EA01"
+}
+
+.icon-lock:before {
+    content: "\EA02"
+}
+
+.icon-check:before {
+    content: "\EA04"
+}
+
+.icon-heart:before {
+    content: "\EA04"
+}
+
+.icon-facebook:before {
+    content: "\EA0A"
+}
+
+.icon-email:before {
+    content: "\EA08"
+}
+
+.icon-instagram:before {
+    content: "\EA0D"
+}
+
+.icon-phone:before {
+    content: "\EA10"
+}
+
+.icon-twitter:before {
+    content: "\EA14"
+}
+
+.icon-user:before {
+    content: "\EA0C"
+}
+
+.icon-mic:before {
+    content: "\EA0B"
+}
+
+.icon-chat:before {
+    content: "\EA03"
+}
+
+.icon-love:before {
+    content: "\EA0D"
+}
+
+.icon-chevron-right:before {
+    content: "\EA02"
+}
+
+.icon-close:before {
+    content: "\EA06"
+}
