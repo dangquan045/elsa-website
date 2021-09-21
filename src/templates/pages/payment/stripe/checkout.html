@@ -176,19 +176,22 @@
             height: 56px; 
             border-radius: .25rem; 
             color: #478DFF; 
-            font-weight: 600; 
+            font-weight: 500; 
             font-size: 20px;
             line-height: 30px;
-            
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
         }
         #package-form .label-change {
-            margin-left: -97px;
-            margin-right: 17px;
+            margin-left: -117px;
+            margin-right: 115px;
             z-index: 100;
             background: none;
             border: none;
-            cursor: pointer;
             font-size: 18px;
+            padding: 0px;
+            width: 2px;
         }
         
         /* Buttons and links */
@@ -229,8 +232,21 @@
             background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%) border-box;
             border: 2px solid transparent;
         }
-        #js-elsa-upgrade .form-select {
-            filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+        #package-form:after {
+            content: '\f078';
+            font: normal normal normal 15px/1 FontAwesome;
+            color: #478DFF;
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            transform: rotate(0deg);
+            right: 30px;
+            top: 20px;
+            padding: 0 0 2px;
+            position: absolute;
+            z-index: 103;
+            cursor: pointer;
+            pointer-events: none;
         }
         #tooltip-question {
             float: right;
