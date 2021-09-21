@@ -880,6 +880,22 @@ class TurnCaptchaOnOff(View):
         }), content_type='application/json', status=200)
 
 
+class ClearCache(View):
+    def get(self, request):
+        try:
+            path = request.GET.get('path')
+            # TODO: database keys
+            # s3.clear_cache(path)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'status': f"{str(e)}",
+            }), content_type='application/json', status=500)
+
+        return HttpResponse(json.dumps({
+            'status': 'successfully',
+        }), content_type='application/json', status=200)
+
+
 class GetPrice(View):
     def get(self, request):
         try:

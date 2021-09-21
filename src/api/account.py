@@ -46,7 +46,12 @@ class LoginView(View):
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
-        data = json.loads(request.body.decode('utf-8'))
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+        except:
+            logger.exception(f"api/login {request.body}")
+            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=405)
+
         set_lang(request, self.lang)
         # form params
         username = data['username']
