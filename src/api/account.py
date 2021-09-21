@@ -49,7 +49,7 @@ class LoginView(View):
         try:
             data = json.loads(request.body.decode('utf-8'))
         except:
-            print(f'Fail to load json {request.body}')
+            logger.exception(f"api/login {request.body}")
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=405)
 
         set_lang(request, self.lang)
