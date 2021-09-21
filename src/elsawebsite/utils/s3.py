@@ -23,6 +23,19 @@ s3 = boto3.client(
 )
 
 
+def is_exist(key):
+    return mem_cache.exists(key)
+
+
+def set_cache_string(key, value, ttl=None):
+    mem_cache.set(key, value, ex=ttl)
+
+
+def get_cache_string(key):
+    # del mem_cache[key]
+    return mem_cache.get(key)
+
+
 def is_captcha():
     return mem_cache.get("is_captcha") == 'on'
 
