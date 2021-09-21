@@ -142,15 +142,10 @@ var showLoginModal = function () {
     }
 }
 
-var logoutAndShowLoginModal = function () {
+var logOut = function () {
     removeSessionInfo();
-    $('#pay-conflict-error').hide();
-    Previous()
-    $("#js-elsa-signup").modal("show");
-}
-
-function Previous() {
-    window.history.back()
+    parent.history.go(-2);
+    return false;
 }
 
 var afterLoginCallback = function () {

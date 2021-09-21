@@ -10,6 +10,7 @@ from django.http import HttpResponseNotFound, HttpResponse
 
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
+from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip
 from .models import PageConfig
 from elsawebsite.utils import ELSA_INFO
@@ -26,6 +27,7 @@ def to_date(s):
         return x
 
 
+@elsa_cache
 class GrowthLandingPage(BaseLandingView):
     lang_by_country = {
         'VN': 'vi',
@@ -95,9 +97,7 @@ class GrowthLandingPage(BaseLandingView):
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
             }
-
             return render(request, template, context)
-
         except Exception as e:
             logging.exception("Failed to retrieve page with id %s" % url_id)
             if str(e) == 'Missing price setting!':

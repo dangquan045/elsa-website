@@ -32,6 +32,7 @@ urlpatterns = [
 	url(r"^download-price$", views.DownloadFilePrice.as_view(), name="download-price"),
 	url(r"^check-price$", login_required(views.GetPrice.as_view()), name="check-price"),
 	url(r"^turn-captcha", login_required(views.TurnCaptchaOnOff.as_view()), name="turn-catpcha"),
+	url(r"^clear-cache", login_required(views.ClearCache.as_view()), name="clear-cache"),
 	url(r"^get-price-by-code$", views.GetPriceByCode.as_view(), name="get-price-by-code"),
 	# url(r"^register-union$", youth_union.YouthRegistrationApi.as_view(), name="union-register"),
 	# url(r"^register-union-facebook$", youth_union.YouthFacebookApi.as_view(), name="union-register-facebook"),

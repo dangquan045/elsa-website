@@ -28,10 +28,7 @@ body {
 a {
     color: #FFFFFF;
 }
-#change2-login-btn {
-    color:#007bff !important;
-}
-#change2-signup-btn {
+#change2-login-btn, .footer-signup a, #change2-signup-btn {
     color:#007bff !important;
 }
 .header-bg, #body-section, #body-section-1, #body-section-2, #body-section-3, #body-section-9, #body-section-10{
@@ -1397,4 +1394,76 @@ tr:first-child {
     .navbar-nav .menu-item:hover .nav-link{   }
     .navbar-nav .menu-item:hover .dropdown-menu{ display: block; }
     .navbar-nav .menu-item .dropdown-menu{ margin-top:0; }
+}
+
+.items-center {
+    align-items: center;
+}
+.flex-col {
+    flex-direction: column;
+}
+.flex {
+    display: flex;
+}
+.justify-center {
+    justify-content: center;
+}
+@media (min-width: 576px) {
+    .modal-dialog {
+        max-width: 770px;
+        margin: 1.75rem auto;
+    }
+}
+@media (min-width: 992px) {
+    .elsa-modal .modal-body {
+        padding: 3.125rem 6.25rem;
+    }
+}
+
+#js-elsa-signup .btn, #js-elsa-signin .btn {
+    padding: 0;
+}
+
+.elsa-modal .modal-body button.close {
+    position: absolute;
+    outline: none;
+    top: 1.25rem;
+    right: 1.25rem;
+}
+
+.elsa-icon {
+    display: inline-block;
+    font-family: elsa-icon;
+    speak: none;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button.close {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    -webkit-appearance: none;
+}
+
+.close {
+    float: right;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #687582;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .5;
+}
+
+
+.btn-info:hover {
+    color: #fff;
+    background-color: #3352b2;
+    border-color: #304da9;
 }
