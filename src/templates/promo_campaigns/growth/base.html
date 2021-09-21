@@ -17,6 +17,7 @@
     <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
     <meta name="google-site-verification" content=""/>
     <title>ELSA {{ deal_name }} </title>
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -32,8 +33,15 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
     <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
-    <script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+    <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184848"></script>
+    <link defer rel="stylesheet" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
+    <link rel="stylesheet" media="print" onload="this.onload=null;this.removeAttribute('media');" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
+    <!-- no-JS fallback -->
+    <noscript>
+      <link rel="stylesheet" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
+    </noscript>
+    <!-- <script>
         window.dataLayer = window.dataLayer || [];
 
         function gtag() {
@@ -43,13 +51,13 @@
         gtag('js', new Date());
 
         gtag('config', 'UA-123524315-1');
-    </script>
+    </script> -->
     <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
+        })(window,document,'script','dataLayer','GTM-PV9MWL5');</script> -->
     <!-- End Google Tag Manager -->
     <style>
         .td {
@@ -90,9 +98,9 @@
 <body>
     <div class="header-bg">
       <picture>
-        <source srcset="{{info.section_background_mobile}}" media="(max-width: 768px)">
-        <source srcset="{{info.section_background_desktop}}" media="(min-width: 769px)">
-        <img src="" alt="">
+        <source srcset="{{info.section_background_mobile}}"   width="375" height="360" alt="yes" media="(max-width: 768px)">
+        <source srcset="{{info.section_background_desktop}}"   width="1440" height="340" alt="yes" media="(min-width: 769px)">
+        <img src="" alt="" style="object-fit: cover;">
       </picture>
       <h1 style="color:{{info.title_text_color}}">
         {{ content.banner_title|safe }}
@@ -100,8 +108,8 @@
     </div>
     <section id="body-section" class="text-center">
       <picture class="{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} m-150{% endif %}">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" media="(max-width: 768px)">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" media="(min-width: 769px)">
+        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg"  width="375" height="824" alt="yes" media="(max-width: 768px)">
+        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg"   width="1440" height="571" alt="yes" media="(min-width: 769px)">
         <img src="" alt="">
       </picture>
       {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
@@ -143,23 +151,23 @@
           </tr>
           <tr>
             <td class="text-left td">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
-            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></td>
+            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></td>
           </tr>
           <tr>
             <td class="text-left td">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></td>
           </tr>
           <tr>
             <td class="text-left td">{% trans "Daily Customized Coaching Program" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+            <td class="table-inner-box-middle"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></td>
           </tr>
           <tr>
             <td class="text-left td">{% trans "Track Your Progress and Achievements" %}</td>
-            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg"/></td>
-            <td class="table-inner-box-bottom"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg"/></td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+            <td class="table-inner-box-bottom"><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></td>
           </tr>  
         </table>
       </div>
@@ -173,8 +181,8 @@
           <div class="row margin-left-side">
             <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="icon-inactive none" />
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon_active.svg" class="icon-active"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive none" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active"/>
               </div>
               <div class="col-md-10">
                 <p class="title-item title-active">{% trans "Lessons" %}</p>
@@ -183,8 +191,8 @@
             </div>
             <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive" />
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg" class="icon-active none"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none"/>
               </div>
               <div class="col-md-10">
                 <p class="title-item" >{% trans "Ad-Free" %}</p>
@@ -193,8 +201,8 @@
             </div>
             <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon_active.svg" class="icon-active none"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none"/>
               </div>
               <div class="col-md-10">
                 <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
@@ -203,8 +211,8 @@
             </div>
             <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon_active.svg" class="icon-active none" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none" />
               </div>
               <div class="col-md-10">
                 <p class="title-item">{% trans "Daily Customized Learning Plans" %}</p>
@@ -213,8 +221,8 @@
             </div>
             <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive" />
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon_active.svg" class="icon-active none" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive" />
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none" />
               </div>
               <div class="col-md-10">
                 <p class="title-item">{% trans "Track Your Progress" %}</p>
@@ -236,31 +244,31 @@
             <div class="carousel-inner m-auto">
               <div class="carousel-item active">
                 <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-1.png?v=1" media="(min-width: 769px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-1.png?v=1" width="586" height="1359" alt="record"  media="(min-width: 769px)">
                   <img class="d-block w-image lazyload" alt="">
                 </picture>
               </div>
               <div class="carousel-item">
                 <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-2.png?v=1" media="(min-width: 769px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-2.png?v=1" width="586" height="1359"" alt="record"  media="(min-width: 769px)">
                   <img class="d-block w-image lazyload" alt="">
                 </picture>
               </div>
               <div class="carousel-item">
                 <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-3.png?v=1" media="(min-width: 769px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-3.png?v=1" width="586" height="1359" alt="record"  media="(min-width: 769px)">
                   <img class="d-block w-image lazyload" alt="">
                 </picture>
               </div>
               <div class="carousel-item">
                 <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-4.png?v=1" media="(min-width: 769px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-4.png?v=1" width="586" height="1359" alt="record"  media="(min-width: 769px)">
                   <img class="d-block w-image lazyload" alt="">
                 </picture>
               </div>
               <div class="carousel-item">
                 <picture class="d-block w-image lazy lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-5.png?v=1" media="(min-width: 769px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-5.png?v=1" width="586" height="1359" alt="record" media="(min-width: 769px)">
                   <img class="d-block w-image lazyload" alt="">
                 </picture>
               </div>
@@ -280,7 +288,7 @@
           <div class="carousel-item active">
             <div class="row item-slide-width item-0">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" width="34" height="34" alt="instant"  class="icon-inactive"/>
               </div>
               <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                 <p class="title-item">{% trans "Lessons" %}</p>
@@ -288,7 +296,7 @@
               </div>
               <div class="m-auto">
                 <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-1.png?v=1" media="(max-width: 768px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-1.png?v=1" width="340" height="680" alt="lesson"  media="(max-width: 768px)">
                   <img class="d-block w-image slider-mob-img lazyload" alt="">
                 </picture>
               </div>
@@ -297,7 +305,7 @@
           <div class="carousel-item">
             <div class="row item-slide-width item-1">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" width="34" height="34" alt="record"  class="icon-inactive"/>
               </div>
               <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                 <p class="title-item">{% trans "Ad-Free" %}</p>
@@ -305,7 +313,7 @@
               </div>
               <div class="m-auto">
                 <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-2.png?v=1" media="(max-width: 768px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-2.png?v=1" width="340" height="680" alt="ad-free"  media="(max-width: 768px)">
                   <img class="d-block w-image slider-mob-img lazyload" alt="">
                 </picture>
               </div>
@@ -314,7 +322,7 @@
           <div class="carousel-item">
             <div class="row item-slide-width item-2">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive"/>
               </div>
               <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                 <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
@@ -322,7 +330,7 @@
               </div>
               <div class="m-auto">
                 <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-3.png?v=1" media="(max-width: 768px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-3.png?v=1" width="340" height="680" alt="analysis"  media="(max-width: 768px)">
                   <img class="d-block w-image slider-mob-img lazyload" alt="">
                 </picture>
               </div>
@@ -331,7 +339,7 @@
           <div class="carousel-item">
             <div class="row item-slide-width item-3">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" width="34" height="34" alt="pronounce"  class="icon-inactive"/>
               </div>
               <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                 <p class="title-item"> {% trans "Daily Customized Learning Plans" %}</p>
@@ -339,7 +347,7 @@
               </div>
               <div class="m-auto">
                 <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-4.png?v=1" media="(max-width: 768px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-4.png?v=1" width="340" height="680" alt="daily"  media="(max-width: 768px)">
                   <img class="d-block w-image slider-mob-img lazyload" alt="">
                 </picture>             
               </div>
@@ -348,7 +356,7 @@
           <div class="carousel-item">
             <div class="row item-slide-width item-4">
               <div class="icon">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" class="icon-inactive"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" width="34" height="34" alt="dictionary"  class="icon-inactive"/>
               </div>
               <div class="col-md-10 col-sm-10 col-10 text-left carousel-item-padder">
                 <p class="title-item"> {% trans "Track Your Progress" %}</p> 
@@ -356,7 +364,7 @@
               </div>
               <div class="m-auto">
                 <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-5.png?v=1" media="(max-width: 768px)">
+                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-5.png?v=1" width="340" height="680" alt="progress"  media="(max-width: 768px)">
                   <img class="d-block w-image slider-mob-img lazyload" alt="">
                 </picture>              
               </div>
@@ -367,8 +375,8 @@
     </section>
     <section id="body-section-3" class="text-center">
       <picture class="m-150">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg" media="(max-width: 768px)">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg" media="(min-width: 769px)">
+        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg"  width="375" height="824" alt="yes"  media="(max-width: 768px)">
+        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg"   width="1440" height="571" alt="yes" media="(min-width: 769px)">
         <img src="" alt="">
       </picture>
       <h2>{% trans "Anybody can speak English confidently" %}</h2>
@@ -379,7 +387,7 @@
               <div class="post-slide">
                 <div class="post-content">
                   <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
                   </div>
                   <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
                   <p class="post-name">John</p>
@@ -388,7 +396,7 @@
               <div class="post-slide">
                 <div class="post-content">
                   <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
                   </div>
                   <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before." %}</p>
                   <p class="post-name">Guany</p>
@@ -397,7 +405,7 @@
                <div class="post-slide">
                 <div class="post-content">
                   <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
                   </div>
                   <p class="post-description">{% trans "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️" %}</p>
                   <p class="post-name">My</p>
@@ -406,7 +414,7 @@
                <div class="post-slide">
                 <div class="post-content">
                   <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" class="double-quote" />
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
                   </div>
                   <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!" %}</p>
                   <p class="post-name">Dun</p>
@@ -421,17 +429,17 @@
         <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
         <div class="row text-center text-white join m-0">
             <div class="col-lg-3 col-md-3 join-box">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" width="152" height="24" alt="5 stars" />
                 <p class="join-box-text">{% trans "4.6 Stars" %}</p>
                 <p class="join-box-sub-text">{% trans "Average rating" %}</p>
             </div>
             <div class="col-lg-3 col-md-3 join-box">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" width="24" height="24" alt="Trophy" />
                 <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
                 <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
             </div>
             <div class="col-lg-3 col-md-3 join-box">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg"/>
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" width="24" height="24" alt="Download" />
                 <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
                 <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
             </div>
@@ -439,10 +447,10 @@
         <div class="row justify-content-center m-0">
             <div class="col-lg-6 col-md-12">
                 <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" class="appstore" alt=""/>
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" width="205" height="69" alt="AppStore"  class="appstore" alt=""/>
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" class="googleplay" alt=""/>
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" width="226" height="67" alt="PlayStore"  class="googleplay" alt=""/>
                 </a>
             </div>
         </div>
@@ -460,7 +468,7 @@
             <div class="row m-0">
                 <div class="col-lg-2 col-md-2 col-sm-12 footer-text-center">
                     <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" width="143" height="80" alt="logo"/>
                     </a>
                 </div>
                 <div class="col-lg-5 col-md-6 col-sm-12 footer-text-center">
@@ -490,74 +498,77 @@
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
-<script  src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 <script>
-  $(document).ready(function () {
-    $('.name').change(function () {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-            'event': 'input',
-            'label': 'card_name'
-        });
-    });
-    $('#login-form').find('input').change(function () {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-            'event': 'input',
-        });
-    });
-    $('#signup-form').find('input').change(function () {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-            'event': 'input',
-        });
-    });
-    $('.btn-cta').click(function () {
-        var packageText = jQuery(this).data('type');
-        gtag('event', 'click', {
-            'event_category': 'CTA click',
-            'event_label': $.trim(packageText),
-            'value': $.trim(packageText)
-        });
-    });
-    (function () {
-        const second = 1000,
-            minute = second * 60,
-            hour = minute * 60,
-            day = hour * 24;
-            if(info.countdown_option == 'magic_countdown') {
-              var date = new Date();
-              var endDate = date.setHours(23,59,59,999);
-            }
-            else
-            {
-              var endDate = info.countdown_end_date
-            }
-            let countDown = new Date(endDate).getTime(),
-            x = setInterval(function () {
-                let now = new Date().getTime(),
-                    distance = countDown - now;
-                if (distance > 0) {
-                    document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
-                        document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
-                        document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
-                }
-                //do something later when date is reached
-                if (distance == 0) {
-                    clearInterval(x);
-                    location.reload()
-                }
-                //seconds
-            }, 0)
-    }());
-  })
+  document.addEventListener('DOMContentLoaded', function(){
+    $(document).ready(function () {
+      $('.name').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+              'event': 'input',
+              'label': 'card_name'
+          });
+      });
+      $('#login-form').find('input').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+              'event': 'input',
+          });
+      });
+      $('#signup-form').find('input').change(function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+              'event': 'input',
+          });
+      });
+      $('.btn-cta').click(function () {
+          var packageText = jQuery(this).data('type');
+          gtag('event', 'click', {
+              'event_category': 'CTA click',
+              'event_label': $.trim(packageText),
+              'value': $.trim(packageText)
+          });
+      });
+      (function () {
+          const second = 1000,
+              minute = second * 60,
+              hour = minute * 60,
+              day = hour * 24;
+              if(info.countdown_option == 'magic_countdown') {
+                var date = new Date();
+                var endDate = date.setHours(23,59,59,999);
+              }
+              else
+              {
+                var endDate = info.countdown_end_date
+              }
+              let countDown = new Date(endDate).getTime(),
+              x = setInterval(function () {
+                  let now = new Date().getTime(),
+                      distance = countDown - now;
+                  if (distance > 0) {
+                      document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
+                          document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
+                          document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
+                  }
+                  //do something later when date is reached
+                  if (distance == 0) {
+                      clearInterval(x);
+                      location.reload()
+                  }
+                  //seconds
+              }, 0)
+      }());
+    })
+  });
 </script>
-    <script type="text/javascript">
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function(){
       $(document).ready(function () {
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
@@ -590,7 +601,8 @@
                 autoPlay: true
         });
       });
-    </script>
+  });
+</script>
 
 {% block Payment %}{% endblock %}
 </body>

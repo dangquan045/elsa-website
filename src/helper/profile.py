@@ -238,6 +238,25 @@ def create_log_cookie_decorator_for_class(logger=logging, pre_message='', pos_me
     return log_cookie
 
 
+def create_cache_decorator_for_get_view(cache_func=None, ttl=None):
+    def cache_deco(cls):
+        class WrapperClass(cls):
+            def get(self, request, *args, **kwargs):
+                cache = cache_func(request)
+                if cache:
+                    return cache
+                else:
+                    response = super(WrapperClass, self).get(request, *args, **kwargs)
+                    return cache_func(request, response, ttl)
+
+            def post(self, request, *args):
+                response = super(WrapperClass, self).post(request, *args)
+                return response
+
+        return WrapperClass
+    return cache_deco
+
+
 def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False, last_exception_handler=None):
     def rerun(func):
         """

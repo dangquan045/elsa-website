@@ -1,15 +1,20 @@
 {% load static %}
 {% load i18n %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script src="https://js.stripe.com/v3/"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+<script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
 <script>
-{% if environ != 'PROD' %}
-    var base_payment_url = "https://payment-stag.elsanow.co";
-    var stripe = Stripe("pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r");
-{% else %}
-    var base_payment_url = "https://payment.elsanow.co";
-    var stripe = Stripe("pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1");
-{% endif %}
+    {% if environ != 'PROD' %}
+        var base_payment_url = "https://payment-stag.elsanow.co";
+        var stripe_pk = "pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r";
+    {% else %}
+        var base_payment_url = "https://payment.elsanow.co";
+        var stripe_pk = "pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1";
+    {% endif %} 
+    var stripe;
+    function stripeReadyHandler() {
+        stripe = Stripe(stripe_pk);
+    }
+
     var confirm_text = "{% trans 'Confirm' %}";
     var subscribe_text = "{% trans 'Subscribe' %}";
     var required_validate_msg = "{% trans 'This field is required.' %}";
