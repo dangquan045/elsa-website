@@ -36,6 +36,7 @@ from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 from zohoelsa.models import LeadsGlobal
+from influencers.models import Partnership
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -854,6 +855,31 @@ class LandingPageB2BView(View):
 class PartnerRegistry(View):
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
+
+    def get_referrer(self, request):
+        url = request.META.get('HTTP_REFERER', '')
+        return url
+
+    def search_to_json(self, s):
+        try:
+            return dict(parse.parse_qsl(parse.urlsplit(s).query))
+        except:
+            return {}
+
+    def create_partnership(self, data):
+        partner = Partnership(
+            first_name=data.get("firstname"),
+            last_name=data.get("lastname"),
+            email=data.get("email"),
+            phone=data.get("phone_number") or data.get("phone"),
+            company_name=data.get("company_name"),
+            job_title=data.get("job_title") or 'optional',
+            city=data.get("city"),
+            country=data.get('country', ''),
+            detail_inquiry=data.get("detail_inquiry") or 'hello'
+        )
+        partner.save()
+
     def post(self, request):
         request_data = request.body
         json_data = None
@@ -952,6 +978,7 @@ class PartnerRegistry(View):
                     contact_kwargs=contact_kwargs,
                     cross_object=cross_object,
                 )
+                self.create_partnership(json_data)
             except DuplicateDataError as e:
                 json_resp = {
                     "success": False,
@@ -974,7 +1001,14 @@ class PartnerRegistry(View):
                     return HttpResponse(status=400, content=json.dumps(json_resp))
                 else:
                     raise ee
-        
+        else:
+            # In case the contact already exist
+            json_resp = {
+                "success": False,
+                "msg": "Contact already exists"
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
         json_resp = {
             "success": True
         }
