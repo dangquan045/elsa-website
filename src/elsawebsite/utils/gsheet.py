@@ -344,6 +344,24 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             year = _[0]
             month = _[1]
 
+    def write_to_gsheet(_gsheet_id):
+        _sheet_ = open_sheet_by_key(_gsheet_id, worksheet=0)
+        _note_ = ""
+        _rev_share_ = _sheet_.cell(2, 10, value_render_option='FORMULA').value
+        if len(package_dict) > 0:
+            for _package_ in package_dict:
+                _voucher_ = ', '.join(package_dict[_package_]['vouchers'])
+                _membership_ = _package_
+                _amt_ = package_dict[_package_]['amount']
+                _row_ = [_membership_, _voucher_, customer_email, formatted_date, month, discount_percent,
+                         _amt_, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
+                _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
+        else:
+            _voucher_ = ', '.join(voucher_list)
+            _row_ = [membership, _voucher_, customer_email, formatted_date, month, discount_percent,
+                     amt, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
+            _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
+
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
         'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',
@@ -365,22 +383,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
     if discount_code in influencer_rev_map_inf:
         if settings.ENVIRON != 'PROD':
             return
-        sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code], worksheet=0)
-        note = ""
-        rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
-        if len(package_dict) > 0:
-            for package in package_dict:
-                _voucher = ', '.join(package_dict[package]['vouchers'])
-                _membership = package
-                _amt = package_dict[package]['amount']
-                row = [_membership, _voucher, customer_email, formatted_date, month, discount_percent,
-                       _amt, year, note, rev_share, method, price_reducing_code, lead_source]
-                sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-        else:
-            voucher = ', '.join(voucher_list)
-            row = [membership, voucher, customer_email, formatted_date, month, discount_percent,
-                   amt, year, note, rev_share, method, price_reducing_code, lead_source]
-            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+        write_to_gsheet(influencer_rev_map_inf[discount_code])
     elif discount_code == 'INFAYNIAU':
         if settings.ENVIRON != 'PROD':
             return
@@ -420,30 +423,26 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         else:
             try:
                 # influencer = Influencer.objects.get(discount_code=discount_code)
-                influencer = Influencer.objects.filter(discount_code__contains=discount_code)[0]
-                if not influencer.gsheet_id or influencer.gsheet_id == 'need_updating':
-                    return
+                if lead_source:
+                    influencers = Influencer.objects.filter(discount_code__contains=discount_code,
+                                                            lead_source=lead_source)
+                else:
+                    influencers = Influencer.objects.filter(discount_code__contains=discount_code)
+                influencer = influencers.get()  # https://docs.djangoproject.com/en/3.2/ref/models/querysets/#get
                 all_discount_codes = [x.strip() for x in influencer.discount_code.split(',')]
                 if discount_code not in all_discount_codes:
                     return
-                sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
-                note = ""
-                rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
-                if len(package_dict) > 0:
-                    for package in package_dict:
-                        _voucher = ', '.join(package_dict[package]['vouchers'])
-                        _membership = package
-                        _amt = package_dict[package]['amount']
-                        row = [_membership, _voucher, customer_email, formatted_date, month, discount_percent,
-                               _amt, year, note, rev_share, method, price_reducing_code, lead_source]
-                        sheet.insert_row(row, index=2)
+                if not influencer.gsheet_id or influencer.gsheet_id == 'need_updating':
+                    gsheet_id = '1Hg48VC31w3MgpCX4AOICcAoOE8AHwkBr3y5HN9l7vJM'
+                    write_to_gsheet(gsheet_id)  # to handle manually later
                 else:
-                    voucher = ', '.join(voucher_list)
-                    row = [membership, voucher, customer_email, formatted_date, month, discount_percent,
-                           amt, year, note, rev_share, method, price_reducing_code, lead_source]
-                    sheet.insert_row(row, index=2)
+                    write_to_gsheet(influencer.gsheet_id)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
+            except Influencer.MultipleObjectsReturned:
+                logger.warning(f'Found multiple Infs with discount_code {discount_code} and lead_source {lead_source}')
+                gsheet_id = '1Hg48VC31w3MgpCX4AOICcAoOE8AHwkBr3y5HN9l7vJM'
+                write_to_gsheet(gsheet_id)  # to handle manually later
             except IndexError:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 
