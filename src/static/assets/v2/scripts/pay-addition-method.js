@@ -42,18 +42,22 @@ function selectPackage(package) {
         var day = new Date().getDate();
         var date = '';
         var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        if (package === 'two_years') {
-            date = new Date(year + 2, month, day + trial_days);
-        } else if (package === 'one_year') {
-            date = new Date(year + 1, month, day + trial_days);
-        } else if (package === 'six_months') {
-            date = new Date(year, month + 6, day + trial_days);
-        } else if (package === 'three_months') {
-            date = new Date(year, month + 3, day + trial_days);
-        } else if (package === 'one_month') {
-            date = new Date(year, month + 1, day + trial_days);
-        } else if (package === 'one_day') {
-            date = new Date(year, month, day + 1 + trial_days);
+        if (trial_days > 0) {
+            date = new Date(year, month, day + trial_days);
+        } else {
+            if (package === 'two_years') {
+                date = new Date(year + 2, month, day);
+            } else if (package === 'one_year') {
+                date = new Date(year + 1, month, day);
+            } else if (package === 'six_months') {
+                date = new Date(year, month + 6, day);
+            } else if (package === 'three_months') {
+                date = new Date(year, month + 3, day);
+            } else if (package === 'one_month') {
+                date = new Date(year, month + 1, day);
+            } else if (package === 'one_day') {
+                date = new Date(year, month, day + 1);
+            }
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
         if (typeof subscribe_text != "undefined") {
