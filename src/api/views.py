@@ -866,7 +866,7 @@ class PartnerRegistry(View):
         except:
             return {}
 
-    def create_partnership(self, data):
+    def create_partnership(self, data, resp):
         partner = Partnership(
             first_name=data.get("firstname"),
             last_name=data.get("lastname"),
@@ -876,7 +876,8 @@ class PartnerRegistry(View):
             job_title=data.get("job_title") or 'optional',
             city=data.get("city"),
             country=data.get('country', ''),
-            detail_inquiry=data.get("detail_inquiry") or 'hello'
+            detail_inquiry=data.get("detail_inquiry") or 'hello',
+            hubspot_resp=json.dumps(resp)
         )
         partner.save()
 
@@ -978,13 +979,13 @@ class PartnerRegistry(View):
                     contact_kwargs=contact_kwargs,
                     cross_object=cross_object,
                 )
-                self.create_partnership(json_data)
             except DuplicateDataError as e:
                 json_resp = {
                     "success": False,
                     "error_code": "DUPLICATE_COMPANY",
                     "msg": str(e)
                 }
+                self.create_partnership(json_data, json_resp)
                 return HttpResponse(status=400, content=json.dumps(json_resp))
             except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
                 logger.exception('hubspot error')
@@ -998,6 +999,7 @@ class PartnerRegistry(View):
                         "error_code": _.get('category'),
                         "msg": _.get('message')
                     }
+                    self.create_partnership(json_data, json_resp)
                     return HttpResponse(status=400, content=json.dumps(json_resp))
                 else:
                     raise ee
@@ -1007,11 +1009,13 @@ class PartnerRegistry(View):
                 "success": False,
                 "msg": "Contact already exists"
             }
+            self.create_partnership(json_data, json_resp)
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
         json_resp = {
             "success": True
         }
+        self.create_partnership(json_data, json_resp)
         return HttpResponse(status=200, content=json.dumps(json_resp))
 class DownloadFilePrice(View):
     def get(self, request):

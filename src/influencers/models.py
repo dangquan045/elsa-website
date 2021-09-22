@@ -76,5 +76,6 @@ class Partnership(models.Model):
 	city = models.CharField(max_length=200, null=True, blank=True)
 	country = models.CharField(max_length=128)
 	detail_inquiry = models.TextField(null=True, blank=True)
+	hubspot_resp = JSONField(null=True, blank=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
