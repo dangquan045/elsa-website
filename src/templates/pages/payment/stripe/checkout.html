@@ -361,7 +361,7 @@
             <div class="modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Start your free 7 days</h5>
+                        <h5 class="modal-title"></h5>
                     </div>
                     <div class="modal-body">
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
@@ -371,23 +371,12 @@
                             <div class="elsa-payment-method row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element"
-                                        id="sub-title-label">Your plan after 7-day free trial</label>
+                                        id="sub-title-label"></label>
                                 </div>
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
                                         <select class="form-control form-select active" style="">
-                                            <option value="one_year_credit">
-                                                {% trans 'ELSA Pro for 1-year' %}
-                                                ({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})
-                                            </option>
-                                            <option value="three_months_credit">
-                                                {% trans 'ELSA Pro for 3-months' %}
-                                                ({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})
-                                            </option>
-                                            <option value="one_month_credit">
-                                                {% trans 'ELSA Pro for 1-month' %}
-                                                ({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})
-                                            </option>
+                                            
                                         </select>
                                         <label class="input-group-text label-change" for="inputGroupSelect02">Change</label>
                                     </form>
@@ -474,14 +463,14 @@
                                         A recurring charge of
                                         {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
                                         will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                        any time before the next billing date. By clicking 'Start My Free 7 Day Trial’, you agree to our
+                                        any time before the next billing date. By clicking 'Start My Free {{prices.trial_period_days.one_year_credit}} Day Trial’, you agree to our
                                         <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                         recurring charge.</p>
                                     <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                         A recurring charge of
                                         {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
                                         will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                        any time before the next billing date. By clicking 'Start My Free 7 Day Trial’, you agree to our <a
+                                        any time before the next billing date. By clicking 'Start My Free {{prices.trial_period_days.six_months_credit}} Day Trial’, you agree to our <a
                                             href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                         recurring charge.</p>
                                     <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
@@ -489,21 +478,21 @@
                                         {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
                                         will automatically apply, starting on <span class="date"></span>. You may cancel at
                                         any
-                                        time before the next billing date. By clicking 'Start My Free 7 Day Trial’, you agree to our <a
+                                        time before the next billing date. By clicking 'Start My Free {{prices.trial_period_days.three_months_credit}} Day Trial’, you agree to our <a
                                             href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                         recurring charge.</p>
                                     <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                         A recurring charge of
                                         {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
                                         will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                        any time before the next billing date. By clicking 'Start My Free 7 Day Trial’, you agree to our
+                                        any time before the next billing date. By clicking 'Start My Free {{prices.trial_period_days.one_month_credit}} Day Trial’, you agree to our
                                         <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                         recurring charge.</p>
                                     <p id="one_day_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                         A recurring charge of
                                         {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
                                         will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                        any time before the next billing date. By clicking 'Start My Free 7 Day Trial’, you agree to our
+                                        any time before the next billing date. By clicking 'Start My Free {{prices.trial_period_days.one_day_credit}} Day Trial’, you agree to our
                                         <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
                                         recurring charge.</p>
                                 </form>
@@ -566,8 +555,17 @@
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+        var labelPackage = {
+            'one_month_credit': 'ELSA Pro for 1-month({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})',
+            'three_months_credit': 'ELSA Pro for 3-months({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})',
+            'six_months_credit': 'ELSA Pro for 6-months({{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }})',
+            'one_year_credit': 'ELSA Pro for 1-year({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})'
+        }
 
         var initCheckout = function(){
+            var trial_days;
+            if(prices.trial_period_days[membership])
+                trial_days = prices.trial_period_days[membership];
             selectOriginPackage(membership);
             var e = $(this).data("type");
             if (!e) {
@@ -586,6 +584,8 @@
             } else {
                 $("#email-form-group").show()
             }
+            $('#js-elsa-upgrade .modal-title').text("Start your free " + trial_days + " days");
+            $('#sub-title-label').text("Your plan after " + trial_days + "-day free trial");
         }
 
         var getTypeUser = function () {
@@ -608,9 +608,18 @@
             e.preventDefault();
             $('#package-form select').trigger('click');
         });
-
+        var renderPackageSelector = function() {
+            $.each(prices.discount_prices, function(key, value) {
+                var text = labelPackage[key]
+                $('#package-form select')
+                    .append($("<option></option>")
+                                .attr("value", key)
+                                .text(text) );
+            })
+        }
         $("document").ready(function () {
             console.log(prices)
+            renderPackageSelector();
             $('#stripe-form input[name="item_name"]').val(membership);
             $("#package-form select").val(membership).change();
             var typeUser = getTypeUser();
