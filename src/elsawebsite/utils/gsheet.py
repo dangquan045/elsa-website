@@ -347,7 +347,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
     def write_to_gsheet(_gsheet_id):
         _sheet_ = open_sheet_by_key(_gsheet_id, worksheet=0)
         _note_ = ""
-        _rev_share_ = sheet.cell(2, 10, value_render_option='FORMULA').value
+        _rev_share_ = _sheet_.cell(2, 10, value_render_option='FORMULA').value
         if len(package_dict) > 0:
             for _package_ in package_dict:
                 _voucher_ = ', '.join(package_dict[_package_]['vouchers'])
@@ -360,7 +360,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             _voucher_ = ', '.join(voucher_list)
             _row_ = [membership, _voucher_, customer_email, formatted_date, month, discount_percent,
                      amt, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
-            sheet.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
+            _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
 
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
@@ -406,7 +406,6 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         if discount_code in influencer_rev_map:
             if settings.ENVIRON != 'PROD':
                 return
-            write_to_gsheet(influencer_rev_map[discount_code])
             sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
             if len(package_dict) > 0:
                 for package in package_dict:
