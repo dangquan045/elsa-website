@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-09-15 02:26+0000\n"
+"POT-Creation-Date: 2021-09-22 11:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,6 +20,7 @@ msgstr ""
 
 #: api/account.py:33 elsawebsite/account_views.py:16
 #: elsawebsite/subscribes_views.py:18
+#: templates/pages/payment/stripe/checkout.html:483
 #: templates/vn/payment/section/upgrade_payment_form.html:487
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau."
@@ -29,12 +30,12 @@ msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr "Chúng tôi không thể tìm thấy tài khoản của bạn. Vui lòng thử lại sau."
 
-#: api/account.py:80 elsawebsite/account_views.py:223
+#: api/account.py:85 elsawebsite/account_views.py:223
 #: elsawebsite/subscribes_views.py:77
 msgid "Fail to login with facebook, please try again!"
 msgstr "Đăng nhập bằng facebook thất bại, xin hãy thử lại!"
 
-#: api/account.py:85 elsawebsite/account_views.py:227
+#: api/account.py:90 elsawebsite/account_views.py:227
 #: elsawebsite/subscribes_views.py:81
 msgid "Missing email or password"
 msgstr "Thiếu email hoặc mật khẩu"
@@ -1111,6 +1112,70 @@ msgstr "Gửi yêu cầu"
 msgid "Email didn't match. Please try again."
 msgstr "Email của bạn không khớp! Vui lòng nhập lại."
 
+#: templates/pages/payment/stripe/checkout.html:345
+#: templates/promo_campaigns/elsa-pro-kr.html:592
+#: templates/promo_campaigns/elsa-pro-new.html:283
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:237
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:237
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:549
+#: templates/promo_campaigns/elsa-pro-score-new.html:258
+#: templates/promo_campaigns/elsa-pro-score.html:257
+#: templates/promo_campaigns/elsa-pro-score.html:528
+#: templates/promo_campaigns/elsa-pro.html:257
+#: templates/promo_campaigns/elsa-pro.html:569
+#: templates/vn/payment/section/upgrade_payment_form.html:246
+msgid "ELSA PRO pack for 1-year"
+msgstr "Gói ELSA PRO một năm"
+
+#: templates/pages/payment/stripe/checkout.html:349
+#: templates/vn/payment/section/upgrade_payment_form.html:294
+msgid "ELSA PRO pack for 3-months"
+msgstr "Gói ELSA PRO 3 tháng"
+
+#: templates/pages/payment/stripe/checkout.html:353
+#: templates/promo_campaigns/elsa-pro-test-new.html:285
+#: templates/promo_campaigns/elsa-pro-test.html:285
+#: templates/vn/payment/section/upgrade_payment_form.html:313
+msgid "ELSA PRO pack for 1-month"
+msgstr "Gói ELSA PRO một tháng"
+
+#: templates/pages/payment/stripe/checkout.html:364
+#: templates/vn/payment/section/upgrade_payment_form.html:365
+msgid "Enter your credit card information"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:366
+#: templates/vn/payment/section/upgrade_payment_form.html:367
+msgid "Select a payment method"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:403
+#: templates/vn/payment/section/upgrade_payment_form.html:404
+msgid "Email (Add email address to receives invoices)"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:407
+#: templates/vn/payment/section/upgrade_payment_form.html:408
+msgid "Name (as appears on your card)"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:411
+#: templates/vn/payment/section/upgrade_payment_form.html:412
+msgid "Card details"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:476
+#: templates/pages/payment/stripe/checkout.html:494
+#: templates/vn/payment/section/upgrade_payment_form.html:480
+#: templates/vn/payment/section/upgrade_payment_form.html:498
+msgid "Error"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:501
+#: templates/vn/payment/section/upgrade_payment_form.html:505
+msgid "Please login and try again later."
+msgstr ""
+
 #: templates/pages/redeem.html:15
 msgid "ELSA - Redeem Your Voucher!"
 msgstr "ELSA - Kích hoạt mã khoá học!"
@@ -1898,8 +1963,8 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas-new.html:257
 #: templates/promo_campaigns/elsa-pro-xmas.html:253
 #: templates/promo_campaigns/elsa-pro.html:370
-#: templates/promo_campaigns/growth/growth_1.html:274
-#: templates/promo_campaigns/growth/growth_1.html:380
+#: templates/promo_campaigns/growth/base.html:188
+#: templates/promo_campaigns/growth/base.html:294
 msgid "Lessons"
 msgstr " Bài học thú vị"
 
@@ -2123,20 +2188,6 @@ msgstr "Gói ELSA PRO không giới hạn"
 #: templates/promo_campaigns/elsa-pro.html:586
 msgid "Saving"
 msgstr "Giảm"
-
-#: templates/promo_campaigns/elsa-pro-kr.html:592
-#: templates/promo_campaigns/elsa-pro-new.html:283
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:237
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:237
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:549
-#: templates/promo_campaigns/elsa-pro-score-new.html:258
-#: templates/promo_campaigns/elsa-pro-score.html:257
-#: templates/promo_campaigns/elsa-pro-score.html:528
-#: templates/promo_campaigns/elsa-pro.html:257
-#: templates/promo_campaigns/elsa-pro.html:569
-#: templates/vn/payment/section/upgrade_payment_form.html:246
-msgid "ELSA PRO pack for 1-year"
-msgstr "Gói ELSA PRO một năm"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:622
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:472
@@ -2420,12 +2471,6 @@ msgstr "Nâng cao độ chính xác của bạn với ELSA PRO"
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr "Chú ý: Đối với chuyển khoản vào cuối tuần, vì các ngân hàng đóng cửa nên ELSA chỉ nhận được thanh toán vào thứ hai, vì vậy chúng tôi sẽ xử lý đơn hàng của bạn vào cuối ngày hôm đó."
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:285
-#: templates/promo_campaigns/elsa-pro-test.html:285
-#: templates/vn/payment/section/upgrade_payment_form.html:313
-msgid "ELSA PRO pack for 1-month"
-msgstr "Gói ELSA PRO một tháng"
-
 #: templates/promo_campaigns/elsa-pro-test-new.html:300
 #: templates/promo_campaigns/elsa-pro-test.html:300
 msgid "Purchase 1-month pack"
@@ -2467,197 +2512,208 @@ msgstr ""
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
 msgstr "Luyện phát âm dễ dàng,<br />chính xác 100%% với Elsa Speak"
 
-#: templates/promo_campaigns/growth/growth_1.html:225
+#: templates/promo_campaigns/growth/base.html:139
 msgid "Why ELSA Pro?"
 msgstr "Tại sao nên chọn ELSA PRO?"
 
-#: templates/promo_campaigns/growth/growth_1.html:229
+#: templates/promo_campaigns/growth/base.html:143
 msgid "Features"
 msgstr "Tính năng"
 
-#: templates/promo_campaigns/growth/growth_1.html:230
+#: templates/promo_campaigns/growth/base.html:144
 msgid "ELSA Free"
 msgstr "ELSA miễn phí"
 
-#: templates/promo_campaigns/growth/growth_1.html:231
+#: templates/promo_campaigns/growth/base.html:145
 msgid "ELSA Pro"
 msgstr ""
 
-#: templates/promo_campaigns/growth/growth_1.html:234
+#: templates/promo_campaigns/growth/base.html:148
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
 
-#: templates/promo_campaigns/growth/growth_1.html:236
+#: templates/promo_campaigns/growth/base.html:150
 msgid "3000+"
 msgstr ""
 
-#: templates/promo_campaigns/growth/growth_1.html:239
+#: templates/promo_campaigns/growth/base.html:153
 msgid "Ad-Free to Stay Focuses on Your Learning"
 msgstr "Không có quảng cáo giúp bạn tập trung học tốt hơn."
 
-#: templates/promo_campaigns/growth/growth_1.html:244
-#: templates/promo_campaigns/growth/growth_1.html:294
-#: templates/promo_campaigns/growth/growth_1.html:414
+#: templates/promo_campaigns/growth/base.html:158
+#: templates/promo_campaigns/growth/base.html:208
+#: templates/promo_campaigns/growth/base.html:328
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr "Phân tích chi tiết về Điểm số Phát âm"
 
-#: templates/promo_campaigns/growth/growth_1.html:249
+#: templates/promo_campaigns/growth/base.html:163
 msgid "Daily Customized Coaching Program"
 msgstr "Chương trình học mỗi ngày được cá nhân hóa."
 
-#: templates/promo_campaigns/growth/growth_1.html:254
+#: templates/promo_campaigns/growth/base.html:168
 msgid "Track Your Progress and Achievements"
 msgstr "Theo dõi Kết quả và Tiến Độ Học."
 
-#: templates/promo_campaigns/growth/growth_1.html:263
+#: templates/promo_campaigns/growth/base.html:177
 msgid "ELSA Pro Benefits"
 msgstr "Lợi ích của ELSA Pro"
 
-#: templates/promo_campaigns/growth/growth_1.html:264
+#: templates/promo_campaigns/growth/base.html:178
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Tiến bộ nhanh hơn với quyền truy cập đầy đủ vào những thứ mới nhất và tuyệt vời nhất từ ELSA"
 
-#: templates/promo_campaigns/growth/growth_1.html:275
-#: templates/promo_campaigns/growth/growth_1.html:381
+#: templates/promo_campaigns/growth/base.html:189
+#: templates/promo_campaigns/growth/base.html:295
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "Chúng tôi đã thiết kế hơn 3000 bài học tập trung vào 22 kỹ năng trọng yếu để bạn thành thạo kỹ năng phát âm tiếng Anh. Đội ngũ ELSA hiện vẫn liên tục phát triển nhiều bài học hơn nữa!"
 
-#: templates/promo_campaigns/growth/growth_1.html:284
-#: templates/promo_campaigns/growth/growth_1.html:397
+#: templates/promo_campaigns/growth/base.html:198
+#: templates/promo_campaigns/growth/base.html:311
 msgid "Ad-Free"
 msgstr "Không có quảng cáo"
 
-#: templates/promo_campaigns/growth/growth_1.html:285
-#: templates/promo_campaigns/growth/growth_1.html:398
+#: templates/promo_campaigns/growth/base.html:199
+#: templates/promo_campaigns/growth/base.html:312
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Thời gian của bạn hết sức quý giá. Trải nghiệm không quảng cáo với gói học ELSA Pro sẽ mang đến cho bạn sự tập trung cao độ để hoàn thành các bài học thật nhanh."
 
-#: templates/promo_campaigns/growth/growth_1.html:295
-#: templates/promo_campaigns/growth/growth_1.html:415
+#: templates/promo_campaigns/growth/base.html:209
+#: templates/promo_campaigns/growth/base.html:329
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "Với ELSA Pro, bạn sẽ hiểu rõ hơn về điểm mạnh và điểm yếu về khả năng phát âm của mình. Với công nghệ AI, bạn sẽ nhanh chóng xác định được các vấn đề cần được tập trung cải thiện."
 
-#: templates/promo_campaigns/growth/growth_1.html:304
-#: templates/promo_campaigns/growth/growth_1.html:431
+#: templates/promo_campaigns/growth/base.html:218
+#: templates/promo_campaigns/growth/base.html:345
 msgid "Daily Customized Learning Plans"
 msgstr "Kế hoạch học tập được tùy chỉnh mỗi ngày "
 
-#: templates/promo_campaigns/growth/growth_1.html:305
-#: templates/promo_campaigns/growth/growth_1.html:432
+#: templates/promo_campaigns/growth/base.html:219
+#: templates/promo_campaigns/growth/base.html:346
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "ELSA liên tục đánh giá khả năng phát âm tiếng Anh của bạn. Mỗi ngày, ELSA sẽ cung cấp một kế hoạch học được thiết kế cá nhân hóa nhằm giúp bạn tiến bộ nhanh chóng hơn."
 
-#: templates/promo_campaigns/growth/growth_1.html:314
-#: templates/promo_campaigns/growth/growth_1.html:448
+#: templates/promo_campaigns/growth/base.html:228
+#: templates/promo_campaigns/growth/base.html:362
 msgid "Track Your Progress"
 msgstr "Theo dõi Tiến độ Học tập"
 
-#: templates/promo_campaigns/growth/growth_1.html:315
-#: templates/promo_campaigns/growth/growth_1.html:449
+#: templates/promo_campaigns/growth/base.html:229
+#: templates/promo_campaigns/growth/base.html:363
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA theo dõi tiến độ học để cho thấy sự tiến bộ của bạn. Bạn sẽ ngạc nhiên khi biết mình sẽ tiến bộ nhanh chóng như thế nào"
 
-#: templates/promo_campaigns/growth/growth_1.html:468
+#: templates/promo_campaigns/growth/base.html:382
 msgid "Anybody can speak English confidently"
 msgstr "Bất cứ ai cũng có thể giao tiếp tiếng Anh một cách tự tin nhất"
 
-#: templates/promo_campaigns/growth/growth_1.html:478
+#: templates/promo_campaigns/growth/base.html:392
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Tôi chưa bao giờ nghĩ rằng mình có thể loại bỏ được chất giọng nặng của mình khi nói tiếng Anh... Nhờ tìm ra ứng dụng này, tôi đã có thể xác định rõ các vấn đề cần khắc phục với phát âm tiếng Anh của mình mà trước đây tôi không nhận ra. Tôi đang bắt đầu nhận thấy được sự tiến bộ to lớn trong giao tiếp của mình. "
 
-#: templates/promo_campaigns/growth/growth_1.html:487
+#: templates/promo_campaigns/growth/base.html:401
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
 msgstr "Tôi vô cùng yêu ứng dụng này! Nhờ có công cụ này, tôi đã có thể giao tiếp lưu loát và cải thiện chất giọng nặng của mình. Tôi có thể nhận thấy sự tiến bộ chỉ sau 3 tháng sử dụng.... khi tôi nói vào ứng dụng Google Dịch, kết quả cho thấy tôi nói đúng đến 85%, tốt hơn nhiều so với trước đây. "
 
-#: templates/promo_campaigns/growth/growth_1.html:496
+#: templates/promo_campaigns/growth/base.html:410
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr "Ứng dụng này thật tuyệt vời. Tôi không bao giờ viết đánh giá cho ứng dụng nào. Nhưng ứng dụng này thì thật sự để lại ấn tượng lớn với tôi, thiết kế thân thiện với người dùng, nhiều khuyến mãi. Tôi đã mua gói học 1 năm. Rất cảm ơn đội ngũ phát triển ứng dụng này! "
 
-#: templates/promo_campaigns/growth/growth_1.html:505
+#: templates/promo_campaigns/growth/base.html:419
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
 
-#: templates/promo_campaigns/growth/growth_1.html:515
+#: templates/promo_campaigns/growth/base.html:429
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Tham gia cùng hàng triệu người nói tiếng Anh tự tin hơn với ELSA"
 
-#: templates/promo_campaigns/growth/growth_1.html:519
+#: templates/promo_campaigns/growth/base.html:433
 msgid "4.6 Stars"
 msgstr "4.6 Sao"
 
-#: templates/promo_campaigns/growth/growth_1.html:520
+#: templates/promo_campaigns/growth/base.html:434
 msgid "Average rating"
 msgstr "Đánh giá trung bình"
 
-#: templates/promo_campaigns/growth/growth_1.html:524
+#: templates/promo_campaigns/growth/base.html:438
 msgid "175K+ Ratings"
 msgstr "175K Đánh giá"
 
-#: templates/promo_campaigns/growth/growth_1.html:525
-#: templates/promo_campaigns/growth/growth_1.html:530
+#: templates/promo_campaigns/growth/base.html:439
+#: templates/promo_campaigns/growth/base.html:444
 msgid "On iOS and Google Play"
 msgstr "Trên iOS và Google Play"
 
-#: templates/promo_campaigns/growth/growth_1.html:529
+#: templates/promo_campaigns/growth/base.html:443
 msgid "13M+ Downloads"
 msgstr "13M+ lượt tải về"
 
-#: templates/promo_campaigns/growth/growth_1.html:567
+#: templates/promo_campaigns/growth/base.html:475
 msgid "The best way to improve your English speaking skills"
 msgstr "Phương pháp tốt nhất để cải thiện kỹ năng nói tiếng Anh"
 
-#: templates/promo_campaigns/growth/growth_1.html:570
+#: templates/promo_campaigns/growth/base.html:478
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
 
-#: templates/promo_campaigns/section/stripe_section.html:13
+#: templates/promo_campaigns/main/stripe_checkout.html:13
+#: templates/promo_campaigns/section/stripe_section.html:18
 #: templates/vn/payment/section/upgrade_payment_form.html:423
 msgid "Confirm"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:14
-msgid "Subscribe"
-msgstr ""
-
-#: templates/promo_campaigns/section/stripe_section.html:15
+#: templates/promo_campaigns/main/stripe_checkout.html:15
+#: templates/promo_campaigns/section/stripe_section.html:20
 msgid "This field is required."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:16
+#: templates/promo_campaigns/main/stripe_checkout.html:16
+#: templates/promo_campaigns/section/stripe_section.html:21
 #, python-brace-format
 msgid "Enter at least {0} characters"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:17
+#: templates/promo_campaigns/main/stripe_checkout.html:17
+#: templates/promo_campaigns/section/stripe_section.html:22
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:18
+#: templates/promo_campaigns/main/stripe_checkout.html:18
+#: templates/promo_campaigns/section/stripe_section.html:23
 msgid "The password can not contain any part of you provided email address."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:19
+#: templates/promo_campaigns/main/stripe_checkout.html:19
+#: templates/promo_campaigns/section/stripe_section.html:24
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:20
+#: templates/promo_campaigns/main/stripe_checkout.html:20
+#: templates/promo_campaigns/section/stripe_section.html:25
 msgid "Please enter the same value again."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:21
+#: templates/promo_campaigns/main/stripe_checkout.html:21
+#: templates/promo_campaigns/section/stripe_section.html:26
 msgid "CVC is invalid!"
 msgstr "Email này không hợp lệ. Chúng tôi rất tiếc!"
 
-#: templates/promo_campaigns/section/stripe_section.html:22
+#: templates/promo_campaigns/main/stripe_checkout.html:22
+#: templates/promo_campaigns/section/stripe_section.html:27
 msgid "Credit card is invalid!"
 msgstr "Email này không hợp lệ. Chúng tôi rất tiếc!"
 
-#: templates/promo_campaigns/section/stripe_section.html:23
+#: templates/promo_campaigns/main/stripe_checkout.html:23
+#: templates/promo_campaigns/section/stripe_section.html:28
 msgid "Card Expired!"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:24
+#: templates/promo_campaigns/main/stripe_checkout.html:24
+#: templates/promo_campaigns/section/stripe_section.html:29
 msgid "ADD CREDIT OR DEBIT CARD"
+msgstr ""
+
+#: templates/promo_campaigns/section/stripe_section.html:19
+msgid "Subscribe"
 msgstr ""
 
 #: templates/vn/new_index_to_discount-new.html:151
@@ -5263,7 +5319,7 @@ msgstr "Làm sao để biết các chương trình ưu đãi của ELSA?"
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1279
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1276
 #: templates/vn/payment/section/FAQ_section.html:89
-msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgid "Please visit our website, or follow us on Facebook and Twitter:"
 msgstr "Về các chương trình ưu đãi của ELSA, bạn có thể theo dõi trên các kênh truyền thông của ELSA như:"
 
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1291
@@ -5406,43 +5462,10 @@ msgstr "Gói ELSA PRO 6 tháng"
 msgid "Discounted first month price is %(dprice)s"
 msgstr "Thanh toán tháng đầu tiên chỉ %(dprice)s"
 
-#: templates/vn/payment/section/upgrade_payment_form.html:294
-msgid "ELSA PRO pack for 3-months"
-msgstr "Gói ELSA PRO 3 tháng"
-
 #: templates/vn/payment/section/upgrade_payment_form.html:349
 #, python-format
 msgid "Discounted first day price is %(dprice)s"
 msgstr "Thanh toán ngày đầu tiên chỉ %(dprice)s"
-
-#: templates/vn/payment/section/upgrade_payment_form.html:365
-msgid "Enter your credit card information"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:367
-msgid "Select a payment method"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:404
-msgid "Email (Add email address to receives invoices)"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:408
-msgid "Name (as appears on your card)"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:412
-msgid "Card details"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:480
-#: templates/vn/payment/section/upgrade_payment_form.html:498
-msgid "Error"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:505
-msgid "Please login and try again later."
-msgstr ""
 
 #, python-format
 #~ msgid ""

@@ -1,5 +1,5 @@
 # from .tests.test_gen_voucher_list import Command
-# from .tests.test_gsheet_functions import Command
+from .tests.test_gsheet_functions import Command
 # from .tests.test_crm_get_deal_info import Command
 # from .tests.test_get_sms_id_from_deal_id import Command
 # from .tests.test_paypal_api import Command
@@ -35,3 +35,4 @@
 # from .tests.test_close_cod import Command
 # from .tests.test_prefix_oxford import Command
 # from .tests.test_gen_voucher import Command
+# from .tests.test_influencer_gsheet import Command
