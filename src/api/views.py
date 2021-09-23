@@ -1015,7 +1015,7 @@ class PartnerRegistry(View):
         json_resp = {
             "success": True
         }
-        self.create_partnership(json_data, json_resp)
+        self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
         return HttpResponse(status=200, content=json.dumps(json_resp))
 class DownloadFilePrice(View):
     def get(self, request):
