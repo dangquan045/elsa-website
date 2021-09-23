@@ -154,6 +154,9 @@ a {
     min-height: 290px;
     width: 264px;
 }
+.plans-list .active {
+    border: 6px solid #33B6FF;
+}
 .plan-box:hover {
     border: 6px solid #33B6FF;
 }

@@ -27,8 +27,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184965" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184965"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184966" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184966"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
@@ -280,12 +280,12 @@
             <th class="p-0 green table-inner-box-top" width="17%"><p class="elsa-pro">ELSA Pro</p></th>
           </tr>
           <tr>
-            <td class="text-left td">Lessons cover 44 English Languague Sounds and Various  Topics</td>
+            <td class="text-left td">Lessons cover 44 English Languages Sounds and Various Topics</td>
             <td>25</td>
             <td class="table-inner-box-middle">3000+</td>
           </tr>
           <tr>
-            <td class="text-left td">Ad-Free to Stay Focuses on Your Learning</td>
+            <td class="text-left td">Ad-Free to Stay Focused on Your Learning</td>
             <td>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
@@ -394,7 +394,7 @@
                   </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
-                  <div class="plan-box best-balue">
+                  <div class="plan-box active">
                     <div class="row">
                       <div class="col-lg-12  ml-4"> 
                         <p class="plan-offer">Best Value</p>
@@ -651,7 +651,7 @@
                   <div class="post-img">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
                   </div>
-                  <p class="post-description">This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️</p>
+                  <p class="post-description">This app is great. I’m that person who NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️</p>
                   <p class="post-name">Dun</p>
                 </div>
               </div>
@@ -660,7 +660,7 @@
                   <div class="post-img">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote" />
                   </div>
-                  <p class="post-description">My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!</p>
+                  <p class="post-description">My English teacher recommend this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!</p>
                   <p class="post-name">My</p>
                 </div>
               </div>
@@ -937,6 +937,12 @@
             return false;
             }
         }
+
+        $(function() {
+          $(".plan-box").mouseover(function() {
+            $('.plan-box').removeClass("active");
+          });
+        });
     });
   </script>
   {% block Payment %}{% endblock %}
