@@ -345,19 +345,26 @@ $("document").ready(function () {
 
     $('#login-btn').click(function (event) {
         event.preventDefault();
-        const email = document.getElementById('login_email').value;
-        if ($("#login-form").valid()) {
-            submitGetTokenRequest("login", "/api/login", JSON.stringify({
-                password: document.getElementById('login_password').value,
-                username: '',
-                email: document.getElementById('login_email').value,
-                type: 'login',
-                finish_onboard: false,
-                facebook_token: '',
-                server: '',
-            }), document.getElementById('login_email').value,'confirmed_login','email');
-            $('#email').val(email);
-        }
+        grecaptcha.ready(function() {
+            grecaptcha.execute('6LdwRn8bAAAAANVOXItvyusCee4-6DLevSBXB_xy', {action: 'login'}).then(function(token) {
+                console.log(token)
+                const email = document.getElementById('login_email').value;
+                if ($("#login-form").valid()) {
+                    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+                        password: document.getElementById('login_password').value,
+                        username: '',
+                        email: document.getElementById('login_email').value,
+                        type: 'login',
+                        finish_onboard: false,
+                        facebook_token: '',
+                        server: '',
+                        token: token,
+                    }), document.getElementById('login_email').value,'confirmed_login','email');
+                    $('#email').val(email);
+                }
+            });
+        })
+        
     });
 
 
