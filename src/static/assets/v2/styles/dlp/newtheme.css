@@ -970,7 +970,7 @@ tr:first-child {
         margin: 0 4rem 1rem;
     }
     .table-inner-box-middle {
-        padding: 2.5rem 0rem;
+        padding: 2.5rem 0rem !important;
     }
     .table-inner-box-bottom {
         padding: 2rem 1rem;
@@ -1025,7 +1025,7 @@ tr:first-child {
         height: 880px;
     }
      .table-inner-box-middle {
-        padding: 3.5rem 0rem;
+        padding: 3.5rem 0rem !important;
     }
     .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
         width: 133%;
