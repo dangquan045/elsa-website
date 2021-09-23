@@ -16,7 +16,7 @@
   
     /* Position the tooltip text */
     position: absolute;
-    z-index: 101;
+    z-index: 104;
     bottom: 125%;
     left: 50%;
     margin-left: -60px;

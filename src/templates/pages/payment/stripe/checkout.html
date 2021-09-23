@@ -12,7 +12,7 @@
 {% block style %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}?v=1">
         
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <style>
@@ -556,10 +556,10 @@
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var labelPackage = {
-            'one_month_credit': 'ELSA Pro for 1-month({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})',
-            'three_months_credit': 'ELSA Pro for 3-months({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})',
-            'six_months_credit': 'ELSA Pro for 6-months({{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }})',
-            'one_year_credit': 'ELSA Pro for 1-year({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})'
+            'one_month_credit': 'ELSA Pro 1 Month({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})',
+            'three_months_credit': 'ELSA Pro 3 Months({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})',
+            'six_months_credit': 'ELSA Pro 6 Months({{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }})',
+            'one_year_credit': 'ELSA Pro 1 Year({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})'
         }
 
         var initCheckout = function(){
@@ -608,12 +608,16 @@
             e.preventDefault();
             $('#package-form select').trigger('click');
         });
+        function sortObjectEntries(obj){
+            return  Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(el=>el[0])
+        }
         var renderPackageSelector = function() {
-            $.each(prices.discount_prices, function(key, value) {
-                var text = labelPackage[key]
+            packages_sorted = sortObjectEntries(prices.discount_prices)
+            $.each(packages_sorted, function(key, value) {
+                var text = labelPackage[value]
                 $('#package-form select')
                     .append($("<option></option>")
-                                .attr("value", key)
+                                .attr("value", value)
                                 .text(text) );
             })
         }
