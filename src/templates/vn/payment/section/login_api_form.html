@@ -2,25 +2,6 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
-<script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"
-        async defer>
-    </script>
-<script>
-    var widget1;
-    var widget2
-    var onloadCallback = function() {
-          widget1 = grecaptcha.render('RecaptchaField1', {
-            'sitekey' : '6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg',
-            'size': "invisible",
-            'callback' : onSubmitLogin
-          });
-          widget2 = grecaptcha.render('RecaptchaField2', {
-            'sitekey' : '6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg',
-            'size': "invisible",
-            'callback' : onSubmitSignUp
-          });
-        };
-</script>
 <style>
     .grecaptcha-badge { visibility: hidden; }
 </style>
