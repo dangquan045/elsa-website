@@ -218,7 +218,35 @@ jQuery.validator.addMethod("notContainEmailPart", function (value, element, para
     return checked;
 }, "The password can not contain any part of you provided email address.");
 
+var onSubmitLogin = function(token){
+    const email = document.getElementById('login_email').value;
+    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+        password: document.getElementById('login_password').value,
+        username: '',
+        email: document.getElementById('login_email').value,
+        type: 'login',
+        finish_onboard: false,
+        facebook_token: '',
+        server: '',
+        token: token,
+    }), document.getElementById('login_email').value,'confirmed_login','email');
+    $('#email').val(email);
+}
 
+var onSubmitSignUp = function(token){
+    const email = document.getElementById('login_email').value;
+    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+        password: document.getElementById('signup_password').value,
+        username: document.getElementById('signup_username').value,
+        email: document.getElementById('signup_email').value,
+        type: 'signup',
+        finish_onboard: false,
+        facebook_token: '',
+        server: '',
+        token: token,
+    }), document.getElementById('signup_email').value,'confirmed_signup','email');
+    $('#email').val(email);
+}
 
 $("document").ready(function () {
     $("#signup-form").validate({
@@ -327,44 +355,16 @@ $("document").ready(function () {
 
     $('#signup-btn').click(function (event) {
         event.preventDefault();
-        const email = document.getElementById('login_email').value;
         if ($("#signup-form").valid()) {
-            submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
-                password: document.getElementById('signup_password').value,
-                username: document.getElementById('signup_username').value,
-                email: document.getElementById('signup_email').value,
-                type: 'signup',
-                finish_onboard: false,
-                facebook_token: '',
-                server: '',
-            }), document.getElementById('signup_email').value,'confirmed_signup','email');
-            $('#email').val(email);
+            grecaptcha.execute();
         }
     });
 
-
     $('#login-btn').click(function (event) {
         event.preventDefault();
-        grecaptcha.ready(function() {
-            grecaptcha.execute('6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg', {action: 'login'}).then(function(token) {
-                console.log(token)
-                const email = document.getElementById('login_email').value;
-                if ($("#login-form").valid()) {
-                    submitGetTokenRequest("login", "/api/login", JSON.stringify({
-                        password: document.getElementById('login_password').value,
-                        username: '',
-                        email: document.getElementById('login_email').value,
-                        type: 'login',
-                        finish_onboard: false,
-                        facebook_token: '',
-                        server: '',
-                        token: token,
-                    }), document.getElementById('login_email').value,'confirmed_login','email');
-                    $('#email').val(email);
-                }
-            });
-        })
-        
+        if ($("#login-form").valid()) {
+            grecaptcha.execute();
+        }
     });
 
 

@@ -38,7 +38,7 @@ not_found_message = ugettext(
 class LoginView(View):
     lang = ''
     country = ''
-    captcha = False
+    captcha = True
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
         'captcha': captcha
@@ -49,8 +49,8 @@ class LoginView(View):
             user_ip = real_ip(request)
             CAPTCHA_URL = settings.CAPTCHA_URL
             values = {
-                'secret': settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY,
-                'response': json.loads(request.body).get(u'g-recaptcha-response', None),
+                'secret': '6Lcqr4YcAAAAAISUa8S4amzXdST-oiAXKyRJeuHx',
+                'response': json.loads(request.body).get('token', None),
                 'remoteip': user_ip,
             }
             captcha_response = requests.post(CAPTCHA_URL, params=values)
@@ -72,7 +72,7 @@ class LoginView(View):
                 "error_code": "INVALID_CAPTCHA",
                 "msg": "Invalid captcha"
             }
-            return HttpResponse(status=400, content=json.dumps(json_resp))
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
             
         set_lang(request, self.lang)
         # form params
@@ -188,6 +188,14 @@ class SignUp(LoginView):
         server = data['server']
         user_ip = real_ip(request)
         country = get_ip(request)
+
+        if not self.check_capcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
 
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
