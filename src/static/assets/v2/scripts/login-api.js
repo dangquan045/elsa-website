@@ -1,3 +1,17 @@
+var widget1;
+var widget2
+var onloadRecaptchaCallback = function() {
+        widget1 = grecaptcha.render('RecaptchaField1', {
+        'sitekey' : '6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg',
+        'size': "invisible",
+        'callback' : onSubmitLogin
+        });
+        widget2 = grecaptcha.render('RecaptchaField2', {
+        'sitekey' : '6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg',
+        'size': "invisible",
+        'callback' : onSubmitSignUp
+        });
+    };
 window.fbAsyncInit = function () {
     FB.init({
         appId: '817185751731429',
