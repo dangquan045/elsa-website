@@ -346,7 +346,7 @@ $("document").ready(function () {
     $('#login-btn').click(function (event) {
         event.preventDefault();
         grecaptcha.ready(function() {
-            grecaptcha.execute('6LdwRn8bAAAAANVOXItvyusCee4-6DLevSBXB_xy', {action: 'login'}).then(function(token) {
+            grecaptcha.execute('6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg', {action: 'login'}).then(function(token) {
                 console.log(token)
                 const email = document.getElementById('login_email').value;
                 if ($("#login-form").valid()) {
