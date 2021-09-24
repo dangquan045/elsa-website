@@ -1,9 +1,13 @@
-from django.http import HttpResponse
-from django.template import loader
+import logging
 
+from django.http import HttpResponse
+
+from api.cache_model import HtmlCacheKeys
 from elsawebsite.utils import get_country
 from elsawebsite.utils.s3 import set_cache_string, get_cache_string, is_exist
 from helper.profile import create_cache_decorator_for_get_view
+
+logger = logging.getLogger(__name__)
 
 
 def elsa_render(request, response=None, ttl=None):
@@ -14,7 +18,12 @@ def elsa_render(request, response=None, ttl=None):
     if response:
         content = response.content
         set_cache_string(cache_key, content, ttl=ttl)
-        # TODO: save cache keys for delete later (path, cache_key)
+        # save cache keys for deleting later (path, cache_key)
+        try:
+            HtmlCacheKeys.save_key(path=path, key=cache_key)
+        except:
+            logger.exception('Save cache key failed!')
+            pass
         return HttpResponse(content, content_type=None, status=response.status_code)
     else:
         by_pass_cache = request.GET.get('cache') == 'no'
