@@ -22,7 +22,6 @@
                         {% trans 'Already have an account?' %}&nbsp;
                         <a href="#" id="change2-login-btn">{% trans 'Login' %}</a>
                     </p>
-
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="fb_signup">
                         <input type="hidden" id="fb_signup_token" name="facebook_token">
@@ -69,7 +68,6 @@
                             {% trans 'Create My Free Account' %}
                         </button>
                     </div>
-
                     <!-- email signup -->
                 </div>
                 <!-- login container start -->
@@ -97,6 +95,11 @@
                     <!-- email signup -->
                     <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
                         <form id="login-form" method="POST" name="login" style="width:100%;">
+                            <div id='recaptcha' class="g-recaptcha"
+                                data-sitekey="6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg"
+                                data-callback="onSubmitForm"
+                                data-size="invisible">
+                            </div>
                             <div class="input-group">
                                 <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
                                        name="email" id="login_email" required="required">
@@ -106,7 +109,6 @@
                                        placeholder="{% trans 'Your password' %}" required="required"
                                        id="login_password" name="password" minlength="6">
                             </div>
-                            
                         </form>
                         <div class="alert alert-danger hidden" role="alert" id="login-error" style="margin-bottom:0px;display:none;"></div>
                         <button type="submit" id="login-btn" style="margin-top: 12px;"
@@ -122,9 +124,5 @@
         </div>
     </div>
     <div id="form-submited-current" data-name="form-submited-current" data-active=""></div>
-    <div id='recaptcha_login' class="g-recaptcha"
-        data-sitekey="6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg"
-        data-callback="onSubmitForm"
-        data-size="invisible">
-    </div>
+    
 </div>
