@@ -415,55 +415,31 @@
                             <p id="card-error" role="alert"></p>
                             <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
                             <div id="pay-conflict-error" style="display: none;">
-                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">Sign out and use another account.</a>
+                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">{% trans 'Sign out and use another account.' %}</a>
                             </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
                                 <span id="button-text">{% trans 'Confirm' %}</span>
                             </button>
                             <p id="two_years_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                A recurring charge of
-                                {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
-                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
-                                recurring charge.</p>
+                                {% blocktrans with price=prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                            </p>
                             <p id="one_year_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                A recurring charge of
-                                {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
-                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
-                                recurring charge.</p>
+                                {% blocktrans with price=prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                            </p>
                             <p id="six_months_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                A recurring charge of
-                                {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                any time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                    href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
-                                recurring charge.</p>
+                                {% blocktrans with price=prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                            </p>
                             <p id="three_months_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                A recurring charge of
-                                {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                any
-                                time before the next billing date. By clicking 'Subscribe’, you agree to our <a
-                                    href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
-                                recurring charge.</p>
+                                {% blocktrans with price=prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                            </p>
                             <p id="one_month_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                A recurring charge of
-                                {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
-                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
-                                recurring charge.</p>
+                                {% blocktrans with price=prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                            </p>
                             <p id="one_day_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
+                                {% blocktrans with price=prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
                                 A recurring charge of
-                                {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
-                                will automatically apply, starting on <span class="date"></span>. You may cancel at
-                                any time before the next billing date. By clicking 'Subscribe’, you agree to our
-                                <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this
-                                recurring charge.</p>
+                            </p>
                         </form>
                     </div>
                 </div>
