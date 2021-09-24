@@ -15,7 +15,7 @@
           content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
     <meta name="author" content="ELSA Corporation">
     <meta propery="og:title" content="Elsa Super Sale!">
-    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta property="og:image" content="{% static "assets/img/backgrounds/facebook_banner-01.png" %}">
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
     <title>ELSA {{ deal_name }} </title>
 
@@ -303,7 +303,7 @@
                         </li>
                         <li>
                             <i class="elsa-icon icon-check"></i>
-                            {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}
+                            {% blocktrans with number=elsa_info.number_of_users_format %}{{ number }}+ lessons{% endblocktrans %}
                         </li>
                     </ul>
                 </div>
