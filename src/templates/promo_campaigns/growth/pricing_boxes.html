@@ -40,9 +40,9 @@
                         {% endwith %}
                     {% else %} 
                       {% if info.display_type == "intro" %}
-                        <p class="plan-offer">{{ intro_percent }}% OFF</p>
+                        <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
                       {% else %} 
-                        <p class="plan-offer">{{ discount_percent }}% OFF</p>
+                        <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
                       {% endif %} 
                     {% endif %} 
                     </div>
