@@ -229,7 +229,7 @@
                 {% if forloop.first %}
                     <p class="center-sub-text">Đã có lỗi xảy ra trong quá trình tự động kích
                         hoạt {{ voucher|split_description }}, bạn vui
-                        lòng kích hoạt bằng mã theo hướng dẫn dưới đây.</p>
+                        lòng copy mã và click vào <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> này để kích hoạt.</p>
                 {% endif %}
                 <input type="hidden" id="code-detail-{{ voucher|split_voucher }}" value="{{ voucher|split_voucher }}"/>
                 <a class="center-button-1" id="tap-label-{{ voucher|split_voucher }}">{{ voucher|split_voucher }}</a>
@@ -240,8 +240,6 @@
                     });
                 </script>
             {% endfor %}
-            <p class="center-sub-text">Copy mã và click vào <a target="_blank" href="https://www.elsaspeak.com/kichhoat"
-                                                               class="center-sub-link">link</a> này để kích hoạt</p>
         {% endif %}
     </div>
     <script type="text/javascript">
