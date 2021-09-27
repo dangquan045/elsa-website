@@ -2,12 +2,12 @@ var widget1;
 var widget2
 var onloadRecaptchaCallback = function() {
         widget1 = grecaptcha.render('RecaptchaField1', {
-        'sitekey' : '6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg',
+        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
         'size': "invisible",
         'callback' : onSubmitLogin
         });
         widget2 = grecaptcha.render('RecaptchaField2', {
-        'sitekey' : '6Lcqr4YcAAAAAAbRv5bh5qIXStGhAOeMBWgmzbxg',
+        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
         'size': "invisible",
         'callback' : onSubmitSignUp
         });

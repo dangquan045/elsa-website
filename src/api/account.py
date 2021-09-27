@@ -39,17 +39,13 @@ class LoginView(View):
     lang = ''
     country = ''
     captcha = True
-    captcha_context = {
-        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
-        'captcha': captcha
-    }
 
     def check_capcha(self, request):
         if self.captcha:
             user_ip = real_ip(request)
             CAPTCHA_URL = settings.CAPTCHA_URL
             values = {
-                'secret': '6Lcqr4YcAAAAAISUa8S4amzXdST-oiAXKyRJeuHx',
+                'secret': settings.GOOGLE_RECAPTCHA_INVISIBLE_SECRET_KEY,
                 'response': json.loads(request.body).get('token', None),
                 'remoteip': user_ip,
             }
