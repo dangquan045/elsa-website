@@ -2,6 +2,8 @@ import datetime
 import json
 import logging
 import csv
+
+import boto3
 import pytz
 from django.template import Template, RequestContext
 from django.template.response import TemplateResponse
@@ -30,6 +32,85 @@ class Uploader(View):
             "presigned_url": settings.PRESIGNED_UPLOADING_URL,
         }
         return render(request, 'authen/upload.html', context)
+
+
+class MediaFiles(View):
+    def get(self, request):
+        marker = request.GET.get('Marker', '')
+        order = request.GET.get('order', 1)
+        bucket = 'elsa-curricula-media'
+        prefix = '_extras_/'
+        list_folder = []
+        client = boto3.client(
+            "s3", region_name="us-west-2",
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+        )
+        result = client.list_objects(
+            Bucket=bucket,
+            Prefix=prefix,
+            Delimiter='/',
+            Marker=marker,
+            MaxKeys=100
+        )
+        list_files = [o["Key"].replace('_extras_/', '') for o in result.get('Contents') if o['Size'] != 0]
+        context = {
+            "media_link": settings.UPLOAD_MEDIA_LINK,
+            "list_files": list_files,
+            "Marker": result.get('NextMarker', ''),
+            "order": order
+        }
+        return render(request, 'authen/list_file.html', context)
+
+
+class UploadWebStatic(View):
+    def get(self, request):
+        bucket = 'website-statics-content'
+        prefix = ''
+        list_folder = []
+        client = boto3.client(
+            "s3", region_name="us-west-2",
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+        )
+        result = client.list_objects(Bucket=bucket, Prefix=prefix, Delimiter='/')
+        for o in result.get('CommonPrefixes'):
+            list_folder.append(o.get('Prefix'))
+
+        context = {
+            "media_link": 'https://d1t11jpd823i7r.cloudfront.net',
+            "folder_list": list_folder
+        }
+        return render(request, 'authen/upload_web.html', context)
+
+    def post(self, request):
+        print(request.POST.dict())
+        upload_keys = json.loads(request.body)['files']
+        print(upload_keys)
+        s3 = boto3.client(
+            "s3", region_name="us-west-2",
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+        )
+
+        # Generate the presigned URL for put requests
+        presigned_urls = []
+        for upload_key in upload_keys:
+            print(upload_key)
+            presigned_url = s3.generate_presigned_url(
+                ClientMethod='put_object',
+                Params={
+                    'Bucket': 'website-statics-content',
+                    'Key': f'{upload_key["path"]}',
+                    'ACL': 'public-read',
+                    'ContentType': upload_key["content-type"]
+                }
+            )
+            presigned_urls.append(presigned_url)
+
+        # Return the presigned URL
+        return HttpResponse(json.dumps(presigned_urls), content_type='application/json')
+
 
 
 class GoogleSearch(View):
