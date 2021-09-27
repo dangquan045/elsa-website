@@ -97,7 +97,8 @@
         }
         function sendFile(url, i) {
             // running += 1;
-            var file_name = $('#new_name_' + i).val() || files[i].name;
+            var folder = $('#folder').val();
+            var file_name = `${folder}${files[i].name}`;
             $('#status_' + i).prop('src', 'https://d1t11jpd823i7r.cloudfront.net/loader.gif');
             $.ajax({
                 url: url,
