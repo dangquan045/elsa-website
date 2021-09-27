@@ -17,6 +17,8 @@ urlpatterns = [
     url(r'^logout/$', logout_then_login, name='internal_logout'),
     url(r'^admin/$', login_required(AdminRedirectView.as_view()), name='internal_admin'),
     url(r'^upload/$', login_required(utilities_views.Uploader.as_view()), name='internal_upload'),
+    url(r'^media-files/$', login_required(utilities_views.MediaFiles.as_view()), name='internal_media_files'),
+    url(r'^static-upload/$', login_required(utilities_views.UploadWebStatic.as_view()), name='internal_static_upload'),
     # UTILITIES  -------------------------------------------------------------------------------------------------------
     url(r"^giaohang$", login_required(utilities_views.GiaoHang.as_view()), name="giaohang"),
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
