@@ -78,7 +78,7 @@ class UploadWebStatic(View):
             list_folder.append(o.get('Prefix'))
 
         context = {
-            "media_link": 'https://d1t11jpd823i7r.cloudfront.net',
+            "media_link": 'https://d1t11jpd823i7r.cloudfront.net/',
             "folder_list": list_folder
         }
         return render(request, 'authen/upload_web.html', context)
