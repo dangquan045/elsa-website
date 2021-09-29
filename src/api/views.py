@@ -15,6 +15,7 @@ from django.template import Template, RequestContext
 from django.template.loader import get_template
 from django.views import View
 
+from api.cache_model import HtmlCacheKeys
 from api.config import prices
 from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (
@@ -1050,11 +1051,23 @@ class TurnCaptchaOnOff(View):
 
 class ClearCache(View):
     def get(self, request):
+        exception = None
         try:
             path = request.GET.get('path')
-            # TODO: database keys
-            # s3.clear_cache(path)
+            # 1 path have many cache keys
+            keys = HtmlCacheKeys.get_keys(path)
+            for key in keys:
+                try:
+                    s3.del_cache_key(key)
+                except Exception as ee:
+                    logger.exception('del cache keys')
+                    exception = ee
+            if exception:
+                return HttpResponse(json.dumps({
+                    'status': f"{str(exception)}",
+                }), content_type='application/json', status=500)
         except Exception as e:
+            logger.exception('del cache keys')
             return HttpResponse(json.dumps({
                 'status': f"{str(e)}",
             }), content_type='application/json', status=500)

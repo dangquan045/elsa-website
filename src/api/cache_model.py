@@ -3,7 +3,7 @@ from django.db import models
 
 class HtmlCacheKeys(models.Model):
     path = models.CharField(max_length=100)
-    keys = models.CharField(max_length=200, unique=True)
+    key = models.CharField(max_length=200, unique=True)
 
     class Meta:
         indexes = [
@@ -13,3 +13,12 @@ class HtmlCacheKeys(models.Model):
     @classmethod
     def get_keys(cls, path):
         return cls.objects.filter(path=path).values()
+
+    @classmethod
+    def save_key(cls, path, key):
+        model_data = {
+            'key': key,
+            'path': path
+        }
+        unique_data = {'key': key}
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)
