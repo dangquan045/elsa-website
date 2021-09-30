@@ -366,18 +366,18 @@ def get_class(lead_source):
     return _.get(lead_source)
 
 
-# @_retry
+@_retry
 def _order(lead_source, *args, **kwargs):
     return get_class(lead_source).order(*args, **kwargs)
 
 
-# @_retry
+@_retry
 def _order_cod_close_lost(lead_source, *args, **kwargs):
     return get_class(lead_source).close_lost_order(*args, **kwargs)
 
 
-# @pf.run_async_in_thread
-# @_retry
+@pf.run_async_in_thread
+@_retry
 def _create_order(lead_source, *args, **kwargs):
     return get_class(lead_source).new_order(*args, **kwargs)
 
