@@ -125,7 +125,7 @@ class ZohoCODStageChange(SmsService):
             return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
 
     @pf.run_async_in_thread
-    def postback(self, deal_id):
+    def postback_lost(self, deal_id):
         deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         if deal_info:
             name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
@@ -133,17 +133,8 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            if web_tracking_lead_source == 'INFACCESSTRADE' or lead_source == 'Affiliate_ACCESSTRADE':
-                try:
-                    Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
-                except:
-                    logger.exception('Affiliate.accesstrade_order_cod_close_lost')
-            if lead_source == 'Affiliate_ADPIA':
-                try:
-                    Affiliate.adpia_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership,
-                                                     price=amount, reason="")
-                except:
-                    logger.exception('Affiliate.adpia_order_cod_close_lost')
+            Affiliate.postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
+                                                               price=amount, reason="")
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
@@ -166,7 +157,7 @@ class ZohoCODStageChange(SmsService):
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the proccess of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
-                self.postback(deal_id)
+                self.postback_lost(deal_id)
             elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
                 self.update_sms(deal_id, 1)
 
@@ -363,7 +354,7 @@ class WebhookZoho(FPTGetCode):
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
-            self.postback(deal_id)
+            self.postback_lost(deal_id)
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
         # TODO: bundle of packages ???

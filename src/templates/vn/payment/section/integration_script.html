@@ -1,0 +1,7 @@
+{% if web_tracking_lead_source == 'INFACCESSTRADE' %}
+	{% include "vn/payment/section/AT_integration_script.html" %}
+{% elif lead_source == 'Affiliate_ADPIA' %}
+	{% include "vn/payment/section/ADPIA_integration_script.html" %}
+{% else %}
+	{% include "vn/payment/section/PARTNER_integration_script.html" %}
+{% endif %}
