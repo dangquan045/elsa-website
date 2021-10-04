@@ -854,26 +854,17 @@ class BasePaymentView(BaseView, s3.Converter):
                 except:
                     logger.error('post_to_tracking_vat fail')
 
-            if web_tracking_lead_source == 'INFACCESSTRADE' or lead_source == 'Affiliate_ACCESSTRADE':
-                # TODO: correct
-                # _discount = round((discount_price - price) / discount_price)
-                _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
-                # _discount = discount_first.re_calulate_discount(price, membership)
-                payment_info = {
-                    'membership': membership,
-                    'price': price,
-                    'discount': _discount,
-                    'phone': user_info.get('phone'),
-                }
-                try:
-                    Affiliate.accesstrade_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
-                except:
-                    logger.exception('Affiliate.accesstrade_order')
-            if lead_source == 'Affiliate_ADPIA':
-                try:
-                    Affiliate.adpia_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
-                except:
-                    logger.exception('Affiliate.adpia_order')
+            _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
+            payment_info = {
+                'membership': membership,
+                'price': price,
+                'discount': _discount,
+                'phone': user_info.get('phone'),
+                'name': user_info.get('name'),
+                'email': user_info.get('email'),
+            }
+            Affiliate.postback(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method.upper()
+                               , close='won')
             logger.info(f'save_payment finish')
         except Exception as eee:
             email.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')
