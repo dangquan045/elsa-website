@@ -67,7 +67,9 @@ class Test(unittest.TestCase):
 
     def test_picking_affiliate(self):
         for lead_source in self._:
+            # Affiliate (class name)
             self.assertEqual(self._[lead_source], get_class(lead_source).class_name)
+            # url
             self.assertEqual(self.urls[lead_source][0], get_class(lead_source).url)
 
     def test_click_id_on_cookie(self):
@@ -81,8 +83,11 @@ class Test(unittest.TestCase):
             _class = get_class(lead_source)
             body = _class._prepare_new_body(record_id, package, click_id, price, discount,
                                             name=name, phone=phone, c_email=c_email, transaction_time='')
+            # record_id
             self.assertEqual(body[self.body_test_key[lead_source][0]], record_id)
+            # click_id
             self.assertEqual(body[self.body_test_key[lead_source][1]], click_id)
+            # package
             self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]), package)
 
     def test_prepare_close_body(self):
@@ -96,10 +101,14 @@ class Test(unittest.TestCase):
             _class = get_class(lead_source)
             body = _class._prepare_close_body(transaction_id, product_code=product_code, close='lost',
                                               click_id=click_id, reason=reason, price=price)
+            # transaction_id (record id, lead id)
             self.assertEqual(body[self.body_test_key[lead_source][0]], transaction_id)
             if lead_source == 'Affiliate_dinos':
+                # click_id
                 self.assertEqual(body[self.body_test_key[lead_source][1]], click_id)
+            # Package
             self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]), product_code)
+            # status (lost = reject)
             self.assertEqual(self.get_value(body, self.status[lead_source][0]), self.status[lead_source][2])
 
     def test_prepare_api_new_order(self):
@@ -111,7 +120,9 @@ class Test(unittest.TestCase):
                     res = Affiliate.postback_new(lead_source, 'web_tracking_lead_source', record_id, cookie=self.cookie,
                                                  method=method)
                     self.assertEqual(res.status_code, 200)
+                    # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
+                    # method
                     self.assertEqual(self.urls[lead_source][1], res.request.method.lower())
                     if lead_source != 'Affiliate_dinos':
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
@@ -119,8 +130,11 @@ class Test(unittest.TestCase):
                     else:
                         body = self.search_to_json(res.url)
 
+                    # record_id
                     self.assertEqual(body[self.body_test_key[lead_source][0]], record_id)
+                    # click id
                     self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
+                    # Package
                     self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]),
                                      lead_data['data'][0]["Package"])
 
@@ -134,9 +148,12 @@ class Test(unittest.TestCase):
                                                   membership=lead_data['data'][0]["Package"], price=0, reason="",
                                                   cookie=self.cookie)
                     self.assertEqual(res.status_code, 200)
+                    # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
+                    # method
                     self.assertEqual(self.urls[lead_source][2], res.request.method.lower())
                     if lead_source != 'Affiliate_dinos':
+                        # header
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
                         body = json.loads(res.request.body.decode())
                         # self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
@@ -144,9 +161,12 @@ class Test(unittest.TestCase):
                         body = self.search_to_json(res.url)
                         # test click id
                         self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
+                    # record_id
                     self.assertEqual(body[self.body_test_key[lead_source][0]], record_id)
+                    # Package
                     self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]),
                                      lead_data['data'][0]["Package"])
+                    # Satus (lost = reject)
                     self.assertEqual(self.get_value(body, self.status[lead_source][0]), self.status[lead_source][2])
 
     def test_prepare_apis_order(self):
@@ -167,25 +187,34 @@ class Test(unittest.TestCase):
                     res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
                                              cookie=self.cookie, close=False)
                     self.assertEqual(res.status_code, 200)
+                    # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
+                    # method
                     self.assertEqual(self.urls[lead_source][1], res.request.method.lower())
                     if lead_source != 'Affiliate_dinos':
+                        # header
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
                         body = json.loads(res.request.body.decode())
                     else:
                         body = self.search_to_json(res.url)
 
+                    # record id
                     self.assertTrue(record_id in body[self.body_test_key[lead_source][0]])
+                    # click_id
                     self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
+                    # Package
                     self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]),
                                      lead_data['data'][0]["Package"])
                     # close won
                     res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
                                              cookie=self.cookie, close='won')
                     self.assertEqual(res.status_code, 200)
+                    # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
+                    # Method
                     self.assertEqual(self.urls[lead_source][2], res.request.method.lower())
                     if lead_source != 'Affiliate_dinos':
+                        # header
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
                         body = json.loads(res.request.body.decode())
                         # self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
@@ -193,9 +222,12 @@ class Test(unittest.TestCase):
                         body = self.search_to_json(res.url)
                         # test click id
                         self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
+                    # record id
                     self.assertTrue(record_id in body[self.body_test_key[lead_source][0]])
+                    # Package
                     self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]),
                                      lead_data['data'][0]["Package"])
+                    # Satus (won = approved)
                     self.assertEqual(self.get_value(body, self.status[lead_source][0]), self.status[lead_source][1])
 
     def search_to_json(self, s):
