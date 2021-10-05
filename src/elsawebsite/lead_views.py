@@ -247,6 +247,9 @@ class DiscountAPI(BaseLeadView):
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
             if not discount_second.code:
+                if data['crm_id']:
+                    data['new_price'] = data['price']
+                    self.update_crm(data)
                 return {
                     **self.code_non_exist_response(),
                     **self.generate_payment_params(False, data['price'], order_description, data),
