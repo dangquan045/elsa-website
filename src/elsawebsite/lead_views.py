@@ -100,6 +100,7 @@ class DiscountAPI(BaseLeadView):
     http_method_names = ['post']
     gen_payment_params = False
     default_currency = 'vnd'
+    payment_method = 'payoo'
 
     def update_crm(self, data):
         data['crm_amount'] = data['new_price']
@@ -199,7 +200,7 @@ class DiscountAPI(BaseLeadView):
                                                        data['name'],
                                                        data['type'], price_reducing_code=data['voucher'],
                                                        lead_source=data['lead_source']), }
-            if data['method'] == 'qr-code':
+            if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
                     'payoo_qr': self.generate_payoo_qr(new_price,
                                                        order_description, data["membership"], data['name'],
@@ -294,29 +295,33 @@ class DiscountAPI(BaseLeadView):
                 'message': str(e)
             }
 
-    def post(self, request):
+    def get_data(self, data_dict, request):
         data = {
-            'voucher': request.POST.get('voucher', ''),
-            'discount_code': request.POST.get('discount_code', ''),
-            'lead_source': request.POST.get('lead_source', ''),
-            'membership': request.POST.get('membership') or 'lifetime_membership',
-            'price': request.POST.get('price'),
-            'name': request.POST.get('name', ''),
-            'email': request.POST.get('email', ''),
-            'phone': request.POST.get('phone', ''),
-            'currency': request.POST.get('currency', self.default_currency).lower(),
-            'crm_id': request.POST.get('crm_id', ''),
-            'type': request.POST.get('type', 'LEAD'),
-            'method': request.POST.get('method', ''),
-            'order_no': request.POST.get('order_no', ''),
-            'session_token': request.POST.get('session_token', ''),
-            'web_tracking_lead_source': request.POST.get('web_tracking_lead_source',
-                                                         request.POST.get('lead_source', '')),
+            'voucher': data_dict.get('voucher', ''),
+            'discount_code': data_dict.get('discount_code', ''),
+            'lead_source': data_dict.get('lead_source', ''),
+            'membership': data_dict.get('membership') or 'lifetime_membership',
+            'price': data_dict.get('price'),
+            'name': data_dict.get('name', ''),
+            'email': data_dict.get('email', ''),
+            'phone': data_dict.get('phone', ''),
+            'currency': data_dict.get('currency', self.default_currency).lower(),
+            'crm_id': data_dict.get('crm_id', ''),
+            'type': data_dict.get('type', 'LEAD'),
+            'method': data_dict.get('method', '') or self.payment_method,
+            'order_no': data_dict.get('order_no', ''),
+            'session_token': data_dict.get('session_token', ''),
+            'web_tracking_lead_source': data_dict.get('web_tracking_lead_source',
+                                                         data_dict.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
             'cookie': request.COOKIES,
             'user_ip': real_ip(request),
             'device': get_device(request),
         }
+        return data
+
+    def post(self, request):
+        data = self.get_data(request.POST, request)
         return JsonResponse(self.handle(data))
 
 
@@ -645,6 +650,17 @@ class MomoUrl(BaseLeadView):
     pass
 
 
+class MomoUrlDiscount(DiscountMultiAPI):
+    http_method_names = ['get']
+    payment_method = 'momo'
+
+    def get(self, request):
+        data = self.get_data(request.GET, request)
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse({'pay_url': res['momo_url']})
+
+
 class MojoUrl(BaseLeadView):
     http_method_names = ['get']
     get_api = 'gen mojo payment url'
@@ -718,6 +734,18 @@ class PayooForm(BaseLeadView):
                                        ), content_type='application/json')
 
 
+class PayooFormDiscount(DiscountMultiAPI):
+    http_method_names = ['get']
+    get_api = 'gen payoo params form'
+    payment_method = 'payoo'
+
+    def get(self, request):
+        data = self.get_data(request.GET, request)
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse(res)
+
+
 class StripeSubOrder(BaseLeadView):
     http_method_names = ['get']
 
@@ -741,50 +769,16 @@ class StripeSubOrder(BaseLeadView):
                                        ), content_type='application/json')
 
 
-class PayooQRCode(BaseLeadView):
+class PayooQRCode(DiscountMultiAPI):
     http_method_names = ['get']
     get_api = 'gen payoo params qr'
+    payment_method = 'qr-code'
 
     def get(self, request):
-        membership = request.GET.get('membership', '')
-        email = request.GET.get('email', '')
-        record_id = request.GET.get('record_id', '')
-        name = request.GET.get('name', '')
-        phone = request.GET.get('phone', '')
-        discount_code = request.GET.get('discount_code', '')
-        currency = 'vnd'
-        _type = request.GET.get('type', 'LEAD')
-        lead_source = request.GET.get('lead_source', '')
-        if not record_id:
-            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-        data = {
-            'voucher': request.GET.get('voucher', ''),
-            'discount_code': request.GET.get('discount_code', ''),
-            'lead_source': request.GET.get('lead_source', ''),
-            'membership': request.GET.get('membership') or 'lifetime_membership',
-            'price': amount_order,
-            'name': request.GET.get('name', ''),
-            'email': request.GET.get('email', ''),
-            'phone': request.GET.get('phone', ''),
-            'currency': 'vnd',
-            'crm_id': request.GET.get('record_id', ''),
-            'type': request.GET.get('type', 'LEAD'),
-            'method': request.GET.get('method', ''),
-            'web_tracking_lead_source': request.GET.get('web_tracking_lead_source',
-                                                        request.GET.get('lead_source', '')),
-            'query_dict': self.get_query_dict(request),
-            'cookie': request.COOKIES,
-        }
-        check_discount = DiscountMultiAPI().handle(data)
-        if check_discount['is_valid'] and check_discount.get('new_price'):
-            amount_order = check_discount.get('new_price')
-        payoo_qr = self.generate_payoo_qr(amount_order,
-                                          order_description, membership, name, phone,
-                                          email, record_id, discount_code, data_type=_type, lead_source=lead_source,
-                                          price_reducing_code=data['voucher'],
-                                          )
-        return HttpResponse(json.dumps(payoo_qr), content_type='application/json')
+        data = self.get_data(request.GET, request)
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse(res['payoo_qr'])
 
 
 class PaymentDeal(BaseLeadView):

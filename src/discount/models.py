@@ -125,7 +125,7 @@ class DiscountCode(models.Model):
     def can_apply(self, method):
         """
 
-        :param method: 'payoo', 'momo', 'paypal', 'cod', 'bank'
+        :param method: 'payoo', 'momo', 'paypal', 'cod', 'bank', 'qr-code
         :return:
         """
         if self.allow_methods is not None and method not in self.allow_methods:
@@ -233,19 +233,15 @@ class DiscountCode(models.Model):
     @classmethod
     def get(cls, code):
         try:
-            return cls.objects.get(code=code)
+            # return cls.objects.get(code=code)
+            return cls.objects.get(code__iexact=code)
         except cls.DoesNotExist:
             return None
 
     @classmethod
     def count_apply(cls, code):
-        cls.objects.filter(code=code).update(applied=F('applied') + 1)
-        # try:
-        #     obj = cls.objects.get(code=code)
-        #     obj.applying()
-        #     return obj
-        # except cls.DoesNotExist:
-        #     return None
+        # cls.objects.filter(code=code).update(applied=F('applied') + 1)
+        cls.objects.filter(code__iexact=code).update(applied=F('applied') + 1)
 
 
 class UniqueDiscountCode(models.Model):
