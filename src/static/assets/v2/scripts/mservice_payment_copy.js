@@ -1,7 +1,7 @@
 $(document).ready(function () {
     //Select QR code
     $('#select-qr').on('click', function () {
-        if (payment.qr_method === '') {
+        if (payment.qr_method === '') {  // not chose qr method
             $('#paynow').prop('disabled', true);
             $('#btn_buy_now_mobile').prop('disabled', true);
         }
@@ -21,6 +21,11 @@ $(document).ready(function () {
         payment.method = parseInt(this.value);
         payment.getPrice();
         payment.initDiscount();
+        if (payment.method != 6) {  // not QR code
+            $('#paynow').prop('disabled', false);
+            $('#btn_buy_now_mobile').prop('disabled', false);
+        }
+        
     });
     payment.getPrice();
     $('#vat-checkbox').on('change', function () {
@@ -77,7 +82,7 @@ payment.payWithMomo = function () {
         payment.orderInformation['voucher'] = $('#discount-input').val();
         $.ajax({
             type: "GET",
-            url: '/get-momo-url-discount',
+            url: '/payment/get-momo-url-discount',
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
@@ -95,7 +100,7 @@ payment.payWithPayoo = function () {
         payment.orderInformation['voucher'] = $('#discount-input').val();
         $.ajax({
             type: "GET",
-            url: '/get-payoo-form-discount',
+            url: '/payment/get-payoo-form-discount',
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {

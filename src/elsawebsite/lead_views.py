@@ -235,6 +235,9 @@ class DiscountAPI(BaseLeadView):
                     return True, ''
         return False, allow.get('message', 'Your email is not valid')
 
+    def get_new_price(self, discount_second, data):
+        return discount_second.price(data['discount_code'], data['currency'], data['membership'])
+
     def handle(self, data):
         order_description = self.check_first_price(data)
         if not order_description:
@@ -244,7 +247,10 @@ class DiscountAPI(BaseLeadView):
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
             if not discount_second.code:
-                return self.code_non_exist_response()
+                return {
+                    **self.code_non_exist_response(),
+                    **self.generate_payment_params(False, data['price'], order_description, data),
+                }
             try:
                 restriction = DiscountCodeRestriction.get(data['voucher'])
                 if restriction:
@@ -258,7 +264,7 @@ class DiscountAPI(BaseLeadView):
             if discount_second:
                 can_apply = discount_second.code.can_apply(data['method'])
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
-                new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
+                new_price = self.get_new_price(discount_second, data)
                 if is_valid and data['crm_id']:
                     data['new_price'] = new_price
                     self.update_crm(data)
@@ -351,55 +357,14 @@ class DiscountMultiAPI(DiscountAPI):
             return discount_first['order_description']
         return False
 
-    def handle(self, data):
-        order_description = self.check_first_price(data)
-        if not order_description:
-            return self.bad_prie_response()
-        discount_second = None
-        if data['voucher']:
-            discount_second = DiscountSecond(data['voucher'])
-            if not discount_second.code:
-                return self.code_non_exist_response()
-            try:
-                restriction = DiscountCodeRestriction.get(data['voucher'])
-                if restriction:
-                    is_pass, reason = self.check_restriction(restriction, data)
-                    if not is_pass:
-                        return self.checked_response(reason)
-            except:
-                logger.exception('Check discount restriction')
-
-        try:
-            can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
-            if discount_second:
-                order_description, amount = self.get_amount_second_discount(data["membership"],
-                                                                            discount_second=discount_second,
-                                                                            discount_code=data['discount_code'],
-                                                                            currency=data['currency'],
-                                                                            method=data['method'],
-                                                                            )
-                can_apply = discount_second.code.can_apply(data['method'])
-                is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'],
-                                                         data['lead_source'])
-                if is_valid and data['crm_id']:
-                    data['new_price'] = amount
-                    self.update_crm(data)
-
-            return {
-                'status_code': 'OK',
-                'can_apply': can_apply,
-                'is_valid': is_valid,
-                'new_price': amount,
-                'message': is_valid if is_valid else message,
-                **self.generate_payment_params(is_valid, amount, order_description, data)
-            }
-        except ValueError as e:
-            logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-            return {
-                'status_code': 'OK',
-                'is_valid': False,
-                'message': str(e)
-            }
+    def get_new_price(self, discount_second, data):
+        order_description, new_price = self.get_amount_second_discount(data["membership"],
+                                                                       discount_second=discount_second,
+                                                                       discount_code=data['discount_code'],
+                                                                       currency=data['currency'],
+                                                                       method=data['method'],
+                                                                       )
+        return new_price
 
 
 class DiscountAPIPaypal(DiscountMultiAPI):
@@ -653,6 +618,7 @@ class MomoUrl(BaseLeadView):
 class MomoUrlDiscount(DiscountMultiAPI):
     http_method_names = ['get']
     payment_method = 'momo'
+    gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
 
     def get(self, request):
         data = self.get_data(request.GET, request)
@@ -738,6 +704,7 @@ class PayooFormDiscount(DiscountMultiAPI):
     http_method_names = ['get']
     get_api = 'gen payoo params form'
     payment_method = 'payoo'
+    gen_payment_params = True   # this api always gen url even if voucher ('Non-existed code') does not exist
 
     def get(self, request):
         data = self.get_data(request.GET, request)
@@ -773,6 +740,7 @@ class PayooQRCode(DiscountMultiAPI):
     http_method_names = ['get']
     get_api = 'gen payoo params qr'
     payment_method = 'qr-code'
+    gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
 
     def get(self, request):
         data = self.get_data(request.GET, request)
