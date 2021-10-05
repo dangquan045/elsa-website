@@ -325,11 +325,12 @@ class Dinos(AccessTrade):
         return {
             "transaction_id": record_id,  # -- Mã đơn hàng
             # "order_time": transaction_time,
-            # "order_value": price,
+            "total_amount": price,
             "status": "pending",  # {pending / approved / reject},
             "click_id": click_id,
-            # "customer": name,
+            "email": c_email,
             "prd_code": package,
+
         }
 
     @classmethod
@@ -338,7 +339,7 @@ class Dinos(AccessTrade):
         if close == 'won':
             body = {
                 "transaction_id": transaction_id,  # -- Mã đơn hàng
-                # "order_value": price,
+                "total_amount": price,
                 "status": "approved",  # {pending / approved / reject},
                 "click_id": click_id,
                 # "reject_reason": reason,
@@ -347,11 +348,10 @@ class Dinos(AccessTrade):
         else:
             body = {
                 "transaction_id": transaction_id,  # -- Mã đơn hàng
-                # "order_value": price,
-                # "order_status": "rejected",
+                "total_amount": price,
                 "status": "reject",  # {pending / approved / reject},
                 "click_id": click_id,
-                # "reject_reason": reason or "cancelled by customer",
+                "reject_reason": reason or "cancelled by customer",
                 "prd_code": product_code,
             }
         return body

@@ -1,7 +1,7 @@
 $(document).ready(function () {
     //Select QR code
     $('#select-qr').on('click', function () {
-        if (payment.qr_method === '') {
+        if (payment.qr_method === '') {  // not chose qr method
             $('#paynow').prop('disabled', true);
             $('#btn_buy_now_mobile').prop('disabled', true);
         }
@@ -21,6 +21,11 @@ $(document).ready(function () {
         payment.method = parseInt(this.value);
         payment.getPrice();
         payment.initDiscount();
+        if (payment.method != 6) {  // not QR code
+            $('#paynow').prop('disabled', false);
+            $('#btn_buy_now_mobile').prop('disabled', false);
+        }
+        
     });
     payment.getPrice();
     $('#vat-checkbox').on('change', function () {
@@ -47,24 +52,12 @@ var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
 payment.discount = 0;
-payment.qr_method = ''
-if (payment.membership === 'one_year_credit') {
-    payment.price = payment.price || 865000;
-    payment.price += payment.discount;
-} else if (payment.membership === 'six_months_credit') {
-    payment.price = payment.price || 489000;
-} else if (payment.membership === 'three_months_credit') {
-    payment.price = payment.price || 289000;
-} else if (payment.membership === 'one_month_credit') {
-    payment.price = payment.price || 99000;
-} else if (payment.membership === 'two_years_credit') {
-    payment.price = payment.price || 1395000;
-} else {
-    payment.price = payment.price || 1965000;
-    payment.price += payment.discount;
-}
+payment.qr_method = '';
+payment.linkQR = "";
+payment.obj_need = {};
+
 // TODO: throw error and push notification to admin if not payment.price
-payment.pay_price = 1995000;
+payment.pay_price = payment.price;
 payment.orderInformation = {
     crm_id: RECORD_ID,
     record_id: RECORD_ID,
@@ -76,21 +69,20 @@ payment.orderInformation = {
     web_tracking_lead_source: WEB_TRACKING_LEAD_SOURCE,
     type: type,
     membership: MEMBERSHIP,
-    momo_url: ''
+    momo_url: '',
+    currency: 'vnd',
+    price: payment.price,
 }
 
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
     } else {
-        // if ($('input[name=os0]').val()) {
-        //     payment.orderInformation.membership = $('input[name=os0]').val();
-        // }
-        payment.orderInformation.price = payment.pay_price;
+        // add voucher to check discount
+        payment.orderInformation['voucher'] = $('#discount-input').val();
         $.ajax({
             type: "GET",
-            // url: '/get-momo-url-custom-price',
-            url: momo_url_api,
+            url: '/payment/get-momo-url-discount',
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
@@ -104,23 +96,21 @@ payment.payWithPayoo = function () {
     if ($('form#frmPayByPayoo input[name=OrdersForPayoo]').val()) {
         $('#frmPayByPayoo').submit();
     } else {
-        payment.getPayooForm(payment.orderInformation);
+        // add voucher to check discount
+        payment.orderInformation['voucher'] = $('#discount-input').val();
+        $.ajax({
+            type: "GET",
+            url: '/payment/get-payoo-form-discount',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(result.order_for_payoo);
+                $('form#frmPayByPayoo input[name=CheckSum]').val(result.payoo_checksum);
+                $('#frmPayByPayoo').submit();
+            }
+        });
     }
 
-}
-
-payment.getPayooForm = function (orderInformation) {
-    $.ajax({
-        type: "GET",
-        url: '/get-payoo-form',
-        data: orderInformation,
-        dataType: 'json',
-        success: function (result) {
-            $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(result.order_for_payoo);
-            $('form#frmPayByPayoo input[name=CheckSum]').val(result.payoo_checksum);
-            $('#frmPayByPayoo').submit();
-        }
-    });
 }
 
 payment.payWithPaypal = function () {
@@ -172,30 +162,10 @@ payment.initDiscount = function () {
 }
 
 payment.getPrice = function () {
-    if (payment.membership === 'one_year_credit') {
-        payment.price = payment.price || 895000;
-    } else if (payment.membership === 'six_months_credit') {
-        payment.price = payment.price || 489000;
-    } else if (payment.membership === 'three_months_credit') {
-        payment.price = payment.price || 289000;
-    } else if (payment.membership === 'one_month_credit') {
-        payment.price = payment.price || 99000;
-    } else if (payment.membership === 'two_years_credit') {
-        payment.price = payment.price || 1395000;
-    } else {
-        payment.price = payment.price || 1995000;
-    }
     var price = payment.price;
     var pay_price = payment.price;
     var discount = 0;
-    if (payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership') {
-        if (payment.method === 1 || payment.method === 2) {
 
-            // console.log(payment.membership)
-            pay_price = payment.price - payment.discount;
-            discount = payment.discount;
-        }
-    }
     payment.pay_price = pay_price
     pay_price = pay_price.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
     discount = discount.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
@@ -203,8 +173,8 @@ payment.getPrice = function () {
     $('#price').html(price);
     $('#total_pay').html(pay_price);
     $('#discount').html(discount);
-    if (payment.method === 3) {
-        price = parseFloat(DISCOUNT_FIRST.usd)
+    if (payment.method === 3) {  // paypal
+        price = parseFloat(DISCOUNT_FIRST.usd)  // does not support VND
         pay_price = price;
         discount = 0;
         pay_price = pay_price.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
@@ -323,63 +293,83 @@ payment.showBank = function (bank) {
 }
 
 payment.payWithQRCode = function () {
-    payment.orderInformation['voucher'] = $('#discount-input').val();
-    // payment.orderInformation['price'] = payment.price
-    $.ajax({
-        type: "GET",
-        url: '/payment/get-qr-code',
-        data: payment.orderInformation,
-        dataType: 'json',
-        success: function (result) {
-            if (result.is_error === false) {
-                var alert_text = 'Vui lòng đợi trong giây lát...';
-
-                var linkQR = ""
-                var obj_need = {}
-                try {
-                    for (var qr of result.response.MultiQRCodeLink) {
-                        if (qr.AppSupportModels[0].AppCode === payment.qr_method) {
-                            obj_need = qr
-                        }
-                    }
-                    var linkQR = !obj_need ? result.response.QRCodeLink : obj_need.QRCodeLink
-                } catch (e) {
-                    var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
-                        'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
-                        'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
-                        'Email: support@elsanow.io';
-                    swal({
-                        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
-                        text: alert_text,
-                        icon: "error"
-                    });
-                }
-                //TODO lay name APP
-                var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : obj_need.AppSupportModels[0].ApplicationName
-                swal({
-                    title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
-                    text: alert_text,
-                    icon: "success"
-                });
-
-                $('.swal-text').html(
-                    '<center><img style="width:250px;height:250px"src = "' + linkQR + '"></img></center><br> \n' +
-                    '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
-                    '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
-            } else {
-                var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
-                    'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
-                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
-                    'Email: support@elsanow.io';
-                swal({
-                    title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
-                    text: alert_text,
-                    icon: "error"
-                });
+    if (payment.linkQR) {
+        var alert_text = 'Vui lòng đợi trong giây lát...';
+        var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : payment.obj_need.AppSupportModels[0].ApplicationName
+        swal({
+            title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
+            text: alert_text,
+            icon: "success"
+        });
+        $('.swal-text').html(
+            '<center><img style="width:250px;height:250px"src = "' + payment.linkQR + '"></img></center><br> \n' +
+            '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
+            '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
+    } else {
+        payment.orderInformation['voucher'] = $('#discount-input').val();
+        $.ajax({
+            type: "GET",
+            url: '/payment/get-qr-code',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                payment.handleQRCode(result, true);
             }
-        }
-    });
+        });
+    }
 }
+
+payment.handleQRCode = function (result, show_qr=false) {
+    if (result.is_error === false) {
+        var alert_text = 'Vui lòng đợi trong giây lát...';
+
+        payment.linkQR = ""
+        payment.obj_need = {}
+        try {
+            for (var qr of result.response.MultiQRCodeLink) {
+                if (qr.AppSupportModels[0].AppCode === payment.qr_method) {
+                    payment.obj_need = qr
+                }
+            }
+            payment.linkQR = !payment.obj_need ? result.response.QRCodeLink : payment.obj_need.QRCodeLink
+        } catch (e) {
+            var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+                'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                'Email: support@elsanow.io';
+            swal({
+                title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+                text: alert_text,
+                icon: "error"
+            });
+        }
+        
+        if (show_qr) {
+            //TODO lay name APP
+            var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : payment.obj_need.AppSupportModels[0].ApplicationName
+            swal({
+                title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
+                text: alert_text,
+                icon: "success"
+            });
+            $('.swal-text').html(
+                '<center><img style="width:250px;height:250px"src = "' + payment.linkQR + '"></img></center><br> \n' +
+                '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
+                '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
+        }
+    } else {
+        var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+            'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+            'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+            'Email: support@elsanow.io';
+        swal({
+            title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+            text: alert_text,
+            icon: "error"
+        });
+    }
+}
+
 
 payment.payWithFundiin = function () {
     // var data = payment.orderInformation;
