@@ -169,10 +169,11 @@ class AccessTradeAPI:
                 res = s.request(method, cls.url, json=body, headers=cls.headers)
             else:
                 res = s.get(cls.url, params=body, headers=cls.headers)
-            logger.info(f'{cls.class_name} api {body} {res.text} {res.status_code}')
+            logger.info(f'{cls.class_name} api method {method} url {res.url} body {body} {res.status_code} {res.text} ')
             if res.status_code != 200:
                 email.send_mail_async(settings.ADMIN_MAILS, cls.class_name,
-                                      f'{cls.class_name} api {body} {res.text} {res.status_code}')
+                                      f'{cls.class_name} api method {method} url {res.url}'
+                                      f' body {body} {res.status_code} {res.text}')
                 raise AffiliateException(f'status_code: {res.status_code}')
             return res
 

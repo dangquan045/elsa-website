@@ -158,7 +158,7 @@ payment.payWithPaypal = function () {
 
 payment.initDiscount = function () {
     $("#apply-discount-message").hide();
-    $("#discount-input").val("");
+    // $("#discount-input").val("");  // avoid user change method but forget to input discount code again
 }
 
 payment.getPrice = function () {
