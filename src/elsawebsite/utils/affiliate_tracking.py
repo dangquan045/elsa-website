@@ -125,7 +125,11 @@ class AccessTradeAPI:
 
     @classmethod
     def _prepare_close_body(cls, transaction_id, product_code='', close='won',
-                                   click_id='', reason='', price=0):
+                            click_id='', reason='', price=0,
+                            name='',
+                            phone='',
+                            c_email=''
+                            ):
         if close == 'won':
             body = {
                 "transaction_id": transaction_id,
@@ -183,6 +187,10 @@ class AccessTradeAPI:
 
 
 class AccessTrade(AccessTradeAPI):
+    create_new_order = True
+    close_won = True
+    close_lost = True
+
     @classmethod
     def order(cls, web_tracking_lead_source, record_id, payment_info, method='COD', close='won', cookie=None):
         package = payment_info.get('membership')
@@ -198,18 +206,26 @@ class AccessTrade(AccessTradeAPI):
             click_id = cls.get_clickid(record_id, cookie=cookie)
             # _ = TrackingLeadSource.get_tracking(record_id)
             # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
-            res = cls.create_order_api(transaction_id, package, click_id, price, discount,
-                                 name=payment_info.get('name'), phone=phone, c_email=payment_info.get('email'))
-            if not close:
-                return res
-            return cls.close_order_api(transaction_id, product_code=package, close=close,
-                                       click_id=click_id, reason='', price=price)
+            if cls.create_new_order:
+                res = cls.create_order_api(transaction_id, package, click_id, price, discount,
+                                     name=payment_info.get('name'), phone=phone, c_email=payment_info.get('email'))
+                if not close:
+                    return res
+            if (close == 'won' and cls.close_won) or (close == 'lost' and cls.close_lost):
+                return cls.close_order_api(transaction_id, product_code=package, close=close,
+                                           click_id=click_id, reason='', price=price,
+                                           name=payment_info.get('name'),
+                                           phone=phone,
+                                           c_email=payment_info.get('email'))
+
         except:
             logger.exception('accesstrade_order')
             raise
 
     @classmethod
     def new_order(cls,web_tracking_lead_source, record_id, cookie={}, method='COD'):
+        if not cls.create_new_order:
+            return
         lead_info = zoho.get_lead_by_lead_id(record_id)
         if lead_info:
             try:
@@ -246,6 +262,8 @@ class AccessTrade(AccessTradeAPI):
 
     @classmethod
     def close_lost_order(cls, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
+        if not cls.close_lost:
+            return
         transaction_id = lead_id
         click_id = cls.get_clickid(lead_id, cookie=cookie)
         # _ = TrackingLeadSource.get_tracking(lead_id)
@@ -271,6 +289,10 @@ class Adpia(AccessTrade):
     query_key = 'clickid'  # query param appear on landing page url, eg. ?clickid=
     cookie_key = 'APINFO'  # cookie key that affiliate script use to save clickid
 
+    create_new_order = True
+    close_won = True
+    close_lost = True
+
     @classmethod
     def _prepare_new_body(cls, transaction_id, package, click_id, price, discount, name='', phone='', c_email='',
                           transaction_time=''):
@@ -287,7 +309,11 @@ class Adpia(AccessTrade):
 
     @classmethod
     def _prepare_close_body(cls, transaction_id, product_code='', close='lost',
-                            click_id='', reason='', price=0):
+                            click_id='', reason='', price=0,
+                            name='',
+                            phone='',
+                            c_email=''
+                            ):
         if close == 'won':
             body = {
                 "order_code": transaction_id,  # -- Mã đơn hàng
@@ -318,6 +344,10 @@ class Dinos(AccessTrade):
     query_key = 'click_id'  # query param appear on landing page url, eg. ?click_id=
     cookie_key = 'PARTNER_CLICKID'  # cookie key that affiliate script use to save click_id
 
+    create_new_order = False
+    close_won = True
+    close_lost = False
+
     @classmethod
     def _prepare_new_body(cls, record_id, package, click_id, price, discount, name='', phone='', c_email='',
                           transaction_time=''):
@@ -336,7 +366,11 @@ class Dinos(AccessTrade):
 
     @classmethod
     def _prepare_close_body(cls, transaction_id, product_code='', close='lost',
-                            click_id='', reason='', price=0):
+                            click_id='', reason='', price=0,
+                            name='',
+                            phone='',
+                            c_email=''
+                            ):
         if close == 'won':
             body = {
                 "transaction_id": transaction_id,  # -- Mã đơn hàng
@@ -345,6 +379,7 @@ class Dinos(AccessTrade):
                 "click_id": click_id,
                 # "reject_reason": reason,
                 "prd_code": product_code,
+                "email": c_email,
             }
         else:
             body = {
@@ -391,7 +426,7 @@ class Affiliate:
     @staticmethod
     def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
         return _order_cod_close_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
-                              price=price, reason=reason, cookie=cookie)
+                                     price=price, reason=reason, cookie=cookie,)
 
     @staticmethod
     def postback(lead_source, web_tracking_lead_source, lead_id, payment_info, method='COD', close='won', cookie=None):
