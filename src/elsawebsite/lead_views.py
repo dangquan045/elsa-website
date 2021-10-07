@@ -298,10 +298,14 @@ class DiscountAPI(BaseLeadView):
                 }
         except ValueError as e:
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
+            if data['crm_id']:
+                data['new_price'] = data['price']
+                self.update_crm(data)
             return {
                 'status_code': 'OK',
                 'is_valid': False,
-                'message': str(e)
+                'message': str(e),
+                **self.generate_payment_params(False, data['price'], order_description, data)
             }
 
     def get_data(self, data_dict, request):
