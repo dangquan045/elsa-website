@@ -185,16 +185,13 @@ def compare_monthly_prices(value1, value2):
     except Exception:
         return ''
 
-@register.filter
-def add_base_price(str, price):
+@register.simple_tag
+def string_replace(s, *args):
     try:
-        return str.replace('base_price',price)
-    except Exception:
-        return ''
-
-@register.filter
-def add_discount_price(str, price):
-    try:
-        return str.replace('discount_price',price)
+        x=s
+        for idx, val in enumerate(args):
+            if idx%2:
+                x=x.replace(args[idx-1], val)
+        return x
     except Exception:
         return ''

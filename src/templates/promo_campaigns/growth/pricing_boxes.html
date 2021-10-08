@@ -88,7 +88,7 @@
                   </div>
                   <div class="col-lg-12 ">
                     {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
-                      <p class="plan-info">{{ texts.terms|add_base_price:base_price |add_discount_price:discount_price|safe }}</p>
+                      <p class="plan-info">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
                     {% endwith %}
                   </div>
                 </div>
