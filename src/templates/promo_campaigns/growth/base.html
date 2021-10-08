@@ -26,8 +26,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184960" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184960"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184974" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184974"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
@@ -63,23 +63,45 @@
         .td {
             width: 655px;
         }
-      @media (min-width: 575px) {
-          #body-section picture {
-            height: 570px;
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (min-width: 575px) {
+            #body-section {
+              height: 420px;
+            }
           }
-        }
+      {% else %}
+        @media (min-width: 575px) {
+            #body-section {
+              height: 570px;
+            }
+          }
+      {% endif %}
       {% if package_count == 1 %}
         @media (max-width: 575px) {
-          #body-section picture {
+          #body-section {
             height: 570px;
           }
         }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (max-width: 575px) {
+            #body-section {
+              height: 420px;
+            }
+          }
+        {% endif %}
       {% else %}
         @media (max-width: 575px) {
-          #body-section picture {
+          #body-section {
             height: 850px;
           }
         }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (max-width: 575px) {
+            #body-section {
+              height: 740px;
+            }
+          }
+        {% endif %}
       {% endif %}
       {% if lang == 'ja' %}
       .slider-img {
@@ -97,21 +119,12 @@
 <body class="">
 <body>
     <div class="header-bg">
-      <picture>
-        <source srcset="{{info.section_background_mobile}}" style="aspect-ratio: auto 375 / 360;" width="100vw" alt="yes" media="(max-width: 768px)">
-        <source srcset="{{info.section_background_desktop}}" style="aspect-ratio: auto 1440 / 340;" width="100vw" alt="yes" media="(min-width: 769px)">
-        <img src="" alt="" style="object-fit: cover;" width="100vw">
-      </picture>
       <h1 style="color:{{info.title_text_color}}" >
         {{ content.banner_title|safe }}
       </h1>
     </div>
     <section id="body-section" class="text-center">
-      <picture class="{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} m-150{% endif %}">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg"  style="aspect-ratio: auto 375 / 824;" width="100vw" alt="yes" media="(max-width: 768px)">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg"  style="aspect-ratio: auto 1440 / 571;" width="100vw" alt="yes" media="(min-width: 769px)">
-        <img src="" alt=""  width="100vw">
-      </picture>
+      <div class="body-section">
       {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
         <h2 id="countdown-text">
           {{ content.countdown_title|safe }}
@@ -132,10 +145,10 @@
         </div>
       {% endif %}
       {% block PricingBoxes %}{% endblock %}
+      </div>
   </section>
 
     <section id="body-section-1" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg" class="lazy table-img"/>
       <h1>{% trans "Why ELSA Pro?" %}</h1>
       <div class="row m-0">
         <table>
@@ -173,7 +186,6 @@
       </div>
     </section>
     <section id="body-section-2" class="text-center">
-      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg" class="lazy slider-img"/>
       <h1>{% trans "ELSA Pro Benefits" %}</h1>
       <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
       <div class="row text-left desktop-flex slider-box">
@@ -374,11 +386,7 @@
       </div>
     </section>
     <section id="body-section-3" class="text-center">
-      <picture class="m-150">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg"  width="375" height="824" alt="yes"  media="(max-width: 768px)">
-        <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg"   width="1440" height="571" alt="yes" media="(min-width: 769px)">
-        <img src="" alt="">
-      </picture>
+      <div class="body-section-3">
       <h2>{% trans "Anybody can speak English confidently" %}</h2>
       <div class="container-fluid">
         <div class="row">
@@ -423,6 +431,7 @@
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
     <section id="body-section-4" class="text-center">
@@ -599,6 +608,33 @@
                 navigationText: ["", ""],
                 pagination: true,
                 autoPlay: true
+        });
+
+        $("#benefits-slider").owlCarousel({
+                items: 1,
+                autoPlay: true,
+                autoWidth:true,
+                loop:true,
+                animateOut: 'fadeOut'
+        });
+
+        $("#benefits-mobile-slider").owlCarousel({
+                items: 1,
+                autoPlay: true,
+                loop:true
+        });
+
+        $('.item-slide-width').click(function(){
+            $('.item-slide-width').removeClass('back-ground-active')
+            $('.item-slide-width').find('.title-item').removeClass("title-active");
+            $('.item-slide-width').find('.icon-active').hide();
+            $('.item-slide-width').find('.icon-inactive').show();
+            $(this).addClass('back-ground-active')
+            $(this).find('.title-item').addClass('title-active');
+            $(this).find('.icon-active').show();
+            $(this).find('.icon-inactive').hide();
+            $('.owl-carousel').trigger('next.owl.carousel');
+            $('.owl-carousel').trigger('to.owl.carousel', 2)
         });
       });
   });

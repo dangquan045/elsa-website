@@ -87,7 +87,9 @@
                     <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
                   </div>
                   <div class="col-lg-12 ">
-                    <p class="plan-info">{{ texts.terms|safe }}</p>
+                    {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
+                      <p class="plan-info">{{ texts.terms|add_base_price:base_price |add_discount_price:discount_price|safe }}</p>
+                    {% endwith %}
                   </div>
                 </div>
               </div>

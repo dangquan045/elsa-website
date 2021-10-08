@@ -184,3 +184,17 @@ def compare_monthly_prices(value1, value2):
         return int(round(((value2 - value1) / value2) * 100, 0))
     except Exception:
         return ''
+
+@register.filter
+def add_base_price(str, price):
+    try:
+        return str.replace('base_price',price)
+    except Exception:
+        return ''
+
+@register.filter
+def add_discount_price(str, price):
+    try:
+        return str.replace('discount_price',price)
+    except Exception:
+        return ''
