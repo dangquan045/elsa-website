@@ -307,8 +307,8 @@ class LandingPageStudent(LandingPageDiscount):
     url = '/student'
     extra_param = {
         "show_lang": False,
-        "show_discount": "STUDENT",
-        "show_discount_percent": "15",
+        # "show_discount": "STUDENT",
+        # "show_discount_percent": "15",
     }
 
 

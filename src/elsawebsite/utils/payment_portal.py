@@ -263,7 +263,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
     order_description = urllib.parse.quote(order_description)
     shop_back_url = urllib.parse.quote(f'{settings.DOMAIN}/new-payment/thank-you/payoo')
     notify_url = urllib.parse.quote(f'{settings.DOMAIN}/notify_payoo')
-    today = timezone.now()
+    today = timezone.now() + datetime.timedelta(hours=7)
     next_day = today + datetime.timedelta(days=2)
     order_ship_date = today.strftime('%d/%m/%Y')
     validity_time = next_day.strftime('%Y%m%d%H%M%S')
