@@ -184,3 +184,14 @@ def compare_monthly_prices(value1, value2):
         return int(round(((value2 - value1) / value2) * 100, 0))
     except Exception:
         return ''
+
+@register.simple_tag
+def string_replace(s, *args):
+    try:
+        x=s
+        for idx, val in enumerate(args):
+            if idx%2:
+                x=x.replace(args[idx-1], val)
+        return x
+    except Exception:
+        return ''
