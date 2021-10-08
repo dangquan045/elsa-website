@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from django import template
 from django.template.defaultfilters import stringfilter
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 logger = logging.getLogger(__name__)
@@ -192,6 +193,6 @@ def string_replace(s, *args):
         for idx, val in enumerate(args):
             if idx%2:
                 x=x.replace(args[idx-1], val)
-        return x
+        return mark_safe(x)
     except Exception:
         return ''
