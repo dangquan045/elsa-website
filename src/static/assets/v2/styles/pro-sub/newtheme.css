@@ -1169,6 +1169,7 @@ tr:first-child {
         width: 100%;
         max-width: 343px;
         min-width: 320px;
+        margin-left: 0;
     }
     .header-bg img {
         height: 654px;
