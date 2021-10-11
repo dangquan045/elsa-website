@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from django import template
 from django.template.defaultfilters import stringfilter
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 logger = logging.getLogger(__name__)
@@ -182,5 +183,16 @@ def divisionByMonth(value, arg):
 def compare_monthly_prices(value1, value2):
     try:
         return int(round(((value2 - value1) / value2) * 100, 0))
+    except Exception:
+        return ''
+
+@register.simple_tag
+def string_replace(s, *args):
+    try:
+        x=s
+        for idx, val in enumerate(args):
+            if idx%2:
+                x=x.replace(args[idx-1], val)
+        return mark_safe(x)
     except Exception:
         return ''

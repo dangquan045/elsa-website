@@ -64,7 +64,7 @@ urlpatterns = [
 	url(r"^campaign/invite-friend-tmp$", campaign_views.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
 	url(r"^signup", account.SignUp.as_view(), name="signup"),
 	url(r"^login", account.LoginView.as_view(), name="login"),
-	url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
+	# url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
 	url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
 ]
 

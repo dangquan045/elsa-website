@@ -36,6 +36,10 @@ def get_cache_string(key):
     return mem_cache.get(key)
 
 
+def del_cache_key(key):
+    del mem_cache[key]
+
+
 def is_captcha():
     return mem_cache.get("is_captcha") == 'on'
 

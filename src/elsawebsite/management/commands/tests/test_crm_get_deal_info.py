@@ -1,6 +1,18 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.conf import settings
 from elsawebsite.utils import zoho
+import unittest
+
+
+# Write your test case here
+class Test(unittest.TestCase):
+    def test_get_membership(self):
+        deal_id = '3360854000152475270'
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+        # membership = zoho.package_sold_to_membership(package_sold, allow_multiple_package=False)
+        membership = zoho.get_membership(deal_info)
+        print(membership)
+        self.assertEqual(membership, 'lifetime_membsership')
 
 
 class Command(BaseCommand):
@@ -58,7 +70,11 @@ class Command(BaseCommand):
         # print(zoho.get_client_info('3360854000084868557'))
         # print(zoho.convert_lead_to_deal('3360854000091920665',payment_method='test', amount=0, deal_name='HUng test',
         #                                 voucher_list=['']))
-        data = zoho.get_amount_from_deal('3360854000144414443')
-        print(data)
-        code, amount, name, email, phone, membership, crm_id, stage, discount_code = data
-        print(self.break_memberships(membership))
+        # data = zoho.get_amount_from_deal('3360854000144414443')
+        # print(data)
+        # code, amount, name, email, phone, membership, crm_id, stage, discount_code = data
+        # print(self.break_memberships(membership))
+
+        tests = unittest.TestSuite(map(Test, unittest.getTestCaseNames(Test, prefix='test')))
+        unittest.TextTestRunner(verbosity=2).run(tests)
+        pass

@@ -15,6 +15,7 @@ from django.template import Template, RequestContext
 from django.template.loader import get_template
 from django.views import View
 
+from api.cache_model import HtmlCacheKeys
 from api.config import prices
 from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (
@@ -124,7 +125,7 @@ class ZohoCODStageChange(SmsService):
             return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
 
     @pf.run_async_in_thread
-    def postback(self, deal_id):
+    def postback_lost(self, deal_id):
         deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         if deal_info:
             name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
@@ -132,17 +133,8 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            if web_tracking_lead_source == 'INFACCESSTRADE' or lead_source == 'Affiliate_ACCESSTRADE':
-                try:
-                    Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
-                except:
-                    logger.exception('Affiliate.accesstrade_order_cod_close_lost')
-            if lead_source == 'Affiliate_ADPIA':
-                try:
-                    Affiliate.adpia_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership,
-                                                     price=amount, reason="")
-                except:
-                    logger.exception('Affiliate.adpia_order_cod_close_lost')
+            Affiliate.postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
+                                                               price=amount, reason="")
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
@@ -165,7 +157,7 @@ class ZohoCODStageChange(SmsService):
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the proccess of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
-                self.postback(deal_id)
+                self.postback_lost(deal_id)
             elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
                 self.update_sms(deal_id, 1)
 
@@ -362,7 +354,7 @@ class WebhookZoho(FPTGetCode):
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
-            self.postback(deal_id)
+            self.postback_lost(deal_id)
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
         # TODO: bundle of packages ???
@@ -911,6 +903,7 @@ class PartnerRegistry(View):
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
         country = json_data.get('country', '')
+        city = json_data.get('city', '')
         job_title = json_data.get("job_title") or 'optional'
         detail_inquiry = json_data.get("detail_inquiry") or 'hello'
         portal_type = json_data.get('type', 'Partnerships')
@@ -955,6 +948,7 @@ class PartnerRegistry(View):
         }
 
         cross_object = {
+            "city": city,
             "country": country,
             "promotion_package": promotion_package,
             "lead_source": lead_source,
@@ -1048,11 +1042,23 @@ class TurnCaptchaOnOff(View):
 
 class ClearCache(View):
     def get(self, request):
+        exception = None
         try:
             path = request.GET.get('path')
-            # TODO: database keys
-            # s3.clear_cache(path)
+            # 1 path have many cache keys
+            keys = HtmlCacheKeys.get_keys(path)
+            for key in keys:
+                try:
+                    s3.del_cache_key(key)
+                except Exception as ee:
+                    logger.exception('del cache keys')
+                    exception = ee
+            if exception:
+                return HttpResponse(json.dumps({
+                    'status': f"{str(exception)}",
+                }), content_type='application/json', status=500)
         except Exception as e:
+            logger.exception('del cache keys')
             return HttpResponse(json.dumps({
                 'status': f"{str(e)}",
             }), content_type='application/json', status=500)

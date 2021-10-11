@@ -40,6 +40,19 @@ COUNTRY_LANGUAGE_MAP = {
 
 }
 
+AVAILABLE_LANGUAGE_MAP = {
+    'vi': 'vi',
+    'ja': 'ja',
+    'hi': 'hi',
+    'th': 'th',
+    'en': 'en',
+    'es': 'es',
+    'id': 'id',
+    'pt': 'pt',
+    'pt-br': 'br',
+    'br': 'br',
+    'en-us': 'en'
+}
 
 def markdown_template(name):
     path = os.path.join(settings.TEMPLATE_PATH, name)
@@ -166,6 +179,11 @@ def set_language_on_ip(request):
     translation.activate(user_language)
     request.session[translation.LANGUAGE_SESSION_KEY] = user_language
     return user_language
+
+
+def get_browser_lang(request):
+    _lang = request.LANGUAGE_CODE
+    return AVAILABLE_LANGUAGE_MAP.get(_lang, 'en')
 
 
 def sitemap(request):

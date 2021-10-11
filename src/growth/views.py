@@ -11,7 +11,7 @@ from django.http import HttpResponseNotFound, HttpResponse
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
 from elsawebsite.utils.template_cache import elsa_cache
-from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip
+from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip, get_browser_lang
 from .models import PageConfig
 from elsawebsite.utils import ELSA_INFO
 import logging
@@ -67,7 +67,8 @@ class GrowthLandingPage(BaseLandingView):
                 if user_language:
                     set_lang(request, lang=user_language)
                 else:
-                    user_language = set_language_on_ip(request)
+                    # user_language = set_language_on_ip(request)
+                    user_language = get_browser_lang(request)
             except:
                 logging.exception("set lang")
             # print(f'[country] {country} [user_language] {user_language}')

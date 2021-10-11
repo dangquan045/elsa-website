@@ -1,0 +1,47 @@
+
+<script type="text/javascript">
+    var _fnc = {
+    setCookie: (cname, cvalue, rd) => {
+        var d = new Date();
+        d.setTime(d.getTime() + (60 * 60 * 1000 * 24 * rd));
+        var expires = "expires=" + d.toUTCString();
+        document.cookie = cname + "=" + cvalue + "; " + expires + "; path=/";
+        return true;
+    },
+    deleteCookie(name, domain = '') {
+        if (domain) {
+            domain = ' Domain=' + domain + ';';
+        }
+        document.cookie = name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;' + domain;
+    },
+    getURLParameters: function (name) {
+        var url = (window.location != window.parent.location) ? document.referrer : document.location.href;
+        name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
+        var regexS = "[\\?&]" + name + "=([^&#]*)";
+        var regex = new RegExp(regexS);
+        var results = regex.exec(url);
+        return results == null ? null : results[1];
+    },
+    getCookie: (cname) =>{
+        var name = cname + "=";
+        var ca = document.cookie.split(';');
+        for (var i = 0; i < ca.length; i++)
+        {
+            var c = ca[i];
+            while (c.charAt(0) == ' ')
+                c = c.substring(1);
+            if (c.indexOf(name) == 0)
+                return c.substring(name.length, c.length);
+        }
+        return "";
+    }
+}
+
+var click_id = _fnc.getURLParameters('click_id');
+if (typeof click_id !== undefined && click_id){
+    rd = 30;
+    _fnc.setCookie("PARTNER_CLICKID", click_id, rd);
+    _fnc.setCookie("partner_clickid", click_id, rd);
+}
+
+</script>

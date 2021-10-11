@@ -118,9 +118,7 @@ class BaseLandingView(BaseView):
     def get_prices(self, request):
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         discount_code = self.get_discount_code(request)
-        print(f'get_prices {discount_code}')
         discount_first = DiscountFirst(discount_code, currency)
-        print(discount_first.plan)
         return _inject_payment_prices(discount_code, discount_first.plan)
 
     def get_lead_source(self, request):
@@ -309,8 +307,8 @@ class LandingPageStudent(LandingPageDiscount):
     url = '/student'
     extra_param = {
         "show_lang": False,
-        "show_discount": "STUDENT",
-        "show_discount_percent": "15",
+        # "show_discount": "STUDENT",
+        # "show_discount_percent": "15",
     }
 
 

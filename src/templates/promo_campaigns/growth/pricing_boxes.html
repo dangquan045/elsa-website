@@ -40,15 +40,15 @@
                         {% endwith %}
                     {% else %} 
                       {% if info.display_type == "intro" %}
-                        <p class="plan-offer">{{ intro_percent }}% OFF</p>
+                        <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
                       {% else %} 
-                        <p class="plan-offer">{{ discount_percent }}% OFF</p>
+                        <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
                       {% endif %} 
                     {% endif %} 
                     </div>
                     {% if texts.box_title != "" %}
                       <div class="col-lg-12">
-                        <p class="plan-best">{{ content.pricing_boxes.one_year_credit.box_title }}</p>
+                        <p class="plan-best">{{ texts.box_title }}</p>
                       </div>
                     {% endif %}
                   {% endif %} 
@@ -87,7 +87,9 @@
                     <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
                   </div>
                   <div class="col-lg-12 ">
-                    <p class="plan-info">{{ texts.terms|safe }}</p>
+                    {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
+                      <p class="plan-info">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
+                    {% endwith %}
                   </div>
                 </div>
               </div>

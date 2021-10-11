@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LIST</title>
+</head>
+<body>
+      
+      {% if Marker %}
+      <a href="/internal/media-files/?Marker={{Marker}}&order={{order|add:'1'}}">Next page -></a>
+      {% endif %}
+      <br>
+      <span id="pages">
+
+      </span>
+      <br>
+      List of files:
+      <ul id="list-file">
+        {% for file in list_files %}
+            <li>{{file}} - <a href="{{media_link}}{{file}}">link</a><li>
+        {% endfor %}
+      </ul>
+      <script>
+        var urlSite = window.location.href
+        var newTempUrlSite = new URL(urlSite)  
+        var marker = newTempUrlSite.searchParams.get('Marker') || '';
+        var order = newTempUrlSite.searchParams.get('Marker') || 1;
+        var maxPage = parseInt(localStorage.getItem(`media-files-max-pages`) || 0);
+        localStorage.setItem(`media-files-${order}`, marker);
+        if (order > maxPage) {
+          maxPage = order;
+          localStorage.setItem(`media-files-max-pages`, maxPage);
+        }
+
+        var pages = [...Array(maxPage).keys()];
+        var listPages = document.getElementById('pages')
+        for (let i = 0; i < pages.length; i++) {
+          var n = document.createElement('a')
+          n.setAttribute('href', `/internal/media-files/?Marker=${localStorage.getItem(`media-files-${i+1}`)}&order=${i+1}`)
+          n.innerText = ` ${i+1} |`;
+          if(i+1 == order) {
+            n.setAttribute('style', 'font-size: 20px;font-weight:600;color: black;')
+          }
+          listPages.appendChild(n);
+        }
+      </script>
+</body>
+</html>
