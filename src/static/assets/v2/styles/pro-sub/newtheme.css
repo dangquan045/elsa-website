@@ -703,8 +703,9 @@ tr:first-child {
     justify-content: center;
     display: inline-block;
     text-align: left!important;
-    width:540px;
-    margin-top:-3rem;
+    width: 514px;
+    margin-top: -3rem;
+    margin-left: 80px;
 }
 .header-title {
     font-size: 3rem;
@@ -1091,9 +1092,6 @@ tr:first-child {
     .slider-block {
         padding-left: 3rem;
     }
-    .table-inner-box-middle {
-        padding: 1rem 1rem;
-    }
     .margin-left-side {
         margin-left: 4%;
     }
@@ -1234,9 +1232,6 @@ tr:first-child {
         width: 100%;
         max-width: 750px;
         min-width: 320px;
-    }
-    .table-inner-box-middle {
-        padding: 1rem 0rem;
     }
     .table-img {
         height: 803px;
@@ -1502,9 +1497,6 @@ tr:first-child {
     }
     .join-box {
         margin: 0 4rem 1rem;
-    }
-    .table-inner-box-bottom {
-        padding: 1.25rem 1.25em;
     }
     #countdown {
        padding-top: 5.5rem;
