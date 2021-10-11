@@ -54,10 +54,16 @@ a {
     z-index: 2;
 }
 .desktop {
-    display: block;
+    display: block !important;
 }
 .mobile {
-    display: none;
+    display: none !important;
+}
+.desktop-inline {
+    display: inline-block !important;
+}
+.mobile-inline {
+    display: none !important;
 }
 #body-section img, #body-section-3 img, #body-section picture, #body-section-3 picture {
     width: 100%;
@@ -94,9 +100,14 @@ a {
     height: 622px;
 }
 .elsa-pro-sec {
-    width: 100%;
-    margin: 5rem 10rem;
+    width: 1110px;
+    height: 442px;
+    margin: 5rem 0rem 0;
     justify-content: space-evenly;
+    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-bg.png');
+    background-repeat: no-repeat;
+    background-position: unset;
+    background-size: 100%;
 }
 .elsa-pro-box {
     padding: 2.5rem 0rem 0rem 0rem;
@@ -143,22 +154,22 @@ a {
 .plans-list {
     position: absolute;
     width: 100%;
-    padding: 12.75rem 12rem 0rem;
+    padding: 12rem 12rem 0rem;
 }
 .plan-box {
     background: #FFFFFF;
     border-radius: 24px;
     border: 3px solid #ECECF2;
     color: #121131;
-    padding: 32px 32px 32px 32px;
+    padding: 1.5rem;
     min-height: 290px;
     width: 264px;
 }
-.plans-list .active {
-    border: 6px solid #33B6FF;
+.plans-list .active-box {
+    border: 4px solid #478DFF;
 }
 .plan-box:hover {
-    border: 6px solid #33B6FF;
+    border: 4px solid #478DFF;
 }
 
 .plan-best {
@@ -171,9 +182,10 @@ a {
     margin-bottom: 0.75rem;
 }
 .plan-duration {
-    font-size: 1.25rem;
+    font-size: 1.75rem;
     line-height: 1.75rem;
     font-weight: 700;
+    padding-top: 0.75rem;
 }
 .plan-price {
     font-size: 2rem;
@@ -199,15 +211,15 @@ a {
     margin-top: 0.75rem;
 }
 .plan-button-blue {
-    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
-    border-radius: 20px;
+    border: 2px solid #478DFF;
+    border-radius: 24px;
     padding: 0.5rem 1.5rem;
     font-weight: 700;
-    font-size: 0.9rem;
-    line-height: 1.5rem;
+    font-size: 1.1rem;
+    color: #478DFF;
+    line-height: 1.875rem;
     display: inline-block;
     margin-top: 1rem;
-    color: white !important;
 }
 .plan-button-blue:hover {
     background: linear-gradient(356deg, #29F4FF -46.11%, #5257FF 151.97%);
@@ -228,21 +240,21 @@ a {
     text-transform: uppercase;
 }
 .plan-offer {
-    background: #33B6FF;
     border-radius: 10px;
     color: white;
     font-weight: 800;
-    padding: 0.4rem 1rem;
+    padding: 0.75rem 1.75rem;
     display: inline-block;
     float: right;
-    font-size: 0.65rem;
-    line-height: 0.85rem;
+    font-size: 1.125rem;
+    line-height: 1rem;
     margin-top: -3rem;
+    background: linear-gradient(180deg, #FFF35C -54.1%, #EF7B32 100%);
 }
 .plan-info {
-    font-size: 0.9rem;
+    font-size: 1.2rem;
     line-height: 1.25rem;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
 }
 .plan-elsa-img {
     width: 168px !important;
@@ -293,7 +305,8 @@ a {
     object-fit: cover;
 }
 table {
-    width: 100%;
+    width: 979px;
+    height: 424px;
     border: 1px solid #E6E6E6;
     border-radius: 1rem;
     display: inline-block;
@@ -302,7 +315,7 @@ table {
     background-color: white;
 }
 td, th {
-    padding: 1rem 2.75rem 1rem 2.75rem;
+    padding: 1rem 2.25rem 1rem 2.25rem;
     font-size: 1.25rem;
     line-height: 2rem;
 }
@@ -326,14 +339,14 @@ td {
     background-size: 100%;
 }
 #body-section-2 {
-    height: 1420px;
+    height: 1160px;
     background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-img.svg');
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100%;
 }
 #body-section {
-    height: 578px;
+    height: 583px;
     background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/plans-bg.png');
     background-repeat: no-repeat;
     background-position: center;
@@ -343,10 +356,10 @@ td {
     font-size: 2.5rem;
     line-height: 3rem;
     font-weight: 600;
-    padding-top: 6.25rem;
+    padding-top: 3rem;
 }
 #body-section-3 {
-    height: 780px;
+    height: 770px;
     background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/testimonial-bg.png');
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -405,14 +418,14 @@ td {
     font-weight: 600;
     font-size: 2.5rem;
     line-height: 3rem;
-    padding-top: 6.25rem;
+    padding-top: 3.75rem;
     position: absolute;
 }
 #body-section-2 h2 {
     font-weight: 400;
     font-size: 1.25rem;
     line-height: 2rem;
-    padding-top: 10rem;
+    padding-top: 7.5rem;
     opacity: 0.8;
     position: absolute;
 }
@@ -432,7 +445,7 @@ td {
 }
 .slider-box {
     position: absolute;
-    padding-top: 15.75rem;
+    padding-top: 11.5rem;
 }
 .back-ground-active {
     background: rgba(71, 141, 255, 0.1);
@@ -442,12 +455,12 @@ td {
     color: #478DFF;
 }
 .item-slide-width {
-    max-width: 585px;
+    max-width: 606px;
     cursor: pointer;
     padding: 1.5rem 2rem;
 }
 .title-item {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     line-height: 1.75rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
@@ -465,13 +478,13 @@ td {
 }
 #slider.carousel {
     width: 440px;
-    margin-top: 6rem;
+    margin-top: 3rem;
 }
 #slider .carousel-item {
     width: 391px;
 }
 .carousel-item .w-image {
-    width: 440px;
+    width: 390px;
 }
 .table-inner-box-top {
     border: 2px solid #27AE60;
@@ -496,12 +509,12 @@ td {
     padding: 1rem 2rem
 }
 .elsa-pro {
-    width: 100%;
+    width: 128px;
     padding-top: 1rem;
     padding-bottom: 0.2rem;
 }
 tr:nth-child(odd) {
-            background-color: #FAFAFA;
+            background-color:#EDF4FF;
 }
 tr:first-child {
             background-color: white;
@@ -527,6 +540,9 @@ tr:first-child {
 #carouselBulletImage {
     position: absolute;
     padding-top:9rem;
+    width: 100%;
+    min-width: 320px;
+    max-width: 343px;
 }
 .footer-bg {
     background-color: #0C0A28;
@@ -578,6 +594,7 @@ tr:first-child {
     margin: 20px 15px 20px;
     border-radius: 1.5rem;
     padding-top: 1px;
+    border: 2px solid #F3F3F3;
 }
 .post-img {
     width: 100%;
@@ -589,7 +606,6 @@ tr:first-child {
     padding: 2rem 2.25rem;
     border-radius: 1.5rem;
     min-height: 415px;
-    border: 2px solid #F3F3F3;
 }
 .post-name {
     font-size: 1.15rem;
@@ -602,7 +618,7 @@ tr:first-child {
     font-size: 1.25rem;
     line-height:2rem;
     text-align: left;
-    min-height: 290px;
+    min-height: 360px;
 }
 .owl-controls .owl-buttons{
     text-align:center;
@@ -668,7 +684,7 @@ tr:first-child {
 }
 .header-boxes {
     position: absolute;
-    width: 100%;
+    width: 97%;
     padding-top: 9rem;
 }
 .header-box {
@@ -694,12 +710,12 @@ tr:first-child {
     margin-bottom: 2rem;
 }
 .elsa-pro-button {
-    line-height: 1.5rem;
-    font-size: 1.15rem;
+    line-height: 2rem;
+    font-size: 1.375rem;
     font-weight: 600;
     background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
     border-radius: 123px;
-    padding: 1rem 3.25rem;
+    padding: 1.2rem 2.25rem;
     margin-top:1.5rem;
     color: white;
 }
@@ -749,16 +765,19 @@ tr:first-child {
     margin-top:20px;
 }
 .owl-nav .owl-prev{
-    font-size: 27px;
-    line-height: 27px;
+    font-size: 38px;
+    line-height: 0px;
     background: #fff;
     position: absolute;
-    right:210px;
-    border:none;
-    width: 54px;
-    height: 54px;
+    right: 114px;
+    border: none;
+    bottom: 38px;
+    padding: 1.688rem 1.21rem;
     border-radius: 50px;
-    filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+    filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.15));
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .owl-nav .owl-prev:focus, .owl-nav .owl-next:focus {
     outline:none !important;
@@ -767,16 +786,22 @@ tr:first-child {
     display: none;
 }
 .owl-nav .owl-next{
-    font-size: 27px;
-    line-height: 27px;
+    font-size: 38px;
+    line-height: 0px;
     background: #fff;
     position: absolute;
-    right: 130px;
-    width: 54px;
-    height: 54px;
+    right: 34px;
+    bottom: 38px;
+	padding: 1.688rem 1.21rem;
     border:none;
     border-radius: 50px;
-    filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+    filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.15));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.owl-prev span, .owl-next span {
+	margin-top:-6px
 }
 
 
@@ -805,7 +830,7 @@ tr:first-child {
     font-size: 1.25rem;
     line-height: 2rem;
     font-weight: 500;
-    margin: 1.5rem 0;
+    margin: 2.5rem 0 1.5rem;
     color: #F4F5F7;
 }
 .footer-sub-text {
@@ -816,29 +841,72 @@ tr:first-child {
     margin: 0.75rem 0;
     color: #EEEFF4;
 }
+.dropdown-menu {
+    min-width:14rem !important;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    border:none;
+}
+#menu-language-menu .dropdown-menu {
+    min-width:8rem !important;
+}
+.one-year {
+    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/best-plan.png');
+    background-repeat: no-repeat;
+    background-position: unset;
+    background-size: cover;
+    color:#ffffff;
+    border-radius: 36px;
+    height: 340px;
+    margin-top: -32px;
+}
+.one-year .plan-button-blue {
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    color:white;
+    border:none;
+}
+.one-year .plan-duration {
+    padding-top: 2.25rem;
+}
+.ml-4n {
+    margin-left: -4rem;
+}
+.carousel-item {
+    width:100%;
+    max-width: 343px;
+    min-width: 320px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: -webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55),-webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
 @media (min-width: 1500px) {
     .margin-left-side {
         margin-left: 30%;
     }
     .post-slide .post-description{
-        min-height: 260px;
+        min-height: 320px;
     }
     #body-section-3 picture {
         height: 900px;
     }
      #body-section-3 {
-        height: 760px;
+        height: 730px;
     }
 }
 @media (min-width: 1650px) {
     .plans-list {
-        padding: 12.75rem 18rem 4rem;
+        padding: 12rem 18rem 4rem;
     }
     .margin-left-side {
         margin-left: 30%;
     }
     #body-section-3 {
-        height: 830px;
+        height: 700px;
+    }
+    .post-slide .post-description{
+        min-height: 290px;
     }
 
 }
@@ -846,16 +914,14 @@ tr:first-child {
     .post-slide .post-content{
         min-height: 445px;
     }
-    .post-slide .post-description{
-        min-height: 355px;
-    }
+    
     #body-section-3 picture {
         height: 990px;
     }
 }
 @media (min-width: 1800px) {
     .plans-list {
-        padding: 12.75rem 22rem 4rem;
+        padding: 12rem 22rem 4rem;
     }
     .margin-left-side {
         margin-left: 37%;
@@ -864,18 +930,18 @@ tr:first-child {
         min-height: 415px;
     }
     .post-slide .post-description{
-        min-height: 325px;
+        min-height: 260px;
     }
     #body-section-3 picture {
         height: 950px;
     }
     #body-section-3 {
-        height: 830px;
+        height: 672px;
     }
 }
 @media (min-width: 2100px) {
     .plans-list {
-        padding: 12.75rem 32rem 4rem;
+        padding: 12rem 32rem 4rem;
     }
     .post-slide .post-description{
         min-height: 260px;
@@ -884,12 +950,12 @@ tr:first-child {
         height: 900px;
     }
     #body-section-3 {
-        height: 760px;
+        height: 672px;
     }
 }
 @media (min-width: 2400px) {
     .plans-list {
-        padding: 12.75rem 42rem 4rem;
+        padding: 12rem 42rem 4rem;
     }
     .margin-left-side {
         margin-left: 50%;
@@ -900,39 +966,45 @@ tr:first-child {
     .post-slide .post-content{
         min-height: 370px;
     }
-    .post-slide .post-description{
-        min-height: 195px;
+    .post-slide .post-description {
+        min-height: 162px;
     }
     #body-section-3 {
-        height: 700px;
+        height: 572px;
     }
 }
 @media (max-width: 1400px) {
+    .footer-section {
+        margin: 0.5rem 5.25rem;
+    }
     .plans-list {
-        padding: 12.75rem 8rem 4rem;
+        padding: 12rem 8rem 4rem;
     }
     .margin-left-side {
         margin-left: 15%;
     }
     .post-slide .post-description{
-        min-height: 320px;
+        min-height: 260px;
     }
     #body-section-3 picture {
         height: 950px;
     }
     #body-section-3 {
-        height: 810px;
+        height: 670px;
     }
 }
 @media (max-width: 1300px) {
+    .footer-section {
+        margin: 0.5rem 2.25rem;
+    }
     #body-section-3 {
-        height: 840px;
+        height: 690px;
     }
     .navbar {
         padding: 0.75rem 7rem !important;
     }
     .plans-list {
-        padding: 12.75rem 4rem 4rem;
+        padding: 12rem 4rem 4rem;
     }
     .margin-left-side {
         margin-left: 9%;
@@ -947,18 +1019,21 @@ tr:first-child {
         min-height: 445px;
     }
     .post-slide .post-description{
-        min-height: 355px;
+        min-height: 295px;
     }
 }
 @media (max-width: 1200px) {
+    .footer-section {
+        margin: 0.5rem 0rem;
+    }
     #body-section-3 {
-        height: 900px;
+        height: 730px;
     }
     .navbar {
         padding: 0.75rem 3rem !important;
     }
     .plans-list {
-        padding: 12.75rem 1rem 4rem;
+        padding: 12rem 1rem 4rem;
     }
     .margin-left-side {
         margin-left: 5%;
@@ -973,12 +1048,12 @@ tr:first-child {
         min-height: 455px;
     }
     .post-slide .post-description{
-        min-height: 420px;
+        min-height: 320px;
     }
 }
 @media (max-width: 1100px) {
     #body-section-3 {
-        height: 740px;
+        height: 800px;
     }
     #body-section-10 .appstore {
         width: 139px;
@@ -993,19 +1068,16 @@ tr:first-child {
         height: 580px;
     }
     .footer-bg {
-        padding: 1rem 4rem;
+        padding: 0rem 1rem;
     }
     .footer-bg p {
         padding-left: 1rem;
     }
     .plans-list {
-        padding: 12.75rem 0rem 4rem;
+        padding: 12rem 0rem 4rem;
     }
     .slider-block {
         padding-left: 3rem;
-    }
-    #body-section-1 .row {
-        width: 954px;
     }
     .table-inner-box-middle {
         padding: 1rem 1rem;
@@ -1023,13 +1095,76 @@ tr:first-child {
         min-height: 380px;
     }
     .post-slide .post-description{
-        min-height: 260px;
+        min-height: 420px;
+    }
+    #body-section-2 {
+        height: 1250px;
     }
 }
 @media (max-width: 992px) {
+    .elsa-pro-box {
+        padding: 0;
+    }
+    #body-section-9 {
+        height: 638px;
+    }
+    .elsa-pro-sec {
+        margin: 2.5rem 0rem;
+        width: 343px;
+        height: 558px;
+        justify-content: space-evenly;
+        background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-bg-m.png');
+        background-repeat: no-repeat;
+        background-position: unset;
+        background-size: 100%;
+    }
+    #body-section-2 {
+        height: 828px;
+    }
+    .one-year {
+        margin-top:0;
+    }
+    .plan-box {
+        display: inline-block;
+    }
+    #body-section {
+        height: 1128px;
+    }
+    #body-section-1 {
+        background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/compare-bg.svg');
+        background-position: top;
+        height: 511px;
+    }
+    .elsa-pro-button {
+        line-height: 1.675rem;
+        font-size: 1.125rem;
+        padding: 1.2rem 3.7rem;
+    }
+    .header-title {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .header-description {
+        font-size: 1.125rem;
+        line-height: 1.675rem;
+        margin-bottom: 2rem;
+    }
+    .header-boxes {
+        padding-top: 3.125rem;
+    }
+    .header-box {
+        margin-top: 0;
+        text-align: center !important;
+        width: 100%;
+        max-width: 343px;
+        min-width: 320px;
+    }
+    .header-bg img {
+        height: 654px;
+    }
     #body-section-10 {
-        height: 662px;
-        text-align: center;
+        height: 610px;
     }
      #body-section-9 h2 {
         font-size: 1.25rem;
@@ -1037,9 +1172,6 @@ tr:first-child {
     }
     .join {
         padding: 1.5rem 0rem;
-    }
-    .footer-bg {
-        padding: 0.5rem 0.5rem 1.75rem 0.5rem;
     }
     .footer-bg p {
         padding-left: 1rem;
@@ -1058,7 +1190,7 @@ tr:first-child {
         display: block;
     }
     .slider-mob-img {
-        margin-top: 3.25rem;
+        margin-bottom: 1.25rem;
     }
     .slider-img {
         height: 1000px;
@@ -1068,13 +1200,10 @@ tr:first-child {
         margin:auto;
         margin-top:6rem;
     }
-    .title-item {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
     .slider-text {
         font-size: 1rem;
         line-height: 1.5rem;
+        margin-bottom: 2.5rem;
     }
     .header-bg h1 {
         font-size: 2rem;
@@ -1086,22 +1215,22 @@ tr:first-child {
         line-height: 2rem;
     }
     .plans-list {
-        padding: 12.75rem 0rem 4rem;
+        padding: 7rem 0rem 4rem;
     }
     #body-section-1 .row {
-        width: 750px;
+        padding-top: 4.75rem;
+        width: 100%;
+        max-width: 750px;
+        min-width: 320px;
     }
     .table-inner-box-middle {
-        padding: 2rem 0rem;
-    }
-    table {
-        padding-right: 2rem;
+        padding: 1rem 0rem;
     }
     .table-img {
         height: 803px;
     }
     .carousel-item .w-image {
-        width: 265px;
+        width: 222px;
     }
     .desktop-flex {
         display: none;
@@ -1116,25 +1245,133 @@ tr:first-child {
         min-height: 480px;
     }
     .post-slide .post-description{
-        min-height: 385px;
+        min-height: 290px;
+        font-size: 1rem;
+        line-height: 1.6rem;
+    }
+    .dropdown-menu {
+        min-width: 6.4rem !important;
+    }
+    .navbar {
+        padding: 0.407rem 0rem !important;
+    }
+    .navbar-nav li {
+        margin: 0 0.25rem !important;
+        font-size: 0.75rem;
+    }
+    .logo {
+        height: 33px;
+    }
+    .desktop {
+        display: none !important;
+    }
+    .mobile {
+        display: block !important;
+    }
+    .desktop-inline {
+        display: none !important;
+    }
+    .mobile-inline {
+        display: inline-block !important;
+    }
+    .mt-5r {
+        margin-top: 6.2rem;
+        width: 100%;
+        max-width: 343px;
+        min-width: 295px;
+    }
+    #body-section-1 h1 {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        padding-top: 2.5rem;
+    }
+    td, th {
+        font-size: 1rem;
+        line-height: 1.5rem;
+        padding: 1rem;
+    }
+    #body-section h1 {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        padding-top: 2rem;
+    }
+    #body-section-2 h1 {
+        font-size: 1.9rem;
+        line-height: 2.25rem;
+        padding-top: 2.5rem;
+    }
+    #body-section-2 h2 {
+        font-size: 0.9rem;
+        line-height: 1.3rem;
+        padding: 5.25rem 2rem;
+    }
+    .title-item {
+        margin-bottom: 1rem;
+    }
+    #body-section-3 h2 {
+        font-size: 1.8rem;
+        line-height: 2.25rem;
+        padding: 2.5rem 1rem;
+    }
+    #body-section-3 {
+        height: 702px;
+    }
+    .elsa-pro-title {
+        line-height: 2.25rem;
+        font-size: 1.875rem;
+        padding-bottom: 1.5rem;
+    }
+    .elsa-pro-textbox {
+        margin-top: 2.5rem;
+        width: 311px;
+        padding: 0;
+    }
+    .elsa-pro-box .mobile-inline {
+        margin-top:2.5rem;
+    }
+    .footer-text {
+        font-size: 1.125rem;
+        line-height: 1.5rem;
+        margin: 0 0 1.5rem;
+    }
+    .footer-sub-text {
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+        margin: 1.5rem 0;
     }
 }
-@media (max-width: 768px) {
-    #body-section-10 {
-        height: 900px;
+@media (max-width: 767px) {
+    #menu-language-menu {
+        display: block;
+    }
+    .float-desk-right {
+        float: none;
+        justify-content: center;
+    }
+    #body-section-3 {
+        height: 718px;
+    }
+    .navbar-collapse {
+        margin-top: 1rem;
+    }
+    .nav-link {
+        padding: 0.75rem 0rem !important;
+    }
+    .navbar-nav li {
+        margin: 0 !important;
+        font-size: 1rem;
+    }
+    .dropdown-menu {
+        box-shadow: none !important; 
+        border: 1px solid white !important;
+        border-top: 1px solid #E8EAED !important;
+        border-bottom: 1px solid #E8EAED !important;
     }
     #body-section-10 h2 {
         font-size: 1.8rem;
         line-height: 2.25rem;
         padding: 2.5rem 1rem 1rem;
         margin-bottom: 0;
-    }
-    #body-section-9 {
-        height: 880px;
-    }
-    .elsa-pro-textbox {
-        padding: 3.5rem;
-        text-align:center;
     }
     #body-section-9 h2 {
         font-size: 1.25rem;
@@ -1144,25 +1381,8 @@ tr:first-child {
     .navbar {
         padding: .5rem 1rem !important;
     }
-    .header-bg img {
-        height: 690px;
-    }
-    .header-boxes {
-        padding-top: 1rem; 
-        margin-left: 0rem;
-    }
-    .header-box {
-        width:auto;
-    }
     #body-section .mobile {
         height: 535px;
-    }
-    .carousel-item {
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-        transition: -webkit-transform 2s ease-in-out;
-        transition: transform 2s ease-in-out;
-        transition: transform 2s ease-in-out,-webkit-transform 2s ease-in-out;
     }
     .appstore, .googleplay {
         height: 47px;
@@ -1180,20 +1400,13 @@ tr:first-child {
         margin-bottom: 0;
     }
     .post-slide .post-description{
-        font-size: 1rem;
-        line-height:1.6rem;
-        min-height: 335px;
+        min-height: 320px;
     }
     .post-slide {
         margin:1rem 0.25rem;
     }
     .post-img {
         padding-bottom: 1rem;
-    }
-    #body-section-3 h2 {
-        font-size: 1.8rem;
-        line-height: 2.25rem;
-        padding: 2.5rem 1rem;
     }
     #body-section-3 picture {
         height: 950px;
@@ -1215,26 +1428,11 @@ tr:first-child {
     .footer-text-center {
         text-align: center !important;
     }
-    #body-section-2 h1 {
-        font-size: 1.9rem;
-        line-height: 2.25rem;
-        padding-top: 2.5rem;
-    }
-    #body-section-2 h2 {
-        font-size: 0.9rem;
-        line-height: 1.3rem;
-        padding: 5.25rem 4rem;
-    }
     .plan-elsa-pro-title {
         font-size: 2rem;
         line-height: 2.25rem;
     }
-    .desktop {
-        display: none;
-    }
-    .mobile {
-        display: block;
-    }
+    
     .header-bg h1 {
         font-size: 1.7rem;
         padding: 1rem;
@@ -1253,44 +1451,27 @@ tr:first-child {
         font-size: 1.25rem;
         line-height: 1.5rem;
     }
-    .plans-list {
-        padding: 11rem 0rem 4rem;
-    }
-    #body-section-1 h1 {
-        font-size: 1.75rem;
-        line-height: 2.25rem;
-        padding-top: 2.5rem;
-    }
     #body-section-1 h2 {
         font-size: 1.5rem;
         line-height: 2rem;
         padding-top: 5.5rem;
     }
-    #body-section-1 .row {
-        padding-top: 7rem;
-        width: 100%;
-    }
     .table-img {
         height: 748px;
     }
-    td, th {
-        padding: 1rem;
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
     .elsa-pro {
-        padding: 1rem 1rem 0rem;
-    }
-    .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom  {
-        width: 112%;
+        width: 100px;
     }
     table {
         border:none;
     }
 }
 @media (max-width: 576px) {
-    #body-section-10 {
-        height: 1320px;
+    .table-inner-box-middle {
+        padding: 1.25rem 0rem;
+    }
+    .elsa-free {
+        width: 85px;
     }
     #body-section .mobile {
         height: 850px;
@@ -1304,11 +1485,8 @@ tr:first-child {
     .join-box {
         margin: 0 4rem 1rem;
     }
-    .table-inner-box-middle {
-        padding: 2.5rem 0rem;
-    }
     .table-inner-box-bottom {
-        padding: 2rem 1rem;
+        padding: 1.25rem 1.25em;
     }
     #countdown {
        padding-top: 5.5rem;
@@ -1318,29 +1496,26 @@ tr:first-child {
         font-size: 1.25rem;
         line-height: 1.5rem;
     }
-    .plans-list {
-        padding: 12.5rem 0rem 4rem;
-    }
-    .plan-box { 
-        margin-bottom: 2rem;
-    }
-    .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
-        width: 125%;
-    }
-    th {
-        width: auto;
-    }
     .post-slide .post-content{
         min-height: 330px;
     }
     .post-slide .post-description{
-        min-height: 205px;
+        min-height: 190px;
+    }
+    #body-section-3 {
+        height: 590px;
     }
     #body-section-3 picture {
         height: 810px;
     }
 }
 @media (max-width: 414px) {
+    .table-inner-box-middle {
+        padding: 2.5rem 0rem;
+    }
+    #body-section-1 {
+        height: 702px;
+    }
     #body-section-4 {
         height: 870px;
     }
@@ -1354,16 +1529,13 @@ tr:first-child {
         min-height: 390px;
     }
     .post-slide .post-description{
-        min-height: 255px;
+        min-height: 220px;
+    }
+    #body-section-3 {
+        height: 618px;
     }
     .table-img {
         height: 880px;
-    }
-     .table-inner-box-middle {
-        padding: 3.5rem 0rem;
-    }
-    .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
-        width: 133%;
     }
 }
 
@@ -1378,28 +1550,35 @@ tr:first-child {
     color: #322F65 !important;
 }
 .navbar {
-    padding:0.75rem 9rem;
+    padding:0.407rem 9rem;
 }
 .navbar-nav li {
     margin:0 0.5rem;
 }
-.dropdown-menu {
-    min-width:14rem !important;
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    border:none;
+
+.navbar-light .navbar-toggler {
+    padding: 0;
+    padding-top: 0.5rem;
+}
+.navbar-light .navbar-toggler-icon {
+    background-image:unset; 
 }
 .language {
     border: 1px solid #E6E6E6;
     border-radius: 25px;
     padding: 0px 16px;
 }
-
+.navbar-light .navbar-toggler-icon {
+    background-image: unset;
+}
 @media all and (min-width: 992px) {
     .navbar-nav .menu-item .dropdown-menu{ display: none; }
     .navbar-nav .menu-item:hover .nav-link{   }
     .navbar-nav .menu-item:hover .dropdown-menu{ display: block; }
-    .navbar-nav .menu-item .dropdown-menu{ margin-top:0; }
+    .navbar-nav .menu-item .dropdown-menu{ margin-top:0;z-index: 99999999; }
+    .header-description-m, .header-title-m {
+        display: none;
+    }
 }
 
 .items-center {
