@@ -38,11 +38,21 @@ not_found_message = ugettext(
 class LoginView(View):
     lang = ''
     country = ''
-    captcha = False
-    captcha_context = {
-        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
-        'captcha': captcha
-    }
+    captcha = True
+
+    def check_capcha(self, request):
+        if self.captcha:
+            user_ip = real_ip(request)
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_INVISIBLE_SECRET_KEY,
+                'response': json.loads(request.body).get('token', None),
+                'remoteip': user_ip,
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            return result
+        return True
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
@@ -52,6 +62,14 @@ class LoginView(View):
             logger.exception(f"api/login {request.body}")
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=405)
 
+        if not self.check_capcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+            
         set_lang(request, self.lang)
         # form params
         username = data['username']
@@ -166,6 +184,14 @@ class SignUp(LoginView):
         server = data['server']
         user_ip = real_ip(request)
         country = get_ip(request)
+
+        if not self.check_capcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
 
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):

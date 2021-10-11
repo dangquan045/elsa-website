@@ -154,9 +154,13 @@ a {
     min-height: 290px;
     width: 264px;
 }
-.best-balue {
+.plans-list .active {
     border: 6px solid #33B6FF;
 }
+.plan-box:hover {
+    border: 6px solid #33B6FF;
+}
+
 .plan-best {
     font-size: 0.9rem;
     line-height: 1.25rem;
@@ -309,13 +313,13 @@ td {
     color: #27AE60;
 }
 #body-section-1 .row {
-    padding-top: 11rem;
+    padding-top: 8rem;
     position: absolute;
     width: 995px;
     justify-content: space-evenly;
 }
 #body-section-1 {
-    height: 700px;
+    height: 652px;
     background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/table-bg.svg');
     background-repeat: no-repeat;
     background-position: center;
@@ -381,7 +385,7 @@ td {
     font-weight: 600;
     font-size: 2.25rem;
     line-height: 3rem;
-    padding-top: 6.25rem;
+    padding-top: 3rem;
     position: absolute;
 }
 #body-section-1 h2 {
@@ -409,6 +413,7 @@ td {
     font-size: 1.25rem;
     line-height: 2rem;
     padding-top: 10rem;
+    opacity: 0.8;
     position: absolute;
 }
 #body-section-3 h2 {
@@ -450,7 +455,7 @@ td {
 .slider-text {
     font-size: 1.25rem;
     line-height: 2rem;
-    font-weight: 500;
+    font-weight: 400;
     opacity: 0.8;
     margin-bottom: 0;
 }
@@ -584,7 +589,7 @@ tr:first-child {
     padding: 2rem 2.25rem;
     border-radius: 1.5rem;
     min-height: 415px;
-    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15), 0px 0px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #F3F3F3;
 }
 .post-name {
     font-size: 1.15rem;
@@ -670,7 +675,8 @@ tr:first-child {
     justify-content: center;
     display: inline-block;
     text-align: left!important;
-    width:445px;
+    width:540px;
+    margin-top:-3rem;
 }
 .header-title {
     font-size: 3rem;
@@ -680,8 +686,8 @@ tr:first-child {
     margin-bottom: 1.5rem;
 }
 .header-description {
-    font-size: 1.25rem;
-    line-height: 2rem;
+    font-size: 1.875rem;
+    line-height: 2.675rem;
     font-weight: 400;
     opacity: 0.8;
     color: #ffffff;
@@ -747,7 +753,7 @@ tr:first-child {
     line-height: 27px;
     background: #fff;
     position: absolute;
-    right:90px;
+    right:210px;
     border:none;
     width: 54px;
     height: 54px;
@@ -765,7 +771,7 @@ tr:first-child {
     line-height: 27px;
     background: #fff;
     position: absolute;
-    right: 15px;
+    right: 130px;
     width: 54px;
     height: 54px;
     border:none;

@@ -1,3 +1,17 @@
+var widget1;
+var widget2
+var onloadRecaptchaCallback = function() {
+        widget1 = grecaptcha.render('RecaptchaField1', {
+        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'size': "invisible",
+        'callback' : onSubmitLogin
+        });
+        widget2 = grecaptcha.render('RecaptchaField2', {
+        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'size': "invisible",
+        'callback' : onSubmitSignUp
+        });
+    };
 window.fbAsyncInit = function () {
     FB.init({
         appId: '817185751731429',
@@ -58,16 +72,16 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 'label': label
             });
             setLoadingStatus(false);
-
             saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
             afterLoginCallback();
         },
         contentType: 'application/json',
         error: function (jqXHR, textStatus, errorMessage) {
             setLoadingStatus(false);
+            grecaptcha.reset(widget1);
+            grecaptcha.reset(widget2);
             if (jqXHR.responseJSON && jqXHR.responseJSON.msg) {
                 showLoginMessageModal(type, jqXHR.responseJSON.msg)
-
             }
         }
     });
@@ -218,7 +232,35 @@ jQuery.validator.addMethod("notContainEmailPart", function (value, element, para
     return checked;
 }, "The password can not contain any part of you provided email address.");
 
+var onSubmitLogin = function(token){
+    const email = document.getElementById('login_email').value;
+    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+        password: document.getElementById('login_password').value,
+        username: '',
+        email: document.getElementById('login_email').value,
+        type: 'login',
+        finish_onboard: false,
+        facebook_token: '',
+        server: '',
+        token: token,
+    }), document.getElementById('login_email').value,'confirmed_login','email');
+    $('#email').val(email);
+}
 
+var onSubmitSignUp = function(token){
+    const email = document.getElementById('login_email').value;
+    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+        password: document.getElementById('signup_password').value,
+        username: document.getElementById('signup_username').value,
+        email: document.getElementById('signup_email').value,
+        type: 'signup',
+        finish_onboard: false,
+        facebook_token: '',
+        server: '',
+        token: token,
+    }), document.getElementById('signup_email').value,'confirmed_signup','email');
+    $('#email').val(email);
+}
 
 $("document").ready(function () {
     $("#signup-form").validate({
@@ -327,36 +369,17 @@ $("document").ready(function () {
 
     $('#signup-btn').click(function (event) {
         event.preventDefault();
-        const email = document.getElementById('login_email').value;
+        console.log(widget2)
         if ($("#signup-form").valid()) {
-            submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
-                password: document.getElementById('signup_password').value,
-                username: document.getElementById('signup_username').value,
-                email: document.getElementById('signup_email').value,
-                type: 'signup',
-                finish_onboard: false,
-                facebook_token: '',
-                server: '',
-            }), document.getElementById('signup_email').value,'confirmed_signup','email');
-            $('#email').val(email);
+            grecaptcha.execute(widget2);
         }
     });
 
-
     $('#login-btn').click(function (event) {
         event.preventDefault();
-        const email = document.getElementById('login_email').value;
+        console.log(widget1)
         if ($("#login-form").valid()) {
-            submitGetTokenRequest("login", "/api/login", JSON.stringify({
-                password: document.getElementById('login_password').value,
-                username: '',
-                email: document.getElementById('login_email').value,
-                type: 'login',
-                finish_onboard: false,
-                facebook_token: '',
-                server: '',
-            }), document.getElementById('login_email').value,'confirmed_login','email');
-            $('#email').val(email);
+            grecaptcha.execute(widget1);
         }
     });
 
