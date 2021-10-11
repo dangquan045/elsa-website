@@ -154,6 +154,7 @@ CORS_ORIGIN_WHITELIST = [
     "http://cms-elsa.elsanow.io",
     "https://vn-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
+    "https://phuhuynhcongnghe.com",
     # "http://localhost:8000",
     # "http://127.0.0.1:5500",
 ]
@@ -473,8 +474,7 @@ DOMAIN = os.getenv('DOMAIN', 'https://elsaspeak.com')
 if ELSA_STAGE == 'staging':
     DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
     CORS_ORIGIN_WHITELIST.extend([
-        'https://elsa.toponseek.com',
-        'https://elsacms.toponseek.com',
+        "https://vn-stag.elsaspeak.com",
         'https://elsaspeak.com'
     ])
 if ELSA_STAGE == 'development':
