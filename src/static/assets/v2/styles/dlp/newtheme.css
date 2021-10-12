@@ -32,11 +32,6 @@ body {
     text-align: center;
     overflow: hidden;
 }
-.header-bg {
-    background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/desktop_banner.svg);
-    background-size: cover;
-    aspect-ratio: 1440/340;
-}
 #body-section-1 {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
     background-size: cover;
@@ -908,20 +903,15 @@ tr:first-child {
     #body-section-1 {
         height: 686px;
     }
-    .header-bg {
-        background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/mobile_banner.svg);
-        background-size: cover;
-        aspect-ratio: 375/360;
-    }
     #body-section .mobile {
         height: 535px;
     }
     .carousel-item {
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        transition: -webkit-transform 2s ease-in-out;
-        transition: transform 2s ease-in-out;
-        transition: transform 2s ease-in-out,-webkit-transform 2s ease-in-out;
+        transition: -webkit-transform 0s ease-in-out;
+        transition: transform 0s ease-in-out;
+        transition: transform 0s ease-in-out,-webkit-transform 0s ease-in-out;
     }
     .appstore, .googleplay {
         height: 47px;
