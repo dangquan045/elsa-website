@@ -1,0 +1,3576 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700;800;900&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+}
+
+.mobile {
+    display: none;
+}
+
+.ipad {
+    display: none;
+}
+
+.desktop {
+    display: block;
+}
+
+
+/* TEXT */
+
+.text-grey {
+    color: #C4C4C4;
+}
+
+.text-bule {
+    color: #4E67FF;
+}
+
+.text-red {
+    color: #F44336;
+}
+
+.text-green {
+    color: #0DAB39;
+}
+
+.text-white {
+    color: #fff;
+}
+
+.text-size-12 {
+    font-size: 12px;
+    line-height: 24px;
+}
+
+.text-size-16 {
+    font-size: 16px;
+    line-height: 28px;
+}
+
+.text-size-18 {
+    font-size: 18px;
+    line-height: 32px;
+}
+
+.text-size-20 {
+    font-size: 20px;
+    line-height: 32px;
+}
+
+.text-size-20-vw {
+    font-size: 1.2vw;
+    line-height: 32px;
+}
+
+.text-size-24 {
+    font-size: 24px;
+    line-height: 40px;
+    font-weight: 500;
+}
+
+.text-size-25 {
+    font-size: 25px;
+    line-height: 25px;
+}
+
+.text-size-28 {
+    font-size: 28px;
+    line-height: 48px;
+}
+
+.text-size-32 {
+    font-size: 32px;
+    line-height: 54px;
+}
+
+.text-size-34 {
+    font-size: 34px;
+    line-height: 54px;
+    letter-spacing: 7px;
+}
+
+.text-size-48 {
+    font-size: 48px;
+    line-height: 54px;
+    letter-spacing: 7px;
+}
+
+.text-400 {
+    font-weight: 400;
+}
+
+.text-500 {
+    font-weight: 500;
+}
+
+.text-600 {
+    font-weight: 600;
+}
+
+.text-700 {
+    font-weight: 700;
+}
+
+.text-800 {
+    font-weight: 800;
+}
+
+.text-900 {
+    font-weight: 900;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+.text-align {
+    text-align: center;
+}
+
+.text-align-left {
+    text-align: left;
+}
+
+.text-align-right {
+    text-align: right;
+}
+
+
+/* WIDTH */
+
+.width-100 {
+    width: 100%;
+}
+
+.width-90-r {
+    width: 90%;
+    margin-left: 10%;
+}
+
+.width-90 {
+    width: 90%;
+    margin-left: 5%;
+}
+
+.width-80 {
+    width: 80%;
+    margin-left: 10%;
+}
+
+.width-80-r {
+    width: 80%;
+    margin-left: 20%;
+}
+
+.width-70 {
+    width: 70%;
+    margin-left: 15%;
+}
+
+.width-60 {
+    width: 60%;
+    margin-left: 20%;
+}
+
+.width-50 {
+    width: 50%;
+    margin-left: 25%;
+}
+
+.width-40 {
+    width: 40%;
+    margin-left: 30%;
+}
+
+
+/* MARGIN */
+
+
+/* TOP */
+
+.margin-top-10 {
+    margin-top: 10px;
+}
+
+.margin-top-20 {
+    margin-top: 20px;
+}
+
+.margin-top-30 {
+    margin-top: 30px;
+}
+
+.margin-top-40 {
+    margin-top: 40px;
+}
+
+.margin-top-50 {
+    margin-top: 50px;
+}
+
+.margin-top-70 {
+    margin-top: 70px;
+}
+
+
+/* BOTTOM */
+
+.margin-bottom-10 {
+    margin-bottom: 10px;
+}
+
+.margin-bottom-20 {
+    margin-bottom: 10px;
+}
+
+.margin-bottom-30 {
+    margin-bottom: 10px;
+}
+
+
+/* PADDING */
+
+.padding-10 {
+    padding: 10px;
+}
+
+.padding-20 {
+    padding: 20px;
+}
+
+.padding-30 {
+    padding: 30px;
+}
+
+.padding-40 {
+    padding: 40px;
+}
+
+.padding-50 {
+    padding: 50px;
+}
+
+@media (max-width:1300px) {
+    .logo {
+        margin-top: 2% !important;
+    }
+    .banner .content {
+        text-align: center;
+        width: 100%;
+        position: relative;
+        top: 10px;
+    }
+    .slogann {
+        margin: 10px !important;
+        font-size: 1.6em !important;
+    }
+    .slogan {
+        text-transform: uppercase;
+        font-weight: 800 !important;
+        font-size: 2em !important;
+    }
+    .buttonred {
+        margin-top: -20px !important;
+        height: 45px !important;
+        min-width: 260px;
+        font-size: 20px !important;
+        line-height: 1.7 !important;
+        text-transform: uppercase;
+        color: #fff !important;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+}
+
+@media (max-width:1300px) {
+    .banner .icon-champion .img-120 {
+        width: 90px;
+    }
+    .banner .width-70 {
+        font-size: 15px !important;
+        width: 76% !important;
+        margin-left: 12% !important;
+    }
+    .section1 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section1 .ipad-1 {
+        width: 70% !important;
+        margin-left: 15% !important;
+    }
+    .section1 .img-150 {
+        margin-left: 50px;
+        width: 110px;
+    }
+    .section1 p {
+        font-size: 18px !important;
+    }
+    .section1 p span {
+        font-size: 18px !important;
+    }
+    .section2 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section2 .padding-50 {
+        padding: 20px !important;
+    }
+    .section2 .padding-50 .width-80-r {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section2 .ipad-2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .img-120 {
+        width: 100px !important;
+    }
+    .section2 .ipad-2 .text-size-20-vw {
+        font-size: 16px !important;
+    }
+    .section2 .ipad-2 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section3 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section3 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section3 .ipad-3 .width-100 {
+        width: 90%;
+        margin-left: 5%;
+    }
+    .section3 .ipad-3 .container-box2 {
+        margin-top: 20px !important;
+    }
+    .section3 .container-box2 .box {
+        margin: 5px 10px !important;
+        width: 290px !important;
+        height: 430px !important;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+    }
+    .section3 .container-box2 .box .width-60 {
+        width: 50% !important;
+        margin-left: 25%;
+    }
+    .section3 .container-box2 .box .text-size-20 {
+        font-size: 17px !important;
+    }
+    .section4 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section4 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section4 .width-70 {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section4 .ipad-4 .icon-number,
+    .section4 .ipad-4 .icon-number1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .section4 .ipad-4 .text-size-24 {
+        font-size: 20px !important;
+        line-height: 43px !important;
+    }
+    .section4 .ipad-4 .icon-number:before {
+        position: absolute;
+        content: "";
+        width: 600%;
+        height: 5px;
+        top: 18px;
+        margin-left: 60%;
+        z-index: -2;
+        background: #fff;
+    }
+    .section4 .ipad-4 .text-size-20 {
+        font-size: 18px;
+    }
+    .section4 .ipad-4 .margin-top-30 {
+        margin-top: 20px !important;
+    }
+    .section4 .ipad-4 .text-size-18 {
+        font-size: 15px;
+        margin-top: -10px !important;
+    }
+    .section4 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section4 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .background {
+        margin-top: 380px !important;
+        padding: 0;
+    }
+    .section5 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section5 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section5 .ipad-5 .width-70 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .title-blue {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        margin-top: 15px !important;
+        width: 40% !important;
+        margin-left: 30% !important;
+        height: 40px !important;
+    }
+    .section5 .ipad-5 .padding-30 {
+        padding: 10px !important;
+    }
+    .section5 .ipad-5 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section5 .ipad-5 .width-80 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .img-5-light {
+        width: 40px !important;
+    }
+    .section5 .ipad-5 .pad2 .boder-left1 {
+        left: 35px !important;
+        top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .text-size-20-vw {
+        font-size: 18px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section5 .ipad-5 .text-size-28 {
+        font-size: 20px !important;
+        margin-top: 10px !important;
+    }
+    .value {
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .val {
+        margin-top: -10px !important;
+    }
+    .val .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .val .text-size-32 {
+        font-size: 24px !important;
+        line-height: 40px !important;
+        font-weight: 700;
+    }
+    .val .text-size-24 {
+        font-size: 20px !important;
+    }
+    .section6 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section6 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section6 {
+        padding: 10px !important;
+    }
+    .section6 .ipad-6 .text-size-20 {
+        font-size: 18px !important;
+    }
+    .section6 .ipad-6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 {
+        padding: 5px 0 !important;
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 .box1 {
+        width: 324px !important;
+        height: 454px !important;
+        margin: 5px 10px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 10px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        background: #fff;
+        position: relative;
+        border-radius: 20px;
+        width: 320px !important;
+        height: 450px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 15px !important;
+    }
+    .section6 .container-box1 .box1 .width-50 {
+        width: 40% !important;
+        margin-left: 30% !important;
+    }
+    .section6 .container-box1 .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .section6 .container-box1 .title-ipad {
+        margin-top: -15px !important;
+    }
+    .section6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-12 {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section7 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section7 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section7 .ipad-7 .width-80-r {
+        margin-top: 40px !important;
+        width: 93% !important;
+        margin-left: 7%;
+    }
+    .width-80-desktop {
+        width: 90% !important;
+    }
+    .section7 .titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .titleheading img {
+        width: 28px !important;
+    }
+    .section7 .titleheading .title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section7 .panel-titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .panel-titleheading img {
+        width: 28px !important;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section9 {
+        width: 100%;
+        padding: 30px 15px !important;
+    }
+    .section9 .form-box {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        padding-left: 25px !important;
+        font-size: 16px !important;
+        margin-left: -10px !important;
+    }
+    .section10 .items .text-size-20-desktop {
+        font-size: 18px !important;
+        margin-left: 10px !important;
+    }
+    .section10 .items .title {
+        width: 100% !important;
+    }
+    .section10 .ipad-2 img {
+        width: 60px !important;
+    }
+}
+
+@media (max-width:1600px) {
+    .banner .icon-champion .img-120 {
+        width: 90px;
+    }
+    .banner .width-70 {
+        font-size: 15px !important;
+        width: 76% !important;
+        margin-left: 12% !important;
+    }
+    .section1 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section1 .ipad-1 {
+        width: 70% !important;
+        margin-left: 15% !important;
+    }
+    .section1 .img-150 {
+        margin-left: 50px;
+        width: 110px;
+    }
+    .section1 p {
+        font-size: 18px !important;
+    }
+    .section1 p span {
+        font-size: 18px !important;
+    }
+    .section2 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section2 .padding-50 {
+        padding: 20px !important;
+    }
+    .section2 .padding-50 .width-80-r {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section2 .ipad-2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .img-120 {
+        width: 100px !important;
+    }
+    .section2 .ipad-2 .text-size-20-vw {
+        font-size: 16px !important;
+    }
+    .section2 .ipad-2 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section3 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section3 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section3 .ipad-3 .width-100 {
+        width: 90%;
+        margin-left: 5%;
+    }
+    .section3 .ipad-3 .container-box2 {
+        margin-top: 20px !important;
+    }
+    .section3 .container-box2 .box {
+        margin: 5px 10px !important;
+        width: 290px !important;
+        height: 430px !important;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+    }
+    .section3 .container-box2 .box .width-60 {
+        width: 50% !important;
+        margin-left: 25%;
+    }
+    .section3 .container-box2 .box .text-size-20 {
+        font-size: 17px !important;
+    }
+    .section4 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section4 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section4 .width-70 {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section4 .ipad-4 .icon-number,
+    .section4 .ipad-4 .icon-number1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .section4 .ipad-4 .text-size-24 {
+        font-size: 20px !important;
+        line-height: 43px !important;
+    }
+    .section4 .ipad-4 .icon-number:before {
+        position: absolute;
+        content: "";
+        width: 600%;
+        height: 5px;
+        top: 18px;
+        margin-left: 60%;
+        z-index: -2;
+        background: #fff;
+    }
+    .section4 .ipad-4 .text-size-20 {
+        font-size: 18px;
+    }
+    .section4 .ipad-4 .margin-top-30 {
+        margin-top: 20px !important;
+    }
+    .section4 .ipad-4 .text-size-18 {
+        font-size: 15px;
+        margin-top: -10px !important;
+    }
+    .section4 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section4 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .background {
+        margin-top: 380px !important;
+        padding: 0;
+    }
+    .section5 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section5 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section5 .ipad-5 .width-70 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .title-blue {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        margin-top: 15px !important;
+        width: 40% !important;
+        margin-left: 30% !important;
+        height: 40px !important;
+    }
+    .section5 .ipad-5 .padding-30 {
+        padding: 10px !important;
+    }
+    .section5 .ipad-5 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section5 .ipad-5 .width-80 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .img-5-light {
+        width: 40px !important;
+    }
+    .section5 .ipad-5 .pad2 .boder-left1 {
+        left: 35px !important;
+        top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .text-size-20-vw {
+        font-size: 18px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section5 .ipad-5 .text-size-28 {
+        font-size: 20px !important;
+        margin-top: 10px !important;
+    }
+    .value {
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .val {
+        margin-top: -10px !important;
+    }
+    .val .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .val .text-size-32 {
+        font-size: 24px !important;
+        line-height: 40px !important;
+        font-weight: 700;
+    }
+    .val .text-size-24 {
+        font-size: 20px !important;
+    }
+    .section6 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section6 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section6 {
+        padding: 10px !important;
+    }
+    .section6 .ipad-6 .text-size-20 {
+        font-size: 18px !important;
+    }
+    .section6 .ipad-6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 {
+        padding: 5px 0 !important;
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 .box1 {
+        width: 324px !important;
+        height: 454px !important;
+        margin: 5px 10px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 10px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        background: #fff;
+        position: relative;
+        border-radius: 20px;
+        width: 320px !important;
+        height: 450px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 15px !important;
+    }
+    .section6 .container-box1 .box1 .width-50 {
+        width: 40% !important;
+        margin-left: 30% !important;
+    }
+    .section6 .container-box1 .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .section6 .container-box1 .title-ipad {
+        margin-top: -15px !important;
+    }
+    .section6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-12 {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section7 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section7 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section7 .ipad-7 .width-80-r {
+        margin-top: 40px !important;
+        width: 93% !important;
+        margin-left: 7%;
+    }
+    .width-80-desktop {
+        width: 90% !important;
+    }
+    .section7 .titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .titleheading img {
+        width: 28px !important;
+    }
+    .section7 .titleheading .title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section7 .panel-titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .panel-titleheading img {
+        width: 28px !important;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section9 {
+        width: 100%;
+        padding: 30px 15px !important;
+    }
+    .section9 .form-box {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        padding-left: 25px !important;
+        font-size: 16px !important;
+        margin-left: -10px !important;
+    }
+    .section10 .items .text-size-20-desktop {
+        font-size: 18px !important;
+        margin-left: 10px !important;
+    }
+    .section10 .items .title {
+        width: 100% !important;
+    }
+    .section10 .ipad-2 img {
+        width: 60px !important;
+    }
+}
+
+@media (max-width:1700px) {
+    .banner .icon-champion .img-120 {
+        width: 90px;
+    }
+    .banner .width-70 {
+        font-size: 15px !important;
+        width: 76% !important;
+        margin-left: 12% !important;
+    }
+    .section1 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section1 .ipad-1 {
+        width: 70% !important;
+        margin-left: 15% !important;
+    }
+    .section1 .img-150 {
+        margin-left: 50px;
+        width: 110px;
+    }
+    .section1 p {
+        font-size: 18px !important;
+    }
+    .section1 p span {
+        font-size: 18px !important;
+    }
+    .section2 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section2 .padding-50 {
+        padding: 20px !important;
+    }
+    .section2 .padding-50 .width-80-r {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section2 .ipad-2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .img-120 {
+        width: 100px !important;
+    }
+    .section2 .ipad-2 .text-size-20-vw {
+        font-size: 16px !important;
+    }
+    .section2 .ipad-2 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section3 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section3 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section3 .ipad-3 .width-100 {
+        width: 90%;
+        margin-left: 5%;
+    }
+    .section3 .ipad-3 .container-box2 {
+        margin-top: 20px !important;
+    }
+    .section3 .container-box2 .box {
+        margin: 5px 10px !important;
+        width: 290px !important;
+        height: 430px !important;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+    }
+    .section3 .container-box2 .box .width-60 {
+        width: 50% !important;
+        margin-left: 25%;
+    }
+    .section3 .container-box2 .box .text-size-20 {
+        font-size: 17px !important;
+    }
+    .section4 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section4 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section4 .width-70 {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section4 .ipad-4 .icon-number,
+    .section4 .ipad-4 .icon-number1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .section4 .ipad-4 .text-size-24 {
+        font-size: 20px !important;
+        line-height: 43px !important;
+    }
+    .section4 .ipad-4 .icon-number:before {
+        position: absolute;
+        content: "";
+        width: 600%;
+        height: 5px;
+        top: 18px;
+        margin-left: 60%;
+        z-index: -2;
+        background: #fff;
+    }
+    .section4 .ipad-4 .text-size-20 {
+        font-size: 18px;
+    }
+    .section4 .ipad-4 .margin-top-30 {
+        margin-top: 20px !important;
+    }
+    .section4 .ipad-4 .text-size-18 {
+        font-size: 15px;
+        margin-top: -10px !important;
+    }
+    .section4 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section4 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .background {
+        margin-top: 280px !important;
+        padding: 0;
+    }
+    .section5 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section5 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section5 .ipad-5 .width-70 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .title-blue {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        margin-top: 15px !important;
+        width: 40% !important;
+        margin-left: 30% !important;
+        height: 40px !important;
+    }
+    .section5 .ipad-5 .padding-30 {
+        padding: 10px !important;
+    }
+    .section5 .ipad-5 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section5 .ipad-5 .width-80 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .img-5-light {
+        width: 40px !important;
+    }
+    .section5 .ipad-5 .pad2 .boder-left1 {
+        left: 35px !important;
+        top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .text-size-20-vw {
+        font-size: 18px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section5 .ipad-5 .text-size-28 {
+        font-size: 20px !important;
+        margin-top: 10px !important;
+    }
+    .value {
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .val {
+        margin-top: -10px !important;
+    }
+    .val .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .val .text-size-32 {
+        font-size: 24px !important;
+        line-height: 40px !important;
+        font-weight: 700;
+    }
+    .val .text-size-24 {
+        font-size: 20px !important;
+    }
+    .section6 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section6 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section6 {
+        padding: 10px !important;
+    }
+    .section6 .ipad-6 .text-size-20 {
+        font-size: 18px !important;
+    }
+    .section6 .ipad-6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 {
+        padding: 5px 0 !important;
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 .box1 {
+        width: 324px !important;
+        height: 454px !important;
+        margin: 5px 10px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 10px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        background: #fff;
+        position: relative;
+        border-radius: 20px;
+        width: 320px !important;
+        height: 450px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 15px !important;
+    }
+    .section6 .container-box1 .box1 .width-50 {
+        width: 40% !important;
+        margin-left: 30% !important;
+    }
+    .section6 .container-box1 .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .section6 .container-box1 .title-ipad {
+        margin-top: -15px !important;
+    }
+    .section6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-12 {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section7 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section7 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section7 .ipad-7 .width-80-r {
+        margin-top: 40px !important;
+        width: 93% !important;
+        margin-left: 7%;
+    }
+    .width-80-desktop {
+        width: 90% !important;
+    }
+    .section7 .titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .titleheading img {
+        width: 28px !important;
+    }
+    .section7 .titleheading .title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section7 .panel-titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .panel-titleheading img {
+        width: 28px !important;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section9 {
+        width: 100%;
+        padding: 30px 15px !important;
+    }
+    .section9 .form-box {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        padding-left: 25px !important;
+        font-size: 16px !important;
+        margin-left: -10px !important;
+    }
+    .section10 .items .text-size-20-desktop {
+        font-size: 18px !important;
+        margin-left: 10px !important;
+    }
+    .section10 .items .title {
+        width: 100% !important;
+    }
+    .section10 .ipad-2 img {
+        width: 60px !important;
+    }
+}
+
+@media (max-width:1200px) {
+    .banner .icon-champion .img-120 {
+        width: 90px;
+    }
+    .banner .width-70 {
+        font-size: 15px !important;
+        width: 76% !important;
+        margin-left: 12% !important;
+    }
+    .section1 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section1 .ipad-1 {
+        width: 80% !important;
+        margin-left: 15% !important;
+    }
+    .section1 .img-150 {
+        margin-left: 50px;
+        width: 110px;
+    }
+    .section1 p {
+        font-size: 16px !important;
+    }
+    .section1 p span {
+        font-size: 16px !important;
+    }
+    .section2 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section2 .padding-50 {
+        padding: 20px !important;
+    }
+    .section2 .padding-50 .width-80-r {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section2 .ipad-2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .img-120 {
+        width: 100px !important;
+    }
+    .section2 .ipad-2 .text-size-20-vw {
+        font-size: 16px !important;
+    }
+    .section2 .ipad-2 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section3 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section3 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section3 .ipad-3 .width-100 {
+        width: 90%;
+        margin-left: 5%;
+    }
+    .section3 .ipad-3 .container-box2 {
+        margin-top: 20px !important;
+    }
+    .section3 .container-box2 .box {
+        margin: 5px 10px !important;
+        width: 290px !important;
+        height: 430px !important;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+    }
+    .section3 .container-box2 .box .width-60 {
+        width: 50% !important;
+        margin-left: 25%;
+    }
+    .section3 .container-box2 .box .text-size-20 {
+        font-size: 17px !important;
+    }
+    .section4 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section4 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section4 .width-70 {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section4 .ipad-4 .icon-number,
+    .section4 .ipad-4 .icon-number1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .section4 .ipad-4 .text-size-24 {
+        font-size: 20px !important;
+        line-height: 43px !important;
+    }
+    .section4 .ipad-4 .icon-number:before {
+        position: absolute;
+        content: "";
+        width: 600%;
+        height: 5px;
+        top: 18px;
+        margin-left: 60%;
+        z-index: -2;
+        background: #fff;
+    }
+    .section4 .ipad-4 .text-size-20 {
+        font-size: 18px;
+    }
+    .section4 .ipad-4 .margin-top-30 {
+        margin-top: 20px !important;
+    }
+    .section4 .ipad-4 .text-size-18 {
+        font-size: 15px;
+        margin-top: -10px !important;
+    }
+    .section4 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section4 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .background {
+        margin-top: 300px !important;
+        padding: 0;
+    }
+    .section5 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section5 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section5 .ipad-5 .width-70 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .title-blue {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        margin-top: 15px !important;
+        width: 40% !important;
+        margin-left: 30% !important;
+        height: 40px !important;
+    }
+    .section5 .container-box5 .box {
+        position: relative;
+        width: 220px !important;
+    }
+    .section5 .ipad-5 .padding-30 {
+        padding: 10px !important;
+    }
+    .section5 .ipad-5 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section5 .ipad-5 .width-80 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .img-5-light {
+        width: 40px !important;
+    }
+    .section5 .ipad-5 .pad2 .boder-left1 {
+        left: 35px !important;
+        top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .text-size-20-vw {
+        font-size: 18px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section5 .ipad-5 .text-size-28 {
+        font-size: 20px !important;
+        margin-top: 10px !important;
+    }
+    .value {
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .val {
+        margin-top: -10px !important;
+    }
+    .val .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .val .text-size-32 {
+        font-size: 24px !important;
+        line-height: 40px !important;
+        font-weight: 700;
+    }
+    .val .text-size-24 {
+        font-size: 20px !important;
+    }
+    .section6 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section6 .margin-top-70 {
+        margin-top: 50px !important;
+    }
+    .section6 {
+        padding: 10px !important;
+    }
+    .section6 .ipad-6 .text-size-20 {
+        font-size: 18px !important;
+    }
+    .section6 .ipad-6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 {
+        padding: 5px 0 !important;
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 .box1 {
+        width: 324px !important;
+        height: 454px !important;
+        margin: 5px 10px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 10px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        background: #fff;
+        position: relative;
+        border-radius: 20px;
+        width: 320px !important;
+        height: 450px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 15px !important;
+    }
+    .section6 .container-box1 .box1 .width-50 {
+        width: 40% !important;
+        margin-left: 30% !important;
+    }
+    .section6 .container-box1 .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .section6 .container-box1 .title-ipad {
+        margin-top: -15px !important;
+    }
+    .section6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-12 {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .section7 h2 {
+        margin-top: 10px !important;
+        font-size: 30px !important;
+    }
+    .section7 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section7 .ipad-7 .width-80-r {
+        margin-top: 40px !important;
+        width: 93% !important;
+        margin-left: 7%;
+    }
+    .width-80-desktop {
+        width: 90% !important;
+    }
+    .section7 .titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .titleheading img {
+        width: 28px !important;
+    }
+    .section7 .titleheading .title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section7 .panel-titleheading {
+        padding: 8px !important;
+        font-size: 18px !important;
+    }
+    .section7 .panel-titleheading img {
+        width: 28px !important;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section9 {
+        width: 100%;
+        padding: 30px 15px !important;
+    }
+    .section9 .form-box {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        padding-left: 25px !important;
+        font-size: 16px !important;
+        margin-left: -10px !important;
+    }
+    .section10 .items .text-size-20-desktop {
+        font-size: 18px !important;
+        margin-left: 10px !important;
+    }
+    .section10 .items .title {
+        width: 100% !important;
+    }
+    .section10 .ipad-2 img {
+        width: 60px !important;
+    }
+}
+
+@media (max-width:1100px) {
+    .banner .icon-champion .img-120 {
+        width: 80px;
+    }
+    .banner .width-70 {
+        font-size: 16px !important;
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section1 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section1 .ipad-1 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section1 .img-150 {
+        margin-left: 20px;
+        width: 100px;
+    }
+    .section1 p {
+        font-size: 16px !important;
+    }
+    .section1 p span {
+        font-size: 16px !important;
+    }
+    .section2 h2 {
+        margin-top: 15px !important;
+        font-size: 26px !important;
+    }
+    .section2 .padding-50 {
+        padding: 10px !important;
+    }
+    .section2 .padding-50 .width-80-r {
+        width: 70% !important;
+        margin-left: 0% !important;
+    }
+    .section2 .ipad-2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 {
+        margin-left: -25px;
+    }
+    .section2 .ipad-2 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .img-120 {
+        width: 75px !important;
+    }
+    .section2 .ipad-2 .text-size-20-vw {
+        font-size: 15px !important;
+    }
+    .section2 .ipad-2 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section3 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section3 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section3 .ipad-3 .width-100 {
+        width: 90%;
+        margin-left: 5%;
+    }
+    .section3 .ipad-3 .container-box2 {
+        margin-top: 20px !important;
+    }
+    .section3 .container-box2 .box {
+        margin: 5px 10px !important;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+    }
+    .section3 .container-box2 .box .width-60 {
+        width: 50% !important;
+        margin-left: 25%;
+    }
+    .section3 .container-box2 .box .text-size-20 {
+        font-size: 15px !important;
+    }
+    .section4 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section4 .margin-top-70 {
+        margin-top: 40px !important;
+    }
+    .section4 .width-70 {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section4 .ipad-4 .icon-number,
+    .section4 .ipad-4 .icon-number1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .section4 .ipad-4 .text-size-24 {
+        font-size: 20px !important;
+        line-height: 43px !important;
+    }
+    .section4 .ipad-4 .icon-number:before {
+        position: absolute;
+        content: "";
+        width: 400%;
+        height: 5px;
+        top: 18px;
+        margin-left: 60%;
+        z-index: -2;
+        background: #fff;
+    }
+    .section4 .ipad-4 .text-size-20 {
+        font-size: 15px;
+    }
+    .section4 .ipad-4 .margin-top-30 {
+        margin-top: 10px !important;
+    }
+    .section4 .ipad-4 .text-size-18 {
+        font-size: 14px;
+        margin-top: -10px !important;
+    }
+    .section4 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section4 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .background {
+        margin-top: 800px !important;
+        padding: 0;
+    }
+    .section5 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section5 .margin-top-70 {
+        margin-top: 30px !important;
+    }
+    .section5 .ipad-5 .width-70 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .title-blue {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        margin-top: 15px !important;
+        width: 40% !important;
+        margin-left: 30% !important;
+        height: 40px !important;
+    }
+    .section5 .container-box5 .box {
+        position: relative;
+        width: 180px !important;
+    }
+    .section5 .ipad-5 .padding-30 {
+        padding: 10px !important;
+    }
+    .section5 .ipad-5 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section5 .ipad-5 .width-80 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .img-5-light {
+        width: 40px !important;
+    }
+    .section5 .ipad-5 .pad2 .boder-left1 {
+        left: 35px !important;
+        top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .text-size-20-vw {
+        font-size: 15px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section5 .ipad-5 .text-size-28 {
+        font-size: 18px !important;
+        margin-top: 10px !important;
+    }
+    .value {
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .val {
+        margin-top: -10px !important;
+    }
+    .val .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .val .text-size-32 {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        font-weight: 700;
+    }
+    .val .text-size-24 {
+        font-size: 16px !important;
+    }
+    .section6 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section6 .margin-top-70 {
+        margin-top: 20px !important;
+    }
+    .section6 {
+        padding: 10px !important;
+    }
+    .section6 .ipad-6 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section6 .ipad-6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 {
+        padding: 5px 0 !important;
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 .box1 {
+        width: 274px !important;
+        height: 424px !important;
+        margin: 5px 5px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 5px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        background: #fff;
+        position: relative;
+        border-radius: 20px;
+        width: 270px !important;
+        height: 420px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 15px !important;
+    }
+    .section6 .container-box1 .box1 .width-50 {
+        width: 40% !important;
+        margin-left: 30% !important;
+    }
+    .section6 .container-box1 .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .section6 .container-box1 .box1 .text-size-24 {
+        font-size: 18px;
+    }
+    .section6 .container-box1 .box1 .text-size-20 {
+        font-size: 14px;
+    }
+    .section6 .container-box1 .title-ipad {
+        margin-top: -15px !important;
+    }
+    .section6 .margin-top-50 {
+        margin-top: 10px !important;
+    }
+    .section6 .ipad6-2 .text-size-20-vw {
+        font-size: 16px !important;
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-12 {
+        font-size: 16px !important;
+        margin-top: 20px !important;
+    }
+    .section7 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section7 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section7 .ipad-7 .width-80-r {
+        margin-top: 40px !important;
+        width: 93% !important;
+        margin-left: 7%;
+    }
+    .width-80-desktop {
+        width: 90% !important;
+    }
+    .section7 .titleheading {
+        padding: 8px !important;
+        font-size: 15px !important;
+    }
+    .section7 .titleheading img {
+        width: 28px !important;
+    }
+    .section7 .titleheading .title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section7 .panel-titleheading {
+        padding: 8px !important;
+        font-size: 15px !important;
+    }
+    .section7 .panel-titleheading img {
+        width: 28px !important;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section8 .title-ipad8 {
+        font-size: 26px !important;
+    }
+    .section8 .margin-top-70 {
+        margin-top: 20px !important;
+    }
+    .section8 .text-bold {
+        font-size: 22px;
+    }
+    .section9 {
+        width: 100%;
+        padding: 20px 15px !important;
+    }
+    .section9 .form-box {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        padding-left: 25px !important;
+        font-size: 16px !important;
+        margin-left: -10px !important;
+    }
+    .section10 .items .text-size-20-desktop {
+        font-size: 16px !important;
+        margin-left: 10px !important;
+    }
+    .section10 .items .title {
+        width: 100% !important;
+    }
+    .section10 .ipad-2 img {
+        width: 60px !important;
+    }
+}
+
+@media (max-width:950px) {
+    .banner .icon-champion .img-120 {
+        width: 60px;
+    }
+    .banner .width-70 {
+        font-size: 12px !important;
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section1 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section1 .ipad-1 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section1 .img-150 {
+        margin-left: 20px;
+        width: 100px;
+    }
+    .section1 p {
+        font-size: 14px !important;
+    }
+    .section1 p span {
+        font-size: 14px !important;
+    }
+    .section2 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section2 .padding-50 {
+        padding: 20px !important;
+    }
+    .section2 .padding-50 .width-80-r {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section2 .ipad-2 .margin-top-40 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section2 .ipad-2 .img-120 {
+        width: 80px !important;
+    }
+    .section2 .ipad-2 .text-size-20-vw {
+        font-size: 16px !important;
+    }
+    .section2 .ipad-2 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section3 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section3 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section3 .ipad-3 .width-100 {
+        width: 90%;
+        margin-left: 5%;
+    }
+    .section3 .ipad-3 .container-box2 {
+        margin-top: 20px !important;
+    }
+    .section3 .container-box2 .box {
+        margin: 5px 10px !important;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+    }
+    .section3 .container-box2 .box .width-60 {
+        width: 50% !important;
+        margin-left: 25%;
+    }
+    .section3 .container-box2 .box .text-size-20 {
+        font-size: 15px !important;
+    }
+    .section4 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section4 .margin-top-70 {
+        margin-top: 40px !important;
+    }
+    .section4 .width-70 {
+        width: 80% !important;
+        margin-left: 10% !important;
+    }
+    .section4 .ipad-4 .icon-number,
+    .section4 .ipad-4 .icon-number1 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .section4 .ipad-4 .text-size-24 {
+        font-size: 20px !important;
+        line-height: 43px !important;
+    }
+    .section4 .ipad-4 .icon-number:before {
+        position: absolute;
+        content: "";
+        width: 400%;
+        height: 5px;
+        top: 18px;
+        margin-left: 60%;
+        z-index: -2;
+        background: #fff;
+    }
+    .section4 .ipad-4 .text-size-20 {
+        font-size: 15px;
+    }
+    .section4 .ipad-4 .margin-top-30 {
+        margin-top: 10px !important;
+    }
+    .section4 .ipad-4 .text-size-18 {
+        font-size: 14px;
+        margin-top: -10px !important;
+    }
+    .section4 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section4 .text-size-20-vw {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+    }
+    .background {
+        margin-top: 360px !important;
+        padding: 0;
+    }
+    .section5 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section5 .margin-top-70 {
+        margin-top: 30px !important;
+    }
+    .section5 .ipad-5 .width-70 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .title-blue {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        margin-top: 15px !important;
+        width: 40% !important;
+        margin-left: 30% !important;
+        height: 40px !important;
+    }
+    .section5 .container-box5 .box {
+        position: relative;
+        width: 180px !important;
+    }
+    .section5 .ipad-5 .padding-30 {
+        padding: 10px !important;
+    }
+    .section5 .ipad-5 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section5 .ipad-5 .width-80 {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .img-5-light {
+        width: 40px !important;
+    }
+    .section5 .ipad-5 .pad2 .boder-left1 {
+        left: 35px !important;
+        top: 20px !important;
+    }
+    .section5 .ipad-5 .pad2 .text-size-20-vw {
+        font-size: 15px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 {
+        margin-top: 10px !important;
+    }
+    .section5 .ipad-5 .pad2 .margin-top-40 .margin-top-10 {
+        margin-top: 0px !important;
+    }
+    .section5 .ipad-5 .text-size-28 {
+        font-size: 18px !important;
+        margin-top: 10px !important;
+    }
+    .value {
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .val {
+        margin-top: -10px !important;
+    }
+    .val .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .val .text-size-32 {
+        font-size: 20px !important;
+        line-height: 40px !important;
+        font-weight: 700;
+    }
+    .val .text-size-24 {
+        font-size: 16px !important;
+    }
+    .section6 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section6 .margin-top-70 {
+        margin-top: 20px !important;
+    }
+    .section6 {
+        padding: 10px !important;
+    }
+    .section6 .ipad-6 .text-size-20 {
+        font-size: 16px !important;
+    }
+    .section6 .ipad-6 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 {
+        padding: 5px 0 !important;
+        margin-top: 20px !important;
+    }
+    .section6 .container-box1 .box1 {
+        width: 274px !important;
+        height: 424px !important;
+        margin: 5px 5px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 5px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        background: #fff;
+        position: relative;
+        border-radius: 20px;
+        width: 270px !important;
+        height: 420px !important;
+    }
+    .section6 .container-box1 .box1 .padding-30 {
+        padding: 15px !important;
+    }
+    .section6 .container-box1 .box1 .width-50 {
+        width: 40% !important;
+        margin-left: 30% !important;
+    }
+    .section6 .container-box1 .margin-top-20 {
+        margin-top: 10px !important;
+    }
+    .section6 .container-box1 .box1 .text-size-24 {
+        font-size: 18px;
+    }
+    .section6 .container-box1 .box1 .text-size-20 {
+        font-size: 14px;
+    }
+    .section6 .container-box1 .title-ipad {
+        margin-top: -15px !important;
+    }
+    .section6 .margin-top-50 {
+        margin-top: 10px !important;
+    }
+    .section6 .ipad6-2 .text-size-20-vw {
+        font-size: 16px !important;
+        margin-top: 20px !important;
+    }
+    .section6 .ipad6-2 .text-size-12 {
+        font-size: 16px !important;
+        margin-top: 20px !important;
+    }
+    .section7 h2 {
+        margin-top: 10px !important;
+        font-size: 26px !important;
+    }
+    .section7 .margin-top-50 {
+        margin-top: 20px !important;
+    }
+    .section7 .ipad-7 .width-80-r {
+        margin-top: 40px !important;
+        width: 93% !important;
+        margin-left: 7%;
+    }
+    .width-80-desktop {
+        width: 90% !important;
+    }
+    .section7 .titleheading {
+        padding: 8px !important;
+        font-size: 15px !important;
+    }
+    .section7 .titleheading img {
+        width: 28px !important;
+    }
+    .section7 .titleheading .title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section7 .panel-titleheading {
+        padding: 8px !important;
+        font-size: 15px !important;
+    }
+    .section7 .panel-titleheading img {
+        width: 28px !important;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 40px !important;
+        margin-right: 12px !important;
+    }
+    .section8 .title-ipad8 {
+        font-size: 26px !important;
+    }
+    .section8 .margin-top-70 {
+        margin-top: 20px !important;
+    }
+    .section8 .text-bold {
+        font-size: 22px;
+    }
+    .section9 {
+        width: 100%;
+        padding: 20px 15px !important;
+    }
+    .section9 .form-box {
+        width: 90% !important;
+        margin-left: 5% !important;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        padding-left: 25px !important;
+        font-size: 16px !important;
+        margin-left: -10px !important;
+    }
+    .section10 .items .text-size-20-desktop {
+        font-size: 16px !important;
+        margin-left: 10px !important;
+    }
+    .section10 .items .title {
+        width: 100% !important;
+    }
+    .section10 .ipad-2 img {
+        width: 60px !important;
+    }
+}
+
+@media (max-width:600px) {
+    .desktop {
+        display: none;
+    }
+    .ipad {
+        display: none;
+    }
+    .mobile {
+        display: block;
+    }
+}
+
+.banner {
+    width: 100%;
+    background: #EDF0F7;
+}
+
+.banner .bg img {
+    width: 100%;
+}
+
+.banner .content {
+    text-align: center;
+    width: 60%;
+    position: absolute;
+    top: 10px;
+}
+
+@media (max-width:700px) {
+    .banner .content {
+        text-align: center;
+        width: 100%;
+        position: relative;
+        top: 10px;
+    }
+    .logo {
+        display: none;
+    }
+    .slogann {
+        font-size: 1.8em !important;
+    }
+    .slogan {
+        text-transform: uppercase;
+        font-weight: 800 !important;
+        font-size: 2.2em !important;
+    }
+    .buttonred {
+        width: 70% !important;
+        font-size: 18px !important;
+        line-height: 2 !important;
+        font-weight: 700 !important;
+    }
+}
+
+.cl {
+    float: left;
+}
+
+.logo {
+    max-width: 20%;
+    margin-top: 6%;
+    margin-bottom: 2%;
+}
+
+.slogann {
+    font-weight: 600;
+    margin: 30px 0 15px;
+    font-size: 2.5em;
+    color: #4E67FF;
+}
+
+.slogan {
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 15px 0 30px;
+    font-size: 3em;
+    color: #4E67FF;
+}
+
+.buttonred {
+    background: linear-gradient(180deg, #FF5757 -0.6%, #CE2727 99.4%);
+    border-radius: 25px;
+    height: 55px;
+    width: 32%;
+    min-width: 300px;
+    border: none;
+    font-size: 24px;
+    line-height: 2;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #fff !important;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.buttonred:hover {
+    background: linear-gradient(180deg, #FF5757 -0.6%, #a71a1a 99.4%);
+}
+
+.icon-champion .desktop img {
+    width: 50%;
+}
+
+.icon-champion .mobile img {
+    width: 80%;
+}
+
+.icon-champion .desktop p {
+    font-size: 1vw;
+}
+
+.icon-champion .mobile p {
+    text-align: left;
+    font-size: 18px;
+    margin-left: 10px;
+    margin-top: 20px;
+}
+
+.img-150 {
+    width: 150px;
+}
+
+.img-120 {
+    width: 120px;
+}
+
+.img-80 {
+    width: 80px;
+}
+
+.img-50 {
+    width: 50px;
+}
+
+.img-40 {
+    width: 40px;
+}
+
+.img-5-light {
+    width: 80px;
+}
+
+.width-20 {
+    width: 20px;
+}
+
+.boder-right {
+    margin-right: 5%;
+    border-right: 2px dashed #F44336;
+}
+
+.boder-left {
+    margin-left: 7%;
+    border-left: 2px dashed #0DAB39;
+}
+
+.boder-left11 {
+    margin-left: 8%;
+    border-left: 2px solid #F44336;
+    z-index: 2;
+}
+
+.boder-left12 {
+    margin-left: 8%;
+    border-left: 2px solid #0DAB39;
+    z-index: 12;
+}
+
+.margin--left {
+    margin-left: -5.5%;
+}
+
+.margin--left-mobile {
+    margin-left: -6%;
+}
+
+.circel1 {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    z-index: 5;
+    background: #F44336;
+    margin-left: -23px;
+    margin-top: 10px;
+}
+
+.circel1::after {
+    content: '';
+}
+
+.circel2 {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    z-index: 5;
+    background: #0DAB39;
+    margin-left: -23px;
+    margin-top: 10px;
+}
+
+.circel2::after {
+    content: '';
+}
+
+.bg-color-blue {
+    background: linear-gradient(269.97deg, #2EE2FF 1.64%, #4C6DFF 97.33%);
+}
+
+.section1 .boder-blue {
+    --borderWidth: 2px;
+    background: #fff;
+    position: relative;
+    border-radius: 22px;
+}
+
+.section1 .boder-blue::after {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--borderWidth));
+    left: calc(-1 * var(--borderWidth));
+    height: calc(100% + var(--borderWidth) * 2);
+    width: calc(100% + var(--borderWidth) * 2);
+    background: linear-gradient(357deg, rgba(73, 125, 255, 1) 0%, rgba(47, 224, 255, 1) 100%);
+    border-radius: 25px;
+    z-index: -1;
+}
+
+.section2 .container-box2 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.section2 .container-box2 .box {
+    width: 50%;
+    padding: 15px;
+}
+
+.section2 .container-box2 .box .phone-2 {
+    width: 100%;
+    padding: 5px;
+    min-width: 350px;
+    max-width: 600px;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section2 .container-box2 .box .box1 .items p {
+    position: absolute;
+    width: 90%;
+    margin-left: 150px;
+    margin-top: -110px;
+}
+
+.section2 .container-box2 .box .box1 .items img {
+    position: absolute;
+    width: 100px;
+    margin-left: 150px;
+    margin-top: -110px;
+}
+
+.section3 .container-box2 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.section3 .container-box2 .box {
+    margin: 5px 20px;
+    width: 350px;
+    height: 480px;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #F2F3F6 0%, #D5D7E3 100%);
+}
+
+@media (max-width:700px) {
+    .section3 .container-box2 .box {
+        margin: 15px 5px;
+        width: 100%;
+        height: 480px;
+        border-radius: 15px;
+        background: #fff;
+    }
+}
+
+.icon-number {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    margin-left: 40%;
+    border-radius: 50%;
+}
+
+@media (max-width:700px) {
+    .icon-number {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        margin-top: 20px;
+        background: #fff;
+        margin-left: 45%;
+        border-radius: 50%;
+    }
+}
+
+.icon-number1 {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    margin-left: 40%;
+    border-radius: 50%;
+}
+
+.icon-number:before {
+    position: absolute;
+    content: "";
+    width: 500%;
+    height: 5px;
+    top: 30px;
+    margin-left: 70%;
+    z-index: -2;
+    background: #fff;
+}
+
+.background {
+    position: absolute;
+    width: 100%;
+    z-index: -10;
+    margin-top: 300px;
+    padding: 0;
+}
+
+.background img {
+    height: 1182px;
+}
+
+.section4 .items {
+    width: 100%;
+}
+
+.section5 .boder-blue {
+    --borderWidth: 2px;
+    background: #fff;
+    position: relative;
+    border-radius: 22px;
+}
+
+.section5 .boder-blue::after {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--borderWidth));
+    left: calc(-1 * var(--borderWidth));
+    height: calc(100% + var(--borderWidth) * 2);
+    width: calc(100% + var(--borderWidth) * 2);
+    background: linear-gradient(357deg, rgba(73, 125, 255, 1) 0%, rgba(47, 224, 255, 1) 100%);
+    border-radius: 25px;
+    z-index: -1;
+}
+
+.section5 .title-blue {
+    z-index: 10;
+    text-align: center;
+    font-size: 25px;
+    line-height: 60px;
+    font-weight: 700;
+    color: #fff;
+    position: absolute;
+    margin-top: 12px;
+    width: 50%;
+    margin-left: 25%;
+    height: 55px;
+    background: linear-gradient(269.97deg, #2EE2FF 0.02%, #4C6DFF 99.97%);
+    border-radius: 10px;
+}
+
+.section5 .boder-left1 {
+    position: absolute;
+    left: 55px;
+    top: 70px;
+    height: 400px;
+    width: 3px;
+    background: linear-gradient(180deg, #31DBFF 0%, #468CFF 100%);
+}
+
+@media (max-width:700px) {
+    .section5 .title-blue {
+        z-index: 10;
+        text-align: center;
+        font-size: 15px;
+        line-height: 40px;
+        font-weight: 600;
+        color: #fff;
+        position: absolute;
+        margin-top: 18px;
+        width: 80%;
+        margin-left: 7%;
+        height: 40px;
+        background: linear-gradient(269.97deg, #2EE2FF 0.02%, #4C6DFF 99.97%);
+        border-radius: 10px;
+    }
+    .section5 .container-box5 {
+        position: relative;
+        margin-top: 40px;
+    }
+    .section5 .container-box5 .box {
+        width: auto !important;
+        padding: 15px;
+    }
+    .img-5-light {
+        width: 50px !important;
+    }
+    .value {
+        width: 100% !important;
+        height: 40px !important;
+    }
+    .value1 {
+        height: 40px !important;
+    }
+    .value2 {
+        height: 40px !important;
+    }
+    .value3 {
+        height: 40px !important;
+    }
+    .section5 .boder-left1 {
+        position: absolute;
+        height: 400px;
+        top: 0px;
+        margin-left: -12px;
+        z-index: -2;
+        width: 2px;
+        background: linear-gradient(180deg, #31DBFF 0%, #468CFF 100%);
+    }
+}
+
+.section5 .container-box5 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.section5 .container-box5 .box {
+    position: relative;
+    width: 280px;
+}
+
+.icon-5 {
+    width: 120px;
+}
+
+@media (max-width:1600px) {
+    .img-5-light {
+        width: 60px;
+    }
+    .section5 .boder-left1 {
+        left: 45px;
+    }
+    .icon-5 {
+        width: 90px;
+    }
+    .section5 .container-box5 .box {
+        position: relative;
+        width: 250px;
+    }
+}
+
+.value {
+    width: 90%;
+    background: #D2D4E0;
+    height: 50px;
+    border-radius: 25px;
+    color: #fff;
+}
+
+.value1 {
+    position: absolute;
+    width: 75%;
+    background: linear-gradient(90deg, #4E70FF 5.19%, #31E0FF 82.22%);
+    height: 50px;
+    border-radius: 25px;
+    color: #fff;
+}
+
+.value2 {
+    position: absolute;
+    width: 65%;
+    background: linear-gradient(90deg, #4E70FF 5.19%, #31E0FF 82.22%);
+    height: 50px;
+    border-radius: 25px;
+    color: #fff;
+}
+
+.value3 {
+    position: absolute;
+    width: 80%;
+    background: linear-gradient(90deg, #4E70FF 5.19%, #31E0FF 82.22%);
+    height: 50px;
+    border-radius: 25px;
+    color: #fff;
+}
+
+.section6 {
+    background: #EDF0F7;
+}
+
+.section6 .container-box1 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.section6 .container-box1 .box1 {
+    padding-left: 2px;
+    padding-top: 2px;
+    padding-right: 2px;
+    background: linear-gradient(357deg, rgba(73, 125, 255, 1) 0%, rgba(47, 224, 255, 1) 100%);
+    position: relative;
+    border-radius: 22px;
+    width: 364px;
+    height: 554px;
+    margin: 5px 20px;
+}
+
+.section6 .container-box1 .box1 .box {
+    background: #fff;
+    position: relative;
+    border-radius: 20px;
+    width: 360px;
+    height: 550px;
+}
+
+.section7 .titleheading {
+    width: 100%;
+    padding: 10px;
+    background: #EDF0F7;
+    font-size: 22px;
+    border-radius: 15px 15px 15px 0px;
+}
+
+.section7 .titleheading img {
+    margin-bottom: 10px;
+    position: absolute;
+    width: 30px;
+}
+
+.section7 .titleheading a {
+    color: #111;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.section7 .titleheading .title {
+    margin-left: 50px;
+    margin-right: 20px;
+}
+
+.section7 .panel-titleheading {
+    color: #555;
+    margin-top: 5px;
+    width: 100%;
+    padding: 10px;
+    background: #EDF0F7;
+    font-size: 22px;
+    border-radius: 0px 15px 15px 15px;
+}
+
+.section7 .panel-titleheading img {
+    margin-bottom: 10px;
+    position: absolute;
+    width: 30px;
+}
+
+.section7 .panel-titleheading .content-title {
+    margin-left: 50px;
+    margin-right: 20px;
+}
+
+.width-80-desktop {
+    width: 80%;
+}
+
+@media (max-width:700px) {
+    .section7 .titleheading {
+        width: 100%;
+        padding: 10px;
+        background: #EDF0F7;
+        font-size: 16px;
+        border-radius: 15px 15px 15px 0px;
+    }
+    .section7 .titleheading img {
+        margin-bottom: 10px;
+        position: absolute;
+        width: 25px;
+    }
+    .section7 .titleheading a {
+        color: #111;
+        text-decoration: none;
+        margin-top: 5px;
+    }
+    .section7 .titleheading .title {
+        margin-left: 50px;
+        margin-right: 20px;
+    }
+    .section7 .panel-titleheading {
+        color: #555;
+        margin-top: 5px;
+        width: 100%;
+        padding: 10px;
+        background: #EDF0F7;
+        font-size: 16px;
+        border-radius: 0px 15px 15px 15px;
+    }
+    .section7 .panel-titleheading img {
+        margin-bottom: 10px;
+        position: absolute;
+        width: 25px;
+    }
+    .section7 .panel-titleheading .content-title {
+        margin-left: 50px;
+        margin-right: 20px;
+    }
+    #countdown {
+        text-align: center;
+        width: 280px !important;
+    }
+    #countdown .sep {
+        position: absolute;
+        padding: 0 2px;
+        font-size: 20px !important;
+        position: relative;
+        color: #fff;
+    }
+    #countdown .label-time .text,
+    #countdown .label-time span {
+        text-align: center;
+    }
+    #countdown .label-time .text {
+        position: absolute;
+        margin-top: 50px;
+        font-size: 16px !important;
+        margin-left: 2px;
+    }
+    #countdown .label-time span {
+        font-weight: 600;
+        font-size: 20px !important;
+        padding: 8px 8px;
+        color: #fff;
+    }
+    .width-80-desktop {
+        width: 100% !important;
+    }
+}
+
+.section8 {
+    background: #EDF0F7;
+}
+
+#countdown {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 20px;
+    background: linear-gradient(101.03deg, #FF52E3 -17.52%, #A466EF 43.91%, #2980FF 126.32%);
+    width: 350px;
+    height: 50px;
+    line-height: 50px;
+    border-radius: 25px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#countdown .label-time,
+#countdown .sep {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+#countdown .sep {
+    position: absolute;
+    padding: 0 6px;
+    font-size: 28px;
+    position: relative;
+    color: #fff;
+}
+
+#countdown .label-time .text,
+#countdown .label-time span {
+    text-align: center;
+}
+
+#countdown .label-time .text {
+    position: absolute;
+    margin-top: 50px;
+    font-size: 20px;
+    margin-left: 5px;
+}
+
+#countdown .label-time span {
+    font-weight: 600;
+    font-size: 28px;
+    padding: 12px 12px;
+    color: #fff;
+}
+
+.container-box {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.container-box .box {
+    position: relative;
+    width: 400px;
+    height: 520px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    margin: 20px 40px;
+    transition: 0.5s;
+    border-radius: 15px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+.container-box .box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(357deg, rgba(13, 171, 57, 1) 0%, rgba(86, 236, 128, 1) 100%);
+    border-radius: 15px;
+}
+
+.container-box .box:nth-child(1)::before,
+.container-box .box:nth-child(1)::after {
+    background: linear-gradient(357deg, rgba(212, 45, 45, 1) 0%, rgba(252, 84, 84, 1) 100%);
+}
+
+.container-box .box span {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    right: 2px;
+    bottom: 2px;
+    background: #fff;
+    border-radius: 12px;
+    z-index: 2;
+}
+
+.container-box .box .content {
+    width: 100%;
+    margin-top: 50px;
+    position: relative;
+    z-index: 2;
+    padding: 20px 20px;
+}
+
+.container-box .box .content h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 5px;
+    line-height: 1.1em;
+}
+
+.container-box .box .content .price {
+    padding: 10px;
+    width: 70%;
+    margin-left: 15%;
+    border-bottom: 1px solid #919496;
+}
+
+.container-box .box .content .price del {
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    color: #919496;
+}
+
+.container-box .box .content .price p {
+    display: block;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 0;
+}
+
+.container-box .box .content .contents {
+    font-size: 16px;
+    padding: 5px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.container-box .box .content .contents .items {
+    width: 100%;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #111
+}
+
+.container-box .box .content .contents .items .clm1 {
+    width: 10%;
+    float: left;
+}
+
+.container-box .box .content .contents .items .clm1 i {
+    text-align: center;
+}
+
+.container-box .box .content .contents .items .clm2 {
+    width: 100%;
+}
+
+.container-box .box .icon_luachon {
+    position: absolute;
+    z-index: 100;
+    top: 15px;
+    left: -10px;
+    width: 200px;
+}
+
+.btn-lt {
+    width: 80%;
+    margin-left: 10%;
+    background: linear-gradient(180deg, #FF5757 -0.6%, #CE2727 99.4%);
+    border-radius: 25px;
+    height: 50px;
+    border: none;
+    line-height: 2;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #fff !important;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.btn-oy {
+    width: 80%;
+    margin-left: 10%;
+    background: linear-gradient(180deg, #56EC80 -0.6%, #0DAB39 99.4%);
+    border-radius: 25px;
+    height: 50px;
+    border: none;
+    line-height: 2;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #fff !important;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+@media (max-width:700px) {
+    .container-box .box {
+        margin: 20px 0px !important;
+    }
+    .container-box .box .content h2 {
+        font-size: 20px !important;
+        line-height: 1em !important;
+    }
+    .container-box .box .content .price {
+        padding: 10px;
+        width: 70%;
+        margin-left: 15%;
+        border-bottom: 1px solid #919496;
+    }
+    .container-box .box .content .price del {
+        display: block;
+        text-align: center;
+        font-size: 20px;
+        color: #919496;
+    }
+    .container-box .box .content .price p {
+        font-size: 28px !important;
+    }
+    .container-box .box .content .contents {
+        font-size: 14px !important;
+    }
+}
+
+.section9 {
+    padding: 50px;
+    background: linear-gradient(269.97deg, #2EE2FF 1.64%, #4C6DFF 97.33%);
+}
+
+.section9 .form-box {
+    width: 60%;
+    margin-left: 20%;
+    padding: 20px;
+    background: #FFF;
+    border-radius: 15px;
+    text-align: center;
+}
+
+@media (max-width:1600px) {
+    .section9 .form-box {
+        width: 70%;
+        margin-left: 15%;
+    }
+}
+
+@media (max-width:900px) {
+    .section9 .form-box {
+        width: 80%;
+        margin-left: 10%;
+    }
+}
+
+@media (max-width:600px) {
+    .section9 {
+        width: 100%;
+        padding: 30px 15px !important;
+    }
+    .section9 .form-box {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 5px;
+    }
+    .section9 .form-bottom {
+        padding: 0;
+    }
+    input[type="radio"]+label {
+        font-size: 14px !important;
+        margin-left: -10px !important;
+    }
+    .section9 .form-bottom button {
+        font-size: 16px !important;
+        height: 50px !important;
+        min-width: auto !important;
+        width: 90% !important;
+        margin-top: 40px !important;
+    }
+    .form-bottom .error {
+        text-align: left;
+        color: #F44336;
+        font-size: 16px !important;
+    }
+}
+
+.section4 .mobile-1 .items {
+    height: 480px !important;
+}
+
+@media (max-width:425px) {
+    .section4 .mobile-1 .items {
+        height: 360px !important;
+    }
+}
+
+form .input-row {
+    margin-top: 14px;
+}
+
+form .input-row:first-child {
+    margin-top: 0;
+}
+
+form .buttons {
+    padding-top: 10px;
+    text-align: center;
+}
+
+form .label {
+    display: block;
+    cursor: pointer;
+    padding-left: 34px;
+    position: relative;
+    line-height: 24px;
+    margin-bottom: 8px;
+}
+
+form .label img {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 24px;
+}
+
+form .input-text {
+    border: #333 solid 1px;
+    border-radius: 2px;
+    padding: 10px 34px;
+    width: 100%;
+    font-weight: normal;
+}
+
+form .input-wrap,
+form .input-item {
+    position: relative;
+}
+
+form .price {
+    display: block;
+    padding-top: 10px;
+    clear: both;
+    line-height: 1em;
+    text-align: center;
+}
+
+form .price del {
+    padding-right: 10px;
+}
+
+form .price ins {
+    font-weight: 600;
+    font-size: 1.5em;
+    text-decoration: none;
+    color: #0bbae7;
+}
+
+form .input-item {
+    float: left;
+    width: calc(50% - 10px);
+}
+
+input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 1px;
+    height: 1px;
+    border: 0;
+}
+
+input[type="radio"]+label {
+    position: relative;
+    padding-left: 2px;
+    line-height: 26px;
+    font-size: 20px;
+    margin-left: -10px;
+    cursor: pointer;
+    display: block;
+}
+
+input[type="radio"]+label:before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    border: #333 solid 1px;
+    border-radius: 2px;
+    width: 36px;
+    height: 36px;
+    text-align: center;
+}
+
+input[type="radio"]:checked+label:after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 0;
+    top: 4px;
+    left: 8px;
+    background: #0bbae7;
+}
+
+@media (min-width:700px) {
+    .form-bottom {
+        margin-top: 60px;
+    }
+    .form-bottom .input-row:not(.buttons) {
+        display: inline-block;
+        vertical-align: top;
+        margin-top: 0;
+        margin-bottom: 30px;
+        width: calc(50% - 21px);
+    }
+    .form-bottom .input-row:not(.buttons):nth-child(odd) {
+        margin-right: 15px;
+    }
+    .form-bottom .input-row:not(.buttons):nth-child(even) {
+        margin-left: 15px;
+    }
+}
+
+.form-bottom .error {
+    text-align: left;
+    color: #F44336;
+    font-size: 20px;
+}
+
+.section10 .items {
+    width: 100%;
+}
+
+.section10 .items img {
+    width: 30px;
+}
+
+.section10 .items .title {
+    width: 90%;
+}
+
+.header {
+    background: #fff;
+    padding: 12px 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 0 12px 0 rgba(0, 0, 0, .5);
+    text-align: center;
+}
+
+.header .btn-logo img {
+    height: 57px;
+}
+
+.padding-50-desktop {
+    padding: 50px;
+}
+
+.text-size-20-desktop {
+    font-size: 20px;
+}
+
+.logoft-desktop {
+    width: 100%;
+}
+
+@media (max-width:700px) {
+    .padding-50-desktop {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+    .text-size-20-desktop {
+        font-size: 15px !important;
+    }
+    .icon_btn_count {
+        position: absolute;
+        background: #fff;
+    }
+    .icon_btn_count {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        margin-left: 47%;
+        margin-top: 30px;
+        border-radius: 50%;
+    }
+}
+
+
+/* SWIPER */
+
+.swiper-container {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    /* Center slide text vertically */
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+}
+
+.swiper-button-next,
+.swiper-container-rtl .swiper-button-prev {
+    width: 50px;
+    position: absolute;
+    right: 0px;
+}
+
+.swiper-button-prev,
+.swiper-container-rtl .swiper-button-next {
+    width: 50px;
+    position: absolute;
+    left: 0px;
+}
+
+@media (max-width:700px) {
+    .section6 {
+        padding: 0 !important;
+    }
+    .section6 .container-fluid {
+        padding: 0 !important;
+    }
+    .section6 .container-box1 .box1 .box img {
+        width: 40% !important;
+        margin-left: 0% !important;
+        padding: 0 !important;
+    }
+    .section6 .container-box1 .box1 .box .text-size-24 {
+        font-size: 20px !important;
+    }
+    .section6 .container-box1 .box1 .box .text-size-22 {
+        font-size: 18px !important;
+    }
+    .section6 .container-box1 .box1 .box {
+        height: 430px !important;
+    }
+    .section6 .container-box1 .box1 {
+        height: 434px !important;
+    }
+}
