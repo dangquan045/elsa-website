@@ -8,15 +8,17 @@ from django.utils.translation import ugettext_lazy
 from django.views import View
 from django.http import HttpResponseNotFound, HttpResponse
 
+from api.cache_model import HtmlCacheKeys
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
 from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip, get_browser_lang
 from .models import PageConfig
-from elsawebsite.utils import ELSA_INFO
+from elsawebsite.utils import ELSA_INFO, s3
 import logging
 from django.utils import timezone
 from datetime import datetime
+logger = logging.getLogger(__name__)
 
 
 def to_date(s):
@@ -131,9 +133,20 @@ class ConfigEdit(View):
         data['expire'] = to_date(data['expire'])
         try:
             self._models.objects.update_or_create(defaults=data, id=_id)
+            self.clear_cache(f"/ema/{data.get('url_id')}/")
         except IntegrityError as e:
             return HttpResponse(json.dumps({'error': str(e)}), content_type='application/json', status=200)
         return HttpResponse(json.dumps({'success': _id}), content_type='application/json', status=200)
+
+    @staticmethod
+    def clear_cache(path):
+        # 1 path have many cache keys
+        keys = HtmlCacheKeys.get_keys(path)
+        for key in keys:
+            try:
+                s3.del_cache_key(key)
+            except Exception as ee:
+                logger.exception('del cache keys')
 
 
 class ConfigDuplicate(ConfigEdit):

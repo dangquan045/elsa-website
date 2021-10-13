@@ -14,7 +14,7 @@ def elsa_render(request, response=None, ttl=None):
     path = request.path
     country = get_country(request)
     user_language = request.LANGUAGE_CODE
-    cache_key = f"{path}__{country}__{user_language}"
+    cache_key = f"{path}__{country}__{user_language}"  # add date?
     if response:
         content = response.content
         set_cache_string(cache_key, content, ttl=ttl)
@@ -35,4 +35,4 @@ def elsa_render(request, response=None, ttl=None):
         return HttpResponse(content, content_type=None, status=None)
 
 
-elsa_cache = create_cache_decorator_for_get_view(elsa_render, 2 * 60 * 60)
+elsa_cache = create_cache_decorator_for_get_view(elsa_render, 1 * 60 * 60)  # cache 1 day
