@@ -41,9 +41,9 @@ class FundiinOrder(ElsaModel):
     phone = models.CharField(max_length=20)
     voucher = models.CharField(null=True, max_length=300)  # ELSA activation code
     membership = models.CharField(max_length=300)
-    discount_code = models.CharField(max_length=20)
+    discount_code = models.CharField(max_length=100)
     lead_source = models.CharField(null=True, max_length=160)
-    second_discount_code = models.CharField(null=True, max_length=20)
+    second_discount_code = models.CharField(null=True, max_length=100)
     price = models.FloatField()
     tag = models.CharField(null=True, max_length=100)
     payment_status = models.IntegerField(default=0)
