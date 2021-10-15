@@ -61,6 +61,7 @@ class LoginView(View):
         except:
             logger.exception(f"api/login {request.body}")
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=405)
+        request_type = data['type']
         if request_type != 'fb_login':
             if not self.check_capcha(request):
                 json_resp = {
@@ -77,7 +78,6 @@ class LoginView(View):
         password = data['password']
         finish_onboard = data['finish_onboard']
         facebook_token = data['facebook_token']
-        request_type = data['type']
         server = data['server']
         user_ip = real_ip(request)
         country = get_ip(request)
