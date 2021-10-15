@@ -611,6 +611,9 @@ tr:first-child {
     justify-content: center;
     width: 100vw !important;
 }
+.header-bg {
+    min-height: 340px;
+}
 @media (min-width: 1500px) {
     .plans-list {
         padding: 14rem 10rem 4rem;
@@ -623,6 +626,9 @@ tr:first-child {
     }
     #body-section-3 {
         height: 810px;
+    }
+    .header-bg {
+        min-height: 380px;
     }
 }
 @media (min-width: 1650px) {
@@ -644,6 +650,9 @@ tr:first-child {
     #body-section-3 {
         height: 890px;
     }
+    .header-bg {
+        min-height: 420px;
+    }
 }
 @media (min-width: 1800px) {
     .plans-list {
@@ -661,6 +670,9 @@ tr:first-child {
     #body-section-3 {
         height: 860px;
     }
+    .header-bg {
+        min-height: 515px;
+    }
 }
 @media (min-width: 2100px) {
     .post-slide .post-description{
@@ -669,8 +681,14 @@ tr:first-child {
     #body-section-3 {
         height: 800px;
     }
+    .header-bg {
+        min-height: 560px;
+    }
 }
 @media (min-width: 2400px) {
+    .header-bg {
+        min-height: 600px;
+    }
     .plans-list {
         padding: 14rem 38rem 4rem;
     }
@@ -700,6 +718,9 @@ tr:first-child {
     #body-section-3 {
         height: 870px;
     }
+    .header-bg {
+        min-height: 340px;
+    }
 }
 @media (max-width: 1300px) {
     .plans-list {
@@ -719,6 +740,9 @@ tr:first-child {
     }
     .post-slide .post-description{
         min-height: 355px;
+    }
+    .header-bg {
+        min-height: 325px;
     }
 }
 @media (max-width: 1200px) {
@@ -742,6 +766,9 @@ tr:first-child {
     }
     .post-slide .post-description{
         min-height: 420px;
+    }
+    .header-bg {
+        min-height: 300px;
     }
 }
 @media (max-width: 1100px) {
@@ -783,6 +810,9 @@ tr:first-child {
     }
     .post-slide .post-description{
         min-height: 260px;
+    }
+    .header-bg {
+        min-height: 275px;
     }
 }
 @media (max-width: 992px) {
@@ -887,6 +917,9 @@ tr:first-child {
     }
     .post-slide .post-description{
         min-height: 385px;
+    }
+    .header-bg {
+        min-height: 240px;
     }
 }
 @media (max-width: 768px) {
@@ -1033,6 +1066,9 @@ tr:first-child {
     table {
         border:none;
     }
+    .header-bg {
+        min-height: 690px;
+    }
 }
 @media (max-width: 576px) {
     #body-section-1 {
@@ -1085,6 +1121,9 @@ tr:first-child {
     #body-section-3 {
         height: 700px;
     }
+    .header-bg {
+        min-height: 540px;
+    }
 }
 @media (max-width: 414px) {
     #body-section-1 {
@@ -1113,6 +1152,9 @@ tr:first-child {
     }
     .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
         width: 133%;
+    }
+    .header-bg {
+        min-height: 370px;
     }
 }
 
