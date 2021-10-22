@@ -136,7 +136,10 @@ class DiscountAPI(BaseLeadView):
         zoho.update_crm_fields(data['crm_id'],  # WEB-813
                                {
                                    'Discount_Code': data['voucher'],
-                                   'Amount': int(data['crm_amount'])
+                                   'Amount': int(data['crm_amount']),
+                                   'Lead_Source': data['lead_source'],
+                                   'Package': data['membership'],
+                                   'Discount_Code_Selling_Price': data['discount_code']
                                },
                                _type="LEAD")
 

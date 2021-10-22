@@ -201,6 +201,7 @@ class DiscountSecond:
     Discount code that apply on real price offer to user
     """
     def __init__(self, price_reducing_second_code, used=False, method='', membership='', price='', prefix='', lead_source=''):
+        # used: mark the unique code is used (for COD) or not
         _ = UniqueDiscountCode.split(price_reducing_second_code)
         if len(_) == 2:
             discount_code, unique_code = _
@@ -208,11 +209,11 @@ class DiscountSecond:
         else:
             discount_code = price_reducing_second_code
             self.code = DiscountCode.get(code=discount_code)
-            if self.code:
+            if self.code:  # code is first discount code
                 if self.code.is_unique():
                     self.code = None
                 return
-            else:
+            else:   # code is second discount code
                 unique_code = price_reducing_second_code
                 _ = UniqueDiscountCode.get_dicount(unique_code)
                 if _:
