@@ -942,9 +942,9 @@ tr:first-child {
     .carousel-item {
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        transition: -webkit-transform 0s ease-in-out;
-        transition: transform 0s ease-in-out;
-        transition: transform 0s ease-in-out,-webkit-transform 0s ease-in-out;
+        transition: -webkit-transform 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 2.5s cubic-bezier(0.4, 0, 0.2, 1),-webkit-transform 2.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .appstore, .googleplay {
         height: 47px;
