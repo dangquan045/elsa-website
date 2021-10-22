@@ -268,7 +268,7 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def is_exist(cls, code):
-        if cls.objects.filter(unique_code=code).count() > 0:
+        if cls.objects.filter(unique_code__iexact=code).count() > 0:
             return True
         return False
 
@@ -288,15 +288,15 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def is_used(cls, code):
-        used = cls.objects.filter(unique_code=code, used=False).count() == 0
-        using = cls.objects.filter(unique_code=code, using=False).count() == 0
+        used = cls.objects.filter(unique_code__iexact=code, used=False).count() == 0
+        using = cls.objects.filter(unique_code__iexact=code, using=False).count() == 0
         # using = cls.objects.filter(unique_code=code, using=False, apply_times__lt=3).count() == 0
         return used, using
 
     @classmethod
     def get_dicount(cls, code):
         try:
-            obj = cls.objects.get(unique_code=code)
+            obj = cls.objects.filter(unique_code__iexact=code).get()
             used = obj.used
             using = obj.using
             discount_code = obj.discount_code
@@ -306,8 +306,8 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def start_using(cls, code):
-        cls.objects.filter(unique_code=code, using=False, apply_times__gt=1).update(using=True)
-        cls.objects.filter(unique_code=code, apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
+        cls.objects.filter(unique_code__iexact=code, using=False, apply_times__gt=1).update(using=True)
+        cls.objects.filter(unique_code__iexact=code, apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
 
     @classmethod
     def mark_used(cls, code, discount_code='', method='', membership='', price='', prefix='', lead_source=''):
@@ -325,7 +325,7 @@ class UniqueDiscountCode(models.Model):
         if lead_source:
             data['lead_source'] = lead_source
 
-        cls.objects.filter(unique_code=code, used=False).update(used=True, **data)
+        cls.objects.filter(unique_code__iexact=code, used=False).update(used=True, **data)
 
     @classmethod
     def batch_new(cls, quantity=1, discount_code='', chunk_size=100):
@@ -357,7 +357,7 @@ class UniqueDiscountCode(models.Model):
     def split(price_reducing_second_code):
         _ = price_reducing_second_code.split('-')
         if len(_) == 2:
-            return (_[0], _[1].lower())
+            return _[0], _[1].lower()
 
         for code in SPECIAL_CODES:
             if price_reducing_second_code.startswith(code):
@@ -373,6 +373,6 @@ class DiscountCodeRestriction(models.Model):
     @classmethod
     def get(cls, code):
         try:
-            return cls.objects.get(code=code)
+            return cls.objects.filter(code__iexact=code).get()
         except cls.DoesNotExist:
             return None
