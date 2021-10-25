@@ -1,12 +1,17 @@
-// window.dataLayer = window.dataLayer || [];
+(function (w, d, s, o, f, js, fjs) {
+    js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+    js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  })(window, document, "script", "gtag", "https://www.googletagmanager.com/gtag/js?id=UA-123524315-1");
 
-// function gtag() {
-//     dataLayer.push(arguments);
-// }
+window.dataLayer = window.dataLayer || [];
 
-// gtag('js', new Date());
+function gtag() {
+    dataLayer.push(arguments);
+}
 
-// gtag('config', 'UA-123524315-1');
+gtag('js', new Date());
+
+gtag('config', 'UA-123524315-1');
 
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
