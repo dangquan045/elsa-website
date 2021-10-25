@@ -1,6 +1,6 @@
 (function (w, d, s, o, f, js, fjs) {
     js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
-    js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+    js.src = f; fjs.parentNode.insertBefore(js, fjs);
   })(window, document, "script", "gtag", "https://www.googletagmanager.com/gtag/js?id=UA-123524315-1");
 
 window.dataLayer = window.dataLayer || [];
