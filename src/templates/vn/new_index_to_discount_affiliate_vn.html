@@ -1003,12 +1003,24 @@
                             <button class="btn btn-lt scroll_09 scroll-to-form">MUA NGAY</button>
                         </div>
                         <!-- TODO: using css for discount -->
-                        {% if prices.discount_percent|get_item:member > 80 %}
-                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/sale83.svg" %}" alt="">
+                        {% if prices.discount_percent|get_item:member > 84 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_85.svg" %}" alt="85%">
+                        {% elif prices.discount_percent|get_item:member > 83 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_84.svg" %}" alt="84%">
+                        {% elif prices.discount_percent|get_item:member > 80 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_83.svg" %}" alt="83%">
                         {% elif prices.discount_percent|get_item:member > 70 %}
-                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/sale79.svg" %}" alt="">
-                        {% elif prices.discount_percent|get_item:member > 9 %}
-                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/sale10.svg" %}" alt="">
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_79.svg" %}" alt="79%">
+                        {% elif prices.discount_percent|get_item:member > 27 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_30.svg" %}" alt="30%">
+                        {% elif prices.discount_percent|get_item:member > 22 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_25.svg" %}" alt="25%">
+                        {% elif prices.discount_percent|get_item:member > 17 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_20.svg" %}" alt="20%">
+                        {% elif prices.discount_percent|get_item:member > 12 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_15.svg" %}" alt="15%">
+                        {% elif prices.discount_percent|get_item:member > 4 %}
+                        <img class="icon_luachon" src="{% static "assets/vn/images/lp1/discount/discount_10.svg" %}" alt="10%">
                         {% endif %}
                     </div>
                 {% endfor %}
