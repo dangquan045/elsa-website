@@ -1,6 +1,6 @@
 var widget1;
 var widget2
-window.onloadRecaptchaCallback = function() {
+window.onloadCallback = function() {
         widget1 = grecaptcha.render('RecaptchaField1', {
         'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
         'size': "invisible",
