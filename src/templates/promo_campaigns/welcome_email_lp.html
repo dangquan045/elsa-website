@@ -14,7 +14,9 @@
           content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
     <meta name="author" content="ELSA Corporation">
     <meta propery="og:title" content="Elsa Super Sale!">
-    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <!-- <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png"> -->
+
+
     <meta name="google-site-verification" content=""/>
     <title>ELSA {{ deal_name }} </title>
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -61,50 +63,10 @@
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-PV9MWL5');</script> -->
     <!-- End Google Tag Manager -->
-    <!-- <style>
+    <style>
         .td {
             width: 655px;
         }
-        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
-          @media (min-width: 575px) {
-            #body-section {
-              height: 420px;
-            }
-          }
-      {% else %}
-        @media (min-width: 575px) {
-            #body-section {
-              height: 570px;
-            }
-          }
-      {% endif %}
-      {% if package_count == 1 %}
-        @media (max-width: 575px) {
-          #body-section {
-            height: 570px;
-          }
-        }
-        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
-          @media (max-width: 575px) {
-            #body-section {
-              height: 420px;
-            }
-          }
-        {% endif %}
-      {% else %}
-        @media (max-width: 575px) {
-          #body-section {
-            height: 850px;
-          }
-        }
-        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
-          @media (max-width: 575px) {
-            #body-section {
-              height: 740px;
-            }
-          }
-        {% endif %}
-      {% endif %}
       {% if lang == 'ja' %}
       .slider-img {
             height: 1441px;
@@ -115,8 +77,8 @@
             padding:2rem 2rem;
           }
       {% endif %}
-  </style> -->
-  {% block CustomStyle %}{% endblock %}
+  </style>
+  {% block CustomStyle %}
   <style>
     #js-elsa-signup {
       z-index: 99999999;
@@ -239,14 +201,14 @@
         }
     }
 </style>
-
+  {% endblock %}
 </head>
 <body class="">
 <body>
     <div class="welcome-header-bg">
         <div class="row">
             <div class="col-lg-12">   
-                <a href="/">
+                <a href="/b2b/homepage">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo"/>
                 </a>
             </div>
