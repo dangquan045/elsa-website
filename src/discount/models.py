@@ -247,6 +247,7 @@ class DiscountCode(models.Model):
 class UniqueDiscountCode(models.Model):
     unique_code = models.CharField(max_length=20, primary_key=True)
     discount_code = models.CharField(max_length=20, null=True)
+    input_code = models.CharField(max_length=40, null=True, blank=True)
     used = models.BooleanField(default=False)
     using = models.BooleanField(default=False)
     apply_times = models.IntegerField(default=0)

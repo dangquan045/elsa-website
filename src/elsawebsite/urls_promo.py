@@ -54,6 +54,7 @@ urlpatterns = [
     url(r"^referral/$", promotion_views.ReferralView.as_view(), name="referral"),
     url(r"^referral/(?P<encoded_string>.*)/$", promotion_views.ReferralView.as_view(), name="referral"),
     url(r"^main-pro$", promotion_views.MainPro.as_view(), name="main-pro"),
+    url(r"^welcome$", promotion_views.WelcomeEmail.as_view(), name="welcome"),
 ]
 
 
