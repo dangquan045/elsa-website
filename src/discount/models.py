@@ -269,7 +269,7 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def is_exist(cls, code):
-        if cls.objects.filter(unique_code__iexact=code).count() > 0:
+        if cls.objects.filter(unique_code=str(code).lower()).count() > 0:
             return True
         return False
 
@@ -289,15 +289,15 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def is_used(cls, code):
-        used = cls.objects.filter(unique_code__iexact=code, used=False).count() == 0
-        using = cls.objects.filter(unique_code__iexact=code, using=False).count() == 0
+        used = cls.objects.filter(unique_code=str(code).lower(), used=False).count() == 0
+        using = cls.objects.filter(unique_code=str(code).lower(), using=False).count() == 0
         # using = cls.objects.filter(unique_code=code, using=False, apply_times__lt=3).count() == 0
         return used, using
 
     @classmethod
     def get_dicount(cls, code):
         try:
-            obj = cls.objects.filter(unique_code__iexact=code).get()
+            obj = cls.objects.filter(unique_code=str(code).lower()).get()
             used = obj.used
             using = obj.using
             discount_code = obj.discount_code
@@ -307,8 +307,8 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def start_using(cls, code):
-        cls.objects.filter(unique_code__iexact=code, using=False, apply_times__gt=1).update(using=True)
-        cls.objects.filter(unique_code__iexact=code, apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
+        cls.objects.filter(unique_code=str(code).lower(), using=False, apply_times__gt=1).update(using=True)
+        cls.objects.filter(unique_code=str(code).lower(), apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
 
     @classmethod
     def mark_used(cls, code, discount_code='', method='', membership='', price='', prefix='', lead_source=''):
@@ -326,26 +326,39 @@ class UniqueDiscountCode(models.Model):
         if lead_source:
             data['lead_source'] = lead_source
 
-        cls.objects.filter(unique_code__iexact=code, used=False).update(used=True, **data)
+        cls.objects.filter(unique_code=str(code).lower(), used=False).update(used=True, **data)
+
+    @classmethod
+    def is_exist_discount_code(cls, code):
+        if cls.objects.filter(discount_code__iexact=code).count() > 0:
+            return True
+        return False
 
     @classmethod
     def batch_new(cls, quantity=1, discount_code='', chunk_size=100):
         bulk = []
+        unique_codes = []
         codes = []
+        # if cls.is_exist_discount_code(discount_code):
         for i in range(int(quantity)):
             code_len = 8
-            unique_code = str(uuid.uuid4()).replace('-', '')[:code_len]
-            while cls.is_exist(unique_code):
+            unique_code = str(uuid.uuid4()).replace('-', '')[:code_len].lower()
+            while unique_code in unique_codes or cls.is_exist(unique_code):
                 code_len += 1
-                unique_code = str(uuid.uuid4()).replace('-', '')[:code_len]
-            if discount_code:
-                obj = cls(unique_code=unique_code, discount_code=discount_code)
-            else:
-                obj = cls(unique_code=unique_code)
+                unique_code = str(uuid.uuid4()).replace('-', '')[:code_len].lower()
+            unique_codes.append(unique_code)
+
+        for unique_code in unique_codes:
             if discount_code in SPECIAL_CODES:
-                codes.append(f'{discount_code}{unique_code}')
+                codes.append(f'{discount_code.upper()}{unique_code.upper()}')
+            elif discount_code:
+                codes.append(f'{discount_code.upper()}-{unique_code.upper()}')
             else:
-                codes.append(f'{discount_code}-{unique_code}')
+                codes.append(unique_code.upper())
+            if discount_code:
+                obj = cls(unique_code=unique_code, discount_code=discount_code, input_code=codes[-1])
+            else:
+                obj = cls(unique_code=unique_code, input_code=codes[-1])
             bulk.append(obj)
             if len(bulk) >= chunk_size:
                 cls.objects.bulk_create(bulk)
