@@ -60,6 +60,7 @@ function selectPackage(package) {
             }
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+        $('.pro-date').text(shortMonths[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear());
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         membership = `${package}_credit`;

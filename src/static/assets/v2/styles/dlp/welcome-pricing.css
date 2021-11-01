@@ -1,0 +1,502 @@
+.welcome-header-bg, #pricing-section{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+.welcome-header-bg {
+    background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    padding: 4rem;
+}
+#pricing-section {
+    background:  url(https://d1t11jpd823i7r.cloudfront.net/dlp/pricing-bg.svg);
+    background-size: 85%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #F2F7FF;
+    height: 1700px;
+}
+.pricing-section {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.welcome-header-bg h1 {
+    font-size: 5rem;
+    margin-top:-2.5rem;
+    font-family: 'SF Pro Display Heavy';
+	background: linear-gradient(181.23deg, #6AC8FF -434.22%, #46DF83 -114.6%, #F8DA49 201.45%);;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+.welcome-header-bg img {
+    height: 76px;
+    width: 223px;
+}
+.welcome-header-bg p {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    color: white;
+    font-style: italic;
+    margin-top:-8.5rem;
+}
+.timer-bg {
+    position: absolute;
+    bottom: 0;
+    opacity: 0.5;
+}
+.giftbox {
+    position: absolute;
+    border-radius: 98px;
+    top: 65px;
+    background-color: #F2F7FF;
+    border: 1px solid #121131;
+}
+.giftbox img {
+    width: 71px;
+    margin: 27px;
+}
+#pricing-section hr {
+    width: 322px;
+    position: absolute;
+    background-color: #121131;
+    margin-top: 8rem;
+}
+.pricing-title{
+    position: absolute;
+    color: #021131;
+    font-size: 3.125rem;
+    font-weight: 700;
+    line-height: 3.675rem;
+    top: 200px;
+}
+.package-box {
+    position: absolute;
+    top:20rem;
+    z-index: 99999999;
+}
+.membership-box {
+    background: rgba(196, 196, 196, 0.2);
+    border: 6px solid #292846;
+    color: #121131;
+    border-radius: 24px 24px 0 0;
+    min-height: 742px;
+    width: 671px;
+    margin-top: 3.75rem;
+}
+.membership-box h2 {
+    background: #292846;
+    border-radius: 24px 24px 0 0;
+    margin: -2px;
+    color: #FAFAFA;
+    font-size: 43px;
+    line-height: 52px;
+    font-weight: 700;
+    padding: 1.25rem;
+}
+.membership-box img {
+    position: absolute;
+    right: -52px;
+    top: 198px;
+}
+.membership-box .button {
+    cursor: pointer;
+    background: #D45745;
+    border-radius: 70px;
+    padding: 2rem 4.65rem;
+    font-weight: 700;
+    font-size: 3.125rem;
+    line-height: 3.75rem;
+    color: white !important;
+    position: absolute;
+    bottom: -56px;
+    left: 17%;
+}
+.coupon-text {
+    position: absolute;
+    right: 12px;
+    top: 266px;
+    font-size: 22px;
+    line-height: 26px;
+    font-weight: 700;
+    text-align: left;
+    color: white;
+    -webkit-transform: rotate(16.02deg);
+    -moz-transform: rotate(16.02deg);
+    -ms-transform: rotate(16.02deg);
+    -o-transform: rotate(16.02deg);
+}
+.coupon-text span {
+    font-size: 3.5rem;
+    font-family: 'SF Pro Display Heavy';
+    line-height: 1;
+}
+.coupon-text b {
+    font-size: 2.25rem;
+    font-family: 'SF Pro Display Heavy';
+}
+.price-strike {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-top: 5.5rem;
+    color: #272643;
+}
+.price-strike span {
+    font-size: 2.25rem;
+    position: absolute;
+    top: 264px;
+}
+.membership-box hr {
+    width: 267px !important;
+    background-color: #FD3C37 !important;
+    height: 4px;
+    top: 162px;
+    left: 214px;
+    z-index: 999;
+}
+.membership-box .button:hover {
+    text-decoration: none;
+}
+.price-text {
+    font-size: 2.675rem;
+    line-height: 3.125rem;
+    margin-top: 4rem;
+}
+.price-text-1 {
+    font-size: 2.675rem;
+    line-height: 3.125rem;
+    margin-top: -2.5rem;
+}
+.price {
+    font-size: 8rem;
+    font-weight: 700;
+    font-family: 'SF Pro Display Heavy';
+    color: #292846;
+    margin-top: -2rem;
+}
+.price span {
+    font-size: 4.25rem;
+    position: absolute;
+    top: 480px;
+}
+#countdown-text {
+    position: absolute;
+    bottom: 380px;
+    font-weight: 300;
+    opacity: 0.9;
+    font-size: 2.5rem;
+    line-height: 3rem;
+}
+#countdown-text b {
+    font-family: 'SF Pro Display Heavy';
+}
+#countdown {
+    bottom: 142px !important;
+}
+.digits {
+    background: #E5E5E5;
+    width: 207px;
+    height: 214px;
+    border-radius: 30px;
+    opacity: 0.9;
+    padding: 2rem;
+}
+.digits span {
+    font-size: 7rem !important;
+    line-height: 6.5rem !important;
+}
+.digits b {
+    font-size: 2.125rem;
+    line-height: 2.5rem;
+    font-weight: 300;
+}
+#countdown ul li {
+    margin: 0 0.5rem;
+}
+.saperator {
+    font-size: 5rem !important;
+    position: absolute;
+    top: 145px;
+    margin: 0 -10px;
+}
+
+@media (max-width: 2600px) {
+    .welcome-header-bg p {
+        margin-top:-17.5rem;
+    }
+    .welcome-header-bg {
+        min-height: 1080px;
+    }
+}
+@media (max-width: 2400px) {
+    .welcome-header-bg p {
+        margin-top:-15.5rem;
+    }
+    .welcome-header-bg {
+        min-height: 940px;
+    }
+}
+@media (max-width: 2100px) {
+    .welcome-header-bg p {
+        margin-top:-12.5rem;
+    }
+    .welcome-header-bg {
+        min-height: 810px;
+    }
+}
+@media (max-width: 1800px) {
+    .welcome-header-bg p {
+        margin-top:-9.5rem;
+    }
+    .welcome-header-bg {
+        min-height: 675px;
+    }
+}
+@media (max-width: 1600px) {
+    .welcome-header-bg p {
+        margin-top:-9.0rem;
+    }
+    .welcome-header-bg {
+        min-height: 645px;
+    }
+}
+@media (max-width: 1500px) {
+    .welcome-header-bg {
+        min-height: 610px;
+    }
+    .welcome-header-bg p {
+        margin-top:-8.0rem;
+    }
+}
+@media (max-width: 1400px) {
+    .welcome-header-bg p {
+        margin-top:-7rem;
+    }
+    .welcome-header-bg {
+        min-height: 575px;
+    }
+}
+@media (max-width: 1300px) {
+    .welcome-header-bg p {
+        margin-top:-6rem;
+    }
+    .welcome-header-bg {
+        min-height: 530px;
+    }
+}
+@media (max-width: 1200px) {
+    .welcome-header-bg p {
+        margin-top:-5rem;
+    }
+    .welcome-header-bg {
+        min-height: 480px;
+    }
+}
+@media (max-width: 1100px) {
+    .welcome-header-bg p {
+        margin-top:-4rem;
+    }
+    .welcome-header-bg {
+        min-height: 430px;
+    }
+    .membership-box {
+        width: 640px;
+    }
+    #pricing-section {
+        background-size: 100%;
+    }
+    .membership-box hr {
+        width: 168px !important;
+    }
+    .membership-box .button {
+        left: 15%;
+    }
+}
+@media (max-width: 992px) {
+    #countdown {
+        bottom: 74px !important;
+    }
+    #countdown ul li {
+        margin: 0 0.125rem;
+    }
+    #countdown-text {
+        font-size: 1rem;
+        line-height: 1rem;
+        bottom: 156px;
+    }
+    #countdown {
+        bottom: 51px !important;
+    }
+    .digits {
+        width: 75px;
+        height: 77px;
+        border-radius: 12px;
+        padding: 0.5rem; 
+    }
+    .digits span {
+        font-size: 2.675rem !important;
+        line-height: 2rem !important;
+    }
+    .digits b {
+        font-size: 0.75rem;
+        line-height: 0.875rem;
+    }
+    .saperator {
+        font-size: 2rem !important;
+        top: 96px;
+        margin: 0 -4px;
+    }
+    .welcome-header-bg {
+        min-height: 345px;
+        padding: 2.25rem;
+    }
+    .welcome-header-bg h1 {
+        font-size: 2rem;
+        padding-top: 2rem;
+        line-height: 2.5rem;
+    }
+    .welcome-header-bg p {
+        font-size: 1rem;
+        line-height: 1.25rem;
+    }
+    .welcome-header-bg img {
+        height: 40px;
+        width: 116px;
+    }
+    .giftbox {
+        top: 30px;
+    }
+    .giftbox img {
+        width: 26px;
+        margin: 9px;
+    }
+    #pricing-section hr {
+        width: 116px;
+        margin-top: 3.25rem;
+    }
+    .pricing-title {
+        font-size: 1.125rem;
+        line-height: 1.375rem;
+        top: 80px;
+        padding: 0 5rem;
+    }
+    .membership-box h2 {
+        border-radius: 12px 12px 0 0;
+        font-size: 1rem;
+        line-height: 1.125rem;
+        padding: 0.5rem;
+    }
+    .membership-box {
+        width: 243px;
+        min-height: 265px;
+        border: 2px solid #292846;
+    }
+    #pricing-section {
+        height: 660px;
+    }
+    .package-box {
+        top: 6rem;
+    }
+    .membership-box img {
+        right: -9px;
+        top: 108px;
+        width: 102px;
+    }
+    .coupon-text {
+        right: 14px;
+        top: 132px;
+        font-size: 8px;
+        line-height: 9px;
+    }
+    .coupon-text span {
+        font-size: 1.25rem;
+    }
+    .coupon-text b {
+        font-size: .75rem;
+    }
+    .membership-box hr {
+        width: 100px !important;
+        height: 2px;
+        top: 157px;
+        left: 86px;
+        margin-top: -1rem !important;
+    }
+    .price-strike {
+        font-size: 1.5rem;
+        margin-top: 2rem;
+    }
+    .price-strike span {
+        font-size: .75rem;
+        top: 133px;
+    }
+    .price-text {
+        font-size: 1rem;
+        line-height: 1.125rem;
+        margin-top: 0.5rem;
+    }
+    .price {
+        font-size: 3rem;
+        margin-top: -1.5rem;
+    }
+    .price span {
+        font-size: 1.5rem;
+        top: 202px;
+    }
+    .price-text-1 {
+        font-size: 1rem;
+        line-height: 1.125rem;
+        margin-top: -1.75rem;
+    }
+    .membership-box .button {
+        padding: 0.7rem 1.7rem;
+        font-weight: 700;
+        font-size: 1.125rem;
+        line-height: 1.375rem;
+        bottom: -20px;
+        left: 18%;
+    }
+    .timer-bg {
+        bottom: -180px;
+    }
+}
+@media (max-width: 768px) {
+    #pricing-section {
+        background-size: 100%;
+    }
+    .welcome-header-bg {
+        background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        min-height: 720px;
+    }
+    #pricing-section .mobile {
+        height: 535px;
+    }
+    .welcome-header-bg h1 {
+        font-size: 2.5rem;
+        padding: 1.5rem;
+        line-height: 3rem;
+    }
+    .welcome-header-bg p {
+        margin-top: -13rem;
+    }
+}
+@media (max-width: 576px) {
+    .welcome-header-bg p {
+        margin-top: -6rem;
+    }
+    .welcome-header-bg {
+        min-height: 430px;
+    }
+}
+@media (max-width: 414px) {
+    .welcome-header-bg p {
+        margin-top: -4.5rem;
+    }
+    .welcome-header-bg {
+        min-height: 360px;
+    }
+}

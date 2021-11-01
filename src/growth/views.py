@@ -42,7 +42,7 @@ class GrowthLandingPage(BaseLandingView):
         'BR': 'br',
         'ES': 'es',
     }
-    template = 'promo_campaigns/growth/growth_1.html'
+    template = 'promo_campaigns/growth/growth_global.html'
 
     def get_language_code(self, request, country):
         return self.lang_by_country.get(country, request.LANGUAGE_CODE)
@@ -74,10 +74,16 @@ class GrowthLandingPage(BaseLandingView):
             except:
                 logging.exception("set lang")
             # print(f'[country] {country} [user_language] {user_language}')
-            template = config.info.get('template') or self.template
+            template = self.template
+            if config.info.get('template') == 'welcome':
+                template = 'promo_campaigns/growth/welcome_global.html'
+
             if country.lower() == 'vn':
                 if config.info.get('use_vietnam_local_payment'):
                     template = 'promo_campaigns/growth/growth_vn.html'
+                    if config.info.get('template') == 'welcome':
+                        template = 'promo_campaigns/growth/welcome_vn.html'
+
             packages = config.info.get('pricing_boxes_setting')
             ROTW = config.info.get('price_discount_code', {}).get('ROTW')  # rest of the world
             self.prefix = config.info.get('price_discount_code', {}).get(country, ROTW)

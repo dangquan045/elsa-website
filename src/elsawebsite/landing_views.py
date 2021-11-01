@@ -291,6 +291,8 @@ class LandingPageDiscount(BaseLandingView):
             return 'vn/new_index_to_discount_in.html'
         if request.LANGUAGE_CODE.lower() == 'id':
             return 'vn/new_index_to_discount_id.html'
+        if request.LANGUAGE_CODE.lower() == 'vi':
+            return 'vn/new_index_to_discount_affiliate_vn.html'
         return self.get_template
 
 
@@ -344,22 +346,22 @@ class LandingPageBaseInf(LandingPageDiscount):
     }
 
 
-class LandingPageAffiliate(LandingPageDiscount):
-    get_template = 'vn/new_index_to_discount-new.html'
-    lead_source = "AFF"
-    prefix = 'AFFEN'
-    prefixes = {
-        'vi': 'AFFVN',
-        'en': 'AFFEN',
-        'ja': 'AFFJA',
-        'id': 'AFFID',
-        'es': 'AFFES',
-        'br': 'AFFBR',
-    }
-    url = '/aff'
-
-    def _get_template(self, request):
-        return self.get_template
+# class LandingPageAffiliate(LandingPageDiscount):
+#     get_template = 'vn/new_index_to_discount-new.html'
+#     lead_source = "AFF"
+#     prefix = 'AFFEN'
+#     prefixes = {
+#         'vi': 'AFFVN',
+#         'en': 'AFFEN',
+#         'ja': 'AFFJA',
+#         'id': 'AFFID',
+#         'es': 'AFFES',
+#         'br': 'AFFBR',
+#     }
+#     url = '/aff'
+#
+#     def _get_template(self, request):
+#         return self.get_template
 
 
 class ElsaVNAT(BaseLandingView):

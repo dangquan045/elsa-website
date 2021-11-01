@@ -587,6 +587,7 @@ class AppSpecialnph(ElsaProView):
 class Promembership(ElsaProView):
     pass
 
+
 class MainPro(ElsaProView):
     prefix = 'PROSUBEN'
     prefix_map = {
@@ -598,3 +599,7 @@ class MainPro(ElsaProView):
     }
     specified_language = 'en'
     template = 'promo_campaigns/main/pro_sub.html'
+
+
+class WelcomeEmail(ElsaProView):
+    template = 'promo_campaigns/welcome_email_lp.html'

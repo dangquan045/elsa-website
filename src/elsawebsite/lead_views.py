@@ -29,7 +29,7 @@ from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
-from elsawebsite.landing_views import LandingPageAffiliate
+from elsawebsite.landing_views import LandingPageDiscount
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.throttling import real_ip
 from zohoelsa.models import Leads, LeadsGlobal
@@ -1015,7 +1015,7 @@ class ValidatePayment(BaseView):
         })
 
 
-class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
+class AjaxGlobalLead(BaseLead, LandingPageDiscount):
     # TODO: /aff stops working -> refactor?
     def create_lead_global(self, crm_id, currency, country, lead_source, discount_code, membership,
                            search, email, name, phone, gclid_field):
