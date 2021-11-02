@@ -2,24 +2,25 @@ var widget1;
 var widget2;
 var widget3;
 var widget4;
+var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW'
 window.onloadCallback = function() {
         widget1 = grecaptcha.render('RecaptchaField1', {
-        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'sitekey' : sitekey,
         'size': "invisible",
         'callback' : onSubmitLogin
         });
         widget2 = grecaptcha.render('RecaptchaField2', {
-        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'sitekey' : sitekey,
         'size': "invisible",
         'callback' : onSubmitSignUp
         });
         widget3 = grecaptcha.render('RecaptchaField3', {
-        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'sitekey' : sitekey,
         'size': "invisible",
         'callback' : fbSubmitloginForm
         });
         widget4 = grecaptcha.render('RecaptchaField4', {
-        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'sitekey' : sitekey,
         'size': "invisible",
         'callback' : fbSubmitSignupForm
         });
