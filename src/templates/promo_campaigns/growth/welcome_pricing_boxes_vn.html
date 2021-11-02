@@ -3,76 +3,59 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
-<div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
-    <div class="col-md-10 col-sm-12 {% if info.display_type != 'comparing' %} col-lg-10 col-12 {% else %} col-10 col-lg-8 {% endif %}">
-      <div class="row">
-        {% for membership in info.pricing_boxes_setting  %}
-          {% if info.vietnam_allow_package and membership not in info.vietnam_allow_package %}
-          {%else %}
-          {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
-            <div class="col-lg-6 col-md-6 col-sm-6">
-              <div class="plan-box">
-                <div class="row" {% if distance_status == 1 and settings.show_discount %}{% else %}style="padding-top: 70px;"{% endif %} >
-                  {% if distance_status == 1 and settings.show_discount %}
-                    <div class="col-lg-12  mt-16">
-                      {% if settings.compared_to and settings.compared_to != "" %}
-                        {% with compare_price=prices.base_prices|get_item:settings.compared_to %}
-                          <p class="plan-offer">{{ discount_price|division:settings.number_of_month | compare_monthly_prices:compare_price }}% OFF</p>
-                        {% endwith %}
-                    {% else %} 
-                      {% if 0 %}
-                        <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
-                      {% else %} 
-                        <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
-                      {% endif %} 
-                    {% endif %} 
-                    </div>
-                    {% if texts.box_title != "" %}
-                      <div class="col-lg-12">
-                        <p class="plan-best">{{ texts.box_title }}</p>
-                      </div>
-                    {% endif %}
-                  {% endif %} 
-                  <div class="col-lg-12">
-                    <p class="plan-duration">{{ texts.discount_title }}</p>
-                  </div>
-                  <div class="col-lg-12 ">
-                    {% if distance_status == 1 and settings.show_discount  %}
-                      {% if settings.price_per and settings.price_per == "m" %}
-                        {% if 0 %}
-                          <p class="plan-price blue"> {{ intro_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
-                        {% else %}
-                          <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
-                        {% endif %} 
-                      {% else %} 
-                        {% if 0 %}
-                          <p class="plan-price-2"> {{ intro_price|intcomma:False|currency:prices.currency }}</p>
-                        {% else %}  
-                          <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
-                        {% endif %} 
-                      {% endif %} 
-                    {% else %} 
-                      {% if settings.price_per and settings.price_per == "m" %}
-                        <p class="plan-price">{{ price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span> </p>
-                      {% else %} 
-                        <p class="plan-price-2">{{ price|intcomma:False|currency:prices.currency }}</p>
-                      {% endif %} 
-                    {% endif %} 
-                  </div>
-                  {% if distance_status == 1 and settings.show_discount and info.display_type != "comparing" and 1 %}
-                    <div class="col-lg-12 ">
-                      <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
-                    </div>
-                  {% endif %}
-                  <div class="col-lg-12 ">
-                    <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
-                  </div>
-                </div>
-              </div>
-            </div>      
-          {% endwith %}
-          {% endif %}
-        {% endfor %}
-      </div>
+<div class="pricing-section" style="display: flex; flex-direction:column;">
+  <div class="pricing-section-head" style="position: relative; width: 100%; display: flex; flex-direction:column; justify-content: center; align-items: center;">
+    <hr style="top: 0;">
+    <div class="giftbox">
+      <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/giftbox.png" alt="giftbox"/>
     </div>
+    <p class="pricing-title">Claim your gift and</br>improve your English pronunciation instantly!</p>
+  </div>
+  
+  <div class="pricing-boxes row m-0">
+    {% for membership in info.pricing_boxes_setting  %}
+    {% if info.vietnam_allow_package and membership not in info.vietnam_allow_package %}
+    {%else %}
+      {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
+      <div class="col-md-6 col-sm-12" style="display: flex; justify-content: center;">
+        <div class="membership-box" style="position: relative;">
+          <h2>{{ texts.discount_title }}</h2>
+          {% if price|subtract:discount_price > 0 %}
+          <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy">
+          <p class="coupon-text">COUPON</br><span>{{ price|subtract:discount_price|currency_v2:prices.currency}}</span></p>
+          {% endif %}
+          <hr>
+          <p class="price-strike">{{ price|intcomma:False|currency:prices.currency}}</p>
+          <p class="price-text">Just</p>
+          <p class="price">{{ discount_price|intcomma:False|currency:prices.currency}}</p>
+          {% if package == 'lifetime_membership' %}
+            <p class="price-text-1">For Life</p>
+          {% else %}
+            {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
+              <p class="plan-info">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
+            {% endwith %}
+          {% endif %}
+          <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">Claim my Gift!</a>
+        </div>  
+      </div>
+      {% endwith %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
+  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/timer-bg.png" alt="timer-bg" class="timer-bg"/>
+  <h2 id="countdown-text" style="position: relative!important;">
+    Your <b>{{ prices|get_best_discount:info.pricing_boxes_setting|intcomma:False|currency:prices.currency}} coupon</b> has been applied to your account.</br>
+Redeem it before it expires in ...
+  </h2>
+  <div id="countdown" style="position: relative!important;padding-top: 30px!important;padding-bottom: 30px!important;">
+    <ul>
+      <li class="digits"><span id="days">00</span><b>Days</b></li>
+      <li><span class="separator">:</span></li>
+      <li class="digits"><span id="hours">00</span><b>Hours</b></li>
+      <li><span class="separator">:</span></li>
+      <li class="digits"><span id="minutes">00</span><b>Mins</b></li>
+    </ul>
+  </div>
+  {% endif %}
 </div>

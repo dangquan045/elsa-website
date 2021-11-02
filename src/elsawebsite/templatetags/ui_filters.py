@@ -59,7 +59,7 @@ def convert_discount_price(value, country):
 
 
 @register.filter()
-def currency(value, currency):
+def currency(value, _currency):
     # switcher = {
     # 	'vnd': lambda value: "%sĐ" % (value),
     # 	'usd': lambda value: "$%s" % (value),
@@ -77,7 +77,7 @@ def currency(value, currency):
     except:
         pass
     currency_string = ""
-    currency_obj = currencies_json.get(currency)
+    currency_obj = currencies_json.get(_currency)
     if currency_obj:
         gap = ""
         if currency_obj['has_space'] == True:
@@ -87,9 +87,17 @@ def currency(value, currency):
         else:
             currency_string = f'{value}{gap}{currency_obj["symbol"]}'
     else:
-        currency_string = f'{value} {currency}'
+        currency_string = f'{value} {_currency}'
 
     return currency_string
+
+
+@register.filter()
+def currency_v2(value, _currency):
+    if _currency.lower() == 'vnd':
+        value = f"{round(float(value)/1000)}K"
+        return value
+    return currency(value, _currency)
 
 
 def get_currency_json():
@@ -216,9 +224,19 @@ def add_discount_price(str, price):
     except Exception:
         return ''
 
+
 @register.filter
 def subtract(value1, value2):
     try:
         return int(value1 - value2)
     except Exception:
         return ''
+
+
+@register.filter()
+def get_best_discount(prices, _setting):
+    best = 0
+    print(prices)
+    for membership in _setting:
+       best = max(best, prices['base_prices'][membership] - prices['discount_prices'][membership])
+    return round(best)
