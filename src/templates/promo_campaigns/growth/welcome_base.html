@@ -31,7 +31,7 @@
     <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184976" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184976"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=1539184975" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=1539184975"></noscript>
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=1539184976"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
@@ -137,24 +137,8 @@
             </div>
         </div>
     </div>
-    <section id="body-section" class="text-center">
-      <div class="body-section">
-      {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
-        <h2 id="countdown-text">
-          {{ content.countdown_title|safe }}
-        </h2>
-        <div id="countdown">
-          <ul>
-            <li class="digits"><span id="days">00</span><b>Days</b></li>
-            <li><span class="saperator">:</span></li>
-            <li class="digits"><span id="hours">00</span><b>Hours</b></li>
-            <li><span class="saperator">:</span></li>
-            <li class="digits"><span id="minutes">00</span><b>Mins</b></li>
-          </ul>
-        </div>
-      {% endif %}
+    <section id="pricing-section" class="text-center">
       {% block PricingBoxes %}{% endblock %}
-      </div>
   </section>
 
     <section id="body-section-1" class="text-center">

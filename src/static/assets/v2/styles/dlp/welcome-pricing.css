@@ -17,7 +17,7 @@
     background-repeat: no-repeat;
     background-position: center;
     background-color: #F2F7FF;
-    height: 1700px;
+    min-height: 1700px;
 }
 .pricing-section {
     display: flex;
@@ -99,7 +99,7 @@
 }
 .membership-box img {
     position: absolute;
-    right: -52px;
+    right: -75px;
     top: 198px;
 }
 .membership-box .button {
@@ -117,7 +117,7 @@
 }
 .coupon-text {
     position: absolute;
-    right: 12px;
+    right: -23px;
     top: 266px;
     font-size: 22px;
     line-height: 26px;
@@ -153,8 +153,8 @@
     width: 267px !important;
     background-color: #FD3C37 !important;
     height: 4px;
-    top: 162px;
-    left: 214px;
+    top: 96px;
+    left: 196px;
     z-index: 999;
 }
 .membership-box .button:hover {
@@ -183,8 +183,8 @@
     top: 480px;
 }
 #countdown-text {
-    position: absolute;
-    bottom: 380px;
+    /* position: absolute;
+    bottom: 380px; */
     font-weight: 300;
     opacity: 0.9;
     font-size: 2.5rem;
@@ -193,9 +193,15 @@
 #countdown-text b {
     font-family: 'SF Pro Display Heavy';
 }
-#countdown {
-    bottom: 142px !important;
+.pricing-section-head {
+    height: 300px;
 }
+.pricing-boxes { 
+    margin-bottom: 80px!important;
+}
+/* #countdown {
+    bottom: 142px !important;
+} */
 .digits {
     background: #E5E5E5;
     width: 207px;
@@ -314,22 +320,31 @@
     .membership-box .button {
         left: 15%;
     }
+    .pricing-section-head {
+        height: 300px;
+    }
 }
 @media (max-width: 992px) {
-    #countdown {
-        bottom: 74px !important;
+    .pricing-section-head {
+        height: 120px;
     }
+    .pricing-boxes { 
+        margin-bottom: 40px!important;
+    }
+    /* #countdown {
+        bottom: 74px !important;
+    } */
     #countdown ul li {
         margin: 0 0.125rem;
     }
     #countdown-text {
         font-size: 1rem;
         line-height: 1rem;
-        bottom: 156px;
+        /* bottom: 156px; */
     }
-    #countdown {
+    /* #countdown {
         bottom: 51px !important;
-    }
+    } */
     .digits {
         width: 75px;
         height: 77px;
@@ -395,19 +410,19 @@
         border: 2px solid #292846;
     }
     #pricing-section {
-        height: 660px;
+        min-height: 660px;
     }
     .package-box {
         top: 6rem;
     }
     .membership-box img {
-        right: -9px;
-        top: 108px;
+        right: -30px;
+        top: 60px;
         width: 102px;
     }
     .coupon-text {
-        right: 14px;
-        top: 132px;
+        right: -13px;
+        top: 84px;
         font-size: 8px;
         line-height: 9px;
     }
@@ -420,8 +435,8 @@
     .membership-box hr {
         width: 100px !important;
         height: 2px;
-        top: 157px;
-        left: 86px;
+        top: 93px;
+        left: 69px;
         margin-top: -1rem !important;
     }
     .price-strike {
