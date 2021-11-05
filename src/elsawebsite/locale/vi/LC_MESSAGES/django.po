@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-05 01:33+0000\n"
+"POT-Creation-Date: 2021-11-05 04:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5550,14 +5550,6 @@ msgstr "Gói ELSA PRO hai năm"
 msgid "Next billing cycle price %(dprice)s"
 msgstr "Thanh toán chỉ %(dprice)s vào các kỳ tiếp theo"
 
-#, python-format
-msgid "Discounted first month price is %(dprice)s"
-msgstr "Thanh toán tháng đầu tiên chỉ %(dprice)s"
-
-#, python-format
-msgid "Discounted first year price is %(dprice)s"
-msgstr "Thanh toán năm đầu tiên chỉ %(dprice)s"
-
 #: templates/vn/payment/section/upgrade_payment_form.html:297
 msgid "ELSA PRO pack for 6-months"
 msgstr "Gói ELSA PRO 6 tháng"
@@ -5571,9 +5563,10 @@ msgid "Sign out and use another account."
 msgstr "Đăng xuất và sử dụng tài khoản khác"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:480
-#, python-format
-msgid "A charge of %(intro_price)s will apply on <span class=\"date\"></span>. After that a recurring charge of %(price)s will apply for next billing dates. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "Số tiền %(intro_price)s sẽ được trừ tự động vào tài khoản của bạn vào ngày  <span class=\"date\"></span>. Ở các kỳ thanh toán tiếp theo bạn sẽ bị trừ %(price)s. Bạn có thể huỷ bất cứ khi nào. Khi nhấn 'Đăng ký’ bạn đồng ý với <a href=\"https://elsaspeak.com/terms\">Điều khoản</a> và cho phép thanh toán này thực hiện."
+
+#| msgid "A charge of %(intro_price)s will apply on <span class=\"date\"></span>. After that a recurring charge of %(price)s will apply for next billing dates. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "Số tiền %(intro_price)s sẽ được trừ tự động vào tài khoản của bạn hôm nay. Ở các kỳ thanh toán tiếp theo bạn sẽ bị trừ %(price)s bắt đầu từ <span class=\"date\"></span>. Bạn có thể huỷ bất cứ khi nào. Khi nhấn 'Đăng ký’ bạn đồng ý với <a href=\"https://elsaspeak.com/terms\">Điều khoản</a> và cho phép thanh toán này thực hiện."
 
 #: templates/vn/payment/section/upgrade_payment_form.html:482
 #, python-format

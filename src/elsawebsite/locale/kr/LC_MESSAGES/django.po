@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-05 01:52+0000\n"
+"POT-Creation-Date: 2021-11-05 04:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5565,8 +5565,9 @@ msgid "Sign out and use another account."
 msgstr ""
 
 #: templates/vn/payment/section/upgrade_payment_form.html:480
-msgid "A charge of %(intro_price)s will apply on <span class=\"date\"></span>. After that a recurring charge of %(price)s will apply for next billing dates. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "<span class=\"date\"></span>에 %(intro_price)s의 요금이 부과됩니다. 그 이후에는 다음 청구일에 %(price)s의 반복 청구가 적용됩니다. 언제든지 취소할 수 있습니다. ‘구독’을 클릭하면 <a href=\"https://elsaspeak.com/terms\">서비스 약관</a>에 동의하고 이 반복 청구를 승인하게 됩니다."
+#| msgid "A charge of %(intro_price)s will apply on <span class=\"date\"></span>. After that a recurring charge of %(price)s will apply for next billing dates. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "오늘 %(intro_price)s의 요금이 부과됩니다. <span class=\"date\"></span> 부터 %(price)s의 반복 청구가 자동으로 적용됩니다. 언제든지 취소할 수 있습니다. ‘구독’을 클릭하면 <a href=\"https://elsaspeak.com/terms\">서비스 약관</a>에 동의하고 이 반복 청구를 승인하게 됩니다."
 
 #: templates/vn/payment/section/upgrade_payment_form.html:482
 #, python-format
