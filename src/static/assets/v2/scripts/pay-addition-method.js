@@ -14,6 +14,8 @@ function selectOriginPackage(package) {
     } else if (package === 'one_day_credit') {
         selectPackage('one_day')
     }
+    $('.modal-title').hide();
+    $(`.${package}-trial-days`).show();
 }
 
 
@@ -65,6 +67,7 @@ function selectPackage(package) {
         }
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
+        $(`#${membership}_text`).show();
         membership = `${package}_credit`;
 
         $("#only-stripe-payment-method-label").show();

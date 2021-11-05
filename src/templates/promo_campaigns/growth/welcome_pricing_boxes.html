@@ -40,7 +40,7 @@
     {% endfor %}
   </div>
   {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
-  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/timer-bg.png" alt="timer-bg" class="timer-bg"/>
+  <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/timer-bg.png" alt="timer-bg" class="timer-bg" style="z-index: -1;"/>
   <h2 id="countdown-text" style="position: relative!important;">
     Your <b>{{ prices|get_best_discount:info.pricing_boxes_setting|intcomma:False|currency:prices.currency}} coupon</b> has been applied to your account.</br>
 Redeem it before it expires in ...
