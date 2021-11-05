@@ -1,15 +1,28 @@
 var widget1;
-var widget2
+var widget2;
+var widget3;
+var widget4;
+var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW'
 window.onloadCallback = function() {
         widget1 = grecaptcha.render('RecaptchaField1', {
-        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'sitekey' : sitekey,
         'size': "invisible",
         'callback' : onSubmitLogin
         });
         widget2 = grecaptcha.render('RecaptchaField2', {
-        'sitekey' : '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW',
+        'sitekey' : sitekey,
         'size': "invisible",
         'callback' : onSubmitSignUp
+        });
+        widget3 = grecaptcha.render('RecaptchaField3', {
+        'sitekey' : sitekey,
+        'size': "invisible",
+        'callback' : fbSubmitloginForm
+        });
+        widget4 = grecaptcha.render('RecaptchaField4', {
+        'sitekey' : sitekey,
+        'size': "invisible",
+        'callback' : fbSubmitSignupForm
         });
     };
 window.fbAsyncInit = function () {
@@ -52,9 +65,12 @@ function processResponse(response, type) {
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
     if (type === "login") {
-        fbSubmitloginForm(response.authResponse.accessToken);
+        console.log(widget3)
+        grecaptcha.execute(widget3);
+        // fbSubmitloginForm(response.authResponse.accessToken);
     } else if (type === "signup") {
-        fbSubmitSignupForm(response.authResponse.accessToken);
+        grecaptcha.execute(widget4);
+        // fbSubmitSignupForm(response.authResponse.accessToken);
     }
 }
 
@@ -87,27 +103,31 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
     });
 }
 
-function fbSubmitSignupForm(facebook_token) {
+function fbSubmitSignupForm(captcha_token) {
+    console.log(captcha_token)
     submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
         password: '',
         username: '',
         email: '',
         type: 'fb_signup',
         finish_onboard: false,
-        facebook_token: facebook_token,
+        facebook_token: document.getElementById('fb_signup_token').value,
         server: '',
+        token: captcha_token,
     }), '','confirmed_signup','fb')
 }
 
-function fbSubmitloginForm(facebook_token) {
+function fbSubmitloginForm(captcha_token) {
+    console.log(captcha_token)
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
         password: '',
         username: '',
         email: '',
         type: 'fb_login',
         finish_onboard: false,
-        facebook_token: facebook_token,
+        facebook_token: document.getElementById('fb_login_token').value,
         server: '',
+        token: captcha_token,
     }), '','confirmed_login','fb')
 }
 

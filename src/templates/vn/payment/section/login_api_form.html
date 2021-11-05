@@ -2,8 +2,7 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
-<script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit">
-</script>
+
 <style>
     .grecaptcha-badge { visibility: hidden; }
 </style>
@@ -26,6 +25,7 @@
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="fb_signup">
                         <input type="hidden" id="fb_signup_token" name="facebook_token">
+                        <div id="RecaptchaField4" class="g-recaptcha"></div>
                     </form>
                     <button id="facebook-signup-btn"
                             class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
@@ -84,6 +84,7 @@
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="login">
                         <input type="hidden" id="fb_login_token" name="facebook_token">
+                        <div id="RecaptchaField3" class="g-recaptcha"></div>
                     </form>
                     <button id="facebook-signup-btn"
                             class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
