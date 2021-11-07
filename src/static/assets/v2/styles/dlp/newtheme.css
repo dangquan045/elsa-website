@@ -177,8 +177,8 @@ body {
     font-size: 1.5rem;
 }
 .plan-price-2{
-    font-size: 3rem;
-    line-height: 3.5rem;
+    font-size: 2.5rem;
+    line-height: 3rem;
     font-weight: 400;
     margin-bottom: 0;
 }
@@ -228,6 +228,8 @@ body {
     font-weight: 800;
     padding: 0.4rem 0.75rem;
     display: inline-block;
+    font-size: 0.75rem;
+    line-height: 1rem;
 }
 .plan-info {
     font-size: 0.9rem;
@@ -830,6 +832,9 @@ tr:first-child {
     }
     #body-section-1 {
         height: 786px;
+        background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
+        background-size: contain;
+        background-repeat: no-repeat;
     }
     .join {
         padding: 1.5rem 0rem;
@@ -936,6 +941,9 @@ tr:first-child {
     #body-section-1 {
         height: 686px;
     }
+    #body-section-1 table img{
+        width:14px;
+    }
     #body-section .mobile {
         height: 535px;
     }
@@ -1015,12 +1023,12 @@ tr:first-child {
         display: block;
     }
     .header-bg h1 {
-        font-size: 1.7rem;
+        font-size: 1.8rem;
         padding: 1rem;
-        line-height: 3rem;
+        line-height: 2.875rem;
     }
     #body-section h2 {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         line-height: 2rem;
         padding: 1.5rem;
     }
@@ -1036,9 +1044,10 @@ tr:first-child {
         padding: 11rem 0rem 4rem;
     }
     #body-section-1 h1 {
-        font-size: 1.75rem;
-        line-height: 2.25rem;
+        font-size: 1.25rem;
+        line-height: 1.675rem;
         padding-top: 2.5rem;
+        width: 200px;
     }
     #body-section-1 h2 {
         font-size: 1.5rem;
@@ -1046,16 +1055,22 @@ tr:first-child {
         padding-top: 5.5rem;
     }
     #body-section-1 .row {
-        padding-top: 7rem;
+        padding-top: 4rem;
         width: 100%;
     }
     .table-img {
         height: 748px;
     }
-    td, th {
+    td {
+        padding: 1rem 0.5rem;
+        font-size: 0.675rem;
+        line-height: 0.875rem;
+        width: 100% !important;
+    }
+    th {
         padding: 1rem;
-        font-size: 1rem;
-        line-height: 1.5rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
     }
     .elsa-pro {
         padding: 1rem 1rem 0rem;
@@ -1065,6 +1080,7 @@ tr:first-child {
     }
     table {
         border:none;
+        width: 87%;
     }
     .header-bg {
         min-height: 690px;
@@ -1125,7 +1141,7 @@ tr:first-child {
         min-height: 540px;
     }
 }
-@media (max-width: 414px) {
+@media (max-width: 415px) {
     #body-section-1 {
         height: 886px;
     }
@@ -1148,7 +1164,7 @@ tr:first-child {
         height: 880px;
     }
      .table-inner-box-middle {
-        padding: 3.5rem 0rem !important;
+        padding: 1.5rem 0rem !important;
     }
     .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
         width: 133%;
