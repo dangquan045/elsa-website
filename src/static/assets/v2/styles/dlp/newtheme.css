@@ -422,13 +422,20 @@ td, th {
     margin: 0;
     margin-right: 1rem;
 }
+.table-inner-box-bottom p {
+    border: 2px solid #27AE60;
+    border-top: none;
+    padding: 1rem 0;
+    margin: 0;
+    margin-right: 1rem;
+    border-radius: 0 0 12px 12px;
+}
 .elsa-pro {
     width: 128px;
     padding-top: 1rem;
     padding-bottom: 1rem;
     margin: 0;
     margin-right: 1rem;
-    font-family: 'SF Pro Display Heavy';
     border: 2px solid #27AE60;
     border-bottom: none;
     border-radius: 12px 12px 0 0;
@@ -790,9 +797,6 @@ tr:first-child {
     #body-section-1 .row {
         width: 954px;
     }
-    .table-inner-box-middle {
-        padding: 1rem 1rem;
-    }
     .margin-left-side {
         margin-left: 4%;
     }
@@ -891,9 +895,6 @@ tr:first-child {
     #body-section-1 .row {
         width: 750px;
     }
-    .table-inner-box-middle {
-        padding: 2rem 0rem;
-    }
     table {
         padding-right: 2rem;
     }
@@ -920,6 +921,17 @@ tr:first-child {
     }
     .header-bg {
         min-height: 240px;
+    }
+    td {
+        padding: 1rem 0.5rem;
+        font-size: 0.675rem;
+        line-height: 0.875rem;
+        width: 100% !important;
+    }
+    th {
+        padding: 1rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
     }
 }
 @media (max-width: 768px) {
@@ -1056,17 +1068,6 @@ tr:first-child {
     .table-img {
         height: 748px;
     }
-    td {
-        padding: 1rem 0.5rem;
-        font-size: 0.675rem;
-        line-height: 0.875rem;
-        width: 100% !important;
-    }
-    th {
-        padding: 1rem;
-        font-size: 0.75rem;
-        line-height: 1rem;
-    }
     .elsa-pro {
         padding: 1rem 1rem 0rem;
     }
@@ -1096,12 +1097,6 @@ tr:first-child {
     }
     .join-box {
         margin: 0 4rem 1rem;
-    }
-    .table-inner-box-middle {
-        padding: 2.5rem 0rem !important;
-    }
-    .table-inner-box-bottom {
-        padding: 2rem 1rem;
     }
     #countdown {
        padding-top: 5.5rem;
@@ -1157,9 +1152,6 @@ tr:first-child {
     }
     .table-img {
         height: 880px;
-    }
-     .table-inner-box-middle {
-        padding: 1.5rem 0rem !important;
     }
     .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom {
         width: 133%;
