@@ -287,7 +287,6 @@ body {
 }
 table {
     width: 979px;
-    height: 424px;
     border: 1px solid #E6E6E6;
     border-radius: 1rem;
     display: inline-block;
@@ -817,6 +816,9 @@ tr:first-child {
     }
 }
 @media (max-width: 992px) {
+    .elsa-pro {
+        width: 90px;
+    }
     .owl-carousel img {
         width: 265px;
         margin-top: 3.25rem;
@@ -830,7 +832,7 @@ tr:first-child {
         height: 1000px;
     }
     #body-section-1 {
-        height: 786px;
+        height: 500px;
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
         background-size: contain;
         background-repeat: no-repeat;
@@ -894,9 +896,7 @@ tr:first-child {
     }
     #body-section-1 .row {
         width: 750px;
-    }
-    table {
-        padding-right: 2rem;
+        padding-top: 9rem;
     }
     .table-img {
         height: 803px;
@@ -926,12 +926,14 @@ tr:first-child {
         padding: 1rem 0.5rem;
         font-size: 0.675rem;
         line-height: 0.875rem;
-        width: 100% !important;
     }
     th {
-        padding: 1rem;
+        padding: 1rem 0.5rem;
         font-size: 0.75rem;
         line-height: 1rem;
+    }
+    #body-section-1 table img{
+        width:14px;
     }
 }
 @media (max-width: 768px) {
@@ -946,10 +948,7 @@ tr:first-child {
         height: 800px;
     }
     #body-section-1 {
-        height: 686px;
-    }
-    #body-section-1 table img{
-        width:14px;
+        height: 380px;
     }
     #body-section .mobile {
         height: 535px;
@@ -1071,9 +1070,6 @@ tr:first-child {
     .elsa-pro {
         padding: 1rem 1rem 0rem;
     }
-    .table-inner-box-top, .table-inner-box-middle, .table-inner-box-bottom  {
-        width: 112%;
-    }
     table {
         border:none;
         width: 87%;
@@ -1081,8 +1077,18 @@ tr:first-child {
     .header-bg {
         min-height: 690px;
     }
+    td {
+        padding: 0.5rem 0.5rem;
+    }
 }
 @media (max-width: 576px) {
+    table {
+        border: none;
+        width: 64%;
+    }
+    .td {
+        width: 280px;
+    }
     #body-section-1 {
         height: 786px;
     }
