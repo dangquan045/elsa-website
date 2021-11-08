@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-08 16:03+0000\n"
+"POT-Creation-Date: 2021-11-08 17:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2981,6 +2981,11 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/welcome_base.html:136
 msgid "Let's improve your English pronunciation instantly!"
+msgstr ""
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:12
+msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13

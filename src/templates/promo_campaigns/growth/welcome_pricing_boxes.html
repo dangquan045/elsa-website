@@ -9,7 +9,7 @@
     <div class="giftbox">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/giftbox.png" alt="giftbox"/>
     </div>
-    <p class="pricing-title">Claim your gift and</br>improve your English pronunciation instantly!</p>
+    <p class="pricing-title">{% trans "Claim your gift and improve your English pronunciation instantly!" %}</p>
   </div>
   
   <div class="pricing-boxes row m-0">
@@ -20,20 +20,20 @@
           <h2>{{ texts.discount_title }}</h2>
           {% if price|subtract:discount_price > 0 %}
           <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy">
-          <p class="coupon-text">COUPON</br><span>{{ price|subtract:discount_price |intcomma:False|currency:prices.currency}}</span></p>
+          <p class="coupon-text">{% trans "COUPON" }</br><span>{{ price|subtract:discount_price |intcomma:False|currency:prices.currency}}</span></p>
           {% endif %}
           <hr>
           <p class="price-strike">{{ price|intcomma:False|currency:prices.currency}}</p>
-          <p class="price-text">Just</p>
+          <p class="price-text">{% trans "Just" }</p>
           <p class="price" style="margin-bottom: 0px!important;">{{ discount_price|intcomma:False|currency:prices.currency}}</p>
           {% if package == 'lifetime_membership' %}
-            <p class="price-text-1">For Life</p>
+            <p class="price-text-1">{% trans "For Life" }</p>
           {% else %}
             {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
               <p class="plan-info" style="margin-top: 0px!important;">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
             {% endwith %}
           {% endif %}
-          <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">Claim my Gift!</a>
+          <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
         </div>  
       </div>
       {% endwith %}
@@ -42,16 +42,16 @@
   {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
   <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/timer-bg.png" alt="timer-bg" class="timer-bg" style="z-index: -1;"/>
   <h2 id="countdown-text" style="position: relative!important;">
-    Your <b>{{ prices|get_best_discount:info.pricing_boxes_setting|intcomma:False|currency:prices.currency}} coupon</b> has been applied to your account.</br>
-Redeem it before it expires in ...
+    {% trans "Your" } <b>{{ prices|get_best_discount:info.pricing_boxes_setting|intcomma:False|currency:prices.currency}} {% trans "coupon" }</b> {% trans "has been applied to your account." }</br>
+    {% trans "Redeem it before it expires in ..." }
   </h2>
   <div id="countdown" style="position: relative!important;padding-top: 30px!important;padding-bottom: 30px!important;">
     <ul>
-      <li class="digits"><span id="days">00</span><b>Days</b></li>
+      <li class="digits"><span id="days">00</span><b>{% trans "Days" }</b></li>
       <li><span class="separator">:</span></li>
-      <li class="digits"><span id="hours">00</span><b>Hours</b></li>
+      <li class="digits"><span id="hours">00</span><b>{% trans "Hours" }</b></li>
       <li><span class="separator">:</span></li>
-      <li class="digits"><span id="minutes">00</span><b>Mins</b></li>
+      <li class="digits"><span id="minutes">00</span><b>{% trans "Mins" }</b></li>
     </ul>
   </div>
   {% endif %}

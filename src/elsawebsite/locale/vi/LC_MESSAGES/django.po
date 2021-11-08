@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-08 16:03+0000\n"
+"POT-Creation-Date: 2021-11-08 17:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3169,6 +3169,14 @@ msgstr ""
 #| msgid ""
 #| "We help people to improve your English pronunciation instantly with ELSA!"
 msgid "Let's improve your English pronunciation instantly!"
+msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:12
+#, fuzzy
+#| msgid ""
+#| "We help people to improve your English pronunciation instantly with ELSA!"
+msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13

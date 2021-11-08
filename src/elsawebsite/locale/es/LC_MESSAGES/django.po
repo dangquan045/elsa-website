@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-08 16:03+0000\n"
+"POT-Creation-Date: 2021-11-08 17:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3051,6 +3051,14 @@ msgstr ""
 #, fuzzy
 #| msgid "Check your pronunciation instantly!"
 msgid "Let's improve your English pronunciation instantly!"
+msgstr ""
+"Aproveche oportunidades para aumentar el éxito en su carrera profesional"
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:12
+#, fuzzy
+#| msgid "Check your pronunciation instantly!"
+msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr ""
 "Aproveche oportunidades para aumentar el éxito en su carrera profesional"
 
