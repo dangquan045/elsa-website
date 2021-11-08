@@ -29,6 +29,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
+    margin-top: -10.5rem;
 }
 .welcome-header-bg h1 {
     font-size: 5rem;
@@ -91,7 +92,7 @@
     border-radius: 24px 24px 0 0;
     min-height: 742px;
     width: 671px;
-    margin-top: 3.75rem;
+    margin-top: 4rem;
 }
 .membership-box h2 {
     background: #292846;
@@ -204,6 +205,7 @@
 }
 .pricing-boxes { 
     margin-bottom: 80px!important;
+    justify-content: center;
 }
 /* #countdown {
     bottom: 142px !important;
