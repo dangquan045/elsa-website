@@ -1,3 +1,9 @@
+@font-face {
+    font-family: 'SF Pro Display Heavy';
+    font-weight: 900;
+    font-style: normal;
+    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Heavy.ttf');
+}
 .welcome-header-bg, #pricing-section{
     position: relative;
     display: flex;

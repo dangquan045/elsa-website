@@ -1009,14 +1009,14 @@ tr:first-child {
         text-align: center !important;
     }
     #body-section-2 h1 {
-        font-size: 1.9rem;
-        line-height: 2.25rem;
-        padding-top: 2.5rem;
+        font-size: 1.6rem;
+        line-height: 1.875rem;
+        padding-top: 3rem;
     }
     #body-section-2 h2 {
         font-size: 0.9rem;
-        line-height: 1.3rem;
-        padding: 5.25rem 4rem;
+        line-height: 1.25rem;
+        padding: 5.5rem 4rem;
     }
     .plan-elsa-pro-title {
         font-size: 2rem;
