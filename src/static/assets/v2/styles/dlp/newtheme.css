@@ -615,7 +615,7 @@ tr:first-child {
     width: 100vw !important;
 }
 .header-bg {
-    min-height: 340px;
+    height: 320px;
 }
 @media (min-width: 1500px) {
     .plans-list {
@@ -654,7 +654,7 @@ tr:first-child {
         height: 890px;
     }
     .header-bg {
-        min-height: 420px;
+        height: 350px;
     }
 }
 @media (min-width: 1800px) {
@@ -674,7 +674,7 @@ tr:first-child {
         height: 860px;
     }
     .header-bg {
-        min-height: 515px;
+        height: 425px;
     }
 }
 @media (min-width: 2100px) {
@@ -685,12 +685,12 @@ tr:first-child {
         height: 800px;
     }
     .header-bg {
-        min-height: 560px;
+        height: 490px;
     }
 }
 @media (min-width: 2400px) {
     .header-bg {
-        min-height: 600px;
+        height: 550px;
     }
     .plans-list {
         padding: 14rem 38rem 4rem;
@@ -722,7 +722,7 @@ tr:first-child {
         height: 870px;
     }
     .header-bg {
-        min-height: 340px;
+        height: 300px;
     }
 }
 @media (max-width: 1300px) {
@@ -745,7 +745,7 @@ tr:first-child {
         min-height: 355px;
     }
     .header-bg {
-        min-height: 325px;
+        height: 270px;
     }
 }
 @media (max-width: 1200px) {
@@ -771,7 +771,7 @@ tr:first-child {
         min-height: 420px;
     }
     .header-bg {
-        min-height: 300px;
+        height: 250px;
     }
 }
 @media (max-width: 1100px) {
@@ -812,7 +812,7 @@ tr:first-child {
         min-height: 260px;
     }
     .header-bg {
-        min-height: 275px;
+        height: 235px;
     }
 }
 @media (max-width: 992px) {
@@ -920,7 +920,7 @@ tr:first-child {
         min-height: 385px;
     }
     .header-bg {
-        min-height: 240px;
+        height: 170px;
     }
     td {
         padding: 1rem 0.5rem;
@@ -1079,7 +1079,7 @@ tr:first-child {
         margin-right: 0.75rem;
     }
     .header-bg {
-        min-height: 690px;
+        height: 560px;
     }
     td {
         padding: 0.5rem 0.5rem;
@@ -1135,7 +1135,7 @@ tr:first-child {
         height: 700px;
     }
     .header-bg {
-        min-height: 540px;
+        height: 400px;
     }
 }
 @media (max-width: 415px) {
@@ -1162,7 +1162,7 @@ tr:first-child {
         height: 880px;
     }
     .header-bg {
-        min-height: 370px;
+        height: 335px;
     }
 }
 
