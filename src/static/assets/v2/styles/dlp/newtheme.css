@@ -817,7 +817,7 @@ tr:first-child {
 }
 @media (max-width: 992px) {
     .elsa-pro {
-        width: 90px;
+        width: 70px;
     }
     .owl-carousel img {
         width: 265px;
@@ -948,7 +948,7 @@ tr:first-child {
         height: 800px;
     }
     #body-section-1 {
-        height: 380px;
+        height: 390px;
     }
     #body-section .mobile {
         height: 535px;
@@ -1067,12 +1067,16 @@ tr:first-child {
     .table-img {
         height: 748px;
     }
-    .elsa-pro {
-        padding: 1rem 1rem 0rem;
-    }
     table {
         border:none;
         width: 87%;
+        padding-top: 0.75rem;
+    }
+    .elsa-pro {
+        margin-right: 0.75rem;
+    }
+    .table-inner-box-middle p, .table-inner-box-bottom p {
+        margin-right: 0.75rem;
     }
     .header-bg {
         min-height: 690px;
@@ -1084,10 +1088,10 @@ tr:first-child {
 @media (max-width: 576px) {
     table {
         border: none;
-        width: 64%;
+        width: 75%;
     }
     .td {
-        width: 280px;
+        width: 180px;
     }
     #body-section-1 {
         height: 786px;
