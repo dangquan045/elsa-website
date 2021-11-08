@@ -28,8 +28,6 @@
 .pricing-section {
     display: flex;
     justify-content: center;
-    width: 100%;
-    margin-top: -10.5rem;
 }
 .welcome-header-bg h1 {
     font-size: 5rem;
@@ -92,6 +90,7 @@
     border-radius: 24px 24px 0 0;
     min-height: 742px;
     width: 671px;
+    margin: 0 2rem;
     margin-top: 4rem;
 }
 .membership-box h2 {
@@ -118,9 +117,6 @@
     font-size: 3.125rem;
     line-height: 3.75rem;
     color: white !important;
-    position: absolute;
-    bottom: -56px;
-    left: 17%;
 }
 .coupon-text {
     position: absolute;
