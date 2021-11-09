@@ -183,7 +183,7 @@
     margin-top: -2.5rem;
 }
 .price {
-    font-size: 8rem;
+    font-size: 6rem;
     font-weight: 700;
     font-family: 'SF Pro Display Heavy';
     color: #292846;
@@ -193,6 +193,9 @@
     font-size: 4.25rem;
     position: absolute;
     top: 480px;
+}
+.plan-info {
+    height: 30px;
 }
 #countdown-text {
     margin-top: 4.5rem;
@@ -244,7 +247,7 @@
     margin: 0 -10px;
 }
 .select-div {
-    margin-top: 160px;
+    margin-top: 180px;
     position: absolute;
     align-items: center;
     align-self: center;
@@ -368,6 +371,9 @@
     }
 }
 @media (max-width: 992px) {
+    .plan-info {
+        height: 50px;
+    }
     #countdown {
         position: relative!important;
         padding-top: 4px!important;
@@ -383,7 +389,7 @@
         font-size: 6.5rem;
     }
     .select-div {
-        margin-top: 40px;
+        margin-top: 30px;
     }
     .pricing-section-head {
         height: 120px;
