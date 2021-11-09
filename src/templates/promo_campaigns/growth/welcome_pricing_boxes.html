@@ -33,7 +33,9 @@
               <p class="plan-info" style="margin-top: 0px!important;">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
             {% endwith %}
           {% endif %}
-          <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
+          <div class="select-div">
+            <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
+          </div>
         </div>  
       </div>
       {% endwith %}

@@ -554,7 +554,8 @@ tr:first-child {
 .owl-controls .owl-buttons .owl-prev{
     background: #fff;
     position: absolute;
-    right:75px;
+    right: 90px;
+    top: 410px;
     padding: 0 18px 0 15px;
     border-radius: 50px;
     box-shadow: 3px 14px 25px -10px #92b4d0;
@@ -563,7 +564,8 @@ tr:first-child {
 .owl-controls .owl-buttons .owl-next{
     background: #fff;
     position: absolute;
-    right: 15px;
+    right: 30px;
+    top: 410px;
     padding: 0 15px 0 18px;
     border-radius: 50px;
     box-shadow: -3px 14px 25px -10px #92b4d0;
@@ -834,7 +836,7 @@ tr:first-child {
         width: 345px !important;
     }
     #body-section-2 {
-        height: 1000px;
+        height: 890px;
     }
     #body-section-1 {
         height: 500px;
@@ -889,6 +891,7 @@ tr:first-child {
         font-size: 1rem;
         line-height: 1.5rem;
         margin-bottom: 2.5rem;
+        height: 100px;
     }
     .header-bg h1 {
         font-size: 2rem;
@@ -995,8 +998,8 @@ tr:first-child {
         padding-bottom: 1rem;
     }
     #body-section-3 h2 {
-        font-size: 1.8rem;
-        line-height: 2.25rem;
+        font-size: 1.675rem;
+        line-height: 2rem;
         padding: 2.5rem 1rem;
     }
     .post-slide .post-content{
