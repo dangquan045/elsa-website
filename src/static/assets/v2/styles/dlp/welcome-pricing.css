@@ -23,7 +23,7 @@
     background-repeat: no-repeat;
     background-position: center;
     background-color: #F2F7FF;
-    min-height: 1700px;
+    min-height: 1560px;
 }
 .pricing-section {
     display: flex;
@@ -120,8 +120,8 @@
 }
 .coupon-text {
     position: absolute;
-    right: -23px;
-    top: 266px;
+    right: 40px;
+    top: 260px;
     font-size: 22px;
     line-height: 26px;
     font-weight: 700;
@@ -132,7 +132,14 @@
     -ms-transform: rotate(16.02deg);
     -o-transform: rotate(16.02deg);
 }
-.coupon-text span {
+.coupon-price {
+    position: absolute;
+    right: -15px;
+    top: 290px;
+    font-weight: 700;
+    text-align: left;
+    color: white;
+    -webkit-transform: rotate(16.02deg);
     font-size: 3.5rem;
     font-family: 'SF Pro Display Heavy';
     line-height: 1;
@@ -146,6 +153,7 @@
     font-weight: 700;
     margin-top: 5.5rem;
     color: #272643;
+    text-decoration: line-through #FD3C37;
 }
 .price-strike span {
     font-size: 2.25rem;
