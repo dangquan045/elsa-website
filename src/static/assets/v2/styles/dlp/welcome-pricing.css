@@ -420,7 +420,6 @@
         padding: 0.5rem;
     }
     .membership-box {
-        width: 243px;
         min-height: 265px;
         border: 2px solid #292846;
     }
@@ -496,6 +495,9 @@
     }
 }
 @media (max-width: 768px) {
+    .membership-box {
+        width: 243px;
+    }
     #pricing-section {
         background-size: 100%;
     }

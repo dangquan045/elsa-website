@@ -45,7 +45,7 @@ body {
 #body-section-3 {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg);
     background-size: cover;
-    height: 840px;
+    height: 710px;
 }
 #body-section {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg);
@@ -354,7 +354,7 @@ td, th {
     font-weight: 600;
     font-size: 2.5rem;
     line-height: 3.75rem;
-    padding-top: 3.4rem;
+    padding: 3.4rem 5rem 0 5rem;
     position: absolute;
 }
 #body-section-4 h2 {
@@ -555,7 +555,7 @@ tr:first-child {
     background: #fff;
     position: absolute;
     right: 90px;
-    top: 410px;
+    top: 435px;
     padding: 0 18px 0 15px;
     border-radius: 50px;
     box-shadow: 3px 14px 25px -10px #92b4d0;
@@ -565,7 +565,7 @@ tr:first-child {
     background: #fff;
     position: absolute;
     right: 30px;
-    top: 410px;
+    top: 435px;
     padding: 0 15px 0 18px;
     border-radius: 50px;
     box-shadow: -3px 14px 25px -10px #92b4d0;
@@ -639,7 +639,10 @@ tr:first-child {
         min-height: 260px;
     }
     #body-section-3 {
-        height: 810px;
+        height: 675px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:400px;
     }
     .header-bg {
         min-height: 380px;
@@ -662,7 +665,10 @@ tr:first-child {
         min-height: 355px;
     }
     #body-section-3 {
-        height: 890px;
+        height: 780px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:500px;
     }
     .header-bg {
         height: 350px;
@@ -682,7 +688,10 @@ tr:first-child {
         min-height: 325px;
     }
     #body-section-3 {
-        height: 860px;
+        height: 750px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:460px;
     }
     .header-bg {
         height: 425px;
@@ -693,7 +702,10 @@ tr:first-child {
         min-height: 260px;
     }
     #body-section-3 {
-        height: 800px;
+        height: 690px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:400px;
     }
     .header-bg {
         height: 490px;
@@ -710,7 +722,10 @@ tr:first-child {
         margin-left: 50%;
     }
     #body-section-3 {
-        height: 740px;
+        height: 610px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:345px;
     }
     .post-slide .post-content{
         min-height: 370px;
@@ -730,7 +745,10 @@ tr:first-child {
         min-height: 320px;
     }
     #body-section-3 {
-        height: 870px;
+        height: 740px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:460px;
     }
     .header-bg {
         height: 300px;
@@ -747,7 +765,10 @@ tr:first-child {
         padding: 1.5rem 2rem;
     }
     #body-section-3 {
-        height: 905px;
+        height: 775px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:495px;
     }
     .post-slide .post-content{
         min-height: 445px;
@@ -773,7 +794,10 @@ tr:first-child {
         height: 1400px;
     }
     #body-section-3 {
-        height: 965px;
+        height: 850px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:550px;
     }
     .post-slide .post-content{
         min-height: 455px;
@@ -814,7 +838,13 @@ tr:first-child {
         margin-top: 6rem;
     }
     #body-section-3 {
-        height: 800px;
+        height: 700px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:400px;
+    }
+    #body-section-3 .container-fluid {
+        padding-top: 11rem;
     }
     .post-slide .post-content{
         min-height: 380px;
@@ -922,7 +952,10 @@ tr:first-child {
         opacity: 1 !important;
     }
     #body-section-3 {
-        height: 900px;
+        height: 825px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:525px;
     }
     .post-slide .post-content{
         min-height: 480px;
@@ -951,7 +984,10 @@ tr:first-child {
     #body-section-3 {
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg);
         background-size: cover;
-        height: 830px;
+        height: 760px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:465px;
     }
     #body-section {
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg);
@@ -1143,7 +1179,10 @@ tr:first-child {
         min-height: 205px;
     }
     #body-section-3 {
-        height: 700px;
+        height: 620px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:340px;
     }
     .header-bg {
         height: 400px;
@@ -1161,7 +1200,10 @@ tr:first-child {
         margin: 0 1rem 1rem;
     }
     #body-section-3 {
-        height: 760px;
+        height: 670px;
+    }
+    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
+        top:390px;
     }
     .post-slide .post-content{
         min-height: 390px;
