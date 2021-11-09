@@ -194,8 +194,7 @@
     top: 480px;
 }
 #countdown-text {
-    /* position: absolute;
-    bottom: 380px; */
+    margin-top: 4.5rem;
     font-weight: 300;
     opacity: 0.9;
     font-size: 2.5rem;
@@ -208,8 +207,9 @@
     height: 300px;
 }
 .pricing-boxes { 
-    margin-bottom: 80px!important;
+    margin-bottom: 60px!important;
     justify-content: center;
+    width: 1400px;
 }
 /* #countdown {
     bottom: 142px !important;
@@ -232,7 +232,7 @@
     font-weight: 300;
 }
 #countdown ul li {
-    margin: 0 0.5rem;
+    margin: 0;
 }
 .saperator {
     font-size: 5rem !important;
@@ -241,7 +241,7 @@
     margin: 0 -10px;
 }
 .select-div {
-    margin-top: 125px;
+    margin-top: 100px;
     position: absolute;
     align-items: center;
     align-self: center;
@@ -451,7 +451,7 @@
         font-size: 8px;
         line-height: 9px;
     }
-    .coupon-text span {
+    .coupon-price {
         font-size: 1.25rem;
     }
     .coupon-text b {
