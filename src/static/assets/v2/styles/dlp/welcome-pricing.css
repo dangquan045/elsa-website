@@ -234,12 +234,12 @@
     font-weight: 300;
 }
 #countdown ul li {
-    margin: 0;
+    margin: 0 0.5rem;
 }
-.saperator {
+.separator {
     font-size: 5rem !important;
     position: absolute;
-    top: 145px;
+    top: 85px;
     margin: 0 -10px;
 }
 .select-div {
@@ -372,9 +372,9 @@
         margin: 0 0.125rem;
     }
     #countdown-text {
-        font-size: 1rem;
-        line-height: 1rem;
-        /* bottom: 156px; */
+        font-size: 0.875rem;
+        line-height: 1.125rem;
+        padding: 0;
     }
     /* #countdown {
         bottom: 51px !important;
