@@ -465,7 +465,7 @@ tr:first-child {
 }
 #carouselBulletImage {
     position: absolute;
-    padding-top: 9rem;
+    padding-top: 10rem;
     width: 100%;
     min-width: 320px;
     max-width: 343px;
@@ -877,7 +877,7 @@ tr:first-child {
         display: block;
     }
     .slider-mob-img {
-        margin-top: 3.25rem;
+        margin-bottom: 1.25rem;
     }
     .slider-img {
         height: 1000px;
