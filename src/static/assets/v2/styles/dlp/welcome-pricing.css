@@ -215,8 +215,8 @@
 }
 #countdown {
     position: relative!important;
-    padding-top: 4px!important;
-    padding-bottom: 3.25rem!important;
+    padding-top: 30px!important;
+    padding-bottom: 8rem!important;
 }
 .digits {
     background: #E5E5E5;
@@ -354,6 +354,11 @@
     }
 }
 @media (max-width: 992px) {
+    #countdown {
+        position: relative!important;
+        padding-top: 4px!important;
+        padding-bottom: 3.25rem!important;
+    }
     .separator {
         font-size: 1.75rem !important;
         position: absolute;
