@@ -406,7 +406,7 @@ td, th {
     width: 391px;
 }
 .carousel-item .w-image {
-    width: 440px;
+    width: 390px;
 }
 .table-inner-box-top, .table-inner-box-bottom, .table-inner-box-middle {
     display: inline-block;
@@ -465,7 +465,20 @@ tr:first-child {
 }
 #carouselBulletImage {
     position: absolute;
-    padding-top:9rem;
+    padding-top: 9rem;
+    width: 100%;
+    min-width: 320px;
+    max-width: 343px;
+}
+.carousel-item {
+    width: 100%;
+    max-width: 343px;
+    min-width: 320px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: -webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55),-webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 .footer-bg {
     background-color: #121311;
@@ -875,12 +888,15 @@ tr:first-child {
         margin-top:6rem;
     }
     .title-item {
-        font-size: 1rem;
-        line-height: 1.5rem;
+        font-size: 1.375rem;
+        line-height: 1.675rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
     }
     .slider-text {
         font-size: 1rem;
         line-height: 1.5rem;
+        margin-bottom: 2.5rem;
     }
     .header-bg h1 {
         font-size: 2rem;
@@ -902,7 +918,7 @@ tr:first-child {
         height: 803px;
     }
     .carousel-item .w-image {
-        width: 265px;
+        width: 222px;
     }
     .desktop-flex {
         display: none;
