@@ -248,6 +248,12 @@
     align-content: center;
     width: 100%;
 }
+#countdown ul li span {
+    display: block;
+    font-weight: 700;
+    font-size: 15.5rem;
+    line-height: 3rem;
+}
 @media (max-width: 2600px) {
     .welcome-header-bg p {
         margin-top:-15.5rem;
@@ -344,6 +350,9 @@
     }
 }
 @media (max-width: 992px) {
+    #countdown ul li span {
+        font-size: 6.5rem;
+    }
     .select-div {
         margin-top: 40px;
     }
@@ -352,6 +361,7 @@
     }
     .pricing-boxes { 
         margin-bottom: 40px!important;
+        width: auto;
     }
     /* #countdown {
         bottom: 74px !important;
@@ -446,13 +456,15 @@
         width: 102px;
     }
     .coupon-text {
-        right: -13px;
-        top: 84px;
+        right: 10px;
+        top: 80px;
         font-size: 8px;
         line-height: 9px;
     }
     .coupon-price {
         font-size: 1.25rem;
+        right: -10px;
+        top: 95px;
     }
     .coupon-text b {
         font-size: .75rem;
