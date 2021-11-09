@@ -232,7 +232,14 @@
     top: 145px;
     margin: 0 -10px;
 }
-
+.select-div {
+    margin-top: 125px;
+    position: absolute;
+    align-items: center;
+    align-self: center;
+    align-content: center;
+    width: 100%;
+}
 @media (max-width: 2600px) {
     .welcome-header-bg p {
         margin-top:-15.5rem;
