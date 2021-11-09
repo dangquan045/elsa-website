@@ -289,6 +289,9 @@
     .welcome-header-bg {
         min-height: 675px;
     }
+    .pricing-boxes {
+        width: 1500px;
+    }
 }
 @media (max-width: 1600px) {
     .welcome-header-bg p {
@@ -296,6 +299,9 @@
     }
     .welcome-header-bg {
         min-height: 645px;
+    }
+    .pricing-boxes {
+        width: 1440px;
     }
 }
 @media (max-width: 1500px) {
@@ -305,6 +311,9 @@
     .welcome-header-bg p {
         margin-top:-6.0rem;
     }
+    .pricing-boxes {
+        width: 1350px;
+    }
 }
 @media (max-width: 1400px) {
     .welcome-header-bg p {
@@ -313,6 +322,9 @@
     .welcome-header-bg {
         min-height: 568px;
     }
+    .pricing-boxes {
+        width: 1260px;
+    }
 }
 @media (max-width: 1300px) {
     .welcome-header-bg p {
@@ -320,6 +332,9 @@
     }
     .welcome-header-bg {
         min-height: 530px;
+    }
+    .pricing-boxes {
+        width: 1150px;
     }
 }
 @media (max-width: 1200px) {
