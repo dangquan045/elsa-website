@@ -337,7 +337,7 @@
 }
 @media (max-width: 992px) {
     .select-div {
-        margin-top: 40px
+        margin-top: 40px;
     }
     .pricing-section-head {
         height: 120px;
