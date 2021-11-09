@@ -200,7 +200,6 @@
     opacity: 0.9;
     font-size: 2.5rem;
     line-height: 3rem;
-    padding: 0 19.5rem;
 }
 #countdown-text b {
     font-family: 'SF Pro Display Heavy';
@@ -245,7 +244,7 @@
     margin: 0 -10px;
 }
 .select-div {
-    margin-top: 125px;
+    margin-top: 160px;
     position: absolute;
     align-items: center;
     align-self: center;
