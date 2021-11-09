@@ -77,6 +77,7 @@
     font-weight: 700;
     line-height: 3.675rem;
     top: 200px;
+    width: 992px;
 }
 .package-box {
     position: absolute;
@@ -199,6 +200,7 @@
     opacity: 0.9;
     font-size: 2.5rem;
     line-height: 3rem;
+    padding: 0 19.5rem;
 }
 #countdown-text b {
     font-family: 'SF Pro Display Heavy';
@@ -209,7 +211,7 @@
 .pricing-boxes { 
     margin-bottom: 60px!important;
     justify-content: center;
-    width: 1400px;
+    width: 1700px;
 }
 /* #countdown {
     bottom: 142px !important;
@@ -430,6 +432,7 @@
         line-height: 1.375rem;
         top: 80px;
         padding: 0 5rem;
+        width: 370px;
     }
     .membership-box h2 {
         border-radius: 12px 12px 0 0;
