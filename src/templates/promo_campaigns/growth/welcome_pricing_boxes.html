@@ -20,11 +20,11 @@
           <h2>{{ texts.discount_title }}</h2>
           {% if price|subtract:discount_price > 0 %}
           <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy">
-          <p class="coupon-text">COUPON</p></br><p class="coupon-price">{{ price|subtract:discount_price ||currency_v2:prices.currency}}</p>
+          <p class="coupon-text">COUPON</p><p class="coupon-price">{{ price|subtract:discount_price|currency_v2:prices.currency}}</p>
           {% endif %}
           <p class="price-strike">{{ price|currency_v2:prices.currency}}</p>
           <p class="price-text">Just</p>
-          <p class="price" style="margin-bottom: 0px!important;">{{ discount_price||currency_v2:prices.currency}}</p>
+          <p class="price" style="margin-bottom: 0px!important;">{{ discount_price|currency_v2:prices.currency}}</p>
           {% if package == 'lifetime_membership' %}
             <p class="price-text-1">For Life</p>
           {% else %}
