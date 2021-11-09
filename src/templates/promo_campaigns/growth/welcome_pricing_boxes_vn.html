@@ -35,7 +35,7 @@
             {% endwith %}
           {% endif %}
           <div class="select-div">
-            <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
+            <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">Claim my Gift</a>
           </div>
         </div>  
       </div>
@@ -49,7 +49,7 @@
     Your <b>{{ prices|get_best_discount:info.pricing_boxes_setting|currency_v2:prices.currency}} coupon</b> has been applied to your account.</br>
 Redeem it before it expires in ...
   </h2>
-  <div id="countdown" style="position: relative!important;padding-top: 30px!important;padding-bottom: 7rem!important;">
+  <div id="countdown">
     <ul>
       <li class="digits"><span id="days">00</span><b>Days</b></li>
       <li><span class="separator">:</span></li>

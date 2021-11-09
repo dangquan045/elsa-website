@@ -213,9 +213,11 @@
     justify-content: center;
     width: 1700px;
 }
-/* #countdown {
-    bottom: 142px !important;
-} */
+#countdown {
+    position: relative!important;
+    padding-top: 4px!important;
+    padding-bottom: 3.25rem!important;
+}
 .digits {
     background: #E5E5E5;
     width: 207px;
@@ -352,6 +354,12 @@
     }
 }
 @media (max-width: 992px) {
+    .separator {
+        font-size: 1.75rem !important;
+        position: absolute;
+        top: 2px;
+        margin: 0 -4px;
+    }
     #countdown ul li span {
         font-size: 6.5rem;
     }
