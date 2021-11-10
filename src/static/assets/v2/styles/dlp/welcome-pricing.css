@@ -249,7 +249,8 @@
 }
 .select-div {
     margin-top: 205px;
-    position: absolute;
+    position: relative;
+    top: 35px;
     align-items: center;
     align-self: center;
     align-content: center;
@@ -391,6 +392,8 @@
     }
     .select-div {
         margin-top: 30px;
+        position: relative;
+        top: 15px;
     }
     .pricing-section-head {
         height: 120px;
