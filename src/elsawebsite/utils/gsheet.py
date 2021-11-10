@@ -226,14 +226,14 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
             _amt = package_dict[package]['amount']
-            row = [tx, _membership, _voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
+            row = [tx, _membership, _voucher, parse.unquote(customer_email), formatted_date, str(phone), int(month),
                    (discount_percent * .01), prefix, _amt, _amt, method, price_reducing_code, lead_source]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         prefix = modify_prefix(discount_code, method)
-        row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
+        row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), int(month),
                (discount_percent * .01), prefix, amt, amt, method, price_reducing_code, lead_source]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
@@ -251,14 +251,14 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
             _amt = package_dict[package]['amount']
-            row = [_membership, _voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
+            row = [_membership, _voucher, parse.unquote(customer_email), formatted_date, phone, int(month), (discount_percent * .01),
                    prefix, _amt, _amt, '', method, price_reducing_code, lead_source]
             rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         prefix = modify_prefix(discount_code, method)
-        row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
+        row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, int(month), (discount_percent * .01),
                prefix, amt, amt, '', method, price_reducing_code, lead_source]
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
@@ -283,13 +283,13 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
             _membership = package
             _amt = package_dict[package]['amount']
             row = [tx, _membership, discount_percent, discount_code,
-                   _voucher, parse.unquote(customer_email), formatted_date, month, "", _amt, price_reducing_code, method, lead_source]
+                   _voucher, parse.unquote(customer_email), formatted_date, int(month), "", _amt, price_reducing_code, method, lead_source]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         row = [tx, membership, discount_percent, discount_code,
-               voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code, method, lead_source]
+               voucher, parse.unquote(customer_email), formatted_date, int(month), "", amt, price_reducing_code, method, lead_source]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
@@ -318,12 +318,12 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
             _amt = package_dict[package]['amount']
-            row = [_membership, _voucher, customer_email, formatted_date, month,
+            row = [_membership, _voucher, customer_email, formatted_date, int(month),
                    (discount_percent * .01), discount_code, _amt, _amt, device, price_reducing_code, method, lead_source]
             rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         voucher = ', '.join(voucher_list)
-        row = [membership, voucher, customer_email, formatted_date, month,
+        row = [membership, voucher, customer_email, formatted_date, int(month),
                (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code, method, lead_source]
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
@@ -353,12 +353,12 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 _voucher_ = ', '.join(package_dict[_package_]['vouchers'])
                 _membership_ = _package_
                 _amt_ = package_dict[_package_]['amount']
-                _row_ = [_membership_, _voucher_, customer_email, formatted_date, month, discount_percent,
+                _row_ = [_membership_, _voucher_, customer_email, formatted_date, int(month), discount_percent,
                          _amt_, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
                 _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
         else:
             _voucher_ = ', '.join(voucher_list)
-            _row_ = [membership, _voucher_, customer_email, formatted_date, month, discount_percent,
+            _row_ = [membership, _voucher_, customer_email, formatted_date, int(month), discount_percent,
                      amt, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
             _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
 
@@ -396,7 +396,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             price = membership
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
-        row = [membership, voucher, customer_email, formatted_date, price, month,
+        row = [membership, voucher, customer_email, formatted_date, price, int(month),
                method, price_reducing_code, lead_source]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
@@ -412,12 +412,12 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                     _voucher = ', '.join(package_dict[package]['vouchers'])
                     _membership = package
                     _amt = package_dict[package]['amount']
-                    row = [_membership, _voucher, formatted_date, _amt, discount_percent, month,
+                    row = [_membership, _voucher, formatted_date, _amt, discount_percent, int(month),
                            method, price_reducing_code, lead_source]
                     sheet.insert_row(row, index=2)
             else:
                 voucher = ', '.join(voucher_list)
-                row = [membership, voucher, formatted_date, amt, discount_percent, month,
+                row = [membership, voucher, formatted_date, amt, discount_percent, int(month),
                        method, price_reducing_code, lead_source]
                 sheet.insert_row(row, index=2)
         else:
