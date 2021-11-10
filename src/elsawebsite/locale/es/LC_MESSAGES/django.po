@@ -5572,7 +5572,7 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:209
 #, python-format
 msgid "Start your free %(trial_days)s days"
-msgstr ""
+msgstr "Empezar la prueba gratis de %(trial_days)s días"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:239
 msgid "ELSA PRO pack for 2-years"
