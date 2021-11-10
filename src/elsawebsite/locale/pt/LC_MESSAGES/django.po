@@ -1119,7 +1119,7 @@ msgstr ""
 #: templates/pages/payment/stripe/checkout.html:388
 #: templates/vn/payment/section/upgrade_payment_form.html:417
 msgid "Enter your credit card information"
-msgstr ""
+msgstr "Insira as informações do seu cartão de crédito"
 
 #: templates/pages/payment/stripe/checkout.html:401
 #: templates/vn/payment/section/upgrade_payment_form.html:419
@@ -1134,12 +1134,12 @@ msgstr ""
 #: templates/pages/payment/stripe/checkout.html:442
 #: templates/vn/payment/section/upgrade_payment_form.html:460
 msgid "Name (as appears on your card)"
-msgstr ""
+msgstr "Nome (conforme aparece no seu cartão)"
 
 #: templates/pages/payment/stripe/checkout.html:446
 #: templates/vn/payment/section/upgrade_payment_form.html:464
 msgid "Card details"
-msgstr ""
+msgstr "Detalhes do cartão"
 
 #: templates/pages/payment/stripe/checkout.html:511
 #: templates/pages/payment/stripe/checkout.html:529
