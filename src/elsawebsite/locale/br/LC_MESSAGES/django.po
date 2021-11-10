@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-30 05:26+0000\n"
+"POT-Creation-Date: 2021-11-10 04:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,107 +18,117 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=5; plural=((n%10 == 1) && (n%100 != 11) && (n%100 !=71) && (n%100 !=91) ? 0 :(n%10 == 2) && (n%100 != 12) && (n%100 !=72) && (n%100 !=92) ? 1 :(n%10 ==3 || n%10==4 || n%10==9) && (n%100 < 10 || n% 100 > 19) && (n%100 < 70 || n%100 > 79) && (n%100 < 90 || n%100 > 99) ? 2 :(n != 0 && n % 1000000 == 0) ? 3 : 4);\n"
 
-#: api/account.py:33 elsawebsite/account_views.py:13
+#: api/account.py:33 elsawebsite/account_views.py:16
 #: elsawebsite/subscribes_views.py:18
-#: templates/vn/payment/section/upgrade_payment_form.html:495
+#: templates/pages/payment/stripe/checkout.html:518
+#: templates/vn/payment/section/upgrade_payment_form.html:505
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr "O serviço não está disponível. Pedimos desculpas por este inconveniente. Por favor, tente novamente mais tarde."
 
-#: api/account.py:35 elsawebsite/account_views.py:14
+#: api/account.py:35 elsawebsite/account_views.py:17
 #: elsawebsite/subscribes_views.py:19
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr "Não conseguimos encontrar sua conta. Por favor, tente novamente mais tarde."
 
-#: api/account.py:80 elsawebsite/account_views.py:210
+#: api/account.py:102 elsawebsite/account_views.py:223
 #: elsawebsite/subscribes_views.py:77
 msgid "Fail to login with facebook, please try again!"
 msgstr "Não faça o login com o facebook, por favor tente novamente."
 
-#: api/account.py:85 elsawebsite/account_views.py:214
+#: api/account.py:107 elsawebsite/account_views.py:227
 #: elsawebsite/subscribes_views.py:81
 msgid "Missing email or password"
 msgstr "E-mail ou senha em falta"
 
-#: elsawebsite/account_views.py:50 elsawebsite/account_views.py:94
+#: elsawebsite/account_views.py:53 elsawebsite/account_views.py:98
 msgid "Losing session, please login again!"
 msgstr "Sessão expirada, favor fazer o login novamente."
 
-#: elsawebsite/account_views.py:53
+#: elsawebsite/account_views.py:54 elsawebsite/account_views.py:56
+#: elsawebsite/account_views.py:95 elsawebsite/account_views.py:99
+#: elsawebsite/account_views.py:170 elsawebsite/account_views.py:182
+#: elsawebsite/account_views.py:204 elsawebsite/account_views.py:245
+#: elsawebsite/account_views.py:307 elsawebsite/account_views.py:348
+#: elsawebsite/account_views.py:385 elsawebsite/account_views.py:403
+#: elsawebsite/account_views.py:409 elsawebsite/account_views.py:414
+#: elsawebsite/account_views.py:424 elsawebsite/account_views.py:451
+#: elsawebsite/account_views.py:466 elsawebsite/account_views.py:483
+#: elsawebsite/account_views.py:555 elsawebsite/account_views.py:561
+#: elsawebsite/account_views.py:587 elsawebsite/account_views.py:610
+#: elsawebsite/subscribes_views.py:57 elsawebsite/subscribes_views.py:164
+msgid "Invalid captcha"
+msgstr ""
+
+#: elsawebsite/account_views.py:58
 msgid "Missing voucher"
 msgstr ""
 
-#: elsawebsite/account_views.py:90
+#: elsawebsite/account_views.py:93
 msgid "Guest user are not allowed to perform this action, please login again!"
 msgstr "Os usuários convidados não estão autorizados a realizar esta ação, por favor, faça o login novamente."
 
-#: elsawebsite/account_views.py:101
+#: elsawebsite/account_views.py:106
 msgid "Sorry, you already redeem a free voucher recently, you can not redeem more"
 msgstr "Você já resgatou um código de voucher recentemente. Você não pode resgatar outro código."
 
-#: elsawebsite/account_views.py:105
+#: elsawebsite/account_views.py:110
 #, python-format
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "O código %(voucher)s é inválido ou expirado."
 
-#: elsawebsite/account_views.py:111
+#: elsawebsite/account_views.py:117
 #, python-format
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 msgstr "O vale vale %(voucher)s foi resgatado. Se você precisar de suporte, favor entrar em contato com support@elsanow.io"
 
-#: elsawebsite/account_views.py:115
+#: elsawebsite/account_views.py:121
 #, python-format
 msgid "Voucher %(voucher)s does not exist"
 msgstr "Este código de voucher %(voucher)s não existe."
 
-#: elsawebsite/account_views.py:126
+#: elsawebsite/account_views.py:133
 msgid "Invalid Code"
 msgstr "Código Inválido"
 
-#: elsawebsite/account_views.py:191 elsawebsite/account_views.py:262
-#: elsawebsite/account_views.py:286 elsawebsite/subscribes_views.py:57
-#: elsawebsite/subscribes_views.py:164
-msgid "Invalid captcha"
-msgstr ""
-
-#: elsawebsite/account_views.py:246 elsawebsite/account_views.py:502
-#: elsawebsite/account_views.py:581
+#: elsawebsite/account_views.py:262 elsawebsite/account_views.py:536
+#: elsawebsite/account_views.py:619
 msgid "Invalid email/password"
 msgstr "E-mail ou senha inválidos"
 
-#: elsawebsite/account_views.py:328 templates/pages/redeem.html:97
+#: elsawebsite/account_views.py:353 templates/pages/redeem.html:97
 msgid "Welcome to Elsa!"
 msgstr "Bem-vindo à Elsa"
 
-#: elsawebsite/account_views.py:337
+#: elsawebsite/account_views.py:360
 msgid "Email already exists. Please sign in."
 msgstr "Este e-mail já existe. Por favor, faça o login."
 
-#: elsawebsite/account_views.py:344
+#: elsawebsite/account_views.py:367
 msgid "Please try again without special characters in your password."
 msgstr "Por favor, tente novamente sem caracteres especiais em sua senha."
 
-#: elsawebsite/account_views.py:362
+#: elsawebsite/account_views.py:384
 msgid "Missing email"
 msgstr ""
 
-#: elsawebsite/account_views.py:386
+#: elsawebsite/account_views.py:412
 msgid "Invalid Email Address"
 msgstr "Endereço de e-mail inválido"
 
-#: elsawebsite/account_views.py:519
+#: elsawebsite/account_views.py:499 elsawebsite/account_views.py:612
+msgid "Only humans allowed!"
+msgstr ""
+
+#: elsawebsite/account_views.py:553
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
-#: elsawebsite/account_views.py:548
+#: elsawebsite/account_views.py:584
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr ""
 
-#: elsawebsite/account_views.py:556
+#: elsawebsite/account_views.py:593
 msgid "Your account was not deleted. Please try again."
-msgstr ""
-
-#: elsawebsite/account_views.py:574
-msgid "Only humans allowed!"
 msgstr ""
 
 #: elsawebsite/free_campaign_views.py:308
@@ -157,39 +167,43 @@ msgstr ""
 msgid "Server Error"
 msgstr ""
 
-#: elsawebsite/settings.py:320
+#: elsawebsite/settings.py:323
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:321
+#: elsawebsite/settings.py:324
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:322
+#: elsawebsite/settings.py:325
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/settings.py:323
+#: elsawebsite/settings.py:326
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/settings.py:324
+#: elsawebsite/settings.py:327
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
-#: elsawebsite/settings.py:325
+#: elsawebsite/settings.py:328
 msgid "Indian"
 msgstr ""
 
-#: elsawebsite/settings.py:326
+#: elsawebsite/settings.py:329
 msgid "Español"
 msgstr ""
 
-#: elsawebsite/settings.py:327
+#: elsawebsite/settings.py:330
 msgid "Brazilian"
 msgstr ""
 
-#: elsawebsite/settings.py:328
+#: elsawebsite/settings.py:331
+msgid "Portuguese"
+msgstr ""
+
+#: elsawebsite/settings.py:332
 msgid "American"
 msgstr ""
 
@@ -229,10 +243,10 @@ msgstr ""
 msgid "B2B Solution"
 msgstr ""
 
-#: templates/pages/b2b/index.html:64 templates/pages/base.html:311
-#: templates/pages/base.html:328 templates/pages/base.html:345
-#: templates/pages/v2/404.html:89 templates/pages/v2/404.html:102
-#: templates/pages/v2/404.html:115
+#: templates/pages/b2b/index.html:64 templates/pages/base.html:313
+#: templates/pages/base.html:330 templates/pages/base.html:347
+#: templates/pages/v2/404.html:91 templates/pages/v2/404.html:104
+#: templates/pages/v2/404.html:117
 msgid "About us"
 msgstr ""
 
@@ -551,97 +565,97 @@ msgstr ""
 msgid "India"
 msgstr ""
 
-#: templates/pages/base.html:291 templates/pages/base.html:293
-#: templates/pages/base.html:295 templates/pages/base.html:573
-#: templates/pages/v2/404.html:59 templates/pages/v2/404.html:61
-#: templates/pages/v2/404.html:63
+#: templates/pages/base.html:293 templates/pages/base.html:295
+#: templates/pages/base.html:297 templates/pages/base.html:575
+#: templates/pages/v2/404.html:61 templates/pages/v2/404.html:63
+#: templates/pages/v2/404.html:65
 msgid "Product"
 msgstr ""
 
-#: templates/pages/base.html:305 templates/pages/base.html:594
-#: templates/pages/v2/404.html:83
+#: templates/pages/base.html:307 templates/pages/base.html:596
+#: templates/pages/v2/404.html:85
 msgid "Company"
 msgstr ""
 
-#: templates/pages/base.html:315 templates/pages/base.html:332
-#: templates/pages/base.html:349 templates/pages/v2/404.html:93
-#: templates/pages/v2/404.html:106 templates/pages/v2/404.html:119
+#: templates/pages/base.html:317 templates/pages/base.html:334
+#: templates/pages/base.html:351 templates/pages/v2/404.html:95
+#: templates/pages/v2/404.html:108 templates/pages/v2/404.html:121
 msgid "Contact"
 msgstr ""
 
-#: templates/pages/base.html:319 templates/pages/base.html:336
-#: templates/pages/base.html:353 templates/pages/base.html:575
-#: templates/pages/lang/app_menu.html:30 templates/pages/v2/404.html:69
-#: templates/pages/v2/404.html:71 templates/pages/v2/404.html:73
+#: templates/pages/base.html:321 templates/pages/base.html:338
+#: templates/pages/base.html:355 templates/pages/base.html:577
+#: templates/pages/lang/app_menu.html:29 templates/pages/v2/404.html:71
+#: templates/pages/v2/404.html:73 templates/pages/v2/404.html:75
 msgid "FAQs"
 msgstr ""
 
-#: templates/pages/base.html:323 templates/pages/base.html:340
-#: templates/pages/base.html:357 templates/pages/base.html:595
-#: templates/pages/v2/404.html:97 templates/pages/v2/404.html:110
-#: templates/pages/v2/404.html:123
+#: templates/pages/base.html:325 templates/pages/base.html:342
+#: templates/pages/base.html:359 templates/pages/base.html:597
+#: templates/pages/v2/404.html:99 templates/pages/v2/404.html:112
+#: templates/pages/v2/404.html:125
 msgid "Careers"
 msgstr ""
 
-#: templates/pages/base.html:367
+#: templates/pages/base.html:369
 msgid "English Learning"
 msgstr ""
 
-#: templates/pages/base.html:373 templates/pages/base.html:390
-#: templates/pages/base.html:407
+#: templates/pages/base.html:375 templates/pages/base.html:392
+#: templates/pages/base.html:409
 msgid "Daily Conversations"
 msgstr ""
 
-#: templates/pages/base.html:377 templates/pages/base.html:394
-#: templates/pages/base.html:411
+#: templates/pages/base.html:379 templates/pages/base.html:396
+#: templates/pages/base.html:413
 msgid "Listening"
 msgstr ""
 
-#: templates/pages/base.html:381 templates/pages/base.html:398
-#: templates/pages/base.html:415
+#: templates/pages/base.html:383 templates/pages/base.html:400
+#: templates/pages/base.html:417
 msgid "Speaking"
 msgstr ""
 
-#: templates/pages/base.html:385 templates/pages/base.html:402
-#: templates/pages/base.html:419
-#: templates/promo_campaigns/elsa-pro-score-new.html:504
-#: templates/promo_campaigns/elsa-pro-score.html:598
+#: templates/pages/base.html:387 templates/pages/base.html:404
+#: templates/pages/base.html:421
+#: templates/promo_campaigns/elsa-pro-score-new.html:490
+#: templates/promo_campaigns/elsa-pro-score.html:600
 msgid "ELSA Speak"
 msgstr ""
 
-#: templates/pages/base.html:429
+#: templates/pages/base.html:431
 msgid "News - promotion"
 msgstr ""
 
-#: templates/pages/base.html:435 templates/pages/base.html:448
-#: templates/pages/base.html:461
+#: templates/pages/base.html:437 templates/pages/base.html:450
+#: templates/pages/base.html:463
 msgid "News"
 msgstr ""
 
-#: templates/pages/base.html:439 templates/pages/base.html:452
-#: templates/pages/base.html:465
+#: templates/pages/base.html:441 templates/pages/base.html:454
+#: templates/pages/base.html:467
 msgid "Promotion"
 msgstr ""
 
-#: templates/pages/base.html:443 templates/pages/base.html:456
-#: templates/pages/base.html:469
+#: templates/pages/base.html:445 templates/pages/base.html:458
+#: templates/pages/base.html:471
 msgid "Features and New Updates"
 msgstr ""
 
-#: templates/pages/base.html:475 templates/pages/base.html:477
-#: templates/pages/base.html:479 templates/pages/base.html:574
-#: templates/pages/v2/404.html:132 templates/pages/v2/404.html:134
-#: templates/pages/v2/404.html:136
+#: templates/pages/base.html:477 templates/pages/base.html:479
+#: templates/pages/base.html:481 templates/pages/base.html:576
+#: templates/pages/v2/404.html:134 templates/pages/v2/404.html:136
+#: templates/pages/v2/404.html:138
 msgid "Pro Memberships"
 msgstr ""
 
-#: templates/pages/base.html:483 templates/pages/base.html:485
-#: templates/pages/base.html:487
+#: templates/pages/base.html:485 templates/pages/base.html:487
+#: templates/pages/base.html:489
 msgid "For Business"
 msgstr ""
 
-#: templates/pages/base.html:504 templates/pages/lang/app_menu.html:41
-#: templates/pages/v2/404.html:153
+#: templates/pages/base.html:506 templates/pages/lang/app_menu.html:41
+#: templates/pages/v2/404.html:155
 #: templates/vn/new_index_to_discount-new.html:121
 #: templates/vn/new_index_to_discount.html:115
 #: templates/vn/new_index_to_discount_affiliate-new.html:120
@@ -659,52 +673,52 @@ msgstr ""
 msgid "Languages:"
 msgstr ""
 
-#: templates/pages/base.html:562
+#: templates/pages/base.html:564
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
-#: templates/pages/base.html:563
+#: templates/pages/base.html:565
 msgid "Office in Vietnam:"
 msgstr ""
 
-#: templates/pages/base.html:564
+#: templates/pages/base.html:566
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr ""
 
-#: templates/pages/base.html:570 templates/pages/v2/404.html:49
-#: templates/pages/v2/404.html:51 templates/pages/v2/404.html:53
+#: templates/pages/base.html:572 templates/pages/v2/404.html:51
+#: templates/pages/v2/404.html:53 templates/pages/v2/404.html:55
 msgid "Home"
 msgstr ""
 
-#: templates/pages/base.html:582
+#: templates/pages/base.html:584
 msgid "Terms"
 msgstr ""
 
-#: templates/pages/base.html:596 templates/pages/v2/contact.html:12
+#: templates/pages/base.html:598 templates/pages/v2/contact.html:12
 msgid "Contact us"
 msgstr ""
 
-#: templates/pages/base.html:597 templates/pages/v2/404.html:129
+#: templates/pages/base.html:599 templates/pages/v2/404.html:131
 msgid "Blogs"
 msgstr ""
 
-#: templates/pages/base.html:605
+#: templates/pages/base.html:607
 msgid "Privacy"
 msgstr ""
 
-#: templates/pages/base.html:610
+#: templates/pages/base.html:612
 msgid "Newsletter"
 msgstr ""
 
-#: templates/pages/base.html:612
+#: templates/pages/base.html:614
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr ""
 
-#: templates/pages/base.html:616
+#: templates/pages/base.html:618
 msgid " Your Email "
 msgstr ""
 
-#: templates/pages/base.html:624
+#: templates/pages/base.html:626
 msgid "ELSA © 2018 All rights reserved"
 msgstr ""
 
@@ -1008,19 +1022,19 @@ msgstr ""
 msgid "Please fill your sms verification number"
 msgstr ""
 
-#: templates/pages/invite-friend.html:129
+#: templates/pages/invite-friend.html:131
 msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
 msgstr ""
 
-#: templates/pages/invite-friend.html:172 templates/pages/v2/index.html:32
+#: templates/pages/invite-friend.html:174 templates/pages/v2/index.html:32
 msgid "users"
 msgstr ""
 
-#: templates/pages/invite-friend.html:180 templates/pages/v2/index.html:40
+#: templates/pages/invite-friend.html:182 templates/pages/v2/index.html:40
 msgid "lessons covered"
 msgstr ""
 
-#: templates/pages/invite-friend.html:189 templates/pages/v2/index.html:48
+#: templates/pages/invite-friend.html:191 templates/pages/v2/index.html:48
 msgid "users rating"
 msgstr ""
 
@@ -1029,16 +1043,17 @@ msgid "ELSA - Your virtual pronunciation coach"
 msgstr ""
 
 #: templates/pages/login.html:134
-#: templates/vn/payment/section/login_api_form.html:106
+#: templates/vn/payment/section/login_api_form.html:23
+#: templates/vn/payment/section/login_api_form.html:115
 msgid "Login"
 msgstr ""
 
 #: templates/pages/login.html:143
-#: templates/vn/payment/section/login_api_form.html:86
+#: templates/vn/payment/section/login_api_form.html:93
 msgid "Login with facebook"
 msgstr "Login com facebook"
 
-#: templates/pages/login.html:155 templates/pages/login.html:225
+#: templates/pages/login.html:155 templates/pages/login.html:230
 #: templates/vn/subscribes/process.html:350
 msgid "Email"
 msgstr ""
@@ -1047,57 +1062,95 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: templates/pages/login.html:157 templates/pages/login.html:220
+#: templates/pages/login.html:157 templates/pages/login.html:225
 msgid "Forgot your password?"
 msgstr "Esqueceu sua senha?"
 
-#: templates/pages/login.html:161 templates/pages/login.html:198
+#: templates/pages/login.html:162 templates/pages/login.html:203
 msgid "Log In"
 msgstr "Login"
 
-#: templates/pages/login.html:166 templates/pages/login.html:196
+#: templates/pages/login.html:167 templates/pages/login.html:201
+#: templates/vn/payment/section/login_api_form.html:81
 msgid "Sign Up"
 msgstr "Cadastre-se"
 
-#: templates/pages/login.html:172
+#: templates/pages/login.html:173
 msgid "Welcome! Sign up now to start learning!"
 msgstr "Bem-vindo. Cadastre-se agora para começar a aprender."
 
-#: templates/pages/login.html:181
-#: templates/vn/payment/section/login_api_form.html:30
+#: templates/pages/login.html:182
+#: templates/vn/payment/section/login_api_form.html:34
 msgid "Sign up with facebook"
 msgstr "Cadastre-se com facebook"
 
-#: templates/pages/login.html:192
+#: templates/pages/login.html:193
 msgid "Your name"
 msgstr "Seu nome"
 
-#: templates/pages/login.html:193 templates/pages/v2/contact.html:65
-#: templates/vn/payment/section/login_api_form.html:45
-#: templates/vn/payment/section/login_api_form.html:95
+#: templates/pages/login.html:194 templates/pages/v2/contact.html:65
+#: templates/vn/payment/section/login_api_form.html:49
+#: templates/vn/payment/section/login_api_form.html:102
 msgid "Your email"
 msgstr "Seu e-mail"
 
-#: templates/pages/login.html:194
+#: templates/pages/login.html:195
 msgid "Confirm your email"
 msgstr "Confirme seu e-mail"
 
-#: templates/pages/login.html:195
-#: templates/vn/payment/section/login_api_form.html:50
-#: templates/vn/payment/section/login_api_form.html:100
+#: templates/pages/login.html:196
+#: templates/vn/payment/section/login_api_form.html:54
+#: templates/vn/payment/section/login_api_form.html:107
 msgid "Your password"
 msgstr "Sua senha"
 
-#: templates/pages/login.html:199
+#: templates/pages/login.html:204
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
 msgstr "Ao se inscrever, você concorda com nossos <a href=\"/terms\">termos de serviço</a>."
 
-#: templates/pages/login.html:229
+#: templates/pages/login.html:234
 msgid "Send"
 msgstr "Mandar"
 
-#: templates/pages/login.html:303
+#: templates/pages/login.html:321
 msgid "Email didn't match. Please try again."
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:388
+#: templates/vn/payment/section/upgrade_payment_form.html:417
+msgid "Enter your credit card information"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:401
+#: templates/vn/payment/section/upgrade_payment_form.html:419
+msgid "Select a payment method"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:438
+#: templates/vn/payment/section/upgrade_payment_form.html:456
+msgid "Email (Add email address to receives invoices)"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:442
+#: templates/vn/payment/section/upgrade_payment_form.html:460
+msgid "Name (as appears on your card)"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:446
+#: templates/vn/payment/section/upgrade_payment_form.html:464
+msgid "Card details"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:511
+#: templates/pages/payment/stripe/checkout.html:529
+#: templates/vn/payment/section/upgrade_payment_form.html:498
+#: templates/vn/payment/section/upgrade_payment_form.html:516
+msgid "Error"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:536
+#: templates/vn/payment/section/upgrade_payment_form.html:523
+msgid "Please login and try again later."
 msgstr ""
 
 #: templates/pages/redeem.html:15
@@ -1428,434 +1481,393 @@ msgstr ""
 msgid "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:161
-#: templates/promo_campaigns/elsa-pro-kr-new.html:482
-#: templates/promo_campaigns/elsa-pro-kr-new.html:507
-#: templates/promo_campaigns/elsa-pro-kr.html:159
-#: templates/promo_campaigns/elsa-pro-kr.html:481
-#: templates/promo_campaigns/elsa-pro-kr.html:508
-#: templates/promo_campaigns/elsa-pro-new.html:162
-#: templates/promo_campaigns/elsa-pro-new.html:461
-#: templates/promo_campaigns/elsa-pro-new.html:467
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:140
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:440
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:467
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:137
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:439
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:466
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:390
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:390
-#: templates/promo_campaigns/elsa-pro-test-new.html:169
-#: templates/promo_campaigns/elsa-pro-test-new.html:542
-#: templates/promo_campaigns/elsa-pro-test-new.html:548
-#: templates/promo_campaigns/elsa-pro-test-new.html:576
-#: templates/promo_campaigns/elsa-pro-test-new.html:582
-#: templates/promo_campaigns/elsa-pro-test.html:169
-#: templates/promo_campaigns/elsa-pro-test.html:542
-#: templates/promo_campaigns/elsa-pro-test.html:548
-#: templates/promo_campaigns/elsa-pro-test.html:576
-#: templates/promo_campaigns/elsa-pro-test.html:582
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:390
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:390
-#: templates/promo_campaigns/elsa-pro.html:135
-#: templates/promo_campaigns/elsa-pro.html:459
-#: templates/promo_campaigns/elsa-pro.html:486
+#: templates/promo_campaigns/elsa-pro-kr-new.html:158
+#: templates/promo_campaigns/elsa-pro-kr-new.html:442
+#: templates/promo_campaigns/elsa-pro-kr.html:161
+#: templates/promo_campaigns/elsa-pro-kr.html:483
+#: templates/promo_campaigns/elsa-pro-kr.html:510
+#: templates/promo_campaigns/elsa-pro-new.html:164
+#: templates/promo_campaigns/elsa-pro-new.html:464
+#: templates/promo_campaigns/elsa-pro-new.html:470
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:142
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:424
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:452
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:139
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:441
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:468
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:392
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:392
+#: templates/promo_campaigns/elsa-pro-test-new.html:171
+#: templates/promo_campaigns/elsa-pro-test-new.html:544
+#: templates/promo_campaigns/elsa-pro-test-new.html:550
+#: templates/promo_campaigns/elsa-pro-test-new.html:578
+#: templates/promo_campaigns/elsa-pro-test-new.html:584
+#: templates/promo_campaigns/elsa-pro-test.html:171
+#: templates/promo_campaigns/elsa-pro-test.html:544
+#: templates/promo_campaigns/elsa-pro-test.html:550
+#: templates/promo_campaigns/elsa-pro-test.html:578
+#: templates/promo_campaigns/elsa-pro-test.html:584
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:392
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:392
+#: templates/promo_campaigns/elsa-pro.html:137
+#: templates/promo_campaigns/elsa-pro.html:461
+#: templates/promo_campaigns/elsa-pro.html:488
 msgid "Upgrade to ELSA PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:169
-#: templates/promo_campaigns/elsa-pro-kr.html:167
-#: templates/promo_campaigns/elsa-pro-new.html:170
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:147
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:145
-#: templates/promo_campaigns/elsa-pro-score-new.html:138
-#: templates/promo_campaigns/elsa-pro-score.html:136
-#: templates/promo_campaigns/elsa-pro-test-new.html:177
-#: templates/promo_campaigns/elsa-pro-test.html:177
-#: templates/promo_campaigns/elsa-pro.html:143
+#: templates/promo_campaigns/elsa-pro-kr-new.html:166
+#: templates/promo_campaigns/elsa-pro-kr.html:169
+#: templates/promo_campaigns/elsa-pro-new.html:171
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:149
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:147
+#: templates/promo_campaigns/elsa-pro-score-new.html:140
+#: templates/promo_campaigns/elsa-pro-score.html:138
+#: templates/promo_campaigns/elsa-pro-test-new.html:179
+#: templates/promo_campaigns/elsa-pro-test.html:179
+#: templates/promo_campaigns/elsa-pro.html:145
 msgid "72 HOUR FLASH SALE!"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:180
-#: templates/promo_campaigns/elsa-pro-kr.html:178
-#: templates/promo_campaigns/elsa-pro-new.html:181
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:158
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:156
-#: templates/promo_campaigns/elsa-pro-test-new.html:188
-#: templates/promo_campaigns/elsa-pro-test.html:188
-#: templates/promo_campaigns/elsa-pro.html:154
+#: templates/promo_campaigns/elsa-pro-kr-new.html:177
+#: templates/promo_campaigns/elsa-pro-kr.html:180
+#: templates/promo_campaigns/elsa-pro-new.html:182
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:160
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:158
+#: templates/promo_campaigns/elsa-pro-test-new.html:190
+#: templates/promo_campaigns/elsa-pro-test.html:190
+#: templates/promo_campaigns/elsa-pro.html:156
 msgid "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:188
-#: templates/promo_campaigns/elsa-pro-kr.html:186
-#: templates/promo_campaigns/elsa-pro-new.html:189
-#: templates/promo_campaigns/elsa-pro-score-new.html:155
-#: templates/promo_campaigns/elsa-pro-score.html:153
-#: templates/promo_campaigns/elsa-pro-test-new.html:196
-#: templates/promo_campaigns/elsa-pro-test.html:196
-#: templates/promo_campaigns/elsa-pro.html:162
+#: templates/promo_campaigns/elsa-pro-kr-new.html:186
+#: templates/promo_campaigns/elsa-pro-kr.html:188
+#: templates/promo_campaigns/elsa-pro-new.html:190
+#: templates/promo_campaigns/elsa-pro-score-new.html:157
+#: templates/promo_campaigns/elsa-pro-score.html:155
+#: templates/promo_campaigns/elsa-pro-test-new.html:198
+#: templates/promo_campaigns/elsa-pro-test.html:198
+#: templates/promo_campaigns/elsa-pro.html:164
 msgid "Hurry! Offer expires in"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:194
-#: templates/promo_campaigns/elsa-pro-kr.html:192
-#: templates/promo_campaigns/elsa-pro-new.html:194
-#: templates/promo_campaigns/elsa-pro-score-new.html:161
-#: templates/promo_campaigns/elsa-pro-score.html:159
-#: templates/promo_campaigns/elsa-pro-test-new.html:201
-#: templates/promo_campaigns/elsa-pro-test.html:201
-#: templates/promo_campaigns/elsa-pro.html:167
+#: templates/promo_campaigns/elsa-pro-kr-new.html:192
+#: templates/promo_campaigns/elsa-pro-kr.html:194
+#: templates/promo_campaigns/elsa-pro-new.html:195
+#: templates/promo_campaigns/elsa-pro-score-new.html:163
+#: templates/promo_campaigns/elsa-pro-score.html:161
+#: templates/promo_campaigns/elsa-pro-test-new.html:203
+#: templates/promo_campaigns/elsa-pro-test.html:203
+#: templates/promo_campaigns/elsa-pro.html:169
 msgid "Hours"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:199
-#: templates/promo_campaigns/elsa-pro-kr.html:197
-#: templates/promo_campaigns/elsa-pro-new.html:199
-#: templates/promo_campaigns/elsa-pro-score-new.html:166
-#: templates/promo_campaigns/elsa-pro-score.html:164
-#: templates/promo_campaigns/elsa-pro-test-new.html:206
-#: templates/promo_campaigns/elsa-pro-test.html:206
-#: templates/promo_campaigns/elsa-pro.html:172
+#: templates/promo_campaigns/elsa-pro-kr-new.html:197
+#: templates/promo_campaigns/elsa-pro-kr.html:199
+#: templates/promo_campaigns/elsa-pro-new.html:200
+#: templates/promo_campaigns/elsa-pro-score-new.html:168
+#: templates/promo_campaigns/elsa-pro-score.html:166
+#: templates/promo_campaigns/elsa-pro-test-new.html:208
+#: templates/promo_campaigns/elsa-pro-test.html:208
+#: templates/promo_campaigns/elsa-pro.html:174
 msgid "Minutes"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:203
-#: templates/promo_campaigns/elsa-pro-kr.html:201
-#: templates/promo_campaigns/elsa-pro-new.html:203
-#: templates/promo_campaigns/elsa-pro-score-new.html:170
-#: templates/promo_campaigns/elsa-pro-score.html:168
-#: templates/promo_campaigns/elsa-pro-test-new.html:210
-#: templates/promo_campaigns/elsa-pro-test.html:210
-#: templates/promo_campaigns/elsa-pro.html:176
+#: templates/promo_campaigns/elsa-pro-kr-new.html:201
+#: templates/promo_campaigns/elsa-pro-kr.html:203
+#: templates/promo_campaigns/elsa-pro-new.html:204
+#: templates/promo_campaigns/elsa-pro-score-new.html:172
+#: templates/promo_campaigns/elsa-pro-score.html:170
+#: templates/promo_campaigns/elsa-pro-test-new.html:212
+#: templates/promo_campaigns/elsa-pro-test.html:212
+#: templates/promo_campaigns/elsa-pro.html:178
 msgid "Seconds"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:218
-#: templates/promo_campaigns/elsa-pro-kr-new.html:279
-#: templates/promo_campaigns/elsa-pro-kr.html:216
-#: templates/promo_campaigns/elsa-pro-kr.html:277
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:180
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:177
-#: templates/promo_campaigns/elsa-pro-new.html:218
+#: templates/promo_campaigns/elsa-pro-kr-new.html:217
+#: templates/promo_campaigns/elsa-pro-kr-new.html:270
+#: templates/promo_campaigns/elsa-pro-kr.html:218
+#: templates/promo_campaigns/elsa-pro-kr.html:279
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:182
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:179
+#: templates/promo_campaigns/elsa-pro-new.html:219
 #: templates/promo_campaigns/elsa-pro-new.html:278
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:172
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:174
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:232
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:170
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:230
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:177
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:219
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:177
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:219
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:180
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:177
-#: templates/promo_campaigns/elsa-pro-score-new.html:188
-#: templates/promo_campaigns/elsa-pro-score-new.html:251
-#: templates/promo_campaigns/elsa-pro-score.html:186
-#: templates/promo_campaigns/elsa-pro-score.html:249
-#: templates/promo_campaigns/elsa-pro-test-new.html:224
-#: templates/promo_campaigns/elsa-pro-test-new.html:278
-#: templates/promo_campaigns/elsa-pro-test-new.html:331
-#: templates/promo_campaigns/elsa-pro-test.html:224
-#: templates/promo_campaigns/elsa-pro-test.html:278
-#: templates/promo_campaigns/elsa-pro-test.html:331
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:177
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:219
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:177
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:219
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:177
-#: templates/promo_campaigns/elsa-pro-xmas.html:173
-#: templates/promo_campaigns/elsa-pro.html:191
-#: templates/promo_campaigns/elsa-pro.html:250
-#: templates/vn/payment/section/upgrade_payment_form.html:216
-#: templates/vn/payment/section/upgrade_payment_form.html:236
-#: templates/vn/payment/section/upgrade_payment_form.html:256
-#: templates/vn/payment/section/upgrade_payment_form.html:276
-#: templates/vn/payment/section/upgrade_payment_form.html:296
-#: templates/vn/payment/section/upgrade_payment_form.html:316
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:172
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:232
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:179
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:221
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:179
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:221
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:182
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:179
+#: templates/promo_campaigns/elsa-pro-score-new.html:190
+#: templates/promo_campaigns/elsa-pro-score-new.html:252
+#: templates/promo_campaigns/elsa-pro-score.html:188
+#: templates/promo_campaigns/elsa-pro-score.html:251
+#: templates/promo_campaigns/elsa-pro-test-new.html:226
+#: templates/promo_campaigns/elsa-pro-test-new.html:280
+#: templates/promo_campaigns/elsa-pro-test-new.html:333
+#: templates/promo_campaigns/elsa-pro-test.html:226
+#: templates/promo_campaigns/elsa-pro-test.html:280
+#: templates/promo_campaigns/elsa-pro-test.html:333
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:179
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:221
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:179
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:221
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:179
+#: templates/promo_campaigns/elsa-pro-xmas.html:175
+#: templates/promo_campaigns/elsa-pro.html:193
+#: templates/promo_campaigns/elsa-pro.html:252
+#: templates/vn/payment/section/upgrade_payment_form.html:233
+#: templates/vn/payment/section/upgrade_payment_form.html:262
+#: templates/vn/payment/section/upgrade_payment_form.html:291
+#: templates/vn/payment/section/upgrade_payment_form.html:320
+#: templates/vn/payment/section/upgrade_payment_form.html:349
+#: templates/vn/payment/section/upgrade_payment_form.html:378
+#: templates/vn/payment/section/upgrade_payment_form.html:407
 msgid "Discount"
 msgstr "de desconto"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:227
-#: templates/promo_campaigns/elsa-pro-kr.html:225
-#: templates/promo_campaigns/elsa-pro-new.html:227
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:180
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:178
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:185
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:185
-#: templates/promo_campaigns/elsa-pro-score-new.html:196
-#: templates/promo_campaigns/elsa-pro-score.html:194
-#: templates/promo_campaigns/elsa-pro-test-new.html:232
-#: templates/promo_campaigns/elsa-pro-test.html:232
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:185
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:185
-#: templates/promo_campaigns/elsa-pro.html:199
+#: templates/promo_campaigns/elsa-pro-kr-new.html:226
+#: templates/promo_campaigns/elsa-pro-kr.html:227
+#: templates/promo_campaigns/elsa-pro-new.html:228
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:182
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:180
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:187
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:187
+#: templates/promo_campaigns/elsa-pro-score-new.html:198
+#: templates/promo_campaigns/elsa-pro-score.html:196
+#: templates/promo_campaigns/elsa-pro-test-new.html:234
+#: templates/promo_campaigns/elsa-pro-test.html:234
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:187
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:187
+#: templates/promo_campaigns/elsa-pro.html:201
 msgid "Favorite pack"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:230
-#: templates/promo_campaigns/elsa-pro-kr.html:228
+#: templates/promo_campaigns/elsa-pro-kr-new.html:229
+#: templates/promo_campaigns/elsa-pro-kr.html:230
 msgid "ELSA PRO <br>pack for lifetime"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:243
-#: templates/promo_campaigns/elsa-pro-kr.html:241
+#: templates/promo_campaigns/elsa-pro-kr-new.html:241
+#: templates/promo_campaigns/elsa-pro-kr.html:243
 #: templates/promo_campaigns/elsa-pro-new.html:243
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:196
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:194
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:202
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:202
-#: templates/promo_campaigns/elsa-pro-score-new.html:213
-#: templates/promo_campaigns/elsa-pro-score.html:211
-#: templates/promo_campaigns/elsa-pro-test-new.html:248
-#: templates/promo_campaigns/elsa-pro-test.html:248
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:202
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:202
-#: templates/promo_campaigns/elsa-pro.html:215
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:197
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:196
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:204
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:204
+#: templates/promo_campaigns/elsa-pro-score-new.html:214
+#: templates/promo_campaigns/elsa-pro-score.html:213
+#: templates/promo_campaigns/elsa-pro-test-new.html:250
+#: templates/promo_campaigns/elsa-pro-test.html:250
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:204
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:204
+#: templates/promo_campaigns/elsa-pro.html:217
 msgid "Purchase lifetime pack"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:250
-#: templates/promo_campaigns/elsa-pro-kr-new.html:308
-#: templates/promo_campaigns/elsa-pro-kr-new.html:381
-#: templates/promo_campaigns/elsa-pro-kr.html:248
-#: templates/promo_campaigns/elsa-pro-kr.html:306
-#: templates/promo_campaigns/elsa-pro-kr.html:379
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:244
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:241
+#: templates/promo_campaigns/elsa-pro-kr-new.html:248
+#: templates/promo_campaigns/elsa-pro-kr-new.html:298
+#: templates/promo_campaigns/elsa-pro-kr-new.html:361
+#: templates/promo_campaigns/elsa-pro-kr.html:250
+#: templates/promo_campaigns/elsa-pro-kr.html:308
+#: templates/promo_campaigns/elsa-pro-kr.html:381
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:245
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:243
 #: templates/promo_campaigns/elsa-pro-new.html:250
-#: templates/promo_campaigns/elsa-pro-new.html:307
-#: templates/promo_campaigns/elsa-pro-new.html:379
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:203
+#: templates/promo_campaigns/elsa-pro-new.html:310
+#: templates/promo_campaigns/elsa-pro-new.html:382
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:204
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:260
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:331
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:201
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:258
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:330
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:281
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:281
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:245
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:241
-#: templates/promo_campaigns/elsa-pro-test-new.html:255
-#: templates/promo_campaigns/elsa-pro-test-new.html:307
-#: templates/promo_campaigns/elsa-pro-test-new.html:360
-#: templates/promo_campaigns/elsa-pro-test-new.html:431
-#: templates/promo_campaigns/elsa-pro-test.html:255
-#: templates/promo_campaigns/elsa-pro-test.html:307
-#: templates/promo_campaigns/elsa-pro-test.html:360
-#: templates/promo_campaigns/elsa-pro-test.html:431
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:281
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:281
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:237
-#: templates/promo_campaigns/elsa-pro-xmas.html:233
-#: templates/promo_campaigns/elsa-pro.html:222
-#: templates/promo_campaigns/elsa-pro.html:278
-#: templates/promo_campaigns/elsa-pro.html:350
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:203
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:260
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:332
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:283
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:283
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:246
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:243
+#: templates/promo_campaigns/elsa-pro-test-new.html:257
+#: templates/promo_campaigns/elsa-pro-test-new.html:309
+#: templates/promo_campaigns/elsa-pro-test-new.html:362
+#: templates/promo_campaigns/elsa-pro-test-new.html:433
+#: templates/promo_campaigns/elsa-pro-test.html:257
+#: templates/promo_campaigns/elsa-pro-test.html:309
+#: templates/promo_campaigns/elsa-pro-test.html:362
+#: templates/promo_campaigns/elsa-pro-test.html:433
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:283
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:283
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:239
+#: templates/promo_campaigns/elsa-pro-xmas.html:235
+#: templates/promo_campaigns/elsa-pro.html:224
+#: templates/promo_campaigns/elsa-pro.html:280
+#: templates/promo_campaigns/elsa-pro.html:352
 msgid "Elsa dictionary"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:254
-#: templates/promo_campaigns/elsa-pro-kr-new.html:312
-#: templates/promo_campaigns/elsa-pro-kr-new.html:391
-#: templates/promo_campaigns/elsa-pro-kr.html:252
-#: templates/promo_campaigns/elsa-pro-kr.html:310
-#: templates/promo_campaigns/elsa-pro-kr.html:389
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:254
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:251
+#: templates/promo_campaigns/elsa-pro-kr-new.html:252
+#: templates/promo_campaigns/elsa-pro-kr-new.html:302
+#: templates/promo_campaigns/elsa-pro-kr-new.html:371
+#: templates/promo_campaigns/elsa-pro-kr.html:254
+#: templates/promo_campaigns/elsa-pro-kr.html:312
+#: templates/promo_campaigns/elsa-pro-kr.html:391
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:255
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:253
 #: templates/promo_campaigns/elsa-pro-new.html:254
-#: templates/promo_campaigns/elsa-pro-new.html:311
-#: templates/promo_campaigns/elsa-pro-new.html:389
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:207
+#: templates/promo_campaigns/elsa-pro-new.html:314
+#: templates/promo_campaigns/elsa-pro-new.html:392
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:208
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:264
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:341
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:205
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:262
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:340
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:291
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:291
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:255
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:251
-#: templates/promo_campaigns/elsa-pro-test-new.html:259
-#: templates/promo_campaigns/elsa-pro-test-new.html:311
-#: templates/promo_campaigns/elsa-pro-test-new.html:364
-#: templates/promo_campaigns/elsa-pro-test-new.html:441
-#: templates/promo_campaigns/elsa-pro-test.html:259
-#: templates/promo_campaigns/elsa-pro-test.html:311
-#: templates/promo_campaigns/elsa-pro-test.html:364
-#: templates/promo_campaigns/elsa-pro-test.html:441
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:291
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:291
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:247
-#: templates/promo_campaigns/elsa-pro-xmas.html:243
-#: templates/promo_campaigns/elsa-pro.html:226
-#: templates/promo_campaigns/elsa-pro.html:282
-#: templates/promo_campaigns/elsa-pro.html:360
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:207
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:264
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:342
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:293
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:293
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:256
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:253
+#: templates/promo_campaigns/elsa-pro-test-new.html:261
+#: templates/promo_campaigns/elsa-pro-test-new.html:313
+#: templates/promo_campaigns/elsa-pro-test-new.html:366
+#: templates/promo_campaigns/elsa-pro-test-new.html:443
+#: templates/promo_campaigns/elsa-pro-test.html:261
+#: templates/promo_campaigns/elsa-pro-test.html:313
+#: templates/promo_campaigns/elsa-pro-test.html:366
+#: templates/promo_campaigns/elsa-pro-test.html:443
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:293
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:293
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:249
+#: templates/promo_campaigns/elsa-pro-xmas.html:245
+#: templates/promo_campaigns/elsa-pro.html:228
+#: templates/promo_campaigns/elsa-pro.html:284
+#: templates/promo_campaigns/elsa-pro.html:362
 msgid "Lessons' contents are updated constantly"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:258
-#: templates/promo_campaigns/elsa-pro-kr-new.html:316
-#: templates/promo_campaigns/elsa-pro-kr.html:256
-#: templates/promo_campaigns/elsa-pro-kr.html:314
+#: templates/promo_campaigns/elsa-pro-kr-new.html:256
+#: templates/promo_campaigns/elsa-pro-kr.html:258
+#: templates/promo_campaigns/elsa-pro-kr.html:316
 #: templates/promo_campaigns/elsa-pro-new.html:258
-#: templates/promo_campaigns/elsa-pro-new.html:315
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:211
+#: templates/promo_campaigns/elsa-pro-new.html:318
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:212
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:268
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:209
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:266
-#: templates/promo_campaigns/elsa-pro-score-new.html:229
-#: templates/promo_campaigns/elsa-pro-score-new.html:288
-#: templates/promo_campaigns/elsa-pro-score.html:227
-#: templates/promo_campaigns/elsa-pro-score.html:286
-#: templates/promo_campaigns/elsa-pro-test-new.html:263
-#: templates/promo_campaigns/elsa-pro-test-new.html:315
-#: templates/promo_campaigns/elsa-pro-test-new.html:368
-#: templates/promo_campaigns/elsa-pro-test.html:263
-#: templates/promo_campaigns/elsa-pro-test.html:315
-#: templates/promo_campaigns/elsa-pro-test.html:368
-#: templates/promo_campaigns/elsa-pro.html:230
-#: templates/promo_campaigns/elsa-pro.html:286
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:211
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:268
+#: templates/promo_campaigns/elsa-pro-score-new.html:230
+#: templates/promo_campaigns/elsa-pro-score-new.html:289
+#: templates/promo_campaigns/elsa-pro-score.html:229
+#: templates/promo_campaigns/elsa-pro-score.html:288
+#: templates/promo_campaigns/elsa-pro-test-new.html:265
+#: templates/promo_campaigns/elsa-pro-test-new.html:317
+#: templates/promo_campaigns/elsa-pro-test-new.html:370
+#: templates/promo_campaigns/elsa-pro-test.html:265
+#: templates/promo_campaigns/elsa-pro-test.html:317
+#: templates/promo_campaigns/elsa-pro-test.html:370
+#: templates/promo_campaigns/elsa-pro.html:232
+#: templates/promo_campaigns/elsa-pro.html:288
 msgid "lessons"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:286
-#: templates/promo_campaigns/elsa-pro-kr.html:284
+#: templates/promo_campaigns/elsa-pro-kr-new.html:277
+#: templates/promo_campaigns/elsa-pro-kr.html:286
 msgid "ELSA PRO <br>pack for 1-year"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:301
-#: templates/promo_campaigns/elsa-pro-kr.html:299
-#: templates/promo_campaigns/elsa-pro-new.html:300
+#: templates/promo_campaigns/elsa-pro-kr-new.html:291
+#: templates/promo_campaigns/elsa-pro-kr.html:301
+#: templates/promo_campaigns/elsa-pro-new.html:303
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:253
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:251
-#: templates/promo_campaigns/elsa-pro-score-new.html:273
-#: templates/promo_campaigns/elsa-pro-score.html:271
-#: templates/promo_campaigns/elsa-pro.html:271
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:253
+#: templates/promo_campaigns/elsa-pro-score-new.html:274
+#: templates/promo_campaigns/elsa-pro-score.html:273
+#: templates/promo_campaigns/elsa-pro.html:273
 msgid "Purchase 1-year pack"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:359
-#: templates/promo_campaigns/elsa-pro-kr.html:357
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:222
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:219
-#: templates/promo_campaigns/elsa-pro-new.html:357
+#: templates/promo_campaigns/elsa-pro-kr-new.html:306
+#, fuzzy, python-format
+#| msgid "%(number)s+ lessons covering 37 topics"
+msgid "%(number)s+ lessons"
+msgstr "%(number)s+ ições cobrindo 37 tópicos"
+
+#: templates/promo_campaigns/elsa-pro-kr-new.html:341
+#: templates/promo_campaigns/elsa-pro-kr.html:359
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:223
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:221
+#: templates/promo_campaigns/elsa-pro-new.html:360
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:310
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:308
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:259
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:259
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:222
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:219
-#: templates/promo_campaigns/elsa-pro-score-new.html:308
-#: templates/promo_campaigns/elsa-pro-score.html:306
-#: templates/promo_campaigns/elsa-pro-test-new.html:409
-#: templates/promo_campaigns/elsa-pro-test.html:409
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:259
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:259
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:215
-#: templates/promo_campaigns/elsa-pro-xmas.html:211
-#: templates/promo_campaigns/elsa-pro.html:328
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:310
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:261
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:261
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:223
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:221
+#: templates/promo_campaigns/elsa-pro-score-new.html:309
+#: templates/promo_campaigns/elsa-pro-score.html:308
+#: templates/promo_campaigns/elsa-pro-test-new.html:411
+#: templates/promo_campaigns/elsa-pro-test.html:411
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:261
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:261
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:217
+#: templates/promo_campaigns/elsa-pro-xmas.html:213
+#: templates/promo_campaigns/elsa-pro.html:330
 #, python-format
 msgid "Learn English 100%% more effectively with ELSA PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:362
-#: templates/promo_campaigns/elsa-pro-kr.html:360
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:225
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:222
-#: templates/promo_campaigns/elsa-pro-new.html:360
+#: templates/promo_campaigns/elsa-pro-kr-new.html:344
+#: templates/promo_campaigns/elsa-pro-kr.html:362
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:226
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:224
+#: templates/promo_campaigns/elsa-pro-new.html:363
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:313
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:311
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:262
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:262
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:225
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:222
-#: templates/promo_campaigns/elsa-pro-score-new.html:311
-#: templates/promo_campaigns/elsa-pro-score.html:309
-#: templates/promo_campaigns/elsa-pro-test-new.html:412
-#: templates/promo_campaigns/elsa-pro-test.html:412
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:262
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:262
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:218
-#: templates/promo_campaigns/elsa-pro-xmas.html:214
-#: templates/promo_campaigns/elsa-pro.html:331
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:313
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:264
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:264
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:226
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:224
+#: templates/promo_campaigns/elsa-pro-score-new.html:312
+#: templates/promo_campaigns/elsa-pro-score.html:311
+#: templates/promo_campaigns/elsa-pro-test-new.html:414
+#: templates/promo_campaigns/elsa-pro-test.html:414
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:264
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:264
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:220
+#: templates/promo_campaigns/elsa-pro-xmas.html:216
+#: templates/promo_campaigns/elsa-pro.html:333
 msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:368
-#: templates/promo_campaigns/elsa-pro-kr.html:366
-#: templates/promo_campaigns/elsa-pro-new.html:366
+#: templates/promo_campaigns/elsa-pro-kr-new.html:349
+#: templates/promo_campaigns/elsa-pro-kr.html:368
+#: templates/promo_campaigns/elsa-pro-new.html:369
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:319
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:317
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:268
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:268
-#: templates/promo_campaigns/elsa-pro-score-new.html:317
-#: templates/promo_campaigns/elsa-pro-score.html:315
-#: templates/promo_campaigns/elsa-pro-test-new.html:418
-#: templates/promo_campaigns/elsa-pro-test.html:418
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:268
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:268
-#: templates/promo_campaigns/elsa-pro.html:337
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:319
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:270
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:270
+#: templates/promo_campaigns/elsa-pro-score-new.html:318
+#: templates/promo_campaigns/elsa-pro-score.html:317
+#: templates/promo_campaigns/elsa-pro-test-new.html:420
+#: templates/promo_campaigns/elsa-pro-test.html:420
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:270
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:270
+#: templates/promo_campaigns/elsa-pro.html:339
 msgid "Upgrade now"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:374
-#: templates/promo_campaigns/elsa-pro-kr.html:372
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:237
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:234
-#: templates/promo_campaigns/elsa-pro-new.html:372
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:324
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:323
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:274
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:274
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:238
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:234
-#: templates/promo_campaigns/elsa-pro-score-new.html:323
-#: templates/promo_campaigns/elsa-pro-score.html:321
-#: templates/promo_campaigns/elsa-pro-test-new.html:424
-#: templates/promo_campaigns/elsa-pro-test.html:424
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:274
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:274
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:230
-#: templates/promo_campaigns/elsa-pro-xmas.html:226
-#: templates/promo_campaigns/elsa-pro.html:343
-msgid "Functions"
-msgstr ""
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:375
-#: templates/promo_campaigns/elsa-pro-kr.html:373
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:238
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:235
-#: templates/promo_campaigns/elsa-pro-new.html:373
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:325
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:324
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:275
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:275
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:239
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:235
-#: templates/promo_campaigns/elsa-pro-score-new.html:324
-#: templates/promo_campaigns/elsa-pro-score.html:322
-#: templates/promo_campaigns/elsa-pro-test-new.html:425
-#: templates/promo_campaigns/elsa-pro-test.html:425
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:275
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:275
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:231
-#: templates/promo_campaigns/elsa-pro-xmas.html:227
-#: templates/promo_campaigns/elsa-pro.html:344
-msgid "Free"
-msgstr ""
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:376
+#: templates/promo_campaigns/elsa-pro-kr-new.html:354
 #: templates/promo_campaigns/elsa-pro-kr.html:374
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:239
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:238
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:236
-#: templates/promo_campaigns/elsa-pro-new.html:374
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:326
+#: templates/promo_campaigns/elsa-pro-new.html:375
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:324
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:325
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:276
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:276
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:240
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:239
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:236
-#: templates/promo_campaigns/elsa-pro-score-new.html:325
+#: templates/promo_campaigns/elsa-pro-score-new.html:324
 #: templates/promo_campaigns/elsa-pro-score.html:323
 #: templates/promo_campaigns/elsa-pro-test-new.html:426
 #: templates/promo_campaigns/elsa-pro-test.html:426
@@ -1864,368 +1876,410 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas-new.html:232
 #: templates/promo_campaigns/elsa-pro-xmas.html:228
 #: templates/promo_campaigns/elsa-pro.html:345
+msgid "Functions"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro-kr-new.html:355
+#: templates/promo_campaigns/elsa-pro-kr.html:375
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:239
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:237
+#: templates/promo_campaigns/elsa-pro-new.html:376
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:325
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:326
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:277
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:277
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:240
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:237
+#: templates/promo_campaigns/elsa-pro-score-new.html:325
+#: templates/promo_campaigns/elsa-pro-score.html:324
+#: templates/promo_campaigns/elsa-pro-test-new.html:427
+#: templates/promo_campaigns/elsa-pro-test.html:427
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:277
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:277
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:233
+#: templates/promo_campaigns/elsa-pro-xmas.html:229
+#: templates/promo_campaigns/elsa-pro.html:346
+msgid "Free"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro-kr-new.html:356
+#: templates/promo_campaigns/elsa-pro-kr.html:376
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:240
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:238
+#: templates/promo_campaigns/elsa-pro-new.html:377
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:326
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:327
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:278
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:278
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:241
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:238
+#: templates/promo_campaigns/elsa-pro-score-new.html:326
+#: templates/promo_campaigns/elsa-pro-score.html:325
+#: templates/promo_campaigns/elsa-pro-test-new.html:428
+#: templates/promo_campaigns/elsa-pro-test.html:428
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:278
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:278
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:234
+#: templates/promo_campaigns/elsa-pro-xmas.html:230
+#: templates/promo_campaigns/elsa-pro.html:347
 msgid "PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:401
-#: templates/promo_campaigns/elsa-pro-kr.html:399
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:264
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:261
-#: templates/promo_campaigns/elsa-pro-new.html:399
+#: templates/promo_campaigns/elsa-pro-kr-new.html:381
+#: templates/promo_campaigns/elsa-pro-kr.html:401
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:265
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:263
+#: templates/promo_campaigns/elsa-pro-new.html:402
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:351
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:350
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:301
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:301
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:265
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:261
-#: templates/promo_campaigns/elsa-pro-score-new.html:350
-#: templates/promo_campaigns/elsa-pro-score.html:348
-#: templates/promo_campaigns/elsa-pro-test-new.html:451
-#: templates/promo_campaigns/elsa-pro-test.html:451
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:301
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:301
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:257
-#: templates/promo_campaigns/elsa-pro-xmas.html:253
-#: templates/promo_campaigns/elsa-pro.html:370
-#: templates/promo_campaigns/growth/growth_1.html:480
-#: templates/promo_campaigns/growth/growth_1.html:580
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:352
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:303
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:303
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:266
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:263
+#: templates/promo_campaigns/elsa-pro-score-new.html:351
+#: templates/promo_campaigns/elsa-pro-score.html:350
+#: templates/promo_campaigns/elsa-pro-test-new.html:453
+#: templates/promo_campaigns/elsa-pro-test.html:453
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:303
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:303
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:259
+#: templates/promo_campaigns/elsa-pro-xmas.html:255
+#: templates/promo_campaigns/elsa-pro.html:372
+#: templates/promo_campaigns/growth/base.html:196
+#: templates/promo_campaigns/growth/base.html:305
+#: templates/promo_campaigns/growth/welcome_base.html:201
+#: templates/promo_campaigns/growth/welcome_base.html:310
+#: templates/promo_campaigns/welcome_email_lp.html:314
+#: templates/promo_campaigns/welcome_email_lp.html:420
 msgid "Lessons"
 msgstr "Aulas"
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:418
-#: templates/promo_campaigns/elsa-pro-kr.html:416
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:281
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:278
-#: templates/promo_campaigns/elsa-pro-new.html:416
+#: templates/promo_campaigns/elsa-pro-kr-new.html:398
+#: templates/promo_campaigns/elsa-pro-kr.html:418
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:282
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:280
+#: templates/promo_campaigns/elsa-pro-new.html:419
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:368
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:367
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:318
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:318
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:282
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:278
-#: templates/promo_campaigns/elsa-pro-score-new.html:367
-#: templates/promo_campaigns/elsa-pro-score.html:365
-#: templates/promo_campaigns/elsa-pro-test-new.html:468
-#: templates/promo_campaigns/elsa-pro-test.html:468
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:318
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:318
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:274
-#: templates/promo_campaigns/elsa-pro-xmas.html:270
-#: templates/promo_campaigns/elsa-pro.html:387
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:369
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:320
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:320
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:283
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:280
+#: templates/promo_campaigns/elsa-pro-score-new.html:368
+#: templates/promo_campaigns/elsa-pro-score.html:367
+#: templates/promo_campaigns/elsa-pro-test-new.html:470
+#: templates/promo_campaigns/elsa-pro-test.html:470
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:320
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:320
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:276
+#: templates/promo_campaigns/elsa-pro-xmas.html:272
+#: templates/promo_campaigns/elsa-pro.html:389
 msgid "Pronounce<br /> more clearly"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:427
-#: templates/promo_campaigns/elsa-pro-kr.html:425
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:290
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:287
-#: templates/promo_campaigns/elsa-pro-new.html:425
+#: templates/promo_campaigns/elsa-pro-kr-new.html:407
+#: templates/promo_campaigns/elsa-pro-kr.html:427
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:291
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:289
+#: templates/promo_campaigns/elsa-pro-new.html:428
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:377
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:376
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:327
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:327
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:291
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:287
-#: templates/promo_campaigns/elsa-pro-score-new.html:376
-#: templates/promo_campaigns/elsa-pro-score.html:374
-#: templates/promo_campaigns/elsa-pro-test-new.html:477
-#: templates/promo_campaigns/elsa-pro-test.html:477
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:327
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:327
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:283
-#: templates/promo_campaigns/elsa-pro-xmas.html:279
-#: templates/promo_campaigns/elsa-pro.html:396
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:378
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:329
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:329
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:292
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:289
+#: templates/promo_campaigns/elsa-pro-score-new.html:377
+#: templates/promo_campaigns/elsa-pro-score.html:376
+#: templates/promo_campaigns/elsa-pro-test-new.html:479
+#: templates/promo_campaigns/elsa-pro-test.html:479
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:329
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:329
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:285
+#: templates/promo_campaigns/elsa-pro-xmas.html:281
+#: templates/promo_campaigns/elsa-pro.html:398
 msgid "Easier<br /> to talk"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:436
-#: templates/promo_campaigns/elsa-pro-kr.html:434
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:299
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:296
-#: templates/promo_campaigns/elsa-pro-new.html:434
+#: templates/promo_campaigns/elsa-pro-kr-new.html:416
+#: templates/promo_campaigns/elsa-pro-kr.html:436
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:300
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:298
+#: templates/promo_campaigns/elsa-pro-new.html:437
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:386
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:385
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:336
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:336
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:300
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:296
-#: templates/promo_campaigns/elsa-pro-score-new.html:385
-#: templates/promo_campaigns/elsa-pro-score.html:383
-#: templates/promo_campaigns/elsa-pro-test-new.html:486
-#: templates/promo_campaigns/elsa-pro-test.html:486
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:336
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:336
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:292
-#: templates/promo_campaigns/elsa-pro-xmas.html:288
-#: templates/promo_campaigns/elsa-pro.html:405
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:387
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:338
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:338
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:301
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:298
+#: templates/promo_campaigns/elsa-pro-score-new.html:386
+#: templates/promo_campaigns/elsa-pro-score.html:385
+#: templates/promo_campaigns/elsa-pro-test-new.html:488
+#: templates/promo_campaigns/elsa-pro-test.html:488
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:338
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:338
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:294
+#: templates/promo_campaigns/elsa-pro-xmas.html:290
+#: templates/promo_campaigns/elsa-pro.html:407
 msgid "More confident"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:457
-#: templates/promo_campaigns/elsa-pro-kr.html:454
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:319
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:316
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:406
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:405
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:356
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:356
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:320
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:316
-#: templates/promo_campaigns/elsa-pro-test-new.html:506
-#: templates/promo_campaigns/elsa-pro-test.html:506
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:356
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:356
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:312
-#: templates/promo_campaigns/elsa-pro-xmas.html:308
-#: templates/promo_campaigns/elsa-pro.html:425
-msgid "Activate Elsa code"
-msgstr ""
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:472
-#: templates/promo_campaigns/elsa-pro-kr.html:470
-msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
-msgstr ""
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:475
-#: templates/promo_campaigns/elsa-pro-kr.html:473
-msgid "Please remember to check your MAILBOX/ SPAM regularly."
-msgstr ""
-
-#: templates/promo_campaigns/elsa-pro-kr-new.html:499
-#: templates/promo_campaigns/elsa-pro-kr.html:499
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:370
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:368
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:458
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:457
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:407
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:407
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:371
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:368
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:407
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:407
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:362
-#: templates/promo_campaigns/elsa-pro-xmas.html:360
-#: templates/promo_campaigns/elsa-pro.html:477
+#: templates/promo_campaigns/elsa-pro-kr-new.html:434
+#: templates/promo_campaigns/elsa-pro-kr.html:501
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:354
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:370
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:442
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:459
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:409
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:409
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:355
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:370
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:409
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:409
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:364
+#: templates/promo_campaigns/elsa-pro-xmas.html:362
+#: templates/promo_campaigns/elsa-pro.html:479
 #, python-format
 msgid "Practice your pronunciation more easily,<br />100%% accurately with Elsa Speak"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:567
-#: templates/promo_campaigns/elsa-pro-kr.html:667
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:427
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:512
+#: templates/promo_campaigns/elsa-pro-kr-new.html:498
+#: templates/promo_campaigns/elsa-pro-kr.html:669
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:410
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:514
 #: templates/promo_campaigns/elsa-pro-new.html:531
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:526
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:625
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:590
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:590
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:428
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:512
-#: templates/promo_campaigns/elsa-pro-test-new.html:646
-#: templates/promo_campaigns/elsa-pro-test.html:646
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:590
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:590
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:419
-#: templates/promo_campaigns/elsa-pro-xmas.html:504
-#: templates/promo_campaigns/elsa-pro.html:645
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:510
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:627
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:592
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:592
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:411
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:514
+#: templates/promo_campaigns/elsa-pro-test-new.html:648
+#: templates/promo_campaigns/elsa-pro-test.html:648
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:592
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:592
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:421
+#: templates/promo_campaigns/elsa-pro-xmas.html:506
+#: templates/promo_campaigns/elsa-pro.html:647
 msgid "Elsa Speak"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr-new.html:578
-#: templates/promo_campaigns/elsa-pro-kr.html:678
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:438
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:523
+#: templates/promo_campaigns/elsa-pro-kr-new.html:509
+#: templates/promo_campaigns/elsa-pro-kr.html:680
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:421
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:525
 #: templates/promo_campaigns/elsa-pro-new.html:542
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:537
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:636
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:601
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:601
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:439
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:523
-#: templates/promo_campaigns/elsa-pro-score-new.html:515
-#: templates/promo_campaigns/elsa-pro-score.html:609
-#: templates/promo_campaigns/elsa-pro-test-new.html:657
-#: templates/promo_campaigns/elsa-pro-test.html:657
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:601
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:601
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:430
-#: templates/promo_campaigns/elsa-pro-xmas.html:515
-#: templates/promo_campaigns/elsa-pro.html:656
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:521
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:638
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:603
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:603
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:422
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:525
+#: templates/promo_campaigns/elsa-pro-score-new.html:501
+#: templates/promo_campaigns/elsa-pro-score.html:611
+#: templates/promo_campaigns/elsa-pro-test-new.html:659
+#: templates/promo_campaigns/elsa-pro-test.html:659
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:603
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:603
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:432
+#: templates/promo_campaigns/elsa-pro-xmas.html:517
+#: templates/promo_campaigns/elsa-pro.html:658
 msgid "Support"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:553
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:410
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:510
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:449
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:449
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:410
-#: templates/promo_campaigns/elsa-pro-score.html:489
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:449
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:449
-#: templates/promo_campaigns/elsa-pro-xmas.html:402
-#: templates/promo_campaigns/elsa-pro.html:530
+#: templates/promo_campaigns/elsa-pro-kr.html:456
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:320
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:318
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:406
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:407
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:358
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:358
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:321
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:318
+#: templates/promo_campaigns/elsa-pro-test-new.html:508
+#: templates/promo_campaigns/elsa-pro-test.html:508
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:358
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:358
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:314
+#: templates/promo_campaigns/elsa-pro-xmas.html:310
+#: templates/promo_campaigns/elsa-pro.html:427
+msgid "Activate Elsa code"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro-kr.html:472
+msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro-kr.html:475
+msgid "Please remember to check your MAILBOX/ SPAM regularly."
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro-kr.html:555
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:412
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:512
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:451
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:451
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:412
+#: templates/promo_campaigns/elsa-pro-score.html:491
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:451
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:451
+#: templates/promo_campaigns/elsa-pro-xmas.html:404
+#: templates/promo_campaigns/elsa-pro.html:532
 msgid "Select the ELSA PRO package"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:563
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:443
-#: templates/promo_campaigns/elsa-pro-new.html:230
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:183
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:181
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:520
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:188
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:485
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:188
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:485
-#: templates/promo_campaigns/elsa-pro-score-new.html:199
-#: templates/promo_campaigns/elsa-pro-score.html:197
-#: templates/promo_campaigns/elsa-pro-score.html:499
-#: templates/promo_campaigns/elsa-pro-test-new.html:235
-#: templates/promo_campaigns/elsa-pro-test.html:235
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:188
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:485
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:188
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:485
-#: templates/promo_campaigns/elsa-pro-xmas.html:435
-#: templates/promo_campaigns/elsa-pro.html:202
-#: templates/promo_campaigns/elsa-pro.html:540
-#: templates/vn/payment/section/upgrade_payment_form.html:205
+#: templates/promo_campaigns/elsa-pro-kr.html:565
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:445
+#: templates/promo_campaigns/elsa-pro-new.html:231
+#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:185
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:183
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:522
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:190
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:487
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:190
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:487
+#: templates/promo_campaigns/elsa-pro-score-new.html:201
+#: templates/promo_campaigns/elsa-pro-score.html:199
+#: templates/promo_campaigns/elsa-pro-score.html:501
+#: templates/promo_campaigns/elsa-pro-test-new.html:237
+#: templates/promo_campaigns/elsa-pro-test.html:237
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:190
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:487
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:190
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:487
+#: templates/promo_campaigns/elsa-pro-xmas.html:437
+#: templates/promo_campaigns/elsa-pro.html:204
+#: templates/promo_campaigns/elsa-pro.html:542
+#: templates/vn/payment/section/upgrade_payment_form.html:222
 msgid "ELSA PRO pack for lifetime"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:578
-#: templates/promo_campaigns/elsa-pro-kr.html:609
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:458
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:535
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:566
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:500
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:530
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:500
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:530
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:458
-#: templates/promo_campaigns/elsa-pro-score.html:514
-#: templates/promo_campaigns/elsa-pro-score.html:545
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:500
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:530
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:500
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:530
-#: templates/promo_campaigns/elsa-pro-xmas.html:450
-#: templates/promo_campaigns/elsa-pro.html:555
-#: templates/promo_campaigns/elsa-pro.html:586
+#: templates/promo_campaigns/elsa-pro-kr.html:580
+#: templates/promo_campaigns/elsa-pro-kr.html:611
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:460
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:537
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:568
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:502
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:532
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:502
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:532
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:460
+#: templates/promo_campaigns/elsa-pro-score.html:516
+#: templates/promo_campaigns/elsa-pro-score.html:547
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:502
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:532
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:502
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:532
+#: templates/promo_campaigns/elsa-pro-xmas.html:452
+#: templates/promo_campaigns/elsa-pro.html:557
+#: templates/promo_campaigns/elsa-pro.html:588
 msgid "Saving"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:592
+#: templates/promo_campaigns/elsa-pro-kr.html:594
 #: templates/promo_campaigns/elsa-pro-new.html:285
 #: templates/promo_campaigns/elsa-pro-no-countdown-new.html:239
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:237
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:549
-#: templates/promo_campaigns/elsa-pro-score-new.html:259
-#: templates/promo_campaigns/elsa-pro-score.html:257
-#: templates/promo_campaigns/elsa-pro-score.html:528
-#: templates/promo_campaigns/elsa-pro.html:257
-#: templates/promo_campaigns/elsa-pro.html:569
-#: templates/vn/payment/section/upgrade_payment_form.html:243
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:239
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:551
+#: templates/promo_campaigns/elsa-pro-score-new.html:260
+#: templates/promo_campaigns/elsa-pro-score.html:259
+#: templates/promo_campaigns/elsa-pro-score.html:530
+#: templates/promo_campaigns/elsa-pro.html:259
+#: templates/promo_campaigns/elsa-pro.html:571
+#: templates/vn/payment/section/upgrade_payment_form.html:268
 msgid "ELSA PRO pack for 1-year"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:622
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:472
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:579
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:544
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:544
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:472
-#: templates/promo_campaigns/elsa-pro-score.html:558
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:544
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:544
-#: templates/promo_campaigns/elsa-pro-xmas.html:464
-#: templates/promo_campaigns/elsa-pro.html:599
+#: templates/promo_campaigns/elsa-pro-kr.html:624
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:474
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:581
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:546
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:546
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:474
+#: templates/promo_campaigns/elsa-pro-score.html:560
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:546
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:546
+#: templates/promo_campaigns/elsa-pro-xmas.html:466
+#: templates/promo_campaigns/elsa-pro.html:601
 msgid "Pay with PayPal"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:629
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:480
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:587
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:552
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:552
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:480
-#: templates/promo_campaigns/elsa-pro-score.html:566
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:552
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:552
-#: templates/promo_campaigns/elsa-pro-xmas.html:472
-#: templates/promo_campaigns/elsa-pro.html:607
-#: templates/vn/payment/section/upgrade_payment_form.html:352
+#: templates/promo_campaigns/elsa-pro-kr.html:631
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:482
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:589
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:554
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:554
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:482
+#: templates/promo_campaigns/elsa-pro-score.html:568
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:554
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:554
+#: templates/promo_campaigns/elsa-pro-xmas.html:474
+#: templates/promo_campaigns/elsa-pro.html:609
 msgid "Please don't refresh the page after you make your purchase"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-kr.html:634
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:485
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:592
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:557
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:557
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:485
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:557
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:557
-#: templates/promo_campaigns/elsa-pro-xmas.html:477
-#: templates/promo_campaigns/elsa-pro.html:612
-#: templates/vn/payment/section/upgrade_payment_form.html:356
+#: templates/promo_campaigns/elsa-pro-kr.html:636
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:487
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:594
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:559
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:559
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:487
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:559
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:559
+#: templates/promo_campaigns/elsa-pro-xmas.html:479
+#: templates/promo_campaigns/elsa-pro.html:614
 msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:166
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:163
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:164
-#: templates/promo_campaigns/elsa-pro-xmas.html:160
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:168
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:165
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:166
+#: templates/promo_campaigns/elsa-pro-xmas.html:162
 #, python-format
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:191
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:188
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:191
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:188
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:185
-#: templates/promo_campaigns/elsa-pro-xmas.html:181
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:193
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:190
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:193
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:190
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:187
+#: templates/promo_campaigns/elsa-pro-xmas.html:183
 msgid "One-time offer<br> for the first 300 users!"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:195
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:192
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:188
-#: templates/promo_campaigns/elsa-pro-xmas.html:184
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:197
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:194
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:190
+#: templates/promo_campaigns/elsa-pro-xmas.html:186
 msgid "ELSA Pro Lifetime membership"
 msgstr "ELSA PRO: para sempre"
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:208
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:231
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:354
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:205
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:228
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:350
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:201
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:224
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:346
-#: templates/promo_campaigns/elsa-pro-xmas.html:197
-#: templates/promo_campaigns/elsa-pro-xmas.html:220
-#: templates/promo_campaigns/elsa-pro-xmas.html:342
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:209
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:232
+#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:338
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:207
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:230
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:352
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:203
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:226
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:348
+#: templates/promo_campaigns/elsa-pro-xmas.html:199
+#: templates/promo_campaigns/elsa-pro-xmas.html:222
+#: templates/promo_campaigns/elsa-pro-xmas.html:344
 #, python-format
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only-new.html:324
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:321
-#: templates/promo_campaigns/elsa-pro-no-countdown-new.html:411
-#: templates/promo_campaigns/elsa-pro-no-countdown.html:410
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:361
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:361
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:325
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:321
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:361
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:361
-#: templates/promo_campaigns/elsa-pro-xmas-new.html:317
-#: templates/promo_campaigns/elsa-pro-xmas.html:313
-#: templates/promo_campaigns/elsa-pro.html:430
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:323
+#: templates/promo_campaigns/elsa-pro-no-countdown.html:412
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:363
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:363
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:323
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:363
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:363
+#: templates/promo_campaigns/elsa-pro-xmas-new.html:319
+#: templates/promo_campaigns/elsa-pro-xmas.html:315
+#: templates/promo_campaigns/elsa-pro.html:432
 msgid ""
 "\n"
 "                            <p>\n"
@@ -2242,204 +2296,205 @@ msgid ""
 "                            "
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:416
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:455
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:455
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:416
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:455
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:455
-#: templates/promo_campaigns/elsa-pro-xmas.html:408
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:418
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:457
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:457
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:418
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:457
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:457
+#: templates/promo_campaigns/elsa-pro-xmas.html:410
 msgid "1st Annual Membership"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:420
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:459
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:459
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:420
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:459
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:459
-#: templates/promo_campaigns/elsa-pro-xmas.html:412
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:422
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:461
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:461
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:422
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:461
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:461
+#: templates/promo_campaigns/elsa-pro-xmas.html:414
 msgid "2nd Annual Membership"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:421
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:460
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:460
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:421
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:460
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:460
-#: templates/promo_campaigns/elsa-pro-xmas.html:413
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:423
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:462
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:462
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:423
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:462
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:462
+#: templates/promo_campaigns/elsa-pro-xmas.html:415
 msgid "1 year free"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:427
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:466
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:466
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:427
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:466
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:466
-#: templates/promo_campaigns/elsa-pro-xmas.html:419
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:429
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:468
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:468
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:429
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:468
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:468
+#: templates/promo_campaigns/elsa-pro-xmas.html:421
 msgid "Total billed today"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-lifetime-only.html:427
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:466
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:466
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:427
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:466
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:466
-#: templates/promo_campaigns/elsa-pro-xmas.html:419
+#: templates/promo_campaigns/elsa-pro-lifetime-only.html:429
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:468
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:468
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:429
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:468
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:468
+#: templates/promo_campaigns/elsa-pro-xmas.html:421
 msgid "Plus applicable taxes"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-new.html:452
+#: templates/promo_campaigns/elsa-pro-new.html:455
 msgid "Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp-new.html:286
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp.html:286
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:160
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:160
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp-new.html:286
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:286
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:160
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:160
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp-new.html:288
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp.html:288
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:162
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:162
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp-new.html:288
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:288
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:162
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:162
 msgid "Buy 1 year, Get 1 year Free"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp-new.html:287
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp.html:287
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:161
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:161
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp-new.html:287
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:287
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:161
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:161
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp-new.html:289
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-jp.html:289
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:163
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:163
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp-new.html:289
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:289
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:163
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:163
 msgid "Give the gift of ELSA Pro"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:227
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:227
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:227
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:227
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:229
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:229
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:229
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:229
 msgid "Limited Time Only!"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:230
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:515
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:230
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:515
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:230
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:515
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:230
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:515
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:232
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:517
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:232
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:517
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:232
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:517
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:232
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:517
 msgid "2 annual ELSA Pro membership"
 msgstr "ELSA PRO: Assinatura de 1 ano"
 
-#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:243
-#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:243
-#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:243
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:243
+#: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:245
+#: templates/promo_campaigns/elsa-pro-one-year-bogo.html:245
+#: templates/promo_campaigns/elsa-pro-thankgiving-new.html:245
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:245
 msgid "claim my gift"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:166
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:163
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:168
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:165
 #, python-format
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Annual membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:195
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:192
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:197
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:194
 msgid "ELSA Pro Annual membership"
 msgstr "ELSA PRO: Assinatura de 1 ano"
 
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:208
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:232
-#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:354
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:205
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:228
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:350
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:209
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:233
+#: templates/promo_campaigns/elsa-pro-one-year-only-new.html:338
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:207
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:230
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:352
 #, python-format
 msgid "Get %(discount)s%% off <br>Annual membership!"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-one-year-only.html:443
+#: templates/promo_campaigns/elsa-pro-one-year-only.html:445
 msgid "ELSA PRO pack for one year"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:146
-#: templates/promo_campaigns/elsa-pro-score.html:144
+#: templates/promo_campaigns/elsa-pro-score-new.html:148
+#: templates/promo_campaigns/elsa-pro-score.html:146
 msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:221
-#: templates/promo_campaigns/elsa-pro-score-new.html:280
-#: templates/promo_campaigns/elsa-pro-score-new.html:330
-#: templates/promo_campaigns/elsa-pro-score.html:219
-#: templates/promo_campaigns/elsa-pro-score.html:278
-#: templates/promo_campaigns/elsa-pro-score.html:328
+#: templates/promo_campaigns/elsa-pro-score-new.html:222
+#: templates/promo_campaigns/elsa-pro-score-new.html:281
+#: templates/promo_campaigns/elsa-pro-score-new.html:331
+#: templates/promo_campaigns/elsa-pro-score.html:221
+#: templates/promo_campaigns/elsa-pro-score.html:280
+#: templates/promo_campaigns/elsa-pro-score.html:330
 msgid "ELSA dictionary"
 msgstr "Dicionário ELSA"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:225
-#: templates/promo_campaigns/elsa-pro-score-new.html:284
-#: templates/promo_campaigns/elsa-pro-score-new.html:340
-#: templates/promo_campaigns/elsa-pro-score.html:223
-#: templates/promo_campaigns/elsa-pro-score.html:282
-#: templates/promo_campaigns/elsa-pro-score.html:338
+#: templates/promo_campaigns/elsa-pro-score-new.html:226
+#: templates/promo_campaigns/elsa-pro-score-new.html:285
+#: templates/promo_campaigns/elsa-pro-score-new.html:341
+#: templates/promo_campaigns/elsa-pro-score.html:225
+#: templates/promo_campaigns/elsa-pro-score.html:284
+#: templates/promo_campaigns/elsa-pro-score.html:340
 msgid "Constantly updated lesson content"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:405
-#: templates/promo_campaigns/elsa-pro-score.html:403
+#: templates/promo_campaigns/elsa-pro-score-new.html:406
+#: templates/promo_campaigns/elsa-pro-score.html:405
 msgid "Activate ELSA code"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:438
-#: templates/promo_campaigns/elsa-pro-score-new.html:463
-#: templates/promo_campaigns/elsa-pro-score.html:436
-#: templates/promo_campaigns/elsa-pro-score.html:463
+#: templates/promo_campaigns/elsa-pro-score-new.html:424
+#: templates/promo_campaigns/elsa-pro-score-new.html:450
+#: templates/promo_campaigns/elsa-pro-score.html:438
+#: templates/promo_campaigns/elsa-pro-score.html:465
 msgid "GET ELSA PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:453
-#: templates/promo_campaigns/elsa-pro-score.html:453
+#: templates/promo_campaigns/elsa-pro-score-new.html:439
+#: templates/promo_campaigns/elsa-pro-score.html:455
 msgid "Practice your pronunciation"
 msgstr "Melhoria de pronúncia"
 
-#: templates/promo_campaigns/elsa-pro-score-new.html:454
-#: templates/promo_campaigns/elsa-pro-score.html:454
+#: templates/promo_campaigns/elsa-pro-score-new.html:440
+#: templates/promo_campaigns/elsa-pro-score.html:456
 msgid "improve your accuracy with ELSA PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-score.html:571
+#: templates/promo_campaigns/elsa-pro-score.html:573
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:285
-#: templates/promo_campaigns/elsa-pro-test.html:285
-#: templates/vn/payment/section/upgrade_payment_form.html:303
+#: templates/promo_campaigns/elsa-pro-test-new.html:287
+#: templates/promo_campaigns/elsa-pro-test.html:287
+#: templates/vn/payment/section/upgrade_payment_form.html:355
 msgid "ELSA PRO pack for 1-month"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:300
-#: templates/promo_campaigns/elsa-pro-test.html:300
+#: templates/promo_campaigns/elsa-pro-test-new.html:302
+#: templates/promo_campaigns/elsa-pro-test.html:302
 msgid "Purchase 1-month pack"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:338
-#: templates/promo_campaigns/elsa-pro-test.html:338
+#: templates/promo_campaigns/elsa-pro-test-new.html:340
+#: templates/promo_campaigns/elsa-pro-test.html:340
+#: templates/vn/payment/section/upgrade_payment_form.html:384
 msgid "ELSA PRO pack for 1-day"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:353
-#: templates/promo_campaigns/elsa-pro-test.html:353
+#: templates/promo_campaigns/elsa-pro-test-new.html:355
+#: templates/promo_campaigns/elsa-pro-test.html:355
 msgid "Purchase 1-day pack"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:511
-#: templates/promo_campaigns/elsa-pro-test.html:511
+#: templates/promo_campaigns/elsa-pro-test-new.html:513
+#: templates/promo_campaigns/elsa-pro-test.html:513
 msgid ""
 "\n"
 "                                <p>\n"
@@ -2457,204 +2512,332 @@ msgid ""
 "                            "
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-test-new.html:567
-#: templates/promo_campaigns/elsa-pro-test.html:567
+#: templates/promo_campaigns/elsa-pro-test-new.html:569
+#: templates/promo_campaigns/elsa-pro-test.html:569
 #, python-format
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
 msgstr ""
 
-#: templates/promo_campaigns/growth/growth_1.html:428
+#: templates/promo_campaigns/growth/base.html:148
+#: templates/promo_campaigns/growth/welcome_base.html:153
+#: templates/promo_campaigns/welcome_email_lp.html:266
 msgid "Why ELSA Pro?"
 msgstr "Por que ELSA PRO?"
 
-#: templates/promo_campaigns/growth/growth_1.html:432
+#: templates/promo_campaigns/growth/base.html:152
+#: templates/promo_campaigns/growth/welcome_base.html:157
+#: templates/promo_campaigns/welcome_email_lp.html:270
 msgid "Features"
 msgstr "Recursos"
 
-#: templates/promo_campaigns/growth/growth_1.html:433
+#: templates/promo_campaigns/growth/base.html:153
+#: templates/promo_campaigns/growth/welcome_base.html:158
+#: templates/promo_campaigns/welcome_email_lp.html:271
 msgid "ELSA Free"
 msgstr "ELSA grátis"
 
-#: templates/promo_campaigns/growth/growth_1.html:434
+#: templates/promo_campaigns/growth/base.html:154
+#: templates/promo_campaigns/growth/welcome_base.html:159
+#: templates/promo_campaigns/welcome_email_lp.html:272
 msgid "ELSA Pro"
 msgstr ""
 
-#: templates/promo_campaigns/growth/growth_1.html:438
+#: templates/promo_campaigns/growth/base.html:157
+#: templates/promo_campaigns/growth/welcome_base.html:162
+#: templates/promo_campaigns/welcome_email_lp.html:275
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "As lições cobrem 44 sons do idioma inglês e vários tópicos"
 
-#: templates/promo_campaigns/growth/growth_1.html:440
-msgid "3000+"
-msgstr ""
-
-#: templates/promo_campaigns/growth/growth_1.html:443
+#: templates/promo_campaigns/growth/base.html:162
+#: templates/promo_campaigns/growth/welcome_base.html:167
+#: templates/promo_campaigns/welcome_email_lp.html:280
 msgid "Ad-Free to Stay Focuses on Your Learning"
 msgstr "Livre de anúncios para manter o foco no seu aprendizado"
 
-#: templates/promo_campaigns/growth/growth_1.html:448
-#: templates/promo_campaigns/growth/growth_1.html:502
-#: templates/promo_campaigns/growth/growth_1.html:610
+#: templates/promo_campaigns/growth/base.html:167
+#: templates/promo_campaigns/growth/base.html:216
+#: templates/promo_campaigns/growth/base.html:335
+#: templates/promo_campaigns/growth/welcome_base.html:172
+#: templates/promo_campaigns/growth/welcome_base.html:221
+#: templates/promo_campaigns/growth/welcome_base.html:340
+#: templates/promo_campaigns/welcome_email_lp.html:285
+#: templates/promo_campaigns/welcome_email_lp.html:334
+#: templates/promo_campaigns/welcome_email_lp.html:454
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr "Análise detalhada de sua pontuação oral"
 
-#: templates/promo_campaigns/growth/growth_1.html:453
+#: templates/promo_campaigns/growth/base.html:172
+#: templates/promo_campaigns/growth/welcome_base.html:177
+#: templates/promo_campaigns/welcome_email_lp.html:290
 msgid "Daily Customized Coaching Program"
 msgstr "Programa de coaching personalizado diário"
 
-#: templates/promo_campaigns/growth/growth_1.html:458
+#: templates/promo_campaigns/growth/base.html:177
+#: templates/promo_campaigns/growth/welcome_base.html:182
+#: templates/promo_campaigns/welcome_email_lp.html:295
 msgid "Track Your Progress and Achievements"
 msgstr "Acompanhe o seu progresso e realizações"
 
-#: templates/promo_campaigns/growth/growth_1.html:467
+#: templates/promo_campaigns/growth/base.html:185
+#: templates/promo_campaigns/growth/welcome_base.html:190
+#: templates/promo_campaigns/welcome_email_lp.html:303
 msgid "ELSA Pro Benefits"
 msgstr "Benefícios do ELSA Pro"
 
-#: templates/promo_campaigns/growth/growth_1.html:468
+#: templates/promo_campaigns/growth/base.html:186
+#: templates/promo_campaigns/growth/welcome_base.html:191
+#: templates/promo_campaigns/welcome_email_lp.html:304
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Avance mais rápido com acesso total ao que há de melhor e mais recente do ELSA"
 
-#: templates/promo_campaigns/growth/growth_1.html:481
-#: templates/promo_campaigns/growth/growth_1.html:581
+#: templates/promo_campaigns/growth/base.html:197
+#: templates/promo_campaigns/growth/base.html:306
+#: templates/promo_campaigns/growth/welcome_base.html:202
+#: templates/promo_campaigns/growth/welcome_base.html:311
+#: templates/promo_campaigns/welcome_email_lp.html:315
+#: templates/promo_campaigns/welcome_email_lp.html:421
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "Criamos mais de 3.000 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês"
 
-#: templates/promo_campaigns/growth/growth_1.html:491
-#: templates/promo_campaigns/growth/growth_1.html:595
+#: templates/promo_campaigns/growth/base.html:206
+#: templates/promo_campaigns/growth/base.html:320
+#: templates/promo_campaigns/growth/welcome_base.html:211
+#: templates/promo_campaigns/growth/welcome_base.html:325
+#: templates/promo_campaigns/welcome_email_lp.html:324
+#: templates/promo_campaigns/welcome_email_lp.html:437
 msgid "Ad-Free"
 msgstr "Anúncio grátis"
 
-#: templates/promo_campaigns/growth/growth_1.html:492
-#: templates/promo_campaigns/growth/growth_1.html:596
+#: templates/promo_campaigns/growth/base.html:207
+#: templates/promo_campaigns/growth/base.html:321
+#: templates/promo_campaigns/growth/welcome_base.html:212
+#: templates/promo_campaigns/growth/welcome_base.html:326
+#: templates/promo_campaigns/welcome_email_lp.html:325
+#: templates/promo_campaigns/welcome_email_lp.html:438
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Seu tempo é valioso. A experiência sem anúncios do ELSA Pro ajudará você a manter o foco e concluir as lições com mais rapidez. "
 
-#: templates/promo_campaigns/growth/growth_1.html:503
-#: templates/promo_campaigns/growth/growth_1.html:611
+#: templates/promo_campaigns/growth/base.html:217
+#: templates/promo_campaigns/growth/base.html:336
+#: templates/promo_campaigns/growth/welcome_base.html:222
+#: templates/promo_campaigns/growth/welcome_base.html:341
+#: templates/promo_campaigns/welcome_email_lp.html:335
+#: templates/promo_campaigns/welcome_email_lp.html:455
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "Aproveitando nossa tecnologia de IA, você será capaz de identificar rapidamente suas principais áreas de melhoria. "
 
-#: templates/promo_campaigns/growth/growth_1.html:513
-#: templates/promo_campaigns/growth/growth_1.html:625
+#: templates/promo_campaigns/growth/base.html:226
+#: templates/promo_campaigns/growth/base.html:350
+#: templates/promo_campaigns/growth/welcome_base.html:231
+#: templates/promo_campaigns/growth/welcome_base.html:355
+#: templates/promo_campaigns/welcome_email_lp.html:344
+#: templates/promo_campaigns/welcome_email_lp.html:471
 msgid "Daily Customized Learning Plans"
 msgstr "Planos de aprendizagem personalizados diários."
 
-#: templates/promo_campaigns/growth/growth_1.html:514
-#: templates/promo_campaigns/growth/growth_1.html:626
+#: templates/promo_campaigns/growth/base.html:227
+#: templates/promo_campaigns/growth/base.html:351
+#: templates/promo_campaigns/growth/welcome_base.html:232
+#: templates/promo_campaigns/growth/welcome_base.html:356
+#: templates/promo_campaigns/welcome_email_lp.html:345
+#: templates/promo_campaigns/welcome_email_lp.html:472
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "ELSA oferece um plano de aprendizado personalizado desenvolvido exclusivamente para você, para ajudá-lo a progredir rapidamente. "
 
-#: templates/promo_campaigns/growth/growth_1.html:524
-#: templates/promo_campaigns/growth/growth_1.html:640
+#: templates/promo_campaigns/growth/base.html:236
+#: templates/promo_campaigns/growth/base.html:364
+#: templates/promo_campaigns/growth/welcome_base.html:241
+#: templates/promo_campaigns/growth/welcome_base.html:369
+#: templates/promo_campaigns/welcome_email_lp.html:354
+#: templates/promo_campaigns/welcome_email_lp.html:488
 msgid "Track Your Progress"
 msgstr "Acompanhe o seu progresso"
 
-#: templates/promo_campaigns/growth/growth_1.html:525
-#: templates/promo_campaigns/growth/growth_1.html:641
+#: templates/promo_campaigns/growth/base.html:237
+#: templates/promo_campaigns/growth/base.html:365
+#: templates/promo_campaigns/growth/welcome_base.html:242
+#: templates/promo_campaigns/growth/welcome_base.html:370
+#: templates/promo_campaigns/welcome_email_lp.html:355
+#: templates/promo_campaigns/welcome_email_lp.html:489
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA acompanha seu progresso para que você possa ver o quão longe você chegou. Você pode se surpreender com a rapidez com que vai crescer. "
 
-#: templates/promo_campaigns/growth/growth_1.html:655
+#: templates/promo_campaigns/growth/base.html:374
+#: templates/promo_campaigns/growth/welcome_base.html:379
+#: templates/promo_campaigns/welcome_email_lp.html:504
 msgid "Anybody can speak English confidently"
 msgstr "Qualquer pessoa pode falar inglês com segurança"
 
-#: templates/promo_campaigns/growth/growth_1.html:666
+#: templates/promo_campaigns/growth/base.html:384
+#: templates/promo_campaigns/growth/welcome_base.html:389
+#: templates/promo_campaigns/welcome_email_lp.html:514
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Nunca pensei que seria capaz de me livrar do meu forte sotaque chinês ... Então descobri este app. Isso me ajudou a identificar problemas com a minha pronúncia que eu não conhecia ... Já houve uma grande melhoria na minha fala."
 
-#: templates/promo_campaigns/growth/growth_1.html:676
+#: templates/promo_campaigns/growth/base.html:393
+#: templates/promo_campaigns/growth/welcome_base.html:398
+#: templates/promo_campaigns/welcome_email_lp.html:523
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
 msgstr "Eu amo esse app!! Me ajuda a falar inglês fluentemente e a corrigir meu sotaque forte. Posso ver minha melhora claramente após 3 meses de uso ... quando tento falar no Google Translate, acerto quase 85% das vezes, o que é muito mais do que antes."
 
-#: templates/promo_campaigns/growth/growth_1.html:686
+#: templates/promo_campaigns/growth/base.html:402
+#: templates/promo_campaigns/growth/welcome_base.html:407
+#: templates/promo_campaigns/welcome_email_lp.html:532
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr "Esta aplicación es genial. Soy una persona que NUNCA escribe reseñas. Es así de buena... Interfaz increíblemente fácil para el uso diario y grandes descuentos. Compré la versión completa durante un año. Dios os bendiga, desarrolladores ❤️"
 
-#: templates/promo_campaigns/growth/growth_1.html:696
-#: templates/promo_campaigns/growth/growth_1.html:706
+#: templates/promo_campaigns/growth/base.html:411
+#: templates/promo_campaigns/growth/welcome_base.html:416
+#: templates/promo_campaigns/welcome_email_lp.html:541
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Meu professor de inglês me recomendou este aplicativo. Eu tentei e realmente funciona! Minha pronúncia era muito ruim. Depois de usar o aplicativo, descobri que minha habilidade de falar melhora a cada dia. Obrigado time! "
 
-#: templates/promo_campaigns/growth/growth_1.html:716
+#: templates/promo_campaigns/growth/base.html:422
+#: templates/promo_campaigns/growth/welcome_base.html:427
+#: templates/promo_campaigns/welcome_email_lp.html:552
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Junte-se a milhões de pessoas que falam inglês com mais confiança com o ELSA"
 
-#: templates/promo_campaigns/growth/growth_1.html:720
+#: templates/promo_campaigns/growth/base.html:426
+#: templates/promo_campaigns/growth/welcome_base.html:431
+#: templates/promo_campaigns/welcome_email_lp.html:556
 msgid "4.6 Stars"
 msgstr "4,6 estrelas"
 
-#: templates/promo_campaigns/growth/growth_1.html:721
+#: templates/promo_campaigns/growth/base.html:427
+#: templates/promo_campaigns/growth/welcome_base.html:432
+#: templates/promo_campaigns/welcome_email_lp.html:557
 msgid "Average rating"
 msgstr "Classificação média"
 
-#: templates/promo_campaigns/growth/growth_1.html:725
+#: templates/promo_campaigns/growth/base.html:431
+#: templates/promo_campaigns/growth/welcome_base.html:436
+#: templates/promo_campaigns/welcome_email_lp.html:561
 msgid "175K+ Ratings"
 msgstr "Mais de 175 mil avaliações"
 
-#: templates/promo_campaigns/growth/growth_1.html:726
-#: templates/promo_campaigns/growth/growth_1.html:731
+#: templates/promo_campaigns/growth/base.html:432
+#: templates/promo_campaigns/growth/base.html:437
+#: templates/promo_campaigns/growth/welcome_base.html:437
+#: templates/promo_campaigns/growth/welcome_base.html:442
+#: templates/promo_campaigns/welcome_email_lp.html:562
+#: templates/promo_campaigns/welcome_email_lp.html:567
 msgid "On iOS and Google Play"
 msgstr "No iOS e Google Play"
 
-#: templates/promo_campaigns/growth/growth_1.html:730
+#: templates/promo_campaigns/growth/base.html:436
+#: templates/promo_campaigns/growth/welcome_base.html:441
+#: templates/promo_campaigns/welcome_email_lp.html:566
 msgid "13M+ Downloads"
 msgstr "Mais de 13 milhões de downloads "
 
-#: templates/promo_campaigns/growth/growth_1.html:768
+#: templates/promo_campaigns/growth/base.html:468
+#: templates/promo_campaigns/growth/welcome_base.html:473
+#: templates/promo_campaigns/welcome_email_lp.html:598
 msgid "The best way to improve your English speaking skills"
 msgstr "A melhor maneira de melhorar suas habilidades de falar inglês"
 
-#: templates/promo_campaigns/growth/growth_1.html:771
+#: templates/promo_campaigns/growth/base.html:471
+#: templates/promo_campaigns/growth/welcome_base.html:476
+#: templates/promo_campaigns/welcome_email_lp.html:601
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:13
-#: templates/vn/payment/section/upgrade_payment_form.html:439
+#: templates/promo_campaigns/growth/welcome_base.html:144
+msgid "Let's improve your English pronunciation instantly!"
+msgstr "Aproveite as oportunidades e tenha mais sucesso em sua carreira!"
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:12
+msgid "Claim your gift and improve your English pronunciation instantly!"
+msgstr "Aproveite as oportunidades e tenha mais sucesso em sua carreira!"
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:23
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:25
+msgid "COUPON"
+msgstr ""
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:26
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:28
+msgid "Just"
+msgstr ""
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:29
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:31
+msgid "For Life"
+msgstr ""
+
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
+#, python-format
+msgid ""
+"Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
+"Redeem it before it expires in ..."
+msgstr ""
+
+#: templates/promo_campaigns/main/stripe_checkout.html:13
+#: templates/promo_campaigns/section/stripe_section.html:18
+#: templates/vn/payment/section/upgrade_payment_form.html:475
 msgid "Confirm"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:14
-msgid "Subscribe"
-msgstr ""
-
-#: templates/promo_campaigns/section/stripe_section.html:15
+#: templates/promo_campaigns/main/stripe_checkout.html:15
+#: templates/promo_campaigns/section/stripe_section.html:20
 msgid "This field is required."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:16
+#: templates/promo_campaigns/main/stripe_checkout.html:16
+#: templates/promo_campaigns/section/stripe_section.html:21
 #, python-brace-format
 msgid "Enter at least {0} characters"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:17
+#: templates/promo_campaigns/main/stripe_checkout.html:17
+#: templates/promo_campaigns/section/stripe_section.html:22
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:18
+#: templates/promo_campaigns/main/stripe_checkout.html:18
+#: templates/promo_campaigns/section/stripe_section.html:23
 msgid "The password can not contain any part of you provided email address."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:19
+#: templates/promo_campaigns/main/stripe_checkout.html:19
+#: templates/promo_campaigns/section/stripe_section.html:24
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:20
+#: templates/promo_campaigns/main/stripe_checkout.html:20
+#: templates/promo_campaigns/section/stripe_section.html:25
 msgid "Please enter the same value again."
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:21
+#: templates/promo_campaigns/main/stripe_checkout.html:21
+#: templates/promo_campaigns/section/stripe_section.html:26
 msgid "CVC is invalid!"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:22
+#: templates/promo_campaigns/main/stripe_checkout.html:22
+#: templates/promo_campaigns/section/stripe_section.html:27
 msgid "Credit card is invalid!"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:23
+#: templates/promo_campaigns/main/stripe_checkout.html:23
+#: templates/promo_campaigns/section/stripe_section.html:28
 msgid "Card Expired!"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:24
+#: templates/promo_campaigns/main/stripe_checkout.html:24
+#: templates/promo_campaigns/section/stripe_section.html:29
 msgid "ADD CREDIT OR DEBIT CARD"
+msgstr ""
+
+#: templates/promo_campaigns/section/stripe_section.html:19
+msgid "Subscribe"
+msgstr ""
+
+#: templates/promo_campaigns/welcome_email_lp.html:277
+msgid "3000+"
 msgstr ""
 
 #: templates/vn/new_index_to_discount-new.html:151
@@ -5260,7 +5443,7 @@ msgstr ""
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1279
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1276
 #: templates/vn/payment/section/FAQ_section.html:89
-msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgid "Please visit our website, or follow us on Facebook and Twitter:"
 msgstr ""
 
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1291
@@ -5311,45 +5494,45 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:16
+#: templates/vn/payment/section/login_api_form.html:19
 msgid "Create a free account"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:18
+#: templates/vn/payment/section/login_api_form.html:21
 msgid "This is the same account you use for the ELSA app."
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:19
-msgid "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
+#: templates/vn/payment/section/login_api_form.html:22
+msgid "Already have an account?"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:34
-#: templates/vn/payment/section/login_api_form.html:90
+#: templates/vn/payment/section/login_api_form.html:38
+#: templates/vn/payment/section/login_api_form.html:97
 msgid "OR"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:42
+#: templates/vn/payment/section/login_api_form.html:46
 msgid "Name"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:55
+#: templates/vn/payment/section/login_api_form.html:59
 msgid "Confirm your password"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:60
+#: templates/vn/payment/section/login_api_form.html:65
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:65
+#: templates/vn/payment/section/login_api_form.html:70
 msgid "Create My Free Account"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:73
+#: templates/vn/payment/section/login_api_form.html:78
 msgid "Login to your account"
 msgstr ""
 
-#: templates/vn/payment/section/login_api_form.html:75
-msgid "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
+#: templates/vn/payment/section/login_api_form.html:80
+msgid "Don't have an account?"
 msgstr ""
 
 #: templates/vn/payment/section/modal_mojo_bs.html:13
@@ -5382,66 +5565,43 @@ msgstr ""
 msgid "Pay with xendit"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:223
+#: templates/vn/payment/section/upgrade_payment_form.html:209
+#, python-format
+msgid "Start your free %(trial_days)s days"
+msgstr ""
+
+#: templates/vn/payment/section/upgrade_payment_form.html:239
 msgid "ELSA PRO pack for 2-years"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:263
+#: templates/vn/payment/section/upgrade_payment_form.html:247
+#: templates/vn/payment/section/upgrade_payment_form.html:276
+#: templates/vn/payment/section/upgrade_payment_form.html:305
+#: templates/vn/payment/section/upgrade_payment_form.html:334
+#: templates/vn/payment/section/upgrade_payment_form.html:363
+#: templates/vn/payment/section/upgrade_payment_form.html:392
+#, python-format
+msgid "Next billing cycle price %(dprice)s"
+msgstr ""
+
+#: templates/vn/payment/section/upgrade_payment_form.html:297
 msgid "ELSA PRO pack for 6-months"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:283
+#: templates/vn/payment/section/upgrade_payment_form.html:326
 msgid "ELSA PRO pack for 3-months"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:326
-msgid "Enter your credit card information"
+#: templates/vn/payment/section/upgrade_payment_form.html:471
+msgid "Sign out and use another account."
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:328
-msgid "Select a payment method"
+#: templates/vn/payment/section/upgrade_payment_form.html:480
+#, python-format
+msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:378
-msgid "Email (Add email address to receives invoices)"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:383
-msgid "Name (as appears on your card)"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:387
-#: templates/vn/payment/section/upgrade_payment_form.html:398
-msgid "Card details"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:406
-msgid "CARD NUMBER"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:410
-#: templates/vn/payment/section/upgrade_payment_form.html:415
-#: templates/vn/payment/section/upgrade_payment_form.html:421
-msgid "please enter number only"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:411
-msgid "MM"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:416
-msgid "YY"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:422
-msgid "CVC"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:488
-#: templates/vn/payment/section/upgrade_payment_form.html:506
-msgid "Error"
-msgstr ""
-
-#: templates/vn/payment/section/upgrade_payment_form.html:513
-msgid "Please login and try again later."
+#: templates/vn/payment/section/upgrade_payment_form.html:482
+#, python-format
+msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr ""
