@@ -197,6 +197,8 @@
 }
 .plan-info {
     height: 30px;
+    font-size: 2.7rem;
+    line-height: 3.125rem;
 }
 #countdown-text {
     margin-top: 4.5rem;
@@ -375,6 +377,9 @@
 @media (max-width: 992px) {
     .plan-info {
         height: 50px;
+        font-size: 1rem;
+        line-height: 1.125rem;
+        padding: 0 1rem;
     }
     #countdown {
         position: relative!important;
