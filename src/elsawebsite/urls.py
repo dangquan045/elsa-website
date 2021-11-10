@@ -33,7 +33,7 @@ logger = logging.getLogger('django.request')
 admin.site.site_header = 'Elsa Administrator'
 urlpatterns = [
     url(r'^favicon.ico$', RedirectView.as_view(url='/assets/ico.ico/favicon.ico')),
-    url(r'^admin/', admin.site.urls),
+    # url(r'^admin/', admin.site.urls),
     url(r'^i18n/', include('django.conf.urls.i18n')),
     url(r"^dhl/", include('dhl.urls')),
     url(r"^discount/", include('discount.urls')),
@@ -92,6 +92,7 @@ urlpatterns = [
 
 
 urlpatterns += i18n_patterns(
+    url(r'^admin/', admin.site.urls),
     url(r"^$", views.Home.as_view(), name="home"),
     url(r"^home$", views.Home.as_view(), name="home2"),
     url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),

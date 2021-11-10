@@ -93,7 +93,7 @@ class DiscountCode(models.Model):
     is_base_price = models.BooleanField(default=False, null=True, blank=True)
 
     # Successful applying message
-    message = models.CharField(max_length=300, default='Applied', null=True, blank=True)
+    message = models.CharField(max_length=300, default='Applied')
 
     effective = models.DateTimeField(default=timezone.now)
     expire = models.DateTimeField(default=timezone.now)
@@ -145,7 +145,7 @@ class DiscountCode(models.Model):
             raise BadTiming(f'The discount code {self.code} not work for now')
         if not self.is_available():
             raise OutOfNumber(f'The discount code {self.code} is out of number')
-        return self.message
+        return self.message or 'Applied'
 
     def is_valid_silent(self, prefix, currency, lead_source, method=''):
         try:
