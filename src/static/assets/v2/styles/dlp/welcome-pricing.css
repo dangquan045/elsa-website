@@ -134,11 +134,12 @@
     -o-transform: rotate(16.02deg);
 }
 .coupon-price {
+    width: 32%;
+    text-align: center;
     position: absolute;
-    right: -15px;
-    top: 225px;
+    right: -20px;
+    top: 235px;
     font-weight: 700;
-    text-align: left;
     color: white;
     -webkit-transform: rotate(16.02deg);
     font-size: 2.5rem;
@@ -500,8 +501,9 @@
     }
     .coupon-price {
         font-size: 0.875rem;
-        right: -4px;
-        top: 82px;
+        width: 22%;
+        right: -5px;
+        top: 85px;
     }
     .coupon-text b {
         font-size: .75rem;
