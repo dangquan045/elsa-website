@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-10 11:32+0000\n"
+"POT-Creation-Date: 2021-11-10 17:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: api/account.py:33 elsawebsite/account_views.py:16
 #: elsawebsite/subscribes_views.py:18
-#: templates/pages/payment/stripe/checkout.html:518
+#: templates/pages/payment/stripe/checkout.html:493
 #: templates/vn/payment/section/upgrade_payment_form.html:505
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau."
@@ -240,6 +240,22 @@ msgstr "^san-pham-hoc-tieng-anh-elsa-speak/"
 #: elsawebsite/urls.py:109
 msgid "^products/"
 msgstr "^san-pham-danh-cho-doanh-nghiep/"
+
+#: templates/admin/base_site.html:50
+msgid "Documentation"
+msgstr ""
+
+#: templates/admin/base_site.html:54
+#, fuzzy
+#| msgid "Your password"
+msgid "Change password"
+msgstr "Mật khẩu của bạn"
+
+#: templates/admin/base_site.html:56
+#, fuzzy
+#| msgid "Log In"
+msgid "Log out"
+msgstr "Đăng nhập"
 
 #: templates/pages/b2b/index.html:61
 msgid "B2B Solution"
@@ -1123,10 +1139,14 @@ msgstr "Email của bạn không khớp! Vui lòng nhập lại."
 msgid "Enter your credit card information"
 msgstr "Nhập thông tin thẻ tín dụng của bạn"
 
+#: templates/pages/payment/stripe/checkout.html:398
+msgid "Why do we ask for your payment now?"
+msgstr "Vì sao chúng tôi yêu cầu cung cấp phương thức thanh toán?"
+
 #: templates/pages/payment/stripe/checkout.html:401
 #: templates/vn/payment/section/upgrade_payment_form.html:419
 msgid "Select a payment method"
-msgstr ""
+msgstr "Chọn một phương thức thanh toán"
 
 #: templates/pages/payment/stripe/checkout.html:438
 #: templates/vn/payment/section/upgrade_payment_form.html:456
@@ -1143,14 +1163,29 @@ msgstr "Họ và tên (khớp với tên trên thẻ)"
 msgid "Card details"
 msgstr "Thông tin thẻ"
 
-#: templates/pages/payment/stripe/checkout.html:511
-#: templates/pages/payment/stripe/checkout.html:529
+#: templates/pages/payment/stripe/checkout.html:454
+#: templates/promo_campaigns/main/stripe_checkout.html:14
+msgid "Start My Free 7 Day Trial"
+msgstr "Bắt đầu 7 ngày học thử của tôi"
+
+#: templates/pages/payment/stripe/checkout.html:457
+#: templates/pages/payment/stripe/checkout.html:460
+#: templates/pages/payment/stripe/checkout.html:463
+#: templates/pages/payment/stripe/checkout.html:466
+#: templates/pages/payment/stripe/checkout.html:469
+#: templates/pages/payment/stripe/checkout.html:472
+#, python-format
+msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "Khoảng thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"pro-date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước khi thời hạn học thử kết thúc bằng cách vào mục Cài đặt Đăng kí và Thanh toán. Khi nhấn vào 'Bắt đầu bản học thử %(days)s ngày', bạn đã đồng ý với điều khoản dịch vụ của chúng tôi và xác nhận cho phép khoản thanh toán định kì này."
+
+#: templates/pages/payment/stripe/checkout.html:486
+#: templates/pages/payment/stripe/checkout.html:504
 #: templates/vn/payment/section/upgrade_payment_form.html:498
 #: templates/vn/payment/section/upgrade_payment_form.html:516
 msgid "Error"
 msgstr "Có lỗi xảy ra"
 
-#: templates/pages/payment/stripe/checkout.html:536
+#: templates/pages/payment/stripe/checkout.html:511
 #: templates/vn/payment/section/upgrade_payment_form.html:523
 msgid "Please login and try again later."
 msgstr ""
@@ -2772,10 +2807,12 @@ msgstr "Nhận quà ngay"
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
 #, python-format
-msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
+msgid ""
+"Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
 "Redeem it before it expires in ..."
-msgstr "Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng cho tài khoản của bạn. </br> \n "
-"Đổi quà trước khi hết hạn sau ..."
+msgstr ""
+"Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng cho tài khoản của bạn. </br> \n"
+" Đổi quà trước khi hết hạn sau ..."
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13
 #: templates/promo_campaigns/section/stripe_section.html:18
@@ -2836,7 +2873,7 @@ msgstr ""
 
 #: templates/promo_campaigns/section/stripe_section.html:19
 msgid "Subscribe"
-msgstr ""
+msgstr "Đăng kí"
 
 #: templates/promo_campaigns/welcome_email_lp.html:277
 msgid "3000+"
@@ -5606,7 +5643,7 @@ msgstr "Số tiền %(intro_price)s sẽ được trừ tự động vào tài k
 #: templates/vn/payment/section/upgrade_payment_form.html:482
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "Số tiền %(price)s sẽ được trừ tự động vào tài khoản của bạn ở các kỳ thanh toán tiếp theo bắt đầu từ <span class=\"date\"></span>. Bạn có thể huỷ bất cứ khi nào. Khi nhấn 'Đăng ký’ bạn đồng ý với <a href=\"https://elsaspeak.com/terms\">Điều khoản</a> và cho phép thanh toán này thực hiện."
+msgstr "Khoảng thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước khi ngày thanh toán tiếp theo. Khi nhấn vào 'Đăng kí', bạn đã đồng ý với điều khoản dịch vụ của chúng tôi và xác nhận cho phép khoản thanh toán định kì này. "
 
 #~ msgid "COUPON"
 #~ msgstr "PHIẾU MUA HÀNG"
