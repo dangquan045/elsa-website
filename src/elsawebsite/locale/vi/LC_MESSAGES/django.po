@@ -2766,10 +2766,9 @@ msgstr "Vì cuộc sống"
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
 #, python-format
-msgid ""
-"Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
 "Redeem it before it expires in ..."
-msgstr "Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng cho tài khoản của bạn. </br> \ n "
+msgstr "Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng cho tài khoản của bạn. </br> \n "
 "Đổi quà trước khi hết hạn sau ..."
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13
