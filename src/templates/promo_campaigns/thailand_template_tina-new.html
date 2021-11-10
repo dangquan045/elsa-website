@@ -202,6 +202,13 @@
 						<div class="row no-gutters">
 							<div class="col-12 col-lg-4 order-lg-1 order-4">
 								<div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
+									{% if prices.discount_percent.three_months_credit %}
+									<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info" style="left: 0!important;">
+										Discount
+										<br />
+										<span class="rate">{{prices.discount_percent.three_months_credit}}%</span>
+									</div>
+									{% endif %}
 									<div class="elsa-pricing-info">
 										<div class="name text-dark font-weight-semibold">
 											Elsa Pro Pack 3 เดือน
@@ -292,6 +299,13 @@
 							</div>
 							<div class="col-12 col-lg-4 order-lg-3 order-3">
 								<div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+									{% if prices.discount_percent.one_year_credit %}
+									<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+										Discount
+										<br />
+										<span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
+									</div>
+									{% endif %}
 									<div class="elsa-pricing-info">
 										<div class="name text-dark font-weight-semibold">
 											Elsa Pro Pack 1 ปี
