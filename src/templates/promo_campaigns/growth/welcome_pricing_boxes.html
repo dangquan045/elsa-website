@@ -23,17 +23,10 @@
           <p class="coupon-text">COUPON</p><p class="coupon-price">{{ price|subtract:discount_price|currency_v2:prices.currency}}</p>
           {% endif %}
           <p class="price-strike">{{ price|currency_v2:prices.currency}}</p>
-          <p class="price-text">{% trans "Just" %}</p>
+          <p class="price-text">{{ texts.terms }}</p>
           <p class="price" style="margin-bottom: 0px!important;">{{ discount_price|currency_v2:prices.currency}}</p>
-          {% if package == 'lifetime_membership' %}
-            <p class="price-text-1">{% trans "For Life" %}</p>
-          {% else %}
-            {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
-              <p class="plan-info" style="margin-top: 0px!important;">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
-            {% endwith %}
-          {% endif %}
           <div class="select-div">
-            <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{% trans "Claim my Gift" %}</a>
+            <a class="button select-plan btn-cta" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
           </div>
         </div>  
       </div>
