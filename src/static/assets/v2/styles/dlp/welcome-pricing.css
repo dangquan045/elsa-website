@@ -89,7 +89,7 @@
     border: 6px solid #292846;
     color: #121131;
     border-radius: 24px 24px 0 0;
-    min-height: 742px;
+    height: 600px;
     width: 671px;
     margin: 0 2rem;
     margin-top: 4rem;
@@ -155,7 +155,10 @@
     font-weight: 700;
     margin-top: 4rem;
     color: #272643;
-    text-decoration: line-through #FD3C37;
+    text-decoration-line: line-through;
+    -webkit-text-decoration-line: line-through;
+    text-decoration-color: #FD3C37;
+    -webkit-text-decoration-color: #FD3C37;
 }
 .price-strike span {
     font-size: 2.25rem;
@@ -177,6 +180,7 @@
     font-size: 2.675rem;
     line-height: 3.125rem;
     margin-top: 4rem;
+    height: 50px;
 }
 .price-text-1 {
     font-size: 2.675rem;
@@ -250,7 +254,7 @@
     margin: 0 -10px;
 }
 .select-div {
-    margin-top: 205px;
+    margin-top: 65px;
     position: relative;
     top: 35px;
     align-items: center;
@@ -399,7 +403,7 @@
         font-size: 6.5rem;
     }
     .select-div {
-        margin-top: 30px;
+        margin-top: 28px;
         position: relative;
         top: 15px;
     }
@@ -486,7 +490,7 @@
         padding: 0.5rem;
     }
     .membership-box {
-        min-height: 265px;
+        height: 230px;
         border: 2px solid #292846;
         margin-top:3rem;
     }
@@ -538,6 +542,7 @@
         font-size: 1rem;
         line-height: 1.125rem;
         margin-top: 0.5rem;
+        height: 20px;
     }
     .price {
         font-size: 3rem;
