@@ -342,6 +342,9 @@
     .pricing-boxes {
         width: 1150px;
     }
+    .membership-box .button {
+        font-size: 2.5rem;
+    }
 }
 @media (max-width: 1200px) {
     .welcome-header-bg p {
