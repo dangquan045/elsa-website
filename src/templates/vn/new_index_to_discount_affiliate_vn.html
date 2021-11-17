@@ -989,7 +989,11 @@
                                 </div>
                                 <div class="items">
                                     <div class="clm1"><i class="fas fa-check"></i></div>
-                                    <div class="clm2">1500+ bài học</div>
+                                    <div class="clm2">4000+ bài học</div>
+                                </div>
+                                <div class="items">
+                                    <div class="clm1"><i class="fas fa-check"></i></div>
+                                    <div class="clm2">23,000+ bài luyện tập, 140+ chủ đề</div>
                                 </div>
                                 <div class="items">
                                     <div class="clm1"><i class="fas fa-check"></i></div>
@@ -997,7 +1001,21 @@
                                 </div>
                                 <div class="items">
                                     <div class="clm1"><i class="fas fa-check"></i></div>
-                                    <div class="clm2">Thời hạn sử dụng: Vô thời hạn</div>
+                                    <div class="clm2">Thời hạn sử dụng:
+                                        {% if member == "lifetime_membership" %}
+                                          Vô thời hạn
+                                        {% elif  member == "one_year_credit" %}
+                                          1 năm
+                                        {% elif  member == "six_months_credit" %}
+                                          6 tháng
+                                        {% elif  member == "three_months_credit" %}
+                                          3 tháng
+                                        {% elif  member == "one_month_credit" %}
+                                          1 tháng
+                                        {% elif  member == "two_years_credit" %}
+                                          2 năm
+                                        {% endif %}
+                                    </div>
                                 </div>
                             </div>
                             <button class="btn btn-lt scroll_09 scroll-to-form">MUA NGAY</button>
