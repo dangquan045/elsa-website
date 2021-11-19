@@ -2718,8 +2718,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/base.html:411
 #: templates/promo_campaigns/growth/welcome_base.html:408
-#: templates/promo_campaigns/welcome_email_lp.html:541
-msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr ""
 
 #: templates/promo_campaigns/growth/base.html:422
@@ -2782,23 +2781,8 @@ msgstr ""
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr ""
 
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:26
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:28
-msgid "Just"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:29
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:31
-msgid "For Life"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:36
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:38
-msgid "Claim my Gift"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
 #, python-format
 msgid ""
 "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"

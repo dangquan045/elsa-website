@@ -2723,8 +2723,7 @@ msgstr "このアプリは素晴らしいです。いつもは絶対にレビュ
 
 #: templates/promo_campaigns/growth/base.html:411
 #: templates/promo_campaigns/growth/welcome_base.html:408
-#: templates/promo_campaigns/welcome_email_lp.html:541
-msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr "英語の先生がこのアプリを勧めてくれて使いましたが、本当に効果がありました。以前の私の発音は、独特の訛りが強かったのですが、このアプリを使用した後は、訛りも改善され日に日に成長しているのが実感できます。本当にありがとうございます。"
 
 #: templates/promo_campaigns/growth/base.html:422
@@ -2787,23 +2786,8 @@ msgstr "ELSAが英語発音の上達をお手伝い！"
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr "ELSAが英語発音の上達をお手伝い！"
 
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:26
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:28
-msgid "Just"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:29
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:31
-msgid "For Life"
-msgstr "ビジネス用"
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:36
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:38
-msgid "Claim my Gift"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
 #, python-format
 msgid ""
 "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
@@ -5641,4 +5625,11 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:482
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+<<<<<<< HEAD
 msgstr "<span class=\"date\"></span> より %(price)s ドルの定期的な支払いが自動的に適用されます。次回の請求日前までなら、いつでも解約することができます。『申し込む』をクリックすることで、お客様は当社の利用規約に同意し、この定期的な支払いを承認したことになります。"
+=======
+msgstr ""
+
+#~ msgid "For Life"
+#~ msgstr "ビジネス用"
+>>>>>>> 71fa0bd59884d77984133f5d6af54843f41e55df

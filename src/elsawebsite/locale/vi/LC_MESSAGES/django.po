@@ -8,7 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
+<<<<<<< HEAD
 "POT-Creation-Date: 2021-11-10 17:11+0000\n"
+=======
+"POT-Creation-Date: 2021-11-17 05:08+0000\n"
+>>>>>>> 71fa0bd59884d77984133f5d6af54843f41e55df
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2725,8 +2729,7 @@ msgstr "Ứng dụng này thật tuyệt vời. Tôi không bao giờ viết đ�
 
 #: templates/promo_campaigns/growth/base.html:411
 #: templates/promo_campaigns/growth/welcome_base.html:408
-#: templates/promo_campaigns/welcome_email_lp.html:541
-msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
 
 #: templates/promo_campaigns/growth/base.html:422
@@ -2789,23 +2792,8 @@ msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
 
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:26
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:28
-msgid "Just"
-msgstr "Chỉ cần"
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:29
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:31
-msgid "For Life"
-msgstr "Vì cuộc sống"
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:36
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:38
-msgid "Claim my Gift"
-msgstr "Nhận quà ngay"
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
 #, python-format
 msgid ""
 "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
@@ -5644,6 +5632,15 @@ msgstr "Số tiền %(intro_price)s sẽ được trừ tự động vào tài k
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Khoảng thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước khi ngày thanh toán tiếp theo. Khi nhấn vào 'Đăng kí', bạn đã đồng ý với điều khoản dịch vụ của chúng tôi và xác nhận cho phép khoản thanh toán định kì này. "
+
+#~ msgid "Just"
+#~ msgstr "Chỉ cần"
+
+#~ msgid "For Life"
+#~ msgstr "Vì cuộc sống"
+
+#~ msgid "Claim my Gift"
+#~ msgstr "Nhận quà ngay"
 
 #~ msgid "COUPON"
 #~ msgstr "PHIẾU MUA HÀNG"
