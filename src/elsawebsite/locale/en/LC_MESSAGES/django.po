@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-17 03:34+0000\n"
+"POT-Creation-Date: 2021-11-10 17:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: api/account.py:33 elsawebsite/account_views.py:16
 #: elsawebsite/subscribes_views.py:18
-#: templates/pages/payment/stripe/checkout.html:518
+#: templates/pages/payment/stripe/checkout.html:493
 #: templates/vn/payment/section/upgrade_payment_form.html:505
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr ""
@@ -237,6 +237,18 @@ msgstr ""
 
 #: elsawebsite/urls.py:109
 msgid "^products/"
+msgstr ""
+
+#: templates/admin/base_site.html:50
+msgid "Documentation"
+msgstr ""
+
+#: templates/admin/base_site.html:54
+msgid "Change password"
+msgstr ""
+
+#: templates/admin/base_site.html:56
+msgid "Log out"
 msgstr ""
 
 #: templates/pages/b2b/index.html:61
@@ -1121,6 +1133,10 @@ msgstr ""
 msgid "Enter your credit card information"
 msgstr ""
 
+#: templates/pages/payment/stripe/checkout.html:398
+msgid "Why do we ask for your payment now?"
+msgstr ""
+
 #: templates/pages/payment/stripe/checkout.html:401
 #: templates/vn/payment/section/upgrade_payment_form.html:419
 msgid "Select a payment method"
@@ -1141,14 +1157,29 @@ msgstr ""
 msgid "Card details"
 msgstr ""
 
-#: templates/pages/payment/stripe/checkout.html:511
-#: templates/pages/payment/stripe/checkout.html:529
+#: templates/pages/payment/stripe/checkout.html:454
+#: templates/promo_campaigns/main/stripe_checkout.html:14
+msgid "Start My Free 7 Day Trial"
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:457
+#: templates/pages/payment/stripe/checkout.html:460
+#: templates/pages/payment/stripe/checkout.html:463
+#: templates/pages/payment/stripe/checkout.html:466
+#: templates/pages/payment/stripe/checkout.html:469
+#: templates/pages/payment/stripe/checkout.html:472
+#, python-format
+msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr ""
+
+#: templates/pages/payment/stripe/checkout.html:486
+#: templates/pages/payment/stripe/checkout.html:504
 #: templates/vn/payment/section/upgrade_payment_form.html:498
 #: templates/vn/payment/section/upgrade_payment_form.html:516
 msgid "Error"
 msgstr ""
 
-#: templates/pages/payment/stripe/checkout.html:536
+#: templates/pages/payment/stripe/checkout.html:511
 #: templates/vn/payment/section/upgrade_payment_form.html:523
 msgid "Please login and try again later."
 msgstr ""
