@@ -15,10 +15,11 @@ from elsawebsite.utils import s3
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_PAYMENT = '/new-payment'
-NON_COD_PAYMENT = '/payment-noncod'
-# NO_ONLINE_PAYMENT = '/new-payment-no-online'
-NO_TRACKING_PAYMENT = '/new-payment-discount'
+DEFAULT_PAYMENT = '/payment/new-payment'
+NON_COD_PAYMENT = '/payment/payment-noncod'
+VN_AFFILIATE_PAYMENT = '/payment/new-payment-vn-aff'
+# NO_ONLINE_PAYMENT = '/payment/new-payment-no-online'
+NO_TRACKING_PAYMENT = '/payment/new-payment-discount'
 DEFAULT_PREFIX = 'TELVI'
 
 
@@ -232,6 +233,7 @@ class ElsaVN(BaseLandingView):
 
 
 class NhatNgheTinh(ElsaVN):
+    payment_url = VN_AFFILIATE_PAYMENT
     lead_source = "thaygiaoThuong"
     url = '/NhatNgheTinh'
 
@@ -247,7 +249,7 @@ class NhatNgheTinh(ElsaVN):
 class LandingPageDiscount(BaseLandingView):
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
     lead_source = "Affiliate"
-    payment_url = NO_TRACKING_PAYMENT
+    payment_url = VN_AFFILIATE_PAYMENT
     prefix = 'INFEN'
     prefixes = {
         'vi': 'INFVN',
@@ -317,7 +319,7 @@ class LandingPageStudent(LandingPageDiscount):
 class LandingPageBaseInf(LandingPageDiscount):
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
     lead_source = "Affiliate"
-    payment_url = NO_TRACKING_PAYMENT
+    payment_url = VN_AFFILIATE_PAYMENT
     prefix = 'INFENBA'
     prefixes = {
         'vi': 'INFVNBA',

@@ -50,12 +50,12 @@ class TestLog:
 
 
 logger = logging.getLogger(__name__)
-log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
-                                                                        pre_message='Visiting cookie log on pre-payment view',
-                                                                        pos_message='Useful for tracking user')
+# log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
+#                                                                         pre_message='Visiting cookie log on pre-payment view',
+#                                                                         pos_message='Useful for tracking user')
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
     add_payoo_param = False
 
@@ -63,7 +63,7 @@ class NewPayment(BaseLeadView):
         return self.handle_registration_form_v2(request)
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class NewPaymentSendo(NewPayment):
     """
         For boosting revenue
@@ -72,12 +72,12 @@ class NewPaymentSendo(NewPayment):
     not_allow_cod = True
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class NewPaymentSubscription(NewPayment):
     not_allow_cod = True
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
     """
     This view is used for Influencers to promote their fan with discount code
@@ -91,7 +91,18 @@ class NewPaymentDiscount(NewPayment):
     tracking_lead = False
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
+class NewPaymentVNAffiliate(NewPayment):
+    """
+        Remove paypal: money does not go to VN account
+    """
+    lead_source_default = 'Affiliate'
+    prefix_default = 'INFVN'
+    allow_paypal = False
+    tracking_lead = False
+
+
+# @log_cookie_all_view_function
 class PaymentNonCOD(NewPayment):
     not_allow_cod = True
 
@@ -591,7 +602,7 @@ class DiscountPayooQRCode(DiscountMultiAPI):
         return payoo_qr
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class PaymentCOD(BaseView):
     http_method_names = ['get']
     get_api = 'save_cod_info'

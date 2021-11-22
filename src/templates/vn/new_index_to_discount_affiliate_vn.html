@@ -1037,7 +1037,7 @@
                 <div class="form form-bottom">
                     <div class="container">
                         <div class="form-wrap">
-                            <form id="elsa-bottom" method="POST" action="/payment/new-payment" class="form-elsa">
+                            <form id="elsa-bottom" method="POST" action="{{payment_url|default:'/payment/new-payment'}}" class="form-elsa">
                                 <div class="input-row">
                                     <label for="bot_desk-name" class="label text-align-left"><img src="{% static "assets/vn/images/lp1/iconname.png" %}" alt="">Họ tên *</label>
                                     <div class="input-wrap">
