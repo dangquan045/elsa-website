@@ -5,7 +5,7 @@ from django.views import View
 from django.http import HttpResponseNotFound
 
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
-from elsawebsite.landing_views import BaseLandingView
+from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
 from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip
 from influencers.models import Influencer
 from elsawebsite.utils import ELSA_INFO, get_ip
@@ -31,6 +31,7 @@ class InfluencerView(BaseLandingView):
         'ID': 'id',  # Indoneisa
         'TH': 'th',
     }
+    payment_url = VN_AFFILIATE_PAYMENT
 
     def get_language_code(self, request, country):
         return self.lang_by_country.get(country, request.LANGUAGE_CODE)
