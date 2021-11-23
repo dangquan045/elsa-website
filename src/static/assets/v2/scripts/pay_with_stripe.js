@@ -11,11 +11,10 @@ var emailOnPay = '';
 function getReturnUrl(paymentId, order_id) {
     var _package = $('#stripe-form input[name="item_name"]').val();
     if (_package === 'lifetime_membership') {
-        _url = `${location.origin}/payment/thank-you/stripe`
+        return `${location.origin}/payment/thank-you/stripe`
     } else {
-        _url = `${location.origin}/payment/thank-you/sub_stripe`
+        return `${location.origin}/payment/thank-you/sub_stripe`
     }
-    return _url;
 }
 
 
