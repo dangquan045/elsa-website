@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-10 17:12+0000\n"
+"POT-Creation-Date: 2021-11-22 14:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: api/account.py:33 elsawebsite/account_views.py:16
 #: elsawebsite/subscribes_views.py:18
 #: templates/pages/payment/stripe/checkout.html:493
-#: templates/vn/payment/section/upgrade_payment_form.html:505
+#: templates/vn/payment/section/upgrade_payment_form.html:509
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr ""
 
@@ -1129,7 +1129,7 @@ msgid "Email didn't match. Please try again."
 msgstr ""
 
 #: templates/pages/payment/stripe/checkout.html:388
-#: templates/vn/payment/section/upgrade_payment_form.html:417
+#: templates/vn/payment/section/upgrade_payment_form.html:421
 msgid "Enter your credit card information"
 msgstr "Insira as informações do seu cartão de crédito"
 
@@ -1138,22 +1138,22 @@ msgid "Why do we ask for your payment now?"
 msgstr "Por que pedimos seu pagamento agora?"
 
 #: templates/pages/payment/stripe/checkout.html:401
-#: templates/vn/payment/section/upgrade_payment_form.html:419
+#: templates/vn/payment/section/upgrade_payment_form.html:423
 msgid "Select a payment method"
 msgstr "Selecione um método de pagamento"
 
 #: templates/pages/payment/stripe/checkout.html:438
-#: templates/vn/payment/section/upgrade_payment_form.html:456
+#: templates/vn/payment/section/upgrade_payment_form.html:460
 msgid "Email (Add email address to receives invoices)"
 msgstr ""
 
 #: templates/pages/payment/stripe/checkout.html:442
-#: templates/vn/payment/section/upgrade_payment_form.html:460
+#: templates/vn/payment/section/upgrade_payment_form.html:464
 msgid "Name (as appears on your card)"
 msgstr "Nome (conforme aparece no seu cartão)"
 
 #: templates/pages/payment/stripe/checkout.html:446
-#: templates/vn/payment/section/upgrade_payment_form.html:464
+#: templates/vn/payment/section/upgrade_payment_form.html:468
 msgid "Card details"
 msgstr "Detalhes do cartão"
 
@@ -1174,13 +1174,13 @@ msgstr "Uma cobrança recorrente de %(price)s será aplicada automaticamente, co
 
 #: templates/pages/payment/stripe/checkout.html:486
 #: templates/pages/payment/stripe/checkout.html:504
-#: templates/vn/payment/section/upgrade_payment_form.html:498
-#: templates/vn/payment/section/upgrade_payment_form.html:516
+#: templates/vn/payment/section/upgrade_payment_form.html:502
+#: templates/vn/payment/section/upgrade_payment_form.html:520
 msgid "Error"
 msgstr ""
 
 #: templates/pages/payment/stripe/checkout.html:511
-#: templates/vn/payment/section/upgrade_payment_form.html:523
+#: templates/vn/payment/section/upgrade_payment_form.html:527
 msgid "Please login and try again later."
 msgstr ""
 
@@ -1650,13 +1650,13 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas.html:175
 #: templates/promo_campaigns/elsa-pro.html:193
 #: templates/promo_campaigns/elsa-pro.html:252
-#: templates/vn/payment/section/upgrade_payment_form.html:233
-#: templates/vn/payment/section/upgrade_payment_form.html:262
-#: templates/vn/payment/section/upgrade_payment_form.html:291
-#: templates/vn/payment/section/upgrade_payment_form.html:320
-#: templates/vn/payment/section/upgrade_payment_form.html:349
-#: templates/vn/payment/section/upgrade_payment_form.html:378
-#: templates/vn/payment/section/upgrade_payment_form.html:407
+#: templates/vn/payment/section/upgrade_payment_form.html:237
+#: templates/vn/payment/section/upgrade_payment_form.html:266
+#: templates/vn/payment/section/upgrade_payment_form.html:295
+#: templates/vn/payment/section/upgrade_payment_form.html:324
+#: templates/vn/payment/section/upgrade_payment_form.html:353
+#: templates/vn/payment/section/upgrade_payment_form.html:382
+#: templates/vn/payment/section/upgrade_payment_form.html:411
 msgid "Discount"
 msgstr ""
 
@@ -2179,7 +2179,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas.html:437
 #: templates/promo_campaigns/elsa-pro.html:204
 #: templates/promo_campaigns/elsa-pro.html:542
-#: templates/vn/payment/section/upgrade_payment_form.html:222
+#: templates/vn/payment/section/upgrade_payment_form.html:226
 msgid "ELSA PRO pack for lifetime"
 msgstr ""
 
@@ -2215,7 +2215,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-score.html:530
 #: templates/promo_campaigns/elsa-pro.html:259
 #: templates/promo_campaigns/elsa-pro.html:571
-#: templates/vn/payment/section/upgrade_payment_form.html:268
+#: templates/vn/payment/section/upgrade_payment_form.html:272
 msgid "ELSA PRO pack for 1-year"
 msgstr ""
 
@@ -2503,7 +2503,7 @@ msgstr ""
 
 #: templates/promo_campaigns/elsa-pro-test-new.html:287
 #: templates/promo_campaigns/elsa-pro-test.html:287
-#: templates/vn/payment/section/upgrade_payment_form.html:355
+#: templates/vn/payment/section/upgrade_payment_form.html:359
 msgid "ELSA PRO pack for 1-month"
 msgstr ""
 
@@ -2514,7 +2514,7 @@ msgstr ""
 
 #: templates/promo_campaigns/elsa-pro-test-new.html:340
 #: templates/promo_campaigns/elsa-pro-test.html:340
-#: templates/vn/payment/section/upgrade_payment_form.html:384
+#: templates/vn/payment/section/upgrade_payment_form.html:388
 msgid "ELSA PRO pack for 1-day"
 msgstr ""
 
@@ -2718,8 +2718,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/base.html:411
 #: templates/promo_campaigns/growth/welcome_base.html:408
-#: templates/promo_campaigns/welcome_email_lp.html:541
-msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr ""
 
 #: templates/promo_campaigns/growth/base.html:422
@@ -2782,23 +2781,8 @@ msgstr ""
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr ""
 
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:26
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:28
-msgid "Just"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:29
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:31
-msgid "For Life"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:36
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:38
-msgid "Claim my Gift"
-msgstr ""
-
-#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
-#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
 #, python-format
 msgid ""
 "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
@@ -2807,58 +2791,58 @@ msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13
 #: templates/promo_campaigns/section/stripe_section.html:18
-#: templates/vn/payment/section/upgrade_payment_form.html:475
+#: templates/vn/payment/section/upgrade_payment_form.html:479
 msgid "Confirm"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:15
-#: templates/promo_campaigns/section/stripe_section.html:20
+#: templates/promo_campaigns/section/stripe_section.html:21
 msgid "This field is required."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:16
-#: templates/promo_campaigns/section/stripe_section.html:21
+#: templates/promo_campaigns/section/stripe_section.html:22
 #, python-brace-format
 msgid "Enter at least {0} characters"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:17
-#: templates/promo_campaigns/section/stripe_section.html:22
+#: templates/promo_campaigns/section/stripe_section.html:23
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:18
-#: templates/promo_campaigns/section/stripe_section.html:23
+#: templates/promo_campaigns/section/stripe_section.html:24
 msgid "The password can not contain any part of you provided email address."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:19
-#: templates/promo_campaigns/section/stripe_section.html:24
+#: templates/promo_campaigns/section/stripe_section.html:25
 msgid "Please enter a valid email address."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:20
-#: templates/promo_campaigns/section/stripe_section.html:25
+#: templates/promo_campaigns/section/stripe_section.html:26
 msgid "Please enter the same value again."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:21
-#: templates/promo_campaigns/section/stripe_section.html:26
+#: templates/promo_campaigns/section/stripe_section.html:27
 msgid "CVC is invalid!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:22
-#: templates/promo_campaigns/section/stripe_section.html:27
+#: templates/promo_campaigns/section/stripe_section.html:28
 msgid "Credit card is invalid!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:23
-#: templates/promo_campaigns/section/stripe_section.html:28
+#: templates/promo_campaigns/section/stripe_section.html:29
 msgid "Card Expired!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:24
-#: templates/promo_campaigns/section/stripe_section.html:29
+#: templates/promo_campaigns/section/stripe_section.html:30
 msgid "ADD CREDIT OR DEBIT CARD"
 msgstr ""
 
@@ -2866,8 +2850,16 @@ msgstr ""
 msgid "Subscribe"
 msgstr "Se inscrever"
 
+#: templates/promo_campaigns/section/stripe_section.html:20
+msgid "Start my 7-day Free Trial"
+msgstr "Começar minha avaliação gratuita de 7 dias"
+
 #: templates/promo_campaigns/welcome_email_lp.html:277
 msgid "3000+"
+msgstr ""
+
+#: templates/promo_campaigns/welcome_email_lp.html:541
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr ""
 
 #: templates/vn/new_index_to_discount-new.html:151
@@ -5597,41 +5589,45 @@ msgstr ""
 
 #: templates/vn/payment/section/upgrade_payment_form.html:209
 #, python-format
-msgid "Start your free %(trial_days)s days"
-msgstr "Comece seus %(trial_days)s dias grátis"
+msgid "Start your %(trial_days)s-day Free Trial"
+msgstr "Comece sua avaliação gratuita de %(trial_days)s dias"
 
-#: templates/vn/payment/section/upgrade_payment_form.html:239
+#: templates/vn/payment/section/upgrade_payment_form.html:213
+msgid "Special Intro Offer"
+msgstr "Oferta especial de preço inicial"
+
+#: templates/vn/payment/section/upgrade_payment_form.html:243
 msgid "ELSA PRO pack for 2-years"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:247
-#: templates/vn/payment/section/upgrade_payment_form.html:276
-#: templates/vn/payment/section/upgrade_payment_form.html:305
-#: templates/vn/payment/section/upgrade_payment_form.html:334
-#: templates/vn/payment/section/upgrade_payment_form.html:363
-#: templates/vn/payment/section/upgrade_payment_form.html:392
+#: templates/vn/payment/section/upgrade_payment_form.html:251
+#: templates/vn/payment/section/upgrade_payment_form.html:280
+#: templates/vn/payment/section/upgrade_payment_form.html:309
+#: templates/vn/payment/section/upgrade_payment_form.html:338
+#: templates/vn/payment/section/upgrade_payment_form.html:367
+#: templates/vn/payment/section/upgrade_payment_form.html:396
 #, python-format
 msgid "Next billing cycle price %(dprice)s"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:297
+#: templates/vn/payment/section/upgrade_payment_form.html:301
 msgid "ELSA PRO pack for 6-months"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:326
+#: templates/vn/payment/section/upgrade_payment_form.html:330
 msgid "ELSA PRO pack for 3-months"
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:471
+#: templates/vn/payment/section/upgrade_payment_form.html:475
 msgid "Sign out and use another account."
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:480
+#: templates/vn/payment/section/upgrade_payment_form.html:484
 #, python-format
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr ""
 
-#: templates/vn/payment/section/upgrade_payment_form.html:482
+#: templates/vn/payment/section/upgrade_payment_form.html:486
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Uma cobrança recorrente de %(price)s será aplicada automaticamente, começando em <span class=\"date\"></span>. Você pode cancelar a qualquer momento antes da próxima data de faturamento. Ao clicar em 'Assinar', você concorda com nossos Termos de Serviço e autoriza essa cobrança recorrente."
