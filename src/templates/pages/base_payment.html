@@ -34,6 +34,7 @@
     (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1932551870109661');
     fbq('init', '933148357219248');
+    fbq('init', '615578832780710');
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
     {%if facebook_pixel %}
@@ -41,13 +42,16 @@
             fbq('init', '{{p}}');
         {% endfor %}
     {% endif %}
-    {% if amt and currency %}
+    {% if amt and currency and is_trial is not True %}
         fbq('track', 'Purchase', {
             value: {{amt}},
             currency: "{{currency}}",
+            content_type: "{{method}}"
         });
+    {% elif amt and currency and is_trial %}
+        fbq('track', 'StartTrial', {value: 0, currency: "{{currency}}", predicted_ltv: {{amt}}});
     {% else %}
-        fbq('track', 'Purchase');
+        // fbq('track', 'Purchase');
     {% endif %}
     </script>
     <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
@@ -72,13 +76,14 @@
     </script>
     <!-- add tag remaketing 26/9/2019-->
     <!-- Google Tag Manager -->
+    {% if data_layer_id and data_layer_amount %}
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
     <!-- End Google Tag Manager -->
-    {% if data_layer_id and data_layer_amount %}
+    
     <script>
         dataLayer.push({ecommerce: null});
         dataLayer.push({
@@ -94,6 +99,34 @@
                 }
             }
         });
+    </script>
+    {% else %}
+    <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PV9MWL5');
+
+    window.dataLayer = window.dataLayer || [];
+    {% if amt and currency and is_trial is not True %}
+        window.dataLayer.push({
+            'event': 'Purchase',
+            'payment_value': {{amt}},
+            'payment_currency': "{{currency}}",
+            'payment_name': "{{method}}"
+        });
+    {% elif amt and currency and is_trial %}
+        window.dataLayer.push({
+            'event': 'StartTrial',
+            'payment_value': 0,
+            'payment_currency': "{{currency}}",
+            'predicted_ltv': {{amt}},
+            'payment_name': "{{method}}"
+        });
+    {% else %}
+        
+    {% endif %}
     </script>
     {% endif %}
     <!--end-->

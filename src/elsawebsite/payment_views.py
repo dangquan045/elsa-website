@@ -211,6 +211,7 @@ class NewPayPal(BasePaymentViewPP):
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
+        currency = paypal_data['mc_currency'].lower()
         first_name = paypal_data['first_name']
         last_name = paypal_data['last_name']
         customer_email = 'EMAIL'  # paypal_data['payer_email'].replace('%40', '@') can not expose user info
@@ -230,7 +231,7 @@ class NewPayPal(BasePaymentViewPP):
         return render(request, page_template,
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
-                       'amount': amt})
+                       'amount': amt, 'currency': currency.upper()})
 
     def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source):
         device = get_device(request)
@@ -304,7 +305,9 @@ class NewPayPal(BasePaymentViewPP):
                                          'currency': 'USD',
                                          'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                           campaign_info={})
+        _vn_tracking = {}
         if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+            _vn_tracking = {"data_layer_id": crm_id, "data_layer_amount": amt}
             if _type == 'DEAL':
                 zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYPAL')
             else:
@@ -337,13 +340,15 @@ class NewPayPal(BasePaymentViewPP):
             except Exception as e:
                 logger.warning(f"get get_web_tracking_data {str(e)}")
                 pass
+
         return render(request,
                       page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
                        'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
                        'data_lead_global': data_lead_global, 'query_dict': query_dict,
-                       "is_auto_redeem": is_auto_redeem}
+                       "is_auto_redeem": is_auto_redeem,
+                       **_vn_tracking}
                       )
 
     @pf.run_async_in_thread
@@ -710,7 +715,7 @@ class Fundiin(BasePaymentViewVN):
         else:
             message = "Đăng ký trả góp không thành công. Hãy liên hệ bộ phân chăm sóc để được hỗ trợ"
         return render(request, page_template,
-                      {"message": message})
+                      {"message": message, "method": "fundiin",})
 
     def fudiin_success_payment(self, order):
         # Send voucher to user
@@ -818,7 +823,8 @@ class PayooNotify(BasePaymentViewVN):
                               "discount_code": discount_code, "is_auto_redeem": False,
                               "amt": total_amount, "currency": "VND",
                               "facebook_pixel": ["325175681738700"],
-                              "data_layer_id": crm_id, "data_layer_amount": total_amount
+                              "data_layer_id": crm_id, "data_layer_amount": total_amount,
+                              "method": "payoo",
                           })
         else:
             return render(request, fail_template,
@@ -1167,7 +1173,7 @@ class MojoReturn(BasePaymentView):
                     customer_email = 'EMAIL'
                     return render(request, page_template,
                                   {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
-                                   'discount_code': 'ELSA INDIA', "is_auto_redeem": False})
+                                   'discount_code': 'ELSA INDIA', "is_auto_redeem": False, "method": "instamojo"})
             else:
                 pass
 
@@ -1289,7 +1295,7 @@ class XenditNotify(MojoNotify):
                     customer_email = 'EMAIL'
                     return render(request, page_template,
                                   {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
-                                   'discount_code': 'ELSA INDONESIA', "is_auto_redeem": False})
+                                   'discount_code': 'ELSA INDONESIA', "is_auto_redeem": False, "method": "xendit"})
             else:
                 pass
 
@@ -1349,7 +1355,14 @@ class StripeSubNotify(XenditNotify):
 
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
-        return render(request, page_template, {'environ': settings.ENVIRON})
+        is_trial = request.GET.get('is_trial', False)
+        return render(request, page_template, {
+            'environ': settings.ENVIRON,
+            'is_trial': is_trial,
+            'method': 'stripe',
+            "amt": request.GET.get('amount', 0),
+            "currency": request.GET.get('currency', '').upper(),
+        })
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
@@ -1510,7 +1523,8 @@ class MomoReturn(BasePaymentViewVN):
                               "discount_code": discount_code, "is_auto_redeem": False,
                               "amt": amount, "currency": "VND",
                               "facebook_pixel": ["325175681738700"],
-                              "data_layer_id": crm_id, "data_layer_amount": amount
+                              "data_layer_id": crm_id, "data_layer_amount": amount,
+                              "method": "momo",
                           })
         else:
             return render(request, fail_template,
@@ -1996,7 +2010,7 @@ class StripeNotify(BasePaymentView):
         p_id = request.GET.get('id', '')
         is_check_voucher = request.GET.get('is_check_voucher', '0')
         order_no = request.GET.get('order_id', '')
-
+        is_trial = False  # one-time
         is_redeemed = False
         voucher_list = []
         voucher_created = False
@@ -2020,6 +2034,10 @@ class StripeNotify(BasePaymentView):
             "auto_redeem_failed": auto_redeem_failed,
             "is_redeemed": is_redeemed,
             'environ': settings.ENVIRON,
+            "method": "stripe",
+            "is_trial": is_trial,
+            "amt": request.GET.get('amount', 0),
+            "currency": request.GET.get('currency', '').upper(),
         })
 
     def post(self, request):
@@ -2075,7 +2093,8 @@ class StripeNotify(BasePaymentView):
                 pass
 
         return HttpResponse(json.dumps(body), content_type='application/json')
-        
+
+
 class StripeCheckout(BaseLandingView):
     def get(self, request):
         page_template = 'pages/payment/stripe/checkout.html'
@@ -2083,6 +2102,7 @@ class StripeCheckout(BaseLandingView):
                 'environ': settings.ENVIRON,
                 'prices': self.get_prices(request),  # base on self.prefix
             })
+
 
 # /new-payment/thank-you/momo?
 # partnerCode=MOMOHTVH20190312&
