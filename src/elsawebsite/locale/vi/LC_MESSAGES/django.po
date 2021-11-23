@@ -5605,7 +5605,7 @@ msgstr "Bắt đầu bản dùng thử %(trial_days)s ngày miễn phí của b�
 
 #: templates/vn/payment/section/upgrade_payment_form.html:213
 msgid "Special Intro Offer"
-msgstr ""
+msgstr "Ưu đãi giá giới thiệu đặc biệt"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:243
 msgid "ELSA PRO pack for 2-years"
