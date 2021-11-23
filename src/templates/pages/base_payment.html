@@ -37,21 +37,31 @@
     fbq('init', '615578832780710');
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
+    function facebookEvent(amt, currency, is_trial, method) {
+        if (is_trial) {
+            fbq('track', 'StartTrial', {
+                value: 0,
+                currency: currency,
+                predicted_ltv: amt,
+                content_type: method
+            });
+        } else {
+            fbq('track', 'Purchase', {
+                value: amt,
+                currency: currency,
+                content_type: method
+            });
+        }
+    }
     {%if facebook_pixel %}
         {% for p in facebook_pixel %}
             fbq('init', '{{p}}');
         {% endfor %}
     {% endif %}
-    {% if amt and currency and is_trial is not True %}
-        fbq('track', 'Purchase', {
-            value: {{amt}},
-            currency: "{{currency}}",
-            content_type: "{{method}}"
-        });
-    {% elif amt and currency and is_trial %}
-        fbq('track', 'StartTrial', {value: 0, currency: "{{currency}}", predicted_ltv: {{amt}}});
-    {% else %}
-        // fbq('track', 'Purchase');
+    {% if method != 'stripe' %}  // for stripe need to check if payment success
+        {% if amt and currency %}
+            facebookEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}")
+        {% endif %}
     {% endif %}
     </script>
     <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
@@ -109,23 +119,28 @@
     })(window,document,'script','dataLayer','GTM-PV9MWL5');
 
     window.dataLayer = window.dataLayer || [];
-    {% if amt and currency and is_trial is not True %}
-        window.dataLayer.push({
-            'event': 'Purchase',
-            'payment_value': {{amt}},
-            'payment_currency': "{{currency}}",
-            'payment_name': "{{method}}"
-        });
-    {% elif amt and currency and is_trial %}
-        window.dataLayer.push({
-            'event': 'StartTrial',
-            'payment_value': 0,
-            'payment_currency': "{{currency}}",
-            'predicted_ltv': {{amt}},
-            'payment_name': "{{method}}"
-        });
-    {% else %}
-        
+    function gtagEvent(amt, currency, is_trial, method) {
+        if (is_trial) {
+            window.dataLayer.push({
+                'event': 'StartTrial',
+                'payment_value': 0,
+                'payment_currency': currency,
+                'predicted_ltv': amt,
+                'payment_name': method
+            });
+        } else {
+            window.dataLayer.push({
+                'event': 'Purchase',
+                'payment_value': amt,
+                'payment_currency': currency,
+                'payment_name': method
+            });
+        }
+    }
+    {% if method != 'stripe' %}
+        {% if amt and currency %}
+            gtagEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}")
+        {% endif %}
     {% endif %}
     </script>
     {% endif %}

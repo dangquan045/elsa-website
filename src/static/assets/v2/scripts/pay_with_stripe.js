@@ -7,7 +7,19 @@ var payment_method_id = '-1';
 var sessionTokenOnPay = '';
 var emailOnPay = '';
 
+
 function getReturnUrl(paymentId, order_id) {
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    if (_package === 'lifetime_membership') {
+        _url = `${location.origin}/payment/thank-you/stripe`
+    } else {
+        _url = `${location.origin}/payment/thank-you/sub_stripe`
+    }
+    return _url;
+}
+
+
+function getThankYouUrl(paymentId, order_id) {
     var _package = $('#stripe-form input[name="item_name"]').val();
     var amount = 0;
     var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
@@ -50,7 +62,7 @@ function stripePaymentMethodHandler(result) {
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': payment_method_id,
                 'product_id': sub_stripe_payment.productId,
-                'return_url': getReturnUrl(null, sub_stripe_payment.orderId),
+                'return_url': getReturnUrl(),
                 'token': token
             };
 
@@ -137,9 +149,9 @@ var payWithCard = function (json) {
             if (data.status === 'pending') {
                 top.location.href = data.verify;
             } else if (data.id) {
-                top.location.href = getReturnUrl(data.id, json.order_id);
+                top.location.href = getThankYouUrl(data.id, json.order_id);
             } else {
-                window.location.href = getReturnUrl(null, json.order_id);
+                window.location.href = getThankYouUrl(null, json.order_id);
             }
         },
         error: function (jqXhr, textStatus, errorThrown) {
@@ -169,9 +181,9 @@ var payWithCardSubscription = function (token, json) {
             if (data.verify) {
                 window.location.href = data.verify
             } else if (data.id) {
-                window.location.href = getReturnUrl(data.id, json.order_id);
+                window.location.href = getThankYouUrl(data.id, json.order_id);
             } else {
-                window.location.href = getReturnUrl(null, json.order_id);
+                window.location.href = getThankYouUrl(null, json.order_id);
             }
             stopLoadingL();
             unlockStripeSubmit();
@@ -194,7 +206,7 @@ var prepareOnetimePayWithCard = function (order_no, token) {
         'product_id': product_id,
         'order_id': order_no,
         'payment_method_id': payment_method_id,
-        'return_url': getReturnUrl(null, order_no),
+        'return_url': getReturnUrl(),
         'token': token,
     };
 
