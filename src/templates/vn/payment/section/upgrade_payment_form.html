@@ -206,7 +206,11 @@
                 {% for membership in prices.trial_period_days %}
                 {% if prices.trial_period_days|get_item:membership %}
                 <h5 class="modal-title {{membership}}-trial-days" style="display: none">
-                    {% blocktrans with trial_days=prices.trial_period_days|get_item:membership %}Start your free {{trial_days}} days{% endblocktrans %}
+                    {% blocktrans with trial_days=prices.trial_period_days|get_item:membership %}Start your {{trial_days}}-day Free Trial{% endblocktrans %}
+                </h5>
+                {% else %}
+                <h5 class="modal-title {{membership}}-trial-days" style="display: none">
+                    {% trans 'Special Intro Offer' %}
                 </h5>
                 {% endif %}
                 {% endfor %}
