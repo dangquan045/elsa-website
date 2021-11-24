@@ -622,7 +622,22 @@ class PaymentCOD(BaseView):
             lead_id = request.GET.get('record_id')
             lead_source = request.GET.get('lead_source')
             Affiliate.postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=request.COOKIES)
-            return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
+            json_data = {}
+            amt = request.GET.get('amt', 0)
+            # if not amt:
+            #     try:
+            #         lead_info = zoho.get_lead_by_lead_id(lead_id)
+            #         json_data = json.loads(lead_info)["data"][0]
+            #         amt = json_data.get('Amount', 0)
+            #     except:
+            #         pass
+            return render(request, self.get_template, {
+                "submitted_msg": "Done",
+                "payment_method": payment_method,
+                "method": "COD",
+                "amt": amt,
+                "currency": "VND"
+            })
         except:
             logger.exception('/payment GET save_cod_info ')
             return HttpResponseRedirect('/')

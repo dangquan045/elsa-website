@@ -7,6 +7,39 @@ var payment_method_id = '-1';
 var sessionTokenOnPay = '';
 var emailOnPay = '';
 
+
+function getReturnUrl(paymentId, order_id) {
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    if (_package === 'lifetime_membership') {
+        return `${location.origin}/payment/thank-you/stripe`
+    } else {
+        return `${location.origin}/payment/thank-you/sub_stripe`
+    }
+}
+
+
+function getThankYouUrl(paymentId, order_id) {
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    var amount = 0;
+    var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
+    var _url = ''
+    if (_package === 'lifetime_membership') {
+         amount = prices.discount_prices[_package];
+        _url = `${location.origin}/payment/thank-you/stripe?order_id=${order_id}&amount=${amount}&currency=${_currency}`
+    } else {
+        var is_trial = prices.trial_period_days? (prices.trial_period_days[_package]?true:false):false;
+        if (is_trial) amount = prices.discount_prices[_package];
+        else
+            amount = prices.first_cycle_prices? (prices.first_cycle_prices[_package]?prices.first_cycle_prices[_package]:prices.discount_prices[_package]):prices.discount_prices[_package];
+        _url = `${location.origin}/payment/thank-you/sub_stripe?is_trial=${is_trial}&amount=${amount}&currency=${_currency}`
+    }
+    if (paymentId)
+        return `${_url}&id=${paymentId}`;
+    else
+        return _url;
+}
+
+
 // call after pay stripe
 function stripePaymentMethodHandler(result) {
 
@@ -28,7 +61,7 @@ function stripePaymentMethodHandler(result) {
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': payment_method_id,
                 'product_id': sub_stripe_payment.productId,
-                'return_url': `${location.origin}/payment/thank-you/sub_stripe`,
+                'return_url': getReturnUrl(),
                 'token': token
             };
 
@@ -115,9 +148,9 @@ var payWithCard = function (json) {
             if (data.status === 'pending') {
                 top.location.href = data.verify;
             } else if (data.id) {
-                top.location.href = `/payment/thank-you/stripe?id=${data.id}&order_id=${data.order_id}`;
+                top.location.href = getThankYouUrl(data.id, json.order_id);
             } else {
-                window.location.href = `/payment/thank-you/stripe`;
+                window.location.href = getThankYouUrl(null, json.order_id);
             }
         },
         error: function (jqXhr, textStatus, errorThrown) {
@@ -147,9 +180,9 @@ var payWithCardSubscription = function (token, json) {
             if (data.verify) {
                 window.location.href = data.verify
             } else if (data.id) {
-                window.location.href = `/payment/thank-you/sub_stripe?id=${data.id}`;
+                window.location.href = getThankYouUrl(data.id, json.order_id);
             } else {
-                window.location.href = `/payment/thank-you/sub_stripe`;
+                window.location.href = getThankYouUrl(null, json.order_id);
             }
             stopLoadingL();
             unlockStripeSubmit();
@@ -172,7 +205,7 @@ var prepareOnetimePayWithCard = function (order_no, token) {
         'product_id': product_id,
         'order_id': order_no,
         'payment_method_id': payment_method_id,
-        'return_url': `${location.origin}/payment/thank-you/stripe`,
+        'return_url': getReturnUrl(),
         'token': token,
     };
 
@@ -421,12 +454,14 @@ $("document").ready(function () {
 });
 
 function trackPayment() {
-    var _package = $('#stripe-form input[name="item_name"]').val();
-    var _price =  prices.usd[_package];
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-        'event': 'confirmed_payment',
-        'price': _price,
-        'product': _package
-    });
+    // Move to thankyou page
+
+    // var _package = $('#stripe-form input[name="item_name"]').val();
+    // var _price =  prices.usd[_package];
+    // window.dataLayer = window.dataLayer || [];
+    // window.dataLayer.push({
+    //     'event': 'confirmed_payment',
+    //     'price': _price,
+    //     'product': _package
+    // });
 }
