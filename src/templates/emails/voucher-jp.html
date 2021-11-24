@@ -21,11 +21,21 @@
 			<img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
 
 				<p>{{ name }} 様</p>
+				この度は、{{discount_code}} からELSA Proへご登録いただきありがとうございます。
+				<p>この度は、<span style="color: #efbe04">{{discount_code}}</span> からELSA Proへご登録いただきありがとうございます。</p>
 
-				<p>この度は、<span style="color: #efbe04">{{discount_code}}</span> から ELSA PRO をお買い上げいただきありがとうございます。購入手続きが完了しましたので、領収書をメールにてお送りいたします。またこの取引の詳細は、<a href="www.paypal.com">www.paypal.com</a> にてログインいただくことでご確認いただけます。</p>
+				<p>お客様のアカウントはELSA Proへアップグレードされました。一度ログアウトしてから再度アカウントにログインしてください。</p>
 
-				<p>ELSA PRO へのアクセスのロックを解除するためのアクティベーションコードは次のとおりです。</p>
+				<p>ログイン後、プロフィールページへアクセスしていただき、現在のELSA Proのステータスを確認してください。[ 残りxx日（1年版の場合）]、又は[ ELSA Proライフタイムメンバー] と表示されていれば問題ないです。</p>
 
+				<p>ご注意：アプリ内課金（Google Play/ iTunes）で他の月額プランやELSA Proの無料体験版を購読している場合、それら自動更新を停止するには月額プランをキャンセルする必要があります。</p>
+
+				<p>- 購買をキャンセルする方法は、Android版は<a href="https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid" target="_blank">こちら</a>、Apple版は<a target="_blank" href="https://support.apple.com/en-vn/HT202039">こちら</a>をご覧ください。</p>
+
+				<p>お客様のアカウントがELSA Proに正しくアップグレードされていない場合は、下記入力コードを使って、以下のステップに従い手動で実施をお願いいたします。</p>
+
+				<p>下記はお客様のアクティベーションコードとなります。</p>
+				
 				<div class="container" style="text-align: center;">
 					<ol style="padding: 0 !important;">
 					{% for voucher in voucher_list %}
@@ -42,30 +52,31 @@
 					</ol>
 			    </div>
 
-				<p><small><em><strong> 重要な注意：</strong>このコードは、一つのアカウントにて、１回のみ使用することができます。また、ELSA PRO アカウントには、所有している全てのデバイス (Android/iPhone/iPad) でログインすることができます。もしパスワードや登録したメールアドレスを忘れてアカウントにログインできない場合、ELSA チームから新しいアクティベーションコードを発行することはできませんので、ご注意ください。(ご質問は <a href="support@elsanow.io">support@elsanow.io</a> までご連絡ください)</small></em></p>
-
 				<!-- <p>To redeem the code:</p> -->
-				<p> コードの引換方法：</p>
+				<p> コードを利用するには、</p>
 
-				<p><a href="https://elsaspeak.com/redeem">https://elsaspeak.com/redeem</a> へ進んでください</p>
+				<p>- <a href="https://elsaspeak.com/redeem">https://elsaspeak.com/redeem</a> にアクセス</p>
 
-				<p>ELSAのアカウントにログインしてください</p>
+				<p>- 該当するELSAアカウントでログイン</p>
 
-				<p>コードを入力欄に入力し、“受け取る”を押してください</p>
+				<p>- 入力ボックスに上記コードを入力し「交換」をクリック。 - コードが正しく入力されると、確認ページが表示されます。</p>
 
-				<p>アプリを開き、ELSA Pro のステータスを確認してください。[アカウント: 残りX日]と表示されています</p>
+				<p>- お客様のプロフィール内にて該当するステータスが表示されていない場合は、再ログインして購入内容を復元してみてください。</p>
 
-				<p>コードの引換方法については、こちらの動画にも詳しく説明されていますのでご覧ください。[https://youtu.be/FKdSGneXikU]</p>
+				<p>- 詳細はこちら [https://youtu.be/FKdSGneXikU]</p>
 
 				<p>もし現在、ELSA PROをお使いの場合は（Google/iTuneでのアプリ内購入)、自動更新を停止した上で有効期限が切れるまでお待ちください。その後、引換コードをお使いください。</p>
 
 				<p>あらためまして、この度は ELSA の VIP メンバーになっていただけることに、本当に感謝いたします。また、{{name}} 様の英語学習を、ELSA がサポートできること、大変光栄に思います。何かご不明な点がございましたら、いつでも <a href="support@elsanow.io">support@elsanow.io</a>  までお気軽にご連絡ください。（このメールへの返信はしていただけませんので、ご了承ください）</p>
 
+				<p>ELSAのVIP会員になっていただき、心からお礼をさせていただきます。お客様の英語学習のパートナーとなったことを大変嬉しく思っています。</p>
+				<p>ご質問やご不明点がございましたら、お気軽に support@elsanow.io までご連絡ください。</p>
+
 				<p>
-				ELSA チーム
+				ELSAチーム
 				</p>
 
-				<p><em>注意：コードと説明書のコピーを {{ customer_email }} にお送りいたしましたので、ご確認ください。</em></p>
+				<p><em>注：コードと説明書のコピーを {{ customer_email }} に送信しましたので、ご確認ください。</em></p>
 				<h3></h3>
 
 
