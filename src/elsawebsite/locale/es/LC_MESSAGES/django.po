@@ -1597,7 +1597,7 @@ msgstr ""
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
 msgid "Hours"
-msgstr "horas"
+msgstr "Horas"
 
 #: templates/promo_campaigns/elsa-pro-kr-new.html:197
 #: templates/promo_campaigns/elsa-pro-kr.html:199
