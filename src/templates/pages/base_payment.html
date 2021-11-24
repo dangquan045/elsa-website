@@ -41,14 +41,14 @@
         if (is_trial) {
             fbq('track', 'StartTrial', {
                 value: 0,
-                currency: currency,
+                currency: currency.toUpperCase(),
                 predicted_ltv: amt,
                 content_type: method
             });
         } else {
             fbq('track', 'Purchase', {
                 value: amt,
-                currency: currency,
+                currency: currency.toUpperCase(),
                 content_type: method
             });
         }
@@ -58,6 +58,7 @@
             fbq('init', '{{p}}');
         {% endfor %}
     {% endif %}
+    // {{method}} {{amt}} {{currency}} {{ is_trial|yesno:"true,false" }}
     {% if method != 'stripe' %}  // for stripe need to check if payment success
         {% if amt and currency %}
             facebookEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}")
@@ -105,6 +106,8 @@
                         'revenue': '{{data_layer_amount}}', // Total transaction value (incl. tax and shipping)
                         'tax': '',
                         'shipping': '',
+                        'currency': "{{currency|default:'VND'}}",
+                        'method': "{{method}}"
                     },
                 }
             }
@@ -124,7 +127,7 @@
             window.dataLayer.push({
                 'event': 'StartTrial',
                 'payment_value': 0,
-                'payment_currency': currency,
+                'payment_currency': currency.toUpperCase(),
                 'predicted_ltv': amt,
                 'payment_name': method
             });
@@ -132,7 +135,7 @@
             window.dataLayer.push({
                 'event': 'Purchase',
                 'payment_value': amt,
-                'payment_currency': currency,
+                'payment_currency': currency.toUpperCase(),
                 'payment_name': method
             });
         }

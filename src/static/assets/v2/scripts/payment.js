@@ -2,7 +2,7 @@ jQuery(document).ready(function () {
 	payment.init()
 })
 // version = Math.floor(Date.now() / 1000);
-version = '2.0.0';
+version = '2.0.1';
 try {
     env = ENVIRON? ENVIRON : 'PROD';
 } catch (e) {

@@ -232,29 +232,8 @@
     </style>
 {% endblock %}
 {% block scriptGTM %}
-    <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-            'gtm.start':
-                new Date().getTime(), event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src =
-            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-T96GNZT');</script>
-    <!-- End Google Tag Manager -->
 {% endblock %}
 {% block content %}
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T96GNZT"
-                height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <nav class="navbar">
         <div class="desktop">
             <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.png" %}" alt=""></a>
@@ -377,7 +356,7 @@
                             $('.voucher-redeem').show();
                             var amt = data.first_cycle_amount? data.first_cycle_amount: (data.amount?data.amount: data.price);
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe')
-                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            // gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                         }
                         if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
@@ -423,7 +402,7 @@
                             $('.loadersmall').show();
                             var amt = data.first_cycle_amount? data.first_cycle_amount: (data.amount?data.amount: data.price);
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe')
-                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            // gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         stopLoadingL();

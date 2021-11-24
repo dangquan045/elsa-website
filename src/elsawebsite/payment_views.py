@@ -231,7 +231,7 @@ class NewPayPal(BasePaymentViewPP):
         return render(request, page_template,
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
-                       'amount': amt, 'currency': currency.upper()})
+                       'amt': amt, 'currency': currency.upper()})
 
     def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source):
         device = get_device(request)
@@ -345,7 +345,7 @@ class NewPayPal(BasePaymentViewPP):
                       page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
-                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
+                       'lead_source': lead_source, 'transaction_id': tx, 'amt': amt, 'currency': currency.upper(),
                        'data_lead_global': data_lead_global, 'query_dict': query_dict,
                        "is_auto_redeem": is_auto_redeem,
                        **_vn_tracking}
@@ -714,8 +714,12 @@ class Fundiin(BasePaymentViewVN):
                       f"Chúng tôi sẽ gửi thông tin kích hoạt qua email và số điện thoại của bạn sau khi bạn thanh toán thành công"
         else:
             message = "Đăng ký trả góp không thành công. Hãy liên hệ bộ phân chăm sóc để được hỗ trợ"
-        return render(request, page_template,
-                      {"message": message, "method": "fundiin",})
+        return render(request, page_template, {
+            "message": message,
+            "method": "fundiin",
+            "amt": request.GET.get('amount', 0),
+            "currency": request.GET.get('currency', 'VND').upper(),
+        })
 
     def fudiin_success_payment(self, order):
         # Send voucher to user
