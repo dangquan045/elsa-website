@@ -242,7 +242,8 @@ def subtract(value1, value2):
 def get_best_discount(prices, _setting):
     best = 0
     for membership in _setting:
-        best = max(best, prices['base_prices'][membership] - prices['discount_prices'][membership])
+        if membership in prices['base_prices']:
+            best = max(best, prices['base_prices'][membership] - prices['discount_prices'][membership])
     return round(best)
 
 

@@ -3,7 +3,7 @@ import json
 import logging
 import os
 from urllib import parse
-
+import traceback
 import gspread
 from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
@@ -121,7 +121,7 @@ _client = create_new_client()
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
-    logger.warning('Gheet writing exception, saving the case to database')
+    logger.warning(f'Gheet writing exception, saving the case to database: {traceback.format_exc()}')
     Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs),
                reason=except_str[:100])
 
@@ -283,13 +283,13 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
             _membership = package
             _amt = package_dict[package]['amount']
             row = [tx, _membership, discount_percent, discount_code,
-                   _voucher, parse.unquote(customer_email), formatted_date, int(month), "", _amt, price_reducing_code, method, lead_source]
+                   _voucher, parse.unquote(customer_email), formatted_date, month, "", _amt, price_reducing_code, method, lead_source]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         row = [tx, membership, discount_percent, discount_code,
-               voucher, parse.unquote(customer_email), formatted_date, int(month), "", amt, price_reducing_code, method, lead_source]
+               voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code, method, lead_source]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
