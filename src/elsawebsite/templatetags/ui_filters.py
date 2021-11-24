@@ -78,7 +78,7 @@ def currency(value, _currency):
         pass
     currency_obj = currencies_json.get(_currency)
     if currency_obj:
-        if currency_obj['currency_code'] == 'brl' and len(value) > 0:
+        if currency_obj['currency_code'] == 'brl':
             value = locale_format_price(value, 'brl')
         gap = ""
         if currency_obj['has_space']:
