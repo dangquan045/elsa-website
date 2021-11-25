@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-22 14:46+0000\n"
+"POT-Creation-Date: 2021-11-23 11:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1595,6 +1595,9 @@ msgstr "Khuyến mãi cực lớn dành cho bạn"
 #: templates/promo_campaigns/elsa-pro-test-new.html:203
 #: templates/promo_campaigns/elsa-pro-test.html:203
 #: templates/promo_campaigns/elsa-pro.html:169
+#: templates/promo_campaigns/growth/base.html:138
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
 msgid "Hours"
 msgstr "Giờ"
 
@@ -2554,6 +2557,18 @@ msgstr ""
 #, python-format
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
 msgstr "Luyện phát âm dễ dàng,<br />chính xác 100%% với Elsa Speak"
+
+#: templates/promo_campaigns/growth/base.html:137
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:44
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:47
+msgid "Days"
+msgstr "Ngày"
+
+#: templates/promo_campaigns/growth/base.html:139
+#: templates/promo_campaigns/growth/welcome_pricing_boxes.html:48
+#: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:51
+msgid "Mins"
+msgstr "Phút"
 
 #: templates/promo_campaigns/growth/base.html:148
 #: templates/promo_campaigns/growth/welcome_base.html:145
