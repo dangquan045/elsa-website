@@ -25,7 +25,7 @@
 
 				<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
 
-				<p>Your account has been upgrade successfully to ELSA Pro membership. Please try to log out and log back into your account to complete the upgrade process.</p>
+				<p style="font-size: 14px;font-weight: bold;color: green;">Your account has been upgrade successfully to ELSA Pro membership. Please try to log out and log back into your account to complete the upgrade process.</p>
 
 				<p>Go to your profile and check your ELSA Pro status. It should show Account: 365 Days Remaining (for one-year membership) or ELSA Pro Lifetime Member.</p>
 
@@ -42,12 +42,12 @@
                     {% for voucher in voucher_list %}
                         {% if forloop.first %}
                             {% if is_auto_redeem %}
-                                <li><h5 ><strong style="color: green;">Voucher code {{ voucher }} has been redeemed to your account automatically</strong></h5></li>
+                                <li><h5 ><strong style="color: green;font-size: 15px;">Voucher code {{ voucher }} has been redeemed to your account automatically</strong></h5></li>
                             {% else %}
-                                <li><h5 ><strong style="color: green;">{{ voucher }}</strong></h5></li>
+                                <li><h5 ><strong style="color: green;font-size: 15px;">{{ voucher }}</strong></h5></li>
                             {% endif %}
                         {% else %}
-                                <li><h5 ><strong style="color: green;">{{ voucher }}</strong></h5></li>
+                                <li><h5 ><strong style="color: green;font-size: 15px;">{{ voucher }}</strong></h5></li>
                         {% endif %}
                     {% endfor %}
 					</ol>
