@@ -76,11 +76,12 @@ def currency(value, _currency):
         currencies_json['usd']["symbol"] = 'US$'
     except:
         pass
-    currency_string = ""
     currency_obj = currencies_json.get(_currency)
     if currency_obj:
+        if currency_obj['currency_code'] == 'brl':
+            value = locale_format_price(value, 'brl')
         gap = ""
-        if currency_obj['has_space'] == True:
+        if currency_obj['has_space']:
             gap = " "
         if currency_obj['left_or_right'] == 'left':
             currency_string = f'{currency_obj["symbol"]}{gap}{value}'
@@ -95,7 +96,7 @@ def currency(value, _currency):
 @register.filter()
 def currency_v2(value, _currency):
     if _currency.lower() == 'vnd':
-        value = f"{round(float(value)/1000)}K"
+        value = f"{round(float(value) / 1000)}K"
         return value
     return currency(value, _currency)
 
@@ -183,13 +184,15 @@ def division(value, arg):
     except Exception:
         return ''
 
+
 @register.filter
 def divisionByMonth(value, arg):
     """Division the arg with the value."""
     try:
-        return float(round((value / arg),2))
+        return float(round((value / arg), 2))
     except Exception:
         return ''
+
 
 @register.filter
 def compare_monthly_prices(value1, value2):
@@ -202,25 +205,27 @@ def compare_monthly_prices(value1, value2):
 @register.simple_tag
 def string_replace(s, *args):
     try:
-        x=s
+        x = s
         for idx, val in enumerate(args):
-            if idx%2:
-                x=x.replace(args[idx-1], val)
+            if idx % 2:
+                x = x.replace(args[idx - 1], val)
         return mark_safe(x)
     except Exception:
         return ''
 
+
 @register.filter
 def add_base_price(str, price):
     try:
-        return str.replace('base_price',price)
+        return str.replace('base_price', price)
     except Exception:
         return ''
+
 
 @register.filter
 def add_discount_price(str, price):
     try:
-        return str.replace('discount_price',price)
+        return str.replace('discount_price', price)
     except Exception:
         return ''
 
@@ -236,7 +241,25 @@ def subtract(value1, value2):
 @register.filter()
 def get_best_discount(prices, _setting):
     best = 0
-    print(prices)
     for membership in _setting:
-       best = max(best, prices['base_prices'][membership] - prices['discount_prices'][membership])
+        if membership in prices['base_prices']:
+            best = max(best, prices['base_prices'][membership] - prices['discount_prices'][membership])
     return round(best)
+
+
+@register.filter()
+def locale_format_price(price, currency_code):
+    try:
+        if type(price) == str:
+            price = float(price.replace(',', ''))  # 1,234.56 -> 1234.56
+        if currency_code == 'brl':
+            fmt_str = '{:,.0f}'  # 1234.00 -> 1,234
+            if price % 1.0 != 0:
+                fmt_str = '{:,.2f}'  # 1234.56 -> 1,234.56
+            numbers = fmt_str.format(price).replace(',', 'x').replace('.', ',').replace('x', '.')  # 1,234.56 -> 1.234,56
+            return numbers
+        else:
+            return price
+    except Exception as e:
+        logger.warning(f"locale_format_price {str(e)}")
+        return price

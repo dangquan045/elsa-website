@@ -518,7 +518,13 @@
 														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
 													{% endif %}
 													{% if prices.discount_percent|get_item:member %}
-													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
+													<del>
+                                                    {% if LANGUAGE_CODE == 'br' %}
+                                                        {{ prices.base_prices|get_item:member|intcomma:False|locale_format_price:prices.currency }}
+                                                    {% else %}
+                                                        {{ prices.base_prices|get_item:member|intcomma:False }}
+                                                    {% endif %}
+                                                    </del> <br />
 													{% endif %}
 													<button onclick="selectOriginPackage('{{member}}')" type="button" class="select-plan select-package"
 													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>

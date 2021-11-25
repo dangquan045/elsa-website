@@ -394,7 +394,7 @@ payment.payWithFundiin = function () {
         '/payment/check-discount-fundiin',
         data,
         function (data, status, xhr) {
-            if (data.fundiin_success) window.location.href = '/payment/new-payment/thank-you/fundiin?o=' + data.fundiin_message;
+            if (data.fundiin_success) window.location.href = `/payment/new-payment/thank-you/fundiin?o=${data.fundiin_message}&amount=${payment.price}&currency=vnd`;
             else {
                 var errorCode = -1;
                 try {
