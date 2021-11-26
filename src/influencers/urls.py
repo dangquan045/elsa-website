@@ -1,6 +1,6 @@
 from django.conf.urls import url, include
 from influencers import views
-from influencers import influencer_views
+# from influencers import influencer_views
 
 urlpatterns = [
 	# url(r"^aesla$", influencer_views.Aesla.as_view(), name="aesla"),

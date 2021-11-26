@@ -362,6 +362,19 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                      amt, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
             _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
 
+    def is_ambassador():
+        if lead_source.startswith(settings.AMBASSADOR):
+            return True
+        return False
+
+    if is_ambassador():
+        if settings.ENVIRON != 'PROD':
+            gsheet_id = '1XRse3RRgLUjQuCuTZvH8hVrT6NOBvB9imlPezNQW-t0'
+        else:
+            gsheet_id = '1MyciqWdc6R__H3GZruhHQLgfw21M5lUYkKHQTsB7MbE'
+        write_to_gsheet(gsheet_id)
+        return
+
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
         'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',
@@ -433,16 +446,18 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 if discount_code not in all_discount_codes:
                     return
                 if not influencer.gsheet_id or influencer.gsheet_id == 'need_updating':
+                    # to handle manually later
                     gsheet_id = '1Hg48VC31w3MgpCX4AOICcAoOE8AHwkBr3y5HN9l7vJM'
-                    write_to_gsheet(gsheet_id)  # to handle manually later
+                    write_to_gsheet(gsheet_id)
                 else:
                     write_to_gsheet(influencer.gsheet_id)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
             except Influencer.MultipleObjectsReturned:
+                # to handle manually later
                 logger.warning(f'Found multiple Infs with discount_code {discount_code} and lead_source {lead_source}')
                 gsheet_id = '1Hg48VC31w3MgpCX4AOICcAoOE8AHwkBr3y5HN9l7vJM'
-                write_to_gsheet(gsheet_id)  # to handle manually later
+                write_to_gsheet(gsheet_id)
             except IndexError:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 

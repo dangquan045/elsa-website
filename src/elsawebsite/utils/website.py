@@ -37,7 +37,9 @@ COUNTRY_LANGUAGE_MAP = {
     'US': 'en',
     'ES': 'es',
     'ID': 'id',
-
+    'AR': 'es',
+    'BR': 'br',
+    'PT': 'pt',
 }
 
 AVAILABLE_LANGUAGE_MAP = {
