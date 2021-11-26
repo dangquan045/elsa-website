@@ -356,7 +356,7 @@
                             $('.voucher-redeem').show();
                             var amt = data.first_cycle_amount? data.first_cycle_amount: (data.amount?data.amount: data.price);
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe')
-                            // gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                         }
                         if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
@@ -402,7 +402,7 @@
                             $('.loadersmall').show();
                             var amt = data.first_cycle_amount? data.first_cycle_amount: (data.amount?data.amount: data.price);
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe')
-                            // gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         stopLoadingL();

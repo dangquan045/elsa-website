@@ -122,37 +122,42 @@ class BaseLandingView(BaseView):
         discount_first = DiscountFirst(discount_code, currency)
         return _inject_payment_prices(discount_code, discount_first.plan)
 
-    def get_lead_source(self, request):
+    def get_lead_source(self, request, *args, **kwargs):
         return request.GET.get('lead_source', self.lead_source)  # if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
     def _get_template(self, request):
         return self.get_template
 
-    def get(self, request):
+    def _get_memberships(self, request):
+        return self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
+
+    def get(self, request, *args, **kwargs):
         set_lang(request, self.lang)
         discount_code = self.get_discount_code(request)
-        lead_source = self.get_lead_source(request)
+        lead_source = self.get_lead_source(request, *args, **kwargs)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
-        memberships = self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
-        print(self._get_template(request))
-        return render(request, self._get_template(request), {**self.get_basic_param(request),
-                                                             **self.get_extra_param(request),
-                                                             # -----------------------------
-                                                             'environ': settings.ENVIRON,
-                                                             'discount_code': discount_code,
-                                                             'lead_source': lead_source,
-                                                             'currency': currency,
-                                                             'memberships': memberships,
-                                                             'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
-                                                             'payment_url': self.payment_url,
-                                                             'elsa_info': ELSA_INFO,
-                                                             **self.extra_param,
-                                                             'prices': self.get_prices(request),
-                                                             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-                                                             'display_discount': self.display_discount(prefix=discount_code,
-                                                                                                       currency=currency,
-                                                                                                       lead_source=lead_source),
-                                                             })
+        memberships = self._get_memberships(request)
+        return render(request,
+                      self._get_template(request),
+                      {
+                          **self.get_basic_param(request),
+                          **self.get_extra_param(request),
+                          # -----------------------------
+                          'environ': settings.ENVIRON,
+                          'discount_code': discount_code,
+                          'lead_source': lead_source,
+                          'currency': currency,
+                          'memberships': memberships,
+                          'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
+                          'payment_url': self.payment_url,
+                          'elsa_info': ELSA_INFO,
+                          **self.extra_param,
+                          'prices': self.get_prices(request),
+                          'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                          'display_discount': self.display_discount(prefix=discount_code,
+                                                                   currency=currency,
+                                                                   lead_source=lead_source),
+                      })
 
 
 class QuantityPayment(BaseLandingView):

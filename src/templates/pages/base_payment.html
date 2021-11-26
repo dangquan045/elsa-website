@@ -114,6 +114,7 @@
         });
     </script>
     {% else %}
+    {% endif %}
     <script>
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -146,7 +147,7 @@
         {% endif %}
     {% endif %}
     </script>
-    {% endif %}
+    
     <!--end-->
     {% if method and method == 'paypal' and discount_code and discount_code == 'BDSEACTH' %}
         <!-- https://elsacorp.atlassian.net/browse/WEB-232 -->

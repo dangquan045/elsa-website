@@ -514,3 +514,4 @@ GG_ADS_REFRESH_TOKEN = os.getenv('GG_ADS_REFRESH_TOKEN')
 # Payment Server
 STRIPE_METHOD = 'stripe'
 PAYMENT_URL = os.getenv('PAYMENT_URL')
+AMBASSADOR = "Ambassador"
