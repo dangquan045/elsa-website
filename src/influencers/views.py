@@ -30,6 +30,10 @@ class InfluencerView(BaseLandingView):
         'US': 'en',
         'ID': 'id',  # Indoneisa
         'TH': 'th',
+        'BR': 'br',
+        'AR': 'es',
+        'ES': 'es',
+        'PT': 'pt'
     }
     payment_url = VN_AFFILIATE_PAYMENT
 
