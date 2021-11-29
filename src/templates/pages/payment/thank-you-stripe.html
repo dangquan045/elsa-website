@@ -461,9 +461,21 @@
         $("document").ready(function () {
             if (is_onetime == 'true') {
                 if (is_redeemed == 'true') {
+                    // There is a record in SuccessPayment table (server check)
                     show_voucher({
                         voucher_list: voucher_list,
                     });
+                    {%if discount_info and discount_info.payment_amount %}
+                        {% autoescape off %}
+                            var discount_info = {{discount_info}};
+                        {% endautoescape %}
+                       
+                        facebookEvent(discount_info.payment_amount, discount_info.payment_currency, false, 'stripe')
+                        gtagEvent(discount_info.payment_amount, discount_info.payment_currency, false, 'stripe');
+                    {% else %}
+                        getPaymentDetail();
+                    {% endif %} 
+
                 } else {
                     getPaymentDetail();
                 }
