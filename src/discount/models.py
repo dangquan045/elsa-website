@@ -245,18 +245,18 @@ class DiscountCode(models.Model):
 
 
 class UniqueDiscountCode(models.Model):
-    unique_code = models.CharField(max_length=20, primary_key=True)
+    unique_code = models.CharField(max_length=40, primary_key=True)
     discount_code = models.CharField(max_length=20, null=True)
     input_code = models.CharField(max_length=40, null=True, blank=True)
     used = models.BooleanField(default=False)
     using = models.BooleanField(default=False)
     apply_times = models.IntegerField(default=0)
     flag = models.BooleanField(default=False)
-    method = models.CharField(max_length=10, null=True)
-    membership = models.CharField(max_length=20, null=True)
+    method = models.CharField(max_length=30, null=True)
+    membership = models.CharField(max_length=250, null=True)
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    prefix = models.CharField(max_length=20, null=True)
-    lead_source = models.CharField(max_length=30, null=True)
+    prefix = models.CharField(max_length=200, null=True)
+    lead_source = models.CharField(max_length=200, null=True)
 
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
