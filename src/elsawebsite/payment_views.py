@@ -1995,7 +1995,7 @@ class StripeNotify(BasePaymentView):
         voucher_created = False
         auto_redeem_failed = False
         crm_id = order_no.replace(self._method, '')
-
+        discount_info = {}
         try:
             data = SuccessPayment.get(crm_id=crm_id)
             if data is not None:
@@ -2007,7 +2007,7 @@ class StripeNotify(BasePaymentView):
             logger.exception(f'Get StripeNotify {str(e)}')
             pass
 
-        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed
+        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info
 
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
@@ -2020,7 +2020,7 @@ class StripeNotify(BasePaymentView):
         voucher_created = False
         auto_redeem_failed = False
 
-        voucher_created, voucher_list, is_redeemed, auto_redeem_failed = self.check_vouchers(order_no)
+        voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info = self.check_vouchers(order_no)
 
         # ajax call
         if is_check_voucher == '1':
@@ -2042,6 +2042,7 @@ class StripeNotify(BasePaymentView):
             "is_trial": is_trial,
             "amt": request.GET.get('amount', 0),
             "currency": request.GET.get('currency', '').upper(),
+            "discount_info": discount_info,
         })
 
     def post(self, request):
