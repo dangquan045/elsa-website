@@ -8,19 +8,19 @@ class AmbassadorView(BaseLandingView):
 	get_template = 'vn/new_index_to_discount_affiliate-new.html'
 	lead_source = settings.AMBASSADOR
 	payment_url = '/payment/new-payment'
-	prefix = 'INFEN'
+	prefix = 'AMBEN'
 	prefixes = {
-		'VN': 'INFVN',
+		'VN': 'AMBVN',
 		# 'EN': 'INFEN',  # Global
-		'BR': 'INFBR',
-		'US': 'INFUS',
+		'BR': 'AMBBR',
+		'US': 'AMBUS',
 	}
 	memberships = ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit")
 	memberships_country = {
 		# 'EN': memberships,  # Global
 		'BR': memberships,
 	}
-	url = '/inf'
+	url = '/amb'
 	extra_param = {
 		"show_lang": False
 	}
