@@ -767,6 +767,7 @@ class OrderVAT(ElsaModel):
 
 class Subscription(ElsaModel):
     order_id = models.CharField(max_length=100, null=True, blank=True)
+    tx = models.CharField(max_length=100, null=True, blank=True)
     crm_id = models.CharField(max_length=160)
     voucher_code = models.CharField(max_length=200, null=True, blank=True)
     email = models.CharField(max_length=200, null=True, blank=True)

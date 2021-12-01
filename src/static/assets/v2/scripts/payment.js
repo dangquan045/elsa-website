@@ -50,7 +50,7 @@ payment.discount_code = 'APPVI01';
 payment.paypal_code = '';
 payment.package = membership? membership.split(',')[0]:'lifetime_membership';
 payment.online_code = 'APPVI';
-payment.record_id = false;
+payment.record_id = '';
 payment.lead_source = '';
 payment.web_tracking_lead_source = '';
 payment.source = '';
@@ -364,7 +364,7 @@ payment.step3 = function () {
 payment.finish = function () {
 	var formAddress = payment.getDataForm('step-3');
 	var address = 'Note: ' + formAddress['note'] + '. Address:' + formAddress['address'] + ',' + formAddress['ward'] + ',' + formAddress['district'] + ',' + formAddress['city'];
-	window.location = '/payment/payment?record_id=' + payment.record_id + '&Email=' + payment.information.email + '&Last+Name=' + payment.information.name + '&Phone=' + payment.information.phone + '&Street=' + address
+	window.location = `/payment?record_id=${payment.record_id}&Email=${payment.information.email}&Last+Name=${payment.information.name}&Phone=${payment.information.phone}&Street=${address}&amt=${payment.price?payment.price:0}`
 }
 payment.payWithMomo = function () {
 	if (!payment.validateVAT()) return;

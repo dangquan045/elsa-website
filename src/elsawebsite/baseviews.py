@@ -419,6 +419,8 @@ class BasePaymentView(BaseView, s3.Converter):
             if order_id is not None:
                 data = Subscription.get(order_id=order_id)
                 if data is None:
+                    # Vietnam subscription: Subscription record was created before the user is redirected to payment
+                    # page so there is no order_id
                     data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
 
             if data is None:

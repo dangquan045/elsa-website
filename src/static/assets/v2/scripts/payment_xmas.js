@@ -5,7 +5,7 @@ var payment = {};
 payment.discount_code = '';
 payment.paypal_code = '';
 payment.package = 'lifetime_membership';
-payment.record_id = false;
+payment.record_id = '';
 payment.information = {
     name: '',
     phone: '',
@@ -163,5 +163,5 @@ payment.step3 = function () {
 payment.finish = function () {
      var formAddress = payment.getDataForm('step-3');
      var address = 'Note: ' + formAddress['note'] + '. Address:' + formAddress['address'] + ',' +formAddress['ward'] + ',' +formAddress['district'] + ',' +formAddress['city'];
-     window.location = '/payment?record_id='+payment.record_id+'&Email='+payment.information.email+'&Last+Name='+payment.information.name+'&Phone='+payment.information.phone+'&Street='+address
+     window.location = `/payment?record_id=${payment.record_id}&Email=${payment.information.email}&Last+Name=${payment.information.name}&Phone=${payment.information.phone}&Street=${address}`
 }
