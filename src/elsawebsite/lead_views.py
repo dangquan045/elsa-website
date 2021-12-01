@@ -399,7 +399,7 @@ class DiscountAPIPaypal(DiscountMultiAPI):
 
         amt = two_decimal_number(amt)
         crm_id = data["crm_id"]
-        if not crm_id:
+        if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
