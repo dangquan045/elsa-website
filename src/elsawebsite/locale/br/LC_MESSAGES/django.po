@@ -244,14 +244,10 @@ msgid "Documentation"
 msgstr ""
 
 #: templates/admin/base_site.html:54
-#, fuzzy
-#| msgid "Your password"
 msgid "Change password"
 msgstr "Sua senha"
 
 #: templates/admin/base_site.html:56
-#, fuzzy
-#| msgid "Log In"
 msgid "Log out"
 msgstr "Login"
 
@@ -1135,16 +1131,16 @@ msgstr ""
 #: templates/pages/payment/stripe/checkout.html:388
 #: templates/vn/payment/section/upgrade_payment_form.html:421
 msgid "Enter your credit card information"
-msgstr ""
+msgstr "Insira as informações do seu cartão de crédito"
 
 #: templates/pages/payment/stripe/checkout.html:398
 msgid "Why do we ask for your payment now?"
-msgstr ""
+msgstr "Por que pedimos seu pagamento agora?"
 
 #: templates/pages/payment/stripe/checkout.html:401
 #: templates/vn/payment/section/upgrade_payment_form.html:423
 msgid "Select a payment method"
-msgstr ""
+msgstr "Selecione um método de pagamento"
 
 #: templates/pages/payment/stripe/checkout.html:438
 #: templates/vn/payment/section/upgrade_payment_form.html:460
@@ -1154,17 +1150,17 @@ msgstr ""
 #: templates/pages/payment/stripe/checkout.html:442
 #: templates/vn/payment/section/upgrade_payment_form.html:464
 msgid "Name (as appears on your card)"
-msgstr ""
+msgstr "Nome (conforme aparece no seu cartão)"
 
 #: templates/pages/payment/stripe/checkout.html:446
 #: templates/vn/payment/section/upgrade_payment_form.html:468
 msgid "Card details"
-msgstr ""
+msgstr "Detalhes do cartão"
 
 #: templates/pages/payment/stripe/checkout.html:454
 #: templates/promo_campaigns/main/stripe_checkout.html:14
 msgid "Start My Free 7 Day Trial"
-msgstr ""
+msgstr "Começar minha avaliação gratuita de 7 dias"
 
 #: templates/pages/payment/stripe/checkout.html:457
 #: templates/pages/payment/stripe/checkout.html:460
@@ -1174,7 +1170,7 @@ msgstr ""
 #: templates/pages/payment/stripe/checkout.html:472
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "Uma cobrança recorrente de %(price)s será aplicada automaticamente, começando em <span class=\"pro-date\"></span>. Você pode cancelar a qualquer momento antes do término do período de avaliação em suas Configurações de assinatura e pagamento. Ao clicar em 'Iniciar meu teste gratuito de %(days)s dias', você concorda com nossos Termos de serviço e autoriza essa cobrança recorrente."
 
 #: templates/pages/payment/stripe/checkout.html:486
 #: templates/pages/payment/stripe/checkout.html:504
@@ -1597,7 +1593,7 @@ msgstr ""
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:46
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:49
 msgid "Hours"
-msgstr ""
+msgstr "Horas"
 
 #: templates/promo_campaigns/elsa-pro-kr-new.html:197
 #: templates/promo_campaigns/elsa-pro-kr.html:199
@@ -1825,8 +1821,7 @@ msgid "Purchase 1-year pack"
 msgstr ""
 
 #: templates/promo_campaigns/elsa-pro-kr-new.html:306
-#, fuzzy, python-format
-#| msgid "%(number)s+ lessons covering 37 topics"
+#, python-format
 msgid "%(number)s+ lessons"
 msgstr "%(number)s+ ições cobrindo 37 tópicos"
 
@@ -2426,7 +2421,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:232
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:517
 msgid "2 annual ELSA Pro membership"
-msgstr "ELSA PRO: Assinatura de 1 ano"
+msgstr "ELSA PRO: Assinatura de 2 ano"
 
 #: templates/promo_campaigns/elsa-pro-one-year-bogo-new.html:245
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:245
@@ -2560,13 +2555,13 @@ msgstr ""
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:44
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:47
 msgid "Days"
-msgstr ""
+msgstr "Dias"
 
 #: templates/promo_campaigns/growth/base.html:139
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:48
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:51
 msgid "Mins"
-msgstr ""
+msgstr "Minutos"
 
 #: templates/promo_campaigns/growth/base.html:148
 #: templates/promo_campaigns/growth/welcome_base.html:145
@@ -2871,15 +2866,13 @@ msgstr "Inscreva-se"
 
 #: templates/promo_campaigns/section/stripe_section.html:19
 msgid "Start my 7-day Free Trial"
-msgstr ""
+msgstr "Começar minha avaliação gratuita de 7 dias"
 
 #: templates/promo_campaigns/welcome_email_lp.html:277
 msgid "3000+"
 msgstr ""
 
 #: templates/promo_campaigns/welcome_email_lp.html:541
-#, fuzzy
-#| msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Meu professor de inglês me recomendou este aplicativo. Eu tentei e realmente funciona! Minha pronúncia era muito ruim. Depois de usar o aplicativo, descobri que minha habilidade de falar melhora a cada dia. Obrigado time! "
 
@@ -3615,7 +3608,7 @@ msgstr ""
 #: templates/vn/vn_alternate_options.html:30
 #: templates/vn/vn_alternate_options.html:54
 msgid "ELSA PRO: 2 years membership"
-msgstr "ELSA PRO: Assinatura de 1 ano"
+msgstr "ELSA PRO: Assinatura de 2 ano"
 
 #: templates/vn/new_index_to_discount-new.html:320
 #: templates/vn/new_index_to_discount-new.html:452
@@ -5611,7 +5604,7 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:209
 #, python-format
 msgid "Start your %(trial_days)s-day Free Trial"
-msgstr ""
+msgstr "Comece sua avaliação gratuita de %(trial_days)s dias"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:213
 msgid "Claim Your Special Offer"
@@ -5651,4 +5644,4 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:486
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "Uma cobrança recorrente de %(price)s será aplicada automaticamente, começando em <span class=\"date\"></span>. Você pode cancelar a qualquer momento antes da próxima data de faturamento. Ao clicar em 'Assinar', você concorda com nossos Termos de Serviço e autoriza essa cobrança recorrente."
