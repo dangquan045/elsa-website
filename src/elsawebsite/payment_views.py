@@ -207,8 +207,20 @@ class NewPayPal(BasePaymentViewPP):
             raise ValueError('No orderNo, need to check this case')
             # TODO: Inform user to contact support or detect membership, prefix base on amt
 
+    def is_global(self, request, paypal_data):
+        # Detect if a payment is not vietnamese local payment
+        # is_global = request.GET.get('is_global', False) == 'true'
+        # if not is_global:
+        #     country = get_country(request)
+        #     payment_country = paypal_data.get('residence_country')
+        #     if country.lower() != 'vn' and payment_country.lower() != 'vn':
+        #         is_global = True
+        #
+        # return is_global
+        return True  # 1/12/2021 VN remove paypal method
+
     def rerun_success_case(self, request, tx, paypal_data):
-        is_global = request.GET.get('is_global', False) == 'true'
+        is_global = self.is_global(request, paypal_data)
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
@@ -232,10 +244,10 @@ class NewPayPal(BasePaymentViewPP):
         return render(request, page_template,
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
-                       'amt': amt, 'currency': currency.upper()})
+                       'amt': amt, 'currency': currency.upper(), 'is_global': is_global})
 
     def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source, order_no=''):
-        is_global = request.GET.get('is_global', False) == 'true'
+        is_global = self.is_global(request, paypal_data)
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
@@ -308,9 +320,9 @@ class NewPayPal(BasePaymentViewPP):
                                          'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                           campaign_info={})
         _vn_tracking = {}
-        if not is_global:
-            _vn_tracking = {"data_layer_id": crm_id, "data_layer_amount": amt}
         if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+            _vn_tracking = {"data_layer_id": crm_id, "data_layer_amount": amt}
+            is_global = False
             if _type == 'DEAL':
                 zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYPAL')
             else:
@@ -492,7 +504,6 @@ class PayPal(NewPayPal):
         return None, currency
 
     def get(self, request):
-        is_global = request.GET.get('is_global', False) == 'true'
         tx = request.GET.get('tx')
         if not tx:
             return self.fail_case(request)
@@ -572,6 +583,7 @@ class PayPal(NewPayPal):
         last_name = transaction_fields['last_name']
         customer_email = transaction_fields['payer_email'].replace('%40', '@')
         customer_country = transaction_fields['residence_country']
+        is_global = self.is_global(request, paypal_data)
 
         try:
             first_name = urllib.parse.unquote(first_name)

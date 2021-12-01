@@ -58,6 +58,7 @@ logger = logging.getLogger(__name__)
 # @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
     add_payoo_param = False
+    allow_paypal = False
 
     def handle_registration_form(self, request):
         return self.handle_registration_form_v2(request)
@@ -75,6 +76,7 @@ class NewPaymentSendo(NewPayment):
 # @log_cookie_all_view_function
 class NewPaymentSubscription(NewPayment):
     not_allow_cod = True
+    allow_paypal = False
 
 
 # @log_cookie_all_view_function
@@ -88,6 +90,7 @@ class NewPaymentDiscount(NewPayment):
     lead_source_default = 'Affiliate'
     prefix_default = 'INFVN'
     not_allow_cod = True
+    allow_paypal = False
     tracking_lead = False
 
 
@@ -105,6 +108,7 @@ class NewPaymentVNAffiliate(NewPayment):
 # @log_cookie_all_view_function
 class PaymentNonCOD(NewPayment):
     not_allow_cod = True
+    allow_paypal = False
 
 
 class DiscountAPI(BaseLeadView):
