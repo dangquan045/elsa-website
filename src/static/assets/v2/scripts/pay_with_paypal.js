@@ -28,7 +28,7 @@ function check_paypal(is_pay, button) {
     loadingL();
     var crm_id = '';
     try {
-        crm_id = payment.record_id;
+        crm_id = payment.record_id ? payment.record_id : '';
     } catch (error) {
         crm_id = '';
     }

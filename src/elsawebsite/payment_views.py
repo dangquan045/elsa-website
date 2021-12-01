@@ -197,17 +197,18 @@ class NewPayPal(BasePaymentViewPP):
             # auto redeem
             auto_redeem = Subscription.get(order_id=order_no)
             if auto_redeem is not None:
-                auto_redeem.order_id = tx
+                auto_redeem.tx = tx
                 auto_redeem.save()
 
             logger.info(f'Paypal success {tx} {paypal_data} {discount_code} {price_reducing_code} {crm_id} {_type} {phone}')
             # return self.test_case(request)
-            return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source)
+            return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source, order_no=order_no)
         else:
             raise ValueError('No orderNo, need to check this case')
             # TODO: Inform user to contact support or detect membership, prefix base on amt
 
     def rerun_success_case(self, request, tx, paypal_data):
+        is_global = request.GET.get('is_global', False) == 'true'
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
@@ -233,7 +234,8 @@ class NewPayPal(BasePaymentViewPP):
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
                        'amt': amt, 'currency': currency.upper()})
 
-    def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source):
+    def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source, order_no=''):
+        is_global = request.GET.get('is_global', False) == 'true'
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
@@ -291,7 +293,7 @@ class NewPayPal(BasePaymentViewPP):
                             price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
         # auto redeem
-        is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, tx, membership)
+        is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
         if is_auto_redeem and customer_country == 'VN':
             page_template = 'vn/subscribes/thankyou.html'
 
@@ -306,8 +308,9 @@ class NewPayPal(BasePaymentViewPP):
                                          'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                           campaign_info={})
         _vn_tracking = {}
-        if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+        if not is_global:
             _vn_tracking = {"data_layer_id": crm_id, "data_layer_amount": amt}
+        if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
             if _type == 'DEAL':
                 zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYPAL')
             else:
@@ -347,7 +350,7 @@ class NewPayPal(BasePaymentViewPP):
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
                        'lead_source': lead_source, 'transaction_id': tx, 'amt': amt, 'currency': currency.upper(),
                        'data_lead_global': data_lead_global, 'query_dict': query_dict,
-                       "is_auto_redeem": is_auto_redeem,
+                       "is_auto_redeem": is_auto_redeem, 'is_global': is_global,
                        **_vn_tracking}
                       )
 
@@ -489,6 +492,7 @@ class PayPal(NewPayPal):
         return None, currency
 
     def get(self, request):
+        is_global = request.GET.get('is_global', False) == 'true'
         tx = request.GET.get('tx')
         if not tx:
             return self.fail_case(request)
@@ -618,7 +622,7 @@ class PayPal(NewPayPal):
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code,
-                       'method': 'paypal'})
+                       'method': 'paypal', 'is_global': is_global})
 
 
 @log_api_method
@@ -1359,7 +1363,7 @@ class StripeSubNotify(XenditNotify):
 
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
-        is_trial = request.GET.get('is_trial', False)
+        is_trial = request.GET.get('is_trial', False) == 'true'
         return render(request, page_template, {
             'environ': settings.ENVIRON,
             'is_trial': is_trial,

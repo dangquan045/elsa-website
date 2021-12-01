@@ -74,7 +74,7 @@ function check_paypal() {
     loadingL();
     var crm_id = '';
     try {
-        crm_id = payment.record_id;
+        crm_id = payment.record_id ? payment.record_id : '';
     } catch (error) {
         crm_id = '';
     }
@@ -163,8 +163,10 @@ function initPayPalButton(check_data) {
             console.log(data, actions);
             loadingL();
             return actions.order.capture().then(function(details) {
+                var global_payment = true;
+                if (typeof window.is_global !== "undefined") global_payment = window.is_global;
                 // alert('Transaction completed by ' + details.payer.name.given_name + '!');
-                location.href = `/payment/paypal1?amt=${check_data.value}&cc=${check_data.currency_code}&cm=${check_data.custom_id}&item_name=${check_data.item_name}&item_number=${check_data.item_number}&st=Completed&tx=${details.purchase_units[0].payments.captures[0].id}`;
+                location.href = `/payment/paypal1?amt=${check_data.value}&cc=${check_data.currency_code}&cm=${check_data.custom_id}&item_name=${check_data.item_name}&item_number=${check_data.item_number}&st=Completed&tx=${details.purchase_units[0].payments.captures[0].id}&is_global=${global_payment}`;
             });
         },
 
