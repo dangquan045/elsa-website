@@ -37,19 +37,23 @@
     fbq('init', '615578832780710');
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
-    function facebookEvent(amt, currency, is_trial, method) {
+    function facebookEvent(amt, currency, is_trial, method, is_global=false) {
+        var content_type = 'vnlocal';
+        if (is_global || method == 'stripe') content_type = 'global';
         if (is_trial) {
             fbq('track', 'StartTrial', {
                 value: 0,
                 currency: currency.toUpperCase(),
                 predicted_ltv: amt,
-                content_type: method
+                content_type: content_type,
+                content_name: method
             });
         } else {
             fbq('track', 'Purchase', {
                 value: amt,
                 currency: currency.toUpperCase(),
-                content_type: method
+                content_type: content_type,
+                content_name: method
             });
         }
     }
@@ -61,7 +65,7 @@
     // {{method}} {{amt}} {{currency}} {{ is_trial|yesno:"true,false" }}
     {% if method != 'stripe' %}  // for stripe need to check if payment success
         {% if amt and currency %}
-            facebookEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}")
+            facebookEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}", {{is_global|yesno:"true,false" }})
         {% endif %}
     {% endif %}
     </script>
@@ -123,27 +127,31 @@
     })(window,document,'script','dataLayer','GTM-PV9MWL5');
 
     window.dataLayer = window.dataLayer || [];
-    function gtagEvent(amt, currency, is_trial, method) {
+    function gtagEvent(amt, currency, is_trial, method, is_global=false) {
+        var payment_type = 'vnlocal';
+        if (is_global || method == 'stripe') payment_type = 'global';
         if (is_trial) {
             window.dataLayer.push({
                 'event': 'StartTrial',
                 'payment_value': 0,
                 'payment_currency': currency.toUpperCase(),
                 'predicted_ltv': amt,
-                'payment_name': method
+                'payment_name': method,
+                'payment_type': payment_type
             });
         } else {
             window.dataLayer.push({
                 'event': 'Purchase',
                 'payment_value': amt,
                 'payment_currency': currency.toUpperCase(),
-                'payment_name': method
+                'payment_name': method,
+                'payment_type': payment_type
             });
         }
     }
     {% if method != 'stripe' %}
         {% if amt and currency %}
-            gtagEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}")
+            gtagEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}", {{is_global|yesno:"true,false" }})
         {% endif %}
     {% endif %}
     </script>
