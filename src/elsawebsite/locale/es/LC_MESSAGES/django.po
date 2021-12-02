@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-23 11:12+0000\n"
+"POT-Creation-Date: 2021-12-01 09:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -207,35 +207,35 @@ msgstr ""
 msgid "American"
 msgstr ""
 
-#: elsawebsite/urls.py:98
+#: elsawebsite/urls.py:99
 msgid "^career/"
 msgstr ""
 
-#: elsawebsite/urls.py:99
+#: elsawebsite/urls.py:100
 msgid "^faq/"
 msgstr ""
 
-#: elsawebsite/urls.py:100
+#: elsawebsite/urls.py:101
 msgid "^introduce/"
 msgstr ""
 
-#: elsawebsite/urls.py:101
+#: elsawebsite/urls.py:102
 msgid "^contact"
 msgstr ""
 
-#: elsawebsite/urls.py:102
+#: elsawebsite/urls.py:103
 msgid "^contact/"
 msgstr ""
 
-#: elsawebsite/urls.py:107
+#: elsawebsite/urls.py:108
 msgid "^product-b2b/"
 msgstr ""
 
-#: elsawebsite/urls.py:108
+#: elsawebsite/urls.py:109
 msgid "^product-learn-english-elsa-speak/"
 msgstr ""
 
-#: elsawebsite/urls.py:109
+#: elsawebsite/urls.py:110
 msgid "^products/"
 msgstr ""
 
@@ -476,7 +476,7 @@ msgid "Lovely, trendy and perfect partner."
 msgstr "UN TUTOR ENCANTADOR, MODERNO Y PERFECTO"
 
 #: templates/pages/b2b/index.html:332
-#: templates/vn/new_index_to_discount-new.html:939
+#: templates/vn/new_index_to_discount-new.html:944
 #: templates/vn/new_index_to_discount.html:933
 #: templates/vn/new_index_to_discount_affiliate-new.html:900
 #: templates/vn/new_index_to_discount_affiliate.html:895
@@ -486,7 +486,7 @@ msgstr "UN TUTOR ENCANTADOR, MODERNO Y PERFECTO"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:640
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1172
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1169
-#: templates/vn/new_index_to_discount_br-new.html:1000
+#: templates/vn/new_index_to_discount_br-new.html:1006
 #: templates/vn/new_index_to_discount_br.html:977
 #: templates/vn/new_index_to_discount_id-new.html:972
 #: templates/vn/new_index_to_discount_id.html:968
@@ -497,7 +497,7 @@ msgstr "Es la primera vez que utilizo una aplicación móvil que me ayuda a  pra
 
 #: templates/pages/b2b/index.html:335 templates/pages/v2/index.html:280
 #: templates/pages/v2/product.html:278
-#: templates/vn/new_index_to_discount-new.html:932
+#: templates/vn/new_index_to_discount-new.html:937
 #: templates/vn/new_index_to_discount.html:926
 #: templates/vn/new_index_to_discount_affiliate-new.html:893
 #: templates/vn/new_index_to_discount_affiliate.html:888
@@ -507,7 +507,7 @@ msgstr "Es la primera vez que utilizo una aplicación móvil que me ayuda a  pra
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:633
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1165
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1162
-#: templates/vn/new_index_to_discount_br-new.html:993
+#: templates/vn/new_index_to_discount_br-new.html:999
 #: templates/vn/new_index_to_discount_br.html:970
 #: templates/vn/new_index_to_discount_id-new.html:965
 #: templates/vn/new_index_to_discount_id.html:961
@@ -517,7 +517,7 @@ msgid "Bao Thinh"
 msgstr "Bao Thinh"
 
 #: templates/pages/b2b/index.html:344
-#: templates/vn/new_index_to_discount-new.html:905
+#: templates/vn/new_index_to_discount-new.html:910
 #: templates/vn/new_index_to_discount.html:899
 #: templates/vn/new_index_to_discount_affiliate-new.html:866
 #: templates/vn/new_index_to_discount_affiliate.html:861
@@ -527,7 +527,7 @@ msgstr "Bao Thinh"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:606
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1138
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1135
-#: templates/vn/new_index_to_discount_br-new.html:966
+#: templates/vn/new_index_to_discount_br-new.html:972
 #: templates/vn/new_index_to_discount_br.html:943
 #: templates/vn/new_index_to_discount_id-new.html:938
 #: templates/vn/new_index_to_discount_id.html:934
@@ -672,7 +672,7 @@ msgstr ""
 
 #: templates/pages/base.html:506 templates/pages/lang/app_menu.html:41
 #: templates/pages/v2/404.html:155
-#: templates/vn/new_index_to_discount-new.html:121
+#: templates/vn/new_index_to_discount-new.html:120
 #: templates/vn/new_index_to_discount.html:115
 #: templates/vn/new_index_to_discount_affiliate-new.html:120
 #: templates/vn/new_index_to_discount_affiliate.html:115
@@ -893,8 +893,8 @@ msgid "Email Address"
 msgstr ""
 
 #: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:518
-#: templates/vn/new_index_to_discount-new.html:518
-#: templates/vn/new_index_to_discount-new.html:1280
+#: templates/vn/new_index_to_discount-new.html:523
+#: templates/vn/new_index_to_discount-new.html:1285
 #: templates/vn/new_index_to_discount.html:512
 #: templates/vn/new_index_to_discount.html:1274
 #: templates/vn/new_index_to_discount_affiliate-new.html:511
@@ -907,7 +907,7 @@ msgstr ""
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:257
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:463
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:460
-#: templates/vn/new_index_to_discount_br-new.html:574
+#: templates/vn/new_index_to_discount_br-new.html:580
 #: templates/vn/new_index_to_discount_br.html:551
 #: templates/vn/new_index_to_discount_id-new.html:556
 #: templates/vn/new_index_to_discount_id.html:552
@@ -1445,7 +1445,7 @@ msgid "Elsa is truly a great app. My speaking skill improve day by day after pra
 msgstr ""
 
 #: templates/pages/v2/index.html:294 templates/pages/v2/product.html:292
-#: templates/vn/new_index_to_discount-new.html:900
+#: templates/vn/new_index_to_discount-new.html:905
 #: templates/vn/new_index_to_discount.html:894
 #: templates/vn/new_index_to_discount_affiliate-new.html:861
 #: templates/vn/new_index_to_discount_affiliate.html:856
@@ -1455,7 +1455,7 @@ msgstr ""
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:601
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1133
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1130
-#: templates/vn/new_index_to_discount_br-new.html:961
+#: templates/vn/new_index_to_discount_br-new.html:967
 #: templates/vn/new_index_to_discount_br.html:938
 #: templates/vn/new_index_to_discount_id-new.html:933
 #: templates/vn/new_index_to_discount_id.html:929
@@ -2814,67 +2814,66 @@ msgid ""
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13
-#: templates/promo_campaigns/section/stripe_section.html:18
-#: templates/vn/payment/section/upgrade_payment_form.html:479
 msgid "Confirm"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:15
-#: templates/promo_campaigns/section/stripe_section.html:21
+#: templates/promo_campaigns/section/stripe_section.html:20
 msgid "This field is required."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:16
-#: templates/promo_campaigns/section/stripe_section.html:22
+#: templates/promo_campaigns/section/stripe_section.html:21
 #, python-brace-format
 msgid "Enter at least {0} characters"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:17
-#: templates/promo_campaigns/section/stripe_section.html:23
+#: templates/promo_campaigns/section/stripe_section.html:22
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:18
-#: templates/promo_campaigns/section/stripe_section.html:24
+#: templates/promo_campaigns/section/stripe_section.html:23
 msgid "The password can not contain any part of you provided email address."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:19
-#: templates/promo_campaigns/section/stripe_section.html:25
+#: templates/promo_campaigns/section/stripe_section.html:24
 msgid "Please enter a valid email address."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:20
-#: templates/promo_campaigns/section/stripe_section.html:26
+#: templates/promo_campaigns/section/stripe_section.html:25
 msgid "Please enter the same value again."
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:21
-#: templates/promo_campaigns/section/stripe_section.html:27
+#: templates/promo_campaigns/section/stripe_section.html:26
 msgid "CVC is invalid!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:22
-#: templates/promo_campaigns/section/stripe_section.html:28
+#: templates/promo_campaigns/section/stripe_section.html:27
 msgid "Credit card is invalid!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:23
-#: templates/promo_campaigns/section/stripe_section.html:29
+#: templates/promo_campaigns/section/stripe_section.html:28
 msgid "Card Expired!"
 msgstr ""
 
 #: templates/promo_campaigns/main/stripe_checkout.html:24
-#: templates/promo_campaigns/section/stripe_section.html:30
+#: templates/promo_campaigns/section/stripe_section.html:29
 msgid "ADD CREDIT OR DEBIT CARD"
 msgstr ""
 
-#: templates/promo_campaigns/section/stripe_section.html:19
+#: templates/promo_campaigns/section/stripe_section.html:18
+#: templates/vn/payment/section/upgrade_payment_form.html:479
 msgid "Subscribe"
-msgstr "Subscribirme"
+msgstr "Subscribirse"
 
-#: templates/promo_campaigns/section/stripe_section.html:20
+#: templates/promo_campaigns/section/stripe_section.html:19
 msgid "Start my 7-day Free Trial"
 msgstr "Comenzar prueba gratis de 7 días"
 
@@ -2888,7 +2887,7 @@ msgstr ""
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Mi profesor de inglés me recomendó esta aplicación. ¡La probé y realmente funciona! Mi pronunciación era muy mala. Después de usar la aplicación, descubrí que mi habilidad para hablar mejora día a día. ¡Gracias, equipo!"
 
-#: templates/vn/new_index_to_discount-new.html:151
+#: templates/vn/new_index_to_discount-new.html:150
 #: templates/vn/new_index_to_discount.html:145
 #: templates/vn/new_index_to_discount_affiliate-new.html:147
 #: templates/vn/new_index_to_discount_affiliate.html:142
@@ -2903,7 +2902,7 @@ msgstr "Mi profesor de inglés me recomendó esta aplicación. ¡La probé y rea
 msgid "Anyone can"
 msgstr "Cualquiera puede"
 
-#: templates/vn/new_index_to_discount-new.html:152
+#: templates/vn/new_index_to_discount-new.html:151
 #: templates/vn/new_index_to_discount.html:146
 #: templates/vn/new_index_to_discount_affiliate-new.html:148
 #: templates/vn/new_index_to_discount_affiliate.html:143
@@ -2918,13 +2917,13 @@ msgstr "Cualquiera puede"
 msgid "speak English"
 msgstr "HABLAR INGLÉS"
 
-#: templates/vn/new_index_to_discount-new.html:155
-#: templates/vn/new_index_to_discount-new.html:532
-#: templates/vn/new_index_to_discount-new.html:651
-#: templates/vn/new_index_to_discount-new.html:864
-#: templates/vn/new_index_to_discount-new.html:951
-#: templates/vn/new_index_to_discount-new.html:1294
-#: templates/vn/new_index_to_discount-new.html:1319
+#: templates/vn/new_index_to_discount-new.html:154
+#: templates/vn/new_index_to_discount-new.html:537
+#: templates/vn/new_index_to_discount-new.html:656
+#: templates/vn/new_index_to_discount-new.html:869
+#: templates/vn/new_index_to_discount-new.html:956
+#: templates/vn/new_index_to_discount-new.html:1299
+#: templates/vn/new_index_to_discount-new.html:1324
 #: templates/vn/new_index_to_discount.html:149
 #: templates/vn/new_index_to_discount.html:526
 #: templates/vn/new_index_to_discount.html:645
@@ -2979,10 +2978,10 @@ msgstr "HABLAR INGLÉS"
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:881
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1181
 #: templates/vn/new_index_to_discount_br-new.html:182
-#: templates/vn/new_index_to_discount_br-new.html:588
-#: templates/vn/new_index_to_discount_br-new.html:710
-#: templates/vn/new_index_to_discount_br-new.html:925
-#: templates/vn/new_index_to_discount_br-new.html:1012
+#: templates/vn/new_index_to_discount_br-new.html:594
+#: templates/vn/new_index_to_discount_br-new.html:716
+#: templates/vn/new_index_to_discount_br-new.html:931
+#: templates/vn/new_index_to_discount_br-new.html:1018
 #: templates/vn/new_index_to_discount_br.html:159
 #: templates/vn/new_index_to_discount_br.html:565
 #: templates/vn/new_index_to_discount_br.html:687
@@ -3015,7 +3014,7 @@ msgstr "HABLAR INGLÉS"
 msgid "REGISTER NOW"
 msgstr "REGÍSTRESE AHORA"
 
-#: templates/vn/new_index_to_discount-new.html:160
+#: templates/vn/new_index_to_discount-new.html:159
 #: templates/vn/new_index_to_discount.html:154
 #: templates/vn/new_index_to_discount_affiliate-new.html:155
 #: templates/vn/new_index_to_discount_affiliate.html:150
@@ -3031,7 +3030,7 @@ msgstr "REGÍSTRESE AHORA"
 msgid "Save up to %(discount)s%% on fees today"
 msgstr "Ahorre hasta un %(discount)s%% hoy"
 
-#: templates/vn/new_index_to_discount-new.html:166
+#: templates/vn/new_index_to_discount-new.html:165
 #: templates/vn/new_index_to_discount.html:160
 #: templates/vn/new_index_to_discount_affiliate-new.html:161
 #: templates/vn/new_index_to_discount_affiliate.html:156
@@ -3047,7 +3046,7 @@ msgstr "Ahorre hasta un %(discount)s%% hoy"
 msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
 msgstr ""
 
-#: templates/vn/new_index_to_discount-new.html:179
+#: templates/vn/new_index_to_discount-new.html:178
 #: templates/vn/new_index_to_discount.html:173
 #: templates/vn/new_index_to_discount_affiliate-new.html:174
 #: templates/vn/new_index_to_discount_affiliate.html:169
@@ -3064,7 +3063,7 @@ msgstr ""
 msgid "Rated #1 Education App on Product Hunt"
 msgstr "Calificada como Aplicación Educativa nº1 en Product Hunt"
 
-#: templates/vn/new_index_to_discount-new.html:187
+#: templates/vn/new_index_to_discount-new.html:186
 #: templates/vn/new_index_to_discount.html:181
 #: templates/vn/new_index_to_discount_affiliate-new.html:182
 #: templates/vn/new_index_to_discount_affiliate.html:177
@@ -3081,7 +3080,7 @@ msgstr "Calificada como Aplicación Educativa nº1 en Product Hunt"
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr "Una de las top 5 aplicaciones de inteligencia artificial (por Research Snipers)"
 
-#: templates/vn/new_index_to_discount-new.html:195
+#: templates/vn/new_index_to_discount-new.html:194
 #: templates/vn/new_index_to_discount.html:189
 #: templates/vn/new_index_to_discount_affiliate-new.html:190
 #: templates/vn/new_index_to_discount_affiliate.html:185
@@ -3099,8 +3098,8 @@ msgstr "Una de las top 5 aplicaciones de inteligencia artificial (por Research S
 msgid "%(number)s+ users from 101 countries"
 msgstr "%(number)s+ usuarios de 101 países"
 
-#: templates/vn/new_index_to_discount-new.html:215
-#: templates/vn/new_index_to_discount-new.html:976
+#: templates/vn/new_index_to_discount-new.html:214
+#: templates/vn/new_index_to_discount-new.html:981
 #: templates/vn/new_index_to_discount.html:209
 #: templates/vn/new_index_to_discount.html:970
 #: templates/vn/new_index_to_discount_affiliate-new.html:208
@@ -3122,8 +3121,8 @@ msgstr "%(number)s+ usuarios de 101 países"
 msgid "HURRY UP! TIME LEFT"
 msgstr "¡RÁPIDO! TIEMPO RESTANTE"
 
-#: templates/vn/new_index_to_discount-new.html:217
-#: templates/vn/new_index_to_discount-new.html:978
+#: templates/vn/new_index_to_discount-new.html:216
+#: templates/vn/new_index_to_discount-new.html:983
 #: templates/vn/new_index_to_discount.html:211
 #: templates/vn/new_index_to_discount.html:972
 #: templates/vn/new_index_to_discount_affiliate-new.html:210
@@ -3143,28 +3142,28 @@ msgstr "¡RÁPIDO! TIEMPO RESTANTE"
 msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
 msgstr "INGRESE EL CÓDIGO DE CUPÓN PARA RECIBIR DESCUENTOS"
 
-#: templates/vn/new_index_to_discount-new.html:235
-#: templates/vn/new_index_to_discount-new.html:237
-#: templates/vn/new_index_to_discount-new.html:273
-#: templates/vn/new_index_to_discount-new.html:275
-#: templates/vn/new_index_to_discount-new.html:308
-#: templates/vn/new_index_to_discount-new.html:310
-#: templates/vn/new_index_to_discount-new.html:397
-#: templates/vn/new_index_to_discount-new.html:399
-#: templates/vn/new_index_to_discount-new.html:410
-#: templates/vn/new_index_to_discount-new.html:412
-#: templates/vn/new_index_to_discount-new.html:430
-#: templates/vn/new_index_to_discount-new.html:995
-#: templates/vn/new_index_to_discount-new.html:997
-#: templates/vn/new_index_to_discount-new.html:1033
-#: templates/vn/new_index_to_discount-new.html:1035
-#: templates/vn/new_index_to_discount-new.html:1068
-#: templates/vn/new_index_to_discount-new.html:1070
-#: templates/vn/new_index_to_discount-new.html:1157
-#: templates/vn/new_index_to_discount-new.html:1159
-#: templates/vn/new_index_to_discount-new.html:1170
-#: templates/vn/new_index_to_discount-new.html:1172
-#: templates/vn/new_index_to_discount-new.html:1190
+#: templates/vn/new_index_to_discount-new.html:234
+#: templates/vn/new_index_to_discount-new.html:236
+#: templates/vn/new_index_to_discount-new.html:272
+#: templates/vn/new_index_to_discount-new.html:274
+#: templates/vn/new_index_to_discount-new.html:307
+#: templates/vn/new_index_to_discount-new.html:309
+#: templates/vn/new_index_to_discount-new.html:396
+#: templates/vn/new_index_to_discount-new.html:398
+#: templates/vn/new_index_to_discount-new.html:409
+#: templates/vn/new_index_to_discount-new.html:411
+#: templates/vn/new_index_to_discount-new.html:429
+#: templates/vn/new_index_to_discount-new.html:1000
+#: templates/vn/new_index_to_discount-new.html:1002
+#: templates/vn/new_index_to_discount-new.html:1038
+#: templates/vn/new_index_to_discount-new.html:1040
+#: templates/vn/new_index_to_discount-new.html:1073
+#: templates/vn/new_index_to_discount-new.html:1075
+#: templates/vn/new_index_to_discount-new.html:1162
+#: templates/vn/new_index_to_discount-new.html:1164
+#: templates/vn/new_index_to_discount-new.html:1175
+#: templates/vn/new_index_to_discount-new.html:1177
+#: templates/vn/new_index_to_discount-new.html:1195
 #: templates/vn/new_index_to_discount.html:229
 #: templates/vn/new_index_to_discount.html:231
 #: templates/vn/new_index_to_discount.html:267
@@ -3366,10 +3365,10 @@ msgstr "INGRESE EL CÓDIGO DE CUPÓN PARA RECIBIR DESCUENTOS"
 msgid "discount"
 msgstr "DESCUENTO"
 
-#: templates/vn/new_index_to_discount-new.html:248
-#: templates/vn/new_index_to_discount-new.html:446
-#: templates/vn/new_index_to_discount-new.html:1008
-#: templates/vn/new_index_to_discount-new.html:1206
+#: templates/vn/new_index_to_discount-new.html:247
+#: templates/vn/new_index_to_discount-new.html:445
+#: templates/vn/new_index_to_discount-new.html:1013
+#: templates/vn/new_index_to_discount-new.html:1211
 #: templates/vn/new_index_to_discount.html:242
 #: templates/vn/new_index_to_discount.html:440
 #: templates/vn/new_index_to_discount.html:1002
@@ -3409,10 +3408,10 @@ msgstr "DESCUENTO"
 msgid "Super saving"
 msgstr "Súper descuento"
 
-#: templates/vn/new_index_to_discount-new.html:251
-#: templates/vn/new_index_to_discount-new.html:451
-#: templates/vn/new_index_to_discount-new.html:1011
-#: templates/vn/new_index_to_discount-new.html:1211
+#: templates/vn/new_index_to_discount-new.html:250
+#: templates/vn/new_index_to_discount-new.html:450
+#: templates/vn/new_index_to_discount-new.html:1016
+#: templates/vn/new_index_to_discount-new.html:1216
 #: templates/vn/new_index_to_discount.html:245
 #: templates/vn/new_index_to_discount.html:445
 #: templates/vn/new_index_to_discount.html:1005
@@ -3454,18 +3453,18 @@ msgstr "Súper descuento"
 msgid "ELSA PRO: Lifetime membership"
 msgstr "ELSA PRO: membresía de por vida"
 
-#: templates/vn/new_index_to_discount-new.html:261
-#: templates/vn/new_index_to_discount-new.html:296
-#: templates/vn/new_index_to_discount-new.html:331
-#: templates/vn/new_index_to_discount-new.html:349
-#: templates/vn/new_index_to_discount-new.html:367
-#: templates/vn/new_index_to_discount-new.html:385
-#: templates/vn/new_index_to_discount-new.html:1021
-#: templates/vn/new_index_to_discount-new.html:1056
-#: templates/vn/new_index_to_discount-new.html:1091
-#: templates/vn/new_index_to_discount-new.html:1109
-#: templates/vn/new_index_to_discount-new.html:1127
-#: templates/vn/new_index_to_discount-new.html:1145
+#: templates/vn/new_index_to_discount-new.html:260
+#: templates/vn/new_index_to_discount-new.html:295
+#: templates/vn/new_index_to_discount-new.html:330
+#: templates/vn/new_index_to_discount-new.html:348
+#: templates/vn/new_index_to_discount-new.html:366
+#: templates/vn/new_index_to_discount-new.html:384
+#: templates/vn/new_index_to_discount-new.html:1026
+#: templates/vn/new_index_to_discount-new.html:1061
+#: templates/vn/new_index_to_discount-new.html:1096
+#: templates/vn/new_index_to_discount-new.html:1114
+#: templates/vn/new_index_to_discount-new.html:1132
+#: templates/vn/new_index_to_discount-new.html:1150
 #: templates/vn/new_index_to_discount.html:255
 #: templates/vn/new_index_to_discount.html:290
 #: templates/vn/new_index_to_discount.html:325
@@ -3577,10 +3576,10 @@ msgstr "ELSA PRO: membresía de por vida"
 msgid "BUY"
 msgstr "COMPRE"
 
-#: templates/vn/new_index_to_discount-new.html:286
-#: templates/vn/new_index_to_discount-new.html:461
-#: templates/vn/new_index_to_discount-new.html:1046
-#: templates/vn/new_index_to_discount-new.html:1221
+#: templates/vn/new_index_to_discount-new.html:285
+#: templates/vn/new_index_to_discount-new.html:460
+#: templates/vn/new_index_to_discount-new.html:1051
+#: templates/vn/new_index_to_discount-new.html:1226
 #: templates/vn/new_index_to_discount.html:280
 #: templates/vn/new_index_to_discount.html:455
 #: templates/vn/new_index_to_discount.html:1040
@@ -3622,10 +3621,10 @@ msgstr "COMPRE"
 msgid "ELSA PRO: 2 years membership"
 msgstr "ELSA PRO: suscripción de 1 año"
 
-#: templates/vn/new_index_to_discount-new.html:321
-#: templates/vn/new_index_to_discount-new.html:453
-#: templates/vn/new_index_to_discount-new.html:1081
-#: templates/vn/new_index_to_discount-new.html:1213
+#: templates/vn/new_index_to_discount-new.html:320
+#: templates/vn/new_index_to_discount-new.html:452
+#: templates/vn/new_index_to_discount-new.html:1086
+#: templates/vn/new_index_to_discount-new.html:1218
 #: templates/vn/new_index_to_discount.html:315
 #: templates/vn/new_index_to_discount.html:447
 #: templates/vn/new_index_to_discount.html:1075
@@ -3667,10 +3666,10 @@ msgstr "ELSA PRO: suscripción de 1 año"
 msgid "ELSA PRO: 1 year membership"
 msgstr "ELSA PRO: suscripción de 1 año"
 
-#: templates/vn/new_index_to_discount-new.html:342
-#: templates/vn/new_index_to_discount-new.html:455
-#: templates/vn/new_index_to_discount-new.html:1102
-#: templates/vn/new_index_to_discount-new.html:1215
+#: templates/vn/new_index_to_discount-new.html:341
+#: templates/vn/new_index_to_discount-new.html:454
+#: templates/vn/new_index_to_discount-new.html:1107
+#: templates/vn/new_index_to_discount-new.html:1220
 #: templates/vn/new_index_to_discount.html:336
 #: templates/vn/new_index_to_discount.html:449
 #: templates/vn/new_index_to_discount.html:1096
@@ -3712,10 +3711,10 @@ msgstr "ELSA PRO: suscripción de 1 año"
 msgid "ELSA PRO: 6 months membership"
 msgstr "ELSA PRO: suscripción de 6 meses"
 
-#: templates/vn/new_index_to_discount-new.html:360
-#: templates/vn/new_index_to_discount-new.html:457
-#: templates/vn/new_index_to_discount-new.html:1120
-#: templates/vn/new_index_to_discount-new.html:1217
+#: templates/vn/new_index_to_discount-new.html:359
+#: templates/vn/new_index_to_discount-new.html:456
+#: templates/vn/new_index_to_discount-new.html:1125
+#: templates/vn/new_index_to_discount-new.html:1222
 #: templates/vn/new_index_to_discount.html:354
 #: templates/vn/new_index_to_discount.html:451
 #: templates/vn/new_index_to_discount.html:1114
@@ -3757,10 +3756,10 @@ msgstr "ELSA PRO: suscripción de 6 meses"
 msgid "ELSA PRO: 3 months membership"
 msgstr "ELSA PRO: suscripción de 3 meses"
 
-#: templates/vn/new_index_to_discount-new.html:378
-#: templates/vn/new_index_to_discount-new.html:459
-#: templates/vn/new_index_to_discount-new.html:1138
-#: templates/vn/new_index_to_discount-new.html:1219
+#: templates/vn/new_index_to_discount-new.html:377
+#: templates/vn/new_index_to_discount-new.html:458
+#: templates/vn/new_index_to_discount-new.html:1143
+#: templates/vn/new_index_to_discount-new.html:1224
 #: templates/vn/new_index_to_discount.html:372
 #: templates/vn/new_index_to_discount.html:453
 #: templates/vn/new_index_to_discount.html:1132
@@ -3802,8 +3801,8 @@ msgstr "ELSA PRO: suscripción de 3 meses"
 msgid "ELSA PRO: 1 month membership"
 msgstr "ELSA PRO: suscripción de 1 mes"
 
-#: templates/vn/new_index_to_discount-new.html:475
-#: templates/vn/new_index_to_discount-new.html:1235
+#: templates/vn/new_index_to_discount-new.html:480
+#: templates/vn/new_index_to_discount-new.html:1240
 #: templates/vn/new_index_to_discount.html:469
 #: templates/vn/new_index_to_discount.html:1229
 #: templates/vn/new_index_to_discount_affiliate-new.html:467
@@ -3814,7 +3813,7 @@ msgstr "ELSA PRO: suscripción de 1 mes"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:453
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:419
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:416
-#: templates/vn/new_index_to_discount_br-new.html:526
+#: templates/vn/new_index_to_discount_br-new.html:532
 #: templates/vn/new_index_to_discount_br.html:503
 #: templates/vn/new_index_to_discount_id-new.html:512
 #: templates/vn/new_index_to_discount_id.html:508
@@ -3825,8 +3824,8 @@ msgstr "ELSA PRO: suscripción de 1 mes"
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "COMPRE ELSA PRO DE POR VIDA"
 
-#: templates/vn/new_index_to_discount-new.html:477
-#: templates/vn/new_index_to_discount-new.html:1237
+#: templates/vn/new_index_to_discount-new.html:482
+#: templates/vn/new_index_to_discount-new.html:1242
 #: templates/vn/new_index_to_discount.html:471
 #: templates/vn/new_index_to_discount.html:1231
 #: templates/vn/new_index_to_discount_affiliate-new.html:469
@@ -3837,7 +3836,7 @@ msgstr "COMPRE ELSA PRO DE POR VIDA"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:455
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:421
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:418
-#: templates/vn/new_index_to_discount_br-new.html:529
+#: templates/vn/new_index_to_discount_br-new.html:535
 #: templates/vn/new_index_to_discount_br.html:506
 #: templates/vn/new_index_to_discount_id-new.html:514
 #: templates/vn/new_index_to_discount_id.html:510
@@ -3848,8 +3847,8 @@ msgstr "COMPRE ELSA PRO DE POR VIDA"
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "COMPRE ELSA PRO 1 AÑO"
 
-#: templates/vn/new_index_to_discount-new.html:479
-#: templates/vn/new_index_to_discount-new.html:1239
+#: templates/vn/new_index_to_discount-new.html:484
+#: templates/vn/new_index_to_discount-new.html:1244
 #: templates/vn/new_index_to_discount.html:473
 #: templates/vn/new_index_to_discount.html:1233
 #: templates/vn/new_index_to_discount_affiliate-new.html:471
@@ -3860,7 +3859,7 @@ msgstr "COMPRE ELSA PRO 1 AÑO"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:457
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:423
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:420
-#: templates/vn/new_index_to_discount_br-new.html:532
+#: templates/vn/new_index_to_discount_br-new.html:538
 #: templates/vn/new_index_to_discount_br.html:509
 #: templates/vn/new_index_to_discount_id-new.html:516
 #: templates/vn/new_index_to_discount_id.html:512
@@ -3871,8 +3870,8 @@ msgstr "COMPRE ELSA PRO 1 AÑO"
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr "COMPRE ELSA PRO 6 MESES"
 
-#: templates/vn/new_index_to_discount-new.html:481
-#: templates/vn/new_index_to_discount-new.html:1241
+#: templates/vn/new_index_to_discount-new.html:486
+#: templates/vn/new_index_to_discount-new.html:1246
 #: templates/vn/new_index_to_discount.html:475
 #: templates/vn/new_index_to_discount.html:1235
 #: templates/vn/new_index_to_discount_affiliate-new.html:473
@@ -3883,7 +3882,7 @@ msgstr "COMPRE ELSA PRO 6 MESES"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:459
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:425
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:422
-#: templates/vn/new_index_to_discount_br-new.html:535
+#: templates/vn/new_index_to_discount_br-new.html:541
 #: templates/vn/new_index_to_discount_br.html:512
 #: templates/vn/new_index_to_discount_id-new.html:518
 #: templates/vn/new_index_to_discount_id.html:514
@@ -3894,8 +3893,8 @@ msgstr "COMPRE ELSA PRO 6 MESES"
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "COMPRE ELSA PRO 3 MESES"
 
-#: templates/vn/new_index_to_discount-new.html:483
-#: templates/vn/new_index_to_discount-new.html:1243
+#: templates/vn/new_index_to_discount-new.html:488
+#: templates/vn/new_index_to_discount-new.html:1248
 #: templates/vn/new_index_to_discount.html:477
 #: templates/vn/new_index_to_discount.html:1237
 #: templates/vn/new_index_to_discount_affiliate-new.html:475
@@ -3906,7 +3905,7 @@ msgstr "COMPRE ELSA PRO 3 MESES"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:461
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:427
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:424
-#: templates/vn/new_index_to_discount_br-new.html:538
+#: templates/vn/new_index_to_discount_br-new.html:544
 #: templates/vn/new_index_to_discount_br.html:515
 #: templates/vn/new_index_to_discount_id-new.html:520
 #: templates/vn/new_index_to_discount_id.html:516
@@ -3917,8 +3916,8 @@ msgstr "COMPRE ELSA PRO 3 MESES"
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr "COMPRE ELSA PRO 1 MES"
 
-#: templates/vn/new_index_to_discount-new.html:485
-#: templates/vn/new_index_to_discount-new.html:1245
+#: templates/vn/new_index_to_discount-new.html:490
+#: templates/vn/new_index_to_discount-new.html:1250
 #: templates/vn/new_index_to_discount.html:479
 #: templates/vn/new_index_to_discount.html:1239
 #: templates/vn/new_index_to_discount_affiliate-new.html:477
@@ -3929,7 +3928,7 @@ msgstr "COMPRE ELSA PRO 1 MES"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:463
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:429
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:426
-#: templates/vn/new_index_to_discount_br-new.html:541
+#: templates/vn/new_index_to_discount_br-new.html:547
 #: templates/vn/new_index_to_discount_br.html:518
 #: templates/vn/new_index_to_discount_id-new.html:522
 #: templates/vn/new_index_to_discount_id.html:518
@@ -3940,8 +3939,8 @@ msgstr "COMPRE ELSA PRO 1 MES"
 msgid "BUY ELSA PRO 2 YEARs"
 msgstr "COMPRE ELSA PRO 2 AÑO"
 
-#: templates/vn/new_index_to_discount-new.html:491
-#: templates/vn/new_index_to_discount-new.html:1252
+#: templates/vn/new_index_to_discount-new.html:496
+#: templates/vn/new_index_to_discount-new.html:1257
 #: templates/vn/new_index_to_discount.html:485
 #: templates/vn/new_index_to_discount.html:1246
 #: templates/vn/new_index_to_discount_affiliate-new.html:483
@@ -3952,7 +3951,7 @@ msgstr "COMPRE ELSA PRO 2 AÑO"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:469
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:435
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:432
-#: templates/vn/new_index_to_discount_br-new.html:547
+#: templates/vn/new_index_to_discount_br-new.html:553
 #: templates/vn/new_index_to_discount_br.html:524
 #: templates/vn/new_index_to_discount_id-new.html:528
 #: templates/vn/new_index_to_discount_id.html:524
@@ -3963,8 +3962,8 @@ msgstr "COMPRE ELSA PRO 2 AÑO"
 msgid "ELSA Dictionary"
 msgstr "Diccionario ELSA"
 
-#: templates/vn/new_index_to_discount-new.html:492
-#: templates/vn/new_index_to_discount-new.html:1254
+#: templates/vn/new_index_to_discount-new.html:497
+#: templates/vn/new_index_to_discount-new.html:1259
 #: templates/vn/new_index_to_discount.html:486
 #: templates/vn/new_index_to_discount.html:1248
 #: templates/vn/new_index_to_discount_affiliate-new.html:484
@@ -3975,7 +3974,7 @@ msgstr "Diccionario ELSA"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:470
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:436
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:433
-#: templates/vn/new_index_to_discount_br-new.html:548
+#: templates/vn/new_index_to_discount_br-new.html:554
 #: templates/vn/new_index_to_discount_br.html:525
 #: templates/vn/new_index_to_discount_id-new.html:529
 #: templates/vn/new_index_to_discount_id.html:525
@@ -3986,8 +3985,8 @@ msgstr "Diccionario ELSA"
 msgid "The lessons are always updated"
 msgstr "Las lecciones siempre están actualizadas"
 
-#: templates/vn/new_index_to_discount-new.html:493
-#: templates/vn/new_index_to_discount-new.html:1255
+#: templates/vn/new_index_to_discount-new.html:498
+#: templates/vn/new_index_to_discount-new.html:1260
 #: templates/vn/new_index_to_discount.html:487
 #: templates/vn/new_index_to_discount.html:1249
 #: templates/vn/new_index_to_discount_affiliate-new.html:485
@@ -3998,7 +3997,7 @@ msgstr "Las lecciones siempre están actualizadas"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:471
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:437
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:434
-#: templates/vn/new_index_to_discount_br-new.html:549
+#: templates/vn/new_index_to_discount_br-new.html:555
 #: templates/vn/new_index_to_discount_br.html:526
 #: templates/vn/new_index_to_discount_id-new.html:530
 #: templates/vn/new_index_to_discount_id.html:526
@@ -4010,8 +4009,8 @@ msgstr "Las lecciones siempre están actualizadas"
 msgid "%(number)s+ lessons covering 37 topics"
 msgstr "%(number)s+ lecciones abarcando 37 temas"
 
-#: templates/vn/new_index_to_discount-new.html:494
-#: templates/vn/new_index_to_discount-new.html:1256
+#: templates/vn/new_index_to_discount-new.html:499
+#: templates/vn/new_index_to_discount-new.html:1261
 #: templates/vn/new_index_to_discount.html:488
 #: templates/vn/new_index_to_discount.html:1250
 #: templates/vn/new_index_to_discount_affiliate-new.html:486
@@ -4022,7 +4021,7 @@ msgstr "%(number)s+ lecciones abarcando 37 temas"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:472
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:438
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:435
-#: templates/vn/new_index_to_discount_br-new.html:550
+#: templates/vn/new_index_to_discount_br-new.html:556
 #: templates/vn/new_index_to_discount_br.html:527
 #: templates/vn/new_index_to_discount_id-new.html:531
 #: templates/vn/new_index_to_discount_id.html:527
@@ -4033,9 +4032,9 @@ msgstr "%(number)s+ lecciones abarcando 37 temas"
 msgid "Individual learning plan"
 msgstr "Plan de estudios individual"
 
-#: templates/vn/new_index_to_discount-new.html:516
-#: templates/vn/new_index_to_discount-new.html:1278
-#: templates/vn/new_index_to_discount-new.html:1306
+#: templates/vn/new_index_to_discount-new.html:521
+#: templates/vn/new_index_to_discount-new.html:1283
+#: templates/vn/new_index_to_discount-new.html:1311
 #: templates/vn/new_index_to_discount.html:510
 #: templates/vn/new_index_to_discount.html:1272
 #: templates/vn/new_index_to_discount.html:1300
@@ -4049,7 +4048,7 @@ msgstr "Plan de estudios individual"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:254
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:461
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:458
-#: templates/vn/new_index_to_discount_br-new.html:572
+#: templates/vn/new_index_to_discount_br-new.html:578
 #: templates/vn/new_index_to_discount_br.html:549
 #: templates/vn/new_index_to_discount_id-new.html:554
 #: templates/vn/new_index_to_discount_id.html:550
@@ -4062,8 +4061,8 @@ msgstr "Plan de estudios individual"
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr "RELLENE SU INFORMACIÓN PARA REGISTRARSE"
 
-#: templates/vn/new_index_to_discount-new.html:517
-#: templates/vn/new_index_to_discount-new.html:1279
+#: templates/vn/new_index_to_discount-new.html:522
+#: templates/vn/new_index_to_discount-new.html:1284
 #: templates/vn/new_index_to_discount.html:511
 #: templates/vn/new_index_to_discount.html:1273
 #: templates/vn/new_index_to_discount_affiliate-new.html:510
@@ -4076,7 +4075,7 @@ msgstr "RELLENE SU INFORMACIÓN PARA REGISTRARSE"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:256
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:462
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:459
-#: templates/vn/new_index_to_discount_br-new.html:573
+#: templates/vn/new_index_to_discount_br-new.html:579
 #: templates/vn/new_index_to_discount_br.html:550
 #: templates/vn/new_index_to_discount_id-new.html:555
 #: templates/vn/new_index_to_discount_id.html:551
@@ -4087,7 +4086,7 @@ msgstr "RELLENE SU INFORMACIÓN PARA REGISTRARSE"
 msgid "name"
 msgstr ""
 
-#: templates/vn/new_index_to_discount-new.html:578
+#: templates/vn/new_index_to_discount-new.html:583
 #: templates/vn/new_index_to_discount.html:572
 #: templates/vn/new_index_to_discount_affiliate-new.html:543
 #: templates/vn/new_index_to_discount_affiliate.html:538
@@ -4099,7 +4098,7 @@ msgstr ""
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:281
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:495
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:492
-#: templates/vn/new_index_to_discount_br-new.html:633
+#: templates/vn/new_index_to_discount_br-new.html:639
 #: templates/vn/new_index_to_discount_br.html:610
 #: templates/vn/new_index_to_discount_id-new.html:615
 #: templates/vn/new_index_to_discount_id.html:611
@@ -4108,7 +4107,7 @@ msgstr ""
 msgid "DO YOU KNOW"
 msgstr "¿SABÍA QUE"
 
-#: templates/vn/new_index_to_discount-new.html:580
+#: templates/vn/new_index_to_discount-new.html:585
 #: templates/vn/new_index_to_discount.html:574
 #: templates/vn/new_index_to_discount_affiliate-new.html:545
 #: templates/vn/new_index_to_discount_affiliate.html:540
@@ -4120,7 +4119,7 @@ msgstr "¿SABÍA QUE"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:283
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:497
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:494
-#: templates/vn/new_index_to_discount_br-new.html:635
+#: templates/vn/new_index_to_discount_br-new.html:641
 #: templates/vn/new_index_to_discount_br.html:612
 #: templates/vn/new_index_to_discount_id-new.html:617
 #: templates/vn/new_index_to_discount_id.html:613
@@ -4129,8 +4128,8 @@ msgstr "¿SABÍA QUE"
 msgid "People with advanced English communication skills have <br/>48&#37; higher income than those with basic English skills?"
 msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas que hablan inglés básico?"
 
-#: templates/vn/new_index_to_discount-new.html:583
-#: templates/vn/new_index_to_discount-new.html:590
+#: templates/vn/new_index_to_discount-new.html:588
+#: templates/vn/new_index_to_discount-new.html:595
 #: templates/vn/new_index_to_discount.html:577
 #: templates/vn/new_index_to_discount.html:584
 #: templates/vn/new_index_to_discount_affiliate-new.html:548
@@ -4153,8 +4152,8 @@ msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas qu
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:507
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:497
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:504
-#: templates/vn/new_index_to_discount_br-new.html:639
-#: templates/vn/new_index_to_discount_br-new.html:647
+#: templates/vn/new_index_to_discount_br-new.html:645
+#: templates/vn/new_index_to_discount_br-new.html:653
 #: templates/vn/new_index_to_discount_br.html:616
 #: templates/vn/new_index_to_discount_br.html:624
 #: templates/vn/new_index_to_discount_id-new.html:620
@@ -4168,7 +4167,7 @@ msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas qu
 msgid "Only 22&#37; of Vietnamese staff have high English proficiency?"
 msgstr ""
 
-#: templates/vn/new_index_to_discount-new.html:587
+#: templates/vn/new_index_to_discount-new.html:592
 #: templates/vn/new_index_to_discount.html:581
 #: templates/vn/new_index_to_discount_affiliate-new.html:552
 #: templates/vn/new_index_to_discount_affiliate.html:547
@@ -4180,7 +4179,7 @@ msgstr ""
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:290
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:504
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:501
-#: templates/vn/new_index_to_discount_br-new.html:643
+#: templates/vn/new_index_to_discount_br-new.html:649
 #: templates/vn/new_index_to_discount_br.html:620
 #: templates/vn/new_index_to_discount_id-new.html:624
 #: templates/vn/new_index_to_discount_id.html:620
@@ -4189,7 +4188,7 @@ msgstr ""
 msgid "People with advanced English communication skills have 48&#37; higher income than those with basic English skills?"
 msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas que hablan inglés básico?"
 
-#: templates/vn/new_index_to_discount-new.html:594
+#: templates/vn/new_index_to_discount-new.html:599
 #: templates/vn/new_index_to_discount.html:588
 #: templates/vn/new_index_to_discount_affiliate-new.html:559
 #: templates/vn/new_index_to_discount_affiliate.html:554
@@ -4201,7 +4200,7 @@ msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas qu
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:297
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:511
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:508
-#: templates/vn/new_index_to_discount_br-new.html:651
+#: templates/vn/new_index_to_discount_br-new.html:657
 #: templates/vn/new_index_to_discount_br.html:628
 #: templates/vn/new_index_to_discount_id-new.html:631
 #: templates/vn/new_index_to_discount_id.html:627
@@ -4210,7 +4209,7 @@ msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas qu
 msgid "Are you in the 22&#37;, or in the remaining 78&#37;?"
 msgstr "¿Está en el 22% o en el 78% restante?"
 
-#: templates/vn/new_index_to_discount-new.html:602
+#: templates/vn/new_index_to_discount-new.html:607
 #: templates/vn/new_index_to_discount.html:596
 #: templates/vn/new_index_to_discount_affiliate-new.html:567
 #: templates/vn/new_index_to_discount_affiliate.html:562
@@ -4222,7 +4221,7 @@ msgstr "¿Está en el 22% o en el 78% restante?"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:305
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:519
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:516
-#: templates/vn/new_index_to_discount_br-new.html:659
+#: templates/vn/new_index_to_discount_br-new.html:665
 #: templates/vn/new_index_to_discount_br.html:636
 #: templates/vn/new_index_to_discount_id-new.html:639
 #: templates/vn/new_index_to_discount_id.html:635
@@ -4231,7 +4230,7 @@ msgstr "¿Está en el 22% o en el 78% restante?"
 msgid "YOU ALWAYS"
 msgstr "¿USTED SIEMPRE"
 
-#: templates/vn/new_index_to_discount-new.html:608
+#: templates/vn/new_index_to_discount-new.html:613
 #: templates/vn/new_index_to_discount.html:602
 #: templates/vn/new_index_to_discount_affiliate-new.html:573
 #: templates/vn/new_index_to_discount_affiliate.html:568
@@ -4243,7 +4242,7 @@ msgstr "¿USTED SIEMPRE"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:311
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:525
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:522
-#: templates/vn/new_index_to_discount_br-new.html:666
+#: templates/vn/new_index_to_discount_br-new.html:672
 #: templates/vn/new_index_to_discount_br.html:643
 #: templates/vn/new_index_to_discount_id-new.html:645
 #: templates/vn/new_index_to_discount_id.html:641
@@ -4252,7 +4251,7 @@ msgstr "¿USTED SIEMPRE"
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
 msgstr "Se siente inferior, incómodo/a o avergonzado/a a la hora de comunicarse en inglés?"
 
-#: templates/vn/new_index_to_discount-new.html:611
+#: templates/vn/new_index_to_discount-new.html:616
 #: templates/vn/new_index_to_discount.html:605
 #: templates/vn/new_index_to_discount_affiliate-new.html:576
 #: templates/vn/new_index_to_discount_affiliate.html:571
@@ -4264,7 +4263,7 @@ msgstr "Se siente inferior, incómodo/a o avergonzado/a a la hora de comunicarse
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:314
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:528
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:525
-#: templates/vn/new_index_to_discount_br-new.html:669
+#: templates/vn/new_index_to_discount_br-new.html:675
 #: templates/vn/new_index_to_discount_br.html:646
 #: templates/vn/new_index_to_discount_id-new.html:648
 #: templates/vn/new_index_to_discount_id.html:644
@@ -4273,7 +4272,7 @@ msgstr "Se siente inferior, incómodo/a o avergonzado/a a la hora de comunicarse
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
 msgstr "Está demasiado ocupado/a para comprometerse a un horario y precio fijo para aprender inglés en un curso tradicional?"
 
-#: templates/vn/new_index_to_discount-new.html:614
+#: templates/vn/new_index_to_discount-new.html:619
 #: templates/vn/new_index_to_discount.html:608
 #: templates/vn/new_index_to_discount_affiliate-new.html:579
 #: templates/vn/new_index_to_discount_affiliate.html:574
@@ -4285,7 +4284,7 @@ msgstr "Está demasiado ocupado/a para comprometerse a un horario y precio fijo 
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:317
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:531
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:528
-#: templates/vn/new_index_to_discount_br-new.html:672
+#: templates/vn/new_index_to_discount_br-new.html:678
 #: templates/vn/new_index_to_discount_br.html:649
 #: templates/vn/new_index_to_discount_id-new.html:651
 #: templates/vn/new_index_to_discount_id.html:647
@@ -4294,7 +4293,7 @@ msgstr "Está demasiado ocupado/a para comprometerse a un horario y precio fijo 
 msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
 msgstr "Se queda atrás en la globalización, pierde oportunidades de empleo o negocio  a causa de una comunicación limitada en inglés?"
 
-#: templates/vn/new_index_to_discount-new.html:617
+#: templates/vn/new_index_to_discount-new.html:622
 #: templates/vn/new_index_to_discount.html:611
 #: templates/vn/new_index_to_discount_affiliate-new.html:582
 #: templates/vn/new_index_to_discount_affiliate.html:577
@@ -4306,7 +4305,7 @@ msgstr "Se queda atrás en la globalización, pierde oportunidades de empleo o n
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:320
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:534
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:531
-#: templates/vn/new_index_to_discount_br-new.html:675
+#: templates/vn/new_index_to_discount_br-new.html:681
 #: templates/vn/new_index_to_discount_br.html:652
 #: templates/vn/new_index_to_discount_id-new.html:654
 #: templates/vn/new_index_to_discount_id.html:650
@@ -4315,7 +4314,7 @@ msgstr "Se queda atrás en la globalización, pierde oportunidades de empleo o n
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
 msgstr "“Quiere hacer las maletas” pero tiene miedo que no le entiendan bien en el extranjero?"
 
-#: templates/vn/new_index_to_discount-new.html:625
+#: templates/vn/new_index_to_discount-new.html:630
 #: templates/vn/new_index_to_discount.html:619
 #: templates/vn/new_index_to_discount_affiliate-new.html:590
 #: templates/vn/new_index_to_discount_affiliate.html:585
@@ -4327,7 +4326,7 @@ msgstr "“Quiere hacer las maletas” pero tiene miedo que no le entiendan bien
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:328
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:542
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:539
-#: templates/vn/new_index_to_discount_br-new.html:683
+#: templates/vn/new_index_to_discount_br-new.html:689
 #: templates/vn/new_index_to_discount_br.html:660
 #: templates/vn/new_index_to_discount_id-new.html:662
 #: templates/vn/new_index_to_discount_id.html:658
@@ -4336,7 +4335,7 @@ msgstr "“Quiere hacer las maletas” pero tiene miedo que no le entiendan bien
 msgid "AND YOU WANT"
 msgstr "Y QUIERE..."
 
-#: templates/vn/new_index_to_discount-new.html:631
+#: templates/vn/new_index_to_discount-new.html:636
 #: templates/vn/new_index_to_discount.html:625
 #: templates/vn/new_index_to_discount_affiliate-new.html:596
 #: templates/vn/new_index_to_discount_affiliate.html:591
@@ -4348,7 +4347,7 @@ msgstr "Y QUIERE..."
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:334
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:548
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:545
-#: templates/vn/new_index_to_discount_br-new.html:690
+#: templates/vn/new_index_to_discount_br-new.html:696
 #: templates/vn/new_index_to_discount_br.html:667
 #: templates/vn/new_index_to_discount_id-new.html:668
 #: templates/vn/new_index_to_discount_id.html:664
@@ -4357,7 +4356,7 @@ msgstr "Y QUIERE..."
 msgid "Speak English fluently and confidently."
 msgstr "Hablar inglés con fluidez y seguridad"
 
-#: templates/vn/new_index_to_discount-new.html:634
+#: templates/vn/new_index_to_discount-new.html:639
 #: templates/vn/new_index_to_discount.html:628
 #: templates/vn/new_index_to_discount_affiliate-new.html:599
 #: templates/vn/new_index_to_discount_affiliate.html:594
@@ -4369,7 +4368,7 @@ msgstr "Hablar inglés con fluidez y seguridad"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:337
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:551
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:548
-#: templates/vn/new_index_to_discount_br-new.html:693
+#: templates/vn/new_index_to_discount_br-new.html:699
 #: templates/vn/new_index_to_discount_br.html:670
 #: templates/vn/new_index_to_discount_id-new.html:671
 #: templates/vn/new_index_to_discount_id.html:667
@@ -4378,7 +4377,7 @@ msgstr "Hablar inglés con fluidez y seguridad"
 msgid "Study anytime, anywhere you like, with optimal cost."
 msgstr "Estudiar en cualquier momento, donde quiera y con un valor de coste óptimo."
 
-#: templates/vn/new_index_to_discount-new.html:637
+#: templates/vn/new_index_to_discount-new.html:642
 #: templates/vn/new_index_to_discount.html:631
 #: templates/vn/new_index_to_discount_affiliate-new.html:602
 #: templates/vn/new_index_to_discount_affiliate.html:597
@@ -4390,7 +4389,7 @@ msgstr "Estudiar en cualquier momento, donde quiera y con un valor de coste ópt
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:340
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:554
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:551
-#: templates/vn/new_index_to_discount_br-new.html:696
+#: templates/vn/new_index_to_discount_br-new.html:702
 #: templates/vn/new_index_to_discount_br.html:673
 #: templates/vn/new_index_to_discount_id-new.html:674
 #: templates/vn/new_index_to_discount_id.html:670
@@ -4399,7 +4398,7 @@ msgstr "Estudiar en cualquier momento, donde quiera y con un valor de coste ópt
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48&#37; - 100&#37;; make international sales calls for investment."
 msgstr "Aprovechar oportunidades de ascenso; trabajar para  empresas importantes y multinacionales; aumentar sus ingresos hasta 48&#37; - 100&#37;; hacer llamadas de ventas internacionales."
 
-#: templates/vn/new_index_to_discount-new.html:640
+#: templates/vn/new_index_to_discount-new.html:645
 #: templates/vn/new_index_to_discount.html:634
 #: templates/vn/new_index_to_discount_affiliate-new.html:605
 #: templates/vn/new_index_to_discount_affiliate.html:600
@@ -4411,7 +4410,7 @@ msgstr "Aprovechar oportunidades de ascenso; trabajar para  empresas importantes
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:343
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:557
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:554
-#: templates/vn/new_index_to_discount_br-new.html:699
+#: templates/vn/new_index_to_discount_br-new.html:705
 #: templates/vn/new_index_to_discount_br.html:676
 #: templates/vn/new_index_to_discount_id-new.html:677
 #: templates/vn/new_index_to_discount_id.html:673
@@ -4420,7 +4419,7 @@ msgstr "Aprovechar oportunidades de ascenso; trabajar para  empresas importantes
 msgid "Travel the world and explore new horizons across the continents."
 msgstr "Viajar el mundo y explorar nuevos horizontes."
 
-#: templates/vn/new_index_to_discount-new.html:648
+#: templates/vn/new_index_to_discount-new.html:653
 #: templates/vn/new_index_to_discount.html:642
 #: templates/vn/new_index_to_discount_affiliate-new.html:613
 #: templates/vn/new_index_to_discount_affiliate.html:608
@@ -4432,7 +4431,7 @@ msgstr "Viajar el mundo y explorar nuevos horizontes."
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:351
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:565
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:562
-#: templates/vn/new_index_to_discount_br-new.html:707
+#: templates/vn/new_index_to_discount_br-new.html:713
 #: templates/vn/new_index_to_discount_br.html:684
 #: templates/vn/new_index_to_discount_id-new.html:685
 #: templates/vn/new_index_to_discount_id.html:681
@@ -4441,8 +4440,8 @@ msgstr "Viajar el mundo y explorar nuevos horizontes."
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
 msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 
-#: templates/vn/new_index_to_discount-new.html:667
-#: templates/vn/new_index_to_discount-new.html:707
+#: templates/vn/new_index_to_discount-new.html:672
+#: templates/vn/new_index_to_discount-new.html:712
 #: templates/vn/new_index_to_discount.html:661
 #: templates/vn/new_index_to_discount.html:701
 #: templates/vn/new_index_to_discount_affiliate-new.html:632
@@ -4465,8 +4464,8 @@ msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:683
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:592
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:680
-#: templates/vn/new_index_to_discount_br-new.html:726
-#: templates/vn/new_index_to_discount_br-new.html:768
+#: templates/vn/new_index_to_discount_br-new.html:732
+#: templates/vn/new_index_to_discount_br-new.html:774
 #: templates/vn/new_index_to_discount_br.html:703
 #: templates/vn/new_index_to_discount_br.html:745
 #: templates/vn/new_index_to_discount_id-new.html:704
@@ -4480,8 +4479,8 @@ msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 msgid "ABOUT ELSA SPEAK"
 msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 
-#: templates/vn/new_index_to_discount-new.html:669
-#: templates/vn/new_index_to_discount-new.html:709
+#: templates/vn/new_index_to_discount-new.html:674
+#: templates/vn/new_index_to_discount-new.html:714
 #: templates/vn/new_index_to_discount.html:663
 #: templates/vn/new_index_to_discount.html:703
 #: templates/vn/new_index_to_discount_affiliate-new.html:634
@@ -4504,8 +4503,8 @@ msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:685
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:594
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:682
-#: templates/vn/new_index_to_discount_br-new.html:728
-#: templates/vn/new_index_to_discount_br-new.html:770
+#: templates/vn/new_index_to_discount_br-new.html:734
+#: templates/vn/new_index_to_discount_br-new.html:776
 #: templates/vn/new_index_to_discount_br.html:705
 #: templates/vn/new_index_to_discount_br.html:747
 #: templates/vn/new_index_to_discount_id-new.html:706
@@ -4519,7 +4518,7 @@ msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
 msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, que escucha la manera en la que estudiantes de inglés pronuncian palabras, frases o conversaciones con el fin de identificar errores exactos. Al mismo tiempo proporciona feedback en tiempo real sobre los errores de pronunciación con sugerencias específicas indicando cómo mejorar."
 
-#: templates/vn/new_index_to_discount-new.html:682
+#: templates/vn/new_index_to_discount-new.html:687
 #: templates/vn/new_index_to_discount.html:676
 #: templates/vn/new_index_to_discount_affiliate-new.html:647
 #: templates/vn/new_index_to_discount_affiliate.html:642
@@ -4533,7 +4532,7 @@ msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:698
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:607
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:695
-#: templates/vn/new_index_to_discount_br-new.html:741
+#: templates/vn/new_index_to_discount_br-new.html:747
 #: templates/vn/new_index_to_discount_br.html:718
 #: templates/vn/new_index_to_discount_id-new.html:719
 #: templates/vn/new_index_to_discount_id.html:715
@@ -4542,8 +4541,8 @@ msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "​Impulsado por nuestra propia e innovadora tecnología de reconocimiento de voz e Inteligencia Artificial (IA)."
 
-#: templates/vn/new_index_to_discount-new.html:697
-#: templates/vn/new_index_to_discount-new.html:737
+#: templates/vn/new_index_to_discount-new.html:702
+#: templates/vn/new_index_to_discount-new.html:742
 #: templates/vn/new_index_to_discount.html:691
 #: templates/vn/new_index_to_discount.html:731
 #: templates/vn/new_index_to_discount_affiliate-new.html:662
@@ -4566,8 +4565,8 @@ msgstr "​Impulsado por nuestra propia e innovadora tecnología de reconocimien
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:713
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:622
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:710
-#: templates/vn/new_index_to_discount_br-new.html:757
-#: templates/vn/new_index_to_discount_br-new.html:798
+#: templates/vn/new_index_to_discount_br-new.html:763
+#: templates/vn/new_index_to_discount_br-new.html:804
 #: templates/vn/new_index_to_discount_br.html:734
 #: templates/vn/new_index_to_discount_br.html:775
 #: templates/vn/new_index_to_discount_id-new.html:734
@@ -4581,7 +4580,7 @@ msgstr "​Impulsado por nuestra propia e innovadora tecnología de reconocimien
 msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
 msgstr "Su profesor IA angloparlante disponible 24/7. Hable inglés mediante diálogos cortos y divertidos, y reciba feedback instantáneo."
 
-#: templates/vn/new_index_to_discount-new.html:722
+#: templates/vn/new_index_to_discount-new.html:727
 #: templates/vn/new_index_to_discount.html:716
 #: templates/vn/new_index_to_discount_affiliate-new.html:687
 #: templates/vn/new_index_to_discount_affiliate.html:682
@@ -4591,7 +4590,7 @@ msgstr "Su profesor IA angloparlante disponible 24/7. Hable inglés mediante di�
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:673
 #: templates/vn/new_index_to_discount_affiliate_for_idp-new.html:429
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:426
-#: templates/vn/new_index_to_discount_br-new.html:783
+#: templates/vn/new_index_to_discount_br-new.html:789
 #: templates/vn/new_index_to_discount_br.html:760
 #: templates/vn/new_index_to_discount_id-new.html:759
 #: templates/vn/new_index_to_discount_id.html:755
@@ -4600,7 +4599,7 @@ msgstr "Su profesor IA angloparlante disponible 24/7. Hable inglés mediante di�
 msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "​Impulsado por propia e innovadora tecnología de reconocimiento de voz e Inteligencia Artificial (IA)."
 
-#: templates/vn/new_index_to_discount-new.html:750
+#: templates/vn/new_index_to_discount-new.html:755
 #: templates/vn/new_index_to_discount.html:744
 #: templates/vn/new_index_to_discount_affiliate-new.html:715
 #: templates/vn/new_index_to_discount_affiliate.html:710
@@ -4612,7 +4611,7 @@ msgstr "​Impulsado por propia e innovadora tecnología de reconocimiento de vo
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:454
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:770
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:767
-#: templates/vn/new_index_to_discount_br-new.html:811
+#: templates/vn/new_index_to_discount_br-new.html:817
 #: templates/vn/new_index_to_discount_br.html:788
 #: templates/vn/new_index_to_discount_id-new.html:787
 #: templates/vn/new_index_to_discount_id.html:783
@@ -4621,7 +4620,7 @@ msgstr "​Impulsado por propia e innovadora tecnología de reconocimiento de vo
 msgid "MEET OUR TEAM"
 msgstr "CONOZCA A NUESTRO EQUIPO"
 
-#: templates/vn/new_index_to_discount-new.html:758
+#: templates/vn/new_index_to_discount-new.html:763
 #: templates/vn/new_index_to_discount.html:752
 #: templates/vn/new_index_to_discount_affiliate-new.html:723
 #: templates/vn/new_index_to_discount_affiliate.html:718
@@ -4633,7 +4632,7 @@ msgstr "CONOZCA A NUESTRO EQUIPO"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:462
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:778
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:775
-#: templates/vn/new_index_to_discount_br-new.html:819
+#: templates/vn/new_index_to_discount_br-new.html:825
 #: templates/vn/new_index_to_discount_br.html:796
 #: templates/vn/new_index_to_discount_id-new.html:795
 #: templates/vn/new_index_to_discount_id.html:791
@@ -4642,7 +4641,7 @@ msgstr "CONOZCA A NUESTRO EQUIPO"
 msgid "Vu Van"
 msgstr "Vu Van"
 
-#: templates/vn/new_index_to_discount-new.html:761
+#: templates/vn/new_index_to_discount-new.html:766
 #: templates/vn/new_index_to_discount.html:755
 #: templates/vn/new_index_to_discount_affiliate-new.html:726
 #: templates/vn/new_index_to_discount_affiliate.html:721
@@ -4654,7 +4653,7 @@ msgstr "Vu Van"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:465
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:781
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:778
-#: templates/vn/new_index_to_discount_br-new.html:822
+#: templates/vn/new_index_to_discount_br-new.html:828
 #: templates/vn/new_index_to_discount_br.html:799
 #: templates/vn/new_index_to_discount_id-new.html:798
 #: templates/vn/new_index_to_discount_id.html:794
@@ -4663,7 +4662,7 @@ msgstr "Vu Van"
 msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
 msgstr "Cofundadora y CEO & <br/>MBA y M.Ed en Stanford"
 
-#: templates/vn/new_index_to_discount-new.html:769
+#: templates/vn/new_index_to_discount-new.html:774
 #: templates/vn/new_index_to_discount.html:763
 #: templates/vn/new_index_to_discount_affiliate-new.html:734
 #: templates/vn/new_index_to_discount_affiliate.html:729
@@ -4675,7 +4674,7 @@ msgstr "Cofundadora y CEO & <br/>MBA y M.Ed en Stanford"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:473
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:789
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:786
-#: templates/vn/new_index_to_discount_br-new.html:830
+#: templates/vn/new_index_to_discount_br-new.html:836
 #: templates/vn/new_index_to_discount_br.html:807
 #: templates/vn/new_index_to_discount_id-new.html:806
 #: templates/vn/new_index_to_discount_id.html:802
@@ -4684,7 +4683,7 @@ msgstr "Cofundadora y CEO & <br/>MBA y M.Ed en Stanford"
 msgid "Xavier Anguera"
 msgstr "Xavier Anguera"
 
-#: templates/vn/new_index_to_discount-new.html:772
+#: templates/vn/new_index_to_discount-new.html:777
 #: templates/vn/new_index_to_discount.html:766
 #: templates/vn/new_index_to_discount_affiliate-new.html:737
 #: templates/vn/new_index_to_discount_affiliate.html:732
@@ -4696,7 +4695,7 @@ msgstr "Xavier Anguera"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:476
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:792
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:789
-#: templates/vn/new_index_to_discount_br-new.html:833
+#: templates/vn/new_index_to_discount_br-new.html:839
 #: templates/vn/new_index_to_discount_br.html:810
 #: templates/vn/new_index_to_discount_id-new.html:809
 #: templates/vn/new_index_to_discount_id.html:805
@@ -4705,7 +4704,7 @@ msgstr "Xavier Anguera"
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
 msgstr "Ph.D en Procesamiento de <br/>Voz; 15+ años de experiencia/ 100+ artículos"
 
-#: templates/vn/new_index_to_discount-new.html:780
+#: templates/vn/new_index_to_discount-new.html:785
 #: templates/vn/new_index_to_discount.html:774
 #: templates/vn/new_index_to_discount_affiliate-new.html:745
 #: templates/vn/new_index_to_discount_affiliate.html:740
@@ -4717,7 +4716,7 @@ msgstr "Ph.D en Procesamiento de <br/>Voz; 15+ años de experiencia/ 100+ artíc
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:484
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:800
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:797
-#: templates/vn/new_index_to_discount_br-new.html:841
+#: templates/vn/new_index_to_discount_br-new.html:847
 #: templates/vn/new_index_to_discount_br.html:818
 #: templates/vn/new_index_to_discount_id-new.html:817
 #: templates/vn/new_index_to_discount_id.html:813
@@ -4726,7 +4725,7 @@ msgstr "Ph.D en Procesamiento de <br/>Voz; 15+ años de experiencia/ 100+ artíc
 msgid "Paul Meier"
 msgstr "Paul Meier"
 
-#: templates/vn/new_index_to_discount-new.html:783
+#: templates/vn/new_index_to_discount-new.html:788
 #: templates/vn/new_index_to_discount.html:777
 #: templates/vn/new_index_to_discount_affiliate-new.html:748
 #: templates/vn/new_index_to_discount_affiliate.html:743
@@ -4738,7 +4737,7 @@ msgstr "Paul Meier"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:487
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:803
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:800
-#: templates/vn/new_index_to_discount_br-new.html:844
+#: templates/vn/new_index_to_discount_br-new.html:850
 #: templates/vn/new_index_to_discount_br.html:821
 #: templates/vn/new_index_to_discount_id-new.html:820
 #: templates/vn/new_index_to_discount_id.html:816
@@ -4747,7 +4746,7 @@ msgstr "Paul Meier"
 msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
 msgstr "Profesor de reducción de acento de primera clase </br>35+ años entrenando a ejecutivos y estrellas de Hollywood"
 
-#: templates/vn/new_index_to_discount-new.html:790
+#: templates/vn/new_index_to_discount-new.html:795
 #: templates/vn/new_index_to_discount.html:784
 #: templates/vn/new_index_to_discount_affiliate-new.html:755
 #: templates/vn/new_index_to_discount_affiliate.html:750
@@ -4759,7 +4758,7 @@ msgstr "Profesor de reducción de acento de primera clase </br>35+ años entrena
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:494
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:810
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:807
-#: templates/vn/new_index_to_discount_br-new.html:851
+#: templates/vn/new_index_to_discount_br-new.html:857
 #: templates/vn/new_index_to_discount_br.html:828
 #: templates/vn/new_index_to_discount_id-new.html:827
 #: templates/vn/new_index_to_discount_id.html:823
@@ -4768,7 +4767,7 @@ msgstr "Profesor de reducción de acento de primera clase </br>35+ años entrena
 msgid "And top experts from Silicon Valley, Europe & Asia"
 msgstr "Y expertos de Silicon Valley, Europa y Asia"
 
-#: templates/vn/new_index_to_discount-new.html:799
+#: templates/vn/new_index_to_discount-new.html:804
 #: templates/vn/new_index_to_discount.html:793
 #: templates/vn/new_index_to_discount_affiliate-new.html:764
 #: templates/vn/new_index_to_discount_affiliate.html:759
@@ -4780,7 +4779,7 @@ msgstr "Y expertos de Silicon Valley, Europa y Asia"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:503
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:819
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:816
-#: templates/vn/new_index_to_discount_br-new.html:860
+#: templates/vn/new_index_to_discount_br-new.html:866
 #: templates/vn/new_index_to_discount_br.html:837
 #: templates/vn/new_index_to_discount_id-new.html:836
 #: templates/vn/new_index_to_discount_id.html:832
@@ -4789,7 +4788,7 @@ msgstr "Y expertos de Silicon Valley, Europa y Asia"
 msgid "STUDY PLAN WITH ELSA"
 msgstr "PLAN DE ESTUDIOS CON ELSA"
 
-#: templates/vn/new_index_to_discount-new.html:812
+#: templates/vn/new_index_to_discount-new.html:817
 #: templates/vn/new_index_to_discount.html:806
 #: templates/vn/new_index_to_discount_affiliate-new.html:777
 #: templates/vn/new_index_to_discount_affiliate.html:772
@@ -4801,7 +4800,7 @@ msgstr "PLAN DE ESTUDIOS CON ELSA"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:516
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:832
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:829
-#: templates/vn/new_index_to_discount_br-new.html:873
+#: templates/vn/new_index_to_discount_br-new.html:879
 #: templates/vn/new_index_to_discount_br.html:850
 #: templates/vn/new_index_to_discount_id-new.html:849
 #: templates/vn/new_index_to_discount_id.html:845
@@ -4810,7 +4809,7 @@ msgstr "PLAN DE ESTUDIOS CON ELSA"
 msgid "Free entrance test"
 msgstr "Prueba de nivel gratuita"
 
-#: templates/vn/new_index_to_discount-new.html:813
+#: templates/vn/new_index_to_discount-new.html:818
 #: templates/vn/new_index_to_discount.html:807
 #: templates/vn/new_index_to_discount_affiliate-new.html:778
 #: templates/vn/new_index_to_discount_affiliate.html:773
@@ -4822,7 +4821,7 @@ msgstr "Prueba de nivel gratuita"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:517
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:833
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:830
-#: templates/vn/new_index_to_discount_br-new.html:874
+#: templates/vn/new_index_to_discount_br-new.html:880
 #: templates/vn/new_index_to_discount_br.html:851
 #: templates/vn/new_index_to_discount_id-new.html:850
 #: templates/vn/new_index_to_discount_id.html:846
@@ -4831,7 +4830,7 @@ msgstr "Prueba de nivel gratuita"
 msgid "Get your customized learning path"
 msgstr "Diseñe su propio itinerario de aprendizaje"
 
-#: templates/vn/new_index_to_discount-new.html:824
+#: templates/vn/new_index_to_discount-new.html:829
 #: templates/vn/new_index_to_discount.html:818
 #: templates/vn/new_index_to_discount_affiliate-new.html:789
 #: templates/vn/new_index_to_discount_affiliate.html:784
@@ -4843,7 +4842,7 @@ msgstr "Diseñe su propio itinerario de aprendizaje"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:528
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:844
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:841
-#: templates/vn/new_index_to_discount_br-new.html:885
+#: templates/vn/new_index_to_discount_br-new.html:891
 #: templates/vn/new_index_to_discount_br.html:862
 #: templates/vn/new_index_to_discount_id-new.html:861
 #: templates/vn/new_index_to_discount_id.html:857
@@ -4852,7 +4851,7 @@ msgstr "Diseñe su propio itinerario de aprendizaje"
 msgid "Choose your favorite topic"
 msgstr "Elija su tema favorito"
 
-#: templates/vn/new_index_to_discount-new.html:825
+#: templates/vn/new_index_to_discount-new.html:830
 #: templates/vn/new_index_to_discount.html:819
 #: templates/vn/new_index_to_discount_affiliate-new.html:790
 #: templates/vn/new_index_to_discount_affiliate.html:785
@@ -4864,7 +4863,7 @@ msgstr "Elija su tema favorito"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:529
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:845
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:842
-#: templates/vn/new_index_to_discount_br-new.html:886
+#: templates/vn/new_index_to_discount_br-new.html:892
 #: templates/vn/new_index_to_discount_br.html:863
 #: templates/vn/new_index_to_discount_id-new.html:862
 #: templates/vn/new_index_to_discount_id.html:858
@@ -4873,7 +4872,7 @@ msgstr "Elija su tema favorito"
 msgid "Practice speaking and improving your vocabulary"
 msgstr "Siga las sugerencias de ELSA"
 
-#: templates/vn/new_index_to_discount-new.html:836
+#: templates/vn/new_index_to_discount-new.html:841
 #: templates/vn/new_index_to_discount.html:830
 #: templates/vn/new_index_to_discount_affiliate-new.html:801
 #: templates/vn/new_index_to_discount_affiliate.html:796
@@ -4885,7 +4884,7 @@ msgstr "Siga las sugerencias de ELSA"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:540
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:856
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:853
-#: templates/vn/new_index_to_discount_br-new.html:897
+#: templates/vn/new_index_to_discount_br-new.html:903
 #: templates/vn/new_index_to_discount_br.html:874
 #: templates/vn/new_index_to_discount_id-new.html:873
 #: templates/vn/new_index_to_discount_id.html:869
@@ -4894,7 +4893,7 @@ msgstr "Siga las sugerencias de ELSA"
 msgid "Ten minutes a day"
 msgstr "Diez minutos diarios"
 
-#: templates/vn/new_index_to_discount-new.html:837
+#: templates/vn/new_index_to_discount-new.html:842
 #: templates/vn/new_index_to_discount.html:831
 #: templates/vn/new_index_to_discount_affiliate-new.html:802
 #: templates/vn/new_index_to_discount_affiliate.html:797
@@ -4906,7 +4905,7 @@ msgstr "Diez minutos diarios"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:541
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:857
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:854
-#: templates/vn/new_index_to_discount_br-new.html:898
+#: templates/vn/new_index_to_discount_br-new.html:904
 #: templates/vn/new_index_to_discount_br.html:875
 #: templates/vn/new_index_to_discount_id-new.html:874
 #: templates/vn/new_index_to_discount_id.html:870
@@ -4915,7 +4914,7 @@ msgstr "Diez minutos diarios"
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "Practique diez minutos al día, durante una franja horaria que le resulte cómoda"
 
-#: templates/vn/new_index_to_discount-new.html:848
+#: templates/vn/new_index_to_discount-new.html:853
 #: templates/vn/new_index_to_discount.html:842
 #: templates/vn/new_index_to_discount_affiliate-new.html:813
 #: templates/vn/new_index_to_discount_affiliate.html:808
@@ -4927,7 +4926,7 @@ msgstr "Practique diez minutos al día, durante una franja horaria que le result
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:552
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:868
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:865
-#: templates/vn/new_index_to_discount_br-new.html:909
+#: templates/vn/new_index_to_discount_br-new.html:915
 #: templates/vn/new_index_to_discount_br.html:886
 #: templates/vn/new_index_to_discount_id-new.html:885
 #: templates/vn/new_index_to_discount_id.html:881
@@ -4936,7 +4935,7 @@ msgstr "Practique diez minutos al día, durante una franja horaria que le result
 msgid "ELSA’s dictionary"
 msgstr "Sienta esa nueva seguridad en sí mismo/a "
 
-#: templates/vn/new_index_to_discount-new.html:849
+#: templates/vn/new_index_to_discount-new.html:854
 #: templates/vn/new_index_to_discount.html:843
 #: templates/vn/new_index_to_discount_affiliate-new.html:814
 #: templates/vn/new_index_to_discount_affiliate.html:809
@@ -4948,7 +4947,7 @@ msgstr "Sienta esa nueva seguridad en sí mismo/a "
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:553
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:869
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:866
-#: templates/vn/new_index_to_discount_br-new.html:910
+#: templates/vn/new_index_to_discount_br-new.html:916
 #: templates/vn/new_index_to_discount_br.html:887
 #: templates/vn/new_index_to_discount_id-new.html:886
 #: templates/vn/new_index_to_discount_id.html:882
@@ -4957,7 +4956,7 @@ msgstr "Sienta esa nueva seguridad en sí mismo/a "
 msgid "Check your pronunciation instantly!"
 msgstr "Aproveche oportunidades para aumentar el éxito en su carrera profesional"
 
-#: templates/vn/new_index_to_discount-new.html:866
+#: templates/vn/new_index_to_discount-new.html:871
 #: templates/vn/new_index_to_discount.html:860
 #: templates/vn/new_index_to_discount_affiliate-new.html:831
 #: templates/vn/new_index_to_discount_affiliate.html:826
@@ -4969,7 +4968,7 @@ msgstr "Aproveche oportunidades para aumentar el éxito en su carrera profesiona
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:571
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:886
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:883
-#: templates/vn/new_index_to_discount_br-new.html:927
+#: templates/vn/new_index_to_discount_br-new.html:933
 #: templates/vn/new_index_to_discount_br.html:904
 #: templates/vn/new_index_to_discount_id-new.html:903
 #: templates/vn/new_index_to_discount_id.html:899
@@ -4978,7 +4977,7 @@ msgstr "Aproveche oportunidades para aumentar el éxito en su carrera profesiona
 msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance"
 
-#: templates/vn/new_index_to_discount-new.html:883
+#: templates/vn/new_index_to_discount-new.html:888
 #: templates/vn/new_index_to_discount.html:877
 #: templates/vn/new_index_to_discount_affiliate-new.html:844
 #: templates/vn/new_index_to_discount_affiliate.html:839
@@ -4990,7 +4989,7 @@ msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:584
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1116
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1113
-#: templates/vn/new_index_to_discount_br-new.html:944
+#: templates/vn/new_index_to_discount_br-new.html:950
 #: templates/vn/new_index_to_discount_br.html:921
 #: templates/vn/new_index_to_discount_id-new.html:916
 #: templates/vn/new_index_to_discount_id.html:912
@@ -4999,7 +4998,7 @@ msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance"
 msgid "HEAR FROM OUR USERS"
 msgstr "OPINIONES DE NUESTROS USUARIOS"
 
-#: templates/vn/new_index_to_discount-new.html:885
+#: templates/vn/new_index_to_discount-new.html:890
 #: templates/vn/new_index_to_discount.html:879
 #: templates/vn/new_index_to_discount_affiliate-new.html:846
 #: templates/vn/new_index_to_discount_affiliate.html:841
@@ -5011,7 +5010,7 @@ msgstr "OPINIONES DE NUESTROS USUARIOS"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:586
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1118
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1115
-#: templates/vn/new_index_to_discount_br-new.html:946
+#: templates/vn/new_index_to_discount_br-new.html:952
 #: templates/vn/new_index_to_discount_br.html:923
 #: templates/vn/new_index_to_discount_id-new.html:918
 #: templates/vn/new_index_to_discount_id.html:914
@@ -5020,7 +5019,7 @@ msgstr "OPINIONES DE NUESTROS USUARIOS"
 msgid "ELSA is currently used daily by 7+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
 msgstr "Actualmente, ELSA cuenta con 7+ millones de estudiantes, </br> profesores, escuelas y organizaciones de 101 países de alrededor del mundo."
 
-#: templates/vn/new_index_to_discount-new.html:888
+#: templates/vn/new_index_to_discount-new.html:893
 #: templates/vn/new_index_to_discount.html:882
 #: templates/vn/new_index_to_discount_affiliate-new.html:849
 #: templates/vn/new_index_to_discount_affiliate.html:844
@@ -5030,7 +5029,7 @@ msgstr "Actualmente, ELSA cuenta con 7+ millones de estudiantes, </br> profesore
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:589
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1121
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1118
-#: templates/vn/new_index_to_discount_br-new.html:949
+#: templates/vn/new_index_to_discount_br-new.html:955
 #: templates/vn/new_index_to_discount_br.html:926
 #: templates/vn/new_index_to_discount_id-new.html:921
 #: templates/vn/new_index_to_discount_id.html:917
@@ -5039,7 +5038,7 @@ msgstr "Actualmente, ELSA cuenta con 7+ millones de estudiantes, </br> profesore
 msgid "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr "Actualmente, ELSA cuenta con 7+ millones de estudiantes, </br> profesores, escuelas y organizaciones de 101 países de alrededor del mundo."
 
-#: templates/vn/new_index_to_discount-new.html:901
+#: templates/vn/new_index_to_discount-new.html:906
 #: templates/vn/new_index_to_discount.html:895
 #: templates/vn/new_index_to_discount_affiliate-new.html:862
 #: templates/vn/new_index_to_discount_affiliate.html:857
@@ -5049,7 +5048,7 @@ msgstr "Actualmente, ELSA cuenta con 7+ millones de estudiantes, </br> profesore
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:602
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1134
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1131
-#: templates/vn/new_index_to_discount_br-new.html:962
+#: templates/vn/new_index_to_discount_br-new.html:968
 #: templates/vn/new_index_to_discount_br.html:939
 #: templates/vn/new_index_to_discount_id-new.html:934
 #: templates/vn/new_index_to_discount_id.html:930
@@ -5058,7 +5057,7 @@ msgstr "Actualmente, ELSA cuenta con 7+ millones de estudiantes, </br> profesore
 msgid "Brand Manager P&G"
 msgstr "Gerente de marca P&G"
 
-#: templates/vn/new_index_to_discount-new.html:907
+#: templates/vn/new_index_to_discount-new.html:912
 #: templates/vn/new_index_to_discount.html:901
 #: templates/vn/new_index_to_discount_affiliate-new.html:868
 #: templates/vn/new_index_to_discount_affiliate.html:863
@@ -5068,7 +5067,7 @@ msgstr "Gerente de marca P&G"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:608
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1140
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1137
-#: templates/vn/new_index_to_discount_br-new.html:968
+#: templates/vn/new_index_to_discount_br-new.html:974
 #: templates/vn/new_index_to_discount_br.html:945
 #: templates/vn/new_index_to_discount_id-new.html:940
 #: templates/vn/new_index_to_discount_id.html:936
@@ -5077,7 +5076,7 @@ msgstr "Gerente de marca P&G"
 msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
 msgstr "ELSA realmente es una aplicación estupenda. ¡Mis habilidades de expresión van mejorando día tras día al practicar con ELSA!"
 
-#: templates/vn/new_index_to_discount-new.html:916
+#: templates/vn/new_index_to_discount-new.html:921
 #: templates/vn/new_index_to_discount.html:910
 #: templates/vn/new_index_to_discount_affiliate-new.html:877
 #: templates/vn/new_index_to_discount_affiliate.html:872
@@ -5087,7 +5086,7 @@ msgstr "ELSA realmente es una aplicación estupenda. ¡Mis habilidades de expres
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:617
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1149
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1146
-#: templates/vn/new_index_to_discount_br-new.html:977
+#: templates/vn/new_index_to_discount_br-new.html:983
 #: templates/vn/new_index_to_discount_br.html:954
 #: templates/vn/new_index_to_discount_id-new.html:949
 #: templates/vn/new_index_to_discount_id.html:945
@@ -5096,7 +5095,7 @@ msgstr "ELSA realmente es una aplicación estupenda. ¡Mis habilidades de expres
 msgid "Anh Tran"
 msgstr "Anh Tran"
 
-#: templates/vn/new_index_to_discount-new.html:917
+#: templates/vn/new_index_to_discount-new.html:922
 #: templates/vn/new_index_to_discount.html:911
 #: templates/vn/new_index_to_discount_affiliate-new.html:878
 #: templates/vn/new_index_to_discount_affiliate.html:873
@@ -5106,7 +5105,7 @@ msgstr "Anh Tran"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:618
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1150
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1147
-#: templates/vn/new_index_to_discount_br-new.html:978
+#: templates/vn/new_index_to_discount_br-new.html:984
 #: templates/vn/new_index_to_discount_br.html:955
 #: templates/vn/new_index_to_discount_id-new.html:950
 #: templates/vn/new_index_to_discount_id.html:946
@@ -5115,7 +5114,7 @@ msgstr "Anh Tran"
 msgid "Founder DigiSuccess"
 msgstr "Fundador de DigiSuccess"
 
-#: templates/vn/new_index_to_discount-new.html:921
+#: templates/vn/new_index_to_discount-new.html:926
 #: templates/vn/new_index_to_discount.html:915
 #: templates/vn/new_index_to_discount_affiliate-new.html:882
 #: templates/vn/new_index_to_discount_affiliate.html:877
@@ -5125,7 +5124,7 @@ msgstr "Fundador de DigiSuccess"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:622
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1154
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1151
-#: templates/vn/new_index_to_discount_br-new.html:982
+#: templates/vn/new_index_to_discount_br-new.html:988
 #: templates/vn/new_index_to_discount_br.html:959
 #: templates/vn/new_index_to_discount_id-new.html:954
 #: templates/vn/new_index_to_discount_id.html:950
@@ -5134,7 +5133,7 @@ msgstr "Fundador de DigiSuccess"
 msgid "AMAZING TECHNOLOGY"
 msgstr "UNA TECNOLOGÍA INCREÍBLE"
 
-#: templates/vn/new_index_to_discount-new.html:923
+#: templates/vn/new_index_to_discount-new.html:928
 #: templates/vn/new_index_to_discount.html:917
 #: templates/vn/new_index_to_discount_affiliate-new.html:884
 #: templates/vn/new_index_to_discount_affiliate.html:879
@@ -5144,7 +5143,7 @@ msgstr "UNA TECNOLOGÍA INCREÍBLE"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:624
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1156
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1153
-#: templates/vn/new_index_to_discount_br-new.html:984
+#: templates/vn/new_index_to_discount_br-new.html:990
 #: templates/vn/new_index_to_discount_br.html:961
 #: templates/vn/new_index_to_discount_id-new.html:956
 #: templates/vn/new_index_to_discount_id.html:952
@@ -5153,7 +5152,7 @@ msgstr "UNA TECNOLOGÍA INCREÍBLE"
 msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
 msgstr "Siempre pensé que mi inglés era bueno, pero cuando probé ELSA me di cuenta de lo malo que era mi inglés. Me gusta ELSA porque me ayuda a mejorar mi inglés de manera significativa y entretenida."
 
-#: templates/vn/new_index_to_discount-new.html:933
+#: templates/vn/new_index_to_discount-new.html:938
 #: templates/vn/new_index_to_discount.html:927
 #: templates/vn/new_index_to_discount_affiliate-new.html:894
 #: templates/vn/new_index_to_discount_affiliate.html:889
@@ -5163,7 +5162,7 @@ msgstr "Siempre pensé que mi inglés era bueno, pero cuando probé ELSA me di c
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:634
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1166
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1163
-#: templates/vn/new_index_to_discount_br-new.html:994
+#: templates/vn/new_index_to_discount_br-new.html:1000
 #: templates/vn/new_index_to_discount_br.html:971
 #: templates/vn/new_index_to_discount_id-new.html:966
 #: templates/vn/new_index_to_discount_id.html:962
@@ -5172,7 +5171,7 @@ msgstr "Siempre pensé que mi inglés era bueno, pero cuando probé ELSA me di c
 msgid "Digital Media Specialist, Nestlé"
 msgstr "Especialista en Medios Digitales, Nestlé"
 
-#: templates/vn/new_index_to_discount-new.html:937
+#: templates/vn/new_index_to_discount-new.html:942
 #: templates/vn/new_index_to_discount.html:931
 #: templates/vn/new_index_to_discount_affiliate-new.html:898
 #: templates/vn/new_index_to_discount_affiliate.html:893
@@ -5182,7 +5181,7 @@ msgstr "Especialista en Medios Digitales, Nestlé"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:638
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1170
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1167
-#: templates/vn/new_index_to_discount_br-new.html:998
+#: templates/vn/new_index_to_discount_br-new.html:1004
 #: templates/vn/new_index_to_discount_br.html:975
 #: templates/vn/new_index_to_discount_id-new.html:970
 #: templates/vn/new_index_to_discount_id.html:966
@@ -5191,16 +5190,16 @@ msgstr "Especialista en Medios Digitales, Nestlé"
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr "UN TUTOR ENCANTADOR, MODERNO Y PERFECTO"
 
-#: templates/vn/new_index_to_discount-new.html:975
+#: templates/vn/new_index_to_discount-new.html:980
 #: templates/vn/new_index_to_discount.html:969
 #: templates/vn/new_index_to_discount_in-new.html:974
 #: templates/vn/new_index_to_discount_in.html:969
 msgid "SPECIAL OFFER!"
 msgstr "¡OFERTA ESPECIAL!"
 
-#: templates/vn/new_index_to_discount-new.html:1298
-#: templates/vn/new_index_to_discount-new.html:1323
-#: templates/vn/new_index_to_discount-new.html:1337
+#: templates/vn/new_index_to_discount-new.html:1303
+#: templates/vn/new_index_to_discount-new.html:1328
+#: templates/vn/new_index_to_discount-new.html:1342
 #: templates/vn/new_index_to_discount.html:1292
 #: templates/vn/new_index_to_discount.html:1317
 #: templates/vn/new_index_to_discount.html:1331
@@ -5225,7 +5224,7 @@ msgstr "¡OFERTA ESPECIAL!"
 msgid "With ELSA Speak, anyone can speak English"
 msgstr "Con ELSA Speak cualquiera puede hablar inglés"
 
-#: templates/vn/new_index_to_discount-new.html:1516
+#: templates/vn/new_index_to_discount-new.html:1521
 #: templates/vn/new_index_to_discount.html:1486
 #: templates/vn/new_index_to_discount_affiliate-new.html:1111
 #: templates/vn/new_index_to_discount_affiliate.html:1079
@@ -5237,7 +5236,7 @@ msgstr "Con ELSA Speak cualquiera puede hablar inglés"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:825
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1541
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1517
-#: templates/vn/new_index_to_discount_br-new.html:1058
+#: templates/vn/new_index_to_discount_br-new.html:1064
 #: templates/vn/new_index_to_discount_br.html:1014
 #: templates/vn/new_index_to_discount_id-new.html:1348
 #: templates/vn/new_index_to_discount_id.html:1322
@@ -5246,7 +5245,7 @@ msgstr "Con ELSA Speak cualquiera puede hablar inglés"
 msgid "day"
 msgstr "días"
 
-#: templates/vn/new_index_to_discount-new.html:1517
+#: templates/vn/new_index_to_discount-new.html:1522
 #: templates/vn/new_index_to_discount.html:1487
 #: templates/vn/new_index_to_discount_affiliate-new.html:1112
 #: templates/vn/new_index_to_discount_affiliate.html:1080
@@ -5258,7 +5257,7 @@ msgstr "días"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:826
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1542
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1518
-#: templates/vn/new_index_to_discount_br-new.html:1059
+#: templates/vn/new_index_to_discount_br-new.html:1065
 #: templates/vn/new_index_to_discount_br.html:1015
 #: templates/vn/new_index_to_discount_id-new.html:1349
 #: templates/vn/new_index_to_discount_id.html:1323
@@ -5267,7 +5266,7 @@ msgstr "días"
 msgid "hour"
 msgstr "horas"
 
-#: templates/vn/new_index_to_discount-new.html:1518
+#: templates/vn/new_index_to_discount-new.html:1523
 #: templates/vn/new_index_to_discount.html:1488
 #: templates/vn/new_index_to_discount_affiliate-new.html:1113
 #: templates/vn/new_index_to_discount_affiliate.html:1081
@@ -5279,7 +5278,7 @@ msgstr "horas"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:827
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1543
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1519
-#: templates/vn/new_index_to_discount_br-new.html:1060
+#: templates/vn/new_index_to_discount_br-new.html:1066
 #: templates/vn/new_index_to_discount_br.html:1016
 #: templates/vn/new_index_to_discount_id-new.html:1350
 #: templates/vn/new_index_to_discount_id.html:1324
@@ -5288,7 +5287,7 @@ msgstr "horas"
 msgid "minute"
 msgstr "minutos"
 
-#: templates/vn/new_index_to_discount-new.html:1519
+#: templates/vn/new_index_to_discount-new.html:1524
 #: templates/vn/new_index_to_discount.html:1489
 #: templates/vn/new_index_to_discount_affiliate-new.html:1114
 #: templates/vn/new_index_to_discount_affiliate.html:1082
@@ -5300,7 +5299,7 @@ msgstr "minutos"
 #: templates/vn/new_index_to_discount_affiliate_for_idp.html:828
 #: templates/vn/new_index_to_discount_affiliate_mcbooks-new.html:1544
 #: templates/vn/new_index_to_discount_affiliate_mcbooks.html:1520
-#: templates/vn/new_index_to_discount_br-new.html:1061
+#: templates/vn/new_index_to_discount_br-new.html:1067
 #: templates/vn/new_index_to_discount_br.html:1017
 #: templates/vn/new_index_to_discount_id-new.html:1351
 #: templates/vn/new_index_to_discount_id.html:1325
@@ -5619,8 +5618,8 @@ msgid "Start your %(trial_days)s-day Free Trial"
 msgstr "Comience su prueba gratuita de %(trial_days)s días"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:213
-msgid "Special Intro Offer"
-msgstr "Oferta especial de precio de introducción"
+msgid "Claim Your Special Offer"
+msgstr "Quiero mi oferta especial"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:243
 msgid "ELSA PRO pack for 2-years"

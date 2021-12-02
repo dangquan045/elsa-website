@@ -203,14 +203,14 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                {% for membership in prices.trial_period_days %}
+                {% for membership in prices.base_prices %}
                 {% if prices.trial_period_days|get_item:membership %}
                 <h5 class="modal-title {{membership}}-trial-days" style="display: none">
                     {% blocktrans with trial_days=prices.trial_period_days|get_item:membership %}Start your {{trial_days}}-day Free Trial{% endblocktrans %}
                 </h5>
                 {% else %}
                 <h5 class="modal-title {{membership}}-trial-days" style="display: none">
-                    {% trans 'Special Intro Offer' %}
+                    {% trans 'Claim Your Special Offer' %}
                 </h5>
                 {% endif %}
                 {% endfor %}
@@ -475,7 +475,7 @@
                             </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
-                                <span id="button-text">{% trans 'Confirm' %}</span>
+                                <span id="button-text">{% trans 'Subscribe' %}</span>
                             </button>
                             {% for membership in prices.discount_prices %}
                                 <p id="{{membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">

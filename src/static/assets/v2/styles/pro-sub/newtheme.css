@@ -259,7 +259,7 @@ a {
     background: linear-gradient(180deg, #FFF35C -54.1%, #EF7B32 100%);
 }
 .plan-info {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     line-height: 1.25rem;
     margin-top: 0.75rem;
 }
@@ -491,7 +491,7 @@ td {
     width: 391px;
 }
 .carousel-item .w-image {
-    width: 390px;
+    width: 350px;
 }
 .table-inner-box-top, .table-inner-box-bottom, .table-inner-box-middle {
     display: inline-block;
