@@ -40,11 +40,12 @@ tinydb = "==4.3.0"
 facebook-business = "==9.0.0"
 google-api-python-client = "==1.12.8"
 google-ads = "*"
-google-api-core = "==1.23.0"
+google-api-core = "*"
 attrs = "*"
 instamojo-wrapper = "*"
 xendit-python = "*"
 importlib-metadata = "*"
+sentry-sdk = "*"
 
 [dev-packages]
 
