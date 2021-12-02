@@ -14,6 +14,8 @@ import re
 
 from django.utils.translation import ugettext_lazy as _
 from dotenv import load_dotenv
+import sentry_sdk
+from sentry_sdk.integrations.django import DjangoIntegration
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 MAIN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -305,6 +307,26 @@ LOGGING = {
 # if not DEBUG and not LOGDNA_ENABLED:
 # 	LOGGING['handlers'].pop('logdna')
 # 	LOGGING['loggers'].pop('')
+
+sentry_sdk.init(
+    dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
+    integrations=[DjangoIntegration()],
+    # environment=ELSA_STAGE,
+    # Set traces_sample_rate to 1.0 to capture 100%
+    # of transactions for performance monitoring.
+    # We recommend adjusting this value in production,
+    traces_sample_rate=1.0,
+
+    # If you wish to associate users to errors (assuming you are using
+    # django.contrib.auth) you may enable sending PII data.
+    send_default_pii=False,
+    # debug=True,
+    # By default the SDK will try to use the SENTRY_RELEASE
+    # environment variable, or infer a git commit
+    # SHA as release, however you may want to set
+    # something more human-readable.
+    # release="myapp@1.0.0",
+)
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/

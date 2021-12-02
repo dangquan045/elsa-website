@@ -103,6 +103,7 @@ class NewPaymentVNAffiliate(NewPayment):
     prefix_default = 'INFVN'
     allow_paypal = False
     tracking_lead = False
+    not_allow_cod = True
 
 
 # @log_cookie_all_view_function
