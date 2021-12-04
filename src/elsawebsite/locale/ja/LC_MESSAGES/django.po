@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-12-01 09:50+0000\n"
+"POT-Creation-Date: 2021-12-04 14:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -167,43 +167,43 @@ msgstr "無効な携帯番号です"
 msgid "Server Error"
 msgstr "サーバーエラーです。大変、ご迷惑をおかけしております。お手数ですが、しばらく時間を置いてから、再度操作していただけますようお願いいたします。"
 
-#: elsawebsite/settings.py:323
+#: elsawebsite/settings.py:345
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:324
+#: elsawebsite/settings.py:346
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:325
+#: elsawebsite/settings.py:347
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/settings.py:326
+#: elsawebsite/settings.py:348
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/settings.py:327
+#: elsawebsite/settings.py:349
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
-#: elsawebsite/settings.py:328
+#: elsawebsite/settings.py:350
 msgid "Indian"
 msgstr ""
 
-#: elsawebsite/settings.py:329
+#: elsawebsite/settings.py:351
 msgid "Español"
 msgstr ""
 
-#: elsawebsite/settings.py:330
+#: elsawebsite/settings.py:352
 msgid "Brazilian"
 msgstr ""
 
-#: elsawebsite/settings.py:331
+#: elsawebsite/settings.py:353
 msgid "Portuguese"
 msgstr ""
 
-#: elsawebsite/settings.py:332
+#: elsawebsite/settings.py:354
 msgid "American"
 msgstr ""
 
@@ -2793,13 +2793,13 @@ msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr ""
 
 #: templates/promo_campaigns/growth/welcome_base.html:136
-msgid "Let's improve your English pronunciation instantly!"
-msgstr "ELSAが英語発音の上達をお手伝い！"
+msgid "Let's improve your <br>English pronunciation instantly!"
+msgstr "英語の発音を今すぐ改善しよう！"
 
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:12
 msgid "Claim your gift and improve your English pronunciation instantly!"
-msgstr "ELSAが英語発音の上達をお手伝い！"
+msgstr "この特典を使って、より綺麗な英語の発音を手に入れよう！"
 
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
@@ -2807,7 +2807,8 @@ msgstr "ELSAが英語発音の上達をお手伝い！"
 msgid ""
 "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
 "Redeem it before it expires in ..."
-msgstr ""
+msgstr "<b> %(coupon_price)s </b>円分のお得なクーポンがあなたのアカウントに付与されています。</br>\n"
+"有効期限が切れる前に是非ご利用ください ..."
 
 #: templates/promo_campaigns/main/stripe_checkout.html:13
 msgid "Confirm"
