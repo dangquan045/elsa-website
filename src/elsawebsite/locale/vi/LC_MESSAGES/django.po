@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-12-01 09:50+0000\n"
+"POT-Creation-Date: 2021-12-04 14:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -167,45 +167,45 @@ msgstr "Số điện thoại này đã nhận một mã voucher. Bạn không th
 msgid "Server Error"
 msgstr "Lỗi hệ thống. Xin lỗi bạn, hãy liên hệ với bộ phận tư vấn để được hỗ trợ"
 
-#: elsawebsite/settings.py:323
+#: elsawebsite/settings.py:345
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:324
+#: elsawebsite/settings.py:346
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:325
+#: elsawebsite/settings.py:347
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/settings.py:326
+#: elsawebsite/settings.py:348
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/settings.py:327
+#: elsawebsite/settings.py:349
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
-#: elsawebsite/settings.py:328
+#: elsawebsite/settings.py:350
 msgid "Indian"
 msgstr "Ấn Độ"
 
-#: elsawebsite/settings.py:329
+#: elsawebsite/settings.py:351
 msgid "Español"
 msgstr ""
 
-#: elsawebsite/settings.py:330
+#: elsawebsite/settings.py:352
 msgid "Brazilian"
 msgstr ""
 
-#: elsawebsite/settings.py:331
+#: elsawebsite/settings.py:353
 #, fuzzy
 #| msgid "Portugal"
 msgid "Portuguese"
 msgstr "Bồ Đào Nha"
 
-#: elsawebsite/settings.py:332
+#: elsawebsite/settings.py:354
 msgid "American"
 msgstr ""
 
@@ -2795,13 +2795,13 @@ msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
 
 #: templates/promo_campaigns/growth/welcome_base.html:136
-msgid "Let's improve your English pronunciation instantly!"
-msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
+msgid "Let's improve your <br>English pronunciation instantly!"
+msgstr "Giúp bạn cải thiện phát âm tiếng <br>Anh ngay tức thì với ELSA"
 
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:12
 msgid "Claim your gift and improve your English pronunciation instantly!"
-msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
+msgstr "Nhận quà tặng của bạn và cải thiện khả năng phát âm tiếng Anh ngay tức thì!"
 
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
