@@ -29,6 +29,7 @@
             width: 100%;
             color: #222326;
             min-height: 100%;
+            margin:0;
         }
 
         .navbar {
@@ -191,10 +192,14 @@
         @media (max-width: 768px) {
 
             nav img {
-                width: 120px;
-                height: 40px;
+                width: 104px;
+                height: 35px;
                 margin: 12px 0 12px 20px;
                 float: left;
+            }
+
+            .navbar {
+                min-height: 64px;
             }
 
             .header-text {
@@ -218,15 +223,24 @@
             }
 
             .center-text {
-                line-height: 32px;
-                margin-bottom: 32px;
+                line-height: 2.25rem;
                 margin-left: 16px;
                 margin-right: 16px;
-                font-size: 3.5vh;
+                font-size: 1.5rem;
             }
 
             .center-button-1 {
                 width: auto;
+            }
+
+            .center-image-1 {
+                margin-top: -70px;
+            }
+
+            .voucher-redeem {
+                font-size: 20px;
+                line-height: 25px;
+                font-weight: 500;
             }
         }
     </style>
@@ -284,7 +298,7 @@
                         <div class="col-md-6 self-center">
                             <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US"
                                target="_blank">
-                                <img src="{% static 'assets/img/covid-19/google.svg' %}" id="google" alt="google">
+                                <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google" alt="google">
                             </a>
                         </div>
                     </div>
