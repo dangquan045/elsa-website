@@ -3,28 +3,28 @@ var widget2;
 var widget3;
 var widget4;
 var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW'
-window.onloadCallback = function() {
-        widget1 = grecaptcha.render('RecaptchaField1', {
-        'sitekey' : sitekey,
+window.onloadCallback = function () {
+    widget1 = grecaptcha.render('RecaptchaField1', {
+        'sitekey': sitekey,
         'size': "invisible",
-        'callback' : onSubmitLogin
-        });
-        widget2 = grecaptcha.render('RecaptchaField2', {
-        'sitekey' : sitekey,
+        'callback': onSubmitLogin
+    });
+    widget2 = grecaptcha.render('RecaptchaField2', {
+        'sitekey': sitekey,
         'size': "invisible",
-        'callback' : onSubmitSignUp
-        });
-        widget3 = grecaptcha.render('RecaptchaField3', {
-        'sitekey' : sitekey,
+        'callback': onSubmitSignUp
+    });
+    widget3 = grecaptcha.render('RecaptchaField3', {
+        'sitekey': sitekey,
         'size': "invisible",
-        'callback' : fbSubmitloginForm
-        });
-        widget4 = grecaptcha.render('RecaptchaField4', {
-        'sitekey' : sitekey,
+        'callback': fbSubmitloginForm
+    });
+    widget4 = grecaptcha.render('RecaptchaField4', {
+        'sitekey': sitekey,
         'size': "invisible",
-        'callback' : fbSubmitSignupForm
-        });
-    };
+        'callback': fbSubmitSignupForm
+    });
+};
 window.fbAsyncInit = function () {
     FB.init({
         appId: '817185751731429',
@@ -65,7 +65,6 @@ function processResponse(response, type) {
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
     if (type === "login") {
-        console.log(widget3)
         grecaptcha.execute(widget3);
         // fbSubmitloginForm(response.authResponse.accessToken);
     } else if (type === "signup") {
@@ -104,7 +103,6 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
 }
 
 function fbSubmitSignupForm(captcha_token) {
-    console.log(captcha_token)
     submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
         password: '',
         username: '',
@@ -114,11 +112,10 @@ function fbSubmitSignupForm(captcha_token) {
         facebook_token: document.getElementById('fb_signup_token').value,
         server: '',
         token: captcha_token,
-    }), '','confirmed_signup','fb')
+    }), '', 'confirmed_signup', 'fb')
 }
 
 function fbSubmitloginForm(captcha_token) {
-    console.log(captcha_token)
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
         password: '',
         username: '',
@@ -128,7 +125,7 @@ function fbSubmitloginForm(captcha_token) {
         facebook_token: document.getElementById('fb_login_token').value,
         server: '',
         token: captcha_token,
-    }), '','confirmed_login','fb')
+    }), '', 'confirmed_login', 'fb')
 }
 
 function isUppercase(str) {
@@ -142,17 +139,24 @@ function isLowerCase(str) {
 
 var saveSessionInfo = function (sessionToken, userId, email, type) {
     window.session_token = sessionToken
-    var object = { value: sessionToken, profile: { email: email, userId: userId, type: type }, timestamp: new Date().getTime() }
+    var object = {
+        value: sessionToken,
+        profile: {email: email, userId: userId, type: type},
+        timestamp: new Date().getTime()
+    }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
 
-var removeSessionInfo = function() {
+var removeSessionInfo = function () {
     localStorage.removeItem("session_token");
 }
 
-var getActiveSession = function (object) {
+var getActiveSession = function () {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
+        if (object.profile && object.profile.type && object.profile.type === 'guest') {
+            return null;
+        }
         var dateString = object.timestamp;
         var now = new Date().getTime();
         if (now - dateString < 15 * 60000) {
@@ -198,8 +202,7 @@ var getSessionEmailOrUserId = function () {
     if (profile) {
         if (profile.email) {
             return profile.email
-        }
-        else if (profile.userId) {
+        } else if (profile.userId) {
             return profile.userId
         }
     }
@@ -252,7 +255,7 @@ jQuery.validator.addMethod("notContainEmailPart", function (value, element, para
     return checked;
 }, "The password can not contain any part of you provided email address.");
 
-var onSubmitLogin = function(token){
+var onSubmitLogin = function (token) {
     const email = document.getElementById('login_email').value;
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
         password: document.getElementById('login_password').value,
@@ -263,11 +266,11 @@ var onSubmitLogin = function(token){
         facebook_token: '',
         server: '',
         token: token,
-    }), document.getElementById('login_email').value,'confirmed_login','email');
+    }), document.getElementById('login_email').value, 'confirmed_login', 'email');
     $('#email').val(email);
 }
 
-var onSubmitSignUp = function(token){
+var onSubmitSignUp = function (token) {
     const email = document.getElementById('login_email').value;
     submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
         password: document.getElementById('signup_password').value,
@@ -278,7 +281,7 @@ var onSubmitSignUp = function(token){
         facebook_token: '',
         server: '',
         token: token,
-    }), document.getElementById('signup_email').value,'confirmed_signup','email');
+    }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
     $('#email').val(email);
 }
 
@@ -389,7 +392,6 @@ $("document").ready(function () {
 
     $('#signup-btn').click(function (event) {
         event.preventDefault();
-        console.log(widget2)
         if ($("#signup-form").valid()) {
             grecaptcha.execute(widget2);
         }
@@ -397,7 +399,6 @@ $("document").ready(function () {
 
     $('#login-btn').click(function (event) {
         event.preventDefault();
-        console.log(widget1)
         if ($("#login-form").valid()) {
             grecaptcha.execute(widget1);
         }

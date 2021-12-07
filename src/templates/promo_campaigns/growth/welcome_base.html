@@ -67,6 +67,10 @@
         .td {
             width: 655px;
         }
+
+        .hide {
+            display: None !important;
+        }
         {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
           @media (min-width: 575px) {
             #body-section {
@@ -115,7 +119,7 @@
       {% if lang == 'vi' %}
       .vn-padder {
             padding:2rem 2rem;
-          } 
+          }
       {% endif %}
   </style>
   {% block CustomStyle %}{% endblock %}
@@ -130,7 +134,7 @@
                 </a>
             </div>
             <div class="col-lg-12">
-                <h1>{{ content.banner_title|safe }}</h1>
+                <h1><span id="uname"></span>{{ content.banner_title|safe }}</h1>
             </div>
             <div class="col-lg-12">
                 <p>{% trans "Let's improve your <br>English pronunciation instantly!" %}</p>
@@ -174,7 +178,7 @@
             <td class="text-left td">{% trans "Track Your Progress and Achievements" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
             <td class="table-inner-box-bottom"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
-          </tr>  
+          </tr>
         </table>
       </div>
     </section>
@@ -302,7 +306,7 @@
                 <p class="title-item">{% trans "Lessons" %}</p>
                 <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
               </div>
-              
+
             </div>
           </div>
           <div class="carousel-item">
@@ -317,7 +321,7 @@
                 <p class="title-item">{% trans "Ad-Free" %}</p>
                 <p class="slider-text" >{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
               </div>
-              
+
             </div>
           </div>
           <div class="carousel-item">
@@ -332,7 +336,7 @@
                 <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
                 <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
               </div>
-              
+
             </div>
           </div>
           <div class="carousel-item">
@@ -341,7 +345,7 @@
                 <picture class="d-block w-image slider-mob-img lazyload">
                   <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-4.png?v=1" alt="daily"  media="(max-width: 992px)">
                   <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
-                </picture>  
+                </picture>
               </div>
               <div class="col-lg-7 col-md-12 ">
                 <p class="title-item"> {% trans "Daily Customized Learning Plans" %}</p>
@@ -355,10 +359,10 @@
                 <picture class="d-block w-image slider-mob-img lazyload">
                   <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-5.png?v=1" alt="progress"  media="(max-width: 992px)">
                   <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
-                </picture>              
+                </picture>
               </div>
               <div class="col-lg-7 col-md-12 ">
-                <p class="title-item"> {% trans "Track Your Progress" %}</p> 
+                <p class="title-item"> {% trans "Track Your Progress" %}</p>
                 <p class="slider-text"> {% trans "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow." %}</p>
               </div>
             </div>
@@ -381,7 +385,7 @@
                   <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
                   <p class="post-name">John</p>
                 </div>
-              </div>  
+              </div>
               <div class="post-slide">
                 <div class="post-content">
                   <div class="post-img">
