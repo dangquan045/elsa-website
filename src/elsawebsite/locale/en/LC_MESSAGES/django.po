@@ -1145,7 +1145,7 @@ msgstr ""
 #: templates/pages/payment/stripe/checkout.html:438
 #: templates/vn/payment/section/upgrade_payment_form.html:460
 msgid "Email (Add email address to receives invoices)"
-msgstr ""
+msgstr "Email (to receive invoices)"
 
 #: templates/pages/payment/stripe/checkout.html:442
 #: templates/vn/payment/section/upgrade_payment_form.html:464

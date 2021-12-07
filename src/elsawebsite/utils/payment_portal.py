@@ -210,10 +210,24 @@ class StripeSubTweak(Tweak2):
     _model = StripeSubOrder
     _prefix = settings.STRIPESUB_METHOD
 
+    @classmethod
+    def create_order_no(cls, order_id, session='', data=None):
+        # Need to be unique on dynamo table
+        order_no = cls.build_order_no(order_id)
+        cls._model.update_or_create(order_no=order_no, session=session, data=data)
+        return order_no
+
 
 class StripeOnetimeTweak(Tweak2):
     _model = StripeOnetimeOrder
     _prefix = settings.STRIPE_METHOD
+
+    @classmethod
+    def create_order_no(cls, order_id, session='', data=None):
+        # Need to be unique on dynamo table
+        order_no = cls.build_order_no(order_id)
+        cls._model.update_or_create(order_no=order_no, session=session, data=data)
+        return order_no
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
@@ -508,13 +522,14 @@ def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, e
 
 
 def generate_stripe_sub_order(amount_order, order_description, membership, name, phone, email, crm_id,
-                              discount_code, price_reducing_code='', data_type='LEAD', lead_source=''):
+                              discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
+                              extra_info=None):
     order_id = crm_id  # generate
     request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
                                              price_reducing_code, data_type,
                                              name, lead_source)
 
-    order_no = StripeSubTweak.create_order_no(order_id, session=request_id, )
+    StripeSubTweak.create_order_no(order_id, session=request_id, data=extra_info)
 
     return order_id
 

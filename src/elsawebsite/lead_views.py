@@ -6,6 +6,7 @@ import datetime
 import json
 import logging
 import random
+import time
 from urllib import parse
 
 import requests
@@ -50,6 +51,8 @@ class TestLog:
 
 
 logger = logging.getLogger(__name__)
+
+
 # log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
 #                                                                         pre_message='Visiting cookie log on pre-payment view',
 #                                                                         pos_message='Useful for tracking user')
@@ -343,8 +346,9 @@ class DiscountAPI(BaseLeadView):
             'method': data_dict.get('method', '') or self.payment_method,
             'order_no': data_dict.get('order_no', ''),
             'session_token': data_dict.get('session_token', ''),
+            'pay_with_account': data_dict.get('pay_with_account', ''),
             'web_tracking_lead_source': data_dict.get('web_tracking_lead_source',
-                                                         data_dict.get('lead_source', '')),
+                                                      data_dict.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
             'cookie': request.COOKIES,
             'user_ip': real_ip(request),
@@ -448,7 +452,7 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
     default_currency = 'usd'
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
-        print(f'[data] {data}')
+        print(f'[DiscountAPIStripeOnetime] {data}')
         if is_valid:
             amt = new_price
         else:
@@ -467,9 +471,22 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
 
+        user_token = ''
+        pay_with_account = data['pay_with_account']
+        extra_info = {
+            'token': data['session_token'],
+            'pay_with_account': pay_with_account
+        }
+
+        if pay_with_account == 'true':
+            msg = f"{data['session_token']} {int(time.time())}"
+            base64_bytes = base64.b64encode(msg.encode('ascii'))
+            user_token = base64_bytes.decode('ascii')
+
         json_data = {
             'discount_code': data['discount_code'],
-            'crm_id': crm_id
+            'crm_id': crm_id,
+            'user_token': user_token
         }
 
         if data['order_no']:
@@ -478,27 +495,20 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
                 json_data['order_no'] = data['order_no']
                 return json_data
 
-        session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'], data['phone'], data['email'], data['discount_code'],
-                                                                 data['voucher'], data['type'], data['name'], str(amt),
-                                                                 data["currency"], data['lead_source'], crm_id, data['device'])
-        json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(crm_id, session)
+        session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'],
+                                                                 data['phone'],
+                                                                 data['email'],
+                                                                 data['discount_code'],
+                                                                 data['voucher'],
+                                                                 data['type'],
+                                                                 data['name'],
+                                                                 str(amt),
+                                                                 data["currency"],
+                                                                 data['lead_source'],
+                                                                 crm_id,
+                                                                 data['device'])
+        json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(crm_id, session=session, data=extra_info)
 
-        # Subscription.new(crm_id=crm_id,
-        #                  email=data['email'],
-        #                  membership=data['membership'],
-        #                  name=data['name'],
-        #                  phone=data['phone'],
-        #                  session_token=data['session_token'],
-        #                  user_ip=data['user_ip'],
-        #                  discount_code=data['discount_code'],
-        #                  voucher=data['voucher'],
-        #                  type=data['type'],
-        #                  currency=data['currency'],
-        #                  lead_source=data['lead_source'],
-        #                  order_id=json_data['order_no'],
-        #                  amount=str(amt),
-        #                  method=settings.STRIPE_METHOD
-        #                  )
         return json_data
 
 
@@ -745,7 +755,7 @@ class PayooFormDiscount(DiscountMultiAPI):
     http_method_names = ['get']
     get_api = 'gen payoo params form'
     payment_method = 'payoo'
-    gen_payment_params = True   # this api always gen url even if voucher ('Non-existed code') does not exist
+    gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
 
     def get(self, request):
         data = self.get_data(request.GET, request)
@@ -767,14 +777,39 @@ class StripeSubOrder(BaseLeadView):
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
+        session_token = request.GET.get('session_token', '')
+        pay_with_account = request.GET.get('pay_with_account', '')
+
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-        return HttpResponse(json.dumps(self.generate_order_stripe_sub(amount_order,
-                                                                      order_description, membership, name, phone,
-                                                                      email, record_id, discount_code, data_type=_type,
-                                                                      lead_source=lead_source)
-                                       ), content_type='application/json')
+
+        user_token = ''
+        extra_info = {
+            'token': session_token,
+            'pay_with_account': pay_with_account,
+        }
+
+        if pay_with_account == 'true':
+            msg = f"{session_token} {int(time.time())}"
+            base64_bytes = base64.b64encode(msg.encode('ascii'))
+            user_token = base64_bytes.decode('ascii')
+
+        obj = {
+            'order_id': self.generate_order_stripe_sub(amount_order,
+                                                       order_description,
+                                                       membership,
+                                                       name,
+                                                       phone,
+                                                       email,
+                                                       record_id,
+                                                       discount_code,
+                                                       data_type=_type,
+                                                       lead_source=lead_source,
+                                                       extra_info=extra_info),
+            'user_token': user_token,
+        }
+        return HttpResponse(json.dumps(obj), content_type='application/json')
 
 
 class PayooQRCode(DiscountMultiAPI):

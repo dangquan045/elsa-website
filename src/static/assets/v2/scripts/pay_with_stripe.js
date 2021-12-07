@@ -11,9 +11,9 @@ var emailOnPay = '';
 function getReturnUrl(paymentId, order_id) {
     var _package = $('#stripe-form input[name="item_name"]').val();
     if (_package === 'lifetime_membership') {
-        return `${location.origin}/payment/thank-you/stripe`
+        return `${location.origin}/payment/thank-you/stripe`;
     } else {
-        return `${location.origin}/payment/thank-you/sub_stripe`
+        return `${location.origin}/payment/thank-you/sub_stripe`;
     }
 }
 
@@ -144,7 +144,7 @@ var payWithCard = function (json) {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (data, textStatus, jQxhr) {
-            trackPayment();
+            // trackPayment();
             if (data.status === 'pending') {
                 top.location.href = data.verify;
             } else if (data.id) {
@@ -176,7 +176,7 @@ var payWithCardSubscription = function (token, json) {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (data, textStatus, jQxhr) {
-            trackPayment();
+            // trackPayment();
             if (data.verify) {
                 window.location.href = data.verify
             } else if (data.id) {
@@ -301,7 +301,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
 };
 
 var callback_create_stripe_order = function (data) {
-    sub_stripe_payment.orderId = data
+    sub_stripe_payment.orderId = data.order_id;
 };
 
 // call on login/signup success
@@ -373,7 +373,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
     loadingL();
     try {
         await getPayments();
-        await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
         getProducts(_package);
     } catch (error) {
         console.log(error);
@@ -403,9 +403,9 @@ var checkStripe = function () {
     }
     loadingL();
     if (_package === 'lifetime_membership') {
-        onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
     } else {
-        subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
     }
 };
 
@@ -453,9 +453,8 @@ $("document").ready(function () {
     initStripe();
 });
 
-function trackPayment() {
+// function trackPayment() {
     // Move to thankyou page
-
     // var _package = $('#stripe-form input[name="item_name"]').val();
     // var _price =  prices.usd[_package];
     // window.dataLayer = window.dataLayer || [];
@@ -464,4 +463,4 @@ function trackPayment() {
     //     'price': _price,
     //     'product': _package
     // });
-}
+// }

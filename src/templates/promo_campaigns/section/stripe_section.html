@@ -27,12 +27,20 @@
     var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
     var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+
+    var PAY_WITH_ACCOUNT;
+    var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
+    var USER_EMAIL = "{{ email|default:"" }}";
 </script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
-<script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.27"></script>
+{% if stripe_version and stripe_version == 'v2' %}
+<script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2.js" %}?v=0.0.2"></script>
+{% else %}
+<script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.28"></script>
+{% endif %}
 <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.1.9"></script>
-<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.23"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.27"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"></script>
 <script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184853"></script>
 

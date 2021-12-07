@@ -160,8 +160,7 @@ var setLoadingStatus = function (loading) {
 var getEmailPaymentForm = function () {
     try {
         var email_payment_form_val = $("#js-elsa-upgrade #email").val();
-        var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
-        return email_payment_form;
+        return email_payment_form_val ? email_payment_form_val : null;
     } catch (error) {
         return ''
     }
@@ -180,12 +179,80 @@ var getSessionEmailOrEmailPaymentForm = function () {
 var getSessionEmailOrEmailPaymentFormOrUserId = function () {
     var email = getSessionEmailOrUserId()
     if (!email) {
-        var email = getEmailPaymentForm()
+        email = getEmailPaymentForm()
     }
     return email
 }
 
+// HANDLE ACCOUNT PAY
+
+var getRawParams = function (name) {
+    var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+    return match && decodeURIComponent(match[1]);
+}
+
+var showConfirmAccountModal = function () {
+    var e = $(this).data("type");
+    if (!e) {
+        e = $(this).attr('data-type');
+    }
+    paypal(e);
+    checkStripe();
+    var t = $("#js-elsa-plan");
+    t.find(".item.active").removeClass("active");
+    $(".item").filter('[data-type="' + e + '"]').addClass("active");
+
+    $('#email').val(USER_EMAIL);
+
+    $("#js-elsa-upgrade").modal("show");
+};
+
+var handleConfirmAccountPopup = function () {
+    if (PAY_WITH_ACCOUNT) {
+        saveSessionInfo(USER_EXTERNAL_ID, USER_EXTERNAL_ID, USER_EMAIL, 'guest');
+        // user confirmed
+        showConfirmAccountModal();
+    } else {
+        // user denied
+        showLoginModal();
+    }
+}
+
+var showConfirmAccountPopup = function () {
+    if (typeof PAY_WITH_ACCOUNT === 'undefined') {
+        $("#js-elsa-account-confirm").modal("show");
+    } else {
+        handleConfirmAccountPopup();
+    }
+}
+
+var accountConfirm = function (value) {
+    PAY_WITH_ACCOUNT = value;
+    $("#js-elsa-account-confirm").modal("hide");
+    handleConfirmAccountPopup();
+}
+
+var initAccount = function () {
+    const name = getRawParams('username');
+    const id = getRawParams('id');
+    const email = getRawParams('email');
+    if (name && name.length> 0)  {
+        $('#uname').html(name + ',<br/>');
+    }
+    if (id && id.length> 0)  {
+        USER_EXTERNAL_ID = id;
+    }
+    if (email && email.length> 0)  {
+        USER_EMAIL = email;
+        $('#uemail').text(email);
+    }
+}
 
 $("document").ready(function () {
-    $(".select-plan").on("click", showLoginModal);
+    initAccount();
+    if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
+        $(".select-plan").on("click", showConfirmAccountPopup);
+    } else {
+        $(".select-plan").on("click", showLoginModal);
+    }
 });

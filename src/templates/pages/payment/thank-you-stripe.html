@@ -328,33 +328,58 @@
         var getSessionToken = function () {
             var object = JSON.parse(localStorage.getItem("session_token"));
             if (object) {
-                var dateString = object.timestamp;
-                var now = new Date().getTime();
-                return object.value;
+                return {
+                    name: 'x-session-token',
+                    value: object.value,
+                };
             } else {
                 return null;
             }
         };
 
+        var getUserToken = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object) {
+                var msg = object.value + ' ' + Date.now();
+                return {
+                    name: 'x-user-token',
+                    value: window.btoa(unescape(encodeURIComponent(msg))),
+                };
+            } else {
+                return null;
+            }
+        };
+
+        var getType = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            var type = 'account';
+            if (object && object.profile && object.profile.type && object.profile.type === 'guest') {
+                type = 'guest';
+            }
+            return type;
+        };
+
         var getSubPaymentDetail = function () {
             var subId = getParameterByName('id');
-            var token = getSessionToken();
-            if (subId != '') {
+            var type = getType();
+            var token = (type === 'account') ? getSessionToken() : getUserToken();
+
+            if (subId !== '') {
                 loadingL();
                 $.ajax({
-                    url: `${base_payment_url}/account/subscription/` + subId,
+                    url: `${base_payment_url}/${type}/subscription/` + subId,
                     dataType: 'json',
                     type: 'get',
                     contentType: 'application/json',
                     beforeSend: function (xhr) {
-                        xhr.setRequestHeader('x-session-token', token);
+                        xhr.setRequestHeader(token.name, token.value);
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
-                        if (data.status == 'active') {
+                        if (data.status === 'active') {
                             $('.success').show();
                             $('.voucher-redeem').show();
-                            var amt = data.first_cycle_amount? data.first_cycle_amount: (data.amount?data.amount: data.price);
+                            var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe')
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                         }
@@ -383,15 +408,17 @@
         var getPaymentDetail = function () {
             loadingL();
             var paymentId = getRawParams('id');
-            var token = getSessionToken();
-            if (paymentId != '') {
+            var type = getType();
+            var token = (type === 'account') ? getSessionToken() : getUserToken();
+
+            if (paymentId !== '') {
                 $.ajax({
-                    url: `${base_payment_url}/account/payment/` + paymentId,
+                    url: `${base_payment_url}/${type}/payment/` + paymentId,
                     dataType: 'json',
                     type: 'get',
                     contentType: 'application/json',
                     beforeSend: function (xhr) {
-                        xhr.setRequestHeader('x-session-token', token);
+                        xhr.setRequestHeader(token.name, token.value);
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
