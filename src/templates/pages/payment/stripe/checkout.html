@@ -13,333 +13,10 @@
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}?v=1">
-        
+        <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}">
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <style>
-        @font-face {
-            font-family: 'SF Pro Display' !important;
-            font-weight: normal;
-            font-style: normal;
-            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf');
-        }
-        @font-face {
-            font-family: 'SF Pro Display' !important;
-            font-weight: 500;
-            font-style: normal;
-            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf');
-        }
-        @font-face {
-            font-family: 'SF Pro Display' !important;
-            font-weight: 600;
-            font-style: normal;
-            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
-        }
-        body, html {
-            background: #ffffff;
-            font-family: 'SF Pro Display' !important;
-            font-style: normal;
-            font-weight: normal;
-            min-height: 100%;
-            margin: 0;
-            width: 100%;
-            color: #121131;
-        }
-        .navbar {
-            position: relative;
-            min-height: 64px;
-            border: 1px solid transparent;
-            border-bottom: 1px solid #C4C4C4;
-            margin-bottom: 32px;
-            background-color: white;
-            text-align: center;
-            display: block;
-        }
-        .elsa-modal .modal-content {
-            width: 688px;
-            margin: auto;
-            border: 1px solid #D1D1D6;
-            box-sizing: border-box;
-            border-radius: 8px;
-        }
-        .elsa-modal .modal-title {
-            font-size: 24px;
-            margin-left: 9px;
-        }
-        .elsa-modal .modal-body {
-            padding: 25px;
-        }
-        nav img {
-            height: 41px;
-            margin: 2px 0 16px 60px;
-            float: left;
-        }
-
-        .header-text {
-            font-size: 14px;
-            line-height: 22px;
-            float: right;
-            margin: 0px 60px 30px 0px;
-        }
-        .header-text .email {
-            margin: auto;
-        }
-        .header-text .log-out {
-            color: #EB5757;
-            text-align: right;
-            cursor: pointer;
-        }
-
-        #card-error {
-            text-align: left;
-            line-height: 17px;
-            width: 100%;
-            margin-top: -0.55rem;
-            font-size: 80%;
-            color: #dc3545;
-        }
-
-        .card-box {
-            margin-bottom: 5px;
-            flex-grow: 1;
-            padding-right: 3px;
-        }
-
-        .paypal-box {
-            padding-left: 3px;
-        }
-
-        .stripe-form-group {
-            margin-bottom: 1rem;
-        }
-
-        .card-element {
-            border-radius: 4px 4px 0 0;
-            padding: 10px 10px 10px 10px;
-            display: flex;
-            border: 1px solid #d1d8e0;
-            height: 44px;
-            width: 100%;
-            background: white;
-            align-items: center;
-        }
-
-        .card-element > div {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transform: translateY(3px);
-        }
-
-        .card-element-error {
-            border: 1px solid #dc3545 !important;
-            color: red !important;
-        }
-
-        .card-month {
-            width: 45%;
-            border: none;
-        }
-
-        .card-year {
-            width: 45%;
-            border: none;
-        }
-
-        .card-number {
-            border: none;
-            margin: auto auto auto -15px;
-            float: left;
-        }
-
-        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
-            box-shadow: none;
-        }
-
-        .card-cvc {
-            width: 80%;
-            border: none;
-            margin: auto;
-            background-color: #ffffff00;
-        }
-
-        #card-expired, #card-cvc {
-            display: flex;
-            align-items: center;
-        }
-
-        #payment-request-button {
-            margin-bottom: 32px;
-        }
-        #package-form .form-select {
-            height: 56px; 
-            border-radius: .25rem; 
-            color: #478DFF; 
-            font-weight: 500; 
-            font-size: 20px;
-            line-height: 30px;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-        }
-        #package-form .label-change {
-            margin-left: -117px;
-            margin-right: 115px;
-            z-index: 100;
-            background: none;
-            border: none;
-            font-size: 18px;
-            padding: 0px;
-            width: 2px;
-        }
         
-        /* Buttons and links */
-        #stripe-form button {
-            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
-            color: #ffffff;
-            font-family: 'SF Pro Display' !important;
-            border-radius: 28px;
-            border: 0;
-            padding: 12px 16px;
-            font-size: 18px;
-            height: 56px;
-            font-weight: 600;
-            cursor: pointer;
-            display: block;
-            transition: all 0.2s ease;
-            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
-            width: 100%;
-            margin-top: 24px;
-        }
-
-        #stripe-form button:hover {
-            filter: contrast(115%);
-        }
-
-        #stripe-form #submit-stripe:focus {
-            outline: none !important;
-        }
-
-        #stripe-form button:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
-        #js-elsa-upgrade .modal-dialog-centered {
-            width: 100%;
-        }
-        #js-elsa-upgrade .active {
-            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%) border-box;
-            border: 2px solid transparent;
-        }
-        #package-form:after {
-            content: '\f078';
-            font: normal normal normal 15px/1 FontAwesome;
-            color: #478DFF;
-            -webkit-transform: rotate(0deg);
-            -moz-transform: rotate(0deg);
-            -ms-transform: rotate(0deg);
-            transform: rotate(0deg);
-            right: 30px;
-            top: 20px;
-            padding: 0 0 2px;
-            position: absolute;
-            z-index: 103;
-            cursor: pointer;
-            pointer-events: none;
-        }
-        #tooltip-question {
-            float: right;
-            opacity: 1 !important;
-        }
-        .elsa-upgrade-error {
-            text-align: center;
-            color: white;
-            font-weight: 800;
-            font-size: 24px;
-        }
-
-        #js-elsa-upgrade .alert-danger {
-            color: #721c24;
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-        }
-        .alert-success {
-            position: absolute;
-            padding: 9px 20px;
-            color: #fff;
-            width: 380px;
-            margin: auto;
-            height: 40px;
-            margin-left: auto;
-            margin-right: auto;
-            left: 0px;
-            right: 0px;
-            top: 65px;
-            background: #27AE60;
-            border-radius: 8px;
-            z-index: 99;
-        }
-        .alert-success img {
-            vertical-align: bottom;
-        }
-        #js-elsa-upgrade .alert {
-            position: relative;
-            padding: .75rem 1.25rem;
-            margin-bottom: 1rem;
-            border: 1px solid transparent;
-            border-radius: .25rem;
-        }
-        #js-elsa-upgrade label {
-            font-size: 14px;
-            color: #121131;
-            opacity: 0.6;
-        }
-
-        .form-control:disabled, .form-control[readonly] {
-            background-color: #e9ecef00;
-            opacity: 1;
-        }
-
-        @media (max-width: 575px) {
-            .card-box {
-                margin-bottom: 5px;
-                flex-grow: 1;
-                padding-right: 15px;
-            }
-
-            .paypal-box {
-                padding-left: 15px;
-            }
-
-            .card-element {
-                padding: 8px 0px 8px 0px;
-                height: 40px;
-            }
-
-            .p-00 {
-                padding: 0px;
-            }
-
-            .card-year {
-                margin-left: -2px;
-            }
-
-            .card-month {
-                margin: 0px -8px 0px 4px;
-                height: 38px;
-            }
-
-            .elsa-modal .modal-body {
-                padding: 15px
-            }
-
-            .card-number {
-                margin-left: -36px;
-                width: 165%;
-                height: 38px;
-            }
-        }
     </style>
 {% endblock %}
 {% block content %}
@@ -370,15 +47,16 @@
                         <div class="elsa-upgrade-container">
                             <div class="elsa-payment-method row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    <label for="card-element"
-                                        id="sub-title-label"></label>
+                                    <label for="card-element" id="sub-title-label"></label>
                                 </div>
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
-                                        <select class="form-control form-select active" style="">
-                                            
+                                        <select class="form-control form-select active" style="" hidden>                
                                         </select>
-                                        <label class="input-group-text label-change" for="inputGroupSelect02">Change</label>
+                                        <div class="input-group-text label-change form-select active">  
+                                        </div>
+                                        <div class="dropdown-packages d-none">
+                                        </div>
                                     </form>
                                 </div>
                             </div>
@@ -386,7 +64,7 @@
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element"
                                         id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
-                                    <label for="card-element" id="tooltip-question">
+                                    <label for="card-element" id="tooltip-question" class="desktop">
                                         <div class="tooltip">
                                             <img width="16px" height="16px" title="" src="{% static "assets/v2/images/help.svg" %}" alt="">
                                             <span class="tooltiptext">
@@ -410,6 +88,19 @@
                                             <span class="toggle-icon"></span>
                                         </a>
                                     </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <label for="card-element" id="tooltip-question" class="mobile">
+                                        <div class="tooltip">
+                                            <img width="16px" height="16px" title="" src="{% static "assets/v2/images/help.svg" %}" alt="">
+                                            <span class="tooltiptext">
+                                                We ask for your payment information now so you can enjoy ELSA uninterruptedly after your 7-day trial ends.
+                                                <br />
+                                                If you cancel anytime before the end of the 7-day trial, you won’t be charged.
+                                            </span>
+                                          </div>
+                                          {% trans 'Why do we ask for your payment now?' %}
+                                    </label>
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
                                     <div class="card elsa-card">
@@ -531,10 +222,10 @@
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var labelPackage = {
-            'one_month_credit': 'ELSA Pro 1 Month ({{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }})',
-            'three_months_credit': 'ELSA Pro 3 Months ({{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }})',
-            'six_months_credit': 'ELSA Pro 6 Months ({{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }})',
-            'one_year_credit': 'ELSA Pro 1 Year ({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})'
+            'one_month_credit': '<p class="package-info one_month_credit" data-package="one_month_credit"><span class="duration">ELSA Pro - 1 Month</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} monthly</span></p>',
+            'three_months_credit': '<p class="package-info three_months_credit" data-package="three_months_credit"><span class="duration">ELSA Pro - 3 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.three_months_credit|divisionByMonth:3 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} quaterly</span></p>',
+            'six_months_credit': '<p class="package-info six_months_credit" data-package="six_months_credit"><span class="duration">ELSA Pro - 6 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.six_months_credit|divisionByMonth:6 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} biannually</span></p>',
+            'one_year_credit': '<p class="package-info one_year_credit" data-package="one_year_credit"><span class="duration">ELSA Pro - 1 Year</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_year_credit|divisionByMonth:12 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} annually</span></p>'
         }
 
         var initCheckout = function(){
@@ -578,10 +269,21 @@
             window.history.pushState({}, '', url);
             initCheckout()
         });
-        
+        $('body').on('click', '.dropdown-packages .package-info', function(){
+            package_selected =$(this).data('package');
+            $("#package-form select").val(package_selected).change();
+            $('.label-change').html('');
+            $('.label-change').append(labelPackage[package_selected]);
+            $('.label-change').append('<hr class="price-hr" width="1"/>');
+            $('.label-change').find('.price').removeClass('mr-64');
+            $('.dropdown-packages').find('.package-active').removeClass('package-active');
+            $('.dropdown-packages').find('.'+package_selected).addClass('package-active');
+            $('.dropdown-packages').toggleClass('d-none');
+        });
         $("#package-form .label-change").click(function(e) {
             e.preventDefault();
             $('#package-form select').trigger('click');
+            $('.dropdown-packages').toggleClass('d-none');
         });
         function sortObjectEntries(obj){
             return  Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(el=>el[0])
@@ -592,8 +294,8 @@
                 var text = labelPackage[value]
                 $('#package-form select')
                     .append($("<option></option>")
-                                .attr("value", value)
-                                .text(text) );
+                                .attr("value", value));
+                $('.dropdown-packages').append(text);
             })
         }
         $("document").ready(function () {
@@ -601,6 +303,10 @@
             renderPackageSelector();
             $('#stripe-form input[name="item_name"]').val(membership);
             $("#package-form select").val(membership).change();
+            $('.label-change').append(labelPackage[membership]);
+            $('.label-change').append('<hr class="price-hr" width="1"/>');
+            $('.label-change').find('.price').removeClass('mr-64');
+            $('.dropdown-packages').find('.'+membership).addClass('package-active');
             var typeUser = getTypeUser();
             if (typeUser == 'signup' || typeUser == 'fb-signup') {
                 $('.alert-success').show();
