@@ -22,18 +22,19 @@
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184997"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184998" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184998"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/slick.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick.css" %}?t=1539184997"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/slick-theme.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick-theme.css" %}?t=1539184997"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
-    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <!-- <script defer src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script> -->
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
@@ -109,6 +110,30 @@
             padding:2rem 2rem;
           }
       {% endif %}
+      .slider {
+        width: 50%;
+        margin: 100px auto;
+    }
+
+    .slick-slide {
+      margin: 0px 20px;
+    }
+
+    .slick-slide img {
+      float: left;
+    }
+
+    .slick-prev:before,
+    .slick-next:before {
+      color: black;
+    }
+
+
+    .slick-slide {
+      transition: all ease-in-out .3s;
+      opacity: 1;
+    }
+  
   </style>
   {% block CustomStyle %}{% endblock %}
 </head>
@@ -184,122 +209,83 @@
     <section id="body-section-2" class="text-center">
       <h1>{% trans "ELSA Pro Benefits" %}</h1>
       <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
-      <div class="row text-left desktop-flex slider-box">
-        <div class="col-lg-6 col-md-6">
-          <div class="row margin-left-side">
-            <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
-              <div class="icon">
+          <div class="slider slider-nav text-left">
+            <div class="row item-slide-width item-0 back-ground-active">
+              <div class="col-md-2">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive none" />
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/instant_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active"/>
               </div>
-              <div class="col-md-10">
+              <div class="col-md-10 d-inline-block">
                 <p class="title-item title-active">{% trans "Lessons" %}</p>
                 <p class="slider-text">{% trans "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!" %}</p>
               </div>
             </div>
-            <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
-              <div class="icon">
+            <div class="row item-slide-width">
+              <div class="col-md-2">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive" />
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none"/>
               </div>
-              <div class="col-md-10">
+              <div class="col-md-10 d-inline-block">
                 <p class="title-item" >{% trans "Ad-Free" %}</p>
                 <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
               </div>
             </div>
-            <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
-              <div class="icon">
+            <div class="row item-slide-width">
+              <div class="col-md-2">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive"/>
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/explore_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none"/>
               </div>
-              <div class="col-md-10">
+              <div class="col-md-10 d-inline-block">
                 <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
                 <p class="slider-text">{% trans "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement." %}</p>
               </div>
             </div>
-            <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
-              <div class="icon">
+            <div class="row item-slide-width">
+              <div class="col-md-2">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive"/>
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/pronu_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none" />
               </div>
-              <div class="col-md-10">
+              <div class="col-md-10 d-inline-block">
                 <p class="title-item">{% trans "Daily Customized Learning Plans" %}</p>
                 <p class="slider-text">{% trans "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly." %}</p>
               </div>
             </div>
-            <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
-              <div class="icon">
+            <div class="row item-slide-width">
+              <div class="col-md-2">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive" />
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/dic_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none" />
               </div>
-              <div class="col-md-10">
+              <div class="col-md-10 d-inline-block">
                 <p class="title-item">{% trans "Track Your Progress" %}</p>
                 <p class="slider-text">{% trans "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow." %}</p>
               </div>
             </div>
           </div>
-        </div>
-        <div class="col-lg-6 col-md-6 slider-block">
-          <div id="slider" class="carousel slide carousel-fade" data-ride="carousel">
-            <ol class="carousel-indicators none">
-              <li data-target="#slider" data-slide-to="0" class="active"></li>
-              <li data-target="#slider" data-slide-to="1"></li>
-              <li data-target="#slider" data-slide-to="2"></li>
-              <li data-target="#slider" data-slide-to="3"></li>
-              <li data-target="#slider" data-slide-to="4"></li>
-              <li data-target="#slider" data-slide-to="5"></li>
-            </ol>
-            <div class="carousel-inner m-auto">
+        <div class="slider-block">
+            <div class=" m-auto slider-for">
               <div class="carousel-item active">
-                <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-1.png?v=1" media="(min-width: 993px)">
-                  <img class="d-block w-image lazyload" style="aspect-ratio: auto 346 / 692;"  alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-1.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-1.png?v=1" media="(min-width: 993px)" class="d-block w-image" style="aspect-ratio: auto 346 / 692;"  alt="">
               </div>
               <div class="carousel-item">
-                <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-2.png?v=1"  media="(min-width: 993px)">
-                  <img class="d-block w-image lazyload" style="aspect-ratio: auto 346 / 692;"  alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-2.png?v=1"  data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-2.png?v=1" media="(min-width: 993px)" class="d-block w-image" style="aspect-ratio: auto 346 / 692;"  alt="">
               </div>
               <div class="carousel-item">
-                <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-3.png?v=1" media="(min-width: 993px)">
-                  <img class="d-block w-image lazyload" style="aspect-ratio: auto 346 / 692;"  alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-3.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-3.png?v=1" media="(min-width: 993px)" class="d-block w-image" style="aspect-ratio: auto 346 / 692;"  alt="">
               </div>
               <div class="carousel-item">
-                <picture class="d-block w-image lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-4.png?v=1"  media="(min-width: 993px)">
-                  <img class="d-block w-image lazyload" style="aspect-ratio: auto 346 / 692;" alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-4.png?v=1"  data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-4.png?v=1" media="(min-width: 993px)" class="d-block w-image" style="aspect-ratio: auto 346 / 692;" alt="">
               </div>
               <div class="carousel-item">
-                <picture class="d-block w-image lazy lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-5.png?v=1" media="(min-width: 993px)">
-                  <img class="d-block w-image lazyload" style="aspect-ratio: auto 346 / 692;"  alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-5.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-desk-5.png?v=1" media="(min-width: 993px)" class="d-block w-image" style="aspect-ratio: auto 346 / 692;"  alt="">
               </div>
             </div>
-          </div>
         </div>
       </div>
-      <div id="carouselBulletImage" class="carousel slide m-auto mobile-2 carousel-fade" data-ride="carousel">
-        <ol class="carousel-indicators">
-          <li data-target="#carouselBulletImage" data-slide-to="0" class="active"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="1"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="2"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="3"></li>
-          <li data-target="#carouselBulletImage" data-slide-to="4"></li>
-        </ol>
+      <div id="carouselBulletImage" class="m-auto mobile-2">
         <div class="carousel-inner m-auto">
           <div class="carousel-item active">
-            <div class="row">
-              <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-1.png?v=1" alt="lesson"  media="(max-width: 992px)">
-                  <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;"  alt="">
-                </picture>
+            <div class="row justify-content-center">
+                  <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-1.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-1.png?v=1"  class="d-block w-image slider-mob-img" style="aspect-ratio: auto 340 / 680;"  alt="lesson"  media="(max-width: 992px)">
               </div>
               <div class="col-lg-7 col-md-12 ">
                 <p class="title-item">{% trans "Lessons" %}</p>
@@ -307,14 +293,10 @@
               </div>
 
             </div>
-          </div>
           <div class="carousel-item">
             <div class="row">
               <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-2.png?v=1" alt="ad-free"  media="(max-width: 992px)">
-                  <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
-                </picture>
+                  <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-2.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-2.png?v=1" alt="ad-free"  media="(max-width: 992px)" class="d-block w-image slider-mob-img" style="aspect-ratio: auto 340 / 680;">
               </div>
               <div class="col-lg-7 col-md-12 ">
                 <p class="title-item">{% trans "Ad-Free" %}</p>
@@ -326,10 +308,7 @@
           <div class="carousel-item">
             <div class="row">
               <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-3.png?v=1" alt="analysis"  media="(max-width: 992px)">
-                  <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-3.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-3.png?v=1" alt="analysis"  media="(max-width: 992px)" class="d-block w-image slider-mob-img" style="aspect-ratio: auto 340 / 680;">
               </div>
               <div class="col-lg-7 col-md-12 ">
                 <p class="title-item">{% trans "Detailed Analysis of Your Speaking Score" %}</p>
@@ -341,10 +320,7 @@
           <div class="carousel-item">
             <div class="row">
               <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-4.png?v=1" alt="daily"  media="(max-width: 992px)">
-                  <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
-                </picture>
+                <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-4.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-4.png?v=1" alt="daily"  media="(max-width: 992px)" class="d-block w-image slider-mob-img" style="aspect-ratio: auto 340 / 680;">
               </div>
               <div class="col-lg-7 col-md-12 ">
                 <p class="title-item"> {% trans "Daily Customized Learning Plans" %}</p>
@@ -355,10 +331,7 @@
           <div class="carousel-item">
             <div class="row">
               <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                <picture class="d-block w-image slider-mob-img lazyload">
-                  <source srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-5.png?v=1" alt="progress"  media="(max-width: 992px)">
-                  <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
-                </picture>
+                  <img data-lazy="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-5.png?v=1" data-srcset="https://d1t11jpd823i7r.cloudfront.net/dlp/tinified/slider-mob-5.png?v=1" alt="progress"  media="(max-width: 992px)" class="d-block w-image slider-mob-img" style="aspect-ratio: auto 340 / 680;">
               </div>
               <div class="col-lg-7 col-md-12 ">
                 <p class="title-item"> {% trans "Track Your Progress" %}</p>
@@ -375,7 +348,7 @@
       <div class="container-fluid">
         <div class="row">
           <div class="col-md-12">
-            <div id="testimonial-slider" class="owl-carousel">
+            <div id="testimonial-slider">
               <div class="post-slide">
                 <div class="post-content">
                   <div class="post-img">
@@ -494,8 +467,8 @@
 <script defer src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
-<script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
-<script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/slick.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/countdown.min.js" %}"></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function(){
@@ -561,53 +534,43 @@
   });
 </script>
 <script type="text/javascript">
+  $('.lazy').Lazy();
   document.addEventListener('DOMContentLoaded', function(){
       $(document).ready(function () {
-        $(document).on('click', function () {
-            $('.collapse').collapse('hide');
+        $('.carousel-inner').slick({
+          autoplay: true,
+          autoplaySpeed: 4000,
+          lazyLoad: 'ondemand',
+          slidesToScroll: 1,
+          arrows: false,
+          fade: true,
+          dots: true,
+          adaptiveHeight: true
         });
-        $('#slider').on('slide.bs.carousel', function () {
-            toIndex = $('div.active').index();
-            $('.item-' + toIndex).removeClass("back-ground-active");
-            $('.item-' + toIndex).find('.title-item').removeClass("title-active");
-            $('.item-' + toIndex).find('.icon-active').hide();
-            $('.item-' + toIndex).find('.icon-inactive').show();
+        $('.slider-for').slick({
+          slidesToShow: 1,
+          lazyLoad: 'ondemand',
+          slidesToScroll: 1,
+          arrows: false,
+          fade: true,
+          dots: false,
+          asNavFor: '.slider-nav'
         });
-        $('#slider').on('slid.bs.carousel', function () {
-            fromIndex = $('div.active').index();
-            $('.item-' + fromIndex).addClass("back-ground-active");
-            $('.item-' + fromIndex).find('.title-item').addClass('title-active');
-            $('.item-' + fromIndex).find('.icon-active').show();
-            $('.item-' + fromIndex).find('.icon-inactive').hide();
+        $('.slider-nav').slick({
+          slidesToShow: 5,
+          slidesToScroll: 1,
+          asNavFor: '.slider-for',
+          dots: false,
+          arrows: false,
+          centerMode: true,
+          vertical: true,
+          focusOnSelect: true
         });
-        $(function () {
-            $('.lazy').Lazy();
+        $("#testimonial-slider").slick({
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          autoPlay: true
         });
-        $("#testimonial-slider").owlCarousel({
-                items: 4,
-                itemsDesktop: [1600, 3],
-                itemsDesktopSmall: [1100, 2],
-                itemsMobile: [576, 1],
-                navigation: true,
-                navigationText: ["", ""],
-                pagination: true,
-                autoPlay: true
-        });
-
-        $("#benefits-slider").owlCarousel({
-                items: 1,
-                autoPlay: true,
-                autoWidth:true,
-                loop:true,
-                animateOut: 'fadeOut'
-        });
-
-        $("#benefits-mobile-slider").owlCarousel({
-                items: 1,
-                autoPlay: true,
-                loop:true
-        });
-
         $('.item-slide-width').click(function(){
             $('.item-slide-width').removeClass('back-ground-active')
             $('.item-slide-width').find('.title-item').removeClass("title-active");
