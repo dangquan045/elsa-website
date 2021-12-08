@@ -80,14 +80,21 @@ class BaseView(View):
 
     @staticmethod
     def display_discount(prefix='', currency='', lead_source=''):
-        discount_codes = {'payoo': 'PAYOO50', 'OL': 'OP30'}
-        codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
-        data = {method: {
-            'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
-                         and codes[method].is_available(),
-            'code': discount_codes[method],
-            'value': codes[method].max_value(),
-        } for method in codes if codes[method]}
+        # discount_codes = {'payoo': 'PAYOO50', 'OL': 'OP30'}
+        # codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
+        # data = {method: {
+        #     'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
+        #                  and codes[method].is_available(),
+        #     'code': discount_codes[method],
+        #     'value': codes[method].max_value(),
+        # } for method in codes if codes[method]}
+        data = {
+            'OL': {
+                'can_apply': True,
+                'code': '',
+                'value': '',
+            }
+        }
         return data
 
     @staticmethod
