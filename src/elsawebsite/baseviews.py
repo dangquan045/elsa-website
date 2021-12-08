@@ -32,6 +32,7 @@ from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.voucher_util import OXFORD_BOOKS
 from .utils.affiliate_tracking import Affiliate
+from .utils.website import get_time
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 INSTAMOJO_METHOD = settings.INSTAMOJO_METHOD
@@ -1185,6 +1186,7 @@ class BaseLead(BasePaymentView):
                           'discount_first': discount_first,
                           'vn_provinces': get_vn_provinces(),
                           'configuration_global': CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY],
+                          'time': get_time(),
                       })
 
     def handle_registration_form(self, request):

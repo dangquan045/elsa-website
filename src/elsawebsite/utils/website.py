@@ -1,3 +1,4 @@
+import datetime
 import os
 import mistune
 from django.shortcuts import (redirect, render)
@@ -55,6 +56,13 @@ AVAILABLE_LANGUAGE_MAP = {
     'br': 'br',
     'en-us': 'en'
 }
+
+
+def get_time(fmt="%Y-%m-%d %H:%M:%S"):
+    now = datetime.datetime.now()
+    formatted_date = now.strftime(fmt)
+    return formatted_date
+
 
 def markdown_template(name):
     path = os.path.join(settings.TEMPLATE_PATH, name)
