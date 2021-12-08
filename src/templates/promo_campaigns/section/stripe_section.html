@@ -9,7 +9,7 @@
     {% else %}
         var base_payment_url = "https://payment.elsanow.co";
         var stripe_pk = "pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1";
-    {% endif %} 
+    {% endif %}
     var stripe;
     function stripeReadyHandler() {
         stripe = Stripe(stripe_pk);
@@ -33,14 +33,10 @@
     var USER_EMAIL = "{{ email|default:"" }}";
 </script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.6"></script>
-{% if stripe_version and stripe_version == 'v2' %}
-<script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2.js" %}?v=0.0.2"></script>
-{% else %}
 <script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.28"></script>
-{% endif %}
 <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.1.9"></script>
-<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.27"></script>
+<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.1.10"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.28"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"></script>
 <script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184853"></script>
 

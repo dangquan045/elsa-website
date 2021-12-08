@@ -249,10 +249,10 @@ var initAccount = function () {
 }
 
 $("document").ready(function () {
-    initAccount();
-    if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
-        $(".select-plan").on("click", showConfirmAccountPopup);
-    } else {
+    // initAccount();
+    // if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
+    //     $(".select-plan").on("click", showConfirmAccountPopup);
+    // } else {
         $(".select-plan").on("click", showLoginModal);
-    }
+    // }
 });
