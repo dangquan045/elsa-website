@@ -3,9 +3,9 @@
     <div class="col-xs-12">
         <!-- <p style="color: red;">Giảm thêm <span class="highlight-desc">{{display_discount.OL.value}}</span> khi thanh toán online. Nhập mã {{display_discount.OL.code}}</p> -->
         {% if configuration_global.payment_vn_online_discount_hook and configuration_global.payment_vn_online_discount_hook.schedule and configuration_global.payment_vn_online_discount_hook.gtm0_schedule_start <= time and configuration_global.payment_vn_online_discount_hook.gtm0_schedule_end >= time %}
-        <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.schedule|safe}}</p>
+        <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.schedule}}</p>
         {% else %}
-        <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
+        <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default}}</p>
         {% endif %}
     </div>
 </div>
