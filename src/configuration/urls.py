@@ -1,0 +1,9 @@
+from django.conf.urls import url, include
+from . import views
+from django.contrib.auth.decorators import login_required
+
+urlpatterns = [
+    url(r"^edit/global$", views.ConfigEdit.as_view(), name="edit"),
+    # url(r"^edit/global$", login_required(views.ConfigEdit.as_view()), name="edit"),
+    # url(r"^get/global$", views.Config.as_view(), name="get"),
+]

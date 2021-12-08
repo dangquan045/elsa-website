@@ -9,6 +9,7 @@ from django.views import View
 from django.http import HttpResponseNotFound, HttpResponse
 
 from api.cache_model import HtmlCacheKeys
+from configuration.data import get_elsa_info
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
 from elsawebsite.utils.template_cache import elsa_cache
@@ -92,7 +93,7 @@ class GrowthLandingPage(BaseLandingView):
             if not self.prefix:
                 raise ValueError('Missing price setting!')
             context = {
-                'elsa_info': ELSA_INFO,
+                'elsa_info': get_elsa_info(),
                 'prices': self.get_prices(request),
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
@@ -118,7 +119,7 @@ class GrowthLandingPage(BaseLandingView):
 class ConfigEdit(View):
     _models = PageConfig
     keys = ['url_id', 'active', 'effective', 'expire', 'info']
-    _template = 'vn/edit_form.html'
+    _template = 'vn/edit_form_dlp_config.html'
 
     def get(self, request, _id):
         context = {
@@ -172,7 +173,7 @@ class ConfigDuplicate(ConfigEdit):
 class ConfigAdd(View):
     _models = PageConfig
     keys = ['url_id', 'active', 'effective', 'expire', 'info']
-    _template = 'vn/edit_form.html'
+    _template = 'vn/edit_form_dlp_config.html'
 
     def get(self, request):
         context = {

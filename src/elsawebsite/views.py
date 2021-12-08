@@ -13,6 +13,8 @@ from django.views.generic import TemplateView
 from django.views import View, defaults
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
+
+from configuration.data import get_elsa_info
 from .utils.throttling import real_ip
 
 from .utils import *
@@ -210,7 +212,7 @@ class TermsViView(MarkdownView):
 class Home(View):
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/v2/index.html', {'elsa_info': ELSA_INFO})
+        return render(request, 'pages/v2/index.html', {'elsa_info': get_elsa_info()})
 
 
 class HomeRedirect(View):
@@ -233,7 +235,7 @@ class Page404View(View):
 class Products(View):
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/v2/product.html', {'elsa_info': ELSA_INFO})
+        return render(request, 'pages/v2/product.html', {'elsa_info': get_elsa_info()})
 
 
 class SuccessStories(View):
@@ -249,7 +251,7 @@ class AboutUs(View):
 class InviteFriend(View):
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/invite-friend.html', {'elsa_info': ELSA_INFO})
+        return render(request, 'pages/invite-friend.html', {'elsa_info': get_elsa_info()})
 
 
 class RefundGuide(MarkdownView):
@@ -265,7 +267,7 @@ class Faqs(View):
             template = 'pages/v2/faq_ja.html'
         else:
             template = 'pages/v2/faq.html'
-        return render(request, template, {'elsa_info': ELSA_INFO})
+        return render(request, template, {'elsa_info': get_elsa_info()})
 
 
 class Aboutv2(View):

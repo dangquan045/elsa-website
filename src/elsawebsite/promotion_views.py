@@ -7,6 +7,7 @@ from django.utils import translation
 from django.views import View
 
 from api.models import Referral
+from configuration.data import get_elsa_info
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.utils import email
 from helper import profile as pf
@@ -24,7 +25,7 @@ class Mutsuo(View):
             'paypal_code': "2TUDGGLRH44YE",
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -57,7 +58,7 @@ class TestAppSpecial(View):
             'facebook_ids': facebook_ids(),
             'country': country,
             'device': device,
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -73,7 +74,7 @@ class TestAppSpecial(View):
 #             'paypal_code': "VF6DFYDBH2M8Q",
 #             'special_bogo_display': 'none !important;',
 #             'facebook_ids': facebook_ids(),
-#             'elsa_info': ELSA_INFO,
+#             'elsa_info': get_elsa_info(),
 #             'environ': settings.ENVIRON,
 #         })
 
@@ -89,7 +90,7 @@ class AppSpecialCd3(View):
             'paypal_code': "VF6DFYDBH2M8Q",
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -105,7 +106,7 @@ class AppSpecialCd4(View):
             'paypal_code': "YN6AHRJX9PJE4",
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -130,7 +131,7 @@ class XmasSpecial(View):
             'discount_code': discount_code,
             'paypal_code': paypal_code,
             'special_bogo_display': 'none !important;',
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -148,7 +149,7 @@ class ERG(View):
             'paypal_code': paypal_code,
             'facebook_ids': facebook_ids(),
             'country': "US",
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -163,7 +164,7 @@ class PressVN(View):
             'paypal_code': "CL85RC8K2Y8X2",
             'show_teacher': True,
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -183,7 +184,7 @@ class FBInboxEN(View):
             'discount_code': "FBINBOXEN",
             'paypal_code': "2W5EKE7QHVTJC",
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -194,7 +195,7 @@ class EPower(View):
             'deal_name': "E-Power",
             'discount_code': "E-Power",
             'paypal_ID': "WN65U5JL597G2",
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -216,7 +217,7 @@ class FacebookEN(View):
             'pixel_id': '212966222830033',
             'paypal_code': "USREVDKDKHTP4",
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -230,7 +231,7 @@ class FacebookVN(View):
             'pixel_id': '212966222830033',
             'paypal_code': "XJMSSCHS29P46",
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -246,7 +247,7 @@ class Singles(View):
             'buy_lifetime_get_3_month_display': 'none !important;',
             'bogo_display': 'none !important;',
             'campaign_img': 'block !important',
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -263,7 +264,7 @@ class SpecialOffer(View):
             'buy_lifetime_get_3_month_display': 'none !important;',
             'bogo_display': 'none !important;',
             'campaign_img': 'none !important',
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -277,7 +278,7 @@ class SuperSaleVN(View):
             'discount_code': "ElsaSuperSaleVN",
             'paypal_code': "J7JHVNTAFY4YS",
             'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'environ': settings.ENVIRON,
         })
 
@@ -351,7 +352,7 @@ class ElsaProView(BaseLandingView):
             'facebook_ids': facebook_ids(),
             'country': country,
             'device': 'iPhone',
-            'elsa_info': ELSA_INFO,
+            'elsa_info': get_elsa_info(),
             'prices': self.get_prices(request),  # base on self.prefix
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'environ': settings.ENVIRON,
