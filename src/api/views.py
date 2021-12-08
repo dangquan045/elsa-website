@@ -777,7 +777,7 @@ class LandingPageB2BView(View):
                                               company_size, job_title, contact_email, country, phone_number, message,
                                               type_of_contact, lead_source, promotion_package, job_function,
                                               website_url, fanpage_url, distributor_experience,
-                                              contact_id, company_id)
+                                              contact_id, company_id, need=need, industry=industry)
                 # TODO: send to client
                 plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
@@ -796,7 +796,7 @@ class LandingPageB2BView(View):
                                           company_size, job_title, contact_email, country, phone_number, message,
                                           type_of_contact, lead_source, promotion_package, job_function, website_url,
                                           fanpage_url, distributor_experience,
-                                          contact_id='', company_id='', _type="Duplicated")
+                                          contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
             json_resp = {
                 "success": False,
                 "msg": "Contact already exists"
@@ -812,8 +812,8 @@ class LandingPageB2BView(View):
     def send_email_to_b2bsupport(self, portal_type, organization_name, name, expected_number_of_learner,
                                  company_size, job_title, contact_email, country, phone_number, message,
                                  type_of_contact, lead_source, promotion_package, job_function, website_url,
-                                 fanpage_url, distributor_experience,
-                                 contact_id, company_id='', _type="New"):
+                                 fanpage_url, distributor_experience, contact_id,
+                                 company_id='', _type="New", need='', industry=''):
         plaintext = get_template(f'{self.email_template_folder}/b2b-created-notify-en.txt')
         htmly = get_template(f'{self.email_template_folder}/b2b-created-notify-en.html')
         # comany_obj_id = company_obj.id
@@ -837,6 +837,8 @@ class LandingPageB2BView(View):
             "website_url": website_url,
             "fanpage_url": fanpage_url,
             "distributor_experience": distributor_experience,
+            "need": need,
+            "industry": industry,
             "contact_hubspot_url": self.base_hubspot_contact_url.format(contact_id),
             "company_hubspot_url": self.base_hubspot_company_url.format(company_id),
         }
