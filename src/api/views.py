@@ -646,6 +646,7 @@ class LandingPageB2BView(View):
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
         logger.info(f"Hubspot DEBUG: {json_data}")  # This line is used for debugging in the PROD invironment
+
         contact_email = json_data.get("email")
         name = json_data.get("name", None)
         firstname = json_data.get("firstname")
@@ -676,6 +677,8 @@ class LandingPageB2BView(View):
         job_function = json_data.get("job_function", "")
         number_of_accounts = json_data.get("number_of_accounts", 0)
         type_account = json_data.get("type_account", "")
+        need = json_data.get("need", "")
+        industry = json_data.get("industry", "")
 
         promotion_package = json_data.get("promotion_package", "")
         _lead_source = json_data.get("lead_source", "Landing pages")  # set default to Landing pages if null
@@ -713,6 +716,8 @@ class LandingPageB2BView(View):
             "website": website_url,
             "fanpage_url": fanpage_url,
             "distributor_experience": distributor_experience,
+            "need": need,
+            "industry": industry,
         }
 
         cross_object = {
@@ -781,8 +786,8 @@ class LandingPageB2BView(View):
                 }
                 text_content = plaintext.render(email_fill_dict)
                 html_content = htmly.render(email_fill_dict)
-                email.send_mail_v3_async(
-                    to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
+            email.send_mail_v3_async(
+                    to_addrs=[contact_email, "quyen@elsanow.io"], subject="Request Confirmation - Your ELSA demo is on its way!",
                     text_body=text_content, html_body=html_content, from_addr=self.receiver_email
                 )
         else:
@@ -839,7 +844,7 @@ class LandingPageB2BView(View):
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject if _type == "New" else self.duplicate_email_subject
         email.send_mail_v3_async(
-            to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
+            to_addrs=[self.receiver_email, "quyen@elsanow.io"], subject=subject, text_body=text_content,
             html_body=html_content, from_addr=self.receiver_email
         )
 
@@ -1011,6 +1016,8 @@ class PartnerRegistry(View):
         }
         self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
         return HttpResponse(status=200, content=json.dumps(json_resp))
+
+
 class DownloadFilePrice(View):
     def get(self, request):
         try:
