@@ -1,0 +1,57 @@
+import json
+
+from django.conf import settings
+from django.db import IntegrityError
+from django.shortcuts import render
+from django.views import View
+from django.http import HttpResponseNotFound, HttpResponse
+
+from .data import CONFIGURATION_GLOBAL_KEY, update_configuration
+from .models import Configuration
+import logging
+from django.utils import timezone
+logger = logging.getLogger(__name__)
+
+
+def to_date(s):
+    x = timezone.datetime.fromisoformat(s)
+    if settings.USE_TZ:
+        return x.astimezone(timezone.utc)
+    else:
+        return x
+
+
+class ConfigEdit(View):
+    _models = Configuration
+    keys = ['name', 'info']
+    _template = 'vn/edit_form_configuration.html'
+    key = CONFIGURATION_GLOBAL_KEY
+
+    def get(self, request):
+        context = {
+            'title': 'Global configuration',
+            'description': '',
+            'keys': self.keys,
+            'name': 'hide'
+        }
+        try:
+            rows = self._models.objects.get(id=1)
+        except:
+            return HttpResponseNotFound('<h1>Page not found</h1>')
+        context['rows'] = rows
+        return render(request, self._template, context)
+
+    def post(self, request):
+        _id = 1
+        data = request.POST.dict()
+        data['info'] = json.loads(data['info'])
+        try:
+            obj, _ = self._models.objects.update_or_create(defaults=data, id=_id)
+            self.update_cache(obj)
+        except IntegrityError as e:
+            return HttpResponse(json.dumps({'error': str(e)}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'success': _id}), content_type='application/json', status=200)
+
+    def update_cache(self, obj):
+        update_configuration(obj.info, key=self.key)
+        # print(CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY])

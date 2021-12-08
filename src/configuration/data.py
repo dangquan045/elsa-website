@@ -1,0 +1,71 @@
+import json
+import os
+
+from django.conf import settings
+
+from configuration.models import Configuration
+from elsawebsite.utils import s3, ELSA_INFO
+import logging
+from datetime import datetime
+logger = logging.getLogger(__name__)
+
+
+def cache_key(name):
+    return f'configuration_{name}'
+
+
+CONFIGURATION_GLOBAL_KEY = cache_key('global')
+CONFIGURATION_CACHE_LAST_TIME = {
+    CONFIGURATION_GLOBAL_KEY: datetime.now().strftime('%Y%m%d-%H:%M:%S')
+}
+CONFIGURATION_DATA = {
+    CONFIGURATION_GLOBAL_KEY: {}
+}
+
+
+def cache_last_time_key(key):
+    return f'{key}_cache_last_time'
+
+
+def configuration(key=CONFIGURATION_GLOBAL_KEY):
+    global CONFIGURATION_CACHE_LAST_TIME
+    global CONFIGURATION_DATA
+    _configuration_cache_last_time = s3.get_cache_string(cache_last_time_key(key))
+    if _configuration_cache_last_time > CONFIGURATION_CACHE_LAST_TIME[key]:
+        _cache_object = s3.get_cache_json(key)
+        CONFIGURATION_CACHE_LAST_TIME[key] = _cache_object.get('time', '')
+        s3.update_object(CONFIGURATION_DATA[key], json.loads(_cache_object.get('data', '{}')))
+    return CONFIGURATION_DATA[key]
+
+
+def update_configuration(_configuration_data, key=CONFIGURATION_GLOBAL_KEY):
+    global CONFIGURATION_CACHE_LAST_TIME
+    global CONFIGURATION_DATA
+    _configuration_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
+    s3.update_object(CONFIGURATION_DATA[key], _configuration_data)
+    _cache_object = {
+        'data': json.dumps(_configuration_data),
+        'time': _configuration_cache_last_time
+    }
+    s3.set_cache_json(key, _cache_object)
+    s3.set_cache_string(cache_last_time_key(key), _configuration_cache_last_time)
+
+
+def get_elsa_info():
+    return CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY].get('app') or ELSA_INFO
+
+
+try:
+    if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
+        try:
+            configuration()
+        except:
+            pass
+        if not CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY]:
+            try:
+                data = Configuration.objects.get(id=1)
+                update_configuration(data.info)
+            except:
+                pass
+except:  # avoid error in ci
+    raise

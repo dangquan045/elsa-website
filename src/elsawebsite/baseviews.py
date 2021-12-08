@@ -18,6 +18,7 @@ from django.utils.http import is_safe_url
 from django.views import View
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
+from configuration.data import CONFIGURATION_DATA, CONFIGURATION_GLOBAL_KEY
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.utils import email, fpt
@@ -1183,6 +1184,7 @@ class BaseLead(BasePaymentView):
                           'tracking_lead': self.tracking_lead,
                           'discount_first': discount_first,
                           'vn_provinces': get_vn_provinces(),
+                          'configuration_global': CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY],
                       })
 
     def handle_registration_form(self, request):

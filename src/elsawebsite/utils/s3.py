@@ -32,8 +32,15 @@ def set_cache_string(key, value, ttl=None):
 
 
 def get_cache_string(key):
-    # del mem_cache[key]
     return mem_cache.get(key)
+
+
+def set_cache_json(key, value):
+    mem_cache.hmset(key, value)
+
+
+def get_cache_json(key):
+    return mem_cache.hgetall(key) or {}
 
 
 def del_cache_key(key):
