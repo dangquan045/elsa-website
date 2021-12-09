@@ -106,7 +106,7 @@ class GrowthLandingPage(BaseLandingView):
                 'discount_code': self.prefix,
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
-                # 'stripe_version': 'v2',
+                'stripe_version': 'v2',
             }
             return render(request, template, context)
         except Exception as e:
