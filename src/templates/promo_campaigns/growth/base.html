@@ -569,6 +569,7 @@
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
         });
+
         $('#slider').on('slide.bs.carousel', function () {
             toIndex = $('div.active').index();
             $('.item-' + toIndex).removeClass("back-ground-active");
@@ -576,6 +577,7 @@
             $('.item-' + toIndex).find('.icon-active').hide();
             $('.item-' + toIndex).find('.icon-inactive').show();
         });
+
         $('#slider').on('slid.bs.carousel', function () {
             fromIndex = $('div.active').index();
             $('.item-' + fromIndex).addClass("back-ground-active");
@@ -583,9 +585,11 @@
             $('.item-' + fromIndex).find('.icon-active').show();
             $('.item-' + fromIndex).find('.icon-inactive').hide();
         });
+
         $(function () {
             $('.lazy').Lazy();
         });
+
         $("#testimonial-slider").owlCarousel({
                 items: 4,
                 itemsDesktop: [1600, 3],
@@ -624,6 +628,15 @@
             $('.owl-carousel').trigger('to.owl.carousel', 2)
         });
       });
+
+      var getRawParams = function (name) {
+          var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+          return match && decodeURIComponent(match[1]);
+      }
+      var name = getRawParams('username');
+      if (name && name.length> 0)  {
+          $('#uname').html(name + ',<br/>');
+      }
   });
 </script>
 
