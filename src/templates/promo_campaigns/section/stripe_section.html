@@ -1,7 +1,20 @@
 {% load static %}
 {% load i18n %}
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
+<script type="text/javascript">
+    function downloadJSAtOnload1() {
+        var element = document.createElement("script");
+        element.src = "https://js.stripe.com/v3/";
+        element.onload="stripeReadyHandler()";
+        document.body.appendChild(element);
+    }
+  
+    if (window.addEventListener)
+        window.addEventListener("load", downloadJSAtOnload1, false);
+    else if (window.attachEvent)
+        window.attachEvent("onload", downloadJSAtOnload1);
+    else window.onload = downloadJSAtOnload1;
+  </script>
 <script>
     {% if environ != 'PROD' %}
         var base_payment_url = "https://payment-stag.elsanow.co";
@@ -42,5 +55,17 @@
 <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.1.10"></script>
 <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.0.30"></script>
-<script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"></script>
+<script type="text/javascript">
+    function downloadJSAtOnload2() {
+        var element = document.createElement("script");
+        element.src = "https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit";
+        document.body.appendChild(element);
+    }
+  
+    if (window.addEventListener)
+        window.addEventListener("load", downloadJSAtOnload2, false);
+    else if (window.attachEvent)
+        window.attachEvent("onload", downloadJSAtOnload2);
+    else window.onload = downloadJSAtOnload2;
+  </script>
 <script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184853"></script>
