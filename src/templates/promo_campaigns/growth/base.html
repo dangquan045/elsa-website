@@ -46,12 +46,15 @@
     </noscript>
     <style>
         .td {
-            width: 655px;
+          width: 655px;
         }
         .header-bg {
           background: url('{{info.section_background_desktop}}');
           background-size: cover;
           background-repeat: no-repeat;
+        }
+        .hide {
+          display: None !important;
         }
         @media (max-width: 768px) {
           .header-bg {
@@ -61,17 +64,17 @@
           }
         }
         {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
-          @media (min-width: 575px) {
-            #body-section {
-              height: 420px;
-            }
+        @media (min-width: 575px) {
+          #body-section {
+            height: 420px;
           }
+        }
       {% else %}
         @media (min-width: 575px) {
-            #body-section {
-              height: 570px;
-            }
+          #body-section {
+            height: 570px;
           }
+        }
       {% endif %}
       {% if package_count == 1 %}
         @media (max-width: 575px) {
@@ -101,14 +104,14 @@
         {% endif %}
       {% endif %}
       {% if lang == 'ja' %}
-      .slider-img {
-            height: 1441px;
-          }
+        .slider-img {
+          height: 1441px;
+        }
       {% endif %}
       {% if lang == 'vi' %}
-      .vn-padder {
-            padding:2rem 2rem;
-          }
+        .vn-padder {
+          padding:2rem 2rem;
+        }
       {% endif %}
       .slider {
         width: 50%;

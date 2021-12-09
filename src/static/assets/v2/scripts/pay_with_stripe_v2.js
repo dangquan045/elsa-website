@@ -227,9 +227,11 @@ function checkStripe() {
     const data = {
         crm_id: _crm_id,
         voucher: '',
-        currency: (prices['usd_require'] || _getParam('currency') === 'usd') ? 'USD' : prices.currency,
+        discount_code: DISCOUNT_CODE,
+        lead_source: LEAD_SOURCE,
         web_tracking_lead_source: _web_tracking_lead_source,
         membership: _package,
+        currency: (prices['usd_require'] || _getParam('currency') === 'usd') ? 'USD' : prices.currency,
         price: (prices['usd_require'] || _getParam('currency') === 'usd') ? prices['usd'][_package] : prices['discount_prices'][_package],
         email: email,
         session_token: session_token,
