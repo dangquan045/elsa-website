@@ -436,6 +436,7 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
+                        alert('hi');
                         if (data.status == 'failed') {
                             $('.failed').show();
                         } else {
