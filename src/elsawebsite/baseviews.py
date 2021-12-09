@@ -25,6 +25,7 @@ from elsawebsite.utils import email, fpt
 from elsawebsite.utils import s3
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from helper import profile as pf
 from zohoelsa.models import Leads, LeadsFake
 from .account_views import handle_redeem
@@ -821,6 +822,10 @@ class BasePaymentView(BaseView, s3.Converter):
                 SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                                    discount_info=discount_info, payment_info=payment_info,
                                    campaign_info=campaign_info)
+            # Send data to direct-sales server
+            send_data_to_dsm_server(crm_id=crm_id, lead_source=lead_source, method=method.lower(),
+                                    user_info=user_info, discount_info=discount_info)
+
             # For VN only
             membership = discount_info.get('membership', '')
             discount_code = discount_info.get('discount_code', '')
