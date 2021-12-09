@@ -237,7 +237,7 @@ var initAccount = function () {
     const id = getRawParams('id');
     const email = getRawParams('email');
     if (name && name.length> 0)  {
-        $('#uname').html(name + ',<br/>');
+        $('#uname').html(name + ', ');
     }
     if (id && id.length> 0)  {
         USER_EXTERNAL_ID = id;
