@@ -379,6 +379,7 @@ td, th {
     max-width: 640px;
     cursor: pointer;
     padding: 1.5rem 2rem;
+    float: right;
     display: flex;
 }
 .title-item {
@@ -397,6 +398,8 @@ td, th {
 .slider-block {
     padding-left: 8rem;
     padding-right: 15px;
+    width: 50%;
+    margin-top: 240px;
 }
 #slider.carousel {
     width: 440px;
@@ -406,7 +409,7 @@ td, th {
     width: 391px;
 }
 .carousel-item .w-image {
-    width: 390px;
+    width: 340px;
 }
 .table-inner-box-top, .table-inner-box-bottom, .table-inner-box-middle {
     display: inline-block;
@@ -857,6 +860,9 @@ tr:first-child {
     }
 }
 @media (max-width: 992px) {
+    .slider-nav, .slider-for {
+        display: none !important;
+    }
     .elsa-pro {
         width: 70px;
     }
@@ -1294,5 +1300,4 @@ button.close {
 #js-elsa-upgrade {
     overflow: auto !important;
 }
-
 
