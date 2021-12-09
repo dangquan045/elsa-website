@@ -185,13 +185,12 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
 }
 
 // HANDLE ACCOUNT PAY
-
 var getRawParams = function (name) {
     var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
     return match && decodeURIComponent(match[1]);
 }
 
-var showConfirmAccountModal = function () {
+var showPayWithAccountModal = function () {
     var e = $(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
@@ -207,11 +206,11 @@ var showConfirmAccountModal = function () {
     $("#js-elsa-upgrade").modal("show");
 };
 
-var handleConfirmAccountPopup = function () {
+var handleConfirmAccountAction = function () {
     if (PAY_WITH_ACCOUNT) {
         saveSessionInfo(USER_EXTERNAL_ID, USER_EXTERNAL_ID, USER_EMAIL, 'guest');
         // user confirmed
-        showConfirmAccountModal();
+        showPayWithAccountModal();
     } else {
         // user denied
         showLoginModal();
@@ -220,16 +219,17 @@ var handleConfirmAccountPopup = function () {
 
 var showConfirmAccountPopup = function () {
     if (typeof PAY_WITH_ACCOUNT === 'undefined') {
+        // ask only onetime
         $("#js-elsa-account-confirm").modal("show");
     } else {
-        handleConfirmAccountPopup();
+        handleConfirmAccountAction();
     }
 }
 
 var accountConfirm = function (value) {
     PAY_WITH_ACCOUNT = value;
     $("#js-elsa-account-confirm").modal("hide");
-    handleConfirmAccountPopup();
+    handleConfirmAccountAction();
 }
 
 var initAccount = function () {
@@ -249,10 +249,14 @@ var initAccount = function () {
 }
 
 $("document").ready(function () {
-    // initAccount();
-    // if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
-    //     $(".select-plan").on("click", showConfirmAccountPopup);
-    // } else {
+    initAccount();
+    if (STRIPE_VERSION == 'v2') {
+        if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
+            $(".select-plan").on("click", showConfirmAccountPopup);
+        } else {
+            $(".select-plan").on("click", showLoginModal);
+        }
+    } else {
         $(".select-plan").on("click", showLoginModal);
-    // }
+    }
 });
