@@ -16,12 +16,9 @@ let PAYMENT_METHOD_ID = '-1';
 function getActiveSessionV2() {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
-        console.log(object);
         if (PAY_WITH_ACCOUNT) {
-            console.log('return for guest');
             return object;
         } else {
-            console.log('return for account');
             if ((object.profile && object.profile.type && object.profile.type === 'guest')) {
                 return null;
             }
@@ -87,7 +84,6 @@ function getThankYouUrl(paymentId, order_id) {
 }
 
 function setPaymentMethodId(id) {
-    console.log('setPaymentMethodId', id);
     PAYMENT_METHOD_ID = id;
     if (PAYMENT_METHOD_ID === '-1') {
         $(".name, .cardbox, #email-form-group").removeClass('hide');
@@ -105,7 +101,6 @@ function setPaymentMethodId(id) {
 }
 
 function stripePaymentMethodHandler(result) {
-    console.log('stripePaymentMethodHandler', result)
     if (result.error) {
         stopLoadingL();
         unlockStripeSubmit();
@@ -246,7 +241,6 @@ function checkStripe() {
     if (STRIPE_DATA && STRIPE_DATA[_package]) {
         // not call first time
         stopLoadingL();
-        console.log('re-call', STRIPE_DATA[_package])
     } else {
         if (_package === 'lifetime_membership') {
             stripeOnetimeOrder(data).finally(stopLoadingL);
@@ -362,7 +356,6 @@ function makeOnetimeOrder() {
     };
 
     async function createOrder() {
-        console.log('createOrder', order)
         return $.post(
             '/payment/check-discount-stripe-onetime',
             order,
@@ -380,7 +373,6 @@ function makeOnetimeOrder() {
                         payment.product_id = prices['onetime'][order.membership];
                     } else {
                         // if package not exist in onetime then show error
-                        console.log(prices['onetime'], order.membership);
                         showUpgradeErrorModal();
                     }
                     // save for another call
@@ -419,7 +411,6 @@ function makeOnetimeRequest() {
     let _url, _tokenName, _tokenValue, _json;
 
     function setData(type, token, json) {
-        console.log('makeOnetimeRequest', type)
         _url = `${base_payment_url}/${type}/payment`;
         _tokenName = (type === 'guest') ? 'x-user-token' : 'x-session-token';
         _tokenValue = token;
@@ -446,7 +437,6 @@ function makeOnetimeRequest() {
     }
 
     function post() {
-        console.log('post', {_json, _tokenName, _tokenValue, _url})
         $.ajax({
             url: _url,
             dataType: 'json',
@@ -490,7 +480,6 @@ function makeSubscriptionOrder() {
     };
 
     async function createOrder() {
-        console.log('createOrder', order)
         return $.ajax({
             type: "GET",
             url: '/payment/get-stripe-sub_order',
@@ -512,7 +501,6 @@ function makeSubscriptionOrder() {
                     payment.product_id = prices.subscription[order.membership];
                 } else {
                     // if package not exist in subscription then show error
-                    console.log(prices.subscription, order.membership);
                     showUpgradeErrorModal();
                 }
                 // save for another call
@@ -544,7 +532,6 @@ function makeSubscriptionRequest() {
     let _url, _tokenName, _tokenValue, _json;
 
     function setData(type, token, json) {
-        console.log('makeSubscriptionRequest', type)
         _url = `${base_payment_url}/${type}/subscription`;
         _tokenName = (type === 'guest') ? 'x-user-token' : 'x-session-token';
         _tokenValue = token;
@@ -573,7 +560,6 @@ function makeSubscriptionRequest() {
     }
 
     function post() {
-        console.log('post', {_json, _tokenName, _tokenValue, _url})
         $.ajax({
             url: _url,
             dataType: 'json',

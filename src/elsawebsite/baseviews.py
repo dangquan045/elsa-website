@@ -32,6 +32,7 @@ from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.voucher_util import OXFORD_BOOKS
 from .utils.affiliate_tracking import Affiliate
+from .utils.website import get_time
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 INSTAMOJO_METHOD = settings.INSTAMOJO_METHOD
@@ -79,14 +80,21 @@ class BaseView(View):
 
     @staticmethod
     def display_discount(prefix='', currency='', lead_source=''):
-        discount_codes = {'payoo': 'PAYOO50', 'OL': 'OP30'}
-        codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
-        data = {method: {
-            'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
-                         and codes[method].is_available(),
-            'code': discount_codes[method],
-            'value': codes[method].max_value(),
-        } for method in codes if codes[method]}
+        # discount_codes = {'payoo': 'PAYOO50', 'OL': 'OP30'}
+        # codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
+        # data = {method: {
+        #     'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
+        #                  and codes[method].is_available(),
+        #     'code': discount_codes[method],
+        #     'value': codes[method].max_value(),
+        # } for method in codes if codes[method]}
+        data = {
+            'OL': {
+                'can_apply': True,
+                'code': '',
+                'value': '',
+            }
+        }
         return data
 
     @staticmethod
@@ -1185,6 +1193,7 @@ class BaseLead(BasePaymentView):
                           'discount_first': discount_first,
                           'vn_provinces': get_vn_provinces(),
                           'configuration_global': CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY],
+                          'time': get_time(),
                       })
 
     def handle_registration_form(self, request):

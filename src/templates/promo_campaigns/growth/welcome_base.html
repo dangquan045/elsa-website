@@ -583,6 +583,15 @@
             $('.owl-carousel').trigger('next.owl.carousel');
             $('.owl-carousel').trigger('to.owl.carousel', 2)
         });
+
+        var getRawParams = function (name) {
+            var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1]);
+        }
+        var name = getRawParams('username');
+        if (name && name.length> 0)  {
+            $('#uname').html(name + ',<br/>');
+        }
       });
   });
 </script>
