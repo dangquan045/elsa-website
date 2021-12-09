@@ -5640,9 +5640,9 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:484
 #, python-format
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "Uma cobrança de %(intro_price)s será aplicada hoje. Depois disso, uma cobrança recorrente de %(price)s será aplicada para as próximas datas de faturamento a partir de <span class=\"date\"></span>. Você pode cancelar a qualquer momento. Ao clicar em 'Assinar', você concorda com nossos <a href=\"https://elsaspeak.com/terms\">Termos de Serviço</a> e autoriza essa cobrança recorrente."
+msgstr "Uma cobrança de %(intro_price)s será aplicada hoje. Depois disso, uma cobrança recorrente de %(price)s será aplicada para as próximas datas de faturamento a partir de <span class=\"date\"></span>. Você pode cancelar a qualquer momento. Ao clicar em 'Assinar', você concorda com nossos <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Termos de Serviço</a> e autoriza essa cobrança recorrente."
 
 #: templates/vn/payment/section/upgrade_payment_form.html:486
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "Uma cobrança recorrente de %(price)s será aplicada automaticamente, começando em <span class=\"date\"></span>. Você pode cancelar a qualquer momento antes da próxima data de faturamento. Ao clicar em 'Assinar', você concorda com nossos <a href=\"https://elsaspeak.com/terms\">Termos de Serviço</a> e autoriza essa cobrança recorrente."
+msgstr "Uma cobrança recorrente de %(price)s será aplicada automaticamente, começando em <span class=\"date\"></span>. Você pode cancelar a qualquer momento antes da próxima data de faturamento. Ao clicar em 'Assinar', você concorda com nossos <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Termos de Serviço</a> e autoriza essa cobrança recorrente."
