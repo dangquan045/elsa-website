@@ -23,18 +23,18 @@
     <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.min.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184998" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184998"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/slick.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick.css" %}?t=1539184997"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/slick-theme.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick-theme.css" %}?t=1539184997"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.min.css" %}?t=1539184998" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.min.css" %}?t=1539184998"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/slick.min.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick.min.css" %}?t=1539184997"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/slick-theme.min.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick-theme.min.css" %}?t=1539184997"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-    <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese&display=swap"></noscript>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <!-- <script defer src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script> -->
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
@@ -113,9 +113,9 @@
           padding:2rem 2rem;
         }
       {% endif %}
-      .slider {
-        width: 50%;
-        margin: 100px auto;
+    .slider {
+      width: 50%;
+      margin: 100px auto;
     }
 
     .slick-slide {
@@ -130,7 +130,6 @@
     .slick-next:before {
       color: black;
     }
-
 
     .slick-slide {
       transition: all ease-in-out .3s;
@@ -470,7 +469,7 @@
 <script defer src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
-<script defer src="{% static "assets/v2/scripts/dlp/slick.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/slick.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/countdown.min.js" %}"></script>
 
 <script>
@@ -539,6 +538,7 @@
 <script type="text/javascript">
   document.addEventListener('DOMContentLoaded', function(){
       $(document).ready(function () {
+
         $('.carousel-inner').slick({
           autoplay: true,
           autoplaySpeed: 4000,
@@ -549,6 +549,7 @@
           dots: true,
           adaptiveHeight: true
         });
+
         $('.slider-for').slick({
           slidesToShow: 1,
           lazyLoad: 'ondemand',
@@ -558,6 +559,7 @@
           dots: false,
           asNavFor: '.slider-nav'
         });
+
         $('.slider-nav').slick({
           slidesToShow: 5,
           slidesToScroll: 1,
@@ -568,11 +570,13 @@
           vertical: true,
           focusOnSelect: true
         });
+
         $("#testimonial-slider").slick({
           slidesToShow: 3,
           slidesToScroll: 1,
           autoPlay: true
         });
+
         $('.item-slide-width').click(function(){
             $('.item-slide-width').removeClass('back-ground-active')
             $('.item-slide-width').find('.title-item').removeClass("title-active");
