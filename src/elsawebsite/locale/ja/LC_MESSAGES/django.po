@@ -5649,7 +5649,7 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:484
 #, python-format
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "本日、 %(intro_price)s が課金されます。その後、<span class=\"date\"></span>から次回請求日まで、定期的に %(price)s が課金されます。いつでも解約は可能です。「購読する」をクリックすると、<a target=\"_blank\" href=\"https://elsaspeak.com/terms\">利用規約</a> に同意したこととなり、この定期的に発生する課金を承認したことになります。"
 
 #: templates/vn/payment/section/upgrade_payment_form.html:486
 #, python-format
