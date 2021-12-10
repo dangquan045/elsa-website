@@ -50,6 +50,7 @@ def send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=
                 send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=False)
     except Exception as e:
         logger.exception("Send Email failed")
+        logger.warning(e)
         pf.send_email(subject, body, settings.EMAIL_HOST_USER, [to_addrs] if isinstance(to_addrs, str) else to_addrs)
 
 
@@ -109,6 +110,7 @@ def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), 
                 send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=False)
     except Exception as e:
         logger.exception("Send Email failed")
+        logger.warning(e)
         pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
                       [to_addrs] if isinstance(to_addrs, str) else to_addrs,
                       html=html_body)
@@ -225,6 +227,7 @@ def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body, tra
             logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
     except Exception as e:
         logger.exception("Send Email failed")
+        logger.warning(e)
         pf.send_email(subject, text_body, from_address,
                       [to_addrs] if isinstance(to_addrs, str) else to_addrs,
                       html=html_body)
