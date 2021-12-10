@@ -1,0 +1,109 @@
+@font-face{font-family:'SF Pro Display Heavy';font-weight:900;font-style:normal;src:url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Heavy.ttf');font-display: swap;}
+.welcome-header-bg,#pricing-section{position:relative;display:flex;justify-content:center;text-align:center;overflow:hidden}
+.welcome-header-bg{background:url(https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-new.png);background-size:100% 100%;background-repeat:no-repeat;padding:4rem}
+#pricing-section{background:url(https://d1t11jpd823i7r.cloudfront.net/dlp/pricing-bg.svg);background-size:85%;background-repeat:no-repeat;background-position:center;background-color:#f2f7ff}
+.pricing-section{display:flex;justify-content:center}
+.welcome-header-bg h1{font-size:5rem;margin-top:1.5rem;font-weight:700;background:linear-gradient(181.23deg,#6ac8ff -434.22%,#46df83 -114.6%,#f8da49 201.45%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.welcome-header-bg img{height:76px;width:223px}
+.welcome-header-bg p{font-size:2.25rem;line-height:2.5rem;color:white;font-style:italic;margin-top:.5rem}
+.timer-bg{position:absolute;bottom:0;opacity:.5}
+.giftbox{position:absolute;border-radius:98px;top:35px;background-color:#f2f7ff;border:1px solid #121131}
+.giftbox img{width:71px;margin:27px}
+#pricing-section hr{width:322px;position:absolute;background-color:#121131;margin-top:6rem}
+.pricing-title{position:absolute;color:#021131;font-size:3.125rem;font-weight:700;line-height:3.675rem;top:175px;width:992px}
+.package-box{position:absolute;top:20rem;z-index:99999999}
+.membership-box{background:rgba(196,196,196,0.2);border:6px solid #292846;color:#121131;border-radius:24px 24px 0 0;height:405px;width:405px;margin:0 2rem;margin-top:2.5rem}
+.membership-box h2{background:#292846;border-radius:24px 24px 0 0;margin:-2px;color:#fafafa;font-size:1.675rem;line-height:1.875rem;font-weight:700;padding:1.25rem}
+.membership-box img{position:absolute;right:-45px;top:85px;width:166px}
+.membership-box .button{cursor:pointer;background:#d45745;border-radius:70px;padding:1.25rem 1.85rem;font-weight:700;font-size:1.875rem;line-height:2.25rem;color:white!important}
+.coupon-text{position:absolute;right:20px;top:120px;font-size:.75rem;line-height:1rem;font-weight:700;text-align:left;color:white;-webkit-transform:rotate(16.02deg);-moz-transform:rotate(16.02deg);-ms-transform:rotate(16.02deg);-o-transform:rotate(16.02deg)}
+.coupon-price{width:32%;text-align:center;position:absolute;right:-22px;top:145px;font-weight:700;color:white;-webkit-transform:rotate(16.02deg);font-size:1.5rem;font-family:'SF Pro Display Heavy';line-height:1}
+.coupon-text b{font-size:2.25rem;font-family:'SF Pro Display Heavy'}
+.price-strike{font-size:2.25rem;font-weight:700;font-family:'SF Pro Display Heavy';margin-top:4rem;color:#272643;text-decoration-line:line-through;-webkit-text-decoration-line:line-through;text-decoration-color:#fd3c37;-webkit-text-decoration-color:#fd3c37}
+.price-strike span{font-size:2.25rem;position:absolute;top:264px}
+.membership-box hr{width:267px!important;background-color:#fd3c37!important;height:4px;top:96px;left:196px;z-index:999}
+.membership-box .button:hover{text-decoration:none}
+.price-text{font-size:1.5rem;line-height:1.875rem;height:50px}
+.price-text-1{font-size:2.675rem;line-height:3.125rem;margin-top:-2.5rem}
+.price{font-size:4rem;font-weight:700;font-family:'SF Pro Display Heavy';color:#292846;margin-top:-2rem}
+.plan-info{height:30px;font-size:2.7rem;line-height:3.125rem}
+#countdown-text{margin-top:3.5rem;font-weight:300;opacity:.9;font-size:2.5rem;line-height:3rem}
+#countdown-text b{font-family:'SF Pro Display Heavy'}
+.pricing-section-head{height:300px}
+.pricing-boxes{margin-bottom:60px!important;justify-content:center}
+#countdown{position:relative!important;padding-top:30px!important;padding-bottom:8rem!important}
+.digits{background:#e5e5e5;width:207px;height:214px;border-radius:30px;opacity:.9;padding:2rem}
+.digits span{font-size:7rem!important;line-height:6.5rem!important}
+.digits b{font-size:2.125rem;line-height:2.5rem;font-weight:300}
+#countdown ul li{margin:0 .5rem}
+.separator{font-size:5rem!important;position:absolute;top:85px;margin:0 -10px}
+.select-div{margin-top:3rem;position:relative;align-items:center;align-self:center;align-content:center;width:100%}
+#countdown ul li span{display:block;font-weight:700;font-size:15.5rem;line-height:3rem}
+@media(max-width:2600px){.welcome-header-bg{min-height:765px}
+}@media(max-width:2400px){.welcome-header-bg{min-height:665px}
+}@media(max-width:2100px){.welcome-header-bg{min-height:570px}
+}@media(max-width:1800px){.welcome-header-bg{min-height:480px}
+}@media(max-width:1600px){.welcome-header-bg{min-height:450px}
+}@media(max-width:1500px){.welcome-header-bg{min-height:420px}
+}@media(max-width:1400px){.welcome-header-bg{min-height:390px}
+}@media(max-width:1300px){.welcome-header-bg h1{font-size:4rem}
+.welcome-header-bg p{font-size:1.75rem}
+.welcome-header-bg{min-height:360px}
+}@media(max-width:1200px){.welcome-header-bg{min-height:330px}
+}@media(max-width:1100px){.welcome-header-bg h1{font-size:3rem}
+.welcome-header-bg p{font-size:1.25rem;line-height:1.5rem}
+.welcome-header-bg{min-height:290px}
+#pricing-section{background-size:100%}
+.membership-box hr{width:168px!important}
+.membership-box .button{left:15%}
+.pricing-section-head{height:300px}
+}@media(max-width:992px){.plan-info{height:50px;font-size:1rem;line-height:1.125rem;padding:0 1rem}
+#countdown{position:relative!important;padding-top:4px!important;padding-bottom:3.25rem!important}
+.separator{font-size:1.75rem!important;position:absolute;top:2px;margin:0 -4px}
+#countdown ul li span{font-size:6.5rem}
+.select-div{margin-top:28px;position:relative;top:15px}
+.pricing-section-head{height:120px}
+.pricing-boxes{margin-bottom:40px!important;width:auto}
+#countdown ul li{margin:0 .125rem}
+#countdown-text{font-size:.875rem;line-height:1.125rem;padding:0}
+.digits{width:75px;height:77px;border-radius:12px;padding:.5rem}
+.digits span{font-size:2.675rem!important;line-height:2rem!important}
+.digits b{font-size:.75rem;line-height:.875rem}
+.saperator{font-size:2rem!important;top:96px;margin:0 -4px}
+.welcome-header-bg{min-height:230px;padding:2.25rem}
+.welcome-header-bg h1{font-size:2rem;padding-top:2rem;line-height:2.5rem}
+.welcome-header-bg p{font-size:1rem;line-height:1.25rem}
+.welcome-header-bg img{height:40px;width:116px}
+.giftbox{top:30px}
+.giftbox img{width:26px;margin:9px}
+#pricing-section hr{width:116px;margin-top:3.25rem}
+.pricing-title{font-size:1.125rem;line-height:1.375rem;top:80px;padding:0 5rem;width:370px}
+.membership-box h2{border-radius:12px 12px 0 0;font-size:1rem;line-height:1.125rem;padding:.5rem}
+.membership-box{height:220px;width:250px;border:2px solid #292846;margin-top:3rem}
+.pricing-section{margin-top:0rem}
+.package-box{top:6rem}
+.membership-box img{right:-26px;top:48px;width:102px}
+.coupon-text{right:16px;top:70px;font-size:8px;line-height:9px}
+.coupon-price{font-size:.875rem;width:22%;right:-5px;top:85px}
+.coupon-text b{font-size:.75rem}
+.membership-box hr{width:100px!important;height:2px;top:93px;left:69px;margin-top:-1rem!important}
+.price-strike{font-size:1.5rem;margin-top:.5rem}
+.price-strike span{font-size:.75rem;top:133px}
+.price-text{font-size:1rem;line-height:1.125rem;margin-top:.5rem;height:20px}
+.price{font-size:2.5rem;margin-top:-1.5rem}
+.price span{font-size:1.5rem;top:202px}
+.price-text-1{font-size:1rem;line-height:1.125rem;margin-top:-1.75rem}
+.membership-box .button{padding:.7rem 1.7rem;font-weight:700;font-size:1.125rem;line-height:1.375rem;bottom:-20px;left:18%}
+.timer-bg{bottom:-180px}
+#countdown-text{margin-top:0rem}
+}@media(max-width:768px){.membership-box{width:243px}
+#pricing-section{background-size:100%}
+.welcome-header-bg{background:url(https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png);background-size:100%;background-repeat:no-repeat;min-height:720px}
+#pricing-section .mobile{height:535px}
+.welcome-header-bg h1{font-size:1.75rem;padding:0 1.5rem;line-height:3rem;margin:0}
+.welcome-header-bg p{margin-top:-11rem}
+}@media(max-width:576px){.welcome-header-bg p{margin-top:-4rem}
+.welcome-header-bg{min-height:430px}
+}@media(max-width:414px){.welcome-header-bg p{margin-top:-1.5rem}
+.welcome-header-bg{min-height:345px}
+}
