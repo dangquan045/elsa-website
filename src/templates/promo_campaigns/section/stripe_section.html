@@ -43,7 +43,7 @@
 <script defer src="{% static "assets/v2/scripts/login-api.min.js" %}?v=0.1.10"></script>
 <script defer src="{% static "assets/v2/scripts/pay-addition-method.min.js" %}?v=0.0.30"></script>
 <script>
-    $(document).ready(function() {
+    document.addEventListener("DOMContentLoaded", function(){
         var scriptElement=document.createElement('script');
         scriptElement.type = 'text/javascript';
         scriptElement.src = 'https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit';
