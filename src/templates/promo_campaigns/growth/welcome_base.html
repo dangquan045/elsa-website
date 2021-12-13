@@ -541,22 +541,23 @@
       $(document).ready(function () {
 
         $('.carousel-inner').slick({
+          lazyLoad: 'ondemand',
           autoplay: true,
           autoplaySpeed: 4000,
-          lazyLoad: 'ondemand',
+          slidesToShow: 1,
           slidesToScroll: 1,
           arrows: false,
-          fade: true,
+          fade: false,
           dots: true,
           adaptiveHeight: true
         });
 
         $('.slider-for').slick({
-          slidesToShow: 1,
           lazyLoad: 'ondemand',
+          slidesToShow: 1,
           slidesToScroll: 1,
           arrows: false,
-          fade: true,
+          fade: false,
           dots: false,
           asNavFor: '.slider-nav'
         });
@@ -573,9 +574,32 @@
         });
 
         $("#testimonial-slider").slick({
-          slidesToShow: 3,
+          slidesToShow: 4,
           slidesToScroll: 1,
-          autoPlay: true
+          autoPlay: true,
+          responsive: [
+        {
+          breakpoint: 1600,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+          },
+        },
+        {
+          breakpoint: 1100,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 1,
+          },
+        },
+        {
+          breakpoint: 576,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+          },
+        },
+      ],
         });
 
         $('.item-slide-width').click(function(){
