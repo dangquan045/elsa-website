@@ -697,4 +697,7 @@ def get_payment_product(code):
         "Elsa-Access": settings.VOUCHER_ELSA_ACCESS
     }
     response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers)
-    return {'status_code': response.status_code, 'content': response.content}
+    status_code = response.status_code
+    if status_code == 404:
+        logger.exception(f"Discount Code {code} not found on Payment server")
+    return {'status_code': status_code, 'content': response.content}
