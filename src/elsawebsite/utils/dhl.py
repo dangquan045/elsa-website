@@ -50,6 +50,8 @@ def get_tracking_status_helper(res):
             _id = item["shipmentID"]
             status = item["events"][0]["status"]
             shipment_status[_id] = status
+    except KeyError as ee:
+        logging.warning(f'get_tracking_status from dhl {ee}')
     except Exception as e:
         logging.exception('get_tracking_status from dhl')
     return shipment_status
