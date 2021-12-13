@@ -91,7 +91,7 @@ tr:first-child{background-color:white}
 #body-section-3 .container-fluid{position:absolute;padding-top:9rem}
 .double-quote{width:auto!important;object-fit:none!important;-webkit-filter:none!important;filter:unset!important;-moz-filter:none!important;-o-filter:none!important;-ms-filter:none!important;background-color:white!important;opacity:1!important}
 .post-slide{background:#fff;margin:20px 15px 20px;border-radius:1.5rem;padding-top:1px}
-.post-img{width:100%;text-align:left;padding-bottom:1.5rem}
+.post-img{width:100%;text-align:left;padding-bottom:1.5rem;height:60px}
 .post-slide .post-content{background:#fff;padding:2rem 2.25rem;border-radius:1.5rem;min-height:415px;box-shadow:0 0 4px rgba(0,0,0,0.15),0px 0 20px rgba(0,0,0,0.1)}
 .post-name{font-size:1.15rem;line-height:1.5rem;padding-top:.5rem;font-weight:600;text-align:left}
 .post-slide .post-description{font-size:1.25rem;line-height:2rem;text-align:left;min-height:290px}

@@ -26,8 +26,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.min.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.min.css" %}?t=1539184998" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.min.css" %}?t=1539184998"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.min.css" %}?t=1539184999" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.min.css" %}?t=1539184999"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/slick.min.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/slick.min.css" %}?t=1539184997"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/slick-theme.min.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -576,9 +576,32 @@
         });
 
         $("#testimonial-slider").slick({
-          slidesToShow: 3,
+          slidesToShow: 4,
           slidesToScroll: 1,
-          autoPlay: true
+          autoPlay: true,
+          responsive: [
+        {
+          breakpoint: 1600,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+          },
+        },
+        {
+          breakpoint: 1100,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 1,
+          },
+        },
+        {
+          breakpoint: 576,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+          },
+        },
+      ],
         });
 
         $('.item-slide-width').click(function(){
