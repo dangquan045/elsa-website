@@ -50,4 +50,11 @@
         document.head.appendChild(scriptElement);
     });
 </script>
-<script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184853"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        var scriptElement=document.createElement('script');
+        scriptElement.type = 'text/javascript';
+        scriptElement.src = '{% static "assets/js/tool/sentry.js" %}?t=1539184853';
+        document.head.appendChild(scriptElement);
+    });
+</script>
