@@ -15,7 +15,7 @@
                     <i class="elsa-icon icon-close"></i>
                 </button>
                 <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto" style="display: none;">
-                    <img class="lazy" data-original="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Create a free account' %}</h4>
                     <p class="decs" style="margin-top: 2px;">
                         {% trans 'This is the same account you use for the ELSA app.' %}<br/>
@@ -30,7 +30,7 @@
                     <button id="facebook-signup-btn"
                             class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                             onclick="checkLoginState('signup');">
-                        <img class="lazy" data-original="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2"/>
+                        <img src="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2"/>
                         {% trans 'Sign up with facebook' %}
                     </button>
                     <!-- facebook signup -->
@@ -74,7 +74,7 @@
                 </div>
                 <!-- login container start -->
                 <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
-                    <img class="lazy" data-original="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <h4 class="font-weight-semibold title">{% trans 'Login to your account' %}</h4>
                     <p class="decs" style="margin-top: 2px;">
                         {% trans "Don't have an account?" %}&nbsp;
@@ -89,7 +89,7 @@
                     <button id="facebook-signup-btn"
                             class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                             onclick="checkLoginState('login');">
-                        <img class="lazy" data-original="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2"/>
+                        <img src="{% static "assets/v2/images/fb-logo.png" %}" alt="" class="facebook-logo mr-2"/>
                         {% trans 'Login with facebook' %}
                     </button>
                     <!-- facebook signup -->
