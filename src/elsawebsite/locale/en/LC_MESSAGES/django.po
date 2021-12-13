@@ -2609,19 +2609,19 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:334
 #: templates/promo_campaigns/welcome_email_lp.html:454
 msgid "Detailed Analysis of Your Speaking Score"
-msgstr ""
+msgstr "Detailed Analysis of Your Speaking Score."
 
 #: templates/promo_campaigns/growth/base.html:172
 #: templates/promo_campaigns/growth/welcome_base.html:169
 #: templates/promo_campaigns/welcome_email_lp.html:290
 msgid "Daily Customized Coaching Program"
-msgstr ""
+msgstr "Daily Customized Coaching Program."
 
 #: templates/promo_campaigns/growth/base.html:177
 #: templates/promo_campaigns/growth/welcome_base.html:174
 #: templates/promo_campaigns/welcome_email_lp.html:295
 msgid "Track Your Progress and Achievements"
-msgstr ""
+msgstr "Track Your Progress and Achievements."
 
 #: templates/promo_campaigns/growth/base.html:185
 #: templates/promo_campaigns/growth/welcome_base.html:182
