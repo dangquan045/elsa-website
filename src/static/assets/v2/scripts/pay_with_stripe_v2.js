@@ -1,5 +1,11 @@
 'use strict';
 
+function trackingError(error) {
+    if (typeof window.tracking_error === 'function') {
+        window.tracking_error(error)
+    }
+}
+
 let STRIPE_DATA = {};
 let SUBSCRIPTION_PAYMENT = {
     order_id: null,
@@ -105,6 +111,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
+        trackingError({errorMessage: 'Stripe: ' + result.error.message});
     } else {
         const membership = $('#stripe-form input[name="item_name"]').val();
         const token = result.token.id;
@@ -281,8 +288,9 @@ async function getPayments() {
             }
 
         },
-    }).fail(function () {
+    }).fail(function (xhr, status, error) {
         showUpgradeErrorModal();
+        trackingError({errorMessage: "Check stripe payment methods: " + status + " " + error});
     });
 }
 
@@ -295,6 +303,7 @@ async function stripeOnetimeOrder(data) {
         ONETIME_PAYMENT = order.getPayment();
     } catch (error) {
         console.log(error);
+        trackingError({errorMessage: "Stripe: " + error.message});
     }
 }
 
@@ -307,6 +316,7 @@ async function stripeSubscriptionOrder(data) {
         SUBSCRIPTION_PAYMENT = order.getPayment();
     } catch (error) {
         console.log(error);
+        trackingError({errorMessage: "Stripe: " + error.message});
     }
 }
 
@@ -387,10 +397,11 @@ function makeOnetimeOrder() {
                     showUpgradeErrorModal();
                 }
             }
-        ).fail(function () {
+        ).fail(function (xhr, status, error) {
             stopLoadingL();
             unlockStripeSubmit();
             showUpgradeErrorModal();
+            trackingError({errorMessage: "Check discount stripe onetime: " + status + " " + error});
         });
     }
 
@@ -436,6 +447,8 @@ function makeOnetimeRequest() {
         if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
             $('#pay-conflict-error').show();
         }
+        trackingError({errorMessage: "Stripe: " + jqXhr.responseJSON.detail})
+
     }
 
     function post() {
@@ -510,8 +523,9 @@ function makeSubscriptionOrder() {
                     [order.membership]: payment.order_id
                 });
             }
-        }).fail(function () {
+        }).fail(function (xhr, status, error) {
             showUpgradeErrorModal();
+            trackingError({errorMessage: "Check discount stripe subscription: " + status + " " + error});
         });
     }
 
@@ -559,6 +573,7 @@ function makeSubscriptionRequest() {
         if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
             $('#pay-conflict-error').show();
         }
+        trackingError({errorMessage: "Stripe: " + jqXhr.responseJSON.detail})
     }
 
     function post() {

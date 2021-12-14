@@ -1,5 +1,11 @@
 'use strict';
 
+function trackingError(error) {
+    if (typeof window.tracking_error === 'function') {
+        window.tracking_error(error)
+    }
+}
+
 var stripe_data = {};
 var sub_stripe_payment = {};
 var products = [];
@@ -47,6 +53,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
+        trackingError({errorMessage: 'Stripe: ' + result.error.message});
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
         var token = result.token.id;
@@ -153,13 +160,14 @@ var payWithCard = function (json) {
                 window.location.href = getThankYouUrl(null, json.order_id);
             }
         },
-        error: function (jqXhr, textStatus, errorThrown) {
+        error: function (jqXhr, status, error) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
                 $('#pay-conflict-error').show();
             }
+            trackingError({errorMessage: "Stripe: " + jqXhr.responseJSON.detail})
         }
     });
 };
@@ -194,6 +202,7 @@ var payWithCardSubscription = function (token, json) {
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
                 $('#pay-conflict-error').show();
             }
+            trackingError({errorMessage: "Stripe: " + jqXhr.responseJSON.detail})
         }
     });
 };
@@ -266,10 +275,11 @@ var onetimeStripeOrder = function (token) {
                     showUpgradeErrorModal();
                 }
             }
-        ).fail(function () {
+        ).fail(function (xhr, status, error) {
             stopLoadingL();
             unlockStripeSubmit();
             showUpgradeErrorModal();
+            trackingError({errorMessage: "Check discount stripe onetime: " + status + " " + error});
         });
     }
 };
@@ -295,8 +305,9 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
         success: function (data) {
             callback_create_stripe_order(data)
         }
-    }).fail(function () {
+    }).fail(function (xhr, status, error) {
         showUpgradeErrorModal();
+        trackingError({errorMessage: "Check discount stripe subscription: " + status + " " + error});
     });
 };
 
@@ -313,6 +324,7 @@ function getProducts(membership) {
         // if package not exist in subscription then show error
         console.log(prices.subscription, _membership);
         showUpgradeErrorModal();
+        trackingError({errorMessage: "Package does not exist in subscription: " + _membership});
     }
 }
 
@@ -341,8 +353,9 @@ function getPayments() {
             }
 
         },
-    }).fail(function () {
+    }).fail(function (xhr, status, error) {
         showUpgradeErrorModal();
+        trackingError({errorMessage: "Check stripe payment methods: " + status + " " + error});
     });
 }
 
@@ -365,6 +378,7 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
         stopLoadingL();
     } catch (error) {
         console.log(error);
+        trackingError({errorMessage: "Stripe: " + error.message});
     }
 }
 
@@ -377,6 +391,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         getProducts(_package);
     } catch (error) {
         console.log(error);
+        trackingError({errorMessage: "Stripe: " + error.message});
     }
     stopLoadingL();
 }

@@ -307,7 +307,14 @@
         </div>
     </div>
     {% include "pieces/loader.html" %}
+    <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
+    <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184855"></script>
     <script type="text/javascript">
+        function trackingError(error) {
+            if (typeof window.tracking_error === 'function') {
+                window.tracking_error(error)
+            }
+        }
         var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.co{% else %}https://payment.elsanow.co{% endif %}";
         var checkVoucher;
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
@@ -412,6 +419,7 @@
                         stopLoadingL();
                         $('.not-create-yet').show();
                         console.log(errorThrown);
+                        trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
                     }
                 });
             } else {
@@ -451,6 +459,7 @@
                     error: function (jqXhr, textStatus, errorThrown) {
                         stopLoadingL();
                         console.log(errorThrown);
+                        trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
                     }
                 });
             } else {
@@ -480,6 +489,7 @@
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);
+                        trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
                     }
                 });
             } else {

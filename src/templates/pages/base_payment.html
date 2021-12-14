@@ -173,18 +173,6 @@
     {% endif %}
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
-{% if method and method == 'paypal' and discount_code and discount_code == 'BDSEACTH' %}
-    {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
-{% endif %}
-{% if method and method == 'paypal' and discount_code and discount_code == 'BDUNYTH' %}
-    {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
-{% endif %}
 
 {% if query_dict and query_dict.utm_source == 'Blitz' %}
     <noscript>
