@@ -8,7 +8,7 @@ function addScript( src, callback ) {
 var sentry_sdk_script = document.createElement('script');
 
 sentry_sdk_script.setAttribute('src','https://browser.sentry-cdn.com/6.16.1/bundle.tracing.min.js');
-sentry_sdk_script.setAttribute('integrity','sha384-1k7XKRQgqjUbNyG2sI+qsY8HTHMOeLdycMx6hoGuNSANZ3WrMa3LXkr+M4t+SIpF');
+sentry_sdk_script.setAttribute('integrity','sha384-hySah00SvKME+98UjlzyfP852AXjPPTh2vgJu26gFcwTlZ02/zm82SINaKTKwIX2');
 sentry_sdk_script.setAttribute('crossorigin','anonymous');
 
 sentry_sdk_script.onload = function() {
