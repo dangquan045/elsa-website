@@ -1,3 +1,9 @@
+function trackingError(error) {
+    if (typeof window.tracking_error === 'function') {
+        window.tracking_error(error)
+    }
+}
+
 function selectOriginPackage(package) {
     if (package === 'lifetime_membership') {
         selectPackage('life_time');
@@ -13,6 +19,8 @@ function selectOriginPackage(package) {
         selectPackage('one_month')
     } else if (package === 'one_day_credit') {
         selectPackage('one_day')
+    } else {
+        trackingError({errorMessage: 'wrong package: ' + package})
     }
 }
 
@@ -91,10 +99,12 @@ var showPayErrorAlert = function (message) {
     setTimeout(function () {
         $("#pay-error").fadeOut(1500);
     }, 4000);
+    trackingError({errorMessage: message})
 }
 
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
+        trackingError({errorMessage: 'Missing login/signup popup'});
         return;
     }
     $("#js-elsa-signup").modal('hide');
@@ -172,6 +182,7 @@ var getEmailPaymentForm = function () {
         var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
         return email_payment_form;
     } catch (error) {
+        trackingError({errorMessage: 'get email: ' + error.message})
         return ''
     }
 }

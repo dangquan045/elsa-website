@@ -408,12 +408,16 @@ $("document").ready(function () {
     $('#change2-login-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-signup-container').hide();
-        $('#js-elsa-login-container').show();
+        $('#js-elsa-login-container').show(400, function(){
+            $(this).trigger('show');
+        });
     });
 
     $('#change2-signup-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-login-container').hide();
-        $('#js-elsa-signup-container').show();
+        $('#js-elsa-signup-container').show(400, function(){
+            $(this).trigger('show');
+        });
     });
 });
