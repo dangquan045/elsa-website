@@ -6,6 +6,8 @@ import logging
 import urllib.parse
 import datetime
 import uuid
+
+from django.conf import settings
 from django.utils import timezone
 import pytz
 import requests
@@ -15,7 +17,6 @@ import time
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder
-from elsawebsite import settings
 
 logger = logging.getLogger(__name__)
 
