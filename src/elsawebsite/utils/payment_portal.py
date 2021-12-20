@@ -429,11 +429,11 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
 
 
 def generate_shopee_signature(request_json, key):
-    return hmac.new(key, request_json, hashlib.sha256).digest().encode('base64').rstrip("\n")
+    return base64.b64encode(hmac.new(key.encode(), json.dumps(request_json).encode("utf-8"), hashlib.sha256).digest()).decode()
 
 
 def generate_redirect_shopee_signature(queystring, key):
-    return base64.urlsafe_b64encode(hmac.new(key, queystring, hashlib.sha256).digest()).rstrip("\n")
+    return base64.urlsafe_b64encode(hmac.new(key.encode(), queystring.encode("utf-8"), hashlib.sha256).digest()).decode()
 
 
 def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
