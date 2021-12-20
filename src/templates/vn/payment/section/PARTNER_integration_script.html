@@ -41,8 +41,8 @@ window.aff_click_id_param_name = window.aff_click_id_param_name || "PARTNER_CLIC
 var click_id = _fnc.getURLParameters(window.aff_click_id_param_name);
 if (typeof click_id !== undefined && click_id){
     rd = 30;
-    _fnc.setCookie(window.aff_click_id_param_name, click_id, rd);
-    _fnc.setCookie(window.aff_click_id_param_name.toLowerCase(), click_id, rd);
+    _fnc.setCookie(window.aff_click_id_cookie_name, click_id, rd);
+    _fnc.setCookie(window.aff_click_id_cookie_name.toLowerCase(), click_id, rd);
 }
 
 </script>
