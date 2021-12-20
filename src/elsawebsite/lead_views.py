@@ -107,6 +107,8 @@ class NewPaymentVNAffiliate(NewPayment):
     allow_paypal = False
     tracking_lead = False
     not_allow_cod = True
+    if settings.ELSA_STAGE != 'production':
+        allow_paypal = True
 
 
 # @log_cookie_all_view_function
@@ -207,6 +209,8 @@ class DiscountAPI(BaseLeadView):
         payoo_params = {}
         momo_url = {}
         payoo_qr = {}
+        shopee_qr = {}
+        shopee = {}
         if self.gen_payment_params or is_valid:
             if data['method'] == 'payoo':
                 payoo_params = self.generate_payoo_params(new_price, order_description, data['membership'],
@@ -215,13 +219,6 @@ class DiscountAPI(BaseLeadView):
                                                           price_reducing_code=data['voucher'], data_type=data['type'],
                                                           lead_source=data['lead_source'],
                                                           )
-            if data['method'] == 'momo':
-                momo_url = {
-                    'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
-                                                       data['discount_code'], data['email'], data['phone'],
-                                                       data['name'],
-                                                       data['type'], price_reducing_code=data['voucher'],
-                                                       lead_source=data['lead_source']), }
             if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
                     'payoo_qr': self.generate_payoo_qr(new_price,
@@ -233,10 +230,38 @@ class DiscountAPI(BaseLeadView):
                                                        price_reducing_code=data['voucher'],
                                                        )
                 }
+            if data['method'] == 'momo':
+                momo_url = {
+                    'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
+                                                       data['discount_code'], data['email'], data['phone'],
+                                                       data['name'],
+                                                       data['type'], price_reducing_code=data['voucher'],
+                                                       lead_source=data['lead_source']), }
+            if data['method'] == 'shopee-qr':
+                shopee_qr = {
+                    'shopee_qr': self.generate_shopee_qr(data['crm_id'], data['membership'], new_price, order_description,
+                                                       data['discount_code'], data['email'], data['phone'],
+                                                       data['name'],
+                                                       data['type'], price_reducing_code=data['voucher'],
+                                                       lead_source=data['lead_source']
+                                                         )
+                }
+            if data['method'] == 'shopee-mobile':
+                shopee = {
+                    'shopee-mobile': self.generate_shopee_mobile(data['crm_id'], data['membership'], new_price, order_description,
+                                                       data['discount_code'], data['email'], data['phone'],
+                                                       data['name'],
+                                                       data['type'], price_reducing_code=data['voucher'],
+                                                       lead_source=data['lead_source']
+                                                         )
+                }
+
         return {
             **payoo_params,
             **momo_url,
             **payoo_qr,
+            **shopee_qr,
+            **shopee,
         }
 
     @staticmethod
@@ -810,6 +835,32 @@ class StripeSubOrder(BaseLeadView):
             'user_token': user_token,
         }
         return HttpResponse(json.dumps(obj), content_type='application/json')
+
+
+class ShopeeQRCode(DiscountMultiAPI):
+    http_method_names = ['get']
+    get_api = 'gen shopee params qr'
+    payment_method = 'shopee-qr'
+    gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
+
+    def get(self, request):
+        data = self.get_data(request.GET, request)
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse(res['shopee-qr'])
+
+
+class ShopeeCode(DiscountMultiAPI):
+    http_method_names = ['get']
+    get_api = 'gen shopee params'
+    payment_method = 'shopee-mobile'
+    gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
+
+    def get(self, request):
+        data = self.get_data(request.GET, request)
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse(res['shopee-mobile'])
 
 
 class PayooQRCode(DiscountMultiAPI):
