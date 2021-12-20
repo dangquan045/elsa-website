@@ -28,6 +28,7 @@ urlpatterns = [
     url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
     url(r"^new-payment/thank-you/fundiin", payment_views.Fundiin.as_view(), name="fundiin_get"),
+    url(r"^thank-you/shopee", payment_views.ShopeeNotify.as_view(), name="shopee_get"),
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
     url(r"^notify_shopee$", payment_views.ShopeeNotify.as_view(), name="notify_shopee_post"),
