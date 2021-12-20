@@ -406,7 +406,7 @@ class Rentracks(AccessTrade):
 
     create_new_order = False
     close_won = True
-    close_lost = False
+    close_lost = True
 
     @classmethod
     def _prepare_new_body(cls, record_id, package, click_id, price, discount, name='', phone='', c_email='',
@@ -456,6 +456,7 @@ class Rentracks(AccessTrade):
                 "rtsp": click_id,
                 "reject_reason": reason or "cancelled by customer",
                 "prd_code": product_code,
+                "email": c_email,
             }
         return body
 
