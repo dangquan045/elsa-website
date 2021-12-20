@@ -36,12 +36,13 @@
         return "";
     }
 }
-
-var click_id = _fnc.getURLParameters('click_id');
+window.aff_click_id_param_name = window.aff_click_id_param_name || 'click_id';
+window.aff_click_id_param_name = window.aff_click_id_param_name || "PARTNER_CLICKID";
+var click_id = _fnc.getURLParameters(window.aff_click_id_param_name);
 if (typeof click_id !== undefined && click_id){
     rd = 30;
-    _fnc.setCookie("PARTNER_CLICKID", click_id, rd);
-    _fnc.setCookie("partner_clickid", click_id, rd);
+    _fnc.setCookie(window.aff_click_id_param_name, click_id, rd);
+    _fnc.setCookie(window.aff_click_id_param_name.toLowerCase(), click_id, rd);
 }
 
 </script>
