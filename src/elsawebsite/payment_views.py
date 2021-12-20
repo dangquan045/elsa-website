@@ -19,7 +19,8 @@ from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment,
 from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
-from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak
+from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak, \
+    generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
@@ -1722,6 +1723,153 @@ class MomoReturn(BasePaymentViewVN):
             return self.process(request, request.POST.dict())
         except:
             logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
+
+
+class ShopeeNotify(BasePaymentViewVN):
+    _tweak = ShopeeTweak
+    _method = settings.SHOPEE_METHOD
+    _country_code = 'VN'
+    _default_currency = 'VND'
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        return_url?amount=1000&client_id=11000193&reference_id=Test_returnURL_015&result_code=204 &signature=LZJKgra6apb8-wNJE7pDEVNbiVfq5uzhfk41YJJLr1E%3D
+        """
+        country = get_ip(request)
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
+        result_code = request.GET.get('result_code', '')
+        amount = request.GET.get('amount', '')
+        order_id = request.GET.get('reference_id', '')
+        transaction_sn = request.GET.get('transaction_sn', '')
+        client_id = request.GET.get('client_id', '')
+        signature = request.GET.get('signature', '')
+        if result_code == 201:
+            return render(request, fail_template,
+                          {"error_message": "Thanh toán đã bị huỷ, vui lòng thực hiện lại."})
+        elif result_code == 202:
+            return render(request, fail_template,
+                          {"error_message": "Thanh toán không thành công, vui lòng thực hiện lại."})
+        elif result_code == 204:
+            return render(request, fail_template,
+                          {"error_message": "Hết hạn thanh toán, vui lòng thực hiện lại."})
+
+        key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
+            else settings.SHOPEE_SECRET_KEY_APP
+        data = request.META['QUERY_STRING']
+        check_signature = generate_redirect_shopee_signature(data, key)
+        if signature != check_signature:
+            return render(request, fail_template,
+                          {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
+
+        try:
+            self.wait_for_voucher(order_id)
+        except:
+            logger.exception('wait_for_voucher on momo thankyou api')
+            return render(request, fail_template,
+                          {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            self._tweak.get_user_info(order_id)
+        if discount_code == 'SUBSCRIPT':
+            # wait for subsciption and show result if success, return voucher (manual redeem) if false
+            try:
+                self.wait_for_auto_redeem(order_id)
+                page_template = 'vn/subscribes/thankyou.html'
+                return render(request, page_template,
+                              {
+                                  "amt": amount, "currency": "VND",
+                                  "facebook_pixel": ["325175681738700"],
+                                  "data_layer_id": crm_id, "data_layer_amount": amount
+                              })
+            except:
+                logger.exception('wait_for_auto_redeem on momo thankyou api')
+
+        voucher_list = self.get_voucher_list(order_id)
+        # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
+        name = 'quý khách hàng'
+        customer_email = 'EMAIL'
+        return render(request, page_template,
+                      {
+                          "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                          "discount_code": discount_code, "is_auto_redeem": False,
+                          "amt": amount, "currency": "VND",
+                          "facebook_pixel": ["325175681738700"],
+                          "data_layer_id": crm_id, "data_layer_amount": amount,
+                          "method": "momo",
+                      })
+
+    def process(self, request, data_post):
+        device = get_device(request)
+        logger.debug("device: ", device)
+
+        country = get_ip(request)
+        ip = request.META.get("HTTP_CF_CONNECTING_IP")
+        if ip not in settings.SHOPEE_IPS:
+            logger.warning(f'Shopee Post :: IP not in range')
+            return HttpResponse(json.dumps({
+                "errcode": 1,
+                "debug_msg": 'IP not in range',
+            }), content_type='application/json')
+        order_no = data_post.get('reference_id')
+        client_id = request.META.get("X-Airpay-ClientId")
+        signature = request.META.get("X-Airpay-Req-H")
+        key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
+            else settings.SHOPEE_SECRET_KEY_APP
+
+        check_signature = generate_shopee_signature(data_post, key)
+
+        if signature != check_signature:
+            logger.warning(
+                f'Shopee Post :: signature {signature} != check_signature {check_signature}')
+            return HttpResponse(json.dumps({
+                "errcode": 2,
+                "debug_msg": 'Signature not match',
+            }), content_type='application/json')
+
+
+        try:
+            # voucher_created = self.check_voucher_created(order_no)
+            voucher_list = self.get_voucher_list(order_no)
+        except Exception as e:
+            logger.exception(f"No voucher created for: {order_no}. Will create new one.")
+            voucher_list = False
+        if not voucher_list:
+            quantity = 1
+            device = ''
+            method = self._method
+            currency = self._default_currency
+            vnd_amount = data_post.get('amount') / 100
+            amount = self.convert_to_usd(vnd_amount, 'vnd')
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info(order_no)
+            if not discount_code:
+                discount_code = 'TELVI'
+            customer_email = payer_email
+            customer_name = name
+            payment_info = data_post
+            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, currency.lower(),
+                                                device, method, payment_info)
+
+            return HttpResponse(json.dumps({
+                "errcode": 0,
+                "debug_msg": 'success',
+            }), content_type='application/json')
+        else:
+            return HttpResponse(json.dumps({
+                "errcode": 0,
+                "debug_msg": 'success',
+            }), content_type='application/json')
+
+    def post(self, request):
+        try:
+            return self.process(request, request.POST.dict())
+        except:
+            logger.exception(f'Shoppe Post :: {dict(request.POST.dict())}')
 
 
 class PaymentFix(BasePaymentViewVN):

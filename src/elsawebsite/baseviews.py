@@ -133,26 +133,6 @@ class BaseView(View):
         return _['order_description'], _['discount_price']
 
     @staticmethod
-    def generate_momo_url(*args, **kwargs):
-        return payment_portal.generate_momo_url(*args, **kwargs)
-
-    @staticmethod
-    def generate_payoo_params(*args, **kwargs):
-        return payment_portal.generate_payoo_params(*args, **kwargs)
-
-    @staticmethod
-    def generate_order_stripe_sub(*args, **kwargs):
-        return payment_portal.generate_stripe_sub_order(*args, **kwargs)
-
-    @staticmethod
-    def generate_payoo_qr(*args, **kwargs):
-        return payment_portal.generate_payoo_qr(*args, **kwargs)
-
-    @staticmethod
-    def generate_payoo_order(*args):
-        return payment_portal.generate_payoo_order(*args)
-
-    @staticmethod
     def is_mobile(request):
         mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
         if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):
@@ -351,7 +331,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                                              price_reducing_code=price_reducing_code,
                                                              voucher_dict=voucher_dict)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
+            if method in settings.NON_VIETNAMESE_METHODS:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
@@ -1449,7 +1429,7 @@ class BaseLead(BasePaymentView):
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
-            return self.generate_momo_url(record_id, membership, amount, order_description,
+            return payment_portal.generate_momo_url(record_id, membership, amount, order_description,
                                           discount_code, email, phone, name, _type, lead_source=lead_source,
                                           )
         except Exception as e:

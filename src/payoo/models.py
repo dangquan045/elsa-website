@@ -24,6 +24,14 @@ class PaymentOrder(models.Model):
             return None
 
     @classmethod
+    def get_orders(cls, crm_id):
+        try:
+            return cls.objects.filter(order_no__lte=f'{crm_id}z', order_no__gte=crm_id)
+        except cls.DoesNotExist:
+            logger.warning(f'[DoesNotExist] crm_id: {crm_id} does not exist in table {cls.__name__}')
+            return None
+
+    @classmethod
     def update_or_create(cls, **kwargs):
         try:
             return cls.objects.update_or_create(defaults=kwargs, order_no=kwargs.get('order_no', ''))
@@ -61,4 +69,8 @@ class StripeSubOrder(PaymentOrder):
 
 
 class StripeOnetimeOrder(PaymentOrder):
+    pass
+
+
+class ShopeeOrder(PaymentOrder):
     pass
