@@ -393,11 +393,80 @@ class Dinos(AccessTrade):
         return body
 
 
+class Rentracks(AccessTrade):
+    headers = None
+    url = 'https://track.rentracksw.com/secure/es_extra.html'
+    class_name = 'Rentracks'
+    lower_security = False
+    domain = 'https://track.rentracksw.com'
+    create_method = 'get'
+    close_method = 'get'
+    query_key = 'rtsp'  # query param appear on landing page url, eg. ?rtsp=
+    cookie_key = 'RTSP'  # cookie key that affiliate script use to save click_id
+
+    create_new_order = False
+    close_won = True
+    close_lost = True
+
+    @classmethod
+    def _prepare_new_body(cls, record_id, package, click_id, price, discount, name='', phone='', c_email='',
+                          transaction_time=''):
+        # if not transaction_time:
+        #     transaction_time = (timezone.now() + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
+        return {
+            "pid": 132283,
+            "cinfo": record_id,  # -- Mã đơn hàng
+            # "order_time": transaction_time,
+            "price": price,
+            "status": "pending",  # {pending / approved / reject},
+            "reoccur": 1,
+            "rtsp": click_id,
+            "email": c_email,
+            "prd_code": package,
+        }
+
+    @classmethod
+    def _prepare_close_body(cls, transaction_id, product_code='', close='lost',
+                            click_id='', reason='', price=0,
+                            name='',
+                            phone='',
+                            c_email=''
+                            ):
+        if close == 'won':
+            body = {
+                "pid": 132283,
+                "cinfo": transaction_id,  # -- Mã đơn hàng
+                # "order_time": transaction_time,
+                "price": price,
+                "status": "approved",  # {pending / approved / reject},
+                "reoccur": 1,
+                "rtsp": click_id,
+                # "reject_reason": reason,
+                "prd_code": product_code,
+                "email": c_email,
+            }
+        else:
+            body = {
+                "pid": 132283,
+                "cinfo": transaction_id,  # -- Mã đơn hàng
+                # "order_time": transaction_time,
+                "price": price,
+                "status": "rejected",  # {pending / approved / reject},
+                "reoccur": 1,
+                "rtsp": click_id,
+                "reject_reason": reason or "cancelled by customer",
+                "prd_code": product_code,
+                "email": c_email,
+            }
+        return body
+
+
 def get_class(lead_source):
     _ = {
         'Affiliate_ACCESSTRADE': AccessTrade,
         'Affiliate_ADPIA': Adpia,
         'Affiliate_dinos': Dinos,
+        'Affiliate_Rentracks': Rentracks,
     }
     return _.get(lead_source)
 
