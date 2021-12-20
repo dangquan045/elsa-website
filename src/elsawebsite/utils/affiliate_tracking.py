@@ -402,9 +402,9 @@ class Rentracks(AccessTrade):
     create_method = 'get'
     close_method = 'get'
     query_key = 'rtsp'  # query param appear on landing page url, eg. ?rtsp=
-    cookie_key = 'RTSP'  # cookie key that affiliate script use to save click_id
+    cookie_key = 'RTSP_CLICKID'  # cookie key that affiliate script use to save click_id
 
-    create_new_order = False
+    create_new_order = True
     close_won = True
     close_lost = True
 

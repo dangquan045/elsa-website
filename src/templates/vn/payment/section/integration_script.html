@@ -6,7 +6,7 @@
 	<script>
 		{% if lead_source == 'Affiliate_Rentracks' %}
 		var aff_click_id_param_name = 'rtsp';
-		var aff_click_id_cookie_name = 'RTSP';
+		var aff_click_id_cookie_name = 'RTSP_CLICKID';
 		{% else %}
 		var aff_click_id_param_name = "{{aff_click_id|default:'click_id'}}";
 		var aff_click_id_cookie_name = "{{aff_cookie|default:'PARTNER_CLICKID'}}";
