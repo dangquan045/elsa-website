@@ -58,3 +58,12 @@
         document.head.appendChild(scriptElement);
     });
 </script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        var scriptElement=document.createElement('script');
+        scriptElement.type = 'text/javascript';
+        scriptElement.src = '{% static "assets/js/tool/amplitude.js" %}?t=1539184853';
+        document.head.appendChild(scriptElement);
+    });
+</script>
