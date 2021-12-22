@@ -525,7 +525,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
     if method == 'mobile':
         mobile_params = {
             'platform_type': 'mweb',
-            'return_url': f'{settings.DOMAIN}/payment/thank-you/shopeepay'
+            'return_url': f'{settings.DOMAIN}/payment/thank-you/shopee'
         }
     request_data = {
         "request_id": order_no,
