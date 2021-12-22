@@ -23,7 +23,7 @@ SENSITIVE_URLS = [
 def real_ip(request, log=False):
     try:
         if log:
-            logger.info(f'Header {request.META}')
+            # logger.info(f'Header {request.META}')
             request_body = ''
             try:
                 request_body = request.body

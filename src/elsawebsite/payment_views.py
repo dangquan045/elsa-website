@@ -1736,7 +1736,8 @@ class ShopeeNotify(BasePaymentViewVN):
         Wait for voucher being created and show customer
         return_url?amount=1000&client_id=11000193&reference_id=Test_returnURL_015&result_code=204 &signature=LZJKgra6apb8-wNJE7pDEVNbiVfq5uzhfk41YJJLr1E%3D
         """
-        country = get_ip(request)
+        # country = get_ip(request)
+        country = self._country_code
         page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         result_code = request.GET.get('result_code', '')
@@ -1803,7 +1804,7 @@ class ShopeeNotify(BasePaymentViewVN):
         device = get_device(request)
         logger.debug("device: ", device)
 
-        country = get_ip(request)
+        # country = get_ip(request)
         ip = request.META.get("HTTP_CF_CONNECTING_IP")
         if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
             logger.warning(f'Shopee Post :: IP not in range')
@@ -1812,8 +1813,8 @@ class ShopeeNotify(BasePaymentViewVN):
                 "debug_msg": 'IP not in range',
             }), content_type='application/json')
         order_no = data_post.get('reference_id')
-        client_id = request.META.get("X-Airpay-ClientId")
-        signature = request.META.get("X-Airpay-Req-H")
+        client_id = request.META.get("HTTP_X_AIRPAY_CLIENTID")
+        signature = request.META.get("HTTP_X_AIRPAY_REQ_H")
         key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
             else settings.SHOPEE_SECRET_KEY_APP
 
