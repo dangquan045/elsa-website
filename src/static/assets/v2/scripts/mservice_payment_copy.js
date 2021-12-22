@@ -386,6 +386,17 @@ payment.handleQRCode = function (result, show_qr=false) {
     }
 }
 
+function showError() {
+    var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+        'Thanh toán này hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+        'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+        'Email: support@elsanow.io';
+    swal({
+        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+        text: alert_text,
+        icon: "error"
+    });
+}
 
 function showShopeeQR() {
     var alert_text = 'Vui lòng đợi trong giây lát...';
@@ -402,7 +413,7 @@ function showShopeeQR() {
 }
 
 payment.payWithShopeeQRCode = function () {
-    if (payment.shopeeQR) {
+    if (payment.shopeeQR && payment.shopeeQR.qr_url) {
         showShopeeQR()
     } else {
         payment.orderInformation['voucher'] = $('#discount-input').val();
@@ -414,6 +425,10 @@ payment.payWithShopeeQRCode = function () {
             success: function (result) {
                 payment.handleShopeeQRCode(result, true);
             }
+        }).fail(function (xhr, status, error) {
+            console.log(error);
+            logError('Shopee qr error', {error: error});
+            showError()
         });
     }
 }
@@ -431,6 +446,10 @@ payment.payWithShopee = function () {
             success: function (result) {
                 payment.handleShopeeCode(result);
             }
+        }).fail(function (xhr, status, error) {
+            console.log(error);
+            logError('Shopee mobile error', {error: error});
+            showError()
         });
     }
 }
@@ -442,15 +461,7 @@ payment.handleShopeeCode = function (result) {
     } else {
         console.log(result);
         logError('Shopee mobile error', result);
-        var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
-            'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
-            'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
-            'Email: support@elsanow.io';
-        swal({
-            title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
-            text: alert_text,
-            icon: "error"
-        });
+        showError()
     }
 }
 
@@ -458,20 +469,12 @@ payment.handleShopeeQRCode = function (result, show_qr=false) {
     if (result.is_error === false) {
         payment.shopeeQR = result.response       
         if (show_qr) {
-            payWithShopeeQRCode();
+            showShopeeQR();
         }
     } else {
         console.log(result);
         logError('Shopee QR error', result);
-        var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
-            'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
-            'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
-            'Email: support@elsanow.io';
-        swal({
-            title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
-            text: alert_text,
-            icon: "error"
-        });
+        showError()
     }
 }
 

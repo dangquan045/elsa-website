@@ -1805,7 +1805,7 @@ class ShopeeNotify(BasePaymentViewVN):
 
         country = get_ip(request)
         ip = request.META.get("HTTP_CF_CONNECTING_IP")
-        if ip not in settings.SHOPEE_IPS:
+        if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
             logger.warning(f'Shopee Post :: IP not in range')
             return HttpResponse(json.dumps({
                 "errcode": 1,

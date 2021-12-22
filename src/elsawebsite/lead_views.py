@@ -106,7 +106,7 @@ class NewPaymentVNAffiliate(NewPayment):
     prefix_default = 'INFVN'
     allow_paypal = False
     tracking_lead = False
-    not_allow_cod = True
+    not_allow_cod = settings.AFFILIATE_NOT_ALLOW_COD
     if settings.ELSA_STAGE != 'production':
         allow_paypal = True
 
@@ -239,7 +239,7 @@ class DiscountAPI(BaseLeadView):
                                                        lead_source=data['lead_source']), }
             if data['method'] == 'shopee-qr':
                 shopee_qr = {
-                    'shopee_qr': payment_portal.generate_shopee_qr(data['crm_id'], data['membership'], new_price, order_description,
+                    data['method']: payment_portal.generate_shopee_qr(data['crm_id'], data['membership'], new_price, order_description,
                                                        data['discount_code'], data['email'], data['phone'],
                                                        data['name'],
                                                        data['type'], price_reducing_code=data['voucher'],
@@ -248,7 +248,7 @@ class DiscountAPI(BaseLeadView):
                 }
             if data['method'] == 'shopee-mobile':
                 shopee = {
-                    'shopee-mobile': payment_portal.generate_shopee_mobile(data['crm_id'], data['membership'], new_price, order_description,
+                    data['method']: payment_portal.generate_shopee_mobile(data['crm_id'], data['membership'], new_price, order_description,
                                                        data['discount_code'], data['email'], data['phone'],
                                                        data['name'],
                                                        data['type'], price_reducing_code=data['voucher'],
@@ -847,7 +847,7 @@ class ShopeeQRCode(DiscountMultiAPI):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        return JsonResponse(res['shopee-qr'])
+        return JsonResponse(res[self.payment_method])
 
 
 class ShopeeCode(DiscountMultiAPI):
@@ -860,7 +860,7 @@ class ShopeeCode(DiscountMultiAPI):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        return JsonResponse(res['shopee-mobile'])
+        return JsonResponse(res[self.payment_method])
 
 
 class PayooQRCode(DiscountMultiAPI):

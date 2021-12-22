@@ -450,6 +450,36 @@ def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code
                                    method='mobile')
 
 
+def get_shopee_pay_status(order_no, amount, method="qr"):
+    amount_order = max(int(amount), 0) * 100
+    request_data = {
+        "request_id": order_no,
+        "amount": amount_order,
+        "currency": "VND",
+        "merchant_ext_id": settings.SHOPEE_MERCHANT_EXT_ID,
+        "store_ext_id": settings.SHOPEE_STORE_EXT_ID,
+        "reference_id": order_no,
+        "transaction_type": 13,
+    }
+    headers = {
+        'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
+        'X-Airpay-Req-H': generate_shopee_signature(request_data,
+                                                    settings.SHOPEE_SECRET_KEY_WEB if method == 'qr'
+                                                    else settings.SHOPEE_SECRET_KEY_APP),
+    }
+    try:
+        url = f"{settings.SHOPEE_PAYMENT_URL}/v3/merchant-host/transaction/check"
+        resp = requests.post(
+            url=url,
+            headers=headers,
+            json=request_data,
+            verify=False
+        )
+        return resp.json()
+    except Exception as e:
+        return {}
+
+
 def generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='', method='qr'):
     amount_order = max(int(amount), 0) * 100

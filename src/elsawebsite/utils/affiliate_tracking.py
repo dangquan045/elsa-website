@@ -490,10 +490,14 @@ def _create_order(lead_source, *args, **kwargs):
 class Affiliate:
     @staticmethod
     def postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=None, method="COD"):
+        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+            return
         return _create_order(lead_source, web_tracking_lead_source, lead_id, method=method, cookie=cookie)
 
     @staticmethod
     def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
+        if settings.AFFILIATE_NOT_ALLOW_COD:
+            return
         return _order_cod_close_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
                                      price=price, reason=reason, cookie=cookie,)
 
@@ -502,5 +506,7 @@ class Affiliate:
         """
         create an order and close it (default won)
         """
+        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+            return
         return _order(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method, close=close,
                       cookie=cookie)
