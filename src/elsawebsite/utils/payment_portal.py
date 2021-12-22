@@ -164,7 +164,7 @@ class Tweak2(Tweak):
 
     @classmethod
     def build_order_no(cls, order_id):
-        order_no = f"{cls._prefix}{order_id}"
+        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
         return order_no
 
     @classmethod
@@ -503,7 +503,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
         "response": {}
     }
 
-    session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code,
+    session = ShopeeTweak.combine_info(crm_id, membership, phone, email, discount_code,
                                       price_reducing_code, data_type,
                                       name, lead_source)
     order_no = ShopeeTweak.create_order_no(crm_id, session,

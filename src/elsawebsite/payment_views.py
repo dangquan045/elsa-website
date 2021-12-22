@@ -1839,7 +1839,7 @@ class ShopeeNotify(BasePaymentViewVN):
             device = ''
             method = self._method
             currency = self._default_currency
-            vnd_amount = data_post.get('amount') / 100
+            vnd_amount = int(data_post.get('amount')) / 100
             amount = self.convert_to_usd(vnd_amount, 'vnd')
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
                 self._tweak.get_user_info(order_no)
