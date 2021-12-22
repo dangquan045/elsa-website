@@ -338,6 +338,9 @@ payment.checkShopeeQR = function(order_no, amount) {
         dataType: 'json',
         success: function (result) {
             if (result.transaction && result.transaction.status == 3 && payment.shopeeQR.q) {
+                payment.wait = 1000;
+                if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
+                showRedirectMessage();
                 location.href = `/payment/thank-you/shopee?${decodeBase64(payment.shopeeQR.q)}`
             }
         }
@@ -420,6 +423,16 @@ payment.handleQRCode = function (result, show_qr=false) {
     }
 }
 
+
+function showRedirectMessage() {
+    var alert_text = 'Đang chuyển hướng ...';
+    swal({
+        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+        text: alert_text,
+        icon: "success"
+    });
+}
+
 function showError() {
     var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
         'Thanh toán này hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
@@ -447,7 +460,7 @@ function showShopeeQR() {
         '<span>Sau khi bạn thanh toán hãy đợi chúng tôi kiểm tra kết quả.</span></div>');
     payment.checkShopeeQRInterval = setInterval(function () {
         console.log(payment.wait)
-        if (payment.wait % 5000 === 0) {
+        if (payment.wait % 9000 === 0) {
             payment.checkShopeeQR(payment.shopeeQR.request_id, payment.shopeeQR.amount);
         }  
         payment.wait += 1000;
