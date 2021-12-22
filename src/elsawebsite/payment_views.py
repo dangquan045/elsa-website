@@ -1868,9 +1868,9 @@ class ShopeeNotify(BasePaymentViewVN):
 
     def post(self, request):
         try:
-            return self.process(request, request.POST.dict())
+            return self.process(request, request.POST.dict() or json.loads(request.body))
         except:
-            logger.exception(f'Shoppe Post :: {dict(request.POST.dict())}')
+            logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 
 
 class PaymentFix(BasePaymentViewVN):
