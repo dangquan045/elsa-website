@@ -432,6 +432,10 @@ def generate_shopee_signature(request_json, key):
     return base64.b64encode(hmac.new(key.encode(), json.dumps(request_json).encode("utf-8"), hashlib.sha256).digest()).decode()
 
 
+def generate_shopee_signature_check(body, key):
+    return base64.b64encode(hmac.new(key.encode(), body, hashlib.sha256).digest()).decode()
+
+
 def generate_redirect_shopee_signature(queystring, key):
     return base64.urlsafe_b64encode(hmac.new(key.encode(), queystring.encode("utf-8"), hashlib.sha256).digest()).decode()
 
@@ -584,6 +588,11 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
 
     data['message'] = "Successfully"
     data['response'] = response_data
+    if method == 'qr':
+        q = f'amount={amount}&client_id={settings.SHOPEE_CLIENT_ID_WEB}&reference_id={order_no}&result_code=100'
+        q = f'{q}&signature={generate_redirect_shopee_signature(q, settings.SHOPEE_SECRET_KEY_WEB)}'
+        data['q'] = base64.b64encode(q.encode()).decode()
+        data['amount'] = amount
     return data
 
 

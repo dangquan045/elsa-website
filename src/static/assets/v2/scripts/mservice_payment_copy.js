@@ -70,6 +70,8 @@ payment.shopeeQR = {}
 payment.shopee = {}
 payment.linkQR = "";
 payment.obj_need = {};
+payment.checkShopeeQRInterval = null;
+payment.wait = 1000;
 payment.button = $('#paynow');
 function payLoading() {
     payment.button.button('loading');
@@ -322,6 +324,27 @@ payment.showBank = function (bank) {
     }
 }
 
+decodeBase64=function(f){var g={},b=65,d=0,a,c=0,h,e="",k=String.fromCharCode,l=f.length;for(a="";91>b;)a+=k(b++);a+=a.toLowerCase()+"0123456789+/";for(b=0;64>b;b++)g[a.charAt(b)]=b;for(a=0;a<l;a++)for(b=g[f.charAt(a)],d=(d<<6)+b,c+=6;8<=c;)((h=d>>>(c-=8)&255)||a<l-2)&&(e+=k(h));return e};
+payment.checkShopeeQR = function(order_no, amount) {
+    $.ajax({
+        type: "GET",
+        url: '/api/shopee-payment-status',
+        global: false,
+        data: {
+            order_no: order_no,
+            method: 'qr',
+            amount: amount
+        },
+        dataType: 'json',
+        success: function (result) {
+            if (result.transaction && result.transaction.status == 3 && payment.shopeeQR.q) {
+                location.href = `/payment/thank-you/shopee?${decodeBase64(payment.shopeeQR.q)}`
+            }
+        }
+    });
+}
+
+
 payment.payWithQRCode = function () {
     if (payment.linkQR) {
         showPayooQR();
@@ -420,13 +443,23 @@ function showShopeeQR() {
     $('.swal-text').html(
         '<center><img style="width:250px;height:250px"src = "' + payment.shopeeQR.qr_url + '"></img></center><br> \n' +
         '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 20 phút kể từ lúc tạo</span><br> \n' +
-        '<span>Số hoá đơn: ' + payment.shopeeQR.request_id + '</span></div>')
+        '<span>Số hoá đơn: ' + payment.shopeeQR.request_id + '</span><br> \n' +
+        '<span>Sau khi bạn thanh toán hãy đợi chúng tôi kiểm tra kết quả.</span></div>');
+    payment.checkShopeeQRInterval = setInterval(function () {
+        console.log(payment.wait)
+        if (payment.wait % 5000 === 0) {
+            payment.checkShopeeQR(payment.shopeeQR.request_id, payment.shopeeQR.amount);
+        }  
+        payment.wait += 1000;
+    }, 1000);
 }
 
 payment.payWithShopeeQRCode = function () {
     if (payment.shopeeQR && payment.shopeeQR.qr_url) {
         showShopeeQR()
     } else {
+        payment.wait = 1000;
+        if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
         payment.orderInformation['voucher'] = $('#discount-input').val();
         $.ajax({
             type: "GET",
@@ -478,7 +511,9 @@ payment.handleShopeeCode = function (result) {
 
 payment.handleShopeeQRCode = function (result, show_qr=false) {
     if (result.is_error === false) {
-        payment.shopeeQR = result.response       
+        payment.shopeeQR = result.response    
+        payment.shopeeQR.amount =  result.amount  
+        payment.shopeeQR.q = result.q  
         if (show_qr) {
             showShopeeQR();
         }

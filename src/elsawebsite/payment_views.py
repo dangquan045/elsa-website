@@ -20,7 +20,7 @@ from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak, \
-    generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature
+    generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
@@ -1741,7 +1741,7 @@ class ShopeeNotify(BasePaymentViewVN):
         page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         result_code = request.GET.get('result_code', '')
-        amount = request.GET.get('amount', '')
+        amount = int(request.GET.get('amount', 0))/100
         order_id = request.GET.get('reference_id', '')
         transaction_sn = request.GET.get('transaction_sn', '')
         client_id = request.GET.get('client_id', '')
@@ -1758,7 +1758,7 @@ class ShopeeNotify(BasePaymentViewVN):
 
         key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
             else settings.SHOPEE_SECRET_KEY_APP
-        data = request.META['QUERY_STRING']
+        data = request.META['QUERY_STRING'].split('&signature')[0]
         check_signature = generate_redirect_shopee_signature(data, key)
         if signature != check_signature:
             return render(request, fail_template,
@@ -1800,7 +1800,8 @@ class ShopeeNotify(BasePaymentViewVN):
                           "method": "momo",
                       })
 
-    def process(self, request, data_post):
+    def process(self, request, data):
+        data_post = json.loads(data)
         logger.info(f'Header {request.META} {data_post}')
         device = get_device(request)
         logger.debug("device: ", device)
@@ -1819,7 +1820,7 @@ class ShopeeNotify(BasePaymentViewVN):
         key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
             else settings.SHOPEE_SECRET_KEY_APP
 
-        check_signature = generate_shopee_signature(data_post, key)
+        check_signature = generate_shopee_signature_check(data, key)
 
         if signature != check_signature:
             logger.warning(
@@ -1869,7 +1870,7 @@ class ShopeeNotify(BasePaymentViewVN):
 
     def post(self, request):
         try:
-            return self.process(request, request.POST.dict() or json.loads(request.body))
+            return self.process(request, request.body)
         except:
             logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 
