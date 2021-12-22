@@ -70,7 +70,18 @@ payment.shopeeQR = {}
 payment.shopee = {}
 payment.linkQR = "";
 payment.obj_need = {};
-
+payment.button = $('#paynow');
+function payLoading() {
+    payment.button.button('loading');
+}
+function payStopLoading() {
+    payment.button.button('reset');
+}
+$(document).bind("ajaxSend", function(){
+    payLoading();
+}).bind("ajaxComplete", function(){
+    payStopLoading();
+});
 // TODO: throw error and push notification to admin if not payment.price
 payment.pay_price = payment.price;
 payment.orderInformation = {
@@ -128,6 +139,7 @@ payment.payWithPayoo = function () {
 
 }
 
+
 payment.payWithPaypal = function () {
     // $('#paypal-form').submit();
     var new_price = $('#paypal-form input[name="amount"]').val();
@@ -135,8 +147,7 @@ payment.payWithPaypal = function () {
     var signature = $('#paypal-form input[name="custom"]').val();
     var membership = DISCOUNT_FIRST.membership;
     var price = parseFloat(DISCOUNT_FIRST.usd);
-    var button = $('#paynow');
-    button.button('loading');
+    payLoading();
     if (!new_price || !order_no || !signature) {
         $.post(
             '/payment/check-discount-paypal',
@@ -156,7 +167,7 @@ payment.payWithPaypal = function () {
             },
             function (data, status, xhr) {
                 // alert(data);
-                button.button('reset');
+                payStopLoading();
                 if (data['new_price']) {
                     $('#paypal-form input[name="currency_code"]').val('USD');
                     $('#paypal-form input[name="amount"]').val(data['new_price']);

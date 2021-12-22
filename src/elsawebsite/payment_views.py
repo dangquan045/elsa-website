@@ -1801,6 +1801,7 @@ class ShopeeNotify(BasePaymentViewVN):
                       })
 
     def process(self, request, data_post):
+        logger.info(f'Header {request.META} {data_post}')
         device = get_device(request)
         logger.debug("device: ", device)
 
