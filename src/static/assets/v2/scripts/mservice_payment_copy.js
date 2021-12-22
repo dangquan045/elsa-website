@@ -490,7 +490,7 @@ payment.payWithShopeeQRCode = function () {
     }
 }
 
-payment.payWithShopee = function () {
+payment.payWithShopeeMobile = function () {
     if (payment.shopee && payment.shopee['redirect_url_http']) {
         window.open(payment.shopee['redirect_url_http']);
     } else {
