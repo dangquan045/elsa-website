@@ -113,6 +113,7 @@ function fbSubmitSignupForm(captcha_token) {
         server: '',
         token: captcha_token,
     }), '', 'confirmed_signup', 'fb')
+    amplitude.getInstance().logEvent('On Sign Up');
 }
 
 function fbSubmitloginForm(captcha_token) {
@@ -126,6 +127,7 @@ function fbSubmitloginForm(captcha_token) {
         server: '',
         token: captcha_token,
     }), '', 'confirmed_login', 'fb')
+    amplitude.getInstance().logEvent('On Login');
 }
 
 function isUppercase(str) {
@@ -268,6 +270,7 @@ var onSubmitLogin = function (token) {
         token: token,
     }), document.getElementById('login_email').value, 'confirmed_login', 'email');
     $('#email').val(email);
+    amplitude.getInstance().logEvent('On Login');
 }
 
 var onSubmitSignUp = function (token) {
@@ -283,6 +286,7 @@ var onSubmitSignUp = function (token) {
         token: token,
     }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
     $('#email').val(email);
+    amplitude.getInstance().logEvent('On Sign Up');
 }
 
 $("document").ready(function () {
