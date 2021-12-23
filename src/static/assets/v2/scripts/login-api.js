@@ -72,7 +72,22 @@ function processResponse(response, type) {
         // fbSubmitSignupForm(response.authResponse.accessToken);
     }
 }
-
+function amplitudeEvent(email, event, label) {
+    if(event == "confirmed_signup")
+        amp_event = "On Sign Up";
+    else
+        amp_event = "On Login";
+    if(label == "fb")
+        amp_user_type = "FACEBOOK_USER";
+    else
+        amp_user_type = "EMAIL_USER"
+    var userProperties = {
+        'Email': email,
+        'User Type':amp_user_type
+    };
+    amplitude.getInstance().setUserProperties(userProperties);
+    amplitude.getInstance().logEvent(amp_event);
+}
 
 function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
@@ -86,9 +101,11 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 'event': event,
                 'label': label
             });
+            amplitudeEvent(email, event, label)
             setLoadingStatus(false);
             saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
             afterLoginCallback();
+            
         },
         contentType: 'application/json',
         error: function (jqXHR, textStatus, errorMessage) {
@@ -113,7 +130,6 @@ function fbSubmitSignupForm(captcha_token) {
         server: '',
         token: captcha_token,
     }), '', 'confirmed_signup', 'fb')
-    amplitude.getInstance().logEvent('On Sign Up');
 }
 
 function fbSubmitloginForm(captcha_token) {
@@ -127,7 +143,6 @@ function fbSubmitloginForm(captcha_token) {
         server: '',
         token: captcha_token,
     }), '', 'confirmed_login', 'fb')
-    amplitude.getInstance().logEvent('On Login');
 }
 
 function isUppercase(str) {
@@ -270,7 +285,6 @@ var onSubmitLogin = function (token) {
         token: token,
     }), document.getElementById('login_email').value, 'confirmed_login', 'email');
     $('#email').val(email);
-    amplitude.getInstance().logEvent('On Login');
 }
 
 var onSubmitSignUp = function (token) {
@@ -286,13 +300,6 @@ var onSubmitSignUp = function (token) {
         token: token,
     }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
     $('#email').val(email);
-    var userProperties = {
-        Email: document.getElementById('signup_email').value,
-        'User Name': email,
-        'User Type': 'EMAIL_USER'
-    };
-    amplitude.getInstance().setUserProperties(userProperties);
-    amplitude.getInstance().logEvent('On Sign Up');
 }
 
 $("document").ready(function () {
