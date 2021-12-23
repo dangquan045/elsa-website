@@ -286,6 +286,11 @@ var onSubmitSignUp = function (token) {
         token: token,
     }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
     $('#email').val(email);
+    var userProperties = {
+        Platform: "Web",
+        Email: email
+    };
+    amplitude.getInstance().setUserProperties(userProperties);
     amplitude.getInstance().logEvent('On Sign Up');
 }
 
