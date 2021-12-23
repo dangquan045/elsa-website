@@ -1,4 +1,3 @@
-<script type="text/javascript">
 (function(e,t){var r=e.amplitude||{_q:[],_iq:{}};var n=t.createElement("script")
 ;n.type="text/javascript"
 ;n.integrity="sha384-4rr7CTymHc64YjTTL6O3ktfsHYI1yJnQdmKv4zFoe+frjXb05MfzzuLLIAgJ/XHs"
@@ -24,4 +23,3 @@ e=(!e||e.length===0?"$default_instance":e).toLowerCase()
 }return r._iq[e]};e.amplitude=r})(window,document);
 
 amplitude.getInstance().init("13cdf9d60cd658278a6e5bb8c939b63e");
-</script>
