@@ -1760,7 +1760,10 @@ class ShopeeNotify(BasePaymentViewVN):
             else settings.SHOPEE_SECRET_KEY_APP
         data = request.META['QUERY_STRING'].split('&signature')
         data_rest = data[-1].split('&', 1)
-        data = f'{data[0]}&{data_rest[-1]}'
+        if len(data_rest) > 1:
+            data = f'{data[0]}&{data_rest[-1]}'
+        else:
+            data = data[0]
         check_signature = generate_redirect_shopee_signature(data, key)
         if signature != check_signature:
             return render(request, fail_template,
