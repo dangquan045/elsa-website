@@ -1,6 +1,8 @@
 import base64
 import json
 import os
+import time
+import uuid
 
 from django.conf import settings
 from httmock import urlmatch, HTTMock, all_requests, response
@@ -10,15 +12,15 @@ from django.core.management.base import BaseCommand
 import unittest
 import copy
 
+from api.test_views import TestModel
 from elsawebsite.utils import crm_client_handler
+from zohoelsa.models import LeadsFake, Leads
 from .zoho_data_sample import lead_data
 # Write your test case here
-from elsawebsite.utils.affiliate_tracking import get_class, Affiliate
+from elsawebsite.utils.affiliate_tracking import get_class
+from elsawebsite.utils.affiliate_tracking import AffiliateNonAsync as Affiliate
+from django.test import Client
 
-
-"""
-Note: before test, comment the @_retry and @pf.run_async_in_thread decorator in affiliate_tracking.py
-"""
 
 @all_requests
 def response_content(url, request):
@@ -161,6 +163,10 @@ class Test(unittest.TestCase):
                                                   membership=lead_data['data'][0]["Package"], price=0, reason="",
                                                   cookie=self.cookie)
                     if not self.classes[lead_source].close_lost:
+                        self.assertTrue(res is None)
+                        return
+                    if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+                        self.assertTrue(res is None)
                         return
                     self.assertEqual(res.status_code, 200)
                     # url
@@ -202,6 +208,9 @@ class Test(unittest.TestCase):
                     # close won
                     res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
                                              cookie=self.cookie, close='won')
+                    if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+                        self.assertTrue(res is None)
+                        return
                     self.assertEqual(res.status_code, 200)
                     # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
@@ -265,6 +274,32 @@ class Test(unittest.TestCase):
                 i = k[1].split(']')[0]
                 tmp = tmp[int(i)]
         return tmp
+
+    def test_submit_lead(self):
+        name = f'elsa dev {str(uuid.uuid4())[:16]}'
+        data = {
+            'email': 'hung.vu@elsanow.io',
+            'phone': '0814538798',
+            'lead_source': 'Affiliate_TESTING',
+            'discount_code': 'TELVI',
+            'membership': 'one_year_credit',
+            'name': name,
+            'search': '?rtsp=test-only'
+        }
+        c = Client(HTTP_USER_AGENT='Mozilla/5.0')
+        res = c.post('/payment/new-payment-vn-aff', data)
+        self.assertEqual(res.status_code, 200)
+        lead_fake = LeadsFake.get_by_email('hung.vu@elsanow.io')
+        print(lead_fake)
+        self.assertTrue(lead_fake is not None)
+        self.assertEqual(lead_fake['Full_Name'], name)
+        lead = Leads.get_by_email('hung.vu@elsanow.io')
+        self.assertTrue(lead is not None)
+        self.assertEqual(lead['CRMID'], lead_fake['crmid_fake'])
+        time.sleep(5)
+        test = TestModel.get_last()
+        print(test)
+        self.assertEqual(test['name'], name)
 
 
 class Command(BaseCommand):

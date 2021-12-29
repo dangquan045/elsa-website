@@ -2,6 +2,7 @@ from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
 from api import views, assessment_test, fundiin, cron_views, campaign_views, report_views, b2b_payment, account
+from api.test_views import aff_test
 
 
 def trigger_error(request):
@@ -10,6 +11,7 @@ def trigger_error(request):
 
 urlpatterns = [
 	url('sentry-debug/', trigger_error),
+	url('aff-test', aff_test),
 	# url(r"^ss/query/(?P<job_id>.*)/$", ai_api.SilentListener.as_view(), name="ss-get"),
 	# url(r"^ss/submit$", ai_api.SilentListener.as_view(), name="ss-post"),
 	# url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),

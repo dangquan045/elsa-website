@@ -1108,7 +1108,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         return voucher_list
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class BaseLead(BasePaymentView):
     post_template = 'vn/pay_now_payment.html'
     paypal_ID = '2PJCQ3AV6RLFA'
@@ -1368,12 +1368,11 @@ class BaseLead(BasePaymentView):
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                   post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs):
-
-        is_fake = False
+        is_fake = True
         crm_id = request_id
         saving_lead_option = Affiliate.saving_lead_option(lead_source)
         if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
-            Affiliate.saving_lead(request_id, name, phone, email, lead_source, membership, order_info, query_dict, cookie)
+            Affiliate.saving_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict, cookie)
         if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
             try:
                 lead = self.check_phone_submit(phone, lead_source)
@@ -1387,7 +1386,7 @@ class BaseLead(BasePaymentView):
                 crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
                                               membership=membership, post_data=post_data, query_dict=query_dict,
                                               order_info=order_info, cookie=cookie, **kwargs)
-
+                is_fake = False
             except Exception as e:
                 logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
                 is_fake = True
@@ -1443,7 +1442,7 @@ class BaseLead(BasePaymentView):
             return 'https://elsaspeak.com'
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class BaseLeadView(MultiMembership, BaseLead):
     get_api = 'momo_url'  # (default) lead view can update momo url when price change (discount)
 
