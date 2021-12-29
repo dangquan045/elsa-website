@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 from django.utils import timezone
 from django.db import models
@@ -75,6 +76,20 @@ class LeadsFake(models.Model):
 	def __str__(self):
 		return self.email
 
+	@classmethod
+	def get(cls, crmid_fake):
+		try:
+			_ = cls.objects.filter(crmid_fake=crmid_fake).latest('created')
+			extra = json.loads(_.extra_col)
+			return {
+				'Phone': _.phone,
+				'Email': _.email,
+				'Full_Name': _.name,
+				'Discount_Code_Selling_Price': extra.get('Discount_Code_Selling_Price'),
+				'Amount': extra.get('Amount')
+			}
+		except:
+			return None
 
 class LeadsGlobal(models.Model):
 	crm_id = models.CharField(max_length=300, unique=True, null=True)
