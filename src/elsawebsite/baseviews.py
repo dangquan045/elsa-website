@@ -1310,6 +1310,7 @@ class BaseLead(BasePaymentView):
             'ads_id': request.POST.get('ad_id'),
             'Amount': amount_order,
             'Package_Name': order_description.upper(),
+            'Discount_Code_Selling_Price': discount_code,
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
                                                             email) else email
@@ -1387,26 +1388,31 @@ class BaseLead(BasePaymentView):
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                   post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs):
-        try:
-            lead = self.check_phone_submit(phone, lead_source)
-            if lead:
-                crm_id = lead.CRMID
-                self.save_exchange_info(request_id, crm_id)
-                return
-        except:
-            pass
-        is_fake = False
-        try:
-            crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
-                                          membership=membership, post_data=post_data, query_dict=query_dict,
-                                          order_info=order_info, cookie=cookie, **kwargs)
 
-        except Exception as e:
-            logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
-            crm_id = request_id
-            is_fake = True
-        self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
-        # save lead to database
+        is_fake = False
+        crm_id = request_id
+        saving_lead_option = Affiliate.saving_lead_option(lead_source)
+        if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
+            Affiliate.saving_lead(request_id, name, phone, email, lead_source, membership, order_info, query_dict, cookie)
+        if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
+            try:
+                lead = self.check_phone_submit(phone, lead_source)
+                if lead:
+                    crm_id = lead.CRMID
+                    self.save_exchange_info(request_id, crm_id)
+                    return
+            except:
+                pass
+            try:
+                crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
+                                              membership=membership, post_data=post_data, query_dict=query_dict,
+                                              order_info=order_info, cookie=cookie, **kwargs)
+
+            except Exception as e:
+                logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
+                is_fake = True
+            self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
+            # save lead to database
         if is_fake:
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                                               facebook_adset, utm_source, utm_campaign, utm_content, utm_term,

@@ -15,6 +15,7 @@ from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.utils import zoho, email
 from helper.profile import create_retry_decorator
 from helper import profile as pf
+from zohoelsa.models import LeadsFake
 
 logger = logging.getLogger(__name__)
 
@@ -190,15 +191,16 @@ class AccessTrade(AccessTradeAPI):
     create_new_order = True
     close_won = True
     close_lost = True
+    get_lead = False
+    elsa_crm = True
 
     @classmethod
     def order(cls, web_tracking_lead_source, record_id, payment_info, method='COD', close='won', cookie=None):
         package = payment_info.get('membership')
         try:
-            if method != 'COD':
-                transaction_id = f'{record_id}_{round(time.time())}'
-            else:
-                transaction_id = record_id
+            transaction_id = record_id
+            # if method != 'COD':
+            #     transaction_id = f'{transaction_id}_{round(time.time())}'
 
             price = payment_info.get('price')
             discount = payment_info.get('discount')
@@ -226,25 +228,36 @@ class AccessTrade(AccessTradeAPI):
     def new_order(cls,web_tracking_lead_source, record_id, cookie={}, method='COD'):
         if not cls.create_new_order:
             return
-        lead_info = zoho.get_lead_by_lead_id(record_id)
-        if lead_info:
-            try:
-                json_data = json.loads(lead_info)["data"][0]
-                package = zoho.get_membership(json_data)
-                if not package:
-                    package = 'lifetime_membership'
-                phone = json_data['Phone']
-                c_email = json_data['Email']
-                name = json_data['Full_Name']
-                second_discount_code = json_data['Discount_Code']
-                discount_code = json_data['Discount_Code_Selling_Price']
-                price = json_data['Amount']
-            except Exception:
-                logger.exception('adpia_create_order')
-                raise
+        if not record_id.startswith(settings.NON_ZOHO_PREFIX):
+            lead_info = zoho.get_lead_by_lead_id(record_id)
+            if lead_info:
+                try:
+                    json_data = json.loads(lead_info)["data"][0]
+                    package = zoho.get_membership(json_data)
+                    if not package:
+                        package = 'lifetime_membership'
+                    phone = json_data['Phone']
+                    c_email = json_data['Email']
+                    name = json_data['Full_Name']
+                    second_discount_code = json_data.get('Discount_Code')
+                    discount_code = json_data['Discount_Code_Selling_Price']
+                    price = json_data['Amount']
+                except Exception:
+                    logger.exception('adpia_create_order')
+                    raise
+            else:
+                raise AffiliateException(f'no lead info {record_id}')
         else:
-            raise AffiliateException(f'no lead info {record_id}')
-
+            json_data = LeadsFake.get(record_id)
+            package = zoho.get_membership(json_data)
+            if not package:
+                package = 'lifetime_membership'
+            phone = json_data['Phone']
+            c_email = json_data['Email']
+            name = json_data['Full_Name']
+            second_discount_code = ''
+            discount_code = json_data['Discount_Code_Selling_Price']
+            price = json_data['Amount']
         # discount_first = DiscountFirst(discount_code, 'vnd')
         # discount = discount_first.re_calulate_discount(price, package)
         if not second_discount_code or second_discount_code == 'None':
@@ -292,6 +305,8 @@ class Adpia(AccessTrade):
     create_new_order = True
     close_won = True
     close_lost = True
+    get_lead = False
+    elsa_crm = True
 
     @classmethod
     def _prepare_new_body(cls, transaction_id, package, click_id, price, discount, name='', phone='', c_email='',
@@ -347,6 +362,8 @@ class Dinos(AccessTrade):
     create_new_order = False
     close_won = True
     close_lost = False
+    get_lead = False
+    elsa_crm = True
 
     @classmethod
     def _prepare_new_body(cls, record_id, package, click_id, price, discount, name='', phone='', c_email='',
@@ -404,9 +421,21 @@ class Rentracks(AccessTrade):
     query_key = 'rtsp'  # query param appear on landing page url, eg. ?rtsp=
     cookie_key = 'RTSP_CLICKID'  # cookie key that affiliate script use to save click_id
 
-    create_new_order = True
+    create_new_order = False  # order created when saving lead (using create order api to saving lead)
     close_won = True
     close_lost = True
+    get_lead = True
+    elsa_crm = False
+
+    @classmethod
+    def save_lead(cls, request_id, name, phone, email, lead_source, membership, order_info, query_dict=None, cookie=None):
+        click_id = ''
+        if query_dict:
+            click_id = query_dict.get(cls.query_key)
+        if not click_id and cookie:
+            click_id = cookie.get(cls.cookie_key)
+        return cls.create_order_api(request_id, membership, click_id, order_info.get('Amount'), 0,
+                                    name=name, phone=phone, c_email=email)
 
     @classmethod
     def _prepare_new_body(cls, record_id, package, click_id, price, discount, name='', phone='', c_email='',
@@ -422,6 +451,8 @@ class Rentracks(AccessTrade):
             "reoccur": 1,
             "rtsp": click_id,
             "email": c_email,
+            "phone": phone,
+            "name": name,
             "prd_code": package,
         }
 
@@ -487,7 +518,28 @@ def _create_order(lead_source, *args, **kwargs):
     return get_class(lead_source).new_order(*args, **kwargs)
 
 
+@pf.run_async_in_thread
+@_retry
+def _save_lead(lead_source, *args, **kwargs):
+    return get_class(lead_source).save_lead(*args, **kwargs)
+
+
 class Affiliate:
+    @staticmethod
+    def saving_lead_option(lead_source):
+        c = get_class(lead_source)
+        if c:
+            return {
+                'send_lead_to_aff': c.get_lead,
+                'send_lead_to_elsa_crm': c.elsa_crm
+            }
+        else:
+            return {}
+
+    @staticmethod
+    def saving_lead(request_id, name, phone, email, lead_source, membership, order_info, query_dict=None, cookie=None):
+        return _save_lead(request_id, name, phone, email, lead_source, membership, order_info, query_dict=query_dict, cookie=cookie)
+
     @staticmethod
     def postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=None, method="COD"):
         return _create_order(lead_source, web_tracking_lead_source, lead_id, method=method, cookie=cookie)
