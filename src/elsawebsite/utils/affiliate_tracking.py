@@ -6,6 +6,8 @@ from urllib import parse
 import base64
 import requests
 from datetime import timedelta, datetime
+
+from django.test import Client
 from requests.adapters import HTTPAdapter
 from requests.packages.urllib3.util.ssl_ import create_urllib3_context
 from django.conf import settings
@@ -428,7 +430,7 @@ class Rentracks(AccessTrade):
     elsa_crm = False
 
     @classmethod
-    def save_lead(cls, request_id, name, phone, email, lead_source, membership, order_info, query_dict=None, cookie=None):
+    def save_lead(cls, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
         click_id = ''
         if query_dict:
             click_id = query_dict.get(cls.query_key)
@@ -492,12 +494,26 @@ class Rentracks(AccessTrade):
         return body
 
 
+class AffTest(Rentracks):
+    url = '/api/aff-test'
+    class_name = 'AffTest'
+    lower_security = False
+    domain = settings.DOMAIN
+
+    @classmethod
+    def _call_api(cls, body, method='get'):
+        s = Client()
+        res = s.get(cls.url, body)
+        return res
+
+
 def get_class(lead_source):
     _ = {
         'Affiliate_ACCESSTRADE': AccessTrade,
         'Affiliate_ADPIA': Adpia,
         'Affiliate_dinos': Dinos,
         'Affiliate_Rentracks': Rentracks,
+        'Affiliate_TESTING': AffTest,
     }
     return _.get(lead_source)
 
@@ -512,19 +528,17 @@ def _order_cod_close_lost(lead_source, *args, **kwargs):
     return get_class(lead_source).close_lost_order(*args, **kwargs)
 
 
-@pf.run_async_in_thread
 @_retry
 def _create_order(lead_source, *args, **kwargs):
     return get_class(lead_source).new_order(*args, **kwargs)
 
 
-@pf.run_async_in_thread
 @_retry
 def _save_lead(lead_source, *args, **kwargs):
     return get_class(lead_source).save_lead(*args, **kwargs)
 
 
-class Affiliate:
+class AffiliateNonAsync:
     @staticmethod
     def saving_lead_option(lead_source):
         c = get_class(lead_source)
@@ -537,8 +551,8 @@ class Affiliate:
             return {}
 
     @staticmethod
-    def saving_lead(request_id, name, phone, email, lead_source, membership, order_info, query_dict=None, cookie=None):
-        return _save_lead(request_id, name, phone, email, lead_source, membership, order_info, query_dict=query_dict, cookie=cookie)
+    def saving_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+        return _save_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict=query_dict, cookie=cookie)
 
     @staticmethod
     def postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=None, method="COD"):
@@ -556,3 +570,34 @@ class Affiliate:
         """
         return _order(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method, close=close,
                       cookie=cookie)
+
+
+class Affiliate:
+    @staticmethod
+    def saving_lead_option(lead_source):
+        c = get_class(lead_source)
+        if c:
+            return {
+                'send_lead_to_aff': c.get_lead,
+                'send_lead_to_elsa_crm': c.elsa_crm
+            }
+        else:
+            return {}
+
+    @staticmethod
+    def saving_lead(*args, **kwargs):
+        print('-------- saving lead ------')
+        return AffiliateNonAsync.saving_lead(*args, **kwargs)
+
+    @staticmethod
+    @pf.run_async_in_thread
+    def postback_new(*args, **kwargs):
+        return AffiliateNonAsync.postback_new(*args, **kwargs)
+
+    @staticmethod
+    def postback_lost(*args, **kwargs):
+        return AffiliateNonAsync.postback_lost(*args, **kwargs)
+
+    @staticmethod
+    def postback(*args, **kwargs):
+        return AffiliateNonAsync.postback(*args, **kwargs)

@@ -2,10 +2,16 @@ from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
 from api import views, assessment_test, fundiin, cron_views, campaign_views, report_views, b2b_payment, account
+from api.test_views import aff_test
 
-# from api import ai_api
+
+def trigger_error(request):
+	division_by_zero = 1 / 0
+
 
 urlpatterns = [
+	url('sentry-debug/', trigger_error),
+	url('aff-test', aff_test),
 	# url(r"^ss/query/(?P<job_id>.*)/$", ai_api.SilentListener.as_view(), name="ss-get"),
 	# url(r"^ss/submit$", ai_api.SilentListener.as_view(), name="ss-post"),
 	# url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
@@ -22,6 +28,7 @@ urlpatterns = [
 	url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
 	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
 	url(r"^check-paypal$", login_required(views.CheckPaypal.as_view()), name="check-paypal"),
+	url(r"^check-momo$", login_required(views.CheckMomo.as_view()), name="check-momo"),
 	url(r"^cron/cron-gsheet$", cron_views.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron/clean$", cron_views.CleanCron.as_view(), name="cron-clear"),
 	url(r"^cron/paypal$", cron_views.PaypalCron.as_view(), name="cron-paypal"),
@@ -66,5 +73,6 @@ urlpatterns = [
 	url(r"^login", account.LoginView.as_view(), name="login"),
 	# url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
 	url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
+	url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),
 ]
 
