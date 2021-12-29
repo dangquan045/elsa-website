@@ -51,6 +51,18 @@ class Leads(models.Model):
 	def __str__(self):
 		return self.email
 
+	@classmethod
+	def get_by_email(cls, email):
+		try:
+			_ = cls.objects.filter(email=email).latest('created')
+			return {
+				'Phone': _.phone,
+				'Email': _.email,
+				'Full_Name': _.name,
+				'CRMID': _.CRMID
+			}
+		except:
+			return None
 
 ##leads Fake when call CRM fail
 class LeadsFake(models.Model):
@@ -75,6 +87,22 @@ class LeadsFake(models.Model):
 
 	def __str__(self):
 		return self.email
+
+	@classmethod
+	def get_by_email(cls, email):
+		try:
+			_ = cls.objects.filter(email=email).latest('created')
+			extra = json.loads(_.extra_col)
+			return {
+				'Phone': _.phone,
+				'Email': _.email,
+				'Full_Name': _.name,
+				'Discount_Code_Selling_Price': extra.get('Discount_Code_Selling_Price'),
+				'Amount': extra.get('Amount'),
+				'crmid_fake': _.crmid_fake,
+			}
+		except:
+			return None
 
 	@classmethod
 	def get(cls, crmid_fake):
