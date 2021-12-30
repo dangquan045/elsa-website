@@ -469,11 +469,18 @@ def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_addre
         package_dict = {}
     tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
     if len(package_dict) > 0:
+        n = len(package_dict)
+        remaining_amt = total_price
         for package in package_dict:
+            n -= 1
             _membership = package
             _price = package_dict[package]['price']
             _quantity = package_dict[package]['quantity']
             _amt = package_dict[package]['amount']
+            _amt = min(float(_amt), remaining_amt)
+            if n == 0:
+                _amt = remaining_amt
+            remaining_amt = remaining_amt - _amt
             row = [deal_date, vat_number, vat_company, vat_name, vat_address, _membership, _quantity, _price,
                    _amt, payment_method, vat_email]
             tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")

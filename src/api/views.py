@@ -129,7 +129,7 @@ class ZohoCODStageChange(SmsService):
         deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         if deal_info:
             name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
-            lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
+            lead_source, amount, currency, _vl, lead_id, discount_code = zoho.extract_deal_info_for_tracking(deal_info)
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
@@ -287,9 +287,9 @@ class FPTGetCode(ZohoCODStageChange):
         try:
             deal_info = zoho.get_deal_from_deal_zoho(deal_id)
             if deal_info:
-                discount_code = 'TELVI'
+                # discount_code = 'TELVI'
                 name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
-                lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
+                lead_source, amount, currency, _vl, lead_id, discount_code = zoho.extract_deal_info_for_tracking(deal_info)
                 cod_partner = 'GHTK' if deal_info['Delivery_Partners'] and deal_info['Delivery_Partners'].lower() == 'ghtk' else 'DHL'
                 if not voucher_list:
                     voucher_list = _vl
