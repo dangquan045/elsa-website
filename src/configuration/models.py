@@ -9,3 +9,19 @@ class Configuration(models.Model):
 
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+
+
+# Create your models here.
+class RevenueTrackingSheet(models.Model):
+    year = models.IntegerField(unique=True)
+    sheet_id = models.CharField(max_length=100)
+
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def get_all(cls):
+        _all = cls.objects.all()
+        return {
+            _.year: _.sheet_id for _ in _all
+        }

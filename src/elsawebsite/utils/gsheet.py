@@ -9,56 +9,40 @@ from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
 
 from api.models import Gsheet
+from configuration.models import RevenueTrackingSheet
 from helper.profile import create_retry_decorator
 from influencers.models import Influencer
 
 logger = logging.getLogger(__name__)
 
-list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
-                          'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
-
-CURRENT_YEAR = datetime.datetime.now().year
-if CURRENT_YEAR < 2019:
-    CURRENT_YEAR = 2019
-
 AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = settings.AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME
-AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
-    2019: 0,
-    2020: 1,
-    2018: 2,
-    2021: 3,
-    2022: 4,
-    2023: 5,
-    2024: 6,
-    2025: 7
-}
-AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
-
 AUTOMATED_VOUCHER_RECORD_PAYOO_ID = settings.AUTOMATED_VOUCHER_RECORD_PAYOO_ID
-AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
-    2019: 0,
-    2020: 1,
-    2021: 2,
-    2022: 3,
-    2023: 4,
-    2024: 5,
-    2025: 6
-}
-AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
-
-REV_TRACKING_IDs = {
-    2020: settings.REV_TRACKING_YEAR_ID,
-    2021: settings.REV_TRACKING_YEAR_ID_N,
-}
-REV_TRACKING_ID = REV_TRACKING_IDs[CURRENT_YEAR]
-
 TRACKING_VAT = settings.TRACKING_VAT
+# Remember to grant edit permission to voucher-automation@voucher-automation.iam.gserviceaccount.com
+REV_TRACKING_IDs = RevenueTrackingSheet.get_all()
 
-logger.info(f'''USING GSHEET FOR YEAR {CURRENT_YEAR}:
-AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET: {AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET}
-AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET : {AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET}
-REV_TRACKING_ID: {REV_TRACKING_ID}
-''')
+
+def get_current_year():
+    return datetime.datetime.now().year
+
+
+def get_rev_tracking_id():
+    current_year = get_current_year()
+    return REV_TRACKING_IDs.get(current_year, settings.REV_TRACKING_YEAR_ID_N)
+
+
+def get_automated_voucher_record_paypal_year_sheet():
+    current_year = get_current_year()
+    if current_year < 2019:
+        current_year = 2019
+    return current_year - 2018
+
+
+def get_automated_voucher_record_payoo_year_sheet():
+    current_year = get_current_year()
+    if current_year < 2019:
+        current_year = 2019
+    return current_year - 2019
 
 
 class GsheetWriter:
@@ -219,7 +203,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
     if package_dict is None:
         package_dict = {}
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
-                              worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
+                              worksheet=get_automated_voucher_record_payoo_year_sheet())
     if len(package_dict) > 0:
         prefix = modify_prefix(discount_code, method)
         for package in package_dict:
@@ -244,7 +228,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
                                package_dict=None, lead_source=''):
     if package_dict is None:
         package_dict = {}
-    rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
+    rev_tracking_sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=1)
     if len(package_dict) > 0:
         prefix = modify_prefix(discount_code, method)
         for package in package_dict:
@@ -275,7 +259,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
-                       worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
+                       worksheet=get_automated_voucher_record_paypal_year_sheet())
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
     if len(package_dict) > 0:
         for package in package_dict:
@@ -306,7 +290,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
         _ = formatted_date.split("-")
         if len(_) > 2:
             month = _[1]
-    rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=0)
+    rev_tracking_sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=0)
     gross_revenue = amt
     if device == '!iPhone':
         device = 'Android'
@@ -469,11 +453,18 @@ def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_addre
         package_dict = {}
     tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
     if len(package_dict) > 0:
+        n = len(package_dict)
+        remaining_amt = total_price
         for package in package_dict:
+            n -= 1
             _membership = package
             _price = package_dict[package]['price']
             _quantity = package_dict[package]['quantity']
             _amt = package_dict[package]['amount']
+            _amt = min(float(_amt), remaining_amt)
+            if n == 0:
+                _amt = remaining_amt
+            remaining_amt = remaining_amt - _amt
             row = [deal_date, vat_number, vat_company, vat_name, vat_address, _membership, _quantity, _price,
                    _amt, payment_method, vat_email]
             tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")

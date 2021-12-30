@@ -535,7 +535,8 @@ def extract_deal_info_for_tracking(deal_info):
         voucher = deal_info.get('Code', '')
         voucher_list = [voucher] if voucher and voucher != 'None' else []
         lead_id = deal_info.get('crm_lead_id')
-        return lead_source, amount, currency, voucher_list, lead_id
+        discount_code = deal_info.get('Discount_Code_Selling_Price', 'TELVI')
+        return lead_source, amount, currency, voucher_list, lead_id, discount_code
     return None
 
 
