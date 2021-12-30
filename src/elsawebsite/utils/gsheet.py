@@ -22,20 +22,24 @@ TRACKING_VAT = settings.TRACKING_VAT
 REV_TRACKING_IDs = RevenueTrackingSheet.get_all()
 
 
+def get_current_year():
+    return datetime.datetime.now().year
+
+
 def get_rev_tracking_id():
-    current_year = datetime.datetime.now().year
+    current_year = get_current_year()
     return REV_TRACKING_IDs.get(current_year, settings.REV_TRACKING_YEAR_ID_N)
 
 
 def get_automated_voucher_record_paypal_year_sheet():
-    current_year = datetime.datetime.now().year
+    current_year = get_current_year()
     if current_year < 2019:
         current_year = 2019
     return current_year - 2018
 
 
 def get_automated_voucher_record_payoo_year_sheet():
-    current_year = datetime.datetime.now().year
+    current_year = get_current_year()
     if current_year < 2019:
         current_year = 2019
     return current_year - 2019
