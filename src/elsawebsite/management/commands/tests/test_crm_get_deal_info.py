@@ -25,7 +25,7 @@ class Command(BaseCommand):
     def test_get_():
         OAUTH_TOKEN = zoho.get_zoho_token()
         print(OAUTH_TOKEN)
-        lead_info = zoho.get_lead_by_lead_id('3360854000067607825', OAUTH_TOKEN)
+        lead_info = zoho.get_lead_by_lead_id('3360854000159361342', OAUTH_TOKEN)
         print(lead_info)
 
     @staticmethod
@@ -75,6 +75,10 @@ class Command(BaseCommand):
         # code, amount, name, email, phone, membership, crm_id, stage, discount_code = data
         # print(self.break_memberships(membership))
 
-        tests = unittest.TestSuite(map(Test, unittest.getTestCaseNames(Test, prefix='test')))
-        unittest.TextTestRunner(verbosity=2).run(tests)
-        pass
+        # tests = unittest.TestSuite(map(Test, unittest.getTestCaseNames(Test, prefix='test')))
+        # unittest.TextTestRunner(verbosity=2).run(tests)
+        # pass
+        deal_id = '3360854000169660004'
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+        lead_source, amount, currency, _vl, lead_id, discount_code = zoho.extract_deal_info_for_tracking(deal_info)
+        print(lead_source, amount, currency, _vl, lead_id, discount_code)
