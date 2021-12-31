@@ -477,7 +477,7 @@
                 </div>
             </div>
         </div>
-        <div class="card elsa-card mt-3" id="method_paypal">
+        <!-- <div class="card elsa-card mt-3" id="method_paypal">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.submitPaypal()" id="elsa-paypal">
                 <i class="elsa-svg icon-paypal mr-3 float-left"></i>
                 <span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản PayPal</span>
@@ -485,7 +485,7 @@
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
             </a>
-        </div>
+        </div> -->
         <!--<div class="card elsa-card mt-3" id="method_bank">
             <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse"
                aria-expanded="false" aria-controls="elsa-transfer-collapse">
@@ -610,6 +610,15 @@
 								</span>
             </a>
         </div>
+        <div class="card elsa-card mt-3" id="method_shopee">
+            <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithShopee()" id="elsa-shopee" style="display: flex;">
+                <i class="elsa-svg icon-shopee mr-3 float-left" style="height: 24px;width: 72px;background-image: url(https://elsaspeak.com/assets/v2/images/shopeepay_s.png);"></i>
+                <span class="float-left text-body font-weight-semibold name">Thanh toán qua ShopeePay</span>
+                <span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+            </a>
+        </div>
     </div>
     <div class="hint">
         <span class="text-danger" style="font-size: 15px;">MÃ KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG 24H (KHÔNG TÍNH THỨ 7, CHỦ NHẬT VÀ LỄ). NẾU SAU 24H BẠN CHƯA NHẬN ĐƯỢC, RẤT CÓ THỂ ELSA CHƯA NHẬN ĐƯỢC CHUYỂN KHOẢN TỪ NGÂN HÀNG, BẠN CÓ THỂ GỬI HÓA ĐƠN VỀ SUPPORT@ELSANOW.IO, ELSA SẼ ƯU TIÊN GỬI MÃ CHO BẠN TRONG THỜI GIAN SỚM NHẤT VÀ LÀM VIỆC VỚI NGÂN HÀNG SAU</span>
@@ -708,7 +717,7 @@
                     },
                     function(data, status, xhr) {
                         stopLoadingL();
-                        if(data.fundiin_success) window.location.href = '/payment/new-payment/thank-you/fundiin?o=' + data.fundiin_message;
+                        if(data.fundiin_success) window.location.href = `/payment/new-payment/thank-you/fundiin?o=${data.fundiin_message}&amount=${price}`;
                         else {
                             let errorCode = -1;
                             try {
@@ -727,6 +736,175 @@
                         // TODO: Allow buy multiple time???
                     }
                 );
+            }
+            payment.orderInformation = payment.information;
+            payment.checkShopeeQRInterval = null;
+            payment.wait = 1000;
+            var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(window.navigator.userAgent)
+            var decodeBase64=function(f){var g={},b=65,d=0,a,c=0,h,e="",k=String.fromCharCode,l=f.length;for(a="";91>b;)a+=k(b++);a+=a.toLowerCase()+"0123456789+/";for(b=0;64>b;b++)g[a.charAt(b)]=b;for(a=0;a<l;a++)for(b=g[f.charAt(a)],d=(d<<6)+b,c+=6;8<=c;)((h=d>>>(c-=8)&255)||a<l-2)&&(e+=k(h));return e};
+            payment.checkShopeeQR = function(order_no, amount) {
+                $.ajax({
+                    type: "GET",
+                    url: '/api/shopee-payment-status',
+                    global: false,
+                    data: {
+                        order_no: order_no,
+                        method: 'qr',
+                        amount: amount
+                    },
+                    dataType: 'json',
+                    success: function (result) {
+                        if (result.transaction && result.transaction.status == 3 && payment.shopeeQR.q) {
+                            payment.wait = 1000;
+                            if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
+                            showRedirectMessage();
+                            location.href = `/payment/thank-you/shopee?${decodeBase64(payment.shopeeQR.q)}`
+                        }
+                    }
+                });
+            }
+
+            function showRedirectMessage() {
+                popup.close('popup-step-2')
+                var alert_text = 'Đang chuyển hướng ...';
+                payment.transaction_qr = alert_text
+                setTimeout(function () {
+                    popup.open('popup-qr-code', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/qr-code.ejs?v=${version}`}).render());
+                }, 500);
+            }
+
+            function showError() {
+                popup.close('popup-step-2')
+                var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+                    'Thanh toán này hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                    'Email: support@elsanow.io';
+                payment.transaction_qr = alert_text
+                setTimeout(function () {
+                    popup.open('popup-qr-code', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/qr-code.ejs?v=${version}`}).render());
+                }, 500);
+            }
+
+            function showShopeeQR() {
+                popup.close('popup-step-2')
+                var nameAPP = 'ShopeePay'
+                var title = `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`
+                var alert_text = '<h2>' + title + '</h2> \n' + 
+                    '<center><img style="width:250px;height:250px"src = "' + payment.shopeeQR.qr_url + '"></img></center><br> \n' +
+                    '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 20 phút kể từ lúc tạo</span><br> \n' +
+                    '<span>Số hoá đơn: ' + payment.shopeeQR.request_id + '</span><br> \n' +
+                    '<span>Sau khi bạn thanh toán hãy đợi chúng tôi kiểm tra kết quả.</span></div>';
+               
+                payment.transaction_qr = alert_text
+                setTimeout(function () {
+                    popup.open('popup-qr-code', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/qr-code.ejs?v=${version}`}).render());
+                }, 500);
+                payment.checkShopeeQRInterval = setInterval(function () {
+                    console.log(payment.wait)
+                    if (payment.wait % 9000 === 0) {
+                        payment.checkShopeeQR(payment.shopeeQR.request_id, payment.shopeeQR.amount);
+                    }  
+                    payment.wait += 1000;
+                }, 1000);
+            }
+
+            payment.payWithShopeeQRCode = function () {
+                if (payment.shopeeQR && payment.shopeeQR.qr_url) {
+                    showShopeeQR()
+                } else {
+                    payment.wait = 1000;
+                    if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
+                    payment.orderInformation['voucher'] = $('#discount-input').val();
+                    $.ajax({
+                        type: "GET",
+                        url: '/payment/get-shopee-qr-code',
+                        data: payment.orderInformation,
+                        dataType: 'json',
+                        success: function (result) {
+                            payment.handleShopeeQRCode(result, true);
+                        }
+                    }).fail(function (xhr, status, error) {
+                        console.log(error);
+                        logError('Shopee qr error', {error: error});
+                        showError()
+                    });
+                }
+            }
+
+            payment.payWithShopeeMobile = function () {
+                if (payment.shopee && payment.shopee['redirect_url_http']) {
+                    window.open(payment.shopee['redirect_url_http']);
+                } else {
+                    payment.orderInformation['voucher'] = $('#discount-input').val();
+                    $.ajax({
+                        type: "GET",
+                        url: '/payment/get-shopee-code',
+                        data: payment.orderInformation,
+                        dataType: 'json',
+                        success: function (result) {
+                            payment.handleShopeeCode(result);
+                        }
+                    }).fail(function (xhr, status, error) {
+                        console.log(error);
+                        logError('Shopee mobile error', {error: error});
+                        showError()
+                    });
+                }
+            }
+
+            payment.handleShopeeCode = function (result) {
+                if (result.is_error === false && result.response && result.response.redirect_url_http) {
+                    payment.shopee = result.response;
+                    window.open(payment.shopee['redirect_url_http']);
+                } else {
+                    console.log(result);
+                    logError('Shopee mobile error', result);
+                    showError()
+                }
+            }
+
+            payment.handleShopeeQRCode = function (result, show_qr=false) {
+                if (result.is_error === false) {
+                    payment.shopeeQR = result.response    
+                    payment.shopeeQR.amount =  result.amount  
+                    payment.shopeeQR.q = result.q  
+                    if (show_qr) {
+                        showShopeeQR();
+                    }
+                } else {
+                    console.log(result);
+                    logError('Shopee QR error', result);
+                    showError()
+                }
+            }
+
+            function payLoading() {
+                if(window.loadingL) loadingL();
+                else if (window.loading) loading.show();
+            }
+            function payStopLoading() {
+                if(window.stopLoadingL) stopLoadingL();
+                else if (window.loading) loading.hide();
+            }
+            $(document).bind("ajaxSend", function(){
+                payLoading();
+            }).bind("ajaxComplete", function(){
+                payStopLoading();
+            });
+            payment.payWithShopee = function() {
+                payment.information.record_id = payment.record_id
+                payment.information.membership = payment.package
+                payment.information.discount_code = payment.discount_code
+                payment.information.lead_source = payment.lead_source
+                payment.information.source = payment.source
+
+                payment.information.web_tracking_lead_source = payment.web_tracking_lead_source
+                payment.orderInformation = payment.information;
+                if (isMobile) {
+                    payment.payWithShopeeMobile();
+                } else {
+                    payment.payWithShopeeQRCode();
+                }
             }
         }
     </script>

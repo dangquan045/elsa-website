@@ -2,7 +2,7 @@ jQuery(document).ready(function () {
 	payment.init()
 })
 // version = Math.floor(Date.now() / 1000);
-version = '2.0.1';
+version = '20211225';
 try {
     env = ENVIRON? ENVIRON : 'PROD';
 } catch (e) {
@@ -56,6 +56,7 @@ payment.web_tracking_lead_source = '';
 payment.source = '';
 payment.qr_method = ''
 payment.information = {
+	record_id: '',
 	name: '',
 	phone: '',
 	email: '',
@@ -63,6 +64,8 @@ payment.information = {
 	discount_code: '',
 	lead_source: '',
 	source: '',
+	type: 'LEAD',
+	web_tracking_lead_source: '',
 };
 payment.transaction_qr = ''
 
@@ -371,7 +374,7 @@ payment.payWithMomo = function () {
 
 	loading.show()
 	payment.information.membership = payment.package
-	payment.information.discount_code = payment.online_code
+	payment.information.discount_code = payment.discount_code
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
@@ -388,7 +391,7 @@ payment.payWithMomo = function () {
 				email: payment.information.email,
 				name: payment.information.name,
 				phone: payment.information.phone,
-				discount_code: payment.online_code,
+				discount_code: payment.discount_code,
 				type: 'LEAD',
 				membership: payment.package,
 				lead_source: payment.lead_source,
@@ -406,7 +409,7 @@ payment.payWithPayoo = function () {
 	
  	loading.show()
 	payment.information.membership = payment.package
-	payment.information.discount_code = payment.online_code
+	payment.information.discount_code = payment.discount_code
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
@@ -424,7 +427,7 @@ payment.payWithPayoo = function () {
 				email: payment.information.email,
 				name: payment.information.name,
 				phone: payment.information.phone,
-				discount_code: payment.online_code,
+				discount_code: payment.discount_code,
 				type: 'LEAD',
 				membership: payment.package,
 				lead_source: payment.lead_source,
@@ -470,7 +473,7 @@ payment.haveCode = function () {
 	$('#frmHaveCode > input[name=phone]').val(payment.information.phone);
 	$('#frmHaveCode > input[name=record_id]').val(payment.record_id);
 	$('#frmHaveCode > input[name=lead_source]').val(payment.lead_source);
-	$('#frmHaveCode > input[name=discount_code]').val(payment.online_code);
+	$('#frmHaveCode > input[name=discount_code]').val(payment.discount_code);
 	$('#frmHaveCode').submit();
 }
 

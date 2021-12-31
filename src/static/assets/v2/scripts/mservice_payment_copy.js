@@ -324,7 +324,7 @@ payment.showBank = function (bank) {
     }
 }
 
-decodeBase64=function(f){var g={},b=65,d=0,a,c=0,h,e="",k=String.fromCharCode,l=f.length;for(a="";91>b;)a+=k(b++);a+=a.toLowerCase()+"0123456789+/";for(b=0;64>b;b++)g[a.charAt(b)]=b;for(a=0;a<l;a++)for(b=g[f.charAt(a)],d=(d<<6)+b,c+=6;8<=c;)((h=d>>>(c-=8)&255)||a<l-2)&&(e+=k(h));return e};
+var decodeBase64=function(f){var g={},b=65,d=0,a,c=0,h,e="",k=String.fromCharCode,l=f.length;for(a="";91>b;)a+=k(b++);a+=a.toLowerCase()+"0123456789+/";for(b=0;64>b;b++)g[a.charAt(b)]=b;for(a=0;a<l;a++)for(b=g[f.charAt(a)],d=(d<<6)+b,c+=6;8<=c;)((h=d>>>(c-=8)&255)||a<l-2)&&(e+=k(h));return e};
 payment.checkShopeeQR = function(order_no, amount) {
     $.ajax({
         type: "GET",
@@ -462,7 +462,7 @@ function showShopeeQR() {
         console.log(payment.wait)
         if (payment.wait % 9000 === 0) {
             payment.checkShopeeQR(payment.shopeeQR.request_id, payment.shopeeQR.amount);
-        }  
+        }
         payment.wait += 1000;
     }, 1000);
 }
@@ -524,9 +524,9 @@ payment.handleShopeeCode = function (result) {
 
 payment.handleShopeeQRCode = function (result, show_qr=false) {
     if (result.is_error === false) {
-        payment.shopeeQR = result.response    
-        payment.shopeeQR.amount =  result.amount  
-        payment.shopeeQR.q = result.q  
+        payment.shopeeQR = result.response
+        payment.shopeeQR.amount =  result.amount
+        payment.shopeeQR.q = result.q
         if (show_qr) {
             showShopeeQR();
         }
