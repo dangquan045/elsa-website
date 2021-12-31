@@ -1,3 +1,9 @@
+function logError(msg, jsonContext=null) {
+    if (typeof window.sentryLogMessage === 'function') {
+        window.sentryLogMessage(msg, jsonContext)
+    }
+}
+
 $(document).ready(function () {
     //Select QR code
     $('#select-qr').on('click', function () {
@@ -5,6 +11,13 @@ $(document).ready(function () {
             $('#paynow').prop('disabled', true);
             $('#btn_buy_now_mobile').prop('disabled', true);
         }
+    })
+    $(document).on('change', ".change-payment__label input[type=radio]", function () {
+        payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
+        $('#paynow').prop("disabled", false);
+        $('#btn_buy_now_mobile').prop('disabled', false);
+        $('h5.text_bank').removeClass('checked');
+        $(this).parents('.change-payment-template__bank-control').find('h5.text_bank').addClass('checked');
     })
     // end
     $('#acb-info').hide();
@@ -53,9 +66,24 @@ payment.price = parseInt(PRICE);
 payment.method = 1;
 payment.discount = 0;
 payment.qr_method = '';
+payment.shopeeQR = {}
+payment.shopee = {}
 payment.linkQR = "";
 payment.obj_need = {};
-
+payment.checkShopeeQRInterval = null;
+payment.wait = 1000;
+payment.button = $('#paynow');
+function payLoading() {
+    payment.button.button('loading');
+}
+function payStopLoading() {
+    payment.button.button('reset');
+}
+$(document).bind("ajaxSend", function(){
+    payLoading();
+}).bind("ajaxComplete", function(){
+    payStopLoading();
+});
 // TODO: throw error and push notification to admin if not payment.price
 payment.pay_price = payment.price;
 payment.orderInformation = {
@@ -113,6 +141,7 @@ payment.payWithPayoo = function () {
 
 }
 
+
 payment.payWithPaypal = function () {
     // $('#paypal-form').submit();
     var new_price = $('#paypal-form input[name="amount"]').val();
@@ -120,8 +149,7 @@ payment.payWithPaypal = function () {
     var signature = $('#paypal-form input[name="custom"]').val();
     var membership = DISCOUNT_FIRST.membership;
     var price = parseFloat(DISCOUNT_FIRST.usd);
-    var button = $('#paynow');
-    button.button('loading');
+    payLoading();
     if (!new_price || !order_no || !signature) {
         $.post(
             '/payment/check-discount-paypal',
@@ -141,7 +169,7 @@ payment.payWithPaypal = function () {
             },
             function (data, status, xhr) {
                 // alert(data);
-                button.button('reset');
+                payStopLoading();
                 if (data['new_price']) {
                     $('#paypal-form input[name="currency_code"]').val('USD');
                     $('#paypal-form input[name="amount"]').val(data['new_price']);
@@ -257,6 +285,10 @@ payment.Order = function () {
         payment.payWithQRCode();
     } else if (payment.method === 7) {
         payment.payWithFundiin();
+    } else if (payment.method === 8) {
+        payment.payWithShopeeQRCode();
+    } else if (payment.method === 9) {
+        payment.payWithShopeeMobile();
     } else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
@@ -292,19 +324,33 @@ payment.showBank = function (bank) {
     }
 }
 
+decodeBase64=function(f){var g={},b=65,d=0,a,c=0,h,e="",k=String.fromCharCode,l=f.length;for(a="";91>b;)a+=k(b++);a+=a.toLowerCase()+"0123456789+/";for(b=0;64>b;b++)g[a.charAt(b)]=b;for(a=0;a<l;a++)for(b=g[f.charAt(a)],d=(d<<6)+b,c+=6;8<=c;)((h=d>>>(c-=8)&255)||a<l-2)&&(e+=k(h));return e};
+payment.checkShopeeQR = function(order_no, amount) {
+    $.ajax({
+        type: "GET",
+        url: '/api/shopee-payment-status',
+        global: false,
+        data: {
+            order_no: order_no,
+            method: 'qr',
+            amount: amount
+        },
+        dataType: 'json',
+        success: function (result) {
+            if (result.transaction && result.transaction.status == 3 && payment.shopeeQR.q) {
+                payment.wait = 1000;
+                if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
+                showRedirectMessage();
+                location.href = `/payment/thank-you/shopee?${decodeBase64(payment.shopeeQR.q)}`
+            }
+        }
+    });
+}
+
+
 payment.payWithQRCode = function () {
     if (payment.linkQR) {
-        var alert_text = 'Vui lòng đợi trong giây lát...';
-        var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : payment.obj_need.AppSupportModels[0].ApplicationName
-        swal({
-            title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
-            text: alert_text,
-            icon: "success"
-        });
-        $('.swal-text').html(
-            '<center><img style="width:250px;height:250px"src = "' + payment.linkQR + '"></img></center><br> \n' +
-            '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
-            '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
+        showPayooQR();
     } else {
         payment.orderInformation['voucher'] = $('#discount-input').val();
         $.ajax({
@@ -317,6 +363,21 @@ payment.payWithQRCode = function () {
             }
         });
     }
+}
+
+
+function showPayooQR() {
+    var alert_text = 'Vui lòng đợi trong giây lát...';
+    var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : payment.obj_need.AppSupportModels[0].ApplicationName
+    swal({
+        title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
+        text: alert_text,
+        icon: "success"
+    });
+    $('.swal-text').html(
+        '<center><img style="width:250px;height:250px"src = "' + payment.linkQR + '"></img></center><br> \n' +
+        '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
+        '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
 }
 
 payment.handleQRCode = function (result, show_qr=false) {
@@ -333,6 +394,7 @@ payment.handleQRCode = function (result, show_qr=false) {
             }
             payment.linkQR = !payment.obj_need ? result.response.QRCodeLink : payment.obj_need.QRCodeLink
         } catch (e) {
+            logError('Payoo QR error', result);
             var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
                 'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
                 'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
@@ -345,19 +407,10 @@ payment.handleQRCode = function (result, show_qr=false) {
         }
         
         if (show_qr) {
-            //TODO lay name APP
-            var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : payment.obj_need.AppSupportModels[0].ApplicationName
-            swal({
-                title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
-                text: alert_text,
-                icon: "success"
-            });
-            $('.swal-text').html(
-                '<center><img style="width:250px;height:250px"src = "' + payment.linkQR + '"></img></center><br> \n' +
-                '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
-                '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
+            showPayooQR();
         }
     } else {
+        logError('Shopee QR error', result);
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
             'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
@@ -367,6 +420,120 @@ payment.handleQRCode = function (result, show_qr=false) {
             text: alert_text,
             icon: "error"
         });
+    }
+}
+
+
+function showRedirectMessage() {
+    var alert_text = 'Đang chuyển hướng ...';
+    swal({
+        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+        text: alert_text,
+        icon: "success"
+    });
+}
+
+function showError() {
+    var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+        'Thanh toán này hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+        'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+        'Email: support@elsanow.io';
+    swal({
+        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+        text: alert_text,
+        icon: "error"
+    });
+}
+
+function showShopeeQR() {
+    var alert_text = 'Vui lòng đợi trong giây lát...';
+    var nameAPP = 'ShopeePay'
+    swal({
+        title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
+        text: alert_text,
+        icon: "success"
+    });
+    $('.swal-text').html(
+        '<center><img style="width:250px;height:250px"src = "' + payment.shopeeQR.qr_url + '"></img></center><br> \n' +
+        '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 20 phút kể từ lúc tạo</span><br> \n' +
+        '<span>Số hoá đơn: ' + payment.shopeeQR.request_id + '</span><br> \n' +
+        '<span>Sau khi bạn thanh toán hãy đợi chúng tôi kiểm tra kết quả.</span></div>');
+    payment.checkShopeeQRInterval = setInterval(function () {
+        console.log(payment.wait)
+        if (payment.wait % 9000 === 0) {
+            payment.checkShopeeQR(payment.shopeeQR.request_id, payment.shopeeQR.amount);
+        }  
+        payment.wait += 1000;
+    }, 1000);
+}
+
+payment.payWithShopeeQRCode = function () {
+    if (payment.shopeeQR && payment.shopeeQR.qr_url) {
+        showShopeeQR()
+    } else {
+        payment.wait = 1000;
+        if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
+        payment.orderInformation['voucher'] = $('#discount-input').val();
+        $.ajax({
+            type: "GET",
+            url: '/payment/get-shopee-qr-code',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                payment.handleShopeeQRCode(result, true);
+            }
+        }).fail(function (xhr, status, error) {
+            console.log(error);
+            logError('Shopee qr error', {error: error});
+            showError()
+        });
+    }
+}
+
+payment.payWithShopeeMobile = function () {
+    if (payment.shopee && payment.shopee['redirect_url_http']) {
+        window.open(payment.shopee['redirect_url_http']);
+    } else {
+        payment.orderInformation['voucher'] = $('#discount-input').val();
+        $.ajax({
+            type: "GET",
+            url: '/payment/get-shopee-code',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                payment.handleShopeeCode(result);
+            }
+        }).fail(function (xhr, status, error) {
+            console.log(error);
+            logError('Shopee mobile error', {error: error});
+            showError()
+        });
+    }
+}
+
+payment.handleShopeeCode = function (result) {
+    if (result.is_error === false && result.response && result.response.redirect_url_http) {
+        payment.shopee = result.response;
+        window.open(payment.shopee['redirect_url_http']);
+    } else {
+        console.log(result);
+        logError('Shopee mobile error', result);
+        showError()
+    }
+}
+
+payment.handleShopeeQRCode = function (result, show_qr=false) {
+    if (result.is_error === false) {
+        payment.shopeeQR = result.response    
+        payment.shopeeQR.amount =  result.amount  
+        payment.shopeeQR.q = result.q  
+        if (show_qr) {
+            showShopeeQR();
+        }
+    } else {
+        console.log(result);
+        logError('Shopee QR error', result);
+        showError()
     }
 }
 
@@ -400,7 +567,7 @@ payment.payWithFundiin = function () {
                 try {
                     errorCode = JSON.parse(data.fundiin_message).code
                 } catch (error) {
-
+                    logError('funddin parse error', {'message': data.fundiin_message})
                 }
                 if (errorCode == -1005) {
                     alert('Không gửi được tin nhắn đến bạn, hãy kiểm tra lại điện thoại của bạn có đang hoạt động');
@@ -408,17 +575,10 @@ payment.payWithFundiin = function () {
                     alert('Số điện thoại chưa được hỗ trợ');
                 } else {
                     alert(`Giao dịch thiết lập thất bại, hãy thử lại sau hoặc liên hệ chúng tôi để được hỗ trợ, xin lỗi bạn về sự bất tiện này. [Mã lỗi: ${errorCode}]`);
+                    logError('funddin error', {'message': data.fundiin_message})
                 }
             }
             // TODO: Allow buy multiple time???
         }
     );
 }
-
-$(document).on('change', ".change-payment__label input[type=radio]", function () {
-    payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
-    $('#paynow').prop("disabled", false);
-    $('#btn_buy_now_mobile').prop('disabled', false);
-    $('h5.text_bank').removeClass('checked');
-    $(this).parents('.change-payment-template__bank-control').find('h5.text_bank').addClass('checked');
-})
