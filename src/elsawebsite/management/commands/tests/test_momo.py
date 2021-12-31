@@ -8,7 +8,9 @@ from api.views import CheckMomo
 
 class Test(unittest.TestCase):
     def test_momo(self):
-        print(CheckMomo().get_momo_data('3360854000163609864'))
+        'orderId=GJX6RPE16&requestId=1640937963817id'
+        # print(CheckMomo().get_momo_data('3360854000163609864'))
+        print(CheckMomo._get_momo_date('GJX6RPE16', '1640937963817id'))
         self.assertEqual('dummy', 'dummy')
 
 

@@ -1369,28 +1369,34 @@ class CheckMomo(View):
                 '</form>' \
                 '<img src="https://elsaspeak.com/wp-content/uploads/2021/03/paypal_example.png"  style="width: 45vw; float: right;">'
 
-    def get_momo_data(self, crm_id):
-        orders = MomoOrder.get_orders(crm_id)
+    @staticmethod
+    def _get_momo_date(order_id, request_id):
         partner_code = settings.MOMO_PARTNER_CODE
         access_key = settings.MOMO_ACCESS_KEY
         serect_key = settings.MOMO_SECRET_KEY
         momo_endpoint = 'https://payment.momo.vn/v2/gateway/api/query'
+        raw_signature = f'accessKey={access_key}&orderId={order_id}&partnerCode={partner_code}&requestId={request_id}'
+        h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        body = {
+            "partnerCode": str(partner_code),
+            "requestId": str(request_id),
+            "orderId": str(order_id),
+            "signature": str(signature),
+            "lang": "en"
+        }
+        response = requests.post(momo_endpoint, json=body)
+        if response.status_code == 200:
+            return [order_id, response.json()]
+        return None
+
+    def get_momo_data(self, crm_id):
+        orders = MomoOrder.get_orders(crm_id)
         data = []
         for order in orders:
-            print(order.order_no)
-            raw_signature = f'accessKey={access_key}&orderId={order.order_no}&partnerCode={partner_code}&requestId={order.session}'
-            h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
-            signature = h.hexdigest()
-            body = {
-                "partnerCode": str(partner_code),
-                "requestId": str(order.session),
-                "orderId": str(order.order_no),
-                "signature": str(signature),
-                "lang": "en"
-            }
-            response = requests.post(momo_endpoint, json=body)
-            if response.status_code == 200:
-                data.append([order.order_no, response.json()])
+            _ = self._get_momo_date(order.order_no, order.session)
+            if _:
+                data.append(_)
         return data
 
 
