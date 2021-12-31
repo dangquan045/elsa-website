@@ -72,7 +72,24 @@ function processResponse(response, type) {
         // fbSubmitSignupForm(response.authResponse.accessToken);
     }
 }
-
+function amplitudeEvent(email, event, label) {
+    if(event == "confirmed_signup")
+        amp_event = "On Sign Up";
+    else
+        amp_event = "On Login";
+    if(label == "fb")
+        amp_user_type = "FACEBOOK_USER";
+    else
+        amp_user_type = "EMAIL_USER"
+    var userProperties = {
+        'Email': email,
+        'User Type':amp_user_type
+    };
+    if (window.amplitude) {
+        amplitude.getInstance().setUserProperties(userProperties);
+        amplitude.getInstance().logEvent(amp_event);
+    }
+}
 
 function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
@@ -86,6 +103,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 'event': event,
                 'label': label
             });
+            amplitudeEvent(email, event, label)
             setLoadingStatus(false);
             saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
             afterLoginCallback();
