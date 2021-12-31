@@ -21,7 +21,10 @@ class RevenueTrackingSheet(models.Model):
 
     @classmethod
     def get_all(cls):
-        _all = cls.objects.all()
-        return {
-            _.year: _.sheet_id for _ in _all
-        }
+        try:
+            _all = cls.objects.all()
+            return {
+                _.year: _.sheet_id for _ in _all
+            }
+        except:
+            return {}
