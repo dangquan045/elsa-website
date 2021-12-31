@@ -31,6 +31,7 @@ class Check(View):
             context['data'] = {
                 'CURRENT_YEAR': gsheet.get_current_year(),
                 'REV_TRACKING_IDs': gsheet.REV_TRACKING_IDs,
+                'REV_TRACKING_ID': gsheet.get_rev_tracking_id(),
                 'AUTOMATED_PAYPAL_TRACKING_SHEET_ORDER': gsheet.get_automated_voucher_record_paypal_year_sheet(),
                 'AUTOMATED_PAYOO_TRACKING_SHEET_ORDER': gsheet.get_automated_voucher_record_payoo_year_sheet(),
             }
