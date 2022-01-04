@@ -22,4 +22,4 @@ e=(!e||e.length===0?"$default_instance":e).toLowerCase()
 ;if(!Object.prototype.hasOwnProperty.call(r._iq,e)){r._iq[e]={_q:[]};v(r._iq[e])
 }return r._iq[e]};e.amplitude=r})(window,document);
 
-amplitude.getInstance().init("13cdf9d60cd658278a6e5bb8c939b63e");
+amplitude.getInstance().init(window.amplitude_key || "13cdf9d60cd658278a6e5bb8c939b63e");
