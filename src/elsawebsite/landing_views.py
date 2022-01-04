@@ -72,7 +72,7 @@ class BaseLandingView(BaseView):
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
     prefix = DEFAULT_PREFIX
-    currency = 'vnd'
+    currency = 'usd'
     lang = ''  # no specific language
     currencies = {
         'vi': 'vnd',
@@ -80,7 +80,10 @@ class BaseLandingView(BaseView):
         'ja': 'jpy',
         'id': 'Rp',
         'en-us': 'usd',
-        'cad': 'cad',
+        'en-ca': 'cad',
+        'es': 'usd',
+        'br': 'brl',
+        'th': 'thb',
     }
     prefixes = {}
     url = ''

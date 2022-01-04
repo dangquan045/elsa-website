@@ -54,7 +54,8 @@ AVAILABLE_LANGUAGE_MAP = {
     'pt': 'pt',
     'pt-br': 'br',
     'br': 'br',
-    'en-us': 'en'
+    'en-us': 'en',
+    'en-ca': 'en',
 }
 
 
@@ -218,6 +219,7 @@ def sitemap_ja(request):
     if request.method == 'GET':
         with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
             return HttpResponse(sitemap_ja.read(), content_type='text/xml')
+
 
 def hide_lifetime(country_code):
     '''

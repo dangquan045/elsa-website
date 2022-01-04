@@ -1,0 +1,9 @@
+{% load static %}
+<script>
+    {% if environ != 'PROD' %}
+        var amplitude_key = "13cdf9d60cd658278a6e5bb8c939b63e";
+    {% else %}
+        var amplitude_key = "a444fa4dd26a6b36f49c6a18a8cf3fb5";
+    {% endif %}
+</script>
+<script defer src="{% static "assets/js/tool/amplitude.js" %}?t=1539184855"></script>
