@@ -6,5 +6,5 @@ urlpatterns = [
     # url(r"^edit/global$", views.ConfigEdit.as_view(), name="edit"),
     url(r"^edit/global$", login_required(views.ConfigEdit.as_view()), name="edit"),
     # url(r"^get/global$", views.Config.as_view(), name="get"),
-    url(r"^check-variables$", check_views.Check.as_view(), name="check"),
+    url(r"^check-variables$", login_required(check_views.Check.as_view()), name="check"),
 ]

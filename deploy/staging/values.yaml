@@ -45,6 +45,11 @@ website:
     VIP_WAITING_TABLE: ghost-vip-waiting-list
     USER_TABLE_DYNAMO: ghost-users
     PAYMENT_URL: https://payment-stag.elsanow.co
+    SHOPEE_PAYMENT_URL: https://api.uat.wallet.airpay.vn
+    SHOPEE_CLIENT_ID_WEB: "11000338"
+    SHOPEE_CLIENT_ID_APP: "11000339"
+    SHOPEE_MERCHANT_EXT_ID: Elsa_Speaker
+    SHOPEE_STORE_EXT_ID: Elsa_Speaker
 
 wordpress:
   resources:

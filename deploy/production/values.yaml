@@ -47,6 +47,11 @@ website:
     VIP_WAITING_TABLE: vip-waiting-list
     USER_TABLE_DYNAMO: users
     PAYMENT_URL: https://payment.elsanow.co
+    SHOPEE_PAYMENT_URL: https://api.wallet.airpay.vn
+    SHOPEE_CLIENT_ID_WEB: "11000299"
+    SHOPEE_CLIENT_ID_APP: "11000300"
+    SHOPEE_MERCHANT_EXT_ID: ELSASPEAK_2050464
+    SHOPEE_STORE_EXT_ID: ELSASPEAK_01
 
 wordpress:
   nodeSelector:

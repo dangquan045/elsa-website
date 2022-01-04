@@ -34,6 +34,15 @@ class Check(View):
                 'REV_TRACKING_ID': gsheet.get_rev_tracking_id(),
                 'AUTOMATED_PAYPAL_TRACKING_SHEET_ORDER': gsheet.get_automated_voucher_record_paypal_year_sheet(),
                 'AUTOMATED_PAYOO_TRACKING_SHEET_ORDER': gsheet.get_automated_voucher_record_payoo_year_sheet(),
+                'SHOPEE': {
+                    'SHOPEE_PAYMENT_URL': settings.SHOPEE_PAYMENT_URL,
+                    'SHOPEE_CLIENT_ID_WEB': settings.SHOPEE_CLIENT_ID_WEB,
+                    'SHOPEE_SECRET_KEY_WEB': settings.SHOPEE_SECRET_KEY_WEB,
+                    'SHOPEE_CLIENT_ID_APP': settings.SHOPEE_CLIENT_ID_APP,
+                    'SHOPEE_SECRET_KEY_APP': settings.SHOPEE_SECRET_KEY_APP,
+                    'SHOPEE_MERCHANT_EXT_ID': settings.SHOPEE_MERCHANT_EXT_ID,
+                    'SHOPEE_STORE_EXT_ID': settings.SHOPEE_STORE_EXT_ID,
+                }
             }
         except Exception as e:
             return HttpResponseNotFound(f'<h1>Error: {e}</h1>')
