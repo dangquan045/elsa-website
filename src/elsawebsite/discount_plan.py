@@ -96,9 +96,11 @@ class DiscountFirst:
         self.input_discount_code = discount_code
         s3.price()
         if discount_code not in plans.ALL_DISCOUNT_PLAN:
+            logging.warning(f'ALL_DISCOUNT_PLAN: Missing discount code {discount_code}')
             # TODO: detect country
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
-                currency = 'vnd'
+                logging.warning(f'DEFAULT_DISCOUNT_PLAN: Missing default currency {currency}')
+                currency = 'usd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
         self.discount_code = discount_code
         # self.currency = currency
