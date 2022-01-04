@@ -79,36 +79,36 @@ class TestAppSpecial(View):
 #         })
 
 
-class AppSpecialCd3(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/appspecial-cd3.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "App Special",
-            'discount_code': "APPVI02",
-            'online_code': "APPVI",
-            'paypal_code': "VF6DFYDBH2M8Q",
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'elsa_info': get_elsa_info(),
-            'environ': settings.ENVIRON,
-        })
+# class AppSpecialCd3(View):
+#     def get(self, request):
+#         page_template = 'promo_campaigns/appspecial-cd3.html'
+#         return render(request, page_template, {
+#             'pixel_id': "1932551870109661",
+#             'deal_name': "App Special",
+#             'discount_code': "APPVI02",
+#             'online_code': "APPVI",
+#             'paypal_code': "VF6DFYDBH2M8Q",
+#             'special_bogo_display': 'none !important;',
+#             'facebook_ids': facebook_ids(),
+#             'elsa_info': get_elsa_info(),
+#             'environ': settings.ENVIRON,
+#         })
 
 
-class AppSpecialCd4(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/appspecial-cd4.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "App Special",
-            'discount_code': "APPVI03",
-            'online_code': "APPVI",
-            'paypal_code': "YN6AHRJX9PJE4",
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'elsa_info': get_elsa_info(),
-            'environ': settings.ENVIRON,
-        })
+# class AppSpecialCd4(View):
+#     def get(self, request):
+#         page_template = 'promo_campaigns/appspecial-cd4.html'
+#         return render(request, page_template, {
+#             'pixel_id': "1932551870109661",
+#             'deal_name': "App Special",
+#             'discount_code': "APPVI03",
+#             'online_code': "APPVI",
+#             'paypal_code': "YN6AHRJX9PJE4",
+#             'special_bogo_display': 'none !important;',
+#             'facebook_ids': facebook_ids(),
+#             'elsa_info': get_elsa_info(),
+#             'environ': settings.ENVIRON,
+#         })
 
 
 class XmasSpecial(View):

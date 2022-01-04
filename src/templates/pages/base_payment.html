@@ -174,12 +174,6 @@
 </head>
 <body>
 
-{% if query_dict and query_dict.utm_source == 'Blitz' %}
-    <noscript>
-        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5M62"
-                height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-{% endif %}
 {% if lead_source and lead_source == 'AFF' and transaction_id and amount %}
     <iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{ transaction_id }}&amount={{ amount }}"
             scrolling="no" frameborder="0" width="1" height="1"></iframe>

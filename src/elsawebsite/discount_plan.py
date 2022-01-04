@@ -298,6 +298,140 @@ class Discount:
     """
 
     BUY1GET1 = _PRICE_['BUY1GET1']
+    BUY1GET1.update({
+        'KOLVN': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            },{
+                'membership': 'six_months_credit',
+                'quantity': 1
+            },{
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_starter',
+                'quantity': 1
+            },{
+                'membership': 'oxford_starter',
+                'quantity': 1
+            },{
+                'membership': 'oxford_starter',
+                'quantity': 1
+            }]
+        },
+        'KOLVN1': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_elementary',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_elementary',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_elementary',
+                'quantity': 1
+            }]
+        },
+        'KOLVN2': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_pre_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_pre_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_pre_intermediate',
+                'quantity': 1
+            }]
+        },
+        'KOLVN3': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_intermediate',
+                'quantity': 1
+            }]
+        },
+        'KOLVN4': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_upper_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_upper_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_upper_intermediate',
+                'quantity': 1
+            }]
+        },
+        'KOLVN5': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_advanced',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_advanced',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_advanced',
+                'quantity': 1
+            }]
+        },
+    })
 
     def __init__(self):
         # self.register()
