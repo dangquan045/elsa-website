@@ -364,6 +364,7 @@ payment.Order = function () {
 	} else if (payment.method === 'paypal') {
 		payment.payWithPaypal(payment.orderInformation);
 	} else if (payment.method === 'cod') {
+		$('#cod_price').val(payment.price);if (!$('#cod_price').val()) $('#cod_price').val(payment.price || calculateTotalMoney(0));
 		payment.submitCod()
 	} else if (payment.method === 'qr-code'){
 		payment.payWithQRCode();
@@ -559,6 +560,7 @@ $(document).ready(function () {
 						message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
 					} else {
 						$('#cod_price_reducing_code').val(voucher);
+						$('#cod_price').val(data['new_price']);
 					}
 					$('#apply-discount-message').text(message);
 					$('#apply-discount-message').css("color", "green");

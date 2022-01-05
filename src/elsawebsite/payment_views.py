@@ -733,7 +733,7 @@ class Fundiin(BasePaymentViewVN):
             message = "Đăng ký trả góp không thành công. Hãy liên hệ bộ phân chăm sóc để được hỗ trợ"
         return render(request, page_template, {
             "message": message,
-            "method": "fundiin",
+            "method": "Fundiin",
             "amt": request.GET.get('amount', 0),
             "currency": request.GET.get('currency', 'VND').upper(),
         })

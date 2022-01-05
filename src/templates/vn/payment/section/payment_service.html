@@ -133,6 +133,7 @@
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         } else {
                             $('#cod_price_reducing_code').val(voucher);
+                            $('#cod_price').val(data['new_price']);
                             message = message.replace('Applied', 'Áp dụng thành công!');
                             if (payment.method == 7) {
                                 // method = 'fundiin'

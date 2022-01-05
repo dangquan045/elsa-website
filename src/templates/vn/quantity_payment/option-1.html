@@ -416,6 +416,7 @@
 									<div class="payment-info">
 										<h3>Địa chỉ nhận hàng</h3>
 										<form action='/payment/payment' id="leadsForm" method='GET' accept-charset='UTF-8'>
+											<input type="hidden" id="cod_price" name="amt" value='0'>
 											<input type="hidden" id="cod_price_reducing_code" name="price_reducing_code" value=''>
 											<input type="hidden" id="cod_web_tracking_lead_source" name="web_tracking_lead_source" value="{{web_tracking_lead_source}}">
 											<input type="hidden" id="cod_lead_source" name="lead_source" value="{{lead_source}}">
@@ -605,6 +606,7 @@
 		} else if (payment.method === 'paypal') {
 			payment.paypal(payment.orderInformation);
 		} else if (payment.method === 'cod') {
+			if (!$('#cod_price').val()) $('#cod_price').val(payment.price || calculateTotalMoney(0));
 			payment.submitCod()
 		} else if (payment.method === 'qr-code'){
 			if (payment.payoo_qr) {
@@ -748,7 +750,7 @@
                     if (data['is_valid']) {
                         payment.orderInformation['voucher'] = voucher;
                         payment.orderInformation['voucher_apply_price'] = data['new_price'];
-                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                        // $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
                         if (data['momo_url'] != ""){
                             payment.orderInformation['momo_url'] = data['momo_url']
                         }
@@ -767,6 +769,7 @@
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         } else {
                             $('#cod_price_reducing_code').val(voucher);
+							$('#cod_price').val(data['new_price']);
 						}
 						$('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
@@ -786,7 +789,7 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
-						$('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));	
+						// $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));	
 					}
 					$('#discount-30').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
 					update_total_money();
