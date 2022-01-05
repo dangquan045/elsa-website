@@ -1090,6 +1090,7 @@ class PayooNotify(BasePaymentViewVN):
             zoho.convert_lead_to_deal(crm_id, 'Payoo', vnd_amount,
                                       customer_name, voucher_list)
 
+
 @log_api_method
 class MojoReturn(BasePaymentView):
     _tweak = MojoTweak
@@ -1802,7 +1803,7 @@ class ShopeeNotify(BasePaymentViewVN):
                           "amt": amount, "currency": "VND",
                           "facebook_pixel": ["325175681738700"],
                           "data_layer_id": crm_id, "data_layer_amount": amount,
-                          "method": "momo",
+                          "method": self._method,
                       })
 
     def process(self, request, data):
