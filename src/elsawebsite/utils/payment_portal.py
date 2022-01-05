@@ -164,7 +164,7 @@ class Tweak2(Tweak):
 
     @classmethod
     def build_order_no(cls, order_id):
-        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
+        order_no = f"{cls._prefix}{order_id}"
         return order_no
 
     @classmethod
@@ -214,6 +214,10 @@ class StripeSubTweak(Tweak2):
 
 
 class ShopeeTweak(Tweak2):
+    @classmethod
+    def build_order_no(cls, order_id):
+        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
+        return order_no
     _model = ShopeeOrder
     _prefix = settings.SHOPEE_METHOD
 
