@@ -280,6 +280,7 @@ payment.Order = function () {
             alert('Vui lòng điền Địa chỉ chi tiết');
             return
         }
+        if (!$('#cod_price').val()) $('#cod_price').val(payment.price);
         $('#leadsForm').submit();
     } else if (payment.method === 6) {
         payment.payWithQRCode();

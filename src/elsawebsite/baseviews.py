@@ -264,10 +264,6 @@ class BaseView(View):
     def get_stripe_token(*args, **kwargs):
         return payment_portal.get_stripe_token(*args, **kwargs)
 
-    @staticmethod
-    def purchase_stripe_onetime(*args, **kwargs):
-        return payment_portal.purchase_stripe_onetime(*args, **kwargs)
-
 
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None

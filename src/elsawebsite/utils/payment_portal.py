@@ -164,6 +164,7 @@ class Tweak2(Tweak):
 
     @classmethod
     def build_order_no(cls, order_id):
+        # Not for VN payment: there is no random part (1 order id <-> 1 order no)
         order_no = f"{cls._prefix}{order_id}"
         return order_no
 
@@ -213,18 +214,22 @@ class StripeSubTweak(Tweak2):
     _prefix = settings.STRIPESUB_METHOD
 
 
-class ShopeeTweak(Tweak2):
-    @classmethod
-    def build_order_no(cls, order_id):
-        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
-        return order_no
-    _model = ShopeeOrder
-    _prefix = settings.SHOPEE_METHOD
-
-
 class StripeOnetimeTweak(Tweak2):
     _model = StripeOnetimeOrder
     _prefix = settings.STRIPE_METHOD
+
+
+class VNTweak(Tweak2):
+    @classmethod
+    def build_order_no(cls, order_id):
+        # Vietnam payment 1 crm id <-> many order no
+        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
+        return order_no
+
+
+class ShopeeTweak(VNTweak):
+    _model = ShopeeOrder
+    _prefix = settings.SHOPEE_METHOD
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,

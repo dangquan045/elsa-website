@@ -111,29 +111,29 @@ class TestAppSpecial(View):
 #         })
 
 
-class XmasSpecial(View):
-    def get(self, request):
-        country = get_ip(request)
-        if (country == 'VN'):
-            page_template = 'promo_campaigns/xmas_template_appspecial.html'
-            paypal_code = "VF6DFYDBH2M8Q"
-            discount_code = "EMAVIXM"
-        elif (country == 'JP'):
-            page_template = 'promo_campaigns/xmas_template_jp_appspecial.html'
-            paypal_code = "8RMNU457L6Q8G"
-            discount_code = "EMAJPXM"
-        else:
-            page_template = 'promo_campaigns/xmas_template_en_appspecial.html'
-            paypal_code = "PUCPFPHZ3PNSN"
-            discount_code = "EMAENXM"
-        return render(request, page_template, {
-            'deal_name': "Xmas Special",
-            'discount_code': discount_code,
-            'paypal_code': paypal_code,
-            'special_bogo_display': 'none !important;',
-            'elsa_info': get_elsa_info(),
-            'environ': settings.ENVIRON,
-        })
+# class XmasSpecial(View):
+#     def get(self, request):
+#         country = get_ip(request)
+#         if (country == 'VN'):
+#             page_template = 'promo_campaigns/xmas_template_appspecial.html'
+#             paypal_code = "VF6DFYDBH2M8Q"
+#             discount_code = "EMAVIXM"
+#         elif (country == 'JP'):
+#             page_template = 'promo_campaigns/xmas_template_jp_appspecial.html'
+#             paypal_code = "8RMNU457L6Q8G"
+#             discount_code = "EMAJPXM"
+#         else:
+#             page_template = 'promo_campaigns/xmas_template_en_appspecial.html'
+#             paypal_code = "PUCPFPHZ3PNSN"
+#             discount_code = "EMAENXM"
+#         return render(request, page_template, {
+#             'deal_name': "Xmas Special",
+#             'discount_code': discount_code,
+#             'paypal_code': paypal_code,
+#             'special_bogo_display': 'none !important;',
+#             'elsa_info': get_elsa_info(),
+#             'environ': settings.ENVIRON,
+#         })
 
 
 class ERG(View):

@@ -733,7 +733,7 @@ class Fundiin(BasePaymentViewVN):
             message = "Đăng ký trả góp không thành công. Hãy liên hệ bộ phân chăm sóc để được hỗ trợ"
         return render(request, page_template, {
             "message": message,
-            "method": "fundiin",
+            "method": "Fundiin",
             "amt": request.GET.get('amount', 0),
             "currency": request.GET.get('currency', 'VND').upper(),
         })
@@ -1089,6 +1089,7 @@ class PayooNotify(BasePaymentViewVN):
         else:
             zoho.convert_lead_to_deal(crm_id, 'Payoo', vnd_amount,
                                       customer_name, voucher_list)
+
 
 @log_api_method
 class MojoReturn(BasePaymentView):
@@ -1802,7 +1803,7 @@ class ShopeeNotify(BasePaymentViewVN):
                           "amt": amount, "currency": "VND",
                           "facebook_pixel": ["325175681738700"],
                           "data_layer_id": crm_id, "data_layer_amount": amount,
-                          "method": "momo",
+                          "method": self._method,
                       })
 
     def process(self, request, data):
