@@ -230,12 +230,14 @@ var getSessionEmailOrUserId = function () {
 
 var showLoginMessageModal = function (type, message) {
     if (type == "login") {
+        $('#login-error').removeClass('hidden');
         $('#login-error').show();
         $('#login-error').text(message);
         setTimeout(function () {
             $("#login-error").fadeOut(1500);
         }, 4000);
     } else if (type == "signup") {
+        $('#signup-error').removeClass('hidden');
         $('#signup-error').show();
         $('#signup-error').text(message);
         setTimeout(function () {

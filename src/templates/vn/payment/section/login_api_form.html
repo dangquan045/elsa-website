@@ -64,7 +64,7 @@
                         <p class="footer-signup" style="width: 60%; margin:auto; font-size: 13px; margin-top:32px; text-align: center;">
                             {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}
                         </p>
-                        <div class="alert alert-danger hidden" role="alert" id="signup-error" style="margin-bottom:0px;display:none;"></div>
+                        <div class="alert alert-danger" role="alert" id="signup-error" style="margin-bottom:0px;display:none;"></div>
                         <button type="submit" id="signup-btn" style="margin-top: 12px;"
                                 class="screen-btn btn btn-cta btn-info btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto">
                             {% trans 'Create My Free Account' %}
@@ -109,7 +109,7 @@
                             </div>
                             <div id="RecaptchaField1" class="g-recaptcha"></div>
                         </form>
-                        <div class="alert alert-danger hidden" role="alert" id="login-error" style="margin-bottom:0px;display:none;"></div>
+                        <div class="alert alert-danger" role="alert" id="login-error" style="margin-top:1rem;display:none;"></div>
                         <button type="submit" id="login-btn" style="margin-top: 12px;"
                                 class="screen-btn btn btn-cta btn-info btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto">
                             {% trans 'Login' %}
@@ -123,5 +123,5 @@
         </div>
     </div>
     <div id="form-submited-current" data-name="form-submited-current" data-active=""></div>
-    
+
 </div>
