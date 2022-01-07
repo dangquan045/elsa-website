@@ -28,6 +28,7 @@ def cache_last_time_key(key):
 
 
 def configuration(key=CONFIGURATION_GLOBAL_KEY):
+    # TODO: using socket to listen new change
     global CONFIGURATION_CACHE_LAST_TIME
     global CONFIGURATION_DATA
     _configuration_cache_last_time = s3.get_cache_string(cache_last_time_key(key))
@@ -52,7 +53,7 @@ def update_configuration(_configuration_data, key=CONFIGURATION_GLOBAL_KEY):
 
 
 def get_elsa_info():
-    return CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY].get('app') or ELSA_INFO
+    return configuration().get('app') or ELSA_INFO
 
 
 try:

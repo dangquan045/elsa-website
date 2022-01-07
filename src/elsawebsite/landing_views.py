@@ -6,7 +6,7 @@ from django.shortcuts import render
 from django.utils import translation
 from django.views import View
 
-from configuration.data import get_elsa_info, CONFIGURATION_DATA, CONFIGURATION_GLOBAL_KEY
+from configuration.data import get_elsa_info, configuration
 from elsawebsite.baseviews import BaseView
 from elsawebsite.utils import ELSA_INFO, set_vi_language, set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
@@ -155,7 +155,7 @@ class BaseLandingView(BaseView):
                           'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
                           'payment_url': self.payment_url,
                           'elsa_info': get_elsa_info(),
-                          'configuration_global': CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY],
+                          'configuration_global': configuration(),
                           **self.extra_param,
                           'prices': self.get_prices(request),
                           'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),

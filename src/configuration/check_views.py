@@ -3,11 +3,10 @@ import json
 from django.conf import settings
 from django.shortcuts import render
 from django.views import View
-from django.http import HttpResponseNotFound, HttpResponse
+from django.http import HttpResponseNotFound
 
 from elsawebsite.utils import gsheet
-from .data import CONFIGURATION_GLOBAL_KEY, update_configuration
-from .models import Configuration
+from .data import configuration
 import logging
 from django.utils import timezone
 logger = logging.getLogger(__name__)
@@ -37,12 +36,11 @@ class Check(View):
                 'SHOPEE': {
                     'SHOPEE_PAYMENT_URL': settings.SHOPEE_PAYMENT_URL,
                     'SHOPEE_CLIENT_ID_WEB': settings.SHOPEE_CLIENT_ID_WEB,
-                    'SHOPEE_SECRET_KEY_WEB': settings.SHOPEE_SECRET_KEY_WEB,
                     'SHOPEE_CLIENT_ID_APP': settings.SHOPEE_CLIENT_ID_APP,
-                    'SHOPEE_SECRET_KEY_APP': settings.SHOPEE_SECRET_KEY_APP,
                     'SHOPEE_MERCHANT_EXT_ID': settings.SHOPEE_MERCHANT_EXT_ID,
                     'SHOPEE_STORE_EXT_ID': settings.SHOPEE_STORE_EXT_ID,
-                }
+                },
+                'configuration_global': configuration(),
             }
         except Exception as e:
             return HttpResponseNotFound(f'<h1>Error: {e}</h1>')
