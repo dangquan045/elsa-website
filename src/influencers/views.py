@@ -1,15 +1,12 @@
 from django.conf import settings
 from django.shortcuts import render, redirect
-from django.utils.translation import ugettext_lazy
-from django.views import View
 from django.http import HttpResponseNotFound
 
-from configuration.data import get_elsa_info, CONFIGURATION_DATA, CONFIGURATION_GLOBAL_KEY
+from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
 from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip
 from influencers.models import Influencer
-from elsawebsite.utils import ELSA_INFO, get_ip
 import logging
 
 
@@ -109,7 +106,7 @@ class InfluencerView(BaseLandingView):
                 "paypal_ID": influencer.paypal_id,
                 "discount": discount,
                 'elsa_info': get_elsa_info(),
-                'configuration_global': CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY],
+                'configuration_global': configuration(),
                 'prices': prices,
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
