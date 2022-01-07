@@ -6,7 +6,7 @@ from django.shortcuts import render
 from django.views import View
 from django.http import HttpResponseNotFound, HttpResponse
 
-from .data import CONFIGURATION_GLOBAL_KEY, update_configuration
+from .data import CONFIGURATION_GLOBAL_KEY, update_configuration, configuration
 from .models import Configuration
 import logging
 from django.utils import timezone
@@ -19,6 +19,13 @@ def to_date(s):
         return x.astimezone(timezone.utc)
     else:
         return x
+
+
+class ConfigGet(View):
+    http_method_names = ['get']
+
+    def get(self, request):
+        return HttpResponse(json.dumps(configuration()), content_type='application/json', status=200)
 
 
 class ConfigEdit(View):

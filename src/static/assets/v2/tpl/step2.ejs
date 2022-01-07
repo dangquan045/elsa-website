@@ -223,6 +223,11 @@
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
             </a>
+            <%if (configuration_global && configuration_global.shopee_discount) { %>
+            <p class="card-header" style="font-size: 12px;line-height: 16px;margin: 0;color: #448EFF;font-weight: 400;">
+                <%= configuration_global.shopee_discount %>
+            </p>
+            <% } %>
         </div>
         <div class="card elsa-card mt-3" id="method_qr_code">
             <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-qr-collapse"

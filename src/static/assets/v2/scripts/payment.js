@@ -2,7 +2,7 @@ jQuery(document).ready(function () {
 	payment.init()
 })
 // version = Math.floor(Date.now() / 1000);
-version = '20220107';
+version = '20220107_01';
 try {
     env = ENVIRON? ENVIRON : 'PROD';
 } catch (e) {
@@ -68,7 +68,7 @@ payment.information = {
 	web_tracking_lead_source: '',
 };
 payment.transaction_qr = ''
-
+payment.configuration_global = {}
 payment.init = function () {
 	payment.discount_code = $('input[name=discount_code]').val();
 	payment.paypal_code = $('input[name=paypal_code]').val();
@@ -78,6 +78,15 @@ payment.init = function () {
 	payment.source = $('input[name=utm_source]').val();
 	//TODO init package in page: 
 	payment.showPackageNextStep(membership) // split membership to list of available memberships
+	// Call API to get global configuration information
+	$.ajax({
+		type: "GET",
+		url: '/config/get/global',
+		dataType: 'json',
+		success: function (result) {
+			payment.configuration_global = result;
+		}
+	});
 }
 payment.step1 = function (select_package, step2 = false) {
 	// console.log(select_package)
@@ -203,6 +212,7 @@ payment.step2 = function () {
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
 		env: env,
+		configuration_global: payment.configuration_global
 	}
 	let step2Template = `assets/v2/tpl/step2.ejs?v=${version}`;
 
