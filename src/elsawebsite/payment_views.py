@@ -1742,7 +1742,7 @@ class ShopeeNotify(BasePaymentViewVN):
         page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         result_code = request.GET.get('result_code', '')
-        amount = int(request.GET.get('amount', 0))/100
+        amount = int(float(request.GET.get('amount', 0)))/100
         order_id = request.GET.get('reference_id', '')
         transaction_sn = request.GET.get('transaction_sn', '')
         client_id = request.GET.get('client_id', '')
@@ -1849,7 +1849,7 @@ class ShopeeNotify(BasePaymentViewVN):
             method = self._method
             currency = self._default_currency
             vnd_amount = int(data_post.get('amount')) / 100
-            amount = self.convert_to_usd(vnd_amount, 'vnd')
+            # amount = self.convert_to_usd(vnd_amount, 'vnd')
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
                 self._tweak.get_user_info(order_no)
             if not discount_code:
@@ -1861,7 +1861,7 @@ class ShopeeNotify(BasePaymentViewVN):
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
-                                                amount, currency.lower(),
+                                                vnd_amount, currency.lower(),
                                                 device, method, payment_info)
 
             return HttpResponse(json.dumps({
