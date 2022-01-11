@@ -5,7 +5,7 @@ from django.shortcuts import render
 from django.views import View
 from django.http import HttpResponseNotFound
 
-from elsawebsite.utils import gsheet
+from elsawebsite.utils import gsheet, s3
 from .data import configuration
 import logging
 from django.utils import timezone
@@ -18,6 +18,20 @@ def to_date(s):
         return x.astimezone(timezone.utc)
     else:
         return x
+
+
+class CurrencyRateView(View):
+    _template = 'vn/check_variables.html'
+
+    def get(self, request):
+        context = {}
+        try:
+            # add variable you want to check here
+            context['data'] = s3.currency_ratio()['quotes']
+        except Exception as e:
+            return HttpResponseNotFound(f'<h1>Error: {e}</h1>')
+
+        return render(request, self._template, context)
 
 
 class Check(View):
