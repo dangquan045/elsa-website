@@ -52,6 +52,9 @@ website:
     SHOPEE_STORE_EXT_ID: Elsa_Speaker
 
 wordpress:
+  image:
+    repository: registry.gitlab.com/elsacorp/website/wordpress
+    tag: gettext
   resources:
     requests:
       memory: 300Mi
