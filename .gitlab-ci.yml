@@ -4,7 +4,7 @@ image:
 variables:
   KUBE_NAMESPACE: website
   DOCKERFILE: Dockerfile
-  DOCKERFILE-WP: Dockerfile-wordpress
+  DOCKERFILE-WP: Dockerfile_wordpress
   PROJECT: website
 
 stages:
