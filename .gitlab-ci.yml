@@ -4,7 +4,7 @@ image:
 variables:
   KUBE_NAMESPACE: website
   DOCKERFILE: Dockerfile
-  DOCKERFILE-WP: Dockerfile_wordpress
+  DOCKERFILE_WP: Dockerfile_wordpress
   PROJECT: website
 
 stages:
@@ -52,7 +52,7 @@ build:
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE .
     - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
     #Build wp image
-    - docker build -t $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE-WP .
+    - docker build -t $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE_WP .
     - docker push $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA
 
 staging:
