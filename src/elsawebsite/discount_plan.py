@@ -245,18 +245,24 @@ class DiscountSecond:
         if self.code.using_base_price():
             if currency == 'usd' and _discount_first['base_usd']:
                 price = _discount_first['base_usd']
+                _discount_price = _discount_first['usd']
             else:
                 price = _discount_first['base_price']
+                _discount_price = _discount_first['discount_price']
         else:
             if currency == 'usd' and _discount_first['usd']:
                 price = _discount_first['usd']
+                _discount_price = _discount_first['usd']
             else:
                 price = _discount_first['discount_price']
+                _discount_price = _discount_first['discount_price']
         if _discount_first['currency'] != 'usd' and currency == 'usd':
             reduce_price = self.code.apply_discount_percent_only(float(price), membership)[membership]
         else:
             reduce_price = self.code.apply_discount(float(price), membership)[membership]
-        print(price, reduce_price)
+        # Make sure reduce price is not large than discount price
+        reduce_price = min(float(_discount_price), reduce_price)
+        # print(price, reduce_price)
         if currency.lower() == 'usd':
             decimal_len = 2
             return round(reduce_price, decimal_len)
