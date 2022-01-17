@@ -52,6 +52,8 @@ website:
     SHOPEE_STORE_EXT_ID: Elsa_Speaker
 
 wordpress:
+  image:
+    secret: gitlab-registry
   resources:
     requests:
       memory: 300Mi

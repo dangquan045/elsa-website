@@ -17,6 +17,8 @@ spec:
         app.kubernetes.io/name: {{ include "wordpress.name" . }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      imagePullSecrets:
+        - name: {{ .Values.image.secret }}
     {{- with .Values.affinity }}
       affinity:
         {{- toYaml . | nindent 8 }}

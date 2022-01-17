@@ -54,6 +54,8 @@ website:
     SHOPEE_STORE_EXT_ID: ELSASPEAK_01
 
 wordpress:
+  image:
+    secret: gitlab-registry
   nodeSelector:
     node.kubernetes.io/lifecycle: normal
   resources:
