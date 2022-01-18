@@ -282,7 +282,7 @@ class BasePaymentView(BaseView, s3.Converter):
             voucher_created = False
 
         if not voucher_created:
-            usd_amount = self.convert_to_usd(amount, currency)
+            ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             if currency.lower() == 'vnd':
                 vnd_amount = amount
             else:
@@ -353,10 +353,13 @@ class BasePaymentView(BaseView, s3.Converter):
                                          'type': _type, 'country': customer_country},
                               payment_info={'data': payment_info},
                               discount_info={'voucher': voucher_list, 'membership': membership,
-                                             'amount': usd_amount, 'currency': 'USD',
+                                             'amount': amount, 'currency': currency,
                                              'discount_code': discount_code,
                                              'price_reducing_code': price_reducing_code,
-                                             'vnd': vnd_amount},
+                                             'vnd': vnd_amount,
+                                             'usd': usd_amount,
+                                             'usd_ratio': ratio,
+                                             },
                               campaign_info={})
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
@@ -373,29 +376,42 @@ class BasePaymentView(BaseView, s3.Converter):
         voucher_list = ['subscription']  # for subscription we dont need voucher
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
-        usd_amount = self.convert_to_usd(amount, currency)
+        ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
         if currency.lower() == 'vnd':
             vnd_amount = amount
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
         discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
         _membership_amount = usd_amount
+        multi_membership = MultiMembership()
+        package_dict = multi_membership.get_package_dict(membership=membership,
+                                                         discount_code=discount_code,
+                                                         currency=currency,
+                                                         price_reducing_code=price_reducing_code,
+                                                         voucher_dict={
+                                                             membership: voucher_list
+                                                         })
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                  price_reducing_code=price_reducing_code, method=method, lead_source=lead_source)
+                                         membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                         price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
+                                         package_dict=package_dict,)
         self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                            membership, _membership_amount, formatted_date=formatted_date, device=device,
-                            price_reducing_code=price_reducing_code, method=method, lead_source=lead_source)
+                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                   price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
+                                   package_dict=package_dict,)
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country},
                           payment_info={'data': payment_info},
                           discount_info={'voucher': voucher_list, 'membership': membership,
-                                         'amount': usd_amount, 'currency': 'USD',
+                                         'amount': amount, 'currency': currency,
                                          'discount_code': discount_code,
                                          'price_reducing_code': price_reducing_code,
-                                         'vnd': vnd_amount},
+                                         'vnd': vnd_amount,
+                                         'usd': usd_amount,
+                                         'usd_ratio': ratio,
+                                         },
                           campaign_info={})
         # return {}  
 
