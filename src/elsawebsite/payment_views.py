@@ -298,10 +298,10 @@ class NewPayPal(BasePaymentViewPP):
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
         package_dict = self.get_package_dict(membership, discount_code, currency, price_reducing_code, voucher_dict)
         # print(f'package_dict {package_dict}')
-        self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
+        self.post_to_rev_tracking_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
                                   price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
-        self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
+        self.post_to_gsheet_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
                             price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
@@ -616,10 +616,10 @@ class PayPal(NewPayPal):
         self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
         package_dict = self.get_package_dict(membership, discount_code, currency, '', voucher_dict)
-        self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
+        self.post_to_rev_tracking_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
                                   package_dict=package_dict)
-        self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
+        self.post_to_gsheet_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
                             package_dict=package_dict)
         self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
@@ -992,12 +992,12 @@ class PayooNotify(BasePaymentViewVN):
                         # voucher_list = self.list_from_dict(voucher_dict)
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
                     package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
-                    self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                    self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code, package_dict=package_dict,
                                               lead_source=lead_source)
-                    self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                    self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                         str(membership), _membership_amount, device, phone, 'PAYOO',
                                         formatted_date=formatted_date, month=month,
                                         price_reducing_code=price_reducing_code, package_dict=package_dict,
@@ -1062,12 +1062,12 @@ class PayooNotify(BasePaymentViewVN):
         self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
                               str(membership))
         package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
-        self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+        self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                   str(membership), _membership_amount, device, phone, 'PAYOO',
                                   formatted_date=formatted_date, month=month,
                                   price_reducing_code=price_reducing_code, package_dict=package_dict,
                                   lead_source=lead_source)
-        self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+        self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                             str(membership), _membership_amount, device, phone, 'PAYOO',
                             formatted_date=formatted_date, month=month,
                             price_reducing_code=price_reducing_code, package_dict=package_dict,
@@ -1692,12 +1692,12 @@ class MomoReturn(BasePaymentViewVN):
         self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
                               str(membership))
         package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
-        self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+        self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                   str(membership), _membership_amount, device, phone, 'MOMO',
                                   formatted_date=formatted_date, month=month,
                                   price_reducing_code=price_reducing_code, package_dict=package_dict,
                                   lead_source=lead_source)
-        self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+        self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                             str(membership), _membership_amount, device, phone, 'MOMO',
                             formatted_date=formatted_date, month=month,
                             price_reducing_code=price_reducing_code, package_dict=package_dict,
@@ -2243,10 +2243,10 @@ class StripeNotify(BasePaymentView):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
 
-                    self.post_to_rev_tracking(order_no, discount_percent, voucher_list, c_email, discount_code,
+                    self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device,
                                               method=self._method, lead_source=lead_source)
-                    self.post_to_gsheet(order_no, discount_percent, voucher_list, c_email, discount_code,
+                    self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device,
                                         method=self._method, lead_source=lead_source)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,

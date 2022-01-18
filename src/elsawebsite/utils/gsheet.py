@@ -209,9 +209,13 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
         for package in package_dict:
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
-            _amt = package_dict[package]['amount']
+            _amt = package_dict[package]['usd']
+            amount = package_dict[package]['amount']
+            currency = package_dict[package]['currency']
+            usd_ratio = package_dict[package]['usd_ratio']
             row = [tx, _membership, _voucher, parse.unquote(customer_email), formatted_date, str(phone), int(month),
-                   (discount_percent * .01), prefix, _amt, _amt, method, price_reducing_code, lead_source]
+                   (discount_percent * .01), prefix, _amt, _amt, method, price_reducing_code, lead_source,
+                   amount, currency, usd_ratio]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
@@ -234,9 +238,13 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
         for package in package_dict:
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
-            _amt = package_dict[package]['amount']
+            _amt = package_dict[package]['usd']
+            amount = package_dict[package]['amount']
+            currency = package_dict[package]['currency']
+            usd_ratio = package_dict[package]['usd_ratio']
             row = [_membership, _voucher, parse.unquote(customer_email), formatted_date, phone, int(month), (discount_percent * .01),
-                   prefix, _amt, _amt, '', method, price_reducing_code, lead_source]
+                   prefix, _amt, _amt, '', method, price_reducing_code, lead_source,
+                   amount, currency, usd_ratio]
             rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
@@ -265,9 +273,13 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
         for package in package_dict:
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
-            _amt = package_dict[package]['amount']
-            row = [tx, _membership, discount_percent, discount_code,
-                   _voucher, parse.unquote(customer_email), formatted_date, month, "", _amt, price_reducing_code, method, lead_source]
+            _amt = package_dict[package]['usd']
+            amount = package_dict[package]['amount']
+            currency = package_dict[package]['currency']
+            usd_ratio = package_dict[package]['usd_ratio']
+            row = [tx, _membership, discount_percent, discount_code, _voucher, parse.unquote(customer_email),
+                   formatted_date, month, "", _amt, price_reducing_code, method, lead_source,
+                   amount, currency, usd_ratio]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
@@ -301,9 +313,13 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
         for package in package_dict:
             _voucher = ', '.join(package_dict[package]['vouchers'])
             _membership = package
-            _amt = package_dict[package]['amount']
+            _amt = package_dict[package]['usd']
+            amount = package_dict[package]['amount']
+            currency = package_dict[package]['currency']
+            usd_ratio = package_dict[package]['usd_ratio']
             row = [_membership, _voucher, customer_email, formatted_date, int(month),
-                   (discount_percent * .01), discount_code, _amt, _amt, device, price_reducing_code, method, lead_source]
+                   (discount_percent * .01), discount_code, _amt, _amt, device, price_reducing_code, method, lead_source,
+                   amount, currency, usd_ratio]
             rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         voucher = ', '.join(voucher_list)
@@ -336,9 +352,13 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             for _package_ in package_dict:
                 _voucher_ = ', '.join(package_dict[_package_]['vouchers'])
                 _membership_ = _package_
-                _amt_ = package_dict[_package_]['amount']
+                _amt_ = package_dict[_package_]['usd']
+                _amount_ = package_dict[_package_]['amount']
+                _currency_ = package_dict[_package_]['currency']
+                _usd_ratio_ = package_dict[_package_]['usd_ratio']
                 _row_ = [_membership_, _voucher_, customer_email, formatted_date, int(month), discount_percent,
-                         _amt_, year, _note_, _rev_share_, method, price_reducing_code, lead_source]
+                         _amt_, year, _note_, _rev_share_, method, price_reducing_code, lead_source,
+                         _amount_, _currency_, _usd_ratio_]
                 _sheet_.insert_row(_row_, index=2, value_input_option="USER_ENTERED")
         else:
             _voucher_ = ', '.join(voucher_list)
@@ -408,9 +428,13 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 for package in package_dict:
                     _voucher = ', '.join(package_dict[package]['vouchers'])
                     _membership = package
-                    _amt = package_dict[package]['amount']
+                    _amt = package_dict[package]['usd']
+                    amount = package_dict[package]['amount']
+                    currency = package_dict[package]['currency']
+                    usd_ratio = package_dict[package]['usd_ratio']
                     row = [_membership, _voucher, formatted_date, _amt, discount_percent, int(month),
-                           method, price_reducing_code, lead_source]
+                           method, price_reducing_code, lead_source,
+                           amount, currency, usd_ratio]
                     sheet.insert_row(row, index=2)
             else:
                 voucher = ', '.join(voucher_list)
