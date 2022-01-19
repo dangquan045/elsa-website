@@ -341,12 +341,12 @@ class BasePaymentView(BaseView, s3.Converter):
                                           membership, _membership_amount, device, phone, method,
                                           formatted_date=formatted_date, month=month,
                                           price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                          lead_source=lead_source)
+                                          lead_source=lead_source, order_id=order_no)
                 self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                     str(membership), _membership_amount, device, phone, method,
                                     formatted_date=formatted_date, month=month,
                                     price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                    lead_source=lead_source)
+                                    lead_source=lead_source, order_id=order_no)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,

@@ -996,12 +996,12 @@ class PayooNotify(BasePaymentViewVN):
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                              lead_source=lead_source)
+                                              lead_source=lead_source, order_id=order_no)
                     self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                         str(membership), _membership_amount, device, phone, 'PAYOO',
                                         formatted_date=formatted_date, month=month,
                                         price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                        lead_source=lead_source)
+                                        lead_source=lead_source, order_id=order_no)
 
                     self.save_payment(crm_id, lead_source, 'payoo',
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
@@ -1066,12 +1066,12 @@ class PayooNotify(BasePaymentViewVN):
                                   str(membership), _membership_amount, device, phone, 'PAYOO',
                                   formatted_date=formatted_date, month=month,
                                   price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                  lead_source=lead_source)
+                                  lead_source=lead_source, order_id=order_no)
         self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                             str(membership), _membership_amount, device, phone, 'PAYOO',
                             formatted_date=formatted_date, month=month,
                             price_reducing_code=price_reducing_code, package_dict=package_dict,
-                            lead_source=lead_source)
+                            lead_source=lead_source, order_id=order_no)
 
         self.save_payment(crm_id, lead_source, 'payoo',
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -1696,12 +1696,12 @@ class MomoReturn(BasePaymentViewVN):
                                   str(membership), _membership_amount, device, phone, 'MOMO',
                                   formatted_date=formatted_date, month=month,
                                   price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                  lead_source=lead_source)
+                                  lead_source=lead_source, order_id=order_id)
         self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                             str(membership), _membership_amount, device, phone, 'MOMO',
                             formatted_date=formatted_date, month=month,
                             price_reducing_code=price_reducing_code, package_dict=package_dict,
-                            lead_source=lead_source)
+                            lead_source=lead_source, order_id=order_id)
         self.save_payment(crm_id, lead_source, 'momo',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': 'VN'},

@@ -199,7 +199,9 @@ def modify_prefix(discount_code, method):
 @_retry
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
                          phone, method, formatted_date='', month='', price_reducing_code='',
-                         package_dict=None, lead_source=''):
+                         package_dict=None, lead_source='', order_id=''):
+    if not order_id:
+        order_id = tx
     if package_dict is None:
         package_dict = {}
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
@@ -215,7 +217,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
             usd_ratio = package_dict[package]['usd_ratio']
             row = [tx, _membership, _voucher, parse.unquote(customer_email), formatted_date, str(phone), int(month),
                    (discount_percent * .01), prefix, _amt, _amt, method, price_reducing_code, lead_source,
-                   amount, currency, usd_ratio]
+                   amount, currency, usd_ratio, order_id]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
@@ -229,7 +231,9 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
 @_retry
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
                                device, phone, method, formatted_date='', month='', price_reducing_code='',
-                               package_dict=None, lead_source=''):
+                               package_dict=None, lead_source='', order_id=''):
+    if not order_id:
+        order_id = tx
     if package_dict is None:
         package_dict = {}
     rev_tracking_sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=1)
@@ -244,7 +248,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
             usd_ratio = package_dict[package]['usd_ratio']
             row = [_membership, _voucher, parse.unquote(customer_email), formatted_date, phone, int(month), (discount_percent * .01),
                    prefix, _amt, _amt, '', method, price_reducing_code, lead_source,
-                   amount, currency, usd_ratio]
+                   amount, currency, usd_ratio, order_id]
             rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
