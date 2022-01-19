@@ -202,11 +202,11 @@ data:
         return 301 https://$host/en/learn-english/how-to-pronounce/$1$is_args$args;
       }
 
-      location ~ ^/[a-z]{2,2}/english-for-companies/plans/ {
+      location ~ ^/en/english-for-companies/plans/ {
         proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net/plans/$is_args$args;
       }
 
-      location ~ ^/[a-z]{2,2}\-[a-z]{2,2}/english-for-companies/plans/ {
+      location ~ ^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/ {
         proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net/plans/$is_args$args;
       }
 
