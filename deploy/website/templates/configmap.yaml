@@ -203,7 +203,7 @@ data:
       }
 
       location  /en/english-for-companies/plans/ {
-        proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net/plans/;
+        proxy_pass         http://d2qnbfdtv5b7ew.cloudfront.net/plans/;
       }
 
       location  /ja/english-for-companies/plans/ {
@@ -216,7 +216,7 @@ data:
 
       location ~ "^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/" {
         rewrite    ^/([a-z]+\-[a-z]+)/english-for-companies/plans/ /plans/ break;
-        proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net;
+        proxy_pass         http://d2qnbfdtv5b7ew.cloudfront.net;
       }
 
       location / {
