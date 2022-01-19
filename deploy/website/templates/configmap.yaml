@@ -201,8 +201,9 @@ data:
       location ~ ^/pronounce/(.*) {
         return 301 https://$host/en/learn-english/how-to-pronounce/$1$is_args$args;
       }
-      location ~ "^/([a-z]{2,2}\-[a-z]{2,2}/)(english-for-companies/plans/)(.*)" {
-        proxy_pass         https://d2fn04u2w9fqvy.cloudfront.net/plans/$3$is_args$args;
+
+      location ~ "^/([a-z]{2,2}\-[a-z]{2,2}/)english-for-companies/plans(.*)" {
+        proxy_pass         https://d2fn04u2w9fqvy.cloudfront.net/plans$2$is_args$args;
         proxy_redirect     off;
         proxy_set_header   Host $host;
         proxy_set_header   X-Real-IP $remote_addr;
