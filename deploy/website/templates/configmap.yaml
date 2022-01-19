@@ -207,7 +207,7 @@ data:
       }
 
       location ~ "^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/" {
-        rewrite    ^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/ /plans/ break;
+#        rewrite    ^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/ /plans/ break;
         proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net;
       }
 
