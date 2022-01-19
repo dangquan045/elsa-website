@@ -206,6 +206,14 @@ data:
         proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net/plans/;
       }
 
+      location  /ja/english-for-companies/plans/ {
+        proxy_pass         http://d2qnbfdtv5b7ew.cloudfront.net/plans/;
+      }
+
+      location  /vi/english-for-companies/plans/ {
+        proxy_pass         http://b2b-checkout-stag.s3-website-ap-southeast-1.amazonaws.com/plans/;
+      }
+
       location ~ "^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/" {
         rewrite    ^/([a-z]+\-[a-z]+)/english-for-companies/plans/ /plans/ break;
         proxy_pass         https://d2qnbfdtv5b7ew.cloudfront.net;
