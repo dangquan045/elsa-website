@@ -210,12 +210,6 @@ data:
         proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header   X-Forwarded-Host $server_name;
       }
-      location ~ "^/([a-z]{2,2}\-[a-z]{2,2}/)(english-for-companies/plans)" {
-                proxy_pass         https://d2fn04u2w9fqvy.cloudfront.net/plans;
-                proxy_redirect     off;
-                proxy_set_header   Host $host;
-                proxy_set_header   X-Real-IP $remote_addr;
-                proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header   X-Forwarded-Host $server_name;
-              }
+
+
     }
