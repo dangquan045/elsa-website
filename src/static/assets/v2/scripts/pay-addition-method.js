@@ -73,7 +73,7 @@ function selectPackage(package) {
                 date = new Date(year, month, day + 1);
             }
             if (typeof subscribe_text != "undefined") {
-                $('#stripe-form button').text(subscribe_text);
+               // $('#stripe-form button').text(subscribe_text);
             }
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
