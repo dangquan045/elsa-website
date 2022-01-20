@@ -202,23 +202,6 @@ data:
         return 301 https://$host/en/learn-english/how-to-pronounce/$1$is_args$args;
       }
 
-      location  /en/english-for-companies/plans/ {
-        proxy_pass         http://d2qnbfdtv5b7ew.cloudfront.net/plans/;
-      }
-
-      location  /ja/english-for-companies/plans/ {
-        proxy_pass         http://d2qnbfdtv5b7ew.cloudfront.net/plans/;
-      }
-
-      location  /vi/english-for-companies/plans/ {
-        proxy_pass         http://b2b-checkout-stag.s3-website-ap-southeast-1.amazonaws.com/plans/;
-      }
-
-      location ~ "^/([a-z]{2,2}\-[a-z]{2,2})/english-for-companies/plans/" {
-        rewrite    ^/([a-z]+\-[a-z]+)/english-for-companies/plans/ /plans/ break;
-        proxy_pass         http://d2qnbfdtv5b7ew.cloudfront.net;
-      }
-
       location / {
         proxy_pass         http://{{ .Values.nginx.wp_url }}:{{ .Values.nginx.wp_port }};
         proxy_redirect     off;
