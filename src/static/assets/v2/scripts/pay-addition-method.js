@@ -28,6 +28,7 @@ function selectOriginPackage(package) {
 
 
 function selectPackage(package) {
+    var content = {{ content }};
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
@@ -56,7 +57,8 @@ function selectPackage(package) {
             date = new Date(year, month, day + trial_days);
             if (typeof free_trial_text != "undefined") {
                 free_trial_text = free_trial_text.replace('trial_days',trial_days)
-                $('#stripe-form button').text(free_trial_text);
+                if(!content)
+                    $('#stripe-form button').text(free_trial_text);
             }
         } else {
             if (package === 'two_years') {
@@ -73,7 +75,8 @@ function selectPackage(package) {
                 date = new Date(year, month, day + 1);
             }
             if (typeof subscribe_text != "undefined") {
-               // $('#stripe-form button').text(subscribe_text);
+                if(!content)
+                    $('#stripe-form button').text(subscribe_text);
             }
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());

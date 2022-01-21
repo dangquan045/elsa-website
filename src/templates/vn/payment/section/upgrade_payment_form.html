@@ -204,18 +204,27 @@
         <div class="modal-content">
             <div class="modal-header">
                 {% for membership in prices.base_prices %}
-                    {% with title=content.pricing_boxes|get_item:membership %}
+                    {% if content.pricing_boxes|get_item:membership %}
+                        {% with title=content.pricing_boxes|get_item:membership %}
+                            <h5 class="modal-title {{membership}}-trial-days" style="display: none">
+                                {{ title.payment_box_title }}
+                            </h5>
+                        {% endwith %}
+                    {% elif prices.trial_period_days|get_item:membership %}
                         <h5 class="modal-title {{membership}}-trial-days" style="display: none">
-                            {{ title.payment_box_title }}
+                            {% blocktrans with trial_days=prices.trial_period_days|get_item:membership %}Start your {{trial_days}}-day Free Trial{% endblocktrans %}
                         </h5>
-                    {% endwith %}
+                    {% else %}
+                        <h5 class="modal-title {{membership}}-trial-days" style="display: none">
+                            {% trans 'Claim Your Special Offer' %}
+                        </h5>
+                    {% endif %}
                 {% endfor %}
             </div>
             <div class="modal-body">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
                     <i class="elsa-icon icon-close"></i>
                 </button>
-                {% with discount=content.pricing_boxes %}
                 <div class="elsa-upgrade-container">
                     <div class="elsa-plan-chooser row" id="js-elsa-plan-summary">
                         <div class="col-12">
@@ -231,7 +240,14 @@
                                 </div>
                                 {% if prices.discount_percent.lifetime_membership %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.lifetime_membership.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.lifetime_membership.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %}        
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.lifetime_membership }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -259,7 +275,14 @@
                                 </div>
                                 {% if prices.discount_percent.two_years_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.two_years_credit.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.two_years_credit.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %} 
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.two_years_credit }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -287,7 +310,14 @@
                                 </div>
                                 {% if prices.discount_percent.one_year_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.one_year_credit.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.one_year_credit.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %} 
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.one_year_credit }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -315,7 +345,14 @@
                                 </div>
                                 {% if prices.discount_percent.six_months_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.six_months_credit.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.six_months_credit.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %} 
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.six_months_credit }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -343,7 +380,14 @@
                                 </div>
                                 {% if prices.discount_percent.three_months_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.three_months_credit.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.three_months_credit.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %} 
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.three_months_credit }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -371,7 +415,14 @@
                                 </div>
                                 {% if prices.discount_percent.one_month_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.one_month_credit.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.one_month_credit.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %} 
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.one_month_credit }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -399,7 +450,14 @@
                                 </div>
                                 {% if prices.discount_percent.one_day_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        {{ discount.one_day_credit.payment_box_discount_text }}
+                                        {% if content.pricing_boxes %}
+                                            {% with discount=content.pricing_boxes %}
+                                                {{ discount.one_day_credit.payment_box_discount_text }}
+                                            {% endwith %}
+                                        {% else %} 
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">{{ prices.discount_percent.one_day_credit }}%</span>
+                                        {% endif %}
                                     </div>
                                 {% endif %}
                             </div>
@@ -465,13 +523,17 @@
                             </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
-                                {% for membership in prices.base_prices %}
-                                    {% with button=content.pricing_boxes|get_item:membership %}
-                                        <span class="{{membership}}-trial-days" style="display: none">
-                                            {{ button.payment_box_button_text }}
-                                        </span>
-                                    {% endwith %}
-                                {% endfor %}
+                                {% if content.pricing_boxes|get_item:membership %}
+                                    {% for membership in prices.base_prices %}
+                                        {% with button=content.pricing_boxes|get_item:membership %}
+                                            <span class="{{membership}}-trial-days" style="display: none">
+                                                {{ button.payment_box_button_text }}
+                                            </span>
+                                        {% endwith %}
+                                    {% endfor %}
+                                {% else %} 
+                                    <span id="button-text">{% trans 'Subscribe' %}</span>
+                                {% endif %}
                             </button>
                             {% for membership in prices.discount_prices %}
                                 <p id="{{membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
@@ -485,7 +547,6 @@
                         </form>
                     </div>
                 </div>
-                {% endwith %}
             </div>
         </div>
     </div>
