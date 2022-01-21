@@ -5544,44 +5544,44 @@ msgstr "Áp dụng"
 
 #: templates/vn/payment/section/login_api_form.html:19
 msgid "Create a free account"
-msgstr ""
+msgstr "Tạo tài khoản mới"
 
 #: templates/vn/payment/section/login_api_form.html:21
 msgid "This is the same account you use for the ELSA app."
-msgstr ""
+msgstr "Đây cũng là tài khoản bạn sử dụng cho ELSA app."
 
 #: templates/vn/payment/section/login_api_form.html:22
 msgid "Already have an account?"
-msgstr ""
+msgstr "Bạn đã có tài khoản?"
 
 #: templates/vn/payment/section/login_api_form.html:38
 #: templates/vn/payment/section/login_api_form.html:97
 msgid "OR"
-msgstr ""
+msgstr "hoặc"
 
 #: templates/vn/payment/section/login_api_form.html:46
 msgid "Name"
-msgstr ""
+msgstr "Tên"
 
 #: templates/vn/payment/section/login_api_form.html:59
 msgid "Confirm your password"
-msgstr "Quên mật khẩu?"
+msgstr "Xác nhận mật khẩu của bạn"
 
 #: templates/vn/payment/section/login_api_form.html:65
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
-msgstr "Đồng ý với <a href=\"/terms\">điều khoản của chúng tôi.</a>"
+msgstr "Nếu tiếp tục, có nghĩa bạn đã đồng ý với <a href=\"/terms\">Điều khoản sử dụng</a> và <a href=\"/privacy\">Chính sách bảo mật</a> của ELSA"
 
 #: templates/vn/payment/section/login_api_form.html:70
 msgid "Create My Free Account"
-msgstr ""
+msgstr "Tạo tài khoản miễn phí của tôi"
 
 #: templates/vn/payment/section/login_api_form.html:78
 msgid "Login to your account"
-msgstr ""
+msgstr "Đăng nhập vào tài khoản của bạn"
 
 #: templates/vn/payment/section/login_api_form.html:80
 msgid "Don't have an account?"
-msgstr ""
+msgstr "Không có tài khoản?"
 
 #: templates/vn/payment/section/modal_mojo_bs.html:13
 #: templates/vn/payment/section/modal_paypal_bs.html:12
