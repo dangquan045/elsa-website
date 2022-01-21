@@ -28,6 +28,7 @@
     var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
 
+    var CONTENT = "{{ content|default:"" }}";
     var PAY_WITH_ACCOUNT;
     var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
     var USER_EMAIL = "{{ email|default:"" }}";
@@ -42,7 +43,7 @@
 {% endif %}
 <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.1.12"></script>
-<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.1.3"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.1.4"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"></script>
 <script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
 {% include "promo_campaigns/section/amplitude.html" %}
