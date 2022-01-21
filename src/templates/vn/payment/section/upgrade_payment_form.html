@@ -523,7 +523,7 @@
                             </div>
                             <button id="submit-stripe" type="submit">
                                 <div class="spinner hidden" id="spinner"></div>
-                                {% if content.pricing_boxes|get_item:membership %}
+                                {% if content.pricing_boxes %}
                                     {% for membership in prices.base_prices %}
                                         {% with button=content.pricing_boxes|get_item:membership %}
                                             <span class="{{membership}}-trial-days" style="display: none">

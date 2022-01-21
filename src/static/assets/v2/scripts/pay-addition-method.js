@@ -28,6 +28,7 @@ function selectOriginPackage(package) {
 
 
 function selectPackage(package) {
+    console.log(content_obj);
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
