@@ -87,6 +87,13 @@ class Converter:
         # print('-ratio', ratio)
         return self.convert_currency(amount, ratio, decimal=2)
 
+    def ratio_convert_to_usd(self, amount, currency='usd'):
+        if currency == 'usd':
+            return 1, amount
+        ratio = self.get_usd_ratio(currency=currency)
+        # print('-ratio', ratio)
+        return ratio, self.convert_currency(amount, ratio, decimal=2)
+
     def convert_usd_to_vnd(self, amount):
         ratio = self.get_usd_ratio('vnd')
         # logger.info(f'convert_usd_to_vnd {amount} type {type(amount)} {ratio} type {type(ratio)}')

@@ -1,7 +1,10 @@
 import base64
 import json
 import os
+import time
+import uuid
 
+from django.conf import settings
 from httmock import urlmatch, HTTMock, all_requests, response
 import requests
 from urllib import parse
@@ -9,15 +12,15 @@ from django.core.management.base import BaseCommand
 import unittest
 import copy
 
+from api.test_views import TestModel
 from elsawebsite.utils import crm_client_handler
+from zohoelsa.models import LeadsFake, Leads
 from .zoho_data_sample import lead_data
 # Write your test case here
-from elsawebsite.utils.affiliate_tracking import get_class, Affiliate
+from elsawebsite.utils.affiliate_tracking import get_class
+from elsawebsite.utils.affiliate_tracking import AffiliateNonAsync as Affiliate
+from django.test import Client
 
-
-"""
-Note: before test, comment the @_retry decorator in affiliate_tracking.py
-"""
 
 @all_requests
 def response_content(url, request):
@@ -27,9 +30,9 @@ def response_content(url, request):
     return {'status_code': 200, 'request': request, 'url': url, 'content': json.dumps(lead_data)}
 
 
-# @urlmatch(netloc=r'(.*\.)?www.zohoapis.com$')
-# def zoho_mock(url, request):
-#     return {'status_code': 200, 'text': json.dumps(lead_data)}
+@urlmatch(netloc=r'(.*\.)?www.zohoapis.com$')
+def zoho_mock(url, request):
+    return {'status_code': 200, 'text': json.dumps(lead_data)}
 
 
 class Test(unittest.TestCase):
@@ -38,22 +41,27 @@ class Test(unittest.TestCase):
         'Affiliate_ACCESSTRADE': 'AccessTrade',
         'Affiliate_ADPIA': 'Adpia',
         'Affiliate_dinos': 'Dinos',
+        'Affiliate_Rentracks': 'Rentracks'
     }
     cookie = {
         '_aff_sid': 'AccessTrade',
         'APINFO': 'Adpia',
-        'PARTNER_CLICKID': 'Dinos'
+        'PARTNER_CLICKID': 'Dinos',
+        'RTSP_CLICKID': 'Rentracks',
     }
     body_test_key = {
         'Affiliate_ACCESSTRADE': ['transaction_id', 'tracking_id', 'items[0].id'],
         'Affiliate_ADPIA': ['order_code', 'clickid', "product_code"],
-        'Affiliate_dinos': ['transaction_id', 'click_id', 'prd_code']
+        'Affiliate_dinos': ['transaction_id', 'click_id', 'prd_code'],
+        'Affiliate_Rentracks': ['cinfo', 'rtsp', 'prd_code']
     }
     status = {
         'Affiliate_ACCESSTRADE': ['status', 1, 2],
         'Affiliate_ADPIA': ['order_status', 'approved', "rejected"],
-        'Affiliate_dinos': ['status', 'approved', 'reject']
+        'Affiliate_dinos': ['status', 'approved', 'reject'],
+        'Affiliate_Rentracks': ['status', 'approved', 'rejected']
     }
+    classes = {key: get_class(key) for key in _}
     ADPIA_MERCHANT_ID = os.getenv('ADPIA_MERCHANT_ID')
     ADPIA_MERCHANT_PASSWORD = os.getenv('ADPIA_MERCHANT_PASSWORD')
     token = base64.b64encode(f'{ADPIA_MERCHANT_ID}: {ADPIA_MERCHANT_PASSWORD}'.encode('ascii')).decode('ascii')
@@ -62,7 +70,8 @@ class Test(unittest.TestCase):
                                   f'Token {os.getenv("ACCESSTRADE_KEY")}'],
         'Affiliate_ADPIA': ['https://api.adpia.vn/merchant/postback/elsa', 'post', 'post',
                             f'Authorization {token}'],
-        'Affiliate_dinos': ['https://api.dinos.vn/api/v1/post_back_campaign_redirect', 'get', 'get']
+        'Affiliate_dinos': ['https://api.dinos.vn/api/v1/post_back_campaign_redirect', 'get', 'get'],
+        'Affiliate_Rentracks': ['https://track.rentracksw.com/secure/es_extra.html', 'get', 'get'],
     }
 
     def test_picking_affiliate(self):
@@ -119,12 +128,18 @@ class Test(unittest.TestCase):
                 for lead_source in self._:
                     res = Affiliate.postback_new(lead_source, 'web_tracking_lead_source', record_id, cookie=self.cookie,
                                                  method=method)
+                    if not self.classes[lead_source].create_new_order:
+                        self.assertTrue(res is None)
+                        return
+                    if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+                        self.assertTrue(res is None)
+                        return
                     self.assertEqual(res.status_code, 200)
                     # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
                     # method
                     self.assertEqual(self.urls[lead_source][1], res.request.method.lower())
-                    if lead_source != 'Affiliate_dinos':
+                    if self.classes[lead_source].headers:
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
                         body = json.loads(res.request.body.decode())
                     else:
@@ -147,12 +162,18 @@ class Test(unittest.TestCase):
                     res = Affiliate.postback_lost(lead_source, '', record_id,
                                                   membership=lead_data['data'][0]["Package"], price=0, reason="",
                                                   cookie=self.cookie)
+                    if not self.classes[lead_source].close_lost:
+                        self.assertTrue(res is None)
+                        return
+                    if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+                        self.assertTrue(res is None)
+                        return
                     self.assertEqual(res.status_code, 200)
                     # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
                     # method
                     self.assertEqual(self.urls[lead_source][2], res.request.method.lower())
-                    if lead_source != 'Affiliate_dinos':
+                    if self.classes[lead_source].headers:
                         # header
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
                         body = json.loads(res.request.body.decode())
@@ -183,37 +204,19 @@ class Test(unittest.TestCase):
                         'name': 'name',
                         'email': 'email'
                     }
-                    # not close
-                    res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
-                                             cookie=self.cookie, close=False)
-                    self.assertEqual(res.status_code, 200)
-                    # url
-                    self.assertTrue(self.urls[lead_source][0] in res.url)
-                    # method
-                    self.assertEqual(self.urls[lead_source][1], res.request.method.lower())
-                    if lead_source != 'Affiliate_dinos':
-                        # header
-                        self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
-                        body = json.loads(res.request.body.decode())
-                    else:
-                        body = self.search_to_json(res.url)
 
-                    # record id
-                    self.assertTrue(record_id in body[self.body_test_key[lead_source][0]])
-                    # click_id
-                    self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
-                    # Package
-                    self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]),
-                                     lead_data['data'][0]["Package"])
                     # close won
                     res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
                                              cookie=self.cookie, close='won')
+                    if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+                        self.assertTrue(res is None)
+                        return
                     self.assertEqual(res.status_code, 200)
                     # url
                     self.assertTrue(self.urls[lead_source][0] in res.url)
                     # Method
                     self.assertEqual(self.urls[lead_source][2], res.request.method.lower())
-                    if lead_source != 'Affiliate_dinos':
+                    if self.classes[lead_source].headers:
                         # header
                         self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
                         body = json.loads(res.request.body.decode())
@@ -229,6 +232,31 @@ class Test(unittest.TestCase):
                                      lead_data['data'][0]["Package"])
                     # Satus (won = approved)
                     self.assertEqual(self.get_value(body, self.status[lead_source][0]), self.status[lead_source][1])
+
+                    # not close
+                    res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
+                                             cookie=self.cookie, close=False)
+                    if not self.classes[lead_source].create_new_order:
+                        return
+                    self.assertEqual(res.status_code, 200)
+                    # url
+                    self.assertTrue(self.urls[lead_source][0] in res.url)
+                    # method
+                    self.assertEqual(self.urls[lead_source][1], res.request.method.lower())
+                    if self.classes[lead_source].headers:
+                        # header
+                        self.assertEqual(self.urls[lead_source][3], res.request.headers['Authorization'])
+                        body = json.loads(res.request.body.decode())
+                    else:
+                        body = self.search_to_json(res.url)
+
+                    # record id
+                    self.assertTrue(record_id in body[self.body_test_key[lead_source][0]])
+                    # click_id
+                    self.assertEqual(body[self.body_test_key[lead_source][1]], self._[lead_source])
+                    # Package
+                    self.assertEqual(self.get_value(body, self.body_test_key[lead_source][2]),
+                                     lead_data['data'][0]["Package"])
 
     def search_to_json(self, s):
         try:
@@ -246,6 +274,32 @@ class Test(unittest.TestCase):
                 i = k[1].split(']')[0]
                 tmp = tmp[int(i)]
         return tmp
+
+    def test_submit_lead(self):
+        name = f'elsa dev {str(uuid.uuid4())[:16]}'
+        data = {
+            'email': 'hung.vu@elsanow.io',
+            'phone': '0814538798',
+            'lead_source': 'Affiliate_TESTING',
+            'discount_code': 'TELVI',
+            'membership': 'one_year_credit',
+            'name': name,
+            'search': '?rtsp=test-only'
+        }
+        c = Client(HTTP_USER_AGENT='Mozilla/5.0')
+        res = c.post('/payment/new-payment-vn-aff', data)
+        self.assertEqual(res.status_code, 200)
+        lead_fake = LeadsFake.get_by_email('hung.vu@elsanow.io')
+        print(lead_fake)
+        self.assertTrue(lead_fake is not None)
+        self.assertEqual(lead_fake['Full_Name'], name)
+        lead = Leads.get_by_email('hung.vu@elsanow.io')
+        self.assertTrue(lead is not None)
+        self.assertEqual(lead['CRMID'], lead_fake['crmid_fake'])
+        time.sleep(5)
+        test = TestModel.get_last()
+        print(test)
+        self.assertEqual(test['name'], name)
 
 
 class Command(BaseCommand):

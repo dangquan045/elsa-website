@@ -4,6 +4,7 @@ image:
 variables:
   KUBE_NAMESPACE: website
   DOCKERFILE: Dockerfile
+  DOCKERFILE_WP: Dockerfile_wordpress
   PROJECT: website
 
 stages:
@@ -23,6 +24,8 @@ stages:
       --wait
       --namespace=$KUBE_NAMESPACE
       --set-string website.image.tag=$CI_COMMIT_SHORT_SHA
+      --set wordpress.image.repository=$CI_REGISTRY_IMAGE/wordpress
+      --set-string wordpress.image.tag=$CI_COMMIT_SHORT_SHA
       -f deploy/$environment/values.yaml
       -f deploy/$environment/secrets.yaml
 
@@ -44,9 +47,13 @@ build:
   variables:
     DOCKER_TLS_CERTDIR: ""
   script:
+    #Build website image
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE .
     - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+    #Build wp image
+    - docker build -t $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE_WP .
+    - docker push $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA
 
 staging:
   <<: *deploy_template

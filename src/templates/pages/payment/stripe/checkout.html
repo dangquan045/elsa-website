@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}?v=1">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?v=2">
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <style>
         
@@ -207,7 +207,7 @@
         
     </div>
     {% include "pieces/loader.html" %}
-    {% include "promo_campaigns/main/stripe_checkout.html" %}
+    {% include "promo_campaigns/main/pro_stripe_checkout.html" %}
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script type="text/javascript">
         const queryString = window.location.search;
@@ -223,7 +223,7 @@
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var labelPackage = {
             'one_month_credit': '<p class="package-info one_month_credit" data-package="one_month_credit"><span class="duration">ELSA Pro - 1 Month</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} monthly</span></p>',
-            'three_months_credit': '<p class="package-info three_months_credit" data-package="three_months_credit"><span class="duration">ELSA Pro - 3 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.three_months_credit|divisionByMonth:3 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} quaterly</span></p>',
+            'three_months_credit': '<p class="package-info three_months_credit" data-package="three_months_credit"><span class="duration">ELSA Pro - 3 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.three_months_credit|divisionByMonth:3 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} quarterly</span></p>',
             'six_months_credit': '<p class="package-info six_months_credit" data-package="six_months_credit"><span class="duration">ELSA Pro - 6 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.six_months_credit|divisionByMonth:6 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} biannually</span></p>',
             'one_year_credit': '<p class="package-info one_year_credit" data-package="one_year_credit"><span class="duration">ELSA Pro - 1 Year</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_year_credit|divisionByMonth:12 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} annually</span></p>'
         }

@@ -18,7 +18,7 @@ from django.utils.http import is_safe_url
 from django.views import View
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
-from configuration.data import CONFIGURATION_DATA, CONFIGURATION_GLOBAL_KEY
+from configuration.data import configuration
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.utils import email, fpt
@@ -131,26 +131,6 @@ class BaseView(View):
         if currency == 'usd':
             return _['order_description'], _['usd']
         return _['order_description'], _['discount_price']
-
-    @staticmethod
-    def generate_momo_url(*args, **kwargs):
-        return payment_portal.generate_momo_url(*args, **kwargs)
-
-    @staticmethod
-    def generate_payoo_params(*args, **kwargs):
-        return payment_portal.generate_payoo_params(*args, **kwargs)
-
-    @staticmethod
-    def generate_order_stripe_sub(*args, **kwargs):
-        return payment_portal.generate_stripe_sub_order(*args, **kwargs)
-
-    @staticmethod
-    def generate_payoo_qr(*args, **kwargs):
-        return payment_portal.generate_payoo_qr(*args, **kwargs)
-
-    @staticmethod
-    def generate_payoo_order(*args):
-        return payment_portal.generate_payoo_order(*args)
 
     @staticmethod
     def is_mobile(request):
@@ -284,10 +264,6 @@ class BaseView(View):
     def get_stripe_token(*args, **kwargs):
         return payment_portal.get_stripe_token(*args, **kwargs)
 
-    @staticmethod
-    def purchase_stripe_onetime(*args, **kwargs):
-        return payment_portal.purchase_stripe_onetime(*args, **kwargs)
-
 
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
@@ -306,7 +282,7 @@ class BasePaymentView(BaseView, s3.Converter):
             voucher_created = False
 
         if not voucher_created:
-            usd_amount = self.convert_to_usd(amount, currency)
+            ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             if currency.lower() == 'vnd':
                 vnd_amount = amount
             else:
@@ -347,40 +323,43 @@ class BasePaymentView(BaseView, s3.Converter):
             multi_membership = MultiMembership()
             package_dict = multi_membership.get_package_dict(membership=membership,
                                                              discount_code=discount_code,
-                                                             currency='usd',
+                                                             currency=currency,
                                                              price_reducing_code=price_reducing_code,
                                                              voucher_dict=voucher_dict)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
-                self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+            if method in settings.NON_VIETNAMESE_METHODS:
+                self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
                                           lead_source=lead_source)
-                self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, _membership_amount, formatted_date=formatted_date, device=device,
                                     price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
                                     lead_source=lead_source)
             else:
-                self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, discount_code,
+                self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, device, phone, method,
                                           formatted_date=formatted_date, month=month,
                                           price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                          lead_source=lead_source)
-                self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                                          lead_source=lead_source, order_id=order_no)
+                self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                     str(membership), _membership_amount, device, phone, method,
                                     formatted_date=formatted_date, month=month,
                                     price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                    lead_source=lead_source)
+                                    lead_source=lead_source, order_id=order_no)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': customer_country},
                               payment_info={'data': payment_info},
                               discount_info={'voucher': voucher_list, 'membership': membership,
-                                             'amount': usd_amount, 'currency': 'USD',
+                                             'amount': amount, 'currency': currency,
                                              'discount_code': discount_code,
                                              'price_reducing_code': price_reducing_code,
-                                             'vnd': vnd_amount},
+                                             'vnd': vnd_amount,
+                                             'usd': usd_amount,
+                                             'usd_ratio': ratio,
+                                             },
                               campaign_info={})
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
@@ -397,29 +376,42 @@ class BasePaymentView(BaseView, s3.Converter):
         voucher_list = ['subscription']  # for subscription we dont need voucher
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
-        usd_amount = self.convert_to_usd(amount, currency)
+        ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
         if currency.lower() == 'vnd':
             vnd_amount = amount
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
         discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
         _membership_amount = usd_amount
-        self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                  price_reducing_code=price_reducing_code, method=method, lead_source=lead_source)
-        self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                            membership, _membership_amount, formatted_date=formatted_date, device=device,
-                            price_reducing_code=price_reducing_code, method=method, lead_source=lead_source)
+        multi_membership = MultiMembership()
+        package_dict = multi_membership.get_package_dict(membership=membership,
+                                                         discount_code=discount_code,
+                                                         currency=currency,
+                                                         price_reducing_code=price_reducing_code,
+                                                         voucher_dict={
+                                                             membership: voucher_list
+                                                         })
+        self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                         membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                         price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
+                                         package_dict=package_dict,)
+        self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                   price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
+                                   package_dict=package_dict,)
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country},
                           payment_info={'data': payment_info},
                           discount_info={'voucher': voucher_list, 'membership': membership,
-                                         'amount': usd_amount, 'currency': 'USD',
+                                         'amount': amount, 'currency': currency,
                                          'discount_code': discount_code,
                                          'price_reducing_code': price_reducing_code,
-                                         'vnd': vnd_amount},
+                                         'vnd': vnd_amount,
+                                         'usd': usd_amount,
+                                         'usd_ratio': ratio,
+                                         },
                           campaign_info={})
         # return {}  
 
@@ -640,18 +632,18 @@ class BasePaymentView(BaseView, s3.Converter):
     # def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
     #     return voucher_util.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
 
-    @pf.run_async_in_thread  # to avoid customers have to wait to long
-    @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
-    @pf.create_exception_log_decorator(logger=logger,
-                                       pre_message='Exception while working with gsheet',
-                                       pos_message='TODO: manual re-run the above function')
-    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
-    def post_to_rev_tracking(self, *args, **kwargs):
-        if self.method == PAYPAL_METHOD:
-            gsheet.post_to_rev_tracking_paypal(*args, **kwargs)
-        else:
-            gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
+    # @pf.run_async_in_thread  # to avoid customers have to wait to long
+    # @pf.exception_catch  # to stop raising exception
+    # @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    # @pf.create_exception_log_decorator(logger=logger,
+    #                                    pre_message='Exception while working with gsheet',
+    #                                    pos_message='TODO: manual re-run the above function')
+    # @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    # def post_to_rev_tracking(self, *args, **kwargs):
+    #     if self.method == PAYPAL_METHOD:
+    #         gsheet.post_to_rev_tracking_paypal(*args, **kwargs)
+    #     else:
+    #         gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
@@ -660,11 +652,52 @@ class BasePaymentView(BaseView, s3.Converter):
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
-    def post_to_gsheet(self, *args, **kwargs):
-        if self.method == PAYPAL_METHOD:
-            gsheet.post_to_gsheet_paypal(*args, **kwargs)
-        else:
-            gsheet.post_to_gsheet_payoo(*args, **kwargs)
+    def post_to_rev_tracking_global(self, *args, **kwargs):
+        gsheet.post_to_rev_tracking_paypal(*args, **kwargs)
+
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the above function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    def post_to_rev_tracking_vietnam(self, *args, **kwargs):
+        gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
+
+
+    # @pf.run_async_in_thread  # to avoid customers have to wait to long
+    # @pf.exception_catch  # to stop raising exception
+    # @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    # @pf.create_exception_log_decorator(logger=logger,
+    #                                    pre_message='Exception while working with gsheet',
+    #                                    pos_message='TODO: manual re-run the above function')
+    # @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    # def post_to_gxsheet(self, *args, **kwargs):
+    #     if self.method == PAYPAL_METHOD:
+    #         gsheet.post_to_gsheet_paypal(*args, **kwargs)
+    #     else:
+    #         gsheet.post_to_gsheet_payoo(*args, **kwargs)
+
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the above function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    def post_to_gsheet_global(self, *args, **kwargs):
+        gsheet.post_to_gsheet_paypal(*args, **kwargs)
+
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the above function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    def post_to_gsheet_vietnam(self, *args, **kwargs):
+        gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
     @staticmethod
     def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
@@ -986,9 +1019,6 @@ class MultiMembership:
                         amount_per_package = discount_second.price(discount_code, currency, name)
                         # print(f'after_discount_second: {amount_per_package}')
 
-                if convert_to_usd:
-                    amount_per_package = BasePaymentView().convert_to_usd(amount_per_package, currency)
-
                 vouchers = []
                 if voucher_dict is not None:
                     vouchers = voucher_dict[name]
@@ -997,8 +1027,13 @@ class MultiMembership:
                     'quantity': quantity,
                     'price': amount_per_package,
                     'amount': amount_per_package * quantity,
+                    'currency': currency,
                     'vouchers': vouchers,
                 }
+                if convert_to_usd:
+                    ratio, amount_per_package_usd = BasePaymentView().ratio_convert_to_usd(amount_per_package, currency)
+                    packages[name]['usd'] = amount_per_package_usd * quantity
+                    packages[name]['usd_ratio'] = ratio
 
             if voucher_dict is not None:
                 for name in voucher_dict:
@@ -1007,7 +1042,10 @@ class MultiMembership:
                             'quantity': 1,
                             'price': 0,
                             'amount': 0,
+                            'currency': currency,
                             'vouchers': voucher_dict[name],
+                            'usd': 0,
+                            'usd_ratio': 1
                         }
 
             # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
@@ -1128,7 +1166,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         return voucher_list
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class BaseLead(BasePaymentView):
     post_template = 'vn/pay_now_payment.html'
     paypal_ID = '2PJCQ3AV6RLFA'
@@ -1197,7 +1235,7 @@ class BaseLead(BasePaymentView):
                           'tracking_lead': self.tracking_lead,
                           'discount_first': discount_first,
                           'vn_provinces': get_vn_provinces(),
-                          'configuration_global': CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY],
+                          'configuration_global': configuration(),
                           'time': get_time(),
                       })
 
@@ -1310,6 +1348,7 @@ class BaseLead(BasePaymentView):
             'ads_id': request.POST.get('ad_id'),
             'Amount': amount_order,
             'Package_Name': order_description.upper(),
+            'Discount_Code_Selling_Price': discount_code,
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
                                                             email) else email
@@ -1387,26 +1426,30 @@ class BaseLead(BasePaymentView):
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                   post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs):
-        try:
-            lead = self.check_phone_submit(phone, lead_source)
-            if lead:
-                crm_id = lead.CRMID
-                self.save_exchange_info(request_id, crm_id)
-                return
-        except:
-            pass
-        is_fake = False
-        try:
-            crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
-                                          membership=membership, post_data=post_data, query_dict=query_dict,
-                                          order_info=order_info, cookie=cookie, **kwargs)
-
-        except Exception as e:
-            logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
-            crm_id = request_id
-            is_fake = True
-        self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
-        # save lead to database
+        is_fake = True
+        crm_id = request_id
+        saving_lead_option = Affiliate.saving_lead_option(lead_source)
+        if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
+            Affiliate.saving_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict, cookie)
+        if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
+            try:
+                lead = self.check_phone_submit(phone, lead_source)
+                if lead:
+                    crm_id = lead.CRMID
+                    self.save_exchange_info(request_id, crm_id)
+                    return
+            except:
+                pass
+            try:
+                crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
+                                              membership=membership, post_data=post_data, query_dict=query_dict,
+                                              order_info=order_info, cookie=cookie, **kwargs)
+                is_fake = False
+            except Exception as e:
+                logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
+                is_fake = True
+            self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
+            # save lead to database
         if is_fake:
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                                               facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
@@ -1449,7 +1492,7 @@ class BaseLead(BasePaymentView):
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
-            return self.generate_momo_url(record_id, membership, amount, order_description,
+            return payment_portal.generate_momo_url(record_id, membership, amount, order_description,
                                           discount_code, email, phone, name, _type, lead_source=lead_source,
                                           )
         except Exception as e:
@@ -1457,7 +1500,7 @@ class BaseLead(BasePaymentView):
             return 'https://elsaspeak.com'
 
 
-@log_cookie_all_view_function
+# @log_cookie_all_view_function
 class BaseLeadView(MultiMembership, BaseLead):
     get_api = 'momo_url'  # (default) lead view can update momo url when price change (discount)
 

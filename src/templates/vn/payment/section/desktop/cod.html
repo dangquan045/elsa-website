@@ -15,6 +15,7 @@
     <div class="option5 none">
         <form action='/payment/payment' id="leadsForm" method='GET' accept-charset='UTF-8'
               style="width: 100%;">
+            <input type="hidden" id="cod_price" name="amt" value='0'>
             <input type="hidden" id="cod_price_reducing_code" name="cod_price_reducing_code" value=''>
             <input type="hidden" id="cod_web_tracking_lead_source" name="web_tracking_lead_source" value="{{web_tracking_lead_source}}">
             <input type="hidden" id="cod_lead_source" name="lead_source" value="{{lead_source}}">

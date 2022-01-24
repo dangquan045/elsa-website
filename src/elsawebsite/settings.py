@@ -316,7 +316,7 @@ sentry_sdk.init(
     # Set traces_sample_rate to 1.0 to capture 100%
     # of transactions for performance monitoring.
     # We recommend adjusting this value in production,
-    traces_sample_rate=1.0,
+    traces_sample_rate=0.1,
 
     # If you wish to associate users to errors (assuming you are using
     # django.contrib.auth) you may enable sending PII data.
@@ -538,3 +538,30 @@ GG_ADS_REFRESH_TOKEN = os.getenv('GG_ADS_REFRESH_TOKEN')
 STRIPE_METHOD = 'stripe'
 PAYMENT_URL = os.getenv('PAYMENT_URL')
 AMBASSADOR = "Ambassador"
+SHOPEE_IPS = [
+    '143.92.69.7', '203.162.56.17'
+]
+SHOPEE_PAYMENT_URL = os.getenv('SHOPEE_PAYMENT_URL')
+SHOPEE_CLIENT_ID_WEB = os.getenv('SHOPEE_CLIENT_ID_WEB')
+SHOPEE_SECRET_KEY_WEB = os.getenv('SHOPEE_SECRET_KEY_WEB')
+SHOPEE_CLIENT_ID_APP = os.getenv('SHOPEE_CLIENT_ID_APP')
+SHOPEE_SECRET_KEY_APP = os.getenv('SHOPEE_SECRET_KEY_APP')
+SHOPEE_MERCHANT_EXT_ID = os.getenv('SHOPEE_MERCHANT_EXT_ID')
+SHOPEE_STORE_EXT_ID = os.getenv('SHOPEE_STORE_EXT_ID')
+if ELSA_STAGE == 'production':
+    SHOPEE_IPS = [
+        '103.78.79.131',
+        '103.78.79.132',
+        '125.212.198.129',
+        '125.212.198.130',
+        '203.116.161.65',
+        '203.116.161.66',
+        '203.116.124.9',
+        '203.162.56.17',
+        '143.92.76.1',
+        '143.92.76.2',
+    ]
+SHOPEE_METHOD = 'shopee'
+
+NON_VIETNAMESE_METHODS = [PAYPAL_METHOD, INSTAMOJO_METHOD, XENDIT_METHOD, STRIPE_METHOD]
+AFFILIATE_NOT_ALLOW_COD = True

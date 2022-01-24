@@ -253,7 +253,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         "quantity": int(quantity),
         "ts": time.time(),
         "discount": str(discount_percent),
-        "prefix": str(discount_code).replace(" ", "_"),
+        "prefix": str(discount_code).replace(" ", "_")[:15],
         "price": float(amt),
         'only_new_users': is_new
     }
@@ -268,6 +268,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         'Elsa-Access': settings.VOUCHER_ELSA_ACCESS,
         'Elsa-Signature': signature
     }
+    response_text = ''
     try:
         response = requests.request("POST", url, headers=headers, json=payload)
         logger.info(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
@@ -275,9 +276,14 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
             backend_notification(url, response.status_code)
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
+        response_text = response.text
+        response_json = response.json()
+        if "vouchers" not in response_json:
+            logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
+            raise Exception(f'[{response.status_code}] Internal Server Error')
         return response.json()["vouchers"]
     except:
-        logger.exception(f'get_voucher_new {url} {headers} {payload}')
+        logger.exception(f'get_voucher_new {url} {headers} {payload} {response_text}')
         raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 

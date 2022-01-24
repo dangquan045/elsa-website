@@ -8,6 +8,7 @@ from django.conf import settings
 
 from api.models import Gsheet
 from discount.models import DiscountCodeRestriction
+from elsawebsite.baseviews import MultiMembership
 from elsawebsite.utils.gsheet import post_to_rev_tracking_paypal, GsheetWriter, is_exist, open_sheet_by_key
 from influencers.models import Influencer
 
@@ -136,5 +137,7 @@ class Command(BaseCommand):
         # if restriction:
         #     is_pass, reason = self.check_restriction(restriction, data)
         #     print(is_pass, reason)
-        self.test_influencer()
-
+        # self.test_influencer()
+        multi_membership = MultiMembership()
+        package_dict = multi_membership.get_package_dict('lifetime_membership', 'TELVI', 'vnd', 'COVID50', None)
+        print(package_dict)

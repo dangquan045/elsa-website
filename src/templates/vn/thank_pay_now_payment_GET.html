@@ -17,6 +17,44 @@
 	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
 	{% include "vn/payment/section/gtag_part_1.html" %}
 	{% include "vn/payment/facebook_pixel_track_method.html" %}
+	<script async defer>
+		function facebookEvent(amt, currency, is_trial, method, is_global=false) {
+			var content_type = 'vnlocal';
+			fbq('track', 'LaterPayment', {
+				value: amt,
+				currency: currency.toUpperCase(),
+				content_type: content_type,
+				content_name: method
+			});
+		}
+        {% if amt and currency %}
+			fbq('init', '615578832780710');  // growth team pixel
+            facebookEvent({{amt}}, "{{currency}}", false, "{{method}}", false)
+        {% endif %}
+
+        </script>
+	<script>
+		(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-PV9MWL5');
+	
+		window.dataLayer = window.dataLayer || [];
+		function gtagEvent(amt, currency, is_trial, method, is_global=false) {
+			var payment_type = 'vnlocal';
+			window.dataLayer.push({
+				'event': 'LaterPayment',
+				'payment_value': amt,
+				'payment_currency': currency.toUpperCase(),
+				'payment_name': method,
+				'payment_type': payment_type
+			});
+		}
+		{% if amt and currency %}
+			gtagEvent({{amt}}, "{{currency}}", false, "{{method}}", false)
+		{% endif %}
+		</script>
 </head>
 
 <body class="">

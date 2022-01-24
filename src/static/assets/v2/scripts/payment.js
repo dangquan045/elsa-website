@@ -2,7 +2,7 @@ jQuery(document).ready(function () {
 	payment.init()
 })
 // version = Math.floor(Date.now() / 1000);
-version = '2.0.1';
+version = '20220107_01';
 try {
     env = ENVIRON? ENVIRON : 'PROD';
 } catch (e) {
@@ -56,6 +56,7 @@ payment.web_tracking_lead_source = '';
 payment.source = '';
 payment.qr_method = ''
 payment.information = {
+	record_id: '',
 	name: '',
 	phone: '',
 	email: '',
@@ -63,9 +64,11 @@ payment.information = {
 	discount_code: '',
 	lead_source: '',
 	source: '',
+	type: 'LEAD',
+	web_tracking_lead_source: '',
 };
 payment.transaction_qr = ''
-
+payment.configuration_global = {}
 payment.init = function () {
 	payment.discount_code = $('input[name=discount_code]').val();
 	payment.paypal_code = $('input[name=paypal_code]').val();
@@ -75,6 +78,15 @@ payment.init = function () {
 	payment.source = $('input[name=utm_source]').val();
 	//TODO init package in page: 
 	payment.showPackageNextStep(membership) // split membership to list of available memberships
+	// Call API to get global configuration information
+	$.ajax({
+		type: "GET",
+		url: '/config/get/global',
+		dataType: 'json',
+		success: function (result) {
+			payment.configuration_global = result;
+		}
+	});
 }
 payment.step1 = function (select_package, step2 = false) {
 	// console.log(select_package)
@@ -200,6 +212,7 @@ payment.step2 = function () {
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
 		env: env,
+		configuration_global: payment.configuration_global
 	}
 	let step2Template = `assets/v2/tpl/step2.ejs?v=${version}`;
 
@@ -371,7 +384,7 @@ payment.payWithMomo = function () {
 
 	loading.show()
 	payment.information.membership = payment.package
-	payment.information.discount_code = payment.online_code
+	payment.information.discount_code = payment.discount_code
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
@@ -388,7 +401,7 @@ payment.payWithMomo = function () {
 				email: payment.information.email,
 				name: payment.information.name,
 				phone: payment.information.phone,
-				discount_code: payment.online_code,
+				discount_code: payment.discount_code,
 				type: 'LEAD',
 				membership: payment.package,
 				lead_source: payment.lead_source,
@@ -406,7 +419,7 @@ payment.payWithPayoo = function () {
 	
  	loading.show()
 	payment.information.membership = payment.package
-	payment.information.discount_code = payment.online_code
+	payment.information.discount_code = payment.discount_code
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
@@ -424,7 +437,7 @@ payment.payWithPayoo = function () {
 				email: payment.information.email,
 				name: payment.information.name,
 				phone: payment.information.phone,
-				discount_code: payment.online_code,
+				discount_code: payment.discount_code,
 				type: 'LEAD',
 				membership: payment.package,
 				lead_source: payment.lead_source,
@@ -470,7 +483,7 @@ payment.haveCode = function () {
 	$('#frmHaveCode > input[name=phone]').val(payment.information.phone);
 	$('#frmHaveCode > input[name=record_id]').val(payment.record_id);
 	$('#frmHaveCode > input[name=lead_source]').val(payment.lead_source);
-	$('#frmHaveCode > input[name=discount_code]').val(payment.online_code);
+	$('#frmHaveCode > input[name=discount_code]').val(payment.discount_code);
 	$('#frmHaveCode').submit();
 }
 

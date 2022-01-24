@@ -6,6 +6,8 @@ import logging
 import urllib.parse
 import datetime
 import uuid
+
+from django.conf import settings
 from django.utils import timezone
 import pytz
 import requests
@@ -13,8 +15,8 @@ from instamojo_wrapper import Instamojo
 import xendit
 import time
 
-from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, StripeSubOrder, StripeOnetimeOrder
-from elsawebsite import settings
+from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
+    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder
 
 logger = logging.getLogger(__name__)
 
@@ -162,14 +164,15 @@ class Tweak2(Tweak):
 
     @classmethod
     def build_order_no(cls, order_id):
+        # Not for VN payment: there is no random part (1 order id <-> 1 order no)
         order_no = f"{cls._prefix}{order_id}"
         return order_no
 
     @classmethod
-    def create_order_no(cls, order_id, session=''):
+    def create_order_no(cls, order_id, session='', data=None):
         # Need to be unique on dynamo table
         order_no = cls.build_order_no(order_id)
-        cls._model.update_or_create(order_no=order_no, session=session)
+        cls._model.update_or_create(order_no=order_no, session=session, data=data)
         return order_no
 
     @staticmethod
@@ -210,24 +213,23 @@ class StripeSubTweak(Tweak2):
     _model = StripeSubOrder
     _prefix = settings.STRIPESUB_METHOD
 
-    @classmethod
-    def create_order_no(cls, order_id, session='', data=None):
-        # Need to be unique on dynamo table
-        order_no = cls.build_order_no(order_id)
-        cls._model.update_or_create(order_no=order_no, session=session, data=data)
-        return order_no
-
 
 class StripeOnetimeTweak(Tweak2):
     _model = StripeOnetimeOrder
     _prefix = settings.STRIPE_METHOD
 
+
+class VNTweak(Tweak2):
     @classmethod
-    def create_order_no(cls, order_id, session='', data=None):
-        # Need to be unique on dynamo table
-        order_no = cls.build_order_no(order_id)
-        cls._model.update_or_create(order_no=order_no, session=session, data=data)
+    def build_order_no(cls, order_id):
+        # Vietnam payment 1 crm id <-> many order no
+        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
         return order_no
+
+
+class ShopeeTweak(VNTweak):
+    _model = ShopeeOrder
+    _prefix = settings.SHOPEE_METHOD
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
@@ -237,7 +239,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
 
-    return_url = f"{settings.DOMAIN}/new-payment/thank-you/momo"
+    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
     notify_url = f"{settings.DOMAIN}/notify_momo"
 
     request_id = MomoTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
@@ -275,7 +277,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
                          domain=settings.DOMAIN):
     amount_order = max(int(amount_order), 0)
     order_description = urllib.parse.quote(order_description)
-    shop_back_url = urllib.parse.quote(f'{settings.DOMAIN}/new-payment/thank-you/payoo')
+    shop_back_url = urllib.parse.quote(f'{settings.DOMAIN}/payment/new-payment/thank-you/payoo')
     notify_url = urllib.parse.quote(f'{settings.DOMAIN}/notify_payoo')
     today = timezone.now() + datetime.timedelta(hours=7)
     next_day = today + datetime.timedelta(days=2)
@@ -365,7 +367,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
     }
 
     payment_expire = covert_time_delta(30, 0).strftime('%Y%m%d%H%M%S')
-    from_ship_date = covert_time_delta(0, 1).strftime('%d/%m/%Y')
+    from_ship_date = covert_time_delta(0, 0).strftime('%d/%m/%Y')
 
     session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
@@ -375,7 +377,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
         "ShopID": settings.PAYOO_SHOP_ID,
         "OrderNo": order_no,
         "FromShipDate": from_ship_date,
-        "ShipNumDay": 1,
+        "ShipNumDay": 0,
         "Description": urllib.parse.quote_plus(f"Mã đơn hàng {crm_id} {order_description}"),
         "CyberCash": amount_order,
         "PaymentExpireDate": payment_expire,
@@ -397,13 +399,13 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
             verify=False
         )
     except Exception as e:
-        logger.exception(f"Payoo QR code fetch API {str(e)}")
+        logger.exception("Payoo QR code fetch API")
         data["is_error"] = True
         data["message"] = str(e)
         return data
 
     if resp.status_code != 200:
-        logger.exception(f"Payoo QR code error status code {resp.status_code}")
+        logger.error(f"Payoo QR code error {resp.text}")
         data["is_error"] = True
         data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
         return data
@@ -411,9 +413,9 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
     try:
         resp_json = json.loads(resp.text)
     except Exception as e:
-        logger.exception(f"Payoo QR code parse json is wrong {str(e)}")
+        logger.exception("Payoo QR code parse json")
         data["is_error"] = True
-        data["message"] = f"Parse QRCODE json is wrong {str(e)}"
+        data["message"] = f"Parse QRCODE json {str(e)}"
         return data
 
     if not resp_json['ResponseData']:
@@ -432,6 +434,174 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
 
     data['message'] = "Successfully"
     data['response'] = response_data
+    return data
+
+
+def generate_shopee_signature(request_json, key):
+    return base64.b64encode(hmac.new(key.encode(), json.dumps(request_json).encode("utf-8"), hashlib.sha256).digest()).decode()
+
+
+def generate_shopee_signature_check(body, key):
+    return base64.b64encode(hmac.new(key.encode(), body, hashlib.sha256).digest()).decode()
+
+
+def generate_redirect_shopee_signature(queystring, key):
+    return base64.urlsafe_b64encode(hmac.new(key.encode(), queystring.encode("utf-8"), hashlib.sha256).digest()).decode()
+
+
+def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code='', lead_source=''):
+    return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
+                                   method='qr')
+
+
+def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code='', lead_source=''):
+    return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
+                                   method='mobile')
+
+
+def get_shopee_pay_status(order_no, amount, method="qr"):
+    amount_order = max(int(amount), 0) * 100
+    request_data = {
+        "request_id": order_no,
+        "amount": amount_order,
+        "currency": "VND",
+        "merchant_ext_id": settings.SHOPEE_MERCHANT_EXT_ID,
+        "store_ext_id": settings.SHOPEE_STORE_EXT_ID,
+        "reference_id": order_no,
+        "transaction_type": 13,
+    }
+    headers = {
+        'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
+        'X-Airpay-Req-H': generate_shopee_signature(request_data,
+                                                    settings.SHOPEE_SECRET_KEY_WEB if method == 'qr'
+                                                    else settings.SHOPEE_SECRET_KEY_APP),
+    }
+    try:
+        url = f"{settings.SHOPEE_PAYMENT_URL}/v3/merchant-host/transaction/check"
+        resp = requests.post(
+            url=url,
+            headers=headers,
+            json=request_data,
+            verify=False
+        )
+        return resp.json()
+    except Exception as e:
+        return {}
+
+
+def generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code='', lead_source='', method='qr'):
+    amount_order = max(int(amount), 0) * 100
+    message_code = {
+        0: 'Thành công',
+        -2: 'Máy chủ bị ngắt kết nối',
+        -1: 'Tạo mã thất bại',
+        1: 'Thông tin không hợp lệ',
+        2: 'Không được phép',
+        4: 'Không tìm thấy cửa hàng',
+        7: 'Số tiền đơn hàng không hợp lệ',
+        11: 'Trùng đơn hàng',
+        305: 'Nhà bán hàng không hợp lệ',
+        1002: 'Hệ thống đang bảo trì',
+        1003: 'Tham số truyền vào không đúng',
+    }
+
+    data = {
+        "is_error": False,
+        "message": "",
+        "response": {}
+    }
+
+    session = ShopeeTweak.combine_info(crm_id, membership, phone, email, discount_code,
+                                      price_reducing_code, data_type,
+                                      name, lead_source)
+    order_no = ShopeeTweak.create_order_no(crm_id, session,
+                                          data={
+                                              "crm_id": crm_id,
+                                              "membership": membership,
+                                              "name": name,
+                                              "email": email,
+                                              "phone": phone,
+                                              "discount_code": discount_code,
+                                              "price_reducing_code": price_reducing_code,
+                                              "lead_source": lead_source
+                                          })
+    mobile_params = {}
+    if method == 'mobile':
+        mobile_params = {
+            'platform_type': 'mweb',
+            'return_url': f'{settings.DOMAIN}/payment/thank-you/shopee'
+        }
+    request_data = {
+        "request_id": order_no,
+        "amount": amount_order,
+        "currency": "VND",
+        "merchant_ext_id": settings.SHOPEE_MERCHANT_EXT_ID,
+        "store_ext_id": settings.SHOPEE_STORE_EXT_ID,
+        "payment_reference_id": order_no,
+        # "expiry_time": "",  #  default 20p
+        # "terminal_id": "",
+        "additional_info": json.dumps({
+            "field1": method,
+            "field2": email,
+            "field3": order_info
+        }),
+        **mobile_params,
+    }
+    headers = {
+        'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
+        'X-Airpay-Req-H': generate_shopee_signature(request_data,
+                                                    settings.SHOPEE_SECRET_KEY_WEB if method == 'qr'
+                                                    else settings.SHOPEE_SECRET_KEY_APP),
+    }
+    try:
+        if method == 'qr':
+            url = f"{settings.SHOPEE_PAYMENT_URL}/v3/merchant-host/qr/create"
+        else:
+            url = f"{settings.SHOPEE_PAYMENT_URL}/v3/merchant-host/order/create"
+        resp = requests.post(
+            url=url,
+            headers=headers,
+            json=request_data,
+            verify=False
+        )
+    except Exception as e:
+        logger.exception("Shopee QR/code fetch API")
+        data["is_error"] = True
+        data["message"] = str(e)
+        return data
+
+    if resp.status_code != 200:
+        logger.exception(f"Shopee QR code error status code {resp.status_code}")
+        data["is_error"] = True
+        data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
+        return data
+
+    try:
+        response_data = json.loads(resp.text)
+    except Exception as e:
+        logger.exception(resp.text)
+        data["is_error"] = True
+        data["message"] = f"Can not parse the response {resp.text}"
+        return data
+
+    if response_data["errcode"] != 0:
+        logger.warning(f" Shopee QR creating fail - {resp.text}")
+        data["is_error"] = True
+        data["message"] = response_data.get("debug_msg", resp.text)
+        return data
+
+    data['message'] = "Successfully"
+    data['response'] = response_data
+    if method == 'qr':
+        q = f'amount={amount}&client_id={settings.SHOPEE_CLIENT_ID_WEB}&reference_id={order_no}&result_code=100'
+        q = f'{q}&signature={generate_redirect_shopee_signature(q, settings.SHOPEE_SECRET_KEY_WEB)}'
+        data['q'] = base64.b64encode(q.encode()).decode()
+        data['amount'] = amount
     return data
 
 
@@ -697,4 +867,7 @@ def get_payment_product(code):
         "Elsa-Access": settings.VOUCHER_ELSA_ACCESS
     }
     response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers)
-    return {'status_code': response.status_code, 'content': response.content}
+    status_code = response.status_code
+    if status_code == 404:
+        logger.exception(f"Discount Code {code} not found on Payment server")
+    return {'status_code': status_code, 'content': response.content}

@@ -109,6 +109,9 @@ class GrowthLandingPage(BaseLandingView):
                 'stripe_version': 'v2',
             }
             return render(request, template, context)
+        except PageConfig.DoesNotExist:
+            logging.warning("Failed to retrieve page with id %s" % url_id)
+            return HttpResponseNotFound('<h1>Page not found</h1>')
         except Exception as e:
             logging.exception("Failed to retrieve page with id %s" % url_id)
             if str(e) == 'Missing price setting!':

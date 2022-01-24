@@ -97,7 +97,22 @@
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
-    <!-- End Google Tag Manager -->
+    <script> // 24/01/2022 - Linh Tang - https://elsacorp.atlassian.net/browse/WB-870
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WQNZLV3');
+    </script>
     
     <script>
         dataLayer.push({ecommerce: null});
@@ -173,25 +188,7 @@
     {% endif %}
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
-{% if method and method == 'paypal' and discount_code and discount_code == 'BDSEACTH' %}
-    {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
-{% endif %}
-{% if method and method == 'paypal' and discount_code and discount_code == 'BDUNYTH' %}
-    {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
-{% endif %}
 
-{% if query_dict and query_dict.utm_source == 'Blitz' %}
-    <noscript>
-        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5M62"
-                height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-{% endif %}
 {% if lead_source and lead_source == 'AFF' and transaction_id and amount %}
     <iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{ transaction_id }}&amount={{ amount }}"
             scrolling="no" frameborder="0" width="1" height="1"></iframe>

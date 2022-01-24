@@ -1,5 +1,11 @@
 'use strict';
 
+function trackingError(error) {
+    if (typeof window.tracking_error === 'function') {
+        window.tracking_error(error)
+    }
+}
+
 var membership_, checked_membership;
 
 function paypal(_membership) {
@@ -103,13 +109,14 @@ function check_paypal(is_pay, button) {
                 if ($('#apply-discount-message').length <=0 && message)
                 {
                     showPayErrorAlert(message);
+                    trackingError({errorMessage: 'Apply discount: ' + message});
                 }
                 stopLoadingL();
             }
         }
-    ).fail(function () {
+    ).fail(function (xhr, status, error) {
         stopLoadingL();
-        
+        trackingError({errorMessage: "Check discount Paypal: " + status + " " + error});
     });
 }
 

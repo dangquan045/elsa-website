@@ -395,6 +395,7 @@
 									<div class="payment-info">
 										<h3>Địa chỉ nhận hàng</h3>
 										<form action='/payment/payment' id="leadsForm" method='GET' accept-charset='UTF-8'>
+											<input type="hidden" id="cod_price" name="amt" value='0'>
 											<input type="hidden" id="cod_price_reducing_code" name="cod_price_reducing_code" value=''>
 											<input type="hidden" id="cod_web_tracking_lead_source" name="web_tracking_lead_source" value="{{web_tracking_lead_source}}">
 											<input type="hidden" id="cod_record_id" name="record_id" value="">

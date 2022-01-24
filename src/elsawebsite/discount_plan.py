@@ -96,13 +96,16 @@ class DiscountFirst:
         self.input_discount_code = discount_code
         s3.price()
         if discount_code not in plans.ALL_DISCOUNT_PLAN:
+            logging.warning(f'ALL_DISCOUNT_PLAN: Missing discount code {discount_code}')
             # TODO: detect country
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
-                currency = 'vnd'
+                logging.warning(f'DEFAULT_DISCOUNT_PLAN: Missing default currency {currency}')
+                currency = 'usd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
         self.discount_code = discount_code
-        self.currency = currency
+        # self.currency = currency
         self.plan = plans.ALL_DISCOUNT_PLAN[discount_code]
+        self.currency = self.plan['currency']
 
     def get(self, membership):
         lang = self.plan['lang']
@@ -180,7 +183,6 @@ class DiscountFirst:
             logging.exception(f'check_membership {price}, {membership} {self.discount_code} {self.currency}')
             return False
 
-
     def get_price_info(self, amt, membership):
         _ = self.get(membership)
         if self.currency == 'usd' and 'usd' in self.plan:
@@ -243,18 +245,24 @@ class DiscountSecond:
         if self.code.using_base_price():
             if currency == 'usd' and _discount_first['base_usd']:
                 price = _discount_first['base_usd']
+                _discount_price = _discount_first['usd']
             else:
                 price = _discount_first['base_price']
+                _discount_price = _discount_first['discount_price']
         else:
             if currency == 'usd' and _discount_first['usd']:
                 price = _discount_first['usd']
+                _discount_price = _discount_first['usd']
             else:
                 price = _discount_first['discount_price']
+                _discount_price = _discount_first['discount_price']
         if _discount_first['currency'] != 'usd' and currency == 'usd':
             reduce_price = self.code.apply_discount_percent_only(float(price), membership)[membership]
         else:
             reduce_price = self.code.apply_discount(float(price), membership)[membership]
-        print(price, reduce_price)
+        # Make sure reduce price is not large than discount price
+        reduce_price = min(float(_discount_price), reduce_price)
+        # print(price, reduce_price)
         if currency.lower() == 'usd':
             decimal_len = 2
             return round(reduce_price, decimal_len)
@@ -296,6 +304,140 @@ class Discount:
     """
 
     BUY1GET1 = _PRICE_['BUY1GET1']
+    BUY1GET1.update({
+        'KOLVN': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            },{
+                'membership': 'six_months_credit',
+                'quantity': 1
+            },{
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_starter',
+                'quantity': 1
+            },{
+                'membership': 'oxford_starter',
+                'quantity': 1
+            },{
+                'membership': 'oxford_starter',
+                'quantity': 1
+            }]
+        },
+        'KOLVN1': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_elementary',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_elementary',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_elementary',
+                'quantity': 1
+            }]
+        },
+        'KOLVN2': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_pre_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_pre_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_pre_intermediate',
+                'quantity': 1
+            }]
+        },
+        'KOLVN3': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_intermediate',
+                'quantity': 1
+            }]
+        },
+        'KOLVN4': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_upper_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_upper_intermediate',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_upper_intermediate',
+                'quantity': 1
+            }]
+        },
+        'KOLVN5': {
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }, {
+                'membership': 'six_months_credit',
+                'quantity': 1
+            }, {
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'oxford_advanced',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_advanced',
+                'quantity': 1
+            }, {
+                'membership': 'oxford_advanced',
+                'quantity': 1
+            }]
+        },
+    })
 
     def __init__(self):
         # self.register()
@@ -310,11 +452,146 @@ class Discount:
 
     def check_buy1get1(self, discount_code, membership, quantity, method=''):
         s3.price()
+        self.BUY1GET1.update({
+            'KOLVN': {
+                'condition': [{
+                    'membership': 'lifetime_membership',
+                    'quantity': 1
+                }, {
+                    'membership': 'six_months_credit',
+                    'quantity': 1
+                }, {
+                    'membership': 'one_year_credit',
+                    'quantity': 1
+                }],
+                'promo': [{
+                    'membership': 'oxford_starter',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_starter',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_starter',
+                    'quantity': 1
+                }]
+            },
+            'KOLVN1': {
+                'condition': [{
+                    'membership': 'lifetime_membership',
+                    'quantity': 1
+                }, {
+                    'membership': 'six_months_credit',
+                    'quantity': 1
+                }, {
+                    'membership': 'one_year_credit',
+                    'quantity': 1
+                }],
+                'promo': [{
+                    'membership': 'oxford_elementary',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_elementary',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_elementary',
+                    'quantity': 1
+                }]
+            },
+            'KOLVN2': {
+                'condition': [{
+                    'membership': 'lifetime_membership',
+                    'quantity': 1
+                }, {
+                    'membership': 'six_months_credit',
+                    'quantity': 1
+                }, {
+                    'membership': 'one_year_credit',
+                    'quantity': 1
+                }],
+                'promo': [{
+                    'membership': 'oxford_pre_intermediate',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_pre_intermediate',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_pre_intermediate',
+                    'quantity': 1
+                }]
+            },
+            'KOLVN3': {
+                'condition': [{
+                    'membership': 'lifetime_membership',
+                    'quantity': 1
+                }, {
+                    'membership': 'six_months_credit',
+                    'quantity': 1
+                }, {
+                    'membership': 'one_year_credit',
+                    'quantity': 1
+                }],
+                'promo': [{
+                    'membership': 'oxford_intermediate',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_intermediate',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_intermediate',
+                    'quantity': 1
+                }]
+            },
+            'KOLVN4': {
+                'condition': [{
+                    'membership': 'lifetime_membership',
+                    'quantity': 1
+                }, {
+                    'membership': 'six_months_credit',
+                    'quantity': 1
+                }, {
+                    'membership': 'one_year_credit',
+                    'quantity': 1
+                }],
+                'promo': [{
+                    'membership': 'oxford_upper_intermediate',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_upper_intermediate',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_upper_intermediate',
+                    'quantity': 1
+                }]
+            },
+            'KOLVN5': {
+                'condition': [{
+                    'membership': 'lifetime_membership',
+                    'quantity': 1
+                }, {
+                    'membership': 'six_months_credit',
+                    'quantity': 1
+                }, {
+                    'membership': 'one_year_credit',
+                    'quantity': 1
+                }],
+                'promo': [{
+                    'membership': 'oxford_advanced',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_advanced',
+                    'quantity': 1
+                }, {
+                    'membership': 'oxford_advanced',
+                    'quantity': 1
+                }]
+            },
+        })
         if discount_code in self.BUY1GET1:
             if not self.BUY1GET1[discount_code].get('method') or self.BUY1GET1[discount_code]['method'].lower() == method.lower():
-                condition = self.BUY1GET1[discount_code]['condition'][0]
-                if membership in condition['membership'] and int(quantity) >= condition['quantity']:
-                    return self.BUY1GET1[discount_code]['promo']
+                for i in range(len(self.BUY1GET1[discount_code]['condition'])):
+                    condition = self.BUY1GET1[discount_code]['condition'][i]
+                    if membership in condition['membership'] and int(quantity) >= condition['quantity']:
+                        return [self.BUY1GET1[discount_code]['promo'][i]]
         return []
 
 

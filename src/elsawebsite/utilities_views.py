@@ -444,6 +444,11 @@ class GenerateDiscountCode(View):
             context['error'] = True
             context['msg'] = 'Please select export excel to get all content!'
             return render(request, 'crm/generate-discount-code.html', context)
+
+        if int(quantity) > 2000:
+            context['error'] = True
+            context['msg'] = 'Please set quantity <= 2000 to avoid timeout!'
+            return render(request, 'crm/generate-discount-code.html', context)
         
         try:
             result = UniqueDiscountCode.batch_new(quantity, discount_code=code, chunk_size=100)

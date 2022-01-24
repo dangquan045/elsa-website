@@ -72,7 +72,24 @@ function processResponse(response, type) {
         // fbSubmitSignupForm(response.authResponse.accessToken);
     }
 }
-
+function amplitudeEvent(email, event, label) {
+    if(event == "confirmed_signup")
+        amp_event = "On Sign Up";
+    else
+        amp_event = "On Login";
+    if(label == "fb")
+        amp_user_type = "FACEBOOK_USER";
+    else
+        amp_user_type = "EMAIL_USER"
+    var userProperties = {
+        'Email': email,
+        'User Type':amp_user_type
+    };
+    if (window.amplitude) {
+        amplitude.getInstance().setUserProperties(userProperties);
+        amplitude.getInstance().logEvent(amp_event);
+    }
+}
 
 function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
@@ -86,6 +103,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 'event': event,
                 'label': label
             });
+            amplitudeEvent(email, event, label)
             setLoadingStatus(false);
             saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
             afterLoginCallback();
@@ -212,12 +230,14 @@ var getSessionEmailOrUserId = function () {
 
 var showLoginMessageModal = function (type, message) {
     if (type == "login") {
+        $('#login-error').removeClass('hidden');
         $('#login-error').show();
         $('#login-error').text(message);
         setTimeout(function () {
             $("#login-error").fadeOut(1500);
         }, 4000);
     } else if (type == "signup") {
+        $('#signup-error').removeClass('hidden');
         $('#signup-error').show();
         $('#signup-error').text(message);
         setTimeout(function () {
@@ -408,12 +428,16 @@ $("document").ready(function () {
     $('#change2-login-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-signup-container').hide();
-        $('#js-elsa-login-container').show();
+        $('#js-elsa-login-container').show(400, function(){
+            $(this).trigger('show');
+        });
     });
 
     $('#change2-signup-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-login-container').hide();
-        $('#js-elsa-signup-container').show();
+        $('#js-elsa-signup-container').show(400, function(){
+            $(this).trigger('show');
+        });
     });
 });

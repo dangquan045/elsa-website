@@ -22,7 +22,7 @@
         display: none;
     }
 </style>
-<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20211124.1.0"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20211124.1.4"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
@@ -82,14 +82,20 @@
                 send_data.currency = 'usd';
                 send_data.price = parseFloat(DISCOUNT_FIRST.usd);
                 url = '/payment/check-discount-paypal'
+            } else if (payment.method === 4){
+                method = 'bank'
             } else if (payment.method === 5) {
                 method = 'cod'
             } else if (payment.method == 6) {
                 method = 'qr-code'
             } else if (payment.method == 7) {
                 method = 'fundiin'
+            } else if (payment.method == 8) {
+                method = 'shopee-qr'
+            } else if (payment.method == 9) {
+                method = 'shopee-mobile'
             } else {
-                method = 'bank'
+                method = 'cod'
             }
             send_data.method = method;
             var that = this;
@@ -127,6 +133,7 @@
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         } else {
                             $('#cod_price_reducing_code').val(voucher);
+                            $('#cod_price').val(data['new_price']);
                             message = message.replace('Applied', 'Áp dụng thành công!');
                             if (payment.method == 7) {
                                 // method = 'fundiin'
@@ -392,3 +399,4 @@
         });
     });
 </script>
+<script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>

@@ -69,7 +69,7 @@ class LoginView(View):
                 "msg": "Invalid captcha"
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
-            
+
         set_lang(request, self.lang)
         # form params
         username = data['username']
@@ -125,7 +125,7 @@ class LoginView(View):
                     user = self._get_elsa_user_by_id(external_id)
                     if (user and user['email']):
                         user_email = user['email']
-                
+
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
@@ -246,7 +246,8 @@ class SignUp(LoginView):
                 {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id,'user_email':user_email,'server': server}), content_type='application/json', status=201)
 
         elif response.status_code == 409:
-            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Account already exists. Please log in.'
+            # _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Account already exists. Please log in.'
+            _error = ugettext('Email already exists. Please sign in.')
             return HttpResponse(json.dumps(
                 {'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
@@ -254,7 +255,8 @@ class SignUp(LoginView):
             return HttpResponse(json.dumps(
                 {'msg': sorry_message}), content_type='application/json', status=501)
         else:  # or response.status_code == 404
-            _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            _error = ugettext('Please try again without special characters in your password.')
             return HttpResponse(json.dumps(
                 {'msg': _error}), content_type='application/json', status=400)
 
