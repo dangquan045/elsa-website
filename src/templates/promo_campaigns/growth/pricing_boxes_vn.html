@@ -34,7 +34,7 @@
                     {% endif %}
                   {% endif %} 
                   <div class="col-lg-12">
-                    <p class="plan-duration">{{ texts.discount_title }}</p>
+                    <p class="plan-duration">{{ texts.discount_title|default:"Membership" }}</p>
                   </div>
                   <div class="col-lg-12 ">
                     {% if distance_status == 1 and settings.show_discount  %}
@@ -65,7 +65,7 @@
                     </div>
                   {% endif %}
                   <div class="col-lg-12 ">
-                    <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text }}</a>
+                    <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text|default:"Claim My Offer" }}</a>
                   </div>
                 </div>
               </div>
