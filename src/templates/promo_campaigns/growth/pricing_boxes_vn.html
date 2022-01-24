@@ -34,7 +34,7 @@
                     {% endif %}
                   {% endif %} 
                   <div class="col-lg-12">
-                    <p class="plan-duration">{{ texts.discount_title|default:membership|replace_with_space:'_' }}</p>
+                    <p class="plan-duration">{{ texts.discount_title|default:order_description|get_item:membership }}</p>
                   </div>
                   <div class="col-lg-12 ">
                     {% if distance_status == 1 and settings.show_discount  %}
