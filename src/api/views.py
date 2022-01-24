@@ -863,6 +863,13 @@ class ShopeePayStatus(View):
 
 
 class PartnerRegistry(View):
+
+    email_template_folder = 'emails/affiliates'
+    receiver_email = "b2bsupport@elsanow.io"
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        receiver_email = "samah@elsanow.io"
+    email_subject = "Greetings from ELSA! We’ve got your application"
+    duplicate_email_subject = "[duplicate contact] New MQL from B2B landing page"
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
 
@@ -1015,6 +1022,7 @@ class PartnerRegistry(View):
                     return HttpResponse(status=400, content=json.dumps(json_resp))
                 else:
                     raise ee
+            self.send_email_to_b2bsupport()
         else:
             # In case the contact already exist
             json_resp = {
@@ -1029,6 +1037,27 @@ class PartnerRegistry(View):
         }
         self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
         return HttpResponse(status=200, content=json.dumps(json_resp))
+
+    def send_email_to_b2bsupport(self):
+        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
+        htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
+        # comany_obj_id = company_obj.id
+        submitted_time = datetime.utcnow()
+        email_fill_dict = {
+            "name": 'dada',
+            "job_title":'sdgg',
+            "organization": 'sfg',
+            "city": 'gfdg',
+            "country":'dfhfd',
+            "detailed_inquiry":'dfhdfh'
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        subject = self.email_subject
+        email.send_mail_v3_async(
+            to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
+            html_body=html_content, from_addr=self.receiver_email
+        )
 
 
 class DownloadFilePrice(View):
