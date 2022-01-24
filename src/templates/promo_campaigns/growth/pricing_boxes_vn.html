@@ -9,7 +9,7 @@
         {% for membership in info.pricing_boxes_setting  %}
           {% if info.vietnam_allow_package and membership not in info.vietnam_allow_package %}
           {%else %}
-          {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
+          {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership package=order_description|get_item:membership %}
             <div class="col-lg-6 col-md-6 col-sm-6">
               <div class="plan-box">
                 <div class="row" {% if distance_status == 1 and settings.show_discount %}{% else %}style="padding-top: 70px;"{% endif %} >
@@ -34,7 +34,7 @@
                     {% endif %}
                   {% endif %} 
                   <div class="col-lg-12">
-                    <p class="plan-duration">{{ texts.discount_title|default:order_description|get_item:membership }}</p>
+                    <p class="plan-duration">{{ texts.discount_title|default:package }}</p>
                   </div>
                   <div class="col-lg-12 ">
                     {% if distance_status == 1 and settings.show_discount  %}
