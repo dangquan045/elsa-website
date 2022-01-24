@@ -1022,7 +1022,7 @@ class PartnerRegistry(View):
                     return HttpResponse(status=400, content=json.dumps(json_resp))
                 else:
                     raise ee
-            self.send_email_to_b2bsupport()
+            self.send_email_to_b2bsupport(name, job_title, company_name, city, country, detail_inquiry)
         else:
             # In case the contact already exist
             json_resp = {
@@ -1038,18 +1038,18 @@ class PartnerRegistry(View):
         self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
-    def send_email_to_b2bsupport(self):
+    def send_email_to_b2bsupport(self,name, job_title, company_name, city, country, detail_inquiry):
         plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
         htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
         # comany_obj_id = company_obj.id
         submitted_time = datetime.utcnow()
         email_fill_dict = {
-            "name": 'dada',
-            "job_title":'sdgg',
-            "organization": 'sfg',
-            "city": 'gfdg',
-            "country":'dfhfd',
-            "detailed_inquiry":'dfhdfh'
+            "name": name,
+            "job_title":job_title,
+            "organization": company_name,
+            "city": city,
+            "country":country,
+            "detailed_inquiry":detail_inquiry
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)

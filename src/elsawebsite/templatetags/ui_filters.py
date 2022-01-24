@@ -263,3 +263,7 @@ def locale_format_price(price, currency_code):
     except Exception as e:
         logger.warning(f"locale_format_price {str(e)}")
         return price
+
+@register.filter()
+def replace_underscore(text):
+    return text.replace('_',' ')
