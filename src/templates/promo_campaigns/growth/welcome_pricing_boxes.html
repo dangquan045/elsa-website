@@ -17,7 +17,7 @@
       {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership %}
       <div class="col-md-6 col-sm-12" style="display: flex; justify-content: center;">
         <div class="membership-box" style="position: relative;">
-          <h2>{{ texts.discount_title|default:"Membership" }}</h2>
+          <h2>{{ texts.discount_title|default:membership.replace('_',' ') }}</h2>
           {% if price|subtract:discount_price > 0 %}
           <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy">
           <p class="coupon-text">COUPON</p><p class="coupon-price">{{ price|subtract:discount_price|currency_v2:prices.currency}}</p>
