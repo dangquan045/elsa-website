@@ -265,5 +265,5 @@ def locale_format_price(price, currency_code):
         return price
 
 @register.filter()
-def replace_underscore(text):
+def replace_with_space(text):
     return text.replace('_',' ')
