@@ -1041,8 +1041,6 @@ class PartnerRegistry(View):
     def send_email_to_b2bsupport(self,name, job_title, company_name, city, country, detail_inquiry):
         plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
         htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
-        # comany_obj_id = company_obj.id
-        submitted_time = datetime.utcnow()
         email_fill_dict = {
             "name": name,
             "job_title":job_title,
