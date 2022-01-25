@@ -1,0 +1,23 @@
+Thank you for your interest in partnering with ELSA!
+
+
+We are reviewing your inquiry and will reach out soon to discuss our opportunity for collaboration.
+
+
+Name: {{ name }}
+Job Title: {{ job_title }}
+Organization: {{ organization }}
+City: {{ city }}
+Country:{{ country }}
+Detailed Inquiry: {{ detailed_inquiry }}
+
+In the mean time, you can get to know more about ELSA by clicking on the button below.
+
+Best regards.
+
+The ELSA Team
+
+<a href="https://elsaspeak.com/en/about-us"">About Us</a>
+
+ If you still encounter a problem, please reach out to us b2bsupport@elsanow.io Our dedicated team will be happy to help you!
+                               
