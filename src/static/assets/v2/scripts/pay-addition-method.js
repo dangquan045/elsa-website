@@ -23,6 +23,7 @@ function selectOriginPackage(package) {
         trackingError({errorMessage: 'wrong package: ' + package})
     }
     $('.modal-title').hide();
+    $('.button-text').hide();
     $(`.${package}-trial-days`).show();
 }
 
