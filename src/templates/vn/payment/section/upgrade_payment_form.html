@@ -554,7 +554,7 @@
                                 {% if content.pricing_boxes %}
                                     {% for membership in prices.base_prices %}
                                         {% with button=content.pricing_boxes|get_item:membership %}
-                                            <span class="{{membership}}-trial-days" style="display: none">
+                                            <span class="{{membership}}-trial-days button-text" style="display: none">
                                                 {{ button.payment_box_button_text }}
                                             </span>
                                         {% endwith %}
