@@ -32,7 +32,7 @@ def set_cache_string(key, value, ttl=None):
 
 
 def get_cache_string(key):
-    return mem_cache.get(key)
+    return mem_cache.get(key) or ''
 
 
 def set_cache_json(key, value):
