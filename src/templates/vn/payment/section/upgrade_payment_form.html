@@ -246,7 +246,7 @@
                                                 {% if discount_format.lifetime_membership.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.lifetime_membership }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.lifetime_membership|subtract:discount_prices.lifetime_membership |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.lifetime_membership|subtract:prices.discount_prices.lifetime_membership |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %}        
@@ -285,7 +285,7 @@
                                                 {% if discount_format.two_years_credit.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.two_years_credit }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.two_years_credit|subtract:discount_prices.two_years_credit |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.two_years_credit|subtract:prices.discount_prices.two_years_credit |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %} 
@@ -324,7 +324,7 @@
                                                 {% if discount_format.one_year_credit.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.one_year_credit }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.one_year_credit|subtract:discount_prices.one_year_credit |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.one_year_credit|subtract:prices.discount_prices.one_year_credit |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %} 
@@ -363,7 +363,7 @@
                                                 {% if discount_format.six_months_credit.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.six_months_credit }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.six_months_credit|subtract:discount_prices.six_months_credit |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.six_months_credit|subtract:prices.discount_prices.six_months_credit |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %} 
@@ -402,7 +402,7 @@
                                                 {% if discount_format.three_months_credit.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.three_months_credit }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.three_months_credit|subtract:discount_prices.three_months_credit |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.three_months_credit|subtract:prices.discount_prices.three_months_credit |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %} 
@@ -441,7 +441,7 @@
                                                 {% if discount_format.one_month_credit.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.one_month_credit }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.one_month_credit|subtract:discount_prices.one_month_credit |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.one_month_credit|subtract:prices.discount_prices.one_month_credit |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %} 
@@ -480,7 +480,7 @@
                                                 {% if discount_format.one_day_credit.payment_box_discount_format == "percentage" %}
                                                     <span class="text-success">{{ prices.discount_percent.one_day_credit }}%</span>
                                                 {% else %}
-                                                    <span class="text-success">{{ prices.base_prices.one_day_credit|subtract:discount_prices.one_day_credit |intcomma:False|currency:prices.currency }}</span>
+                                                    <span class="text-success">{{ prices.base_prices.one_day_credit|subtract:prices.discount_prices.one_day_credit |intcomma:False|currency:prices.currency }}</span>
                                                 {% endif %}
                                             {% endwith %}
                                         {% else %} 
