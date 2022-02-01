@@ -23,13 +23,12 @@ function selectOriginPackage(package) {
         trackingError({errorMessage: 'wrong package: ' + package})
     }
     $('.modal-title').hide();
-    $('.button-text').hide();
+    $('.payment-sub-button').hide();
     $(`.${package}-trial-days`).show();
 }
 
 
 function selectPackage(package) {
-    console.log(content_obj);
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
