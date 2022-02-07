@@ -1058,7 +1058,7 @@ msgstr ""
 #: templates/vn/payment/section/login_api_form.html:23
 #: templates/vn/payment/section/login_api_form.html:115
 msgid "Login"
-msgstr ""
+msgstr "Inicie sessão"
 
 #: templates/pages/login.html:143
 #: templates/vn/payment/section/login_api_form.html:93
@@ -5534,44 +5534,44 @@ msgstr ""
 
 #: templates/vn/payment/section/login_api_form.html:19
 msgid "Create a free account"
-msgstr ""
+msgstr "Crie uma conta gratuita"
 
 #: templates/vn/payment/section/login_api_form.html:21
 msgid "This is the same account you use for the ELSA app."
-msgstr ""
+msgstr "Esta é a mesma conta que utiliza para a aplicação ELSA."
 
 #: templates/vn/payment/section/login_api_form.html:22
 msgid "Already have an account?"
-msgstr ""
+msgstr "Já tem uma conta?"
 
 #: templates/vn/payment/section/login_api_form.html:38
 #: templates/vn/payment/section/login_api_form.html:97
 msgid "OR"
-msgstr ""
+msgstr "ou"
 
 #: templates/vn/payment/section/login_api_form.html:46
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #: templates/vn/payment/section/login_api_form.html:59
 msgid "Confirm your password"
-msgstr ""
+msgstr "Confirme a sua palavra-passe"
 
 #: templates/vn/payment/section/login_api_form.html:65
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
-msgstr ""
+msgstr "Ao continuar, aceita os <a href=\"/terms\">Termos de utilização</a> e a <a href=\"/privacy\">Política de privacidade</a> da ELSA"
 
 #: templates/vn/payment/section/login_api_form.html:70
 msgid "Create My Free Account"
-msgstr ""
+msgstr "Criar a minha conta gratuita"
 
 #: templates/vn/payment/section/login_api_form.html:78
 msgid "Login to your account"
-msgstr ""
+msgstr "Inicie sessão na sua conta"
 
 #: templates/vn/payment/section/login_api_form.html:80
 msgid "Don't have an account?"
-msgstr ""
+msgstr "Não tem uma conta?"
 
 #: templates/vn/payment/section/modal_mojo_bs.html:13
 #: templates/vn/payment/section/modal_paypal_bs.html:12

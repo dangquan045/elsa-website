@@ -218,10 +218,19 @@ var showPayWithAccountModal = function () {
     $("#js-elsa-upgrade").modal("show");
 };
 
+var gaTrackingConfirmedLogin = function() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        'event': 'confirmed_login',
+        'label': 'email'
+    });
+}
+
 var handleConfirmAccountAction = function () {
     if (PAY_WITH_ACCOUNT) {
         saveSessionInfo(USER_EXTERNAL_ID, USER_EXTERNAL_ID, USER_EMAIL, 'guest');
         // user confirmed
+        gaTrackingConfirmedLogin();
         showPayWithAccountModal();
     } else {
         // user denied
@@ -241,7 +250,7 @@ var showConfirmAccountPopup = function () {
 var accountConfirm = function (value) {
     PAY_WITH_ACCOUNT = value;
     $("#js-elsa-account-confirm").modal("hide");
-    handleConfirmAccountAction();
+    handleConfirmAccountAction();    
 }
 
 var initAccount = function () {
