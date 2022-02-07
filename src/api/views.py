@@ -890,10 +890,10 @@ class PartnerRegistry(View):
             email=data.get("email"),
             phone=data.get("phone_number") or data.get("phone"),
             company_name=data.get("company_name"),
-            job_title=data.get("job_title") or 'optional',
-            city=data.get("city"),
+            job_title=data.get("job_title") or '...',
+            city=data.get("city") or '...',
             country=data.get('country', ''),
-            detail_inquiry=data.get("detail_inquiry") or 'hello',
+            detail_inquiry=data.get("detail_inquiry") or '...',
             hubspot_resp=json.dumps(resp)
         )
         partner.save()
