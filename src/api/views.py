@@ -928,9 +928,9 @@ class PartnerRegistry(View):
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
         country = json_data.get('country', '')
-        city = json_data.get('city', '')
-        job_title = json_data.get("job_title") or 'optional'
-        detail_inquiry = json_data.get("detail_inquiry") or 'hello'
+        city = json_data.get('city', '') or '...'
+        job_title = json_data.get("job_title") or '...'
+        detail_inquiry = json_data.get("detail_inquiry") or '...'
         portal_type = json_data.get('type', 'Partnerships')
 
         # request demo form
