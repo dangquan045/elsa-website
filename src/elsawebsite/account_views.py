@@ -265,6 +265,28 @@ class LoginView(View):
 
 class RedeemVoucherView(LoginView):
 
+    captcha = s3.IS_CAPTCHA
+    captcha_context = {
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'captcha': s3.IS_CAPTCHA
+    }
+
+    def check_capcha(self, request):
+        if self.captcha:
+            user_ip = real_ip(request)
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': request.POST.get(u'g-recaptcha-response', None),
+                'remoteip': user_ip,
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            if not result:
+                logger.warning('Invalid captcha')
+            return result
+        return True
+        
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         self.captcha_context.update(s3.IS_CAPTCHA)

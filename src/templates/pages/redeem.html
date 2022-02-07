@@ -57,7 +57,9 @@
             });
         }
     </script>
-
+    {% if captcha %}
+        <script src="https://www.google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit" async defer></script>
+    {% endif %}
     <style>
         /* from media-queries.css */
         @media (min-width: 768px) and (max-width: 991px) {
@@ -104,6 +106,10 @@
                                 <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
                                 <input type="text" class="form-control" name="voucher" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
                             </div>
+                            {% if captcha %}
+								<div id="RecaptchaField1" class="g-recaptcha"></div>
+								<!-- <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div> -->
+							{% endif %}
                             <button class='screen-btn' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
                         </form>
                     </div>
@@ -121,7 +127,13 @@
 <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
 <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
 <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-
+{% if captcha %}
+<script type="text/javascript">
+	var CaptchaCallback = function() {
+		grecaptcha.render('RecaptchaField1', {'sitekey' : '6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0'});
+	};
+</script>
+{% endif %}
 <script>
     $('#frm').bind('submit', function (e) {
         loadingL();
@@ -131,6 +143,14 @@
         button.prop('disabled', true);
         button.button('loading');
         var valid = true;
+
+        {% if captcha %}
+			v = grecaptcha.getResponse(0)
+			if (!v) {
+				alert("{{captcha_invalid|default:'Invalid captcha'}}")
+				valid = false;
+			}
+		{% endif %}
 
         // TODO: Do stuff (validations, etc) here and set
         // "valid" to false if the validation fails
