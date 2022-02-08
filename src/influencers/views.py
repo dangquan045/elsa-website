@@ -48,7 +48,8 @@ class InfluencerView(BaseLandingView):
                     return redirect(
                         influencer.inactive_redirect_link, permanent=True
                     )
-                raise ValueError('Inactive influencer!')
+                return HttpResponseNotFound('<h1>Promotion stopped</h1>')
+                # raise ValueError('Inactive influencer!')
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':
@@ -133,7 +134,8 @@ class InfluencerView(BaseLandingView):
             }
 
             return render(request, template, context)
-
-        except Exception as e:
-            logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
+        except Influencer.DoesNotExist:
             return HttpResponseNotFound('<h1>Page not found</h1>')
+        except Exception as e:
+            # logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
+            return HttpResponseNotFound('<h1>Server Error</h1>')
