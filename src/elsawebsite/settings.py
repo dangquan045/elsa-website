@@ -312,7 +312,7 @@ LOGGING = {
 sentry_sdk.init(
     dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
     integrations=[DjangoIntegration()],
-    # environment=ELSA_STAGE,
+    environment=ELSA_STAGE,
     # Set traces_sample_rate to 1.0 to capture 100%
     # of transactions for performance monitoring.
     # We recommend adjusting this value in production,
