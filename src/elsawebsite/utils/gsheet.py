@@ -47,50 +47,32 @@ def get_automated_voucher_record_payoo_year_sheet():
 
 class GsheetWriter:
     @staticmethod
-    def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
-                             phone, method, formatted_date='', month='', price_reducing_code='', package_dict=None, lead_source=''):
-        return post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                    membership, amt, device, phone, method,
-                                    formatted_date=formatted_date, month=month, price_reducing_code=price_reducing_code,
-                                    package_dict=package_dict, lead_source=lead_source)
+    def post_to_gsheet_payoo(*args, **kwargs):
+        return post_to_gsheet_payoo(*args, **kwargs)
 
     @staticmethod
-    def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
-                                   device, phone, method, formatted_date='', month='', price_reducing_code='', package_dict=None, lead_source=''):
-        return post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, amt, device, phone,
-                                          method, formatted_date=formatted_date, month=month, price_reducing_code=price_reducing_code,
-                                          package_dict=package_dict, lead_source=lead_source)
+    def post_to_rev_tracking_payoo(*args, **kwargs):
+        return post_to_rev_tracking_payoo(*args, **kwargs)
 
     @staticmethod
-    def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                              amt='', formatted_date='', device='', price_reducing_code='', package_dict=None, lead_source=''):
-        return post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                                     amt=amt, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code,
-                                     package_dict=package_dict, lead_source=lead_source)
+    def post_to_gsheet_paypal(*args, **kwargs):
+        return post_to_gsheet_paypal(*args, **kwargs)
 
     @staticmethod
-    def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                                    amt='', formatted_date='', device='', price_reducing_code='', package_dict=None, lead_source=''):
-        return post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                           membership, amt=amt, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code,
-                                           package_dict=package_dict, lead_source=lead_source)
+    def post_to_rev_tracking_paypal(*args, **kwargs):
+        return post_to_rev_tracking_paypal(*args, **kwargs)
 
     @staticmethod
-    def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, method='paypal',
-                       formatted_date='', price_reducing_code='', package_dict=None, lead_source=''):
-        return special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, method=method,
-                              formatted_date=formatted_date, price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
+    def special_sheets(*args, **kwargs):
+        return special_sheets(*args, **kwargs)
 
     @staticmethod
-    def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity,
-                             base_price, total_price, payment_method, vat_email):
-        return post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity,
-                                    base_price, total_price, payment_method, vat_email)
+    def post_to_tracking_vat(*args, **kwargs):
+        return post_to_tracking_vat(*args, **kwargs)
 
     @staticmethod
-    def post_to_id_lead(*args):
-        return post_to_id_lead(*args)
+    def post_to_id_lead(*args, **kwargs):
+        return post_to_id_lead(*args, **kwargs)
 
 
 def create_new_client():
