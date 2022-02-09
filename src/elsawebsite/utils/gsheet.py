@@ -77,9 +77,9 @@ class GsheetWriter:
                                            package_dict=package_dict, lead_source=lead_source)
 
     @staticmethod
-    def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
+    def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, method='paypal',
                        formatted_date='', price_reducing_code='', package_dict=None, lead_source=''):
-        return special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
+        return special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, method=method,
                               formatted_date=formatted_date, price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
     @staticmethod
