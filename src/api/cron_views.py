@@ -46,16 +46,25 @@ class GheetCron(View):
         for row in rows[:20]:
             row.flag = True
             row.save()
+            if row.function == 'special_sheets' and row.reason \
+                    == "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}":
+                # a lot of members create influencer page but did not share the rev sheet
+                # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
+                #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')
+                continue
             try:
                 tm.sleep(1)
                 func = getattr(GsheetWriter, row.function)
                 func(*json.loads(row.args), **json.loads(row.kwargs))
-            except gspread.exceptions.APIError as e:
-                logger.exception('Gsheet Cronjob')
-                return HttpResponse(json.dumps({
-                    'error': str(e),
-                }), content_type='application/json', status=200)
-            except: # should only db error since all gsheet function is silent by decorator with exception handler
+            # except gspread.exceptions.APIError as e:
+            #     logger.exception('Gsheet Cronjob')
+            #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'gspread.exceptions.APIError: {e}')
+            #     return HttpResponse(json.dumps({
+            #         'error': str(e),
+            #     }), content_type='application/json', status=200)
+            except Exception as ee:
+                # should only db error since all gsheet function is silent by decorator with exception handler
+                email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'table gsheet id: {row.id} exceptions: {ee}')
                 logger.exception('Gsheet Cronjob')
                 pass
         return HttpResponse(json.dumps({
