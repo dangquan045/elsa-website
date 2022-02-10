@@ -20,4 +20,3 @@ The ELSA Team
 <a href="https://elsaspeak.com/en/about-us"">About Us</a>
 
 If you encounter any problems, please reach out to us at support@elsanow.io Our dedicated team will be happy to help you!
-                               

@@ -870,6 +870,7 @@ class PartnerRegistry(View):
         receiver_email = "samah@elsanow.io"
     email_subject = "Greetings from ELSA! We’ve got your application"
     duplicate_email_subject = "[duplicate contact] New MQL from B2B landing page"
+
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
 
@@ -1056,6 +1057,7 @@ class PartnerRegistry(View):
             to_addrs=[self.receiver_email,contact_email], subject=subject, text_body=text_content,
             html_body=html_content, from_addr=self.receiver_email
         )
+
 
 class DownloadFilePrice(View):
     def get(self, request):

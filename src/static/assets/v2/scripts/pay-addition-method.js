@@ -55,7 +55,7 @@ function selectPackage(package) {
         var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         if (trial_days > 0) {
             date = new Date(year, month, day + trial_days);
-            if (typeof free_trial_text != "undefined" && content_obj==null) {
+            if (typeof free_trial_text != "undefined" && !window.content_obj) {
                 free_trial_text = free_trial_text.replace('trial_days',trial_days)
                     $('#stripe-form button').text(free_trial_text);
             }
@@ -73,7 +73,7 @@ function selectPackage(package) {
             } else if (package === 'one_day') {
                 date = new Date(year, month, day + 1);
             }
-            if (typeof subscribe_text != "undefined" && content_obj==null) {
+            if (typeof subscribe_text != "undefined" && !window.content_obj) {
                 $('#stripe-form button').text(subscribe_text);
             }
         }
@@ -218,10 +218,19 @@ var showPayWithAccountModal = function () {
     $("#js-elsa-upgrade").modal("show");
 };
 
+var gaTrackingConfirmedLogin = function() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        'event': 'confirmed_login',
+        'label': 'email'
+    });
+}
+
 var handleConfirmAccountAction = function () {
     if (PAY_WITH_ACCOUNT) {
         saveSessionInfo(USER_EXTERNAL_ID, USER_EXTERNAL_ID, USER_EMAIL, 'guest');
         // user confirmed
+        gaTrackingConfirmedLogin();
         showPayWithAccountModal();
     } else {
         // user denied
@@ -241,7 +250,7 @@ var showConfirmAccountPopup = function () {
 var accountConfirm = function (value) {
     PAY_WITH_ACCOUNT = value;
     $("#js-elsa-account-confirm").modal("hide");
-    handleConfirmAccountAction();
+    handleConfirmAccountAction();    
 }
 
 var initAccount = function () {

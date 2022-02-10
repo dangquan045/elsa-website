@@ -5543,44 +5543,44 @@ msgstr "適用する"
 
 #: templates/vn/payment/section/login_api_form.html:19
 msgid "Create a free account"
-msgstr ""
+msgstr "無料のアカウントを作成"
 
 #: templates/vn/payment/section/login_api_form.html:21
 msgid "This is the same account you use for the ELSA app."
-msgstr ""
+msgstr "これは、ELSAアプリと同じアカウントです。"
 
 #: templates/vn/payment/section/login_api_form.html:22
 msgid "Already have an account?"
-msgstr ""
+msgstr "既にアカウントをお持ちですか？"
 
 #: templates/vn/payment/section/login_api_form.html:38
 #: templates/vn/payment/section/login_api_form.html:97
 msgid "OR"
-msgstr ""
+msgstr "または"
 
 #: templates/vn/payment/section/login_api_form.html:46
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 #: templates/vn/payment/section/login_api_form.html:59
 msgid "Confirm your password"
-msgstr "Eメール"
+msgstr "パスワードを確認"
 
 #: templates/vn/payment/section/login_api_form.html:65
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
-msgstr ""
+msgstr "続行すると、ELSAの <a href=\"/terms\">利用規約</a>と<a href=\"/privacy\">プライバシーポリシー</a> に同意したこととみなされます。"
 
 #: templates/vn/payment/section/login_api_form.html:70
 msgid "Create My Free Account"
-msgstr ""
+msgstr "無料でアカウントを作成"
 
 #: templates/vn/payment/section/login_api_form.html:78
 msgid "Login to your account"
-msgstr ""
+msgstr "アカウントにログイン"
 
 #: templates/vn/payment/section/login_api_form.html:80
 msgid "Don't have an account?"
-msgstr ""
+msgstr "アカウントをお持ちですか？"
 
 #: templates/vn/payment/section/modal_mojo_bs.html:13
 #: templates/vn/payment/section/modal_paypal_bs.html:12

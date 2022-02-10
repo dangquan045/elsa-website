@@ -5545,44 +5545,44 @@ msgstr ""
 
 #: templates/vn/payment/section/login_api_form.html:19
 msgid "Create a free account"
-msgstr ""
+msgstr "Cree una cuenta nueva"
 
 #: templates/vn/payment/section/login_api_form.html:21
 msgid "This is the same account you use for the ELSA app."
-msgstr ""
+msgstr "Esta es la misma cuenta que usa para la aplicación ELSA."
 
 #: templates/vn/payment/section/login_api_form.html:22
 msgid "Already have an account?"
-msgstr ""
+msgstr "¿Ya tiene una cuenta?"
 
 #: templates/vn/payment/section/login_api_form.html:38
 #: templates/vn/payment/section/login_api_form.html:97
 msgid "OR"
-msgstr ""
+msgstr "o"
 
 #: templates/vn/payment/section/login_api_form.html:46
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
 
 #: templates/vn/payment/section/login_api_form.html:59
 msgid "Confirm your password"
-msgstr ""
+msgstr "Confirme su contraseña"
 
 #: templates/vn/payment/section/login_api_form.html:65
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
-msgstr ""
+msgstr "Si continúa, significa que acepta las <a href=\"/terms\">Condiciones de uso</a> y la <a href=\"/privacy\">Política de privacidad</a> de ELSA"
 
 #: templates/vn/payment/section/login_api_form.html:70
 msgid "Create My Free Account"
-msgstr ""
+msgstr "Crear mi cuenta gratis"
 
 #: templates/vn/payment/section/login_api_form.html:78
 msgid "Login to your account"
-msgstr ""
+msgstr "Inicie sesión en su cuenta"
 
 #: templates/vn/payment/section/login_api_form.html:80
 msgid "Don't have an account?"
-msgstr ""
+msgstr "¿No tiene una cuenta?"
 
 #: templates/vn/payment/section/modal_mojo_bs.html:13
 #: templates/vn/payment/section/modal_paypal_bs.html:12
