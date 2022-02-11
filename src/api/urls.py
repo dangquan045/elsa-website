@@ -1,7 +1,8 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views, assessment_test, fundiin, cron_views, campaign_views, report_views, b2b_payment, account
+from api import views, assessment_test, fundiin, cron_views, campaign_views, report_views, b2b_payment, account, \
+	proxy_views
 from api.test_views import aff_test
 
 
@@ -74,5 +75,6 @@ urlpatterns = [
 	# url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
 	url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
 	url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),
+	url(r"^proxy/pronounce", proxy_views.SpeechAPI.as_view(), name="proxy-pronounce"),
 ]
 
