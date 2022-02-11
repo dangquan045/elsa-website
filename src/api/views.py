@@ -863,6 +863,14 @@ class ShopeePayStatus(View):
 
 
 class PartnerRegistry(View):
+
+    email_template_folder = 'emails/affiliates'
+    receiver_email = "b2bsupport@elsanow.io"
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        receiver_email = "samah@elsanow.io"
+    email_subject = "Greetings from ELSA! We’ve got your application"
+    duplicate_email_subject = "[duplicate contact] New MQL from B2B landing page"
+
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
 
@@ -883,10 +891,10 @@ class PartnerRegistry(View):
             email=data.get("email"),
             phone=data.get("phone_number") or data.get("phone"),
             company_name=data.get("company_name"),
-            job_title=data.get("job_title") or 'optional',
-            city=data.get("city"),
+            job_title=data.get("job_title") or '...',
+            city=data.get("city") or '...',
             country=data.get('country', ''),
-            detail_inquiry=data.get("detail_inquiry") or 'hello',
+            detail_inquiry=data.get("detail_inquiry") or '...',
             hubspot_resp=json.dumps(resp)
         )
         partner.save()
@@ -921,9 +929,9 @@ class PartnerRegistry(View):
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
         country = json_data.get('country', '')
-        city = json_data.get('city', '')
-        job_title = json_data.get("job_title") or 'optional'
-        detail_inquiry = json_data.get("detail_inquiry") or 'hello'
+        city = json_data.get('city', '') or '...'
+        job_title = json_data.get("job_title") or '...'
+        detail_inquiry = json_data.get("detail_inquiry") or '...'
         portal_type = json_data.get('type', 'Partnerships')
 
         # request demo form
@@ -1028,7 +1036,27 @@ class PartnerRegistry(View):
             "success": True
         }
         self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
+        self.send_email_to_b2bsupport(name, job_title, company_name, city, country, detail_inquiry, contact_email)
         return HttpResponse(status=200, content=json.dumps(json_resp))
+        
+    def send_email_to_b2bsupport(self,name, job_title, company_name, city, country, detail_inquiry, contact_email):
+        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
+        htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
+        email_fill_dict = {
+            "name": name,
+            "job_title":job_title,
+            "organization": company_name,
+            "city": city,
+            "country":country,
+            "detailed_inquiry":detail_inquiry
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        subject = self.email_subject
+        email.send_mail_v3_async(
+            to_addrs=[self.receiver_email,contact_email], subject=subject, text_body=text_content,
+            html_body=html_content, from_addr=self.receiver_email
+        )
 
 
 class DownloadFilePrice(View):

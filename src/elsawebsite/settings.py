@@ -312,11 +312,11 @@ LOGGING = {
 sentry_sdk.init(
     dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
     integrations=[DjangoIntegration()],
-    # environment=ELSA_STAGE,
+    environment=ELSA_STAGE,
     # Set traces_sample_rate to 1.0 to capture 100%
     # of transactions for performance monitoring.
     # We recommend adjusting this value in production,
-    traces_sample_rate=0.1,
+    traces_sample_rate=0.1 if ELSA_STAGE == 'production' else 0.001,
 
     # If you wish to associate users to errors (assuming you are using
     # django.contrib.auth) you may enable sending PII data.
