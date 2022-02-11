@@ -332,7 +332,7 @@ class NewPayPal(BasePaymentViewPP):
         # TODO: get utm_medium from LeadsGlobal
         data_lead_global = {}
         query_dict = {}
-        if lead_source == 'AFF':
+        if lead_source == 'AFF' or lead_source == 'AFFSHAREASALE':
             try:
                 discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
             except:
@@ -2169,6 +2169,7 @@ class StripeNotify(BasePaymentView):
         auto_redeem_failed = False
         crm_id = order_no.replace(self._method, '')
         discount_info = {}
+        lead_source = ''
         try:
             data = SuccessPayment.get(crm_id=crm_id)
             if data is not None:
@@ -2176,11 +2177,12 @@ class StripeNotify(BasePaymentView):
                 voucher_created = True
                 discount_info = data.discount_info
                 voucher_list = discount_info.get('voucher')
+                lead_source = data.lead_source
         except Exception as e:
             logger.exception(f'Get StripeNotify {str(e)}')
             pass
 
-        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info
+        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source
 
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
@@ -2193,7 +2195,7 @@ class StripeNotify(BasePaymentView):
         voucher_created = False
         auto_redeem_failed = False
 
-        voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info = self.check_vouchers(order_no)
+        voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source = self.check_vouchers(order_no)
 
         # ajax call
         if is_check_voucher == '1':
@@ -2201,7 +2203,9 @@ class StripeNotify(BasePaymentView):
                 "voucher_created": voucher_created,
                 "voucher_list": voucher_list,
                 "auto_redeem_failed": auto_redeem_failed,
-                "is_redeemed": is_redeemed
+                "is_redeemed": is_redeemed,
+                "lead_source": lead_source,
+                "order_id": order_no,
             }), content_type='application/json')
 
         return render(request, page_template, {
@@ -2216,6 +2220,8 @@ class StripeNotify(BasePaymentView):
             "amt": request.GET.get('amount', 0),
             "currency": request.GET.get('currency', '').upper(),
             "discount_info": discount_info,
+            "lead_source": lead_source,
+            "order_id": order_no,
         })
 
     def post(self, request):
@@ -2281,6 +2287,19 @@ class StripeCheckout(BaseLandingView):
                 'prices': self.get_prices(request),  # base on self.prefix
             })
 
+
+class AjaxCheckLeadByOrder(BasePaymentView):
+    def get(self, request):
+        order_id = request.GET.get('order_id', '')
+        lead_source = ''
+        try:
+            data = SuccessPayment.get(crm_id=order_id)
+            if data is not None:
+                lead_source = data.lead_source
+        except Exception as e:
+            logger.exception(f'Get StripeNotify {str(e)}')
+            pass
+        return HttpResponse(json.dumps({'lead_source': lead_source}), content_type='application/json')
 
 # /new-payment/thank-you/momo?
 # partnerCode=MOMOHTVH20190312&
