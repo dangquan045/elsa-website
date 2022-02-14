@@ -23,7 +23,7 @@ from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
     generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
-from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
+from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP, MultiMembership
 from .landing_views import BaseLandingView
 from .exception import UnimplementedPrice
 from .utils import fpt
@@ -2243,12 +2243,20 @@ class StripeNotify(BasePaymentView):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
 
+                    multi_membership = MultiMembership()
+                    package_dict = multi_membership.get_package_dict(membership=membership,
+                                                                     discount_code=discount_code,
+                                                                     currency=currency,
+                                                                     price_reducing_code=price_reducing_code,
+                                                                     voucher_dict={
+                                                                         membership: voucher_list
+                                                                     })
                     self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device,
-                                              method=self._method, lead_source=lead_source)
+                                              method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device,
-                                        method=self._method, lead_source=lead_source)
+                                        method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
