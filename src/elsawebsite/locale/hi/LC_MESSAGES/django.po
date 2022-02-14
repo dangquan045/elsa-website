@@ -1058,7 +1058,7 @@ msgstr ""
 #: templates/vn/payment/section/login_api_form.html:23
 #: templates/vn/payment/section/login_api_form.html:115
 msgid "Login"
-msgstr ""
+msgstr "लॉग इन करें"
 
 #: templates/pages/login.html:143
 #: templates/vn/payment/section/login_api_form.html:93
