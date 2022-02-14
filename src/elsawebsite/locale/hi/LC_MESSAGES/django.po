@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-02-11 03:15+0000\n"
+"POT-Creation-Date: 2022-02-14 08:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1063,7 +1063,7 @@ msgstr ""
 #: templates/pages/login.html:143
 #: templates/vn/payment/section/login_api_form.html:93
 msgid "Login with facebook"
-msgstr ""
+msgstr "Facebook से लॉगिन करें"
 
 #: templates/pages/login.html:155 templates/pages/login.html:230
 #: templates/vn/subscribes/process.html:350
@@ -1080,12 +1080,12 @@ msgstr ""
 
 #: templates/pages/login.html:162 templates/pages/login.html:203
 msgid "Log In"
-msgstr ""
+msgstr "लॉग इन करें"
 
 #: templates/pages/login.html:167 templates/pages/login.html:201
 #: templates/vn/payment/section/login_api_form.html:81
 msgid "Sign Up"
-msgstr ""
+msgstr "साइन अप करें"
 
 #: templates/pages/login.html:173
 msgid "Welcome! Sign up now to start learning!"
@@ -1094,7 +1094,7 @@ msgstr ""
 #: templates/pages/login.html:182
 #: templates/vn/payment/section/login_api_form.html:34
 msgid "Sign up with facebook"
-msgstr ""
+msgstr "Facebook से साइन अप करें"
 
 #: templates/pages/login.html:193
 msgid "Your name"
@@ -1104,7 +1104,7 @@ msgstr ""
 #: templates/vn/payment/section/login_api_form.html:49
 #: templates/vn/payment/section/login_api_form.html:102
 msgid "Your email"
-msgstr ""
+msgstr "आपका ईमेल"
 
 #: templates/pages/login.html:195
 msgid "Confirm your email"
@@ -1114,7 +1114,7 @@ msgstr ""
 #: templates/vn/payment/section/login_api_form.html:54
 #: templates/vn/payment/section/login_api_form.html:107
 msgid "Your password"
-msgstr ""
+msgstr "आपका पासवर्ड"
 
 #: templates/pages/login.html:204
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
@@ -1184,6 +1184,34 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:675
 msgid "Please login and try again later."
 msgstr ""
+
+#: templates/pages/payment/thank-you-stripe.html:260
+msgid "Congratulations on your commitment to improve your English speaking skills!"
+msgstr "अपने अंग्रेज़ी बोलने के हुनर में सुधार करने के आपके वादे के लिए बधाई!"
+
+#: templates/pages/payment/thank-you-stripe.html:264
+msgid "Your subscription is not created successfully yet. Please try again later."
+msgstr ""
+
+#: templates/pages/payment/thank-you-stripe.html:267
+msgid "Your payment didn"
+msgstr ""
+
+#: templates/pages/payment/thank-you-stripe.html:270
+msgid "We are processing your order. Please take the time to download the app to your device."
+msgstr ""
+
+#: templates/pages/payment/thank-you-stripe.html:277
+msgid "You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now."
+msgstr "आपको सफ़लतापूर्वक [ELSA Pro] का एक्सेस दे दिया गया है.<br/>ऐप डाउनलोड करें और अभी प्रैक्टिस करना शुरू करें"
+
+#: templates/pages/payment/thank-you-stripe.html:279
+msgid "You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now."
+msgstr ""
+
+#: templates/pages/payment/thank-you-stripe.html:284
+msgid "CLICK TO<br>DOWNLOAD"
+msgstr "के लिए क्लिक करें<br>डाउनलोड करें"
 
 #: templates/pages/redeem.html:15
 msgid "ELSA - Redeem Your Voucher!"
@@ -1662,7 +1690,7 @@ msgstr ""
 #: templates/vn/payment/section/upgrade_payment_form.html:482
 #: templates/vn/payment/section/upgrade_payment_form.html:529
 msgid "Discount"
-msgstr ""
+msgstr "डिस्काउंट"
 
 #: templates/promo_campaigns/elsa-pro-kr-new.html:226
 #: templates/promo_campaigns/elsa-pro-kr.html:227
@@ -2858,7 +2886,7 @@ msgstr ""
 #: templates/promo_campaigns/main/pro_stripe_checkout.html:24
 #: templates/promo_campaigns/section/stripe_section.html:29
 msgid "ADD CREDIT OR DEBIT CARD"
-msgstr ""
+msgstr "क्रेडिट या डेबिट कार्ड शामिल करें"
 
 #: templates/promo_campaigns/section/stripe_section.html:18
 #: templates/vn/payment/section/upgrade_payment_form.html:621
