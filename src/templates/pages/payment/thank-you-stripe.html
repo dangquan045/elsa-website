@@ -321,6 +321,9 @@
         var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
         var auto_redeem_failed = '{{ auto_redeem_failed|yesno:"true,false" }}';
         var voucher_list = {% if is_onetime %}{{ voucher_list|safe }}{% else %}[]{% endif %};
+        var lead_source = '{{ lead_source|default:"" }}';
+        var order_id = '{{ order_id|default:"" }}';
+        var amount = 0;
 
         var getParameterByName = function (name, url) {
             if (!url) url = window.location.href;
@@ -386,7 +389,7 @@
             var token = (type === 'account') ? getSessionToken() : getUserToken();
 
             if (subId !== '') {
-                loadingL();
+                // loadingL();
                 $.ajax({
                     url: `${base_payment_url}/${type}/subscription/` + subId,
                     dataType: 'json',
@@ -398,22 +401,25 @@
                     },
                     success: function (data, textStatus, jQxhr) {
                         if (data.status === 'active') {
-                            $('.success').show();
-                            $('.voucher-redeem').show();
+                            // $('.success').show();
+                            // $('.voucher-redeem').show();
                             var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
-                            facebookEvent(amt, data.currency, data.is_trial, 'stripe')
+                            amount = amt;
+                            facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            checkLeadSourceByOrder(data.order_id);
                         }
                         if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
                             if (data.detail) {
                                 $('.inactive').append(data.detail).show();
                             }
+                            stopLoadingL();
                         }
                         if (data.status == 'pending') {
                             $('.voucher-not-created').show();
+                            stopLoadingL();
                         }
-                        stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         stopLoadingL();
@@ -428,7 +434,7 @@
         };
 
         var getPaymentDetail = function () {
-            loadingL();
+            // loadingL();
             var paymentId = getRawParams('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -446,20 +452,22 @@
                     success: function (data, textStatus, jQxhr) {
                         if (data.status == 'failed') {
                             $('.failed').show();
+                            stopLoadingL();
                         } else {
                             $('.voucher-not-created').show();
-                            $('.loadersmall').show();
-                            var amt = data.first_cycle_amount? data.first_cycle_amount: (data.amount?data.amount: data.price);
-                            facebookEvent(amt, data.currency, data.is_trial, 'stripe')
+                            // $('.loadersmall').show();
+                            var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
+                            amount = amt
+                            facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
-                        stopLoadingL();
+                        // stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
-                        stopLoadingL();
                         console.log(errorThrown);
                         trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
+                        stopLoadingL();
                     }
                 });
             } else {
@@ -485,11 +493,16 @@
                         if (data['voucher_created'] == true && (data['is_redeemed'] == true || data['auto_redeem_failed'] == true)) {
                             clearInterval(checkVoucher);
                             show_voucher(data);
+                            if (data.lead_source && data.lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                                shareASaleEvent(orderId, amount);
+                            }
+                            stopLoadingL();
                         }
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);
                         trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
+                        stopLoadingL();
                     }
                 });
             } else {
@@ -508,29 +521,62 @@
             }
         };
 
+        var checkLeadSourceByOrder = function (order_id) {
+            $.ajax({
+                url: '/payment/stripe/check-lead-source',
+                dataType: 'json',
+                type: 'get',
+                contentType: 'application/json',
+                data: {
+                    order_id: order_id,
+                },
+                success: function (data, textStatus, jQxhr) {
+                    if (data.lead_source && data.lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                        shareASaleEvent(order_id, amount);
+                    }
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    console.log(errorThrown);
+                    trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
+                },
+                complete: function() {
+                    $('.success').show();
+                    $('.voucher-redeem').show();
+                    stopLoadingL();
+                }
+            });
+        };
+
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
+            loadingL();
             if (is_onetime == 'true') {
+                // onetime payment check success status on web server first
+                // if not success then checking on payment server
                 if (is_redeemed == 'true') {
                     // There is a record in SuccessPayment table (server check)
                     show_voucher({
                         voucher_list: voucher_list,
                     });
-                    {%if discount_info and discount_info.payment_amount %}
+                    {% if discount_info and discount_info.payment_amount %}
                         {% autoescape off %}
                             var discount_info = {{discount_info}};
                         {% endautoescape %}
                        
                         facebookEvent(discount_info.payment_amount, discount_info.payment_currency, false, 'stripe')
                         gtagEvent(discount_info.payment_amount, discount_info.payment_currency, false, 'stripe');
+                        if (lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                            shareASaleEvent(order_id, discount_info.payment_amount);
+                        }
+                        stopLoadingL();
                     {% else %}
                         getPaymentDetail();
-                    {% endif %} 
-
+                    {% endif %}
                 } else {
                     getPaymentDetail();
                 }
             } else {
+                // subscription payment check success status on payment server
                 getSubPaymentDetail();
             }
         })

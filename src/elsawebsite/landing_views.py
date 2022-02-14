@@ -160,8 +160,8 @@ class BaseLandingView(BaseView):
                           'prices': self.get_prices(request),
                           'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                           'display_discount': self.display_discount(prefix=discount_code,
-                                                                   currency=currency,
-                                                                   lead_source=lead_source),
+                                                                    currency=currency,
+                                                                    lead_source=lead_source),
                       })
 
 
@@ -476,3 +476,15 @@ class LearningEnglish(BaseLandingView):
     lead_source = "LP12"
     url = '/chuantienganh'
     lang = 'vi'
+
+
+class LandingPageShareASale(BaseLandingView):
+    get_template = 'vn/new_index_to_discount_affiliate-new.html'
+    lead_source = "AFFSHAREASALE"
+    prefix = 'INFSHARE'
+    memberships = ("lifetime_membership", "one_year_credit", "one_month_credit", "three_months_credit")
+    url = '/shareasale'
+    extra_param = {
+        "show_lang": False
+    }
+    lang = 'en'

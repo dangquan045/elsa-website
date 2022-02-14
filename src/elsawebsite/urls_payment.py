@@ -36,12 +36,13 @@ urlpatterns = [
     url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
+    # Stripe
     url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
     url(r"^thank-you/sub_stripe", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_get"),
-    # Stripe
     url(r"^thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
     url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
     url(r"^stripe/checkout$", payment_views.StripeCheckout.as_view(), name="stripe_checkout"),
+    url(r"^stripe/check-lead-source", payment_views.AjaxCheckLeadByOrder.as_view(), name="stripe_check_lead_source"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
     url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
