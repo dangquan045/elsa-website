@@ -43,7 +43,17 @@ class DESAdapter(HTTPAdapter):
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
     logger.warning('Affiliate tracking exception, saving the case to database')
-    AffiliateTracking.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs), reason=except_str[:100])
+    try:
+        web_tracking_lead_source = args[0]
+        crm_id = args[2]
+    except:
+        web_tracking_lead_source = ''
+        crm_id = ''
+
+    AffiliateTracking.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs),
+                          web_tracking_lead_source=web_tracking_lead_source,
+                          crm_id=crm_id,
+                          reason=except_str)
 
 
 class AffiliateException(ValueError):
@@ -68,8 +78,8 @@ def _get_click_id(record_id, cookie, query_key='click_id', cookie_key='click_id'
         click_id = cookie.get(cookie_key, '')
     if not click_id:
         _ = TrackingLeadSource.get_tracking(record_id)
-        data = _.data
-        if data:
+        if _ and _.data:
+            data = _.data
             click_id = data.get('query_dict', {}).get(query_key, '')
             if not click_id:
                 click_id = data.get('cookie', {}).get(cookie_key, '')
@@ -265,7 +275,7 @@ class AccessTrade(AccessTradeAPI):
         if not second_discount_code or second_discount_code == 'None':
             discount = 0
         else:
-            discount_code = discount_code or web_tracking_lead_source
+            discount_code = discount_code or 'INFVN'
             discount_first = DiscountFirst(discount_code, 'vnd')
             discount_price, list_price = discount_first.get_price_info(None, package)
             discount = round((discount_price - price) / discount_price)
