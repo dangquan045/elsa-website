@@ -1,10 +1,11 @@
 import time as tm
 import gspread
 from django.conf import settings
-from api.models import Gsheet, PaypalPayment, MojoPayment
+from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking
 from discount.models import UniqueDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.payment_views import PayPal, MojoReturn
+from elsawebsite.utils.affiliate_tracking import AffiliateRerun
 
 from elsawebsite.utils.gsheet import GsheetWriter
 
@@ -38,6 +39,7 @@ class DownloadFileRatio(View):
 
 
 class GheetCron(View):
+    # For gsheet error
     def get(self, request):
         logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
         rows = Gsheet.get_fail_cases()
@@ -46,12 +48,15 @@ class GheetCron(View):
         for row in rows[:20]:
             row.flag = True
             row.save()
-            if row.function == 'special_sheets' and row.reason \
-                    == "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}":
-                # a lot of members create influencer page but did not share the rev sheet
-                # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
-                #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')
-                continue
+            if row.function == 'special_sheets':
+                if row.reason \
+                        == "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}" \
+                        or row.reason \
+                        == "{'code': 400, 'message': 'Invalid requests[0].insertDimension: You are trying to edit a protected ce":
+                    # a lot of members create influencer page but did not share the rev sheet
+                    # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
+                    #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')
+                    continue
             try:
                 tm.sleep(1)
                 func = getattr(GsheetWriter, row.function)
@@ -66,6 +71,29 @@ class GheetCron(View):
                 # should only db error since all gsheet function is silent by decorator with exception handler
                 email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'table gsheet id: {row.id} exceptions: {ee}')
                 logger.exception('Gsheet Cronjob')
+                pass
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class AffiliateRerunFailCase(View):
+    # Need to Fix database issue/code before call API -> do not run as cron jib but manuall job
+    def get(self, request):
+        rows = AffiliateTracking.get_fail_cases()
+        if len(rows) > 100:
+            email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'number cases: {len(rows)}')
+        for row in rows[:20]:
+            row.flag = True
+            row.save()
+            try:
+                tm.sleep(1)
+                func = getattr(AffiliateRerun, row.function)
+                func(*json.loads(row.args), **json.loads(row.kwargs))
+            except Exception as ee:
+                # should only db error since all gsheet function is silent by decorator with exception handler
+                email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'table Affiliate id: {row.id} exceptions: {ee}')
+                logger.exception('AffiliateRerun')
                 pass
         return HttpResponse(json.dumps({
             'job': 'finish',
