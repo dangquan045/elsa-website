@@ -528,6 +528,24 @@ def get_class(lead_source):
     return _.get(lead_source)
 
 
+class AffiliateRerun:
+    @staticmethod
+    def _order(*args, **kwargs):
+        return _order(*args, **kwargs)
+
+    @staticmethod
+    def _order_cod_close_lost(*args, **kwargs):
+        return _order_cod_close_lost(*args, **kwargs)
+
+    @staticmethod
+    def _create_order(*args, **kwargs):
+        return _create_order(*args, **kwargs)
+
+    @staticmethod
+    def _save_lead(*args, **kwargs):
+        return _save_lead(*args, **kwargs)
+
+
 @_retry
 def _order(lead_source, *args, **kwargs):
     _ = get_class(lead_source)
