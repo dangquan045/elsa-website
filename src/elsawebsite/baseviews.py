@@ -817,13 +817,13 @@ class BasePaymentView(BaseView, s3.Converter):
         logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
                     f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
         try:
-            web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
             lead_id = crm_id
             if user_info.get('type') == 'DEAL':
                 lead_id = campaign_info.get('lead_id', '')
                 if not lead_id:
                     lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
                     campaign_info['lead_id'] = lead_id
+            web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
             if not web_tracking_lead_source:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
                 campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
@@ -1198,7 +1198,9 @@ class BaseLead(BasePaymentView):
                crm_type='LEAD',
                ):
         web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
+        # or f"{lead_source}_{discount_code}" ? -> save too much (for example VN pages we don't need to track)
         if web_tracking_lead_source:
+            # For pages we want to track (Referrals/Affiliates)
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
