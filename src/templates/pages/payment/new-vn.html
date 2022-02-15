@@ -2,13 +2,21 @@
 {% load static %}
 {% load i18n %}
 {% load ui_filters %}
-{%block scriptFB%}
+{% block scriptFB %}
 <script>
-	fbq('init', '325175681738700');
-	fbq('track', 'CompleteOnlinePayment')
+    fbq('init', '325175681738700');
+    fbq('track', 'CompleteOnlinePayment'
+        {% if method and currency %}
+            ,
+            {
+                content_name: '{{ method }}',
+                currency: '{{ currency|upper }}',
+            }
+        {% endif %}
+    )
 </script>
-{%endblock%}
-{%block style%}
+{% endblock %}
+{% block style %}
 <style>
     @font-face {
         font-family: 'Nunito';

@@ -829,7 +829,8 @@ class PayooNotify(BasePaymentViewVN):
                                   {
                                       "amt": total_amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": total_amount
+                                      "data_layer_id": crm_id, "data_layer_amount": total_amount,
+                                      "method": "payoo"
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on payoo thankyou api')
@@ -1530,7 +1531,8 @@ class MomoReturn(BasePaymentViewVN):
                                   {
                                       "amt": amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": amount
+                                      "data_layer_id": crm_id, "data_layer_amount": amount,
+                                      "method": "momo"
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on momo thankyou api')
@@ -1787,7 +1789,8 @@ class ShopeeNotify(BasePaymentViewVN):
                               {
                                   "amt": amount, "currency": "VND",
                                   "facebook_pixel": ["325175681738700"],
-                                  "data_layer_id": crm_id, "data_layer_amount": amount
+                                  "data_layer_id": crm_id, "data_layer_amount": amount,
+                                  "method": self._method
                               })
             except:
                 logger.exception('wait_for_auto_redeem on momo thankyou api')

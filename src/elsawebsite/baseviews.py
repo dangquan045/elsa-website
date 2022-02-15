@@ -329,24 +329,24 @@ class BasePaymentView(BaseView, s3.Converter):
 
             if method in settings.NON_VIETNAMESE_METHODS:
                 self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
-                                          lead_source=lead_source)
+                                                 membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                                 price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
+                                                 lead_source=lead_source)
                 self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                    price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
-                                    lead_source=lead_source)
+                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                           price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
+                                           lead_source=lead_source)
             else:
                 self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, _membership_amount, device, phone, method,
-                                          formatted_date=formatted_date, month=month,
-                                          price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                          lead_source=lead_source, order_id=order_no)
+                                                  membership, _membership_amount, device, phone, method,
+                                                  formatted_date=formatted_date, month=month,
+                                                  price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                                  lead_source=lead_source, order_id=order_no)
                 self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                    str(membership), _membership_amount, device, phone, method,
-                                    formatted_date=formatted_date, month=month,
-                                    price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                    lead_source=lead_source, order_id=order_no)
+                                            str(membership), _membership_amount, device, phone, method,
+                                            formatted_date=formatted_date, month=month,
+                                            price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                            lead_source=lead_source, order_id=order_no)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -394,11 +394,11 @@ class BasePaymentView(BaseView, s3.Converter):
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
-                                         package_dict=package_dict,)
+                                         package_dict=package_dict, )
         self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
-                                   package_dict=package_dict,)
+                                   package_dict=package_dict, )
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -664,7 +664,6 @@ class BasePaymentView(BaseView, s3.Converter):
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_rev_tracking_vietnam(self, *args, **kwargs):
         gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
-
 
     # @pf.run_async_in_thread  # to avoid customers have to wait to long
     # @pf.exception_catch  # to stop raising exception
@@ -1237,6 +1236,7 @@ class BaseLead(BasePaymentView):
                           'vn_provinces': get_vn_provinces(),
                           'configuration_global': configuration(),
                           'time': get_time(),
+                          'currency': currency,
                       })
 
     def handle_registration_form(self, request):
@@ -1493,8 +1493,8 @@ class BaseLead(BasePaymentView):
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
             return payment_portal.generate_momo_url(record_id, membership, amount, order_description,
-                                          discount_code, email, phone, name, _type, lead_source=lead_source,
-                                          )
+                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                    )
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'
