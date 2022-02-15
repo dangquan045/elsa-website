@@ -716,15 +716,9 @@ class AffiliateTracking(models.Model):
         return cls.objects.filter(flag=False)
 
     @classmethod
-    def new(cls, function, args_dumped, kwarg_dumped, reason=''):
-        try:
-            web_tracking_lead_source = str(json.loads(args_dumped)[0])[:100]
-            crm_id = str(json.loads(args_dumped)[1])[:100]
-        except:
-            web_tracking_lead_source = ''
-            crm_id = ''
-        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason,
-                                  tracking=web_tracking_lead_source, crm_id=crm_id)
+    def new(cls, function, args_dumped, kwarg_dumped, web_tracking_lead_source, crm_id, reason=''):
+        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason[:100],
+                                  tracking=str(web_tracking_lead_source)[:100], crm_id=str(crm_id)[:100])
 
 
 class OrderVAT(ElsaModel):
