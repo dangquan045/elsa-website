@@ -45,7 +45,7 @@ def last_exception_handler(func_name, except_str, *args, **kwargs):
     logger.warning('Affiliate tracking exception, saving the case to database')
     try:
         web_tracking_lead_source = args[0]
-        crm_id = args[2]
+        crm_id = args[1]
     except:
         web_tracking_lead_source = ''
         crm_id = ''
@@ -207,7 +207,7 @@ class AccessTrade(AccessTradeAPI):
     elsa_crm = True
 
     @classmethod
-    def order(cls, web_tracking_lead_source, record_id, payment_info, method='COD', close='won', cookie=None):
+    def order(cls, record_id, web_tracking_lead_source, payment_info, method='COD', close='won', cookie=None):
         package = payment_info.get('membership')
         try:
             transaction_id = record_id
@@ -237,7 +237,7 @@ class AccessTrade(AccessTradeAPI):
             raise
 
     @classmethod
-    def new_order(cls,web_tracking_lead_source, record_id, cookie={}, method='COD'):
+    def new_order(cls, record_id, web_tracking_lead_source, cookie={}, method='COD'):
         if not cls.create_new_order:
             return
         if not record_id.startswith(settings.NON_ZOHO_PREFIX):
@@ -286,7 +286,7 @@ class AccessTrade(AccessTradeAPI):
                                     name=name, phone=phone, c_email=c_email)
 
     @classmethod
-    def close_lost_order(cls, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
+    def close_lost_order(cls, lead_id, web_tracking_lead_source, membership='', price=0, reason="", cookie=None):
         if not cls.close_lost:
             return
         transaction_id = lead_id
@@ -576,13 +576,13 @@ class AffiliateNonAsync:
     def postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=None, method="COD"):
         if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
             return
-        return _create_order(lead_source, web_tracking_lead_source, lead_id, method=method, cookie=cookie)
+        return _create_order(lead_source, lead_id, web_tracking_lead_source, method=method, cookie=cookie)
 
     @staticmethod
     def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
         if settings.AFFILIATE_NOT_ALLOW_COD:
             return
-        return _order_cod_close_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
+        return _order_cod_close_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
                                      price=price, reason=reason, cookie=cookie,)
 
     @staticmethod
@@ -592,7 +592,7 @@ class AffiliateNonAsync:
         """
         if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
             return
-        return _order(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method, close=close,
+        return _order(lead_source, lead_id, web_tracking_lead_source, payment_info, method=method, close=close,
                       cookie=cookie)
 
 

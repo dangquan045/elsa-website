@@ -1197,8 +1197,10 @@ class BaseLead(BasePaymentView):
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                crm_type='LEAD',
                ):
-        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '') or f"{lead_source}_{discount_code}"
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
+        # or f"{lead_source}_{discount_code}" ? -> save too much (for example VN pages we don't need to track)
         if web_tracking_lead_source:
+            # For pages we want to track (Referrals/Affiliates)
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
