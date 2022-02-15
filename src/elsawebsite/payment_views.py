@@ -2174,15 +2174,16 @@ class StripeNotify(BasePaymentView):
         discount_info = {}
         lead_source = ''
         try:
-            data = SuccessPayment.get(crm_id=crm_id)
-            if data is not None:
-                is_redeemed = True
-                voucher_created = True
-                discount_info = data.discount_info
-                voucher_list = discount_info.get('voucher')
-                lead_source = data.lead_source
+            if crm_id != '':
+                data = SuccessPayment.get(crm_id=crm_id)
+                if data is not None:
+                    is_redeemed = True
+                    voucher_created = True
+                    discount_info = data.discount_info
+                    voucher_list = discount_info.get('voucher')
+                    lead_source = data.lead_source
         except Exception as e:
-            logger.exception(f'Get StripeNotify {str(e)}')
+            logger.exception(f'StripeNotify check_vouchers {str(e)}')
             pass
 
         return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source
