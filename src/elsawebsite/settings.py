@@ -165,6 +165,7 @@ CORS_ORIGIN_WHITELIST = [
 
 CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://\w+\.elsaspeak\.com$",
+    r"^https://\w+\.elsanow\.io$",
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"
