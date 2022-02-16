@@ -23,7 +23,7 @@ from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
     generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
-from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
+from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP, MultiMembership
 from .landing_views import BaseLandingView
 from .exception import UnimplementedPrice
 from .utils import fpt
@@ -829,7 +829,8 @@ class PayooNotify(BasePaymentViewVN):
                                   {
                                       "amt": total_amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": total_amount
+                                      "data_layer_id": crm_id, "data_layer_amount": total_amount,
+                                      "method": "payoo"
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on payoo thankyou api')
@@ -1530,7 +1531,8 @@ class MomoReturn(BasePaymentViewVN):
                                   {
                                       "amt": amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": amount
+                                      "data_layer_id": crm_id, "data_layer_amount": amount,
+                                      "method": "momo"
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on momo thankyou api')
@@ -1787,7 +1789,8 @@ class ShopeeNotify(BasePaymentViewVN):
                               {
                                   "amt": amount, "currency": "VND",
                                   "facebook_pixel": ["325175681738700"],
-                                  "data_layer_id": crm_id, "data_layer_amount": amount
+                                  "data_layer_id": crm_id, "data_layer_amount": amount,
+                                  "method": self._method
                               })
             except:
                 logger.exception('wait_for_auto_redeem on momo thankyou api')
@@ -2171,15 +2174,16 @@ class StripeNotify(BasePaymentView):
         discount_info = {}
         lead_source = ''
         try:
-            data = SuccessPayment.get(crm_id=crm_id)
-            if data is not None:
-                is_redeemed = True
-                voucher_created = True
-                discount_info = data.discount_info
-                voucher_list = discount_info.get('voucher')
-                lead_source = data.lead_source
+            if crm_id != '':
+                data = SuccessPayment.get(crm_id=crm_id)
+                if data is not None:
+                    is_redeemed = True
+                    voucher_created = True
+                    discount_info = data.discount_info
+                    voucher_list = discount_info.get('voucher')
+                    lead_source = data.lead_source
         except Exception as e:
-            logger.exception(f'Get StripeNotify {str(e)}')
+            logger.exception(f'StripeNotify check_vouchers {str(e)}')
             pass
 
         return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source
@@ -2249,12 +2253,20 @@ class StripeNotify(BasePaymentView):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
 
+                    multi_membership = MultiMembership()
+                    package_dict = multi_membership.get_package_dict(membership=membership,
+                                                                     discount_code=discount_code,
+                                                                     currency=currency,
+                                                                     price_reducing_code=price_reducing_code,
+                                                                     voucher_dict={
+                                                                         membership: voucher_list
+                                                                     })
                     self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device,
-                                              method=self._method, lead_source=lead_source)
+                                              method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device,
-                                        method=self._method, lead_source=lead_source)
+                                        method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},

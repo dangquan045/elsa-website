@@ -329,24 +329,24 @@ class BasePaymentView(BaseView, s3.Converter):
 
             if method in settings.NON_VIETNAMESE_METHODS:
                 self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
-                                          lead_source=lead_source)
+                                                 membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                                 price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
+                                                 lead_source=lead_source)
                 self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                    price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
-                                    lead_source=lead_source)
+                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                           price_reducing_code=price_reducing_code, method=method, package_dict=package_dict,
+                                           lead_source=lead_source)
             else:
                 self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, _membership_amount, device, phone, method,
-                                          formatted_date=formatted_date, month=month,
-                                          price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                          lead_source=lead_source, order_id=order_no)
+                                                  membership, _membership_amount, device, phone, method,
+                                                  formatted_date=formatted_date, month=month,
+                                                  price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                                  lead_source=lead_source, order_id=order_no)
                 self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                    str(membership), _membership_amount, device, phone, method,
-                                    formatted_date=formatted_date, month=month,
-                                    price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                    lead_source=lead_source, order_id=order_no)
+                                            str(membership), _membership_amount, device, phone, method,
+                                            formatted_date=formatted_date, month=month,
+                                            price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                            lead_source=lead_source, order_id=order_no)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -394,11 +394,11 @@ class BasePaymentView(BaseView, s3.Converter):
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
-                                         package_dict=package_dict,)
+                                         package_dict=package_dict, )
         self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
-                                   package_dict=package_dict,)
+                                   package_dict=package_dict, )
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -665,7 +665,6 @@ class BasePaymentView(BaseView, s3.Converter):
     def post_to_rev_tracking_vietnam(self, *args, **kwargs):
         gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
 
-
     # @pf.run_async_in_thread  # to avoid customers have to wait to long
     # @pf.exception_catch  # to stop raising exception
     # @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
@@ -818,13 +817,13 @@ class BasePaymentView(BaseView, s3.Converter):
         logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
                     f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
         try:
-            web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
             lead_id = crm_id
             if user_info.get('type') == 'DEAL':
                 lead_id = campaign_info.get('lead_id', '')
                 if not lead_id:
                     lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
                     campaign_info['lead_id'] = lead_id
+            web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
             if not web_tracking_lead_source:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
                 campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
@@ -1199,7 +1198,9 @@ class BaseLead(BasePaymentView):
                crm_type='LEAD',
                ):
         web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
+        # or f"{lead_source}_{discount_code}" ? -> save too much (for example VN pages we don't need to track)
         if web_tracking_lead_source:
+            # For pages we want to track (Referrals/Affiliates)
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
@@ -1237,6 +1238,7 @@ class BaseLead(BasePaymentView):
                           'vn_provinces': get_vn_provinces(),
                           'configuration_global': configuration(),
                           'time': get_time(),
+                          'currency': currency,
                       })
 
     def handle_registration_form(self, request):
@@ -1493,8 +1495,8 @@ class BaseLead(BasePaymentView):
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
             return payment_portal.generate_momo_url(record_id, membership, amount, order_description,
-                                          discount_code, email, phone, name, _type, lead_source=lead_source,
-                                          )
+                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                    )
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'

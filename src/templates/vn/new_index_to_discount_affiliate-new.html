@@ -966,7 +966,11 @@
 							</div>
 							<div class="col-md-12 col-sm-6 col-xs-12 text-left">
 								<img alt src="{% static "assets/vn/images/icon14.png" %}" class="img-responsive" style="display: inline;">
+								{% if LANGUAGE_CODE == 'vi' %}
 								<a href="https://www.facebook.com/elsaspeakvn" target="_blank"><span class="spr-lazy-img"></span><span class="text">elsaspeakvn</span></a>
+								{% else %}
+								<a href="https://www.facebook.com/elsaspeak" target="_blank"><span class="spr-lazy-img"></span><span class="text">Facebook</span></a>
+								{% endif %}
 							</div>
 						</div>
 					</div>
@@ -991,7 +995,11 @@
 						</li>
 						<li>
 							<img alt src="{% static "assets/vn/images/icon14.png" %}" class="img-responsive" style="display: inline;">&nbsp;
+							{% if LANGUAGE_CODE == 'vi' %}
 							<a href="https://www.facebook.com/elsaspeakvn" target="_blank"><span class="spr-lazy-img"></span><span class="text">elsaspeakvn</span></a>
+							{% else %}
+							<a href="https://www.facebook.com/elsaspeak" target="_blank"><span class="spr-lazy-img"></span><span class="text">Facebook</span></a>
+							{% endif %}
 						</li>
 					</ul>
 				</div>

@@ -30,6 +30,7 @@ urlpatterns = [
 	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
 	url(r"^check-paypal$", login_required(views.CheckPaypal.as_view()), name="check-paypal"),
 	# url(r"^check-momo$", login_required(views.CheckMomo.as_view()), name="check-momo"),
+	url(r"^rerun/affiliate_tracking$", cron_views.AffiliateRerunFailCase.as_view(), name="affiliate-tracking$"),
 	url(r"^cron/cron-gsheet$", cron_views.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron/clean$", cron_views.CleanCron.as_view(), name="cron-clear"),
 	url(r"^cron/paypal$", cron_views.PaypalCron.as_view(), name="cron-paypal"),
