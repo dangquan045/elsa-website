@@ -153,6 +153,7 @@ SESSION_COOKIE_SECURE = True
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 CORS_ORIGIN_WHITELIST = [
+    "https://elsanow.io",
     "https://elsaspeak.blog",
     "http://cms-elsa.elsanow.io",
     "https://vn-stag.elsaspeak.com",
