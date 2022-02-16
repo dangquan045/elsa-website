@@ -144,7 +144,8 @@ class Logit(View):
             ],
         }, {
             'color': 'danger',
-            'text': message + '\n @louis (Hung Vu) @Quyen Chu',
+            'text': message + '\n @louis (Hung Vu) @Quyen Chu <@UPNHMH4B0> <@UE6KX0GLW>',
+            'link_names': True,
             'ts': time.time(),
         }]
         data = {
