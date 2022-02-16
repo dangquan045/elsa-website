@@ -1831,7 +1831,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro.html:232
 #: templates/promo_campaigns/elsa-pro.html:288
 msgid "lessons"
-msgstr ""
+msgstr "लेसन"
 
 #: templates/promo_campaigns/elsa-pro-kr-new.html:277
 #: templates/promo_campaigns/elsa-pro-kr.html:286
@@ -2014,7 +2014,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:314
 #: templates/promo_campaigns/welcome_email_lp.html:420
 msgid "Lessons"
-msgstr ""
+msgstr "लेसन"
 
 #: templates/promo_campaigns/elsa-pro-kr-new.html:398
 #: templates/promo_campaigns/elsa-pro-kr.html:418
@@ -2596,13 +2596,13 @@ msgstr ""
 #: templates/promo_campaigns/growth/welcome_base.html:148
 #: templates/promo_campaigns/welcome_email_lp.html:266
 msgid "Why ELSA Pro?"
-msgstr ""
+msgstr "ELSA PRO क्यों?"
 
 #: templates/promo_campaigns/growth/base.html:154
 #: templates/promo_campaigns/growth/welcome_base.html:152
 #: templates/promo_campaigns/welcome_email_lp.html:270
 msgid "Features"
-msgstr ""
+msgstr "फ़ीचर"
 
 #: templates/promo_campaigns/growth/base.html:155
 #: templates/promo_campaigns/growth/welcome_base.html:153
@@ -2620,13 +2620,13 @@ msgstr ""
 #: templates/promo_campaigns/growth/welcome_base.html:157
 #: templates/promo_campaigns/welcome_email_lp.html:275
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
-msgstr ""
+msgstr "लेसन में 44 अंग्रेज़ी भाषा के साउंड और विभिन्न विषय शामिल हैं"
 
 #: templates/promo_campaigns/growth/base.html:164
 #: templates/promo_campaigns/growth/welcome_base.html:162
 #: templates/promo_campaigns/welcome_email_lp.html:280
 msgid "Ad-Free to Stay Focuses on Your Learning"
-msgstr ""
+msgstr "आपके सीखने पर ध्यान केंद्रित करने के लिए विज्ञापन-मुक्त"
 
 #: templates/promo_campaigns/growth/base.html:169
 #: templates/promo_campaigns/growth/base.html:218
@@ -2638,31 +2638,31 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:334
 #: templates/promo_campaigns/welcome_email_lp.html:454
 msgid "Detailed Analysis of Your Speaking Score"
-msgstr ""
+msgstr "आपके स्पीकिंग स्कोर का विस्तृत विश्लेषण"
 
 #: templates/promo_campaigns/growth/base.html:174
 #: templates/promo_campaigns/growth/welcome_base.html:172
 #: templates/promo_campaigns/welcome_email_lp.html:290
 msgid "Daily Customized Coaching Program"
-msgstr ""
+msgstr "रोज़ाना अनुकूलित कोचिंग प्रोग्राम"
 
 #: templates/promo_campaigns/growth/base.html:179
 #: templates/promo_campaigns/growth/welcome_base.html:177
 #: templates/promo_campaigns/welcome_email_lp.html:295
 msgid "Track Your Progress and Achievements"
-msgstr ""
+msgstr "अपनी प्रगति और उपलब्धियों को ट्रैक करें"
 
 #: templates/promo_campaigns/growth/base.html:187
 #: templates/promo_campaigns/growth/welcome_base.html:185
 #: templates/promo_campaigns/welcome_email_lp.html:303
 msgid "ELSA Pro Benefits"
-msgstr ""
+msgstr "ELSA Pro के फ़ायदे"
 
 #: templates/promo_campaigns/growth/base.html:188
 #: templates/promo_campaigns/growth/welcome_base.html:186
 #: templates/promo_campaigns/welcome_email_lp.html:304
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
-msgstr ""
+msgstr "ELSA से लेटेस्ट और बेहतर के पूरे एक्सेस के साथ तेज़ी से प्रगति करें"
 
 #: templates/promo_campaigns/growth/base.html:199
 #: templates/promo_campaigns/growth/base.html:308
@@ -2671,7 +2671,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:315
 #: templates/promo_campaigns/welcome_email_lp.html:421
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr ""
+msgstr "हमने 3,000 से ज़्यादा लेसन बनाए हैं जो अंग्रेज़ी उच्चारण में महारत हासिल करने के लिए आवश्यक 22 मुख्य हुनर में व्यवस्थित हैं"
 
 #: templates/promo_campaigns/growth/base.html:208
 #: templates/promo_campaigns/growth/base.html:322
@@ -2680,7 +2680,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:324
 #: templates/promo_campaigns/welcome_email_lp.html:437
 msgid "Ad-Free"
-msgstr ""
+msgstr "विज्ञापन-मुक्त"
 
 #: templates/promo_campaigns/growth/base.html:209
 #: templates/promo_campaigns/growth/base.html:323
@@ -2689,7 +2689,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:325
 #: templates/promo_campaigns/welcome_email_lp.html:438
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
-msgstr ""
+msgstr "आपका समय कीमती है. ELSA Pro का विज्ञापन-मुक्त अनुभव आपको केंद्रित रहने और लेसन को तेज़ी से पूरा करने में मदद करेगा."
 
 #: templates/promo_campaigns/growth/base.html:219
 #: templates/promo_campaigns/growth/base.html:338
@@ -2698,7 +2698,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:335
 #: templates/promo_campaigns/welcome_email_lp.html:455
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
-msgstr ""
+msgstr "हमारी AI तकनीक का फ़ायदा उठाकर, आप सुधार के लिए अपने ज़रूरी जगहों की शीघ्रता से पहचान कर सकेंगे."
 
 #: templates/promo_campaigns/growth/base.html:228
 #: templates/promo_campaigns/growth/base.html:352
@@ -2707,7 +2707,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:344
 #: templates/promo_campaigns/welcome_email_lp.html:471
 msgid "Daily Customized Learning Plans"
-msgstr ""
+msgstr "रोज़ाना अनुकूलित सीखने के प्लैन"
 
 #: templates/promo_campaigns/growth/base.html:229
 #: templates/promo_campaigns/growth/base.html:353
@@ -2716,7 +2716,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:345
 #: templates/promo_campaigns/welcome_email_lp.html:472
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
-msgstr ""
+msgstr "ELSA आपके लिए ख़ास रूप से बनाया एक अनुकूलित सीखने का प्लैन देता है जिससे आपको तेज़ी से प्रगति करने में मदद मिलती है."
 
 #: templates/promo_campaigns/growth/base.html:238
 #: templates/promo_campaigns/growth/base.html:366
@@ -2725,7 +2725,7 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:354
 #: templates/promo_campaigns/welcome_email_lp.html:488
 msgid "Track Your Progress"
-msgstr ""
+msgstr "अपनी प्रगति को ट्रैक करें"
 
 #: templates/promo_campaigns/growth/base.html:239
 #: templates/promo_campaigns/growth/base.html:367
@@ -2734,60 +2734,60 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:355
 #: templates/promo_campaigns/welcome_email_lp.html:489
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
-msgstr ""
+msgstr "ELSA आपकी प्रगति को ट्रैक करता है ताकि आप देख सकें कि आप कितने आगे आ गए हैं. आप ख़ुद को चौंका सकते हैं कि आप कितनी तेज़ी से बेहतर होंगे."
 
 #: templates/promo_campaigns/growth/base.html:376
 #: templates/promo_campaigns/growth/welcome_base.html:374
 #: templates/promo_campaigns/welcome_email_lp.html:504
 msgid "Anybody can speak English confidently"
-msgstr ""
+msgstr "कोई भी आत्मविश्वास से अंग्रेज़ी बोल सकता है"
 
 #: templates/promo_campaigns/growth/base.html:386
 #: templates/promo_campaigns/growth/welcome_base.html:384
 #: templates/promo_campaigns/welcome_email_lp.html:514
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
-msgstr ""
+msgstr "मैंने कभी नहीं सोचा था कि मैं अपने मज़बूत चीनी लहजे से छुटकारा पा लूंगा ... तब मैंने इस ऐप को पाया. इससे मुझे अपने उच्चारण के साथ उन मसलों की पहचान करने में मदद मिली जिनके बारे में मुझे जानकारी नहीं थी... मेरे बोलने में पहले से ही बहुत सुधार हुआ है."
 
 #: templates/promo_campaigns/growth/base.html:395
 #: templates/promo_campaigns/growth/welcome_base.html:393
 #: templates/promo_campaigns/welcome_email_lp.html:523
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
-msgstr ""
+msgstr "मुझे यह ऐप पसंद है!! यह मुझे बेधड़क अंग्रेज़ी बोलने और मेरे मज़बूत लहजे को ठीक करने में मदद करता है. मैं 3 महीने के इस्तेमाल के बाद अपना सुधार स्पष्ट रूप से देख सकता हूं... जब मैं Google Translate में बोलने की कोशिश करता हूं, तो यह लगभग 85% सही होता है, जो कि पहले की तुलना में बहुत ज़्यादा है."
 
 #: templates/promo_campaigns/growth/base.html:404
 #: templates/promo_campaigns/growth/welcome_base.html:402
 #: templates/promo_campaigns/welcome_email_lp.html:532
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
-msgstr ""
+msgstr "यह ऐप बढ़िया है. मैं वह इंसान हूं जो कभी रिव्यु नहीं लिखता. यह बहुत अच्छा है... रोज़मर्रा के इस्तेमाल के लिए अद्भुत आसान इंटरफ़ेस, और बढ़िया डिस्काउंट; मैंने एक साल के लिए पूरा वर्शन ख़रीदा है. बनानेवालों, भगवान आपका भला करे ❤️"
 
 #: templates/promo_campaigns/growth/base.html:413
 #: templates/promo_campaigns/growth/welcome_base.html:411
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
-msgstr ""
+msgstr "मेरे अंग्रेज़ी शिक्षक ने मुझे इस ऐप का सुझाव दिया. मैंने कोशिश की और यह असल में काम करता है! मेरा उच्चारण बहुत ख़राब था।. ऐप का इस्तेमाल करने के बाद, मैंने पाया कि मेरे बोलने के हुनर में दिन-ब-दिन सुधार होता जा रहा है. शुक्रिया, टीम!"
 
 #: templates/promo_campaigns/growth/base.html:424
 #: templates/promo_campaigns/growth/welcome_base.html:422
 #: templates/promo_campaigns/welcome_email_lp.html:552
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr ""
+msgstr "ELSA के साथ ज़्यादा आत्मविश्वास से अंग्रेज़ी बोलने वाले लाखों लोगों में शामिल हों"
 
 #: templates/promo_campaigns/growth/base.html:428
 #: templates/promo_campaigns/growth/welcome_base.html:426
 #: templates/promo_campaigns/welcome_email_lp.html:556
 msgid "4.6 Stars"
-msgstr ""
+msgstr "4.6 स्टार"
 
 #: templates/promo_campaigns/growth/base.html:429
 #: templates/promo_campaigns/growth/welcome_base.html:427
 #: templates/promo_campaigns/welcome_email_lp.html:557
 msgid "Average rating"
-msgstr ""
+msgstr "औसत रेटिंग"
 
 #: templates/promo_campaigns/growth/base.html:433
 #: templates/promo_campaigns/growth/welcome_base.html:431
 #: templates/promo_campaigns/welcome_email_lp.html:561
 msgid "175K+ Ratings"
-msgstr ""
+msgstr "175 हज़ार+ रेटिंग"
 
 #: templates/promo_campaigns/growth/base.html:434
 #: templates/promo_campaigns/growth/base.html:439
@@ -2796,19 +2796,19 @@ msgstr ""
 #: templates/promo_campaigns/welcome_email_lp.html:562
 #: templates/promo_campaigns/welcome_email_lp.html:567
 msgid "On iOS and Google Play"
-msgstr ""
+msgstr "App Store और Google Play पर"
 
 #: templates/promo_campaigns/growth/base.html:438
 #: templates/promo_campaigns/growth/welcome_base.html:436
 #: templates/promo_campaigns/welcome_email_lp.html:566
 msgid "13M+ Downloads"
-msgstr ""
+msgstr "13 मिलियन+ डाउनलोड"
 
 #: templates/promo_campaigns/growth/base.html:470
 #: templates/promo_campaigns/growth/welcome_base.html:468
 #: templates/promo_campaigns/welcome_email_lp.html:598
 msgid "The best way to improve your English speaking skills"
-msgstr ""
+msgstr "अपने अंग्रेज़ी बोलने के हुनर को बेहतर बनाने का सबसे अच्छा तरीका"
 
 #: templates/promo_campaigns/growth/base.html:473
 #: templates/promo_campaigns/growth/welcome_base.html:471
