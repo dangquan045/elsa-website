@@ -528,7 +528,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
                                               "phone": phone,
                                               "discount_code": discount_code,
                                               "price_reducing_code": price_reducing_code,
-                                              "lead_source": lead_source
+                                              "lead_source": lead_source,
+                                              "amount": amount,
                                           })
     mobile_params = {}
     if method == 'mobile':
