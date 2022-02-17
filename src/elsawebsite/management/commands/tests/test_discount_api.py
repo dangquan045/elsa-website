@@ -2,6 +2,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.conf import settings
 
 from discount.models import UniqueDiscountCode
+from elsawebsite.baseviews import MultiMembership
 from elsawebsite.discount_plan import DiscountSecond
 
 """
@@ -98,6 +99,48 @@ class Command(BaseCommand):
         x = 'BOGO_OXFORD'
         print(DiscountSecond(x).price('TELVI', 'vnd', 'one_year_credit'))
 
+    def test_api_shopee(self, *args, **options):
+        from elsawebsite.lead_views import ShopeeCode
+        data = {
+            'voucher': 'OP30',
+            'discount_code': 'VNAFF',
+            'lead_source': 'LP2',
+            'membership': 'one_year_credit',
+            'price': '805000',
+            'name': 'Hung Vu',
+            'email': 'hung.vu@elsanow.io',
+            'phone': '0814538798',
+            'currency': options.get('currency', 'vnd').lower(),
+            'crm_id': 'fake_test_000000',
+            'type': 'LEAD',
+            'method': 'shopee',
+        }
+        print()
+        x = ShopeeCode().handle(data)
+        self.stdout.write(f"Result {x}", ending='\n')
+    def test_price_gsheet(self):
+        data = {
+            'voucher': 'OP30',
+            'discount_code': 'VNAFF',
+            'lead_source': 'LP2',
+            'membership': 'one_year_credit',
+            'price': '805000',
+            'name': 'Hung Vu',
+            'email': 'hung.vu@elsanow.io',
+            'phone': '0814538798',
+            'currency': 'vnd',
+            'crm_id': 'fake_test_000000',
+            'type': 'LEAD',
+            'method': 'shopee',
+        }
+        multi_membership = MultiMembership()
+        package_dict = multi_membership.get_package_dict(membership=data['membership'],
+                                                         discount_code=data['discount_code'],
+                                                         currency=data['currency'],
+                                                         price_reducing_code=data['voucher'],
+                                                         voucher_dict={data['membership']: ["VNAFFMQ3TAYZRMU4Q (Khóa học nói tiếng Anh ELSA 1 năm)"]})
+        print(package_dict)
+
     def handle(self, *args, **options):
         # self.test_discount_unique()
         # self.test_discount_unique_used()
@@ -106,4 +149,4 @@ class Command(BaseCommand):
         # UniqueDiscountCode.mark_used('8f5418c1')
         # self.test_api_2()
         # self.test_using()
-        self.test_discount()
+        self.test_price_gsheet()
