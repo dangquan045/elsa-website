@@ -153,6 +153,7 @@ SESSION_COOKIE_SECURE = True
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 CORS_ORIGIN_WHITELIST = [
+    "https://elsanow.io",
     "https://elsaspeak.blog",
     "http://cms-elsa.elsanow.io",
     "https://vn-stag.elsaspeak.com",
@@ -164,6 +165,7 @@ CORS_ORIGIN_WHITELIST = [
 
 CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://\w+\.elsaspeak\.com$",
+    r"^https://\w+\.elsanow\.io$",
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"

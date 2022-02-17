@@ -2,12 +2,13 @@ import datetime
 import json
 import logging
 import csv
+import time
 
 import boto3
 import pytz
 from django.template import Template, RequestContext
 from django.template.response import TemplateResponse
-
+import requests
 from dhl import utils as dhl
 from .utils import fpt, giaohang, zoho, email
 from django.views import View
@@ -124,21 +125,56 @@ class GoogleVerify(View):
 
 
 class Logit(View):
+    @staticmethod
+    def slack_log(service, message, detail):
+        attachments = [{
+            'title': 'Website client log',
+            'color': 'danger',
+            'fields': [
+                {
+                    "title": "Services",
+                    "value": service,
+                    "short": True,
+                },
+                {
+                    "title": "Detail",
+                    "value": detail,
+                    "short": True,
+                }
+            ],
+        }, {
+            'color': 'danger',
+            'text': message + '\n @louis (Hung Vu) @Quyen Chu <@UPNHMH4B0> <@UE6KX0GLW>',
+            'link_names': True,
+            'ts': time.time(),
+        }]
+        data = {
+            'payload': json.dumps({'main_text': message, 'attachments': attachments}),
+        }
+
+        webhook_url = settings.LOG_SLACK_WEBHOOK_URL
+        if webhook_url:
+            r = requests.post(webhook_url, data=data)
+
     def post(self, request):
         message = request.POST.get('message', '')
+        detail = request.POST.get('detail', '')
+        service = request.META.get('HTTP_REFERER', '')
         level = request.POST.get('level', 'info')
         if level == "critical":
-            logger.critical(f'Client Log [{level}]: {message}')
-            email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message}')
+            logger.critical(f'Client Log [{level}]: {message} {detail} {service}')
+            self.slack_log(service, message, detail)
+            email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message} {service}')
         elif level == "error":
-            logger.error(f'Client Log [{level}]: {message}')
-            email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message}')
+            logger.error(f'Client Log [{level}]: {message} {detail} {service}')
+            self.slack_log(service, message, detail)
+            email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message} {service}')
         elif level == "warn":
-            logger.warn(f'Client Log [{level}]: {message}')
+            logger.warn(f'Client Log [{level}]: {message} {detail} {service}')
         elif level == "info":
-            logger.info(f'Client Log [{level}]: {message}')
+            logger.info(f'Client Log [{level}]: {message} {detail} {service}')
         elif level == "debug":
-            logger.debug(f'Client Log [{level}]: {message}')
+            logger.debug(f'Client Log [{level}]: {message} {detail} {service}')
         else:
             logger.debug("No valid combination passed in")
         return HttpResponse(json.dumps({'message': message}), content_type='application/json')
