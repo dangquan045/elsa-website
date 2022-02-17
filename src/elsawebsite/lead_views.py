@@ -560,6 +560,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
                   'membership', 'discount_code', 'price', 'lead_source']
         obj = {key: data.get(key, ' ') for key in fields}
         obj['second_discount_code'] = data.get('voucher', '')
+        obj['price'] = amt
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
         return {
             'fundiin_success': is_success,
