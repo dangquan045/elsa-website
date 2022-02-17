@@ -263,8 +263,7 @@ class LoginView(View):
             return self.error_case(request, error)
 
 
-class RedeemVoucherView(LoginView):
-       
+class RedeemVoucherView(LoginView): 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         self.captcha_context.update(s3.IS_CAPTCHA)
