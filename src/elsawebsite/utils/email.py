@@ -132,7 +132,7 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
             "to": to,
             "cc": [
                 {
-                    "email": 'samah@elsanow.io',
+                    "email": 'b2bsupport@elsanow.io',
                     "name": 'B2B SUPPORT'
                 } 
             ],
