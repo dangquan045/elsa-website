@@ -54,7 +54,7 @@ class LoginView(View):
             return result
         return True
 
-    # @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
         try:
             data = json.loads(request.body.decode('utf-8'))

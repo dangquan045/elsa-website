@@ -1,5 +1,6 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
+from ratelimit.decorators import ratelimit
 
 from api import views, assessment_test, fundiin, cron_views, campaign_views, report_views, b2b_payment, account, \
 	proxy_views
@@ -21,7 +22,7 @@ urlpatterns = [
 	url(r"^webhook-zoho", views.WebhookZoho.as_view(), name="webhook-zoho"),
 	# url(r"^lead-to-deal", views.LeadToDealView.as_view(), name="lead-to-deal"),
 	url(r"^cod_stage_change_event", views.ZohoCODStageChange.as_view(), name="cod_stage_change_event"),
-	url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
+	url(r"^elsab2bsolution$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views.LandingPageB2BView.as_view()), name="elsab2bsolution"),
 	url(r"^b2b/paypal$", b2b_payment.CheckPaypal.as_view(), name="elsa-b2b-paypal"),
 	url(r"^b2b/checkout$", b2b_payment.Paypal.as_view(), name="elsa-b2b-checkout"),
 	# url(r"^integration-chatbot", views.IntegrationChatBotView.as_view(), name="integration-chatbot"),
