@@ -113,14 +113,14 @@ class ProcessView(BaseLandingView):
         template_login, _ = self.get_template()
         return render(request, template_login, {'error': message, **self.captcha_context})
 
-    @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    # @method_decorator(ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def get(self, request):
         set_lang(request, self.lang)
         self.country = get_ip(request)
         template_login, _ = self.get_template()
         return render(request, template_login, {**self.captcha_context})
 
-    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
         set_lang(request, self.lang)
         self.country = get_ip(request)
