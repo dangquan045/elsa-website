@@ -15,6 +15,7 @@ from django.shortcuts import render, redirect
 from django.template import Template, RequestContext
 from django.template.loader import get_template
 from django.views import View
+from ratelimit.decorators import ratelimit
 
 from api.cache_model import HtmlCacheKeys
 from api.config import prices
@@ -630,6 +631,7 @@ class LandingPageB2BView(View):
         except:
             return {}
 
+    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         request_data = request.body
         json_data = None

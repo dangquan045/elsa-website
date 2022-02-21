@@ -159,7 +159,7 @@ class LoginView(View):
             return result
         return True
 
-    @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    # @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
         self.captcha_context.update(s3.IS_CAPTCHA)
         self.captcha = self.captcha_context['captcha']
@@ -181,7 +181,7 @@ class LoginView(View):
         return render(request, template_login, {'error': message, **self.captcha_context,
                                                 'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
-    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    # @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         self.captcha_context.update(s3.IS_CAPTCHA)
         self.captcha = self.captcha_context['captcha']
@@ -265,7 +265,7 @@ class LoginView(View):
 
 class RedeemVoucherView(LoginView):
 
-    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    # @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         self.captcha_context.update(s3.IS_CAPTCHA)
         self.captcha = self.captcha_context['captcha']
