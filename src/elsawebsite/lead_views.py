@@ -548,7 +548,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
         else:
             amt = data['price']
 
-        amt = two_decimal_number(amt)
+        # amt = two_decimal_number(amt)
         crm_id = data["crm_id"]
         if not crm_id:
             logger.warning(f"crm_id empty: {data}")
