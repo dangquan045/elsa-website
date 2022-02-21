@@ -116,7 +116,7 @@ def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), 
                       html=html_body)
 
 
-def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=True, from_addr="support@elsaspeak.io"):
+def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=True, cc_to_b2bsupport=True, from_addr="support@elsaspeak.io"):
     logger.info(f'send email to {to_addrs} {subject} {text_body}')
     data = dict()
     if type(to_addrs) in (list, tuple):
@@ -125,15 +125,43 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
         to = [{"email": to_addrs}]
 
     if not bcc_to_admins:
-        data['personalizations'] = [{"to": to}]
+        if not cc_to_b2bsupport:
+            data['personalizations'] = [{"to": to}]
+        else:
+            data['personalizations'] = [{
+            "to": to,
+            "cc": [
+                {
+                    "email": 'samah@elsanow.io',
+                    "name": 'B2B SUPPORT'
+                } 
+            ],
+        }]
     else:
-        data['personalizations'] = [{
+        if not cc_to_b2bsupport:
+            data['personalizations'] = [{
+                "to": to,
+                "bcc": [
+                    {
+                        "email": email[1],
+                        "name": email[0]
+                    } for email in settings.ADMINS
+                ],
+            }]
+        else:
+            data['personalizations'] = [{
             "to": to,
             "bcc": [
+                    {
+                        "email": email[1],
+                        "name": email[0]
+                    } for email in settings.ADMINS
+                ],
+            "cc": [
                 {
-                    "email": email[1],
-                    "name": email[0]
-                } for email in settings.ADMINS
+                    "email": 'b2bsupport@elsanow.io',
+                    "name": 'B2B SUPPORT'
+                } 
             ],
         }]
     ELSA_EMAIL = from_addr
