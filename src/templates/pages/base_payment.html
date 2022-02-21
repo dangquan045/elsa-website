@@ -1,6 +1,6 @@
-{% load static %} 
+{% load static %}
 {% load i18n %}
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -69,8 +69,7 @@
         {% endif %}
     {% endif %}
     </script>
-    <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
-         &noscript=1"/></noscript>
+    <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView&noscript=1"/></noscript>
     {% block scriptFB %}
     {% endblock %}
     {% block scriptGTM %}
@@ -88,6 +87,9 @@
     }
     gtag('js', new Date());
     gtag('config', 'UA-123524315-1');
+    {% if method and method == 'shopee' %}
+        gtag('config', 'UA-123524315-15');
+    {% endif %}
     </script>
     <!-- add tag remaketing 26/9/2019-->
     <!-- Google Tag Manager -->
@@ -113,7 +115,7 @@
             f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-WQNZLV3');
     </script>
-    
+
     <script>
         dataLayer.push({ecommerce: null});
         dataLayer.push({
@@ -169,8 +171,30 @@
             gtagEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}", {{is_global|yesno:"true,false" }})
         {% endif %}
     {% endif %}
+    function injectScript(src) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.addEventListener('load', resolve);
+            script.addEventListener('error', e => reject(e.error));
+            document.body.appendChild(script);
+        });
+    }
+
+    function shareASaleEvent(transaction_id, amount) {
+        injectScript('https://www.dwin1.com/19038.js')
+            .then(() => {
+                const img = document.createElement('img');
+                img.src = "https://www.shareasale.com/sale.cfm?tracking=" + transaction_id + "&amount=" + amount + "&merchantID=96569&transtype=sale";
+                img.width = 1
+                img.height = 1
+                document.body.appendChild(img);
+            }).catch(error => {
+                console.error(error);
+            });
+    }
     </script>
-    
+
     <!--end-->
     {% if method and method == 'paypal' and discount_code and discount_code == 'BDSEACTH' %}
         <!-- https://elsacorp.atlassian.net/browse/WEB-232 -->
@@ -209,9 +233,14 @@
     {% endif %}
 {% endif %}
 
+{% if lead_source and lead_source == 'AFFSHAREASALE' and transaction_id and amt %}
+    <img src="https://www.shareasale.com/sale.cfm?tracking={{ transaction_id }}&amount={{ amt }}&merchantID=96569&transtype=sale" width="1" height="1">
+    <script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
+{% endif %}
+
 {% block content %}
 {% endblock %}
 </body>
-    
-   
+
+
 </html>

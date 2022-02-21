@@ -56,6 +56,7 @@ urlpatterns = [
     url(r"^student", landing_views.LandingPageStudent.as_view(), name="student"),
     url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+    url(r"^shareasale", landing_views.LandingPageShareASale.as_view(), name="shareasale"),
 
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),

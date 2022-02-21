@@ -5,7 +5,15 @@
 {% block scriptFB %}
     <script>
         fbq('init', '325175681738700');
-        fbq('track', 'CompleteOnlinePayment')
+        fbq('track', 'CompleteOnlinePayment'
+            {% if method and currency %}
+                ,
+                {
+                    content_name: '{{ method }}',
+                    currency: '{{ currency|upper }}',
+                }
+            {% endif %}
+        )
     </script>
 {% endblock %}
 {% block style %}

@@ -8,17 +8,17 @@
 {%block content%}
 <head>
     <!-- Google Tag Manager -->
-   <!-- Global site tag (gtag.js) - Google Analytics --> 
-   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script> 
+   <!-- Global site tag (gtag.js) - Google Analytics -->
+   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
    <script>
       window.dataLayer=window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      
+
       gtag('js', new Date());
       gtag('config', 'UA-123524315-1');
-   </script> 
+   </script>
 
    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -49,13 +49,21 @@
          s=b.getElementsByTagName(e)[0];
          s.parentNode.insertBefore(t, s)
          }
-         
+
          (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-         fbq('init', '1932551870109661');
-         fbq('track', 'PageView');
-         fbq('track', 'CompletePayment')
-         fbq('init', '325175681738700');
-         fbq('track', 'CompleteOnlinePayment')
+          // fbq('init', '1932551870109661');
+          fbq('track', 'PageView');
+          fbq('track', 'CompletePayment')
+          fbq('init', '325175681738700');
+          fbq('track', 'CompleteOnlinePayment'
+              {% if method and currency %}
+                  ,
+                  {
+                      content_name: '{{ method }}',
+                      currency: '{{ currency|upper }}',
+                  }
+              {% endif %}
+          )
       </script>
       <!-- growth tracking -->
       <script async defer>
@@ -72,7 +80,7 @@
             fbq('init', '615578832780710');  // growth team pixel
                facebookEvent({{amt}}, "{{currency}}", false, "{{method}}", false)
            {% endif %}
-   
+
            </script>
       <script>
          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -80,7 +88,7 @@
          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
          })(window,document,'script','dataLayer','GTM-PV9MWL5');
-      
+
          window.dataLayer = window.dataLayer || [];
          function gtagEvent(amt, currency, is_trial, method, is_global=false) {
             var payment_type = 'vnlocal';

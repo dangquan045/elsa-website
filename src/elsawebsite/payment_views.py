@@ -23,7 +23,7 @@ from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
     generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
-from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
+from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP, MultiMembership
 from .landing_views import BaseLandingView
 from .exception import UnimplementedPrice
 from .utils import fpt
@@ -332,7 +332,7 @@ class NewPayPal(BasePaymentViewPP):
         # TODO: get utm_medium from LeadsGlobal
         data_lead_global = {}
         query_dict = {}
-        if lead_source == 'AFF':
+        if lead_source == 'AFF' or lead_source == 'AFFSHAREASALE':
             try:
                 discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
             except:
@@ -829,7 +829,8 @@ class PayooNotify(BasePaymentViewVN):
                                   {
                                       "amt": total_amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": total_amount
+                                      "data_layer_id": crm_id, "data_layer_amount": total_amount,
+                                      "method": "payoo"
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on payoo thankyou api')
@@ -1530,7 +1531,8 @@ class MomoReturn(BasePaymentViewVN):
                                   {
                                       "amt": amount, "currency": "VND",
                                       "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": amount
+                                      "data_layer_id": crm_id, "data_layer_amount": amount,
+                                      "method": "momo"
                                   })
                 except:
                     logger.exception('wait_for_auto_redeem on momo thankyou api')
@@ -1787,7 +1789,8 @@ class ShopeeNotify(BasePaymentViewVN):
                               {
                                   "amt": amount, "currency": "VND",
                                   "facebook_pixel": ["325175681738700"],
-                                  "data_layer_id": crm_id, "data_layer_amount": amount
+                                  "data_layer_id": crm_id, "data_layer_amount": amount,
+                                  "method": self._method
                               })
             except:
                 logger.exception('wait_for_auto_redeem on momo thankyou api')
@@ -2169,18 +2172,21 @@ class StripeNotify(BasePaymentView):
         auto_redeem_failed = False
         crm_id = order_no.replace(self._method, '')
         discount_info = {}
+        lead_source = ''
         try:
-            data = SuccessPayment.get(crm_id=crm_id)
-            if data is not None:
-                is_redeemed = True
-                voucher_created = True
-                discount_info = data.discount_info
-                voucher_list = discount_info.get('voucher')
+            if crm_id != '':
+                data = SuccessPayment.get(crm_id=crm_id)
+                if data is not None:
+                    is_redeemed = True
+                    voucher_created = True
+                    discount_info = data.discount_info
+                    voucher_list = discount_info.get('voucher')
+                    lead_source = data.lead_source
         except Exception as e:
-            logger.exception(f'Get StripeNotify {str(e)}')
+            logger.exception(f'StripeNotify check_vouchers {str(e)}')
             pass
 
-        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info
+        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source
 
     def get(self, request):
         page_template = 'pages/payment/thank-you-stripe.html'
@@ -2193,7 +2199,7 @@ class StripeNotify(BasePaymentView):
         voucher_created = False
         auto_redeem_failed = False
 
-        voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info = self.check_vouchers(order_no)
+        voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source = self.check_vouchers(order_no)
 
         # ajax call
         if is_check_voucher == '1':
@@ -2201,7 +2207,9 @@ class StripeNotify(BasePaymentView):
                 "voucher_created": voucher_created,
                 "voucher_list": voucher_list,
                 "auto_redeem_failed": auto_redeem_failed,
-                "is_redeemed": is_redeemed
+                "is_redeemed": is_redeemed,
+                "lead_source": lead_source,
+                "order_id": order_no,
             }), content_type='application/json')
 
         return render(request, page_template, {
@@ -2216,6 +2224,8 @@ class StripeNotify(BasePaymentView):
             "amt": request.GET.get('amount', 0),
             "currency": request.GET.get('currency', '').upper(),
             "discount_info": discount_info,
+            "lead_source": lead_source,
+            "order_id": order_no,
         })
 
     def post(self, request):
@@ -2243,12 +2253,20 @@ class StripeNotify(BasePaymentView):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
 
+                    multi_membership = MultiMembership()
+                    package_dict = multi_membership.get_package_dict(membership=membership,
+                                                                     discount_code=discount_code,
+                                                                     currency=currency,
+                                                                     price_reducing_code=price_reducing_code,
+                                                                     voucher_dict={
+                                                                         membership: voucher_list
+                                                                     })
                     self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device,
-                                              method=self._method, lead_source=lead_source)
+                                              method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                         membership, usd_amount, formatted_date=formatted_date, device=device,
-                                        method=self._method, lead_source=lead_source)
+                                        method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
@@ -2281,6 +2299,19 @@ class StripeCheckout(BaseLandingView):
                 'prices': self.get_prices(request),  # base on self.prefix
             })
 
+
+class AjaxCheckLeadByOrder(BasePaymentView):
+    def get(self, request):
+        order_id = request.GET.get('order_id', '')
+        lead_source = ''
+        try:
+            data = SuccessPayment.get(crm_id=order_id)
+            if data is not None:
+                lead_source = data.lead_source
+        except Exception as e:
+            logger.exception(f'Get StripeNotify {str(e)}')
+            pass
+        return HttpResponse(json.dumps({'lead_source': lead_source}), content_type='application/json')
 
 # /new-payment/thank-you/momo?
 # partnerCode=MOMOHTVH20190312&

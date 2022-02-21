@@ -130,7 +130,7 @@ class CreateOrder():
                 return True, order_id
             else:
                 error = res.text
-                logger.warning(f'Fundiin booking api, {error}')
+                logger.exception(f'Fundiin booking api {body} {error}')
         except Exception as e:
             logger.exception(f'Fundiin booking api {body}')
             error = str(e)

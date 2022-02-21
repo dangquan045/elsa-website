@@ -294,6 +294,7 @@ class DiscountAPI(BaseLeadView):
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
             if not discount_second.code:
+                data['voucher'] = ''  # avoid passing invalid data to post-payment process
                 if data['crm_id']:
                     data['new_price'] = data['price']
                     self.update_crm(data)
@@ -312,12 +313,14 @@ class DiscountAPI(BaseLeadView):
         try:
             can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
             if discount_second:
-                can_apply = discount_second.code.can_apply(data['method'])
+                can_apply = discount_second.code.can_apply(data['method'])  # if not -> go to exception
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 new_price = self.get_new_price(discount_second, data)
                 if is_valid and data['crm_id']:
                     data['new_price'] = new_price
                     self.update_crm(data)
+                if not (can_apply and is_valid):  # this code will not run (go to exception instead)
+                    data['voucher'] = ''  # avoid passing invalid data to post-payment process
             if new_price == 0:
                 # send sms data['phone']
                 signature = PhoneVerification.send_code(data['phone'], data['voucher'], data['membership'])
@@ -344,6 +347,7 @@ class DiscountAPI(BaseLeadView):
                     **self.generate_payment_params(is_valid, new_price, order_description, data)
                 }
         except ValueError as e:
+            data['voucher'] = ''  # avoid passing invalid data to post-payment process
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
             if data['crm_id']:
                 data['new_price'] = data['price']
@@ -544,7 +548,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
         else:
             amt = data['price']
 
-        amt = two_decimal_number(amt)
+        # amt = two_decimal_number(amt)
         crm_id = data["crm_id"]
         if not crm_id:
             logger.warning(f"crm_id empty: {data}")
@@ -560,6 +564,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
                   'membership', 'discount_code', 'price', 'lead_source']
         obj = {key: data.get(key, ' ') for key in fields}
         obj['second_discount_code'] = data.get('voucher', '')
+        obj['price'] = amt
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
         return {
             'fundiin_success': is_success,

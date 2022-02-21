@@ -1,16 +1,56 @@
-{% extends "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
-{% block fp_extra_tracking %}
-    {% if payment_method == 'CODPayment' %}
-        <script  defer>fbq('trackCustom', 'CODPayment')</script>
-    {% elif payment_method == 'COD' %}
-        <script  defer>fbq('trackCustom', 'CODPayment')</script>
-    {% elif payment_method == 'LaterPayment' %}
-        <script  defer>fbq('trackCustom', 'LaterPayment')</script>
-    {% else %}
-        <script  defer>
-                fbq('track', 'CompleteRegistration');
-                 $(document).ready(function () {
-                });
-        </script>
-    {% endif %}
-{% endblock %}
+<script defer>
+    !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+            n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = '2.0';
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '325175681738700');
+    fbq('track', 'PageView');
+</script>
+{% if payment_method == 'CODPayment' %}
+    <script defer>fbq('trackCustom', 'CODPayment')</script>
+{% elif payment_method == 'COD' %}
+    <script defer>fbq('trackCustom', 'CODPayment')</script>
+{% elif payment_method == 'LaterPayment' %}
+    <script defer>fbq('trackCustom', 'LaterPayment')</script>
+{% else %}
+    <script defer>
+        fbq('track', 'CompleteRegistration'
+            {% if price and currency %}
+                ,
+                {
+                    value: {{ price }},
+                    currency: '{{ currency|upper }}',
+                }
+            {% endif %}
+        );
+        fbq('track', 'InitiateCheckout'
+            {% if membership and currency %}
+                ,
+                {
+                    value: {{ price }},
+                    currency: '{{ currency|upper }}',
+                    contents: [{
+                        id: '{{ membership }}',
+                        quantity: 1
+                    }],
+                    content_type: 'product'
+                }
+            {% endif %}
+        );
+
+    </script>
+{% endif %}
