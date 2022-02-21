@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-02-14 08:16+0000\n"
+"POT-Creation-Date: 2022-02-21 05:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2211,7 +2211,6 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas.html:437
 #: templates/promo_campaigns/elsa-pro.html:204
 #: templates/promo_campaigns/elsa-pro.html:542
-#: templates/vn/payment/section/upgrade_payment_form.html:234
 msgid "ELSA PRO pack for lifetime"
 msgstr ""
 
@@ -2590,7 +2589,7 @@ msgstr "दिन"
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:48
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:51
 msgid "Mins"
-msgstr ""
+msgstr "मिनट"
 
 #: templates/promo_campaigns/growth/base.html:150
 #: templates/promo_campaigns/growth/welcome_base.html:148
@@ -2828,7 +2827,9 @@ msgstr "अपने उपहार का दावा करें और त
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:39
 #: templates/promo_campaigns/growth/welcome_pricing_boxes_vn.html:42
 #, python-format
-msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgid ""
+"Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
+"Redeem it before it expires in ..."
 msgstr "आपका <b>%(coupon_price)s कूपन</b> आपके अकाउन्ट पर लागू कर दिया गया है.</br>इसकी समय सीमा समाप्त होने से पहले इसे रिडीम करें..."
 
 #: templates/promo_campaigns/main/pro_stripe_checkout.html:13
