@@ -1054,7 +1054,7 @@ class PartnerRegistry(View):
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject
         email.send_mail_v3_async(
-            to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
+            to_addrs=[contact_email], subject=subject, text_body=text_content,
             html_body=html_content, from_addr=self.receiver_email
         )
 
