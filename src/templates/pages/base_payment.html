@@ -171,28 +171,6 @@
             gtagEvent({{amt}}, "{{currency}}", {{ is_trial|yesno:"true,false" }}, "{{method}}", {{is_global|yesno:"true,false" }})
         {% endif %}
     {% endif %}
-    function injectScript(src) {
-        return new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = src;
-            script.addEventListener('load', resolve);
-            script.addEventListener('error', e => reject(e.error));
-            document.body.appendChild(script);
-        });
-    }
-
-    function shareASaleEvent(transaction_id, amount) {
-        injectScript('https://www.dwin1.com/19038.js')
-            .then(() => {
-                const img = document.createElement('img');
-                img.src = "https://www.shareasale.com/sale.cfm?tracking=" + transaction_id + "&amount=" + amount + "&merchantID=96569&transtype=sale";
-                img.width = 1
-                img.height = 1
-                document.body.appendChild(img);
-            }).catch(error => {
-                console.error(error);
-            });
-    }
     </script>
 
     <!--end-->
@@ -212,7 +190,6 @@
     {% endif %}
 </head>
 <body>
-
 {% if lead_source and lead_source == 'AFF' and transaction_id and amount %}
     <iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{ transaction_id }}&amount={{ amount }}"
             scrolling="no" frameborder="0" width="1" height="1"></iframe>
@@ -223,24 +200,20 @@
              alt="">
     {% endif %}
     {% if data_lead_global and data_lead_global.utm_medium == 'Shareasale' %}
-        <img src="https://www.shareasale.com/sale.cfm?tracking={{ transaction_id }}&amount={{ amount }}&merchantID=96569&transtype=sale"
-             width="1" height="1">
+        <img src="https://www.shareasale.com/sale.cfm?tracking={{ transaction_id }}&amount={{ amount }}&merchantID=96569&transtype=sale" width="1" height="1">
         <script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
     {% endif %}
     {% if data_lead_global and data_lead_global.utm_source == 'Yeahmobi' %}
-        <img src="http://global.ymtracking.com/conv?transaction_id={{ data_lead_global.Elsa_clickid }}&order_id={{ transaction_id }}&event='purchase'&external_id={{ transaction_id }}&order_amount={{ amount }}&source='Elsacorp'"
-             alt="">
+        <img src="http://global.ymtracking.com/conv?transaction_id={{ data_lead_global.Elsa_clickid }}&order_id={{ transaction_id }}&event='purchase'&external_id={{ transaction_id }}&order_amount={{ amount }}&source='Elsacorp'" alt="">
     {% endif %}
 {% endif %}
 
 {% if lead_source and lead_source == 'AFFSHAREASALE' and transaction_id and amt %}
-    <img src="https://www.shareasale.com/sale.cfm?tracking={{ transaction_id }}&amount={{ amt }}&merchantID=96569&transtype=sale" width="1" height="1">
+    <img id="_SHRSL_img_1" src="https://www.shareasale.com/sale.cfm?tracking={{ transaction_id }}&amount={{ amt }}&merchantID=96569&transtype=sale" width="1" height="1">
     <script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
 {% endif %}
 
 {% block content %}
 {% endblock %}
 </body>
-
-
 </html>

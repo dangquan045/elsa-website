@@ -18,18 +18,18 @@
 	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
 	<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
 	{% if lead_source and lead_source == 'AFF' and transaction_id and amount%}
-	<iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
-	<iframe src="https://www.bla10trk.com/?nid=673&oid=139&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
-	{% if data_lead_global and data_lead_global.soicos_click and data_lead_global.utm_medium == 'Soicos'  %}
-		<img src="https://ad.soicos.com/s2s.php?transaction_id={{data_lead_global.soicos_click}}&trans[orderID]={{transaction_id}}&trans[total]={{amount}}&trans[currency]={{currency}}" alt="">
-	{%endif%}
-	{% if data_lead_global and data_lead_global.utm_medium == 'Shareasale'%}
-		<img src="https://www.shareasale.com/sale.cfm?tracking={{transaction_id}}&amount={{amount}}&merchantID=96569&transtype=sale" width="1" height="1"> 
-		<script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
-	{%endif%}
-	{% if data_lead_global and data_lead_global.utm_source == 'Yeahmobi'  %}
-		<img src="http://global.ymtracking.com/conv?transaction_id={{data_lead_global.Elsa_clickid}}&order_id={{transaction_id}}&event='purchase'&external_id={{transaction_id}}&order_amount={{amount}}&source='Elsacorp'" alt="">
-	{%endif%}
+		<iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
+		<iframe src="https://www.bla10trk.com/?nid=673&oid=139&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
+		{% if data_lead_global and data_lead_global.soicos_click and data_lead_global.utm_medium == 'Soicos'  %}
+			<img src="https://ad.soicos.com/s2s.php?transaction_id={{data_lead_global.soicos_click}}&trans[orderID]={{transaction_id}}&trans[total]={{amount}}&trans[currency]={{currency}}" alt="">
+		{%endif%}
+		{% if data_lead_global and data_lead_global.utm_medium == 'Shareasale'%}
+			<img id="_SHRSL_img_1" src="https://www.shareasale.com/sale.cfm?tracking={{transaction_id}}&amount={{amount}}&merchantID=96569&transtype=sale" width="1" height="1">
+			<script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
+		{%endif%}
+		{% if data_lead_global and data_lead_global.utm_source == 'Yeahmobi'  %}
+			<img src="http://global.ymtracking.com/conv?transaction_id={{data_lead_global.Elsa_clickid}}&order_id={{transaction_id}}&event='purchase'&external_id={{transaction_id}}&order_amount={{amount}}&source='Elsacorp'" alt="">
+		{%endif%}
 	{%endif%}
 	<script>
 	!function(f,b,e,v,n,t,s)
@@ -40,36 +40,36 @@
 	t.src=v;s=b.getElementsByTagName(e)[0];
 	s.parentNode.insertBefore(t,s)}(window,document,'script',
 	'https://connect.facebook.net/en_US/fbevents.js');
-	 fbq('init', '1932551870109661');
-	fbq('track', 'PageView');
+	 	fbq('init', '1932551870109661');
+		fbq('track', 'PageView');
 	</script>
 	<script>
 		{% if not error_message %}
 			fbq('track', 'CompletePayment')
 		{% endif %}
 	</script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
-    <script>
-      	window.dataLayer = window.dataLayer || [];
-      	function gtag(){dataLayer.push(arguments);}
-      	gtag('js', new Date());
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+	<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
 
-      	gtag('config', 'UA-123524315-1');
-	  	(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-		})(window,document,'script','dataLayer','GTM-PV9MWL5');
-    </script>
+			gtag('config', 'UA-123524315-1');
+		(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-PV9MWL5');
+	</script>
 	<script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
 	<script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 	<script>
 		{% if error_message %}
 		function trackingError(error) {
-            if (typeof window.tracking_error === 'function') {
-                window.tracking_error(error)
-            }
-        }
+			if (typeof window.tracking_error === 'function') {
+				window.tracking_error(error)
+			}
+		}
 		trackingError({errorMessage: 'Thankyou: ' + error_message});
 		{% endif %}
 	</script>
