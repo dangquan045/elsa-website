@@ -376,7 +376,7 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
         stopLoadingL();
     } catch (error) {
         console.log(error);
-        trackingError({errorMessage: "Stripe onetime order: " + error.message});
+        // trackingError({errorMessage: "Stripe onetime order: " + error});
     }
 }
 
@@ -389,7 +389,7 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         getProducts(_package);
     } catch (error) {
         console.log(error);
-        trackingError({errorMessage: "stripe subscription order: " + error.message});
+        // trackingError({errorMessage: "stripe subscription order: " + error});
     }
     stopLoadingL();
 }

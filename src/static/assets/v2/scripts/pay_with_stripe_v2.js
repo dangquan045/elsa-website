@@ -252,9 +252,9 @@ function checkStripe() {
         stopLoadingL();
     } else {
         if (_package === 'lifetime_membership') {
-            stripeOnetimeOrder(data).finally(stopLoadingL);
+            stripeOnetimeOrder(data).then(stopLoadingL);
         } else {
-            stripeSubscriptionOrder(data).finally(stopLoadingL);
+            stripeSubscriptionOrder(data).then(stopLoadingL);
         }
     }
 }
@@ -303,7 +303,7 @@ async function stripeOnetimeOrder(data) {
         ONETIME_PAYMENT = order.getPayment();
     } catch (error) {
         console.log(error);
-        trackingError({errorMessage: "Stripe onetime order: " + error.message});
+        // trackingError({errorMessage: "Stripe onetime order: " + error});
     }
 }
 
@@ -316,7 +316,7 @@ async function stripeSubscriptionOrder(data) {
         SUBSCRIPTION_PAYMENT = order.getPayment();
     } catch (error) {
         console.log(error);
-        trackingError({errorMessage: "Stripe subscription order: " + error.message});
+        // trackingError({errorMessage: "Stripe subscription order: " + error});
     }
 }
 
