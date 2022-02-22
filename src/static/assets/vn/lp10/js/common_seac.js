@@ -156,7 +156,7 @@ let spr = {
 		};
 		if (typeof studentSliderInit == "undefined") {
 			studentSliderInit = $(".student-list ul").bxSlider(options);
-		} else {
+		} else if ($(".student-list ul").length !== 0) {
 			studentSliderInit.reloadSlider(options);
 		}
 	},
@@ -176,7 +176,7 @@ let spr = {
 		};
 		if (typeof kolSliderInit == "undefined") {
 			kolSliderInit = $(".kol-list ul").bxSlider(options);
-		} else {
+		} else if ($(".kol-list ul").length !== 0) {
 			kolSliderInit.reloadSlider(options);
 		}
 	},
@@ -220,7 +220,7 @@ let spr = {
 		if ($win.width() < 1023) {
 			if (typeof videoSliderInit == "undefined") {
 				videoSliderInit = $(".video-list ul").bxSlider(options);
-			} else {
+			} else if ($(".video-list ul").length !== 0) {
 				videoSliderInit.reloadSlider(options);
 			}
 		} else {
@@ -245,7 +245,7 @@ let spr = {
 		}
 		if (typeof peopleSliderInit == "undefined") {
 			peopleSliderInit = $(".people-slider ul").bxSlider(options);
-		} else {
+		} else if ($(".people-slider ul").length !== 0) {
 			peopleSliderInit.reloadSlider(options);
 		}
 	},
@@ -265,7 +265,7 @@ let spr = {
 		if ($win.width() < 768) {
 			if (typeof footerLogoSlider == "undefined") {
 				footerLogoSlider = $(".footer-right ul").bxSlider(options);
-			} else {
+			} else if ($(".footer-right ul").length !== 0) {
 				footerLogoSlider.reloadSlider(options);
 			}
 		} else {
