@@ -608,7 +608,7 @@ class LandingPageB2BView(View):
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
 
-    def check_capcha(self, request):
+    def check_captcha(self, request):
         if self.captcha:
             user_ip = real_ip(request)
             CAPTCHA_URL = settings.CAPTCHA_URL
@@ -642,7 +642,7 @@ class LandingPageB2BView(View):
             json_data = request.POST
         if not json_data:
             return HttpResponse(status=400, content='No data!')
-        if not self.check_capcha(request):
+        if not self.check_captcha(request):
             json_resp = {
                 "success": False,
                 "error_code": "INVALID_CAPTCHA",
@@ -692,6 +692,7 @@ class LandingPageB2BView(View):
         website_url = json_data.get("website_url")
         fanpage_url = json_data.get("fanpage_url")
         distributor_experience = json_data.get("distributor_experience")
+        calls_to_action = json_data.get("calls_to_action", "")
 
         if number_of_accounts:
             message = str(number_of_accounts) + ". " + type_account + ". " + note
@@ -723,6 +724,7 @@ class LandingPageB2BView(View):
             "distributor_experience": distributor_experience,
             "need": need,
             "industry": industry,
+            "calls_to_action": calls_to_action,
         }
 
         cross_object = {
