@@ -7,9 +7,7 @@
 
 ログイン後、プロフィールページへアクセスしていただき、現在のELSA Proのステータスを確認してください。[ 残りxx日（1年版の場合）]、又は[ ELSA Proライフタイムメンバー] と表示されていれば問題ないです。
 
-ご注意：アプリ内課金（Google Play/ iTunes）で他の月額プランやELSA Proの無料体験版を購読している場合、それら自動更新を停止するには月額プランをキャンセルする必要があります。
-
-- 購買をキャンセルする方法は、Android版は<a href="https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid" target="_blank">こちら</a>、Apple版は<a target="_blank" href="https://support.apple.com/en-vn/HT202039">こちら</a>をご覧ください。
+ご注意：アプリ内課金（Google Play/ iTunes）で他の月額プランやELSA Proの無料体験版を購読している場合、それら自動更新を停止するには月額プランをキャンセルする必要があります。購買をキャンセルする方法は、Android版は<a href="https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid" target="_blank">こちら</a>、Apple版は<a target="_blank" href="https://support.apple.com/en-vn/HT202039">こちら</a>をご覧ください。
 
 お客様のアカウントがELSA Proに正しくアップグレードされていない場合は、下記入力コードを使って、以下のステップに従い手動で実施をお願いいたします。
 
@@ -31,7 +29,8 @@
 コードを利用するには、
 - https://elsaspeak.com/redeem にアクセス
 - 該当するELSAアカウントでログイン
-- 入力ボックスに上記コードを入力し「交換」をクリック。 - コードが正しく入力されると、確認ページが表示されます。
+- 入力ボックスに上記コードを入力し「交換」をクリック。 
+- コードが正しく入力されると、確認ページが表示されます。
 -お客様のプロフィール内にて該当するステータスが表示されていない場合は、再ログインして購入内容を復元してみてください。
 - 詳細はこちら [https://youtu.be/FKdSGneXikU]
 
