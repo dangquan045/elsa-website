@@ -281,17 +281,11 @@ class BasePaymentView(BaseView, s3.Converter):
         gotit_mark_used_voucher(voucher=voucher, bill_number=bill_number, total_bill=total_bill)
 
     def mark_used_external_voucher(self, external_vouchers, order_no, amount):
-        formatted = {}
         for val in external_vouchers:
             if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
                 for voucher in val['vouchers']:
                     if voucher['valid']:
                         self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'], bill_number=order_no, total_bill=amount)
-                formatted['gotit'] = {
-                    'vouchers': val['vouchers_str'],
-                    'amount': val['total_amount']
-                }
-        return formatted
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
@@ -310,17 +304,28 @@ class BasePaymentView(BaseView, s3.Converter):
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
-            formatted_external_vouchers = None
-            if vnd_amount:
+            external_vouchers = []
+            if currency.lower() == 'vnd' and vnd_amount:
                 external_vouchers = payment_info.get('data_order', {}).get('check_external_vouchers', [])
-                formatted_external_vouchers = self.mark_used_external_voucher(external_vouchers=external_vouchers, order_no=order_no, amount=vnd_amount)
 
-            discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+            if len(external_vouchers) > 0:
+                self.mark_used_external_voucher(external_vouchers=external_vouchers, order_no=order_no, amount=vnd_amount)
+                total_external_amount = sum([val['total_amount'] for val in external_vouchers])
+                # get amount before discount
+                before_external_voucher_vnd_amount = int(vnd_amount) + int(total_external_amount)
+                before_external_voucher_ratio, before_external_voucher_usd_amount = self.ratio_convert_to_usd(before_external_voucher_vnd_amount, currency)
+                before_external_voucher_amount = before_external_voucher_vnd_amount
+            else:
+                before_external_voucher_usd_amount = usd_amount
+                before_external_voucher_vnd_amount = vnd_amount
+                before_external_voucher_amount = amount
+
+            discount_percent = self.get_discount_percent(discount_code, currency, before_external_voucher_amount, membership)
             if not discount_code:
                 discount_code = 'TELVI'
             self.code_applied(price_reducing_code)
             voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                 usd_amount, price_reducing_code=price_reducing_code,
+                                                 before_external_voucher_usd_amount, price_reducing_code=price_reducing_code,
                                                  method=method.lower(), lead_source='')
 
             lang = 'vi' if customer_country == 'VN' else 'en'
@@ -354,7 +359,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                                              currency=currency,
                                                              price_reducing_code=price_reducing_code,
                                                              voucher_dict=voucher_dict,
-                                                             external_vouchers=formatted_external_vouchers,
+                                                             external_vouchers=external_vouchers,
                                                              )
 
             if method in settings.NON_VIETNAMESE_METHODS:
@@ -396,7 +401,7 @@ class BasePaymentView(BaseView, s3.Converter):
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
                 else:
                     # TODO: update vnd_amount to before reduce by external vouchers
-                    zoho.convert_lead_to_deal(crm_id, method, vnd_amount,
+                    zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list)
             return voucher_list
 
@@ -1031,7 +1036,7 @@ class MultiMembership:
 
         return amount_dict
 
-    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True, external_vouchers=None):
+    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True, external_vouchers=[]):
         try:
             # membership: 2 x one_year_credit and 2 x six_months_credit
             memberships = self.break_memberships(membership)
@@ -1066,8 +1071,21 @@ class MultiMembership:
                     packages[name]['usd'] = amount_per_package_usd * quantity
                     packages[name]['usd_ratio'] = ratio
 
-                if currency == 'vnd' and len(memberships) == 1 and external_vouchers is not None:
-                    packages[name]['external_vouchers'] = external_vouchers
+                if currency == 'vnd' and len(memberships) == 1 and len(external_vouchers) > 0:
+                    """
+                    [{
+                        'provider': 'gotit',
+                        'total_amount': 0,
+                        'valid_vouchers_str': 'GOT_IT_VOUCHER1,GOT_IT_VOUCHER2'
+                    }]
+                    """
+                    format_external_vouchers = {}
+                    for val in external_vouchers:
+                        format_external_vouchers[val['provider']] = {
+                            "vouchers": val["valid_vouchers_str"],
+                            "amount": val["total_amount"],
+                        }
+                    packages[name]['external_vouchers'] = format_external_vouchers
 
             if voucher_dict is not None:
                 for name in voucher_dict:

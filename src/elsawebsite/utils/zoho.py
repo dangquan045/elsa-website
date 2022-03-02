@@ -687,7 +687,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 "Deals": {
                     "Payment_method": payment_method,
                     "Deal_Name": deal_name,
-                    # "Amount": int(amount), # remove update amount (reason: on success payment amount reduce by external vouchers)
+                    "Amount": int(amount),
                     "Code": str(code)[:125],
                     "voucher_code": str(code),
                 }

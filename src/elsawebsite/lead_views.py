@@ -269,6 +269,7 @@ class DiscountAPI(BaseLeadView):
                                                                           check_external_vouchers=data['check_external_vouchers'],
                                                                           )
                 }
+            self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
             **payoo_params,
@@ -277,6 +278,13 @@ class DiscountAPI(BaseLeadView):
             **shopee_qr,
             **shopee,
         }
+
+    def mark_using_unique_internal_voucher(self, price_reducing_code):
+        try:
+            if price_reducing_code:
+                DiscountSecond(price_reducing_code).start_using_unique_code()
+        except:
+            logger.exception(f'mark_using_unique_internal_voucher {price_reducing_code}')
 
     @staticmethod
     def check_restriction(restriction, data):
@@ -301,43 +309,50 @@ class DiscountAPI(BaseLeadView):
 
     def check_external_vouchers(self, vouchers):
         """
-        :param vouchers: [{ provider: 'gotit', vouchers: [], total_amount: 0 }]
+        :param vouchers: [{ provider: 'gotit', vouchers: ['voucher1'], total_amount: 0 }]
         :returns: check if voucher is using by an user -> if not, call provider API
         [{
             'provider': 'gotit',
             'vouchers': [
                 {
-                    'voucher': 'GOT_IT_VOUCHER',
+                    'voucher': 'voucher1',
                     'amount': 0,
                     'currency': 'vnd',
                     'valid': True  # not using, not used
                 }
             ],
             'total_amount': 0,
-            'vouchers_str': 'GOT_IT_VOUCHER1,GOT_IT_VOUCHER2'
+            'valid_vouchers_str': 'GOT_IT_VOUCHER1,GOT_IT_VOUCHER2'
         }]
         """
-        for idx, val in enumerate(vouchers):
-            if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
+        output = []
+        for val in vouchers:
+            if val['provider'] == 'gotit':
                 reformat_vouchers = []
                 valid_vouchers = []
+                total_amount = 0
                 for voucher in val['vouchers']:
-                    _voucher = {
-                        'voucher': voucher,
-                        'amount': 0,
-                        'currency': 'vnd',
-                        'valid': False
-                    }
-                    used, using = GotitDiscountCode.is_used(voucher)
-                    if not used and not using:
-                        _voucher = GotItAPI.check_voucher(voucher)
-                    reformat_vouchers.append(_voucher)
-                    if _voucher['valid']:
-                        vouchers[idx]['total_amount'] += _voucher['amount']
-                        valid_vouchers.append(voucher)
-                vouchers[idx]['vouchers'] = reformat_vouchers
-                vouchers[idx]['vouchers_str'] = ",".join(valid_vouchers)
-        return vouchers
+                    if len(voucher) > 0:
+                        _voucher = {
+                            'voucher': voucher,
+                            'amount': 0,
+                            'currency': 'vnd',
+                            'valid': False
+                        }
+                        used, using = GotitDiscountCode.is_used(voucher)
+                        if not used and not using:
+                            _voucher = GotItAPI.check_voucher(voucher)
+                        reformat_vouchers.append(_voucher)
+                        if _voucher['valid']:
+                            total_amount += _voucher['amount']
+                            valid_vouchers.append(voucher)
+                output.append({
+                    "provider": val['provider'],
+                    "vouchers": reformat_vouchers,
+                    "valid_vouchers_str": ",".join(valid_vouchers),
+                    "total_amount": total_amount,
+                })
+        return output
 
     def mark_using_external_vouchers(self, email, external_vouchers):
         # TODO: mark vouchers as using in tables like GotitDiscountCode
@@ -455,14 +470,16 @@ class DiscountAPI(BaseLeadView):
             'cookie': request.COOKIES,
             'user_ip': real_ip(request),
             'device': get_device(request),
-            'external_vouchers': [
-                {
-                    'provider': 'gotit',
-                    'vouchers': data_dict.getlist('gotit_vouchers[]', []),
-                    'total_amount': 0,
-                }
-            ]
+            'external_vouchers': []
         }
+        if data_dict.getlist('gotit_vouchers[]'):
+            gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])
+            if len(gotit_vouchers) > 0 and len(gotit_vouchers[0]) > 0:
+                data['external_vouchers'].append({
+                    'provider': 'gotit',
+                    'vouchers': gotit_vouchers,
+                    'total_amount': 0,
+                })
         return data
 
     def post(self, request):
@@ -531,7 +548,7 @@ class DiscountAPIPaypal(DiscountMultiAPI):
         order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session)
         signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{data["membership"]}_{data["currency"]}')
         discount_code = data['discount_code']
-
+        self.mark_using_unique_internal_voucher(data['voucher'])
         if len(data['session_token']) > 0:
             Subscription.new(crm_id=crm_id,
                              email=data['email'],
@@ -653,6 +670,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
         obj['actual_amount'] = _amount
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
         if is_success:
+            self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
             'fundiin_success': is_success,
@@ -694,6 +712,7 @@ class DiscountAPIMojo(DiscountMultiAPI):
         pay_url = self.generate_url_function(crm_id, membership, amt, order_description,
                                              discount_code, email, phone, name, _type, lead_source=lead_source,
                                              )
+        self.mark_using_unique_internal_voucher(data['voucher'])
         return {self.return_key: pay_url}
 
 
@@ -707,35 +726,6 @@ class DiscountAPIXendit(DiscountAPIMojo):
         return payment_portal.generate_xendit_url(*args, **kwargs)
 
 
-class DiscountPayooQRCode(DiscountMultiAPI):
-    def generate_payment_params(self, is_valid, new_price, order_description, data):
-        if is_valid:
-            amt = new_price
-        else:
-            amt = data['price']
-
-        amt = two_decimal_number(amt)
-        crm_id = data["crm_id"]
-        if not crm_id:
-            logger.warning(f"crm_id empty: {data}")
-            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-            data["crm_id"] = crm_id
-            lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
-                                              data['membership'], extra_crmid='QR')
-        if data['web_tracking_lead_source']:
-            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                               **{key: data[key] for key in data if
-                                                  key not in ['crm_id', 'web_tracking_lead_source']})
-        payoo_qr = payment_portal.generate_payoo_qr(amt,
-                                                    order_description, data["membership"], data['name'], data['phone'],
-                                                    data['email'], crm_id, data['discount_code'], data_type=data['type'],
-                                                    lead_source=data['lead_source'],
-                                                    price_reducing_code=data['voucher'],
-                                                    )
-        return payoo_qr
-
-
-# @log_cookie_all_view_function
 class PaymentCOD(BaseView):
     http_method_names = ['get']
     get_api = 'save_cod_info'
@@ -973,6 +963,10 @@ class PayooQRCode(DiscountMultiAPI):
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
         return JsonResponse(res['payoo_qr'])
+
+
+class DiscountPayooQRCode(PayooQRCode):
+    pass
 
 
 class PaymentDeal(BaseLeadView):
