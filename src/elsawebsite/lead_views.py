@@ -318,7 +318,7 @@ class DiscountAPI(BaseLeadView):
         }]
         """
         for idx, val in enumerate(vouchers):
-            if val['provider'] == 'gotit':
+            if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
                 reformat_vouchers = []
                 valid_vouchers = []
                 for voucher in val['vouchers']:
