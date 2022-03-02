@@ -942,7 +942,6 @@ class ShopeeQRCode(DiscountMultiAPI):
         res = self.handle(data)
         obj = res[self.payment_method]
         if 'actual_amount' in res:
-            print('ShopeeQRCode', obj['amount'], res['actual_amount'])
             obj['amount'] = res['actual_amount']
         return JsonResponse(obj)
 
@@ -959,7 +958,6 @@ class ShopeeCode(DiscountMultiAPI):
         res = self.handle(data)
         obj = res[self.payment_method]
         if 'actual_amount' in res:
-            print('ShopeeCode', obj['amount'], res['actual_amount'])
             obj['amount'] = res['actual_amount']
         return JsonResponse(obj)
 

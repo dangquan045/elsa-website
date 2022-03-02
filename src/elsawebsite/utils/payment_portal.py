@@ -196,8 +196,9 @@ class MomoTweak(VNTweak):
 
     @classmethod
     def get_user_info(cls, order_no):
+        session = cls.get_order_session(order_no)
         crm_id = cls.get_order_id(order_no)
-        return crm_id
+        return crm_id, session
 
 
 class PayooTweak(VNTweak):
