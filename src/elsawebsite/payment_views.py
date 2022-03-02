@@ -20,12 +20,12 @@ from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak, \
-    generate_shopee_signature, ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
+    ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP, MultiMembership
-from .landing_views import BaseLandingView
 from .exception import UnimplementedPrice
+from .landing_views import BaseLandingView
 from .utils import fpt
 from .utils import get_ip, get_device
 from .utils import payment_portal
@@ -738,359 +738,6 @@ class Fundiin(BasePaymentViewVN):
             "currency": request.GET.get('currency', 'VND').upper(),
         })
 
-    def fudiin_success_payment(self, order):
-        # Send voucher to user
-        order_no = order.order_id
-        crm_id = order.crm_id
-        _type = order.type
-        customer_name = order.name
-        customer_country = 'VN'
-        discount_code = order.discount_code
-        lead_source = order.lead_source
-        vnd_amount = order.price
-        membership = order.membership
-        price_reducing_code = order.second_discount_code
-        customer_email = order.email
-        phone = order.phone
-        quantity = 1
-        device = ''
-        payment_info = {'order_no': order_no, 'status': order.payment_status_meaning,
-                        'tag': order.tag}
-        method = 'FUNDIIN'
-        v = self.success_payment(order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
-                                 lead_source, discount_code, price_reducing_code, membership, quantity,
-                                 vnd_amount, 'vnd',
-                                 device, method, payment_info)
-        try:
-            if v:
-                order.voucher = ','.join(v)
-                order.save()
-        except:
-            logger.exception('Fundiin - save voucher to db failed!')
-
-
-@log_api_method
-class PayooNotify(BasePaymentViewVN):
-    def get(self, request):
-        """
-        Wait for voucher being created and show customer
-        :param request: from payoo portal
-        :return:
-        """
-        country = get_ip(request)
-        page_template = self.get_template(country)
-        fail_template = self.get_fail_template(country)
-
-        order_no = request.GET.get('order_no', '')
-        if order_no == '':
-            logger.warning('Thankyou payoo is missing order_no')
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
-
-        crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
-        session = request.GET.get('session', session)
-        transaction_status = request.GET.get('status', '')
-        checksum = request.GET.get('checksum', '')
-        total_amount = request.GET.get('totalAmount', '')
-
-        payoo_key = settings.PAYOO_KEY
-        string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
-        payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
-
-        if checksum != payoo_checksum:
-            logger.warning('Thankyou payoo wrong checksum {checksum} compare with {payoo_checksum} generated from {string_check}')
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
-
-        if transaction_status == '1':
-            _ = payment_portal.PayooTweak.break_info(session)
-            try:
-                membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
-                lead_source = _[7]
-                if lead_source == 'CB_Direct':
-                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
-            except (ValueError, IndexError):
-                logger.info(f'Old payoo payment {_}')
-                return render(request, fail_template,
-                              {"error_message": "Your payment did not go through. Please try again"})
-            try:
-                self.wait_for_voucher(order_no)
-            except:
-                logger.exception('wait_for_voucher on payoo thankyou api')
-                return render(request, fail_template,
-                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
-
-            if discount_code == 'SUBSCRIPT':
-                # wait for subsciption and show result if success, return voucher for manual redeem if false
-                try:
-                    self.wait_for_auto_redeem(order_no)
-                    page_template = 'vn/subscribes/thankyou.html'
-                    return render(request, page_template,
-                                  {
-                                      "amt": total_amount, "currency": "VND",
-                                      "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": total_amount,
-                                      "method": "payoo"
-                                  })
-                except:
-                    logger.exception('wait_for_auto_redeem on payoo thankyou api')
-
-            voucher_list = self.get_voucher_list(order_no)
-            # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
-            name = 'quý khách hàng'
-            customer_email = 'EMAIL'
-            return render(request, page_template,
-                          {
-                              "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                              "discount_code": discount_code, "is_auto_redeem": False,
-                              "amt": total_amount, "currency": "VND",
-                              "facebook_pixel": ["325175681738700"],
-                              "data_layer_id": crm_id, "data_layer_amount": total_amount,
-                              "method": "payoo",
-                          })
-        else:
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
-
-    def make_payoo_hash(self, data, keyFields):
-        keyFields = keyFields.split('|')
-        try:
-            orderDetail = data['shops']['shop']
-        except:
-            orderDetail = data
-        try:
-            BillingCode = data['BillingCode']
-        except:
-            BillingCode = ''
-        if BillingCode:
-            try:
-                strData = '%s' % settings.PAYOO_KEY
-                for v in keyFields:
-                    if v == 'ShopID':
-                        v = 'ShopId'
-                    strData += '|%s' % orderDetail[v]
-            except Exception as e:
-                strData = ''
-            return strData
-        else:
-            try:
-                # TODO refactor this
-                orderDetail = data['shops']['shop']
-                strData = '%s|%s|%s' % (
-                    settings.PAYOO_KEY, data['PaymentMethod'], data['State'])
-                if 'session' in orderDetail:
-                    strData = '%s|%s' % (strData, orderDetail['session'])
-                    del orderDetail['session']
-                if 'customer' in orderDetail:
-                    del orderDetail['customer']
-                if 'ShippingDays' not in keyFields:
-                    del orderDetail['order_ship_days']
-                for k, v in orderDetail.items():
-                    if k == 'order_description':
-                        v = urllib.parse.unquote_plus(v)
-                    strData += '|%s' % v
-            except Exception as e:
-                strData = ''
-            return strData
-
-    def post(self, request):
-        device = get_device(request)
-        logger.info("/notify_payoo: POST {}".format(dict(request.POST.dict())))
-        try:
-            notify_data = request.POST.get('NotifyData')
-            result = xmltodict.parse(notify_data)
-
-            data = result['PayooConnectionPackage']['Data']
-            keyFields = result['PayooConnectionPackage']['KeyFields']
-            signature = result['PayooConnectionPackage']['Signature']
-            # payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
-            data = base64.b64decode(data).decode('utf-8')
-            data = xmltodict.parse(data)
-
-            try:
-                if 'shops' in data['PaymentNotification']:  # pay online
-                    PaymentNotification = data['PaymentNotification']['shops']['shop']
-
-                    order_no = PaymentNotification['order_no']
-                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
-                    transaction_status = data['PaymentNotification']['State']
-                    total_amount = PaymentNotification['order_cash_amount']
-                    session = PaymentNotification.get('session', session)
-                    customer_name = PaymentNotification.get('customer', {}).get('name', '')
-                else:  # pay at store
-                    PaymentNotification = data['PaymentNotification']
-
-                    order_no = PaymentNotification['OrderNo']
-                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
-                    transaction_status = data['PaymentNotification']['State']
-                    total_amount = PaymentNotification['OrderCashAmount']
-                    customer_name = ''
-            except Exception as e:
-                logger.exception("/notify_payoo: Get PaymentNotification from {}".format(data))
-                return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-
-            dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
-
-            payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
-
-            if payoo_checksum.upper() != signature:
-                logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
-                if data['PaymentNotification'].get('PaymentMethod') == 'QRCODE':
-                    return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-                return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
-            try:
-                voucher_created = self.check_voucher_created(order_no)
-            except Exception as e:
-                logger.exception("/notify_payoo: check_voucher_created {}".format(order_no))
-                voucher_created = False
-
-            if transaction_status == 'PAYMENT_RECEIVED':
-                vnd_amount = total_amount
-                total_amount = self.convert_to_usd(total_amount, 'vnd')
-
-                _ = payment_portal.PayooTweak.break_info(session)
-                try:
-                    membership, phone, customer_email, discount_code, price_reducing_code, _type, name = _[:7]
-                    lead_source = _[7]
-                except (ValueError, IndexError):
-                    logger.info(f'Old payoo payment {_}')
-                    return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-                if not customer_name:
-                    customer_name = name
-                customer_country = 'VN'
-
-                quantity = 1
-                if not discount_code:
-                    discount_code = 'TELVI'
-                discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
-
-                if not voucher_created:
-                    self.code_applied(price_reducing_code)
-                    voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                         total_amount, price_reducing_code=price_reducing_code,
-                                                         method='payoo', lead_source='')
-                    # discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
-                    now = datetime.datetime.now()
-                    formatted_date = now.strftime("%Y-%m-%d")
-                    month = now.strftime("%m")
-
-                    is_auto_redeem = False
-                    if discount_code == 'SUBSCRIPT':
-                        is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
-
-                    if not is_auto_redeem:
-                        self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
-                                        discount_code, customer_country, **self.bonus(price_reducing_code, membership=membership))
-
-                        for _membership, voucher_list in voucher_dict.items():
-                            fpt.send_to_fpt(customer_name, customer_email, voucher_list,
-                                            phone, str(_membership), 'PAYOO')
-                    _membership_amount = total_amount
-                    if len(list(voucher_dict.keys())) > 1:
-                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-                    else:
-                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-                        # voucher_list = self.list_from_dict(voucher_dict)
-                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-                    package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
-                    self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                              str(membership), _membership_amount, device, phone, 'PAYOO',
-                                              formatted_date=formatted_date, month=month,
-                                              price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                              lead_source=lead_source, order_id=order_no)
-                    self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                        str(membership), _membership_amount, device, phone, 'PAYOO',
-                                        formatted_date=formatted_date, month=month,
-                                        price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                        lead_source=lead_source, order_id=order_no)
-
-                    self.save_payment(crm_id, lead_source, 'payoo',
-                                      user_info={'name': name, 'email': customer_email, 'phone': phone,
-                                                 'type': _type, 'country': customer_country},
-                                      payment_info={'data': {'data': data, 'keyFields': keyFields,
-                                                             'signature': signature}},
-                                      discount_info={'voucher': voucher_list, 'membership': membership,
-                                                     'amount': total_amount, 'currency': 'USD',
-                                                     'discount_code': discount_code,
-                                                     'price_reducing_code': price_reducing_code,
-                                                     'vnd': vnd_amount},
-                                      campaign_info={})
-                    if _type == 'DEAL':
-                        zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYOO')
-                    else:
-                        zoho.convert_lead_to_deal(crm_id, 'Payoo', vnd_amount,
-                                                  customer_name, voucher_list)
-
-                return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-            else:
-                logger.warning("/notify_payoo: Invalid signature")
-                return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})  # Payoo will retry
-                # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-        except:
-            logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))  # Payoo will retry, slack will log
-            # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-
-    def gen_voucher_for_new_case(self, order_no, crm_id, membership, quantity, discount_percent, discount_code,
-                                 total_amount, vnd_amount, price_reducing_code, lead_source,
-                                 customer_name, phone, customer_email, device="!iPhone",
-                                 _type="LEAD", country="VN", data={}, signature='', keyFields=''):
-        self.code_applied(price_reducing_code)
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                             total_amount, price_reducing_code=price_reducing_code,
-                                             method='payoo', lead_source='')
-        # discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
-        now = datetime.datetime.now()
-        formatted_date = now.strftime("%Y-%m-%d")
-        month = now.strftime("%m")
-
-        is_auto_redeem = False
-        if discount_code == 'SUBSCRIPT':
-            is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_no, membership)
-
-        if not is_auto_redeem:
-            self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
-                            discount_code, country, **self.bonus(price_reducing_code, membership=membership))
-
-            for _membership, voucher_list in voucher_dict.items():
-                fpt.send_to_fpt(customer_name, customer_email, voucher_list,
-                                phone, str(_membership), 'PAYOO')
-        _membership_amount = total_amount
-        if len(list(voucher_dict.keys())) > 1:
-            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-        else:
-            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-            # voucher_list = self.list_from_dict(voucher_dict)
-        self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-                              str(membership))
-        package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
-        self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                  str(membership), _membership_amount, device, phone, 'PAYOO',
-                                  formatted_date=formatted_date, month=month,
-                                  price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                  lead_source=lead_source, order_id=order_no)
-        self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                            str(membership), _membership_amount, device, phone, 'PAYOO',
-                            formatted_date=formatted_date, month=month,
-                            price_reducing_code=price_reducing_code, package_dict=package_dict,
-                            lead_source=lead_source, order_id=order_no)
-
-        self.save_payment(crm_id, lead_source, 'payoo',
-                          user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
-                                     'type': _type, 'country': country},
-                          payment_info={'data': {'data': data, 'keyFields': keyFields,
-                                                 'signature': signature}},
-                          discount_info={'voucher': voucher_list, 'membership': membership,
-                                         'amount': total_amount, 'currency': 'USD',
-                                         'discount_code': discount_code,
-                                         'price_reducing_code': price_reducing_code,
-                                         'vnd': vnd_amount},
-                          campaign_info={})
-        if _type == 'DEAL':
-            zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYOO')
-        else:
-            zoho.convert_lead_to_deal(crm_id, 'Payoo', vnd_amount,
-                                      customer_name, voucher_list)
-
 
 @log_api_method
 class MojoReturn(BasePaymentView):
@@ -1465,6 +1112,11 @@ class StripeSubNotify(XenditNotify):
 
 @log_api_method
 class MomoReturn(BasePaymentViewVN):
+    _tweak = payment_portal.MomoTweak
+    _method = settings.MOMO_METHOD
+    _country_code = 'VN'
+    _default_currency = 'VND'
+
     def get(self, request):
         """
         Wait for voucher being created and show customer
@@ -1558,19 +1210,13 @@ class MomoReturn(BasePaymentViewVN):
         device = get_device(request)
         logger.debug("device: ", device)
 
-        country = get_ip(request)
-        if country == 'VN':
-            page_template = 'pages/payment/new-vn.html'
-        elif country == 'JP':
-            page_template = 'pages/payment/new-jp.html'
-        else:
-            page_template = 'pages/payment/new-en.html'
+        page_template = 'pages/payment/new-vn.html'
 
         partnerCode = data_post.get('partnerCode')
         accessKey = data_post.get('accessKey')
         requestId = data_post.get('requestId')
         amount = data_post.get('amount')
-        order_id = data_post.get('orderId')
+        order_no = data_post.get('orderId')
         orderInfo = data_post.get('orderInfo')
         orderType = data_post.get('orderType')
         transId = data_post.get('transId')
@@ -1584,7 +1230,7 @@ class MomoReturn(BasePaymentViewVN):
 
         serectkey = settings.MOMO_SECRET_KEY
         rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-                       + "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
+                       + "&amount=" + amount + "&orderId=" + order_no + "&orderInfo=" + orderInfo \
                        + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
                        + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
                        + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
@@ -1600,39 +1246,33 @@ class MomoReturn(BasePaymentViewVN):
                           {"error_message": "Your payment did not go through. Please try again"})
 
         if errorCode == '0':
-            vnd_amount = amount
-            amount = self.convert_to_usd(amount, 'vnd')
-            name = extraData
-            _ = payment_portal.MomoTweak.break_info(requestId)
-            try:
-                membership, phone, customer_email, discount_code, price_reducing_code, _type, name = _[:7]
-                lead_source = _[7]
-            except ValueError:
-                logger.warning(f'Old payoo payment {_}')
-                return render(request, page_template,
-                              {"error_message": "Your payment did not go through. Please try again"})
-            if not discount_code:
-                discount_code = 'TELVI'
-            quantity = 1
-            discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
-
-            crm_id = payment_portal.MomoTweak.get_user_info(order_id)
-            logger.info(f'Payment success order_id: {order_id}')
             try:
                 # voucher_created = self.check_voucher_created(order_id)
-                voucher_list = self.get_voucher_list(order_id)
+                voucher_list = self.get_voucher_list(order_no)
             except Exception as e:
-                logger.exception(f"No voucher created for: {order_id}. Will create new one.")
+                logger.exception("/notify_momo: check_voucher_created {}".format(order_no))
                 voucher_list = False
-
+            vnd_amount = amount
+            crm_id, session = self._tweak.get_user_info(order_no)
+            membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.break_info(session)
             if not voucher_list:
-                logger.info('Payment %s by Momo success' % _type)
-                voucher_list, page_template, is_auto_redeem = \
-                    self.gen_voucher_for_new_case(order_id, crm_id, membership, quantity,
-                                                  discount_percent, discount_code,
-                                                  amount, vnd_amount, price_reducing_code, lead_source,
-                                                  name, phone, customer_email, device=device,
-                                                  _type=_type, country=country, data_post=data_post)
+                quantity = 1
+                device = ''
+                method = self._method
+                currency = self._default_currency
+                customer_email = payer_email
+                customer_name = name
+                payment_info = {
+                    'data': data_post,
+                    'data_order': self._tweak.get_data(order_no),
+                }
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    vnd_amount, currency.lower(),
+                                                    device, method, payment_info)
                 name = 'quý khách hàng'
                 customer_email = 'EMAIL'
                 return render(request, page_template,
@@ -1640,85 +1280,35 @@ class MomoReturn(BasePaymentViewVN):
                                'discount_code': discount_code, "is_auto_redeem": False,
                                "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
             else:
-                # voucher_list = self.get_voucher_list(crm_id)
-                # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
                 name = 'quý khách hàng'
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_auto_redeem": False,
+                               'discount_code': 'discount_code', "is_auto_redeem": False,
                                "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
         else:
             logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
-    def gen_voucher_for_new_case(self, order_id, crm_id, membership, quantity, discount_percent, discount_code,
+    def gen_voucher_for_new_case(self, order_no, crm_id, membership, quantity, discount_percent, discount_code,
                                  amount, vnd_amount, price_reducing_code, lead_source,
-                                 name, phone, customer_email, device="!iPhone",
-                                 _type="LEAD", country="VN", data_post={}):
-        if country == 'VN':
-            page_template = 'pages/payment/new-vn.html'
-        elif country == 'JP':
-            page_template = 'pages/payment/new-jp.html'
-        else:
-            page_template = 'pages/payment/new-en.html'
-        self.code_applied(price_reducing_code)
+                                 customer_name, phone, customer_email, device="!iPhone",
+                                 data_type="LEAD", data_post={}):
+        payment_info = {
+            'data': data_post,
+            'data_order': self._tweak.get_data(order_no),
+        }
+        method = self._method
+        currency = self._default_currency
+        voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                            customer_email, phone,
+                                            lead_source, discount_code, price_reducing_code, membership,
+                                            quantity,
+                                            vnd_amount, currency.lower(),
+                                            device, method, payment_info)
 
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
-                                             price_reducing_code=price_reducing_code,
-                                             method='momo', lead_source='')
-        # discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
-        now = datetime.datetime.now()
-        formatted_date = now.strftime("%Y-%m-%d")
-        month = now.strftime("%m")
-        _membership_amount = amount
-
-        is_auto_redeem = False
-        if discount_code == 'SUBSCRIPT':
-            is_auto_redeem = self.auto_redeem(crm_id, voucher_dict, order_id, membership)
-            if is_auto_redeem:
-                page_template = 'vn/subscribes/thankyou.html'
-
-        if not is_auto_redeem:
-            self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
-                            country, **self.bonus(price_reducing_code, membership=membership))
-            for _membership, voucher_list in voucher_dict.items():
-                fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'MOMO')
-
-        if len(list(voucher_dict.keys())) > 1:
-            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-        else:
-            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-            # voucher_list = self.list_from_dict(voucher_dict)
-        self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                              str(membership))
-        package_dict = self.get_package_dict(membership, discount_code, 'vnd', price_reducing_code, voucher_dict)
-        self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                  str(membership), _membership_amount, device, phone, 'MOMO',
-                                  formatted_date=formatted_date, month=month,
-                                  price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                  lead_source=lead_source, order_id=order_id)
-        self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                            str(membership), _membership_amount, device, phone, 'MOMO',
-                            formatted_date=formatted_date, month=month,
-                            price_reducing_code=price_reducing_code, package_dict=package_dict,
-                            lead_source=lead_source, order_id=order_id)
-        self.save_payment(crm_id, lead_source, 'momo',
-                          user_info={'name': name, 'email': customer_email, 'phone': phone,
-                                     'type': _type, 'country': 'VN'},
-                          payment_info={'data': data_post},
-                          discount_info={'voucher': voucher_list, 'membership': membership,
-                                         'amount': amount, 'currency': 'USD',
-                                         'discount_code': discount_code,
-                                         'price_reducing_code': price_reducing_code,
-                                         'vnd': vnd_amount},
-                          campaign_info={})
-        if _type == 'DEAL':
-            zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'MOMO')
-        else:
-            zoho.convert_lead_to_deal(crm_id, 'MoMo', vnd_amount, name, voucher_list)
-        return voucher_list, page_template, is_auto_redeem
+        return voucher_list
 
     def post(self, request):
         logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
@@ -1726,6 +1316,241 @@ class MomoReturn(BasePaymentViewVN):
             return self.process(request, request.POST.dict())
         except:
             logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
+
+
+@log_api_method
+class PayooNotify(BasePaymentViewVN):
+    _tweak = payment_portal.PayooTweak
+    _method = settings.PAYOO_METHOD
+    _country_code = 'VN'
+    _default_currency = 'VND'
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        :param request: from payoo portal
+        :return:
+        """
+        country = get_ip(request)
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
+
+        order_no = request.GET.get('order_no', '')
+        if order_no == '':
+            logger.warning('Thankyou payoo is missing order_no')
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+        crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+        session = request.GET.get('session', session)
+        transaction_status = request.GET.get('status', '')
+        checksum = request.GET.get('checksum', '')
+        total_amount = request.GET.get('totalAmount', '')
+
+        payoo_key = settings.PAYOO_KEY
+        string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
+        payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
+
+        if checksum != payoo_checksum:
+            logger.warning('Thankyou payoo wrong checksum {checksum} compare with {payoo_checksum} generated from {string_check}')
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+        if transaction_status == '1':
+            _ = payment_portal.PayooTweak.break_info(session)
+            try:
+                membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
+                lead_source = _[7]
+                if lead_source == 'CB_Direct':
+                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
+            except (ValueError, IndexError):
+                logger.info(f'Old payoo payment {_}')
+                return render(request, fail_template,
+                              {"error_message": "Your payment did not go through. Please try again"})
+            try:
+                self.wait_for_voucher(order_no)
+            except:
+                logger.exception('wait_for_voucher on payoo thankyou api')
+                return render(request, fail_template,
+                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+
+            if discount_code == 'SUBSCRIPT':
+                # wait for subsciption and show result if success, return voucher for manual redeem if false
+                try:
+                    self.wait_for_auto_redeem(order_no)
+                    page_template = 'vn/subscribes/thankyou.html'
+                    return render(request, page_template,
+                                  {
+                                      "amt": total_amount, "currency": "VND",
+                                      "facebook_pixel": ["325175681738700"],
+                                      "data_layer_id": crm_id, "data_layer_amount": total_amount,
+                                      "method": "payoo"
+                                  })
+                except:
+                    logger.exception('wait_for_auto_redeem on payoo thankyou api')
+
+            voucher_list = self.get_voucher_list(order_no)
+            # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
+            name = 'quý khách hàng'
+            customer_email = 'EMAIL'
+            return render(request, page_template,
+                          {
+                              "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                              "discount_code": discount_code, "is_auto_redeem": False,
+                              "amt": total_amount, "currency": "VND",
+                              "facebook_pixel": ["325175681738700"],
+                              "data_layer_id": crm_id, "data_layer_amount": total_amount,
+                              "method": "payoo",
+                          })
+        else:
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+    def make_payoo_hash(self, data, keyFields):
+        keyFields = keyFields.split('|')
+        try:
+            orderDetail = data['shops']['shop']
+        except:
+            orderDetail = data
+        try:
+            BillingCode = data['BillingCode']
+        except:
+            BillingCode = ''
+        if BillingCode:
+            try:
+                strData = '%s' % settings.PAYOO_KEY
+                for v in keyFields:
+                    if v == 'ShopID':
+                        v = 'ShopId'
+                    strData += '|%s' % orderDetail[v]
+            except Exception as e:
+                strData = ''
+            return strData
+        else:
+            try:
+                # TODO refactor this
+                orderDetail = data['shops']['shop']
+                strData = '%s|%s|%s' % (
+                    settings.PAYOO_KEY, data['PaymentMethod'], data['State'])
+                if 'session' in orderDetail:
+                    strData = '%s|%s' % (strData, orderDetail['session'])
+                    del orderDetail['session']
+                if 'customer' in orderDetail:
+                    del orderDetail['customer']
+                if 'ShippingDays' not in keyFields:
+                    del orderDetail['order_ship_days']
+                for k, v in orderDetail.items():
+                    if k == 'order_description':
+                        v = urllib.parse.unquote_plus(v)
+                    strData += '|%s' % v
+            except Exception as e:
+                strData = ''
+            return strData
+
+    def post(self, request):
+        device = get_device(request)
+        logger.info("/notify_payoo: POST {}".format(dict(request.POST.dict())))
+        try:
+            notify_data = request.POST.get('NotifyData')
+            result = xmltodict.parse(notify_data)
+
+            data = result['PayooConnectionPackage']['Data']
+            keyFields = result['PayooConnectionPackage']['KeyFields']
+            signature = result['PayooConnectionPackage']['Signature']
+            # payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
+            data = base64.b64decode(data).decode('utf-8')
+            data = xmltodict.parse(data)
+
+            try:
+                if 'shops' in data['PaymentNotification']:  # pay online
+                    PaymentNotification = data['PaymentNotification']['shops']['shop']
+
+                    order_no = PaymentNotification['order_no']
+                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    transaction_status = data['PaymentNotification']['State']
+                    total_amount = PaymentNotification['order_cash_amount']
+                    # session = PaymentNotification.get('session', session)
+                    customer_name = PaymentNotification.get('customer', {}).get('name', '')
+                else:  # pay at store
+                    PaymentNotification = data['PaymentNotification']
+
+                    order_no = PaymentNotification['OrderNo']
+                    # crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    transaction_status = data['PaymentNotification']['State']
+                    total_amount = PaymentNotification['OrderCashAmount']
+                    customer_name = ''
+            except Exception as e:
+                logger.exception("/notify_payoo: Get PaymentNotification from {}".format(data))
+                return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+
+            dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
+
+            payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
+
+            if payoo_checksum.upper() != signature:
+                logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
+                if data['PaymentNotification'].get('PaymentMethod') == 'QRCODE':
+                    return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+                return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
+            try:
+                voucher_created = self.check_voucher_created(order_no)
+            except Exception as e:
+                logger.exception("/notify_payoo: check_voucher_created {}".format(order_no))
+                voucher_created = False
+
+            if transaction_status == 'PAYMENT_RECEIVED':
+                if not voucher_created:
+                    quantity = 1
+                    device = ''
+                    method = self._method
+                    currency = self._default_currency
+                    vnd_amount = total_amount
+                    crm_id, session = self._tweak.get_user_info(order_no)
+                    membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                        self._tweak.break_info(session)
+                    if not discount_code:
+                        discount_code = 'TELVI'
+                    customer_email = payer_email
+                    customer_name = name
+                    payment_info = {
+                        'data': {'data': data, 'keyFields': keyFields, 'signature': signature},
+                        'data_order': self._tweak.get_data(order_no),
+                    }
+                    voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                        customer_email, phone,
+                                                        lead_source, discount_code, price_reducing_code, membership,
+                                                        quantity,
+                                                        vnd_amount, currency.lower(),
+                                                        device, method, payment_info)
+
+                return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+            else:
+                logger.warning("/notify_payoo: Invalid signature")
+                return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})  # Payoo will retry
+                # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+        except:
+            logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))  # Payoo will retry, slack will log
+            # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+
+    def gen_voucher_for_new_case(self, order_no, crm_id, membership, quantity, discount_percent, discount_code,
+                                 total_amount, vnd_amount, price_reducing_code, lead_source,
+                                 customer_name, phone, customer_email, device="!iPhone",
+                                 data_type="LEAD", data={}, signature='', keyFields=''):
+        payment_info = {
+            'data': {'data': data, 'keyFields': keyFields,
+                                 'signature': signature},
+            'data_order': self._tweak.get_data(order_no),
+        }
+        method = self._method
+        currency = self._default_currency
+        voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                            customer_email, phone,
+                                            lead_source, discount_code, price_reducing_code, membership,
+                                            quantity,
+                                            vnd_amount, currency.lower(),
+                                            device, method, payment_info)
+
+        return voucher_list
 
 
 class ShopeeNotify(BasePaymentViewVN):
@@ -1859,7 +1684,10 @@ class ShopeeNotify(BasePaymentViewVN):
                 discount_code = 'TELVI'
             customer_email = payer_email
             customer_name = name
-            payment_info = data_post
+            payment_info = {
+                'data': data_post,
+                'data_order': self._tweak.get_data(order_no),
+            }
             voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
@@ -1896,19 +1724,19 @@ class PaymentFix(BasePaymentViewVN):
             voucher_list = self.get_voucher_list(order_id)
         except:
             voucher_list = False
-        if method == "MOMO":
-            voucher_list, page_template, is_auto_redeem = \
-            MomoReturn().gen_voucher_for_new_case(order_id, crm_id, membership, 1,
-                                          discount_percent, discount_code,
-                                          total_amount, vnd_amount, price_reducing_code, lead_source,
-                                          customer_name, phone, customer_email,
-                                          _type=_type)
-        else:
-            PayooNotify().gen_voucher_for_new_case(order_id, crm_id, membership, 1,
-                                                   discount_percent, discount_code,
-                                     total_amount, vnd_amount, price_reducing_code, lead_source,
-                                     customer_name, phone, customer_email,
-                                     _type=_type)
+        if not voucher_list:
+            if method == "MOMO":
+                voucher_list = MomoReturn().gen_voucher_for_new_case(order_id, crm_id, membership, 1,
+                                              discount_percent, discount_code,
+                                              total_amount, vnd_amount, price_reducing_code, lead_source,
+                                              customer_name, phone, customer_email,
+                                              data_type=_type)
+            else:
+                voucher_list = PayooNotify().gen_voucher_for_new_case(order_id, crm_id, membership, 1,
+                                                       discount_percent, discount_code,
+                                         total_amount, vnd_amount, price_reducing_code, lead_source,
+                                         customer_name, phone, customer_email,
+                                         data_type=_type)
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
         return render(request, self.get_template('VN'),

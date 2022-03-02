@@ -1170,6 +1170,7 @@ class PhoneVerification(BaseView):
 
     def gen_vouchers(self, phone, campaign, membership, discount_second=None):
         # 19 May 2021 (louis) campaign = unique-discount-code -> too long for a prefix
+        # TODO: update for got it!!! (mark used external voucher)
         campaign = campaign.split('-')[0]
         vouchers = FreeVoucherPhoneLimit.get_voucher(phone, campaign, membership)
         # In one campaign: Limitation: 1 phone number can not get > 1 voucher
@@ -1201,6 +1202,10 @@ class PhoneVerification(BaseView):
                                     content_type='application/json', status=400)
         return HttpResponse(json.dumps({'error': 'Invalid data'}),
                             content_type='application/json', status=400)
+
+
+class PhoneVerificationExternalVoucher(PhoneVerification):
+    pass
 
 
 class CheckPaypal(NewPayPal):
@@ -1295,7 +1300,7 @@ class CheckPaypal(NewPayPal):
         crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
         try:
             membership, phone, _email, discount_code, price_reducing_code, _type, name, amt, currency, lead_source = \
-                payment_portal.PayooTweak.break_info(session)
+                payment_portal.PayPalTweak.break_info(session)
             amt = float(amt)
         except:
             reason = 'Wrong Item No (example: INFID-ELSASPEAK-PAYPAL_NONZOHO-28ecf710-c914-4985-8649-ac9a047a0bbb_paypal_b6ef)'

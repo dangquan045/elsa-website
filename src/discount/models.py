@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from django.contrib.postgres.fields import JSONField
 from django.db.models import Q, F
 from django.utils import timezone
-from django.db import models
+from django.db import models, IntegrityError
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from .exception import *
@@ -380,6 +380,10 @@ class UniqueDiscountCode(models.Model):
         return [price_reducing_second_code]
 
 
+class HistoryUniqueDiscountCode(UniqueDiscountCode):
+    pass
+
+
 class DiscountCodeRestriction(models.Model):
     code = models.CharField(max_length=20, unique=True)
     allow = JSONField(null=True)
@@ -390,3 +394,91 @@ class DiscountCodeRestriction(models.Model):
             return cls.objects.filter(code__iexact=code).get()
         except cls.DoesNotExist:
             return None
+
+
+class GotitDiscountCode(models.Model):
+
+    code = models.CharField(max_length=20, unique=True)
+    user_id = models.CharField(max_length=100)
+
+    used = models.BooleanField(default=False)
+    using = models.BooleanField(default=False)
+    apply_times = models.IntegerField(default=0)
+    flag = models.BooleanField(default=False)
+
+    # data json field
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [
+            # for clean using code
+            models.Index(fields=['used', 'using', 'last_modified'], name='gotit_discount_code_idx'),
+        ]
+
+    def __repr__(self):
+        return self.code
+
+    @classmethod
+    def new(cls, code, user_id):
+        try:
+            return cls.objects.create(code=str(code).lower(), user_id=user_id, using=True)
+        except IntegrityError:
+            return None
+
+    @classmethod
+    def get(cls, code):
+        try:
+            return cls.objects.get(code=str(code).lower())
+        except cls.DoesNotExist:
+            return None
+
+    @classmethod
+    def clean_using_ten_mins(cls):
+        # When user apply a unique discount code -> used=False, using=True so that code can not be used
+        # until we update using=False after 10 minutes
+        _ = cls.objects.filter(used=False, using=True,
+                           last_modified__lt=timezone.now() - timedelta(minutes=10))  # .update(using=False)
+        _.delete()
+
+    @classmethod
+    def clean_used(cls):
+        # move to historical table
+        _ = cls.objects.filter(used=True)
+        HistoryGotitDiscountCode.objects.bulk_create(_)
+        _.delete()
+
+    @classmethod
+    def clean_using_three_days(cls):
+        # for COD, Bank it take 3 day to have the result so the code is freeze for 3 days. Need to unfreezing
+        # it (update using=False) so user can reused it
+        cls.objects.filter(used=False, using=True,
+                           last_modified__lt=timezone.now() - timedelta(days=3)).update(using=False)
+
+    @classmethod
+    def is_used(cls, code):
+        used = cls.objects.filter(code=str(code).lower(), used=False).count() > 0
+        using = cls.objects.filter(code=str(code).lower(), using=False).count() > 0
+        # using = cls.objects.filter(unique_code=code, using=False, apply_times__lt=3).count() == 0
+        return used, using
+
+    @classmethod
+    def start_using(cls, code):
+        cls.objects.filter(code=str(code).lower(), using=False, apply_times__gt=1).update(using=True)
+        cls.objects.filter(code=str(code).lower(), apply_times__isnull=False).update(
+            apply_times=F('apply_times') + 1)
+
+    @classmethod
+    def mark_used(cls, code):
+        cls.objects.filter(code=str(code).lower(), used=False).update(used=True)
+
+    @classmethod
+    def is_exist_discount_code(cls, code):
+        if cls.objects.filter(code=str(code).lower()).count() > 0:
+            return True
+        return False
+
+
+class HistoryGotitDiscountCode(GotitDiscountCode):
+    pass

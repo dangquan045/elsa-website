@@ -232,7 +232,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "video_challenge": post_data.get("video_challenge", ""),
         "yob": post_data.get("yob", ""),
         "school": post_data.get("school", ""),
-        
+
     }
 
     crm_insert_data = {
@@ -687,8 +687,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 "Deals": {
                     "Payment_method": payment_method,
                     "Deal_Name": deal_name,
-                    "Amount": int(amount),
-                    "Code": str(code)
+                    # "Amount": int(amount), # remove update amount (reason: on success payment amount reduce by external vouchers)
+                    "Code": str(code)[:125],
+                    "voucher_code": str(code),
                 }
             }
         ]

@@ -20,7 +20,8 @@ from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrd
 
 logger = logging.getLogger(__name__)
 
-__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak', 'get_payment_product']
+__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params',
+           'PayooTweak', 'MomoTweak', 'get_payment_product']
 
 
 class Tweak:
@@ -54,67 +55,6 @@ class Tweak:
     @staticmethod
     def get_user_info(order_no):
         return order_no
-
-
-class MomoTweak(Tweak):
-    @staticmethod
-    def sign(raw_sign):
-        secret_key = settings.MOMO_SECRET_KEY
-        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
-        signature = h.hexdigest()
-        return signature
-
-    @staticmethod
-    def create_order_no(crm_id, session=''):
-        # Need to be unique
-        order_no = f'{crm_id}_momo_{str(uuid.uuid4())[:8]}'
-        MomoOrder.update_or_create(order_no=order_no, session=session)
-        return order_no
-
-    @staticmethod
-    def get_user_info(order_no):
-        _ = order_no.split('_momo_')
-        crm_id = _[0]
-        return crm_id
-
-
-class PayooTweak(Tweak):
-    """
-    manage the pair of `create_order_no - get_user_info`
-    the past simple-version is  order_no = crm_id
-    new version bind session into order_no
-    """
-
-    @staticmethod
-    def sign(raw_sign):
-        return hashlib.sha512(raw_sign.encode()).hexdigest()
-
-    @staticmethod
-    def create_order_no(crm_id, session=''):
-        # Payoo order need to be short
-        random_id = f'{crm_id}_payoo_{str(uuid.uuid4())[:4]}'
-        PayooOrder2.update_or_create(order_no=random_id, session=session)
-        return random_id
-
-    @staticmethod
-    def get_user_info(order_no):
-        _ = order_no.split('_payoo_')
-        crm_id = _[0]
-        session = PayooTweak.get_order_session(order_no)
-        return crm_id, session
-
-    @staticmethod
-    def get_order_session(crm_id):
-        try:
-            _order = PayooOrder2.get(crm_id)
-            return _order.session
-        except:
-            try:
-                _order = PayooOrder.get(crm_id)
-                return _order.session
-            except:
-                pass
-            return ''
 
 
 class PayPalTweak(Tweak):
@@ -198,6 +138,14 @@ class Tweak2(Tweak):
         except:
             return ''
 
+    @classmethod
+    def get_data(cls, order_no):
+        try:
+            _order = cls._model.get(order_no)
+            return _order.data
+        except:
+            return None
+
 
 class MojoTweak(Tweak2):
     _model = MojoOrder
@@ -223,8 +171,54 @@ class VNTweak(Tweak2):
     @classmethod
     def build_order_no(cls, order_id):
         # Vietnam payment 1 crm id <-> many order no
-        order_no = f"{cls._prefix}{order_id}_{str(uuid.uuid4())[:4]}"
+        order_no = f"{order_id}_{cls._prefix}_{str(uuid.uuid4())[:4]}"
         return order_no
+
+    @classmethod
+    def get_order_id(cls, order_no):
+        order_id = order_no.split(f"_{cls._prefix}_")[0]
+        return order_id
+
+
+class MomoTweak(VNTweak):
+    _model = MomoOrder
+    _prefix = settings.MOMO_METHOD
+
+    @staticmethod
+    def combine_info(*args):
+        _ = '__'.join(args)
+        return base64.b64encode(_.encode('utf-8')).decode("utf-8")
+
+    @staticmethod
+    def break_info(combine):
+        _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
+        return _.split('__')
+
+    @classmethod
+    def get_user_info(cls, order_no):
+        crm_id = cls.get_order_id(order_no)
+        return crm_id
+
+
+class PayooTweak(VNTweak):
+    _model = PayooOrder2
+    _prefix = settings.PAYOO_METHOD
+
+    @staticmethod
+    def combine_info(*args):
+        _ = '__'.join(args)
+        return base64.b64encode(_.encode('utf-8')).decode("utf-8")
+
+    @staticmethod
+    def break_info(combine):
+        _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
+        return _.split('__')
+
+    @classmethod
+    def get_user_info(cls, order_no):
+        session = cls.get_order_session(order_no)
+        crm_id = cls.get_order_id(order_no)
+        return crm_id, session
 
 
 class ShopeeTweak(VNTweak):
@@ -233,8 +227,9 @@ class ShopeeTweak(VNTweak):
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source=''):
-    amount = max(int(amount), 0)
+                      data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[]):
+    _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    _amount = max(int(_amount), 0)
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
@@ -244,12 +239,26 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
 
     request_id = MomoTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                         lead_source)
-    order_id = MomoTweak.create_order_no(crm_id, session=request_id)
+    order_id = MomoTweak.create_order_no(crm_id, session=request_id,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": _amount,
+                                         }
+                                         )
 
     request_type = "captureMoMoWallet"
     extra_data = name.strip()
     raw_signature = "partnerCode=" + str(partner_code) + "&accessKey=" + str(access_key) + "&requestId=" + str(request_id) + "&amount=" \
-                    + str(amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
+                    + str(_amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
                     + str(return_url) + "&notifyUrl=" + str(notify_url) + "&extraData=" + str(extra_data)
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
@@ -257,7 +266,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
         'partnerCode': str(partner_code),
         'accessKey': str(access_key),
         'requestId': str(request_id),
-        'amount': str(amount),
+        'amount': str(_amount),
         'orderId': str(order_id),
         'orderInfo': str(order_info),
         'returnUrl': str(return_url),
@@ -272,10 +281,12 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
     return json.loads(response.text)['payUrl']
 
 
-def generate_payoo_order(amount_order, order_description, membership, name, phone, email, crm_id,
+def generate_payoo_order(amount, order_description, membership, name, phone, email, crm_id,
                          discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
-                         domain=settings.DOMAIN):
-    amount_order = max(int(amount_order), 0)
+                         domain=settings.DOMAIN,
+                         check_external_vouchers=[]):
+    _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    _amount = max(int(_amount), 0)
     order_description = urllib.parse.quote(order_description)
     shop_back_url = urllib.parse.quote(f'{settings.DOMAIN}/payment/new-payment/thank-you/payoo')
     notify_url = urllib.parse.quote(f'{settings.DOMAIN}/notify_payoo')
@@ -286,7 +297,21 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
     session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
 
-    order_no = PayooTweak.create_order_no(crm_id, session)
+    order_no = PayooTweak.create_order_no(crm_id, session,
+                                          data={
+                                              "crm_id": crm_id,
+                                              "membership": membership,
+                                              "name": name,
+                                              "email": email,
+                                              "phone": phone,
+                                              "discount_code": discount_code,
+                                              "price_reducing_code": price_reducing_code,
+                                              "lead_source": lead_source,
+                                              "amount": amount,
+                                              "check_external_vouchers": check_external_vouchers,
+                                              "actual_amount": _amount,
+                                          }
+                                          )
 
     customer_info = '<customer>' \
                     '<name>' + str(name) + '</name>' \
@@ -306,7 +331,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
         shop_back_url) + '</shop_back_url>' \
                          '<order_no>' + str(
         order_no) + '</order_no>' \
-                    '<order_cash_amount>' + str(amount_order) + '</order_cash_amount>' \
+                    '<order_cash_amount>' + str(_amount) + '</order_cash_amount>' \
                                                                 '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
                                                                                                              '<order_ship_days>0</order_ship_days>' \
                                                                                                              '<order_description>' + str(order_description) + '</order_description>' \
@@ -336,10 +361,12 @@ def covert_time_delta(delta_minute='', delta_days=''):
     return local_time_delta
 
 
-def generate_payoo_qr(amount_order, order_description, membership, name, phone, email, crm_id, discount_code,
+def generate_payoo_qr(amount, order_description, membership, name, phone, email, crm_id, discount_code,
                       price_reducing_code='', data_type='LEAD', lead_source='',
-                      domain=settings.DOMAIN):
-    amount_order = max(int(amount_order), 0)
+                      domain=settings.DOMAIN,
+                      check_external_vouchers=[]):
+    _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    _amount = max(int(_amount), 0)
     message_code = {
         0: 'Thành công',
         -1: 'Tạo mã thất bại',
@@ -371,7 +398,21 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
 
     session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
-    order_no = PayooTweak.create_order_no(crm_id, session)
+    order_no = PayooTweak.create_order_no(crm_id, session,
+                                          data={
+                                              "crm_id": crm_id,
+                                              "membership": membership,
+                                              "name": name,
+                                              "email": email,
+                                              "phone": phone,
+                                              "discount_code": discount_code,
+                                              "price_reducing_code": price_reducing_code,
+                                              "lead_source": lead_source,
+                                              "amount": amount,
+                                              "check_external_vouchers": check_external_vouchers,
+                                              "actual_amount": _amount,
+                                          }
+                                          )
 
     request_data = {
         "ShopID": settings.PAYOO_SHOP_ID,
@@ -379,7 +420,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
         "FromShipDate": from_ship_date,
         "ShipNumDay": 0,
         "Description": urllib.parse.quote_plus(f"Mã đơn hàng {crm_id} {order_description}"),
-        "CyberCash": amount_order,
+        "CyberCash": _amount,
         "PaymentExpireDate": payment_expire,
         "UserName": settings.PAYOO_USERNAME,
         "NotifyUrl": f'{settings.DOMAIN}/notify_payoo'
@@ -450,17 +491,19 @@ def generate_redirect_shopee_signature(queystring, key):
 
 
 def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source=''):
+                      data_type='LEAD', price_reducing_code='', lead_source='',
+                       check_external_vouchers=[]):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='qr')
+                                   method='qr', check_external_vouchers=check_external_vouchers)
 
 
 def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source=''):
+                      data_type='LEAD', price_reducing_code='', lead_source='',
+                           check_external_vouchers=[]):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='mobile')
+                                   method='mobile', check_external_vouchers=check_external_vouchers)
 
 
 def get_shopee_pay_status(order_no, amount, method="qr"):
@@ -494,8 +537,9 @@ def get_shopee_pay_status(order_no, amount, method="qr"):
 
 
 def generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source='', method='qr'):
-    amount_order = max(int(amount), 0) * 100
+                      data_type='LEAD', price_reducing_code='', lead_source='', method='qr', check_external_vouchers=[]):
+    _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    amount_order = max(int(_amount), 0) * 100
     message_code = {
         0: 'Thành công',
         -2: 'Máy chủ bị ngắt kết nối',
@@ -530,6 +574,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
                                               "price_reducing_code": price_reducing_code,
                                               "lead_source": lead_source,
                                               "amount": amount,
+                                              "check_external_vouchers": check_external_vouchers,
+                                              "actual_amount": _amount,
                                           })
     mobile_params = {}
     if method == 'mobile':

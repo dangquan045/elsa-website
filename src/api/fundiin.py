@@ -1,20 +1,16 @@
-import csv
 import json
 import logging
 import re
 import uuid
-from datetime import timedelta, datetime, time
+from datetime import timedelta
+
 import requests
 from django.conf import settings
-from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
-
+from django.db import models
 from django.http import HttpResponse
-from django.shortcuts import render
 from django.views import View
 
-from django.db import models
-
-from elsawebsite.payment_views import Fundiin
+from elsawebsite.baseviews import BasePaymentViewVN
 from elsawebsite.utils import email
 from .models import ElsaModel
 from .report_views import BaseListView
@@ -52,6 +48,14 @@ class FundiinOrder(ElsaModel):
     @classmethod
     def get(cls, order_id):
         return cls._get_one(order_id=order_id)
+
+    @classmethod
+    def get_data(cls, order_id):
+        try:
+            _order = cls._get_one(order_id=order_id)
+            return _order.data
+        except:
+            return None
 
     @staticmethod
     def create_new_id(crm_id):
@@ -93,15 +97,15 @@ class FundiinOrder(ElsaModel):
             "created_at": (self.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S"),
             "payment_gateway": "Fundiin",
             "product_items": [
-            {
-                "id": self.membership,
-                "product_id": self.membership,
-                "product_name": self.membership,
-                "quantity": 1,
-                "total_price_original": self.price,
-                "total_price_promotion": 0,
-                "total_price_other": 0
-            }]
+                {
+                    "id": self.membership,
+                    "product_id": self.membership,
+                    "product_name": self.membership,
+                    "quantity": 1,
+                    "total_price_original": self.price,
+                    "total_price_promotion": 0,
+                    "total_price_other": 0
+                }]
         }
 
 
@@ -195,7 +199,7 @@ class UpdateOrder(FundiinRequest):
                 if payment_status == 3:
                     order = FundiinOrder.get(order_id)
                     if not order.voucher:
-                        Fundiin().fudiin_success_payment(order)
+                        FundiinPaymentView().fudiin_success_payment(order)
                 return HttpResponse(json.dumps({'code': 1, 'message': 'Success'}), status=200, content_type='application/json')
 
             return HttpResponse(json.dumps({'code': 0, 'message': 'No row affected'}), status=200)
@@ -240,3 +244,41 @@ class FundiinOrderView(BaseListView):
     re_phone = re.compile("^[+]?[0-9]{2,15}$")
     title = 'Fundiin Order'
     description = 'List of payment order via Fundiin'
+
+
+class FundiinPaymentView(BasePaymentViewVN):
+    def fudiin_success_payment(self, order):
+        # Send voucher to user
+        order_no = order.order_id
+        crm_id = order.crm_id
+        _type = order.type
+        customer_name = order.name
+        customer_country = 'VN'
+        discount_code = order.discount_code
+        lead_source = order.lead_source
+        vnd_amount = order.price
+        membership = order.membership
+        price_reducing_code = order.second_discount_code
+        customer_email = order.email
+        phone = order.phone
+        quantity = 1
+        device = ''
+        payment_info = {
+            'data': {
+                'order_no': order_no,
+                'status': order.payment_status_meaning,
+                'tag': order.tag
+            },
+            'data_order': FundiinOrder.get_data(order_no),
+        }
+        method = 'FUNDIIN'
+        v = self.success_payment(order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                                 lead_source, discount_code, price_reducing_code, membership, quantity,
+                                 vnd_amount, 'vnd',
+                                 device, method, payment_info)
+        try:
+            if v:
+                order.voucher = ','.join(v)
+                order.save()
+        except:
+            logger.exception('Fundiin - save voucher to db failed!')

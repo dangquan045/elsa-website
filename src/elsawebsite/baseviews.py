@@ -19,7 +19,7 @@ from django.views import View
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
 from configuration.data import configuration
-from discount.models import DiscountCode
+from discount.models import DiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.utils import email, fpt
 from elsawebsite.utils import s3
@@ -31,6 +31,7 @@ from zohoelsa.models import Leads, LeadsFake
 from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
+from .utils.gotit_api import GotItAPI, gotit_mark_used_voucher
 from .utils.voucher_util import OXFORD_BOOKS
 from .utils.affiliate_tracking import Affiliate
 from .utils.website import get_time
@@ -271,10 +272,31 @@ class BasePaymentView(BaseView, s3.Converter):
     to_email = 'cs@elsanow.io'
     method = PAYPAL_METHOD
 
+    @pf.run_async_in_thread
+    def handle_mark_used_gotit_voucher(self, voucher, bill_number, total_bill):
+        try:
+            GotitDiscountCode.mark_used(code=voucher)
+        except Exception as e:
+            logger.exception(f"GotitDiscountCode.mark_used {voucher}")
+        gotit_mark_used_voucher(voucher=voucher, bill_number=bill_number, total_bill=total_bill)
+
+    def mark_used_external_voucher(self, external_vouchers, order_no, amount):
+        formatted = {}
+        for val in external_vouchers:
+            if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
+                for voucher in val['vouchers']:
+                    if voucher['valid']:
+                        self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'], bill_number=order_no, total_bill=amount)
+                formatted['gotit'] = {
+                    'vouchers': val['vouchers_str'],
+                    'amount': val['total_amount']
+                }
+        return formatted
+
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
                         method, payment_info):
-        # TODO: use this function for paypal, payoo, momo
+        # TODO: use this function for paypal
         try:
             voucher_created = self.check_voucher_created(order_no)
         except Exception as e:
@@ -287,6 +309,12 @@ class BasePaymentView(BaseView, s3.Converter):
                 vnd_amount = amount
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
+
+            formatted_external_vouchers = None
+            if vnd_amount:
+                external_vouchers = payment_info.get('data_order', {}).get('check_external_vouchers', [])
+                formatted_external_vouchers = self.mark_used_external_voucher(external_vouchers=external_vouchers, order_no=order_no, amount=vnd_amount)
+
             discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
             if not discount_code:
                 discount_code = 'TELVI'
@@ -325,7 +353,9 @@ class BasePaymentView(BaseView, s3.Converter):
                                                              discount_code=discount_code,
                                                              currency=currency,
                                                              price_reducing_code=price_reducing_code,
-                                                             voucher_dict=voucher_dict)
+                                                             voucher_dict=voucher_dict,
+                                                             external_vouchers=formatted_external_vouchers,
+                                                             )
 
             if method in settings.NON_VIETNAMESE_METHODS:
                 self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
@@ -351,7 +381,7 @@ class BasePaymentView(BaseView, s3.Converter):
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': customer_country},
-                              payment_info={'data': payment_info},
+                              payment_info=payment_info,
                               discount_info={'voucher': voucher_list, 'membership': membership,
                                              'amount': amount, 'currency': currency,
                                              'discount_code': discount_code,
@@ -365,9 +395,11 @@ class BasePaymentView(BaseView, s3.Converter):
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
                 else:
+                    # TODO: update vnd_amount to before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, vnd_amount,
                                               customer_name, voucher_list)
             return voucher_list
+
         return self.get_voucher_list(order_no)
 
     def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
@@ -413,7 +445,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                          'usd_ratio': ratio,
                                          },
                           campaign_info={})
-        # return {}  
+        # return {}
 
     def auto_redeem(self, crm_id, voucher_dict, order_id, membership):
         try:
@@ -999,7 +1031,7 @@ class MultiMembership:
 
         return amount_dict
 
-    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True):
+    def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True, external_vouchers=None):
         try:
             # membership: 2 x one_year_credit and 2 x six_months_credit
             memberships = self.break_memberships(membership)
@@ -1011,13 +1043,11 @@ class MultiMembership:
                 order_description, amount_per_package = self.get_base_amount(name,
                                                                              discount_code=discount_code,
                                                                              currency=currency)
-                # print(f'{name}: {amount_per_package}')
                 if price_reducing_code != '':
                     discount_second = DiscountSecond(price_reducing_code)
                     if discount_second.code:
                         # Make sure discount applied on discount API before pass to the payment
                         amount_per_package = discount_second.price(discount_code, currency, name)
-                        # print(f'after_discount_second: {amount_per_package}')
 
                 vouchers = []
                 if voucher_dict is not None:
@@ -1030,10 +1060,14 @@ class MultiMembership:
                     'currency': currency,
                     'vouchers': vouchers,
                 }
+
                 if convert_to_usd:
                     ratio, amount_per_package_usd = BasePaymentView().ratio_convert_to_usd(amount_per_package, currency)
                     packages[name]['usd'] = amount_per_package_usd * quantity
                     packages[name]['usd_ratio'] = ratio
+
+                if currency == 'vnd' and len(memberships) == 1 and external_vouchers is not None:
+                    packages[name]['external_vouchers'] = external_vouchers
 
             if voucher_dict is not None:
                 for name in voucher_dict:
@@ -1050,7 +1084,6 @@ class MultiMembership:
 
             # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
             #            'six_months_credit': {'quantity': 2, 'price': 25.8, 'amount': 51.6, 'description': '2 x six_months_credit'}}
-            # print(f'[get_package_dict]: {packages}')
         except Exception as e:
             logger.exception("get_package_dict")
             packages = None
@@ -1364,7 +1397,7 @@ class BaseLead(BasePaymentView):
             '''
             choosing between HTTP_REFERER and quantity-payment
             if HTTP_REFERER: add alert to all landing page to show the input error -> not feasible
-            if quantity-payment: make sure to include lead source and keep other query params 
+            if quantity-payment: make sure to include lead source and keep other query params
             '''
             _ = url.split('?')
             if len(_) > 1:
