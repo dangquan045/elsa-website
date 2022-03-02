@@ -301,43 +301,50 @@ class DiscountAPI(BaseLeadView):
 
     def check_external_vouchers(self, vouchers):
         """
-        :param vouchers: [{ provider: 'gotit', vouchers: [], total_amount: 0 }]
+        :param vouchers: [{ provider: 'gotit', vouchers: ['voucher1'], total_amount: 0 }]
         :returns: check if voucher is using by an user -> if not, call provider API
         [{
             'provider': 'gotit',
             'vouchers': [
                 {
-                    'voucher': 'GOT_IT_VOUCHER',
+                    'voucher': 'voucher1',
                     'amount': 0,
                     'currency': 'vnd',
                     'valid': True  # not using, not used
                 }
             ],
             'total_amount': 0,
-            'vouchers_str': 'GOT_IT_VOUCHER1,GOT_IT_VOUCHER2'
+            'valid_vouchers_str': 'GOT_IT_VOUCHER1,GOT_IT_VOUCHER2'
         }]
         """
-        for idx, val in enumerate(vouchers):
-            if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
+        output = []
+        for val in vouchers:
+            if val['provider'] == 'gotit':
                 reformat_vouchers = []
                 valid_vouchers = []
+                total_amount = 0
                 for voucher in val['vouchers']:
-                    _voucher = {
-                        'voucher': voucher,
-                        'amount': 0,
-                        'currency': 'vnd',
-                        'valid': False
-                    }
-                    used, using = GotitDiscountCode.is_used(voucher)
-                    if not used and not using:
-                        _voucher = GotItAPI.check_voucher(voucher)
-                    reformat_vouchers.append(_voucher)
-                    if _voucher['valid']:
-                        vouchers[idx]['total_amount'] += _voucher['amount']
-                        valid_vouchers.append(voucher)
-                vouchers[idx]['vouchers'] = reformat_vouchers
-                vouchers[idx]['vouchers_str'] = ",".join(valid_vouchers)
-        return vouchers
+                    if len(voucher) > 0:
+                        _voucher = {
+                            'voucher': voucher,
+                            'amount': 0,
+                            'currency': 'vnd',
+                            'valid': False
+                        }
+                        used, using = GotitDiscountCode.is_used(voucher)
+                        if not used and not using:
+                            _voucher = GotItAPI.check_voucher(voucher)
+                        reformat_vouchers.append(_voucher)
+                        if _voucher['valid']:
+                            total_amount += _voucher['amount']
+                            valid_vouchers.append(voucher)
+                output.append({
+                    "provider": val['provider'],
+                    "vouchers": reformat_vouchers,
+                    "valid_vouchers_str": ",".join(valid_vouchers),
+                    "total_amount": total_amount,
+                })
+        return output
 
     def mark_using_external_vouchers(self, email, external_vouchers):
         # TODO: mark vouchers as using in tables like GotitDiscountCode
@@ -455,14 +462,16 @@ class DiscountAPI(BaseLeadView):
             'cookie': request.COOKIES,
             'user_ip': real_ip(request),
             'device': get_device(request),
-            'external_vouchers': [
-                {
-                    'provider': 'gotit',
-                    'vouchers': data_dict.getlist('gotit_vouchers[]', []),
-                    'total_amount': 0,
-                }
-            ]
+            'external_vouchers': []
         }
+        if data_dict.getlist('gotit_vouchers[]'):
+            gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])
+            if len(gotit_vouchers) > 0 and len(gotit_vouchers[0]) > 0:
+                data['external_vouchers'].append({
+                    'provider': 'gotit',
+                    'vouchers': gotit_vouchers,
+                    'total_amount': 0,
+                })
         return data
 
     def post(self, request):
