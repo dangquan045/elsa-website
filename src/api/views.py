@@ -1575,3 +1575,59 @@ class CheckMomo(View):
                             f'{self.post_form.format(transaction_id=tx)}'
                             )
         return HttpResponse(template.render(RequestContext(request)))
+
+# contact form submit API
+class ContactSubmit(View):
+    captcha = True
+
+    email_template_folder = 'emails'
+    receiver_email = "support@elsanow.io"
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        receiver_email = "samah@elsanow.io"
+    email_subject = "Contact Inquiry Submission"
+
+    def post(self, request):
+        request_data = request.body
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
+        contact_email = json_data.get("email")
+        name = json_data.get("name")
+        phone_number = json_data.get("phone_number") or json_data.get("phone")
+        message = json_data.get("message") or '...'
+        school_employee = json_data.get("school_employee", 0)
+
+        if not contact_email or not name or not phone_number:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+                "msg": "Missing \"email\", \"name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+        json_resp = {
+            "success": True,
+            "msg": "Contact form Submitted."
+        }
+        self.send_email_to_b2bsupport(name, school_employee, phone_number, message, contact_email)
+        return HttpResponse(status=200, content=json.dumps(json_resp))
+
+    def send_email_to_b2bsupport(self, name, school_employee, phone_number, message, contact_email):
+        plaintext = get_template(f'{self.email_template_folder}/contact-submit.txt')
+        htmly = get_template(f'{self.email_template_folder}/contact-submit.html')
+        email_fill_dict = {
+            "name": name,
+            "phone_number": phone_number,
+            "contact_email": contact_email,
+            "message": message,
+            "school_employee": school_employee
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        subject = self.email_subject
+        email.send_mail_v3_async(
+            to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
+            html_body=html_content, from_addr=self.receiver_email
+        )

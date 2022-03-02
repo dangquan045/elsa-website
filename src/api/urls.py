@@ -80,5 +80,6 @@ urlpatterns = [
 	url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
 	url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),
 	url(r"^proxy/pronounce", proxy_views.SpeechAPI.as_view(), name="proxy-pronounce"),
+	url(r"^contact/submit$", views.ContactSubmit.as_view(), name="contact-submit"),
 ]
 
