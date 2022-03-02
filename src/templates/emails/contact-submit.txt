@@ -1,0 +1,5 @@
+Name: {{ name }}
+Email: {{ contact_email }}
+Phone Number: {{ phone_number }}
+Message: {{ message }}
+Teacher Or Manager Of School:{{ school_employee }}
