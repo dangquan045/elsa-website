@@ -269,6 +269,7 @@ class DiscountAPI(BaseLeadView):
                                                                           check_external_vouchers=data['check_external_vouchers'],
                                                                           )
                 }
+            self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
             **payoo_params,
@@ -277,6 +278,13 @@ class DiscountAPI(BaseLeadView):
             **shopee_qr,
             **shopee,
         }
+
+    def mark_using_unique_internal_voucher(self, price_reducing_code):
+        try:
+            if price_reducing_code:
+                DiscountSecond(price_reducing_code).start_using_unique_code()
+        except:
+            logger.exception(f'mark_using_unique_internal_voucher {price_reducing_code}')
 
     @staticmethod
     def check_restriction(restriction, data):
@@ -531,7 +539,7 @@ class DiscountAPIPaypal(DiscountMultiAPI):
         order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session)
         signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{data["membership"]}_{data["currency"]}')
         discount_code = data['discount_code']
-
+        self.mark_using_unique_internal_voucher(data['voucher'])
         if len(data['session_token']) > 0:
             Subscription.new(crm_id=crm_id,
                              email=data['email'],
@@ -653,6 +661,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
         obj['actual_amount'] = _amount
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
         if is_success:
+            self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
             'fundiin_success': is_success,
@@ -694,6 +703,7 @@ class DiscountAPIMojo(DiscountMultiAPI):
         pay_url = self.generate_url_function(crm_id, membership, amt, order_description,
                                              discount_code, email, phone, name, _type, lead_source=lead_source,
                                              )
+        self.mark_using_unique_internal_voucher(data['voucher'])
         return {self.return_key: pay_url}
 
 
@@ -707,35 +717,6 @@ class DiscountAPIXendit(DiscountAPIMojo):
         return payment_portal.generate_xendit_url(*args, **kwargs)
 
 
-class DiscountPayooQRCode(DiscountMultiAPI):
-    def generate_payment_params(self, is_valid, new_price, order_description, data):
-        if is_valid:
-            amt = new_price
-        else:
-            amt = data['price']
-
-        amt = two_decimal_number(amt)
-        crm_id = data["crm_id"]
-        if not crm_id:
-            logger.warning(f"crm_id empty: {data}")
-            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-            data["crm_id"] = crm_id
-            lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
-                                              data['membership'], extra_crmid='QR')
-        if data['web_tracking_lead_source']:
-            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                               **{key: data[key] for key in data if
-                                                  key not in ['crm_id', 'web_tracking_lead_source']})
-        payoo_qr = payment_portal.generate_payoo_qr(amt,
-                                                    order_description, data["membership"], data['name'], data['phone'],
-                                                    data['email'], crm_id, data['discount_code'], data_type=data['type'],
-                                                    lead_source=data['lead_source'],
-                                                    price_reducing_code=data['voucher'],
-                                                    )
-        return payoo_qr
-
-
-# @log_cookie_all_view_function
 class PaymentCOD(BaseView):
     http_method_names = ['get']
     get_api = 'save_cod_info'
@@ -973,6 +954,10 @@ class PayooQRCode(DiscountMultiAPI):
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
         return JsonResponse(res['payoo_qr'])
+
+
+class DiscountPayooQRCode(PayooQRCode):
+    pass
 
 
 class PaymentDeal(BaseLeadView):
