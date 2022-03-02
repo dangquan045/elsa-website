@@ -52,6 +52,7 @@ website:
     SHOPEE_CLIENT_ID_APP: "11000300"
     SHOPEE_MERCHANT_EXT_ID: ELSASPEAK_2050464
     SHOPEE_STORE_EXT_ID: ELSASPEAK_01
+    GOTIT_API: https://pos.gotit.vn
 
 wordpress:
   image:
@@ -94,6 +95,12 @@ cronjob:
     unique-discount-code:
       schedule: "*/10 * * * *"
       curl_arg: http://website/api/cron/cron-unique-discount-code
+    gotit-using-code:
+      schedule: "*/10 * * * *"
+      curl_arg: http://website/api/cron/cron-gotit-using
+    gotit-used-code:
+      schedule: "0 17 * * *"
+      curl_arg: http://website/api/cron/cron-gotit-used
     gsheet:
       schedule: "*/8 * * * *"
       curl_arg: http://website/api/cron/cron-gsheet

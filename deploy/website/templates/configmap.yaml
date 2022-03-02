@@ -77,7 +77,7 @@ data:
       location ~ ^/(payment)$ {
         return 307 https://$host/payment/payment$is_args$args;
       }
-      location ~ ^/(check-payment|momo-fix|payoo-fix|get-momo-url|get-payoo-form|new-payment/thank-you/momo|paypal1|new-payment/thank-you/paypal|new-payment/thank-you/payoo|quantity-payment|new-payment|new-payment-sendo|payment-noncod|payment-lead|payment-deal|ajax-payment|ajax-check-lead|validate-payment|new-payment-discount|check-discount|check-discount-multi|check-discount-paypal) {
+      location ~ ^/(check-payment|momo-fix|payoo-fix|get-momo-url|get-payoo-form|get-payoo-discount|new-payment/thank-you/momo|paypal1|new-payment/thank-you/paypal|new-payment/thank-you/payoo|quantity-payment|new-payment|new-payment-sendo|payment-noncod|payment-lead|payment-deal|ajax-payment|ajax-check-lead|validate-payment|new-payment-discount|check-discount|check-discount-multi|check-discount-paypal) {
         return 307 https://$host/payment$uri$is_args$args;
       }
       # Internal #

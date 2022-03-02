@@ -47,7 +47,7 @@
                 }
             });
         });
-        
+
         $("#discount-button").click(function () {
             $('#apply-discount-message').text('');
             $('#apply-discount-message').hide();
@@ -57,22 +57,24 @@
             //     return;
             // };
             voucher = $('#discount-input').val();
+            const gotit_vouchers = $('#gotit-input').val();
             let method = '';
             let url = "{{check_discount_url}}" || '/payment/check-discount-multi';
             let send_data = {
-                    'voucher': voucher,
-                    'currency': 'vnd',
-                    'discount_code': "{{discount_code}}",
-                    'lead_source': "{{lead_source|default:''}}",
-                    'membership': "{{membership}}",
-                    'price': payment.price,
-                    'email': "{{email}}",
-                    'phone': "{{phone}}",
-                    'crm_id': RECORD_ID,
-                    'name': "{{name}}",
-                    'type': "{{type}}",
-                    'method': method
-                }
+                'voucher': voucher,
+                'currency': 'vnd',
+                'discount_code': "{{discount_code}}",
+                'lead_source': "{{lead_source|default:''}}",
+                'membership': "{{membership}}",
+                'price': payment.price,
+                'email': "{{email}}",
+                'phone': "{{phone}}",
+                'crm_id': RECORD_ID,
+                'name': "{{name}}",
+                'type': "{{type}}",
+                'method': method,
+                'gotit_vouchers': gotit_vouchers.split(",").map(item => item.trim()),
+            }
             if (payment.method === 1) {
                 method = 'payoo';
             } else if (payment.method === 2) {
@@ -81,21 +83,26 @@
                 method = 'paypal';
                 send_data.currency = 'usd';
                 send_data.price = parseFloat(DISCOUNT_FIRST.usd);
-                url = '/payment/check-discount-paypal'
-            } else if (payment.method === 4){
-                method = 'bank'
+                url = '/payment/check-discount-paypal';
+                delete send_data.gotit_vouchers;
+            } else if (payment.method === 4) {
+                method = 'bank';
+                delete send_data.gotit_vouchers;
             } else if (payment.method === 5) {
-                method = 'cod'
+                method = 'cod';
+                delete send_data.gotit_vouchers;
             } else if (payment.method == 6) {
-                method = 'qr-code'
+                method = 'qr-code';
             } else if (payment.method == 7) {
-                method = 'fundiin'
+                method = 'fundiin';
+                delete send_data.gotit_vouchers;
             } else if (payment.method == 8) {
-                method = 'shopee-qr'
+                method = 'shopee-qr';
             } else if (payment.method == 9) {
-                method = 'shopee-mobile'
+                method = 'shopee-mobile';
             } else {
-                method = 'cod'
+                method = 'cod';
+                delete send_data.gotit_vouchers;
             }
             send_data.method = method;
             var that = this;
@@ -103,23 +110,26 @@
             $.post(
                 url,
                 send_data,
-                function(data, status, xhr) {
+                function (data, status, xhr) {
                     $(that).button('reset');
                     // alert(data);
                     let total_amount_discount = payment.discount;
                     if ('free_voucher' in data) {
-                        showPhoneModal("{{phone}}", voucher, data['free_voucher'].signature, "{{membership}}", DISCOUNT_FIRST.order_description) 
+                        showPhoneModal("{{phone}}", voucher, data['free_voucher'].signature, "{{membership}}", DISCOUNT_FIRST.order_description)
                         // showModal(data['free_voucher_list'][0], DISCOUNT_FIRST.order_description);
                         return;
                     }
                     if (data['is_valid']) {
                         payment.orderInformation['voucher'] = voucher;
                         payment.orderInformation['voucher_apply_price'] = data['new_price'];
-                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
-                        if (data['momo_url'] != ""){
+                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {
+                            style: 'currency',
+                            currency: 'VND'
+                        }));
+                        if (data['momo_url'] != "") {
                             payment.orderInformation['momo_url'] = data['momo_url']
                         }
-                        if(data['order_for_payoo']  != "") {
+                        if (data['order_for_payoo'] != "") {
                             $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
                             $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
                         }
@@ -139,13 +149,12 @@
                                 // method = 'fundiin'
                                 try {
                                     var fundiin_price = data['new_price'];
-                                    fundiin_price = (Math.floor((+fundiin_price)/3000)*1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
+                                    fundiin_price = (Math.floor((+fundiin_price) / 3000) * 1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
                                     $('#fundiin-price').text(fundiin_price);
                                 } catch (error) {
                                     console.error(error);
                                 }
-                                
-                            }   
+                            }
                         }
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
@@ -165,19 +174,54 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
-                        $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                        $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {
+                            style: 'currency',
+                            currency: 'VND'
+                        }));
                     }
-                    $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                    $('#discount').text(total_amount_discount.toLocaleString('it-IT', {
+                        style: 'currency',
+                        currency: 'VND'
+                    }));
                     if (data['new_price'] && send_data.method === 'paypal') {
                         // -------- paypal -------------
                         $('#paypal-form input[name="currency_code"]').val('USD');
                         $('#paypal-form input[name="amount"]').val(data['new_price']);
                         $("#total_pay").text(data['new_price'] + 'USD');
-                        $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'}));
+                        $('#discount').text(total_amount_discount.toLocaleString('it-IT', {
+                            style: 'currency',
+                            currency: 'USD'
+                        }));
                         // $('#paypal-form input[name="item_number"]').val(data['order_no']);
                         $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                         $('#paypal-form input[name="custom"]').val(data['signature']);
                         // -----------------------------
+                    }
+
+                    if (gotit_vouchers.length > 0 && data['check_external_vouchers'].length > 0 && data['actual_amount']) {
+                        data['check_external_vouchers'].forEach(provider => {
+                            console.log(provider)
+                            if (provider['vouchers'].length > 0) {
+                                const not_valid = provider['vouchers'].filter(voucher => !voucher['valid']).map(voucher => voucher['voucher']);
+                                console.log(not_valid)
+                                let new_message;
+                                if (not_valid.length > 0) {
+                                    new_message = 'Mã giảm giá ' + not_valid.join(', ') + ' không tồn tại';
+                                    $('#apply-discount-message').text(new_message);
+                                    $('#apply-discount-message').css("color", "red");
+                                } else {
+                                    new_message = 'Áp dụng thành công!';
+                                    $('#apply-discount-message').text(new_message);
+                                    $('#apply-discount-message').css("color", "green");
+
+                                    $('#total_pay').text(parseInt(data['actual_amount']).toLocaleString('it-IT', {
+                                        style: 'currency',
+                                        currency: 'VND'
+                                    }));
+                                }
+                                $('#apply-discount-message').show();
+                            }
+                        });
                     }
                 }
             );
@@ -207,7 +251,7 @@
 
         return str;
     }
-    
+
     {% autoescape off %}
         var vn_provinces = {{vn_provinces}};
     {% endautoescape %}
@@ -234,7 +278,7 @@
             })
 
         }
-        // end init 
+        // end init
         function triggerSelectDistrict() {
             // Fetch the preselected item, and add to the control
             var districtSelect = $('#select2-district');
@@ -275,7 +319,7 @@
                 });
             });
         }
-        
+
         function setSelectProvince() {
             //select from province
             $('#select2-city').select2({
@@ -285,7 +329,7 @@
                 $("#city").val($("#select2-city option:selected").text());
                 $("#city_code").val($("#select2-city option:selected").val());
                 triggerSelectDistrict();
-            });   
+            });
         }
         function setSelectDistrict() {
             $('#select2-district').select2({
@@ -298,7 +342,7 @@
                         var query = {
                             search: capitalize(params.term)
                         }
-        
+
                         return query;
                     },
                     processResults: function (data) {
@@ -306,7 +350,7 @@
                             results: data.resp
                         }
                     }
-                        
+
                 }
                 }).on('change', (e) => {
                     $("#district").val($("#select2-district option:selected").text());
@@ -333,7 +377,7 @@
                             results: data.resp
                         }
                     }
-                    
+
                 }
             }).on('change', (e) => {
                 $("#ward").val($("#select2-ward option:selected").text());
@@ -388,14 +432,21 @@
                 }
             }
         });
-        
+
     });
 </script>
 <script>
     $(document).ready(function () {
-        $("input[name='method']").change(function(){
+        $("input[name='method']").change(function () {
             $("input[name='method']").parent().parent().removeClass('active');
             $(this).parent().parent().addClass('active');
+
+            $('#gotit-input').val('');
+            if ([1, 2, 6, 8, 9].includes(payment.method)) {
+                $('#gotit-input').show();
+            } else {
+                $('#gotit-input').hide();
+            }
         });
     });
 </script>

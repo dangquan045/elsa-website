@@ -108,6 +108,7 @@ payment.payWithMomo = function () {
     } else {
         // add voucher to check discount
         payment.orderInformation['voucher'] = $('#discount-input').val();
+        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
         $.ajax({
             type: "GET",
             url: '/payment/get-momo-url-discount',
@@ -126,9 +127,10 @@ payment.payWithPayoo = function () {
     } else {
         // add voucher to check discount
         payment.orderInformation['voucher'] = $('#discount-input').val();
+        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
         $.ajax({
             type: "GET",
-            url: '/payment/get-payoo-form-discount',
+            url: '/payment/get-payoo-discount',
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
@@ -138,9 +140,7 @@ payment.payWithPayoo = function () {
             }
         });
     }
-
 }
-
 
 payment.payWithPaypal = function () {
     // $('#paypal-form').submit();
@@ -348,7 +348,6 @@ payment.checkShopeeQR = function(order_no, amount) {
     });
 }
 
-
 payment.payWithQRCode = function () {
     if (payment.linkQR) {
         showPayooQR();
@@ -365,7 +364,6 @@ payment.payWithQRCode = function () {
         });
     }
 }
-
 
 function showPayooQR() {
     var alert_text = 'Vui lòng đợi trong giây lát...';
@@ -424,7 +422,6 @@ payment.handleQRCode = function (result, show_qr=false) {
     }
 }
 
-
 function showRedirectMessage() {
     var alert_text = 'Đang chuyển hướng ...';
     swal({
@@ -475,6 +472,7 @@ payment.payWithShopeeQRCode = function () {
         payment.wait = 1000;
         if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
         payment.orderInformation['voucher'] = $('#discount-input').val();
+        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
         $.ajax({
             type: "GET",
             url: '/payment/get-shopee-qr-code',
@@ -496,6 +494,7 @@ payment.payWithShopeeMobile = function () {
         window.open(payment.shopee['redirect_url_http']);
     } else {
         payment.orderInformation['voucher'] = $('#discount-input').val();
+        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
         $.ajax({
             type: "GET",
             url: '/payment/get-shopee-code',
@@ -537,7 +536,6 @@ payment.handleShopeeQRCode = function (result, show_qr=false) {
         showError()
     }
 }
-
 
 payment.payWithFundiin = function () {
     // var data = payment.orderInformation;

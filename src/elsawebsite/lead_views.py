@@ -28,7 +28,7 @@ from django.views.decorators.http import require_GET
 from api.fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification
-from discount.models import DiscountCodeRestriction
+from discount.models import DiscountCodeRestriction, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.landing_views import LandingPageDiscount
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -41,6 +41,7 @@ from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO, get_ip, get_device
 from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
+from .utils.gotit_api import GotItAPI
 
 DEFAULT_PREFIX = 'TELVI'
 
@@ -179,7 +180,7 @@ class DiscountAPI(BaseLeadView):
         return False
 
     @staticmethod
-    def bad_prie_response():
+    def bad_price_response():
         logger.debug(f'Discount Post :: Bad price')
         return {
             'status_code': 'OK',
@@ -206,56 +207,69 @@ class DiscountAPI(BaseLeadView):
         }
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
+        print(f'generate_payment_params {data}')
+        if 'check_external_vouchers' not in data:
+            data['check_external_vouchers'] = []
         payoo_params = {}
         momo_url = {}
         payoo_qr = {}
         shopee_qr = {}
         shopee = {}
-        if self.gen_payment_params or is_valid:
+        # if self.gen_payment_params or is_valid:
+        # refactor for gotit voucher - remove gen payment param from check discount - gen only with pay button
+        if self.gen_payment_params:
+            # or if method is not payoo (default) - that means you chose method
             if data['method'] == 'payoo':
                 payoo_params = payment_portal.generate_payoo_params(new_price, order_description, data['membership'],
-                                                          data['name'], data['phone'], data['email'], data['crm_id'],
-                                                          data['discount_code'],
-                                                          price_reducing_code=data['voucher'], data_type=data['type'],
-                                                          lead_source=data['lead_source'],
-                                                          )
+                                                                    data['name'], data['phone'], data['email'], data['crm_id'],
+                                                                    data['discount_code'],
+                                                                    price_reducing_code=data['voucher'], data_type=data['type'],
+                                                                    lead_source=data['lead_source'],
+                                                                    check_external_vouchers=data['check_external_vouchers'],
+                                                                    )
             if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
                     'payoo_qr': payment_portal.generate_payoo_qr(new_price,
-                                                       order_description, data["membership"], data['name'],
-                                                       data['phone'],
-                                                       data['email'], data['crm_id'], data['discount_code'],
-                                                       data_type=data['type'],
-                                                       lead_source=data['lead_source'],
-                                                       price_reducing_code=data['voucher'],
-                                                       )
+                                                                 order_description, data["membership"], data['name'],
+                                                                 data['phone'],
+                                                                 data['email'], data['crm_id'], data['discount_code'],
+                                                                 data_type=data['type'],
+                                                                 lead_source=data['lead_source'],
+                                                                 price_reducing_code=data['voucher'],
+                                                                 check_external_vouchers=data['check_external_vouchers'],
+                                                                 )
                 }
             if data['method'] == 'momo':
                 momo_url = {
                     'momo_url': payment_portal.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
-                                                       data['discount_code'], data['email'], data['phone'],
-                                                       data['name'],
-                                                       data['type'], price_reducing_code=data['voucher'],
-                                                       lead_source=data['lead_source']), }
+                                                                 data['discount_code'], data['email'], data['phone'],
+                                                                 data['name'],
+                                                                 data['type'], price_reducing_code=data['voucher'],
+                                                                 lead_source=data['lead_source'],
+                                                                 check_external_vouchers=data['check_external_vouchers'],
+                                                                 )
+                }
             if data['method'] == 'shopee-qr':
                 shopee_qr = {
                     data['method']: payment_portal.generate_shopee_qr(data['crm_id'], data['membership'], new_price, order_description,
-                                                       data['discount_code'], data['email'], data['phone'],
-                                                       data['name'],
-                                                       data['type'], price_reducing_code=data['voucher'],
-                                                       lead_source=data['lead_source']
-                                                         )
+                                                                      data['discount_code'], data['email'], data['phone'],
+                                                                      data['name'],
+                                                                      data['type'], price_reducing_code=data['voucher'],
+                                                                      lead_source=data['lead_source'],
+                                                                      check_external_vouchers=data['check_external_vouchers'],
+                                                                      )
                 }
             if data['method'] == 'shopee-mobile':
                 shopee = {
                     data['method']: payment_portal.generate_shopee_mobile(data['crm_id'], data['membership'], new_price, order_description,
-                                                       data['discount_code'], data['email'], data['phone'],
-                                                       data['name'],
-                                                       data['type'], price_reducing_code=data['voucher'],
-                                                       lead_source=data['lead_source']
-                                                         )
+                                                                          data['discount_code'], data['email'], data['phone'],
+                                                                          data['name'],
+                                                                          data['type'], price_reducing_code=data['voucher'],
+                                                                          lead_source=data['lead_source'],
+                                                                          check_external_vouchers=data['check_external_vouchers'],
+                                                                          )
                 }
-
+            self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
             **payoo_params,
             **momo_url,
@@ -285,10 +299,62 @@ class DiscountAPI(BaseLeadView):
     def get_new_price(self, discount_second, data):
         return discount_second.price(data['discount_code'], data['currency'], data['membership'])
 
+    def check_external_vouchers(self, vouchers):
+        """
+        :param vouchers: [{ provider: 'gotit', vouchers: [], total_amount: 0 }]
+        :returns: check if voucher is using by an user -> if not, call provider API
+        [{
+            'provider': 'gotit',
+            'vouchers': [
+                {
+                    'voucher': 'GOT_IT_VOUCHER',
+                    'amount': 0,
+                    'currency': 'vnd',
+                    'valid': True  # not using, not used
+                }
+            ],
+            'total_amount': 0,
+            'vouchers_str': 'GOT_IT_VOUCHER1,GOT_IT_VOUCHER2'
+        }]
+        """
+        for idx, val in enumerate(vouchers):
+            if val['provider'] == 'gotit':
+                reformat_vouchers = []
+                valid_vouchers = []
+                for voucher in val['vouchers']:
+                    _voucher = {
+                        'voucher': voucher,
+                        'amount': 0,
+                        'currency': 'vnd',
+                        'valid': False
+                    }
+                    used, using = GotitDiscountCode.is_used(voucher)
+                    if not used and not using:
+                        _voucher = GotItAPI.check_voucher(voucher)
+                    reformat_vouchers.append(_voucher)
+                    if _voucher['valid']:
+                        vouchers[idx]['total_amount'] += _voucher['amount']
+                        valid_vouchers.append(voucher)
+                vouchers[idx]['vouchers'] = reformat_vouchers
+                vouchers[idx]['vouchers_str'] = ",".join(valid_vouchers)
+        return vouchers
+
+    def mark_using_external_vouchers(self, email, external_vouchers):
+        # TODO: mark vouchers as using in tables like GotitDiscountCode
+        for val in external_vouchers:
+            if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
+                for data in val['vouchers']:
+                    if data['valid']:
+                        GotitDiscountCode.new(code=data['voucher'], user_id=email)
+
     def handle(self, data):
         order_description = self.check_first_price(data)
         if not order_description:
-            return self.bad_prie_response()
+            return self.bad_price_response()
+        data['check_external_vouchers'] = self.check_external_vouchers(data['external_vouchers'])
+        print(f'check_external_vouchers: {data["check_external_vouchers"]}')
+        sum_amount_external_vouchers = sum([obj['total_amount'] for obj in data['check_external_vouchers']])
+
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
@@ -299,6 +365,7 @@ class DiscountAPI(BaseLeadView):
                     data['new_price'] = data['price']
                     self.update_crm(data)
                 return {
+                    'check_external_vouchers': data['check_external_vouchers'],
                     **self.code_non_exist_response(),
                     **self.generate_payment_params(False, data['price'], order_description, data),
                 }
@@ -317,11 +384,12 @@ class DiscountAPI(BaseLeadView):
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 new_price = self.get_new_price(discount_second, data)
                 if is_valid and data['crm_id']:
-                    data['new_price'] = new_price
+                    # do not count external voucher reducing amount
+                    data['new_price'] = new_price  # note: keep internal reducing only for later step
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
                     data['voucher'] = ''  # avoid passing invalid data to post-payment process
-            if new_price == 0:
+            if new_price == 0:  # free voucher
                 # send sms data['phone']
                 signature = PhoneVerification.send_code(data['phone'], data['voucher'], data['membership'])
 
@@ -337,12 +405,17 @@ class DiscountAPI(BaseLeadView):
                     'new_price': new_price,
                     'message': is_valid if is_valid else message,
                 }
+            elif new_price <= sum_amount_external_vouchers:
+                # TODO: PhoneVerificationExternalVoucher
+                raise ValueError('Unhandled')
             else:
                 return {
+                    'check_external_vouchers': data['check_external_vouchers'],
                     'status_code': 'OK',
                     'can_apply': can_apply,
                     'is_valid': is_valid,
                     'new_price': new_price,
+                    'actual_amount': new_price - sum_amount_external_vouchers,
                     'message': is_valid if is_valid else message,
                     **self.generate_payment_params(is_valid, new_price, order_description, data)
                 }
@@ -353,6 +426,7 @@ class DiscountAPI(BaseLeadView):
                 data['new_price'] = data['price']
                 self.update_crm(data)
             return {
+                'check_external_vouchers': data['check_external_vouchers'],
                 'status_code': 'OK',
                 'is_valid': False,
                 'message': str(e),
@@ -376,12 +450,18 @@ class DiscountAPI(BaseLeadView):
             'order_no': data_dict.get('order_no', ''),
             'session_token': data_dict.get('session_token', ''),
             'pay_with_account': data_dict.get('pay_with_account', ''),
-            'web_tracking_lead_source': data_dict.get('web_tracking_lead_source',
-                                                      data_dict.get('lead_source', '')),
+            'web_tracking_lead_source': data_dict.get('web_tracking_lead_source', data_dict.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
             'cookie': request.COOKIES,
             'user_ip': real_ip(request),
             'device': get_device(request),
+            'external_vouchers': [
+                {
+                    'provider': 'gotit',
+                    'vouchers': data_dict.getlist('gotit_vouchers[]', []),
+                    'total_amount': 0,
+                }
+            ]
         }
         return data
 
@@ -543,6 +623,8 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
 
 class DiscountAPIFundiin(DiscountMultiAPI):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
+        if 'check_external_vouchers' not in data:
+            data['check_external_vouchers'] = []
         if is_valid:
             amt = new_price
         else:
@@ -561,11 +643,17 @@ class DiscountAPIFundiin(DiscountMultiAPI):
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
-                  'membership', 'discount_code', 'price', 'lead_source']
+                  'membership', 'discount_code', 'price', 'lead_source', 'check_external_vouchers']
         obj = {key: data.get(key, ' ') for key in fields}
         obj['second_discount_code'] = data.get('voucher', '')
-        obj['price'] = amt
+        _amount = int(amt) - sum([_['total_amount'] for _ in data['check_external_vouchers']])
+        _amount = max(int(_amount), 0)
+        obj['price'] = _amount
+        obj['amount'] = amt
+        obj['actual_amount'] = _amount
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
+        if is_success:
+            self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
             'fundiin_success': is_success,
             'fundiin_message': message,
@@ -639,11 +727,11 @@ class DiscountPayooQRCode(DiscountMultiAPI):
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         payoo_qr = payment_portal.generate_payoo_qr(amt,
-                                          order_description, data["membership"], data['name'], data['phone'],
-                                          data['email'], crm_id, data['discount_code'], data_type=data['type'],
-                                          lead_source=data['lead_source'],
-                                          price_reducing_code=data['voucher'],
-                                          )
+                                                    order_description, data["membership"], data['name'], data['phone'],
+                                                    data['email'], crm_id, data['discount_code'], data_type=data['type'],
+                                                    lead_source=data['lead_source'],
+                                                    price_reducing_code=data['voucher'],
+                                                    )
         return payoo_qr
 
 
@@ -775,9 +863,9 @@ class PayooForm(BaseLeadView):
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return HttpResponse(json.dumps(payment_portal.generate_payoo_params(amount_order,
-                                                                  order_description, membership, name, phone,
-                                                                  email, record_id, discount_code, data_type=_type,
-                                                                  lead_source=lead_source)
+                                                                            order_description, membership, name, phone,
+                                                                            email, record_id, discount_code, data_type=_type,
+                                                                            lead_source=lead_source)
                                        ), content_type='application/json')
 
 
@@ -827,16 +915,16 @@ class StripeSubOrder(BaseLeadView):
 
         obj = {
             'order_id': payment_portal.generate_stripe_sub_order(amount_order,
-                                                       order_description,
-                                                       membership,
-                                                       name,
-                                                       phone,
-                                                       email,
-                                                       record_id,
-                                                       discount_code,
-                                                       data_type=_type,
-                                                       lead_source=lead_source,
-                                                       extra_info=extra_info),
+                                                                 order_description,
+                                                                 membership,
+                                                                 name,
+                                                                 phone,
+                                                                 email,
+                                                                 record_id,
+                                                                 discount_code,
+                                                                 data_type=_type,
+                                                                 lead_source=lead_source,
+                                                                 extra_info=extra_info),
             'user_token': user_token,
         }
         return HttpResponse(json.dumps(obj), content_type='application/json')
@@ -852,7 +940,11 @@ class ShopeeQRCode(DiscountMultiAPI):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        return JsonResponse(res[self.payment_method])
+        obj = res[self.payment_method]
+        if 'actual_amount' in res:
+            print('ShopeeQRCode', obj['amount'], res['actual_amount'])
+            obj['amount'] = res['actual_amount']
+        return JsonResponse(obj)
 
 
 class ShopeeCode(DiscountMultiAPI):
@@ -865,7 +957,11 @@ class ShopeeCode(DiscountMultiAPI):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        return JsonResponse(res[self.payment_method])
+        obj = res[self.payment_method]
+        if 'actual_amount' in res:
+            print('ShopeeCode', obj['amount'], res['actual_amount'])
+            obj['amount'] = res['actual_amount']
+        return JsonResponse(obj)
 
 
 class PayooQRCode(DiscountMultiAPI):

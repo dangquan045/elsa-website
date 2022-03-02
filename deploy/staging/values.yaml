@@ -50,6 +50,7 @@ website:
     SHOPEE_CLIENT_ID_APP: "11000339"
     SHOPEE_MERCHANT_EXT_ID: Elsa_Speaker
     SHOPEE_STORE_EXT_ID: Elsa_Speaker
+    GOTIT_API: https://pos-stg.gotit.vn
 
 wordpress:
   image:

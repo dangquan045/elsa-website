@@ -2,7 +2,7 @@ import time as tm
 import gspread
 from django.conf import settings
 from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking
-from discount.models import UniqueDiscountCode
+from discount.models import UniqueDiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.payment_views import PayPal, MojoReturn
 from elsawebsite.utils.affiliate_tracking import AffiliateRerun
@@ -103,6 +103,22 @@ class AffiliateRerunFailCase(View):
 class ClearUsingCron(View):
     def get(self, request):
         UniqueDiscountCode.clean_using_ten_mins()
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class ClearUsingGotitVoucherCron(View):
+    def get(self, request):
+        GotitDiscountCode.clean_using_ten_mins()
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class ClearUsedGotitVoucherCron(View):
+    def get(self, request):
+        GotitDiscountCode.clean_used()
         return HttpResponse(json.dumps({
             'job': 'finish',
         }), content_type='application/json', status=200)
