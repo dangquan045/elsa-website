@@ -385,10 +385,6 @@ class UniqueDiscountCode(UniqueDiscountCodeAbstract):
         ]
 
 
-class HistoryUniqueDiscountCode(UniqueDiscountCodeAbstract):
-    pass
-
-
 class DiscountCodeRestriction(models.Model):
     code = models.CharField(max_length=20, unique=True)
     allow = JSONField(null=True)
@@ -447,9 +443,10 @@ class GotitDiscountCodeAbstract(models.Model):
     @classmethod
     def clean_used(cls):
         # move to historical table
-        _ = cls.objects.filter(used=True)
-        HistoryGotitDiscountCode.objects.bulk_create(_)
-        _.delete()
+        # _ = cls.objects.filter(used=True)
+        # HistoryGotitDiscountCode.objects.bulk_create(_)
+        # _.delete()
+        pass
 
     @classmethod
     def clean_using_three_days(cls):
@@ -488,7 +485,3 @@ class GotitDiscountCode(GotitDiscountCodeAbstract):
             # for clean using code
             models.Index(fields=['used', 'using', 'last_modified'], name='gotit_discount_code_idx'),
         ]
-
-
-class HistoryGotitDiscountCode(GotitDiscountCodeAbstract):
-    pass
