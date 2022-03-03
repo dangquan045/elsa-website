@@ -9,7 +9,9 @@
             <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
             {% endif %}
         {% else %}
-        <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
+            {% if not configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix_default or discount_code in configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix_default or lead_source in configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix_default %}
+            <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
+            {% endif %}
         {% endif %}
     </div>
 </div>
