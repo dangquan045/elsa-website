@@ -244,7 +244,7 @@ class DiscountCode(models.Model):
         cls.objects.filter(code__iexact=code).update(applied=F('applied') + 1)
 
 
-class UniqueDiscountCode(models.Model):
+class UniqueDiscountCodeAbstract(models.Model):
     unique_code = models.CharField(max_length=40, primary_key=True)
     discount_code = models.CharField(max_length=20, null=True)
     input_code = models.CharField(max_length=40, null=True, blank=True)
@@ -262,10 +262,7 @@ class UniqueDiscountCode(models.Model):
     last_modified = models.DateTimeField(auto_now=True)
 
     class Meta:
-        indexes = [
-            models.Index(fields=['used', 'using', 'last_modified'], name='unique_discount_code_idx'),
-            models.Index(fields=['method','used', 'using', 'last_modified'], name='udc_method_idx')
-        ]
+        abstract = True
 
     @classmethod
     def is_exist(cls, code):
@@ -380,7 +377,15 @@ class UniqueDiscountCode(models.Model):
         return [price_reducing_second_code]
 
 
-class HistoryUniqueDiscountCode(UniqueDiscountCode):
+class UniqueDiscountCode(UniqueDiscountCodeAbstract):
+    class Meta:
+        indexes = [
+            models.Index(fields=['used', 'using', 'last_modified'], name='unique_discount_code_idx'),
+            models.Index(fields=['method','used', 'using', 'last_modified'], name='udc_method_idx')
+        ]
+
+
+class HistoryUniqueDiscountCode(UniqueDiscountCodeAbstract):
     pass
 
 
@@ -396,7 +401,7 @@ class DiscountCodeRestriction(models.Model):
             return None
 
 
-class GotitDiscountCode(models.Model):
+class GotitDiscountCodeAbstract(models.Model):
 
     code = models.CharField(max_length=20, unique=True)
     user_id = models.CharField(max_length=100)
@@ -412,10 +417,7 @@ class GotitDiscountCode(models.Model):
     last_modified = models.DateTimeField(auto_now=True)
 
     class Meta:
-        indexes = [
-            # for clean using code
-            models.Index(fields=['used', 'using', 'last_modified'], name='gotit_discount_code_idx'),
-        ]
+        abstract = True
 
     def __repr__(self):
         return self.code
@@ -480,5 +482,13 @@ class GotitDiscountCode(models.Model):
         return False
 
 
-class HistoryGotitDiscountCode(GotitDiscountCode):
+class GotitDiscountCode(GotitDiscountCodeAbstract):
+    class Meta:
+        indexes = [
+            # for clean using code
+            models.Index(fields=['used', 'using', 'last_modified'], name='gotit_discount_code_idx'),
+        ]
+
+
+class HistoryGotitDiscountCode(GotitDiscountCodeAbstract):
     pass
