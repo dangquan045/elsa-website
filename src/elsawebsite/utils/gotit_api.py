@@ -46,7 +46,6 @@ class GotItAPI:
             }
             """
             response = requests.post(settings.GOTIT_API + "/check.json", json=payload)
-            print(f"Got It check voucher: {response.status_code} {response.text}")
             if response.status_code == 200:
                 obj = response.json()
                 if obj["valid"]:
@@ -56,11 +55,11 @@ class GotItAPI:
                     logger.warning(f"Got It check voucher err: {obj['message']}")
             elif response.status_code == 500:
                 message = response.json()["message"]
-                logger.exception(f"Got It check voucher err: {response.status_code} {message}")
+                logger.warning(f"Got It check voucher err: {response.status_code} {message} {payload}")
             else:
-                logger.exception(f"Got It check voucher err: {response.status_code} {response.text}")
+                logger.warning(f"Got It check voucher err: {response.status_code} {response.text} {payload}")
         except:
-            logger.exception(f"Got It check voucher err")
+            logger.warning(f"Got It check voucher err {payload}")
         return data
 
     @staticmethod
