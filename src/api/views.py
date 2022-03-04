@@ -138,7 +138,7 @@ class ZohoCODStageChange(SmsService):
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             Affiliate.postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
-                                                               price=amount, reason="")
+                                    price=amount, reason="")
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
@@ -595,6 +595,8 @@ class LocationWardView(View):
 
 class LandingPageB2BView(View):
     captcha = False
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_V2_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_V2_SITE_KEY,
         'captcha': captcha
@@ -611,13 +613,12 @@ class LandingPageB2BView(View):
     def check_captcha(self, request):
         if self.captcha:
             user_ip = real_ip(request)
-            CAPTCHA_URL = settings.CAPTCHA_URL
             values = {
-                'secret': settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY,
+                'secret': self.captcha_secret_key,
                 'response': json.loads(request.body).get(u'g-recaptcha-response', None),
                 'remoteip': user_ip,
             }
-            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            captcha_response = requests.post(settings.CAPTCHA_URL, params=values)
             result = json.loads(captcha_response.text)['success']
             return result
         return True
@@ -794,9 +795,9 @@ class LandingPageB2BView(View):
                 text_content = plaintext.render(email_fill_dict)
                 html_content = htmly.render(email_fill_dict)
             email.send_mail_v3_async(
-                    to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
-                    text_body=text_content, html_body=html_content, from_addr=self.receiver_email
-                )
+                to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
+                text_body=text_content, html_body=html_content, from_addr=self.receiver_email
+            )
         else:
             # In case the contact already exist
             self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
@@ -868,7 +869,6 @@ class ShopeePayStatus(View):
 
 
 class PartnerRegistry(View):
-
     email_template_folder = 'emails/affiliates'
     receiver_email = "b2bsupport@elsanow.io"
     if settings.ELSA_STAGE in ('development', 'staging'):
@@ -1043,17 +1043,17 @@ class PartnerRegistry(View):
         self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
         self.send_email_to_b2bsupport(name, job_title, company_name, city, country, detail_inquiry, contact_email)
         return HttpResponse(status=200, content=json.dumps(json_resp))
-        
-    def send_email_to_b2bsupport(self,name, job_title, company_name, city, country, detail_inquiry, contact_email):
+
+    def send_email_to_b2bsupport(self, name, job_title, company_name, city, country, detail_inquiry, contact_email):
         plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
         htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
         email_fill_dict = {
             "name": name,
-            "job_title":job_title,
+            "job_title": job_title,
             "organization": company_name,
             "city": city,
-            "country":country,
-            "detailed_inquiry":detail_inquiry
+            "country": country,
+            "detailed_inquiry": detail_inquiry
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
@@ -1437,7 +1437,6 @@ class CheckMomo(View):
                 data.append(_)
         return data
 
-
     def get(self, request):
         transaction_id = request.GET.get('transaction_id')
         if not transaction_id:
@@ -1576,7 +1575,7 @@ class CheckMomo(View):
                             )
         return HttpResponse(template.render(RequestContext(request)))
 
-# contact form submit API
+
 class ContactSubmit(View):
     captcha = True
 
@@ -1631,3 +1630,78 @@ class ContactSubmit(View):
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
             html_body=html_content, from_addr=contact_email
         )
+
+
+class RequestAPIKey(LandingPageB2BView):
+    def send_email(self, contact_name, contact_email):
+        plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
+        htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
+        email_fill_dict = {
+            "contact_name": contact_name,
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        email.send_mail_v3_async(
+            to_addrs=[contact_email], subject="Greetings from ELSA! We’ve got your inquiry",
+            text_body=text_content, html_body=html_content, from_addr=self.receiver_email
+        )
+
+    def send_hubspot(self):
+        pass
+
+    def post(self, request):
+        request_data = request.body
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        logger.info(f"Hubspot DEBUG: {json_data}")
+
+        contact_email = json_data.get("email")
+        first_name = json_data.get('first_name')
+        last_name = json_data.get('last_name')
+        name = first_name + " " + last_name
+        organization_name = json_data.get("company_name")
+        phone_number = json_data.get("phone_number")
+
+        if not contact_email or not name or not organization_name or not phone_number:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        country = json_data.get('country', '')
+        plan = json_data.get('plan', '')
+        inquiry = json_data.get('inquiry', '')
+
+        self.send_email(contact_name=name, contact_email=contact_email)
+        """
+        # search email/phone_number before create new hubspot contact object
+        hubspot_tool = HubSpotTool()
+        contact_id = hubspot_tool.get_contact_id(email=contact_email, phone_number=phone_number)
+        if not contact_id:
+            # In case the contact does not exist
+            logger.info(f"Hubspot lead with information: email: {contact_email}, phone: {phone_number}")
+            self.send_email(contact_name=name, contact_email=contact_email)
+        else:
+            # In case the contact already exist
+            json_resp = {
+                "success": False,
+                "error_code": "CONTACT_EXISTS"
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+        """
+        json_resp = {
+            "success": True
+        }
+        return HttpResponse(status=200, content=json.dumps(json_resp))
