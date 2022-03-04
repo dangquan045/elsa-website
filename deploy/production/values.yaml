@@ -53,6 +53,7 @@ website:
     SHOPEE_MERCHANT_EXT_ID: ELSASPEAK_2050464
     SHOPEE_STORE_EXT_ID: ELSASPEAK_01
     GOTIT_API: https://pos.gotit.vn
+    SPEECH_SCORE_AUDIO_URL: https://pool.elsanow.io/api/v2/score_audio_elsa
 
 wordpress:
   image:
@@ -87,7 +88,7 @@ cronjob:
   image:
     repository: registry.gitlab.com/elsacorp/infrastructure/kube-helm/curl
     tag: latest
-    secret: gitlab-registry 
+    secret: gitlab-registry
   crons:
     dhl-tracking:
       schedule: "*/6 * * * *"
