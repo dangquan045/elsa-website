@@ -138,7 +138,7 @@ class ZohoCODStageChange(SmsService):
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             Affiliate.postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
-                                                               price=amount, reason="")
+                                    price=amount, reason="")
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
@@ -794,9 +794,9 @@ class LandingPageB2BView(View):
                 text_content = plaintext.render(email_fill_dict)
                 html_content = htmly.render(email_fill_dict)
             email.send_mail_v3_async(
-                    to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
-                    text_body=text_content, html_body=html_content, from_addr=self.receiver_email
-                )
+                to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
+                text_body=text_content, html_body=html_content
+            )
         else:
             # In case the contact already exist
             self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
@@ -854,7 +854,7 @@ class LandingPageB2BView(View):
         subject = self.email_subject if _type == "New" else self.duplicate_email_subject
         email.send_mail_v3_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content, from_addr=self.receiver_email
+            html_body=html_content
         )
 
 
@@ -868,7 +868,6 @@ class ShopeePayStatus(View):
 
 
 class PartnerRegistry(View):
-
     email_template_folder = 'emails/affiliates'
     receiver_email = "b2bsupport@elsanow.io"
     if settings.ELSA_STAGE in ('development', 'staging'):
@@ -1043,24 +1042,24 @@ class PartnerRegistry(View):
         self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
         self.send_email_to_b2bsupport(name, job_title, company_name, city, country, detail_inquiry, contact_email)
         return HttpResponse(status=200, content=json.dumps(json_resp))
-        
-    def send_email_to_b2bsupport(self,name, job_title, company_name, city, country, detail_inquiry, contact_email):
+
+    def send_email_to_b2bsupport(self, name, job_title, company_name, city, country, detail_inquiry, contact_email):
         plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
         htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
         email_fill_dict = {
             "name": name,
-            "job_title":job_title,
+            "job_title": job_title,
             "organization": company_name,
             "city": city,
-            "country":country,
-            "detailed_inquiry":detail_inquiry
+            "country": country,
+            "detailed_inquiry": detail_inquiry
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject
         email.send_mail_v3_async(
             to_addrs=[contact_email], subject=subject, text_body=text_content,
-            html_body=html_content, from_addr=self.receiver_email
+            html_body=html_content
         )
 
 
@@ -1437,7 +1436,6 @@ class CheckMomo(View):
                 data.append(_)
         return data
 
-
     def get(self, request):
         transaction_id = request.GET.get('transaction_id')
         if not transaction_id:
@@ -1576,6 +1574,7 @@ class CheckMomo(View):
                             )
         return HttpResponse(template.render(RequestContext(request)))
 
+
 # contact form submit API
 class ContactSubmit(View):
     captcha = True
@@ -1629,5 +1628,5 @@ class ContactSubmit(View):
         subject = self.email_subject
         email.send_mail_v3_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content, from_addr=contact_email
+            html_body=html_content
         )
