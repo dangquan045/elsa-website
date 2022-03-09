@@ -49,7 +49,7 @@ def send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=
             if bcc_to_admins:
                 send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=False)
     except Exception as e:
-        logger.warning(f"Send Email failed {str(e)}")
+        logger.warning(f"Send Email failed {str(e)} {data}")
         pf.send_email(subject, body, settings.EMAIL_HOST_USER, [to_addrs] if isinstance(to_addrs, str) else to_addrs)
 
 
@@ -108,7 +108,7 @@ def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), 
             if bcc_to_admins:
                 send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=False)
     except Exception as e:
-        logger.warning(f"Send Email V2 failed {str(e)}")
+        logger.warning(f"Send Email V2 failed {str(e)} {data}")
         pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
                       [to_addrs] if isinstance(to_addrs, str) else to_addrs,
                       html=html_body)
@@ -191,7 +191,7 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
         sg = SendGridAPIClient(api_key=settings.SENDGRID_KEY_B2B)
         sg.send(data)
     except SendGridException as send_error:
-        logger.warning(f"Send Email V3 failed {str(send_error)}")
+        logger.warning(f"Send Email V3 failed {str(send_error)} {data}")
         pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
                       [to_addrs] if isinstance(to_addrs, str) else to_addrs,
                       html=html_body)
@@ -251,8 +251,7 @@ def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body, tra
         if res.status_code <= 200 or res.status_code >= 300:
             logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
     except Exception as e:
-        logger.exception("Send Email failed")
-        logger.warning(e)
+        logger.warning(f"Send Email v2 user failed {str(e)} {data}")
         pf.send_email(subject, text_body, from_address,
                       [to_addrs] if isinstance(to_addrs, str) else to_addrs,
                       html=html_body)
