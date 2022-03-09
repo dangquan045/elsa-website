@@ -160,7 +160,9 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
     var object = {
         value: sessionToken,
         profile: {email: email, userId: userId, type: type},
-        timestamp: new Date().getTime()
+        timestamp: new Date().getTime(),
+        lead_source: LEAD_SOURCE,
+        discount_code: DISCOUNT_CODE,
     }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
