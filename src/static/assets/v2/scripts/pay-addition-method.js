@@ -109,7 +109,6 @@ var showPayErrorAlert = function (message) {
     setTimeout(function () {
         $("#pay-error").fadeOut(1500);
     }, 4000);
-    trackingError({errorMessage: message})
 }
 
 var showModal = function () {
