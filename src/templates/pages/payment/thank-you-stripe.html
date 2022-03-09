@@ -374,6 +374,14 @@
             }
         };
 
+        var getSessionLeadSource = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object && object.lead_source) {
+                return object.lead_source;
+            }
+            return '';
+        };
+
         var getUserToken = function () {
             var object = JSON.parse(localStorage.getItem("session_token"));
             if (object) {
@@ -414,25 +422,25 @@
                     },
                     success: function (data, textStatus, jQxhr) {
                         if (data.status === 'active') {
-                            // $('.success').show();
-                            // $('.voucher-redeem').show();
                             var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
                             amount = amt;
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
-                            checkLeadSourceByOrder(data.order_id);
+                            checkLeadSourceByOrder(data.order_id, amt);
+                            $('.success').show();
+                            $('.voucher-redeem').show();
                         }
                         if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
                             if (data.detail) {
                                 $('.inactive').append(data.detail).show();
                             }
-                            stopLoadingL();
                         }
                         if (data.status == 'pending') {
                             $('.voucher-not-created').show();
-                            stopLoadingL();
                         }
+
+                        stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         stopLoadingL();
@@ -534,30 +542,11 @@
             }
         };
 
-        var checkLeadSourceByOrder = function (order_id) {
-            $.ajax({
-                url: '/payment/stripe/check-lead-source',
-                dataType: 'json',
-                type: 'get',
-                contentType: 'application/json',
-                data: {
-                    order_id: order_id,
-                },
-                success: function (data, textStatus, jQxhr) {
-                    if (data.lead_source && data.lead_source.toUpperCase() === 'AFFSHAREASALE') {
-                        shareASaleEvent(order_id, amount);
-                    }
-                },
-                error: function (jqXhr, textStatus, errorThrown) {
-                    console.log(errorThrown);
-                    trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
-                },
-                complete: function() {
-                    $('.success').show();
-                    $('.voucher-redeem').show();
-                    stopLoadingL();
-                }
-            });
+        var checkLeadSourceByOrder = function (order_id, order_amount) {
+            const session_lead_source = getSessionLeadSource();
+            if (session_lead_source && session_lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                shareASaleEvent(order_id, order_amount);
+            }
         };
 
         // handle call api payment to check payment success/fail
