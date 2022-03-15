@@ -19,6 +19,8 @@ nginx:
       memory: 50Mi
   cache:
     enabled: false
+  s3_url: elsaspeak.com.s3-website-ap-southeast-1.amazonaws.com
+
 
 website:
   resources:

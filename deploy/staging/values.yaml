@@ -15,6 +15,7 @@ nginx:
     name: STATIC
     config: /etc/nginx/cache levels=1:2 keys_zone=STATIC:10m inactive=24h max_size=1g
   resources: {}
+  s3_url: web-stag.elsanow.co.s3-website-ap-southeast-1.amazonaws.com
 
 website:
   resources:
