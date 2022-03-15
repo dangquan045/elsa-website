@@ -1,0 +1,12 @@
+Hi BD team,
+
+A new request API Key has been created
+Contact: {{ contact_name }}
+Email: {{ contact_email }}
+Company name: {{ company_name }}
+Country: {{ country }}
+Phone number: {{ contact_phone_number }}
+Plan: {{ plan }}
+Detail: {{ note }}
+
+Happy closing!
