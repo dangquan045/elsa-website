@@ -1643,7 +1643,28 @@ class RequestAPIKey(LandingPageB2BView):
         html_content = htmly.render(email_fill_dict)
         email.send_mail_v3_async(
             to_addrs=[contact_email], subject="Greetings from ELSA! We’ve got your inquiry",
-            text_body=text_content, html_body=html_content, from_addr=self.receiver_email
+            text_body=text_content, html_body=html_content
+        )
+
+    def send_email_to_support(self, company_name, contact_name, contact_email, country, contact_phone_number, note, plan):
+        plaintext = get_template('emails/request-api-notify-en.txt')
+        htmly = get_template('emails/request-api-notify-en.html')
+        email_fill_dict = {
+            "company_name": company_name,
+            "contact_name": contact_name,
+            "contact_email": contact_email,
+            "country": country,
+            "contact_phone_number": contact_phone_number,
+            "plan": plan,
+            "note": note,
+            # "company_hubspot_url": self.base_hubspot_company_url.format(company_id),
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        subject = 'New request API Key'
+        email.send_mail_v3_async(
+            to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
+            html_body=html_content
         )
 
     def send_hubspot(self):
@@ -1670,10 +1691,10 @@ class RequestAPIKey(LandingPageB2BView):
         first_name = json_data.get('first_name')
         last_name = json_data.get('last_name')
         name = first_name + " " + last_name
-        organization_name = json_data.get("company_name")
+        company_name = json_data.get("company_name")
         phone_number = json_data.get("phone_number")
 
-        if not contact_email or not name or not organization_name or not phone_number:
+        if not contact_email or not name or not company_name or not phone_number:
             json_resp = {
                 "success": False,
                 "error_code": "MISSING_IN_REQUEST",
@@ -1685,6 +1706,13 @@ class RequestAPIKey(LandingPageB2BView):
         inquiry = json_data.get('inquiry', '')
 
         self.send_email(contact_name=name, contact_email=contact_email)
+        self.send_email_to_support(company_name=company_name,
+                                   contact_name=name,
+                                   contact_email=contact_email,
+                                   contact_phone_number=phone_number,
+                                   note=inquiry,
+                                   plan=plan,
+                                   country=country)
         """
         # search email/phone_number before create new hubspot contact object
         hubspot_tool = HubSpotTool()
