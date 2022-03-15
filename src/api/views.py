@@ -796,7 +796,7 @@ class LandingPageB2BView(View):
                 html_content = htmly.render(email_fill_dict)
             email.send_mail_v3_async(
                 to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
-                text_body=text_content, html_body=html_content, from_addr=self.receiver_email
+                text_body=text_content, html_body=html_content
             )
         else:
             # In case the contact already exist
@@ -855,7 +855,7 @@ class LandingPageB2BView(View):
         subject = self.email_subject if _type == "New" else self.duplicate_email_subject
         email.send_mail_v3_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content, from_addr=self.receiver_email
+            html_body=html_content
         )
 
 
@@ -1060,7 +1060,7 @@ class PartnerRegistry(View):
         subject = self.email_subject
         email.send_mail_v3_async(
             to_addrs=[contact_email], subject=subject, text_body=text_content,
-            html_body=html_content, from_addr=self.receiver_email
+            html_body=html_content
         )
 
 
@@ -1628,7 +1628,7 @@ class ContactSubmit(View):
         subject = self.email_subject
         email.send_mail_v3_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content, from_addr=contact_email
+            html_body=html_content
         )
 
 

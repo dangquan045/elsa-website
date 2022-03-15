@@ -52,7 +52,6 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
-        // trackingError({errorMessage: 'stripePaymentMethodHandler: ' + result.error.message});
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
         var token = result.token.id;
@@ -166,7 +165,6 @@ var payWithCard = function (json) {
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
                 $('#pay-conflict-error').show();
             }
-            // trackingError({errorMessage: "Stripe: " + jqXhr.responseJSON.detail})
         }
     });
 };
@@ -201,7 +199,6 @@ var payWithCardSubscription = function (token, json) {
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
                 $('#pay-conflict-error').show();
             }
-            // trackingError({errorMessage: "Stripe: " + jqXhr.responseJSON.detail})
         }
     });
 };
@@ -278,7 +275,6 @@ var onetimeStripeOrder = function (token) {
             stopLoadingL();
             unlockStripeSubmit();
             showUpgradeErrorModal();
-            // trackingError({errorMessage: "Check discount stripe onetime: " + status + " " + error});
         });
     }
 };
@@ -306,7 +302,6 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
         }
     }).fail(function (xhr, status, error) {
         showUpgradeErrorModal();
-        // trackingError({errorMessage: "Check discount stripe subscription: " + status + " " + error});
     });
 };
 
@@ -353,7 +348,6 @@ function getPayments() {
         },
     }).fail(function (xhr, status, error) {
         showUpgradeErrorModal();
-        // trackingError({errorMessage: "Check stripe payment methods: " + status + " " + error});
     });
 }
 
@@ -376,7 +370,6 @@ async function onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracki
         stopLoadingL();
     } catch (error) {
         console.log(error);
-        // trackingError({errorMessage: "Stripe onetime order: " + error});
     }
 }
 
@@ -389,7 +382,6 @@ async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_l
         getProducts(_package);
     } catch (error) {
         console.log(error);
-        // trackingError({errorMessage: "stripe subscription order: " + error});
     }
     stopLoadingL();
 }
