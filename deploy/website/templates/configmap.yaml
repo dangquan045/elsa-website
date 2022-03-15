@@ -62,6 +62,24 @@ data:
       location /assets/img/upload/ {
         autoindex on;
       }
+      # ---------------- Landing Page ---------------------------
+      location = /elsa-api {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
+      location ~ "^/([a-z]{2,2}/)(elsa-api)" {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
+
+      location ~ "^/s3/" {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
+
 
       # ---------------- WEBSITE ---------------------------
       # Influencer #
