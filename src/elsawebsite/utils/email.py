@@ -118,22 +118,26 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
     data = dict()
     if type(to_addrs) in (list, tuple):
         to = [{"email": to_addr} for to_addr in to_addrs]
+        if to_addrs[0] == 'b2bsupport@elsanow.io':
+            cc_to_b2bsupport = False
     else:
         to = [{"email": to_addrs}]
+        if to_addrs == 'b2bsupport@elsanow.io':
+            cc_to_b2bsupport = False
 
     if not bcc_to_admins:
         if not cc_to_b2bsupport:
             data['personalizations'] = [{"to": to}]
         else:
             data['personalizations'] = [{
-            "to": to,
-            "cc": [
-                {
-                    "email": 'b2bsupport@elsanow.io',
-                    "name": 'B2B SUPPORT'
-                } 
-            ],
-        }]
+                "to": to,
+                "cc": [
+                    {
+                        "email": 'b2bsupport@elsanow.io',
+                        "name": 'B2B SUPPORT'
+                    }
+                ],
+            }]
     else:
         if not cc_to_b2bsupport:
             data['personalizations'] = [{
@@ -147,20 +151,20 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
             }]
         else:
             data['personalizations'] = [{
-            "to": to,
-            "bcc": [
+                "to": to,
+                "bcc": [
                     {
                         "email": email[1],
                         "name": email[0]
                     } for email in settings.ADMINS
                 ],
-            "cc": [
-                {
-                    "email": 'b2bsupport@elsanow.io',
-                    "name": 'B2B SUPPORT'
-                } 
-            ],
-        }]
+                "cc": [
+                    {
+                        "email": 'b2bsupport@elsanow.io',
+                        "name": 'B2B SUPPORT'
+                    }
+                ],
+            }]
     ELSA_EMAIL = from_addr
     ELSA_EMAIL_NAME = "ELSA"
     EMAIL_SENDER_TEMPLATE = {
