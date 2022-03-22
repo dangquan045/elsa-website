@@ -6,7 +6,7 @@ import unittest
 
 
 # Write your test case here
-from api.cache_model import HtmlCacheKeys
+from api.models_cache import HtmlCacheKeys
 from elsawebsite.utils import s3
 from influencers.models import Influencer
 
