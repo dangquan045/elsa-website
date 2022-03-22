@@ -25,7 +25,7 @@ from django.utils import timezone
 from django.conf import settings
 from django.views.decorators.http import require_GET
 
-from api.fundiin import CreateOrder
+from api.views_fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction, GotitDiscountCode

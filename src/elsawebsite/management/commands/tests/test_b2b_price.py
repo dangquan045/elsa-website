@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 
-from api.b2b_payment import CheckPaypal
+from api.views_b2b_payment import CheckPaypal
 
 
 class Command(BaseCommand):

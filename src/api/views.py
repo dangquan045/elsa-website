@@ -18,7 +18,7 @@ from django.views import View
 from django.utils.decorators import method_decorator
 from ratelimit.decorators import ratelimit
 
-from api.cache_model import HtmlCacheKeys
+from api.models_cache import HtmlCacheKeys
 from api.config import prices
 from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (

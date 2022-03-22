@@ -8,7 +8,7 @@ from django.utils.translation import ugettext_lazy
 from django.views import View
 from django.http import HttpResponseNotFound, HttpResponse
 
-from api.cache_model import HtmlCacheKeys
+from api.models_cache import HtmlCacheKeys
 from configuration.data import get_elsa_info
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView

@@ -2,7 +2,7 @@ import json
 
 from django.core.management.base import BaseCommand, CommandError
 from django.http import HttpRequest
-from api.assessment_test import SaveAction
+from api.views_assessment_test import SaveAction
 
 
 class Command(BaseCommand):

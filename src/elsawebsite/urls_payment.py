@@ -1,7 +1,7 @@
 from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 
-from api import fundiin
+from api import views_fundiin
 from elsawebsite import payment_views, baseviews
 from elsawebsite import lead_views
 from elsawebsite import landing_views
@@ -45,9 +45,9 @@ urlpatterns = [
     url(r"^stripe/checkout$", payment_views.StripeCheckout.as_view(), name="stripe_checkout"),
     url(r"^stripe/check-lead-source", payment_views.AjaxCheckLeadByOrder.as_view(), name="stripe_check_lead_source"),
     # Fundiin
-    url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
-    url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
-    url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
+    url(r"^fundiin/update_tags$", views_fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
+    url(r"^fundiin/update_payment$", views_fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
+    url(r"^fundiin/order_detail", views_fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-all", landing_views.QuantityPaymentAllPackages.as_view(), name="quantity-payment-all"),

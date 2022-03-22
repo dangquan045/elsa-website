@@ -12,7 +12,7 @@ from django.core.management.base import BaseCommand
 import unittest
 import copy
 
-from api.test_views import TestModel
+from api.views_test import TestModel
 from elsawebsite.utils import crm_client_handler
 from zohoelsa.models import LeadsFake, Leads
 from .zoho_data_sample import lead_data
