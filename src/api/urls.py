@@ -82,7 +82,8 @@ urlpatterns = [
 	url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),
 	url(r"^proxy/pronounce", views_proxy.SpeechAPI.as_view(), name="proxy-pronounce"),
 	url(r"^contact/submit$", views.ContactSubmit.as_view(), name="contact-submit"),
-	url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="contact-submit"),
+	url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
 	url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
+	url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
 ]
 

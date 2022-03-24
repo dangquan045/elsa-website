@@ -201,6 +201,74 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
                       html=html_body)
 
 
+def send_mail_v4(to_addrs: [], subject: str, text_body: str, html_body: str, tracking_category=(),
+                 bcc_to_admins=True, cc_to_b2bsupport=True, from_addr="support@elsaspeak.io", attachment=None):
+    from sendgrid.helpers.mail import (
+        Mail, From, To, Cc, Bcc, Subject, Content, Attachment, Personalization, MimeType,
+        FileName, FileContent, FileType, Disposition, Category, TrackingSettings,
+        ClickTracking, SubscriptionTracking, OpenTracking, OpenTrackingSubstitutionTag
+    )
+
+    CS_EMAIL = 'b2bsupport@elsanow.io'
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        CS_EMAIL = "staging-b2bsupport@elsanow.io"
+
+    message = Mail()
+    message.subject = Subject(subject)
+    message.content = Content(MimeType.text, text_body)
+    message.content = Content(MimeType.html, html_body)
+    message.from_email = From(from_addr, "ELSA")
+
+    for to_addr in to_addrs:
+        personalization = Personalization()
+        personalization.add_to(To(to_addr))
+
+        if to_addr == CS_EMAIL:
+            cc_to_b2bsupport = False
+
+        if cc_to_b2bsupport:
+            personalization.add_cc(Cc(CS_EMAIL, "B2B SUPPORT"))
+
+        if bcc_to_admins:
+            for _email in settings.ADMINS:
+                personalization.add_bcc(Bcc(_email[1], _email[0]))
+
+        message.add_personalization(personalization)
+
+    if tracking_category:
+        tracking_settings = TrackingSettings()
+        tracking_settings.click_tracking = ClickTracking(True, True)
+        tracking_settings.open_tracking = OpenTracking(True, OpenTrackingSubstitutionTag("%opentrack"))
+        tracking_settings.subscription_tracking = SubscriptionTracking(False)
+        message.tracking_settings = tracking_settings
+        if isinstance(tracking_category, tuple):
+            message.category = [
+                Category(_) for _ in tracking_category
+            ]
+        else:
+            message.category = Category(tracking_category)
+
+    if attachment is not None:
+        message.attachment = [
+            Attachment(
+                file_content=FileContent(attachment['file_content']),
+                file_name=FileName(attachment['file_name']),
+                file_type=FileType(attachment['file_type']),
+                disposition=Disposition("attachment")
+            )
+        ]
+    try:
+        sg = SendGridAPIClient(api_key=settings.SENDGRID_KEY)
+        response = sg.send(message)
+        # print(response.status_code, response.body, response.headers)
+    except SendGridException as send_error:
+        # print(send_error, message)
+        logger.warning(f"Send Email V4 failed {str(send_error)} {message}")
+        pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
+                      [to_addrs] if isinstance(to_addrs, str) else to_addrs,
+                      html=html_body, attachment=attachment)
+
+
 @pf.run_async_in_thread
 def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body, tracking_category=()):
     print(f'send email to {to_addrs} {subject} {text_body}')
@@ -274,3 +342,8 @@ def send_mail_v2_async(*args, **kwargs):
 @pf.run_async_in_thread  # to avoid customers have to wait to long
 def send_mail_v3_async(*args, **kwargs):
     return send_mail_v3(*args, **kwargs)
+
+
+@pf.run_async_in_thread  # to avoid customers have to wait to long
+def send_mail_v4_async(*args, **kwargs):
+    return send_mail_v4(*args, **kwargs)
