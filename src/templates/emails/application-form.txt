@@ -1,0 +1,9 @@
+First Name: {{ first_name }}
+Last Name: {{ last_name }}
+Email: {{ email }}
+Phone Number: {{ phone_number }}
+URL of LinkedIn profile: {{ profile_url }}
+City: {{ city }}
+Country: {{ country }}
+Note: {{ note }}
+Attach Resume

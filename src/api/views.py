@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import hmac
 import json
@@ -8,9 +9,11 @@ from datetime import datetime
 from urllib import parse
 
 import hubspot.crm as b2bcrm
+import pylibmagic
+import magic
 import requests
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template import Template, RequestContext
 from django.template.loader import get_template
@@ -1733,3 +1736,70 @@ class RequestAPIKey(LandingPageB2BView):
             "success": True
         }
         return HttpResponse(status=200, content=json.dumps(json_resp))
+
+
+class ApplicationForm(View):
+    def send_email(self, payload, receiver_email, attachment):
+        plaintext = get_template('emails/application-form.txt')
+        htmly = get_template(f'emails/application-form.html')
+        email_fill_dict = {
+            'first_name': payload.get('first_name', ''),
+            'last_name': payload.get('last_name', ''),
+            'email': payload.get('email', ''),
+            'phone_number': payload.get('phone_number', ''),
+            'profile_url': payload.get('profile_url', ''),
+            'city': payload.get('city', ''),
+            'country': payload.get('country', ''),
+            'note': payload.get('note', ''),
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        email.send_mail_v4_async(
+            to_addrs=[receiver_email], subject='New Application', cc_to_b2bsupport=False,
+            text_body=text_content, html_body=html_content, attachment=attachment
+        )
+
+    def post(self, request):
+        error = {}
+        attachment = None
+        if 'first_name' not in request.POST:
+            error['first_name'] = 'required'
+        if 'last_name' not in request.POST:
+            error['last_name'] = 'required'
+        if 'email' not in request.POST:
+            error['email'] = 'required'
+        if 'phone_number' not in request.POST:
+            error['phone_number'] = 'required'
+        if 'country' not in request.POST:
+            error['country'] = 'required'
+        if 'resume_file' not in request.FILES:
+            error['resume_file'] = 'required'
+        else:
+            uploaded_file = request.FILES['resume_file']
+            buffer = uploaded_file.read()
+            # todo: validate real mime type
+            mime = magic.from_buffer(buffer, mime=True)
+            if mime not in [
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'text/plain'
+            ]:
+                error['resume_file'] = 'content_type'
+            else:
+                attachment = {
+                    "file_content": base64.b64encode(buffer).decode(),
+                    "file_name": uploaded_file.name,
+                    "file_type": mime,
+                }
+        if len(error) > 0:
+            return JsonResponse({'success': False, 'error': error})
+
+        payload = json.loads(json.dumps(request.POST))
+        receiver_email = 'people@elsanow.io'
+        if payload['country'].lower() == 'vn':
+            receiver_email = 'hrvn@elsanow.io'
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            receiver_email = 'quyen+2022@elsanow.io'
+        self.send_email(payload, receiver_email, attachment)
+        return JsonResponse({'success': True})
