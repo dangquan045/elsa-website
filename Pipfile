@@ -46,6 +46,8 @@ instamojo-wrapper = "*"
 xendit-python = "*"
 importlib-metadata = "*"
 sentry-sdk = "*"
+python-magic = "==0.4.15"
+pylibmagic = "*"
 
 [dev-packages]
 

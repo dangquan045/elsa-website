@@ -418,9 +418,10 @@ class ResetPassView(View):
     def get(self, request):
         set_lang(request)
         hash = request.GET.get('h')
+        redirect_url = request.GET.get('redirect_url', "/login")
         if not hash:
             return redirect('login')
-        return render(request, 'pages/reset-password.html', {"hash": hash,
+        return render(request, 'pages/reset-password.html', {"hash": hash, "redirect_url": redirect_url,
                                                              'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
     def post(self, request):
