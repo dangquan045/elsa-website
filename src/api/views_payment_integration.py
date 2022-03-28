@@ -30,7 +30,7 @@ class BotCakeMomo(BasePaymentViewVN):
 
     def post(self, request):
         secret = request.META.get('HTTP_X_BI_AUTH')
-        if secret != 'Z@BJac=ag52':
+        if secret != settings.BI_AUTH_KEY:
             return HttpResponse('Permission denied!', status=403)
         customer_name = request.POST.get('name')
         phone = request.POST.get('phone')
@@ -48,9 +48,14 @@ class BotCakeMomo(BasePaymentViewVN):
         check = CheckMomo._get_momo_date(order_id, request_id)
         if not check or check[1]['resultCode'] != 0:
             return HttpResponse('Payment failed!', status=400)
+        if settings.MOMO_PARTNER_CODE and check[1]['partnerCode'] != settings.MOMO_PARTNER_CODE:
+            return HttpResponse('Permission denied!', status=400)
 
         order_no = f'botcake_momo_{order_id}'
         try:
+            # TODO: security: using crm_id/order_id? - or get voucher from CRM?
+            # usig  order_id -> user can reuse momo id from elsa portal
+            # using crm_id -> user can reuse order_id and change crm_id
             voucher_created = self.check_voucher_created(order_id)
             # voucher_list = self.get_voucher_list(order_no)
         except:
