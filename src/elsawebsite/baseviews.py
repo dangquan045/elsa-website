@@ -1049,7 +1049,7 @@ class MultiMembership:
                                                                              discount_code=discount_code,
                                                                              currency=currency)
                 if price_reducing_code != '':
-                    discount_second = DiscountSecond(price_reducing_code)
+                    discount_second = DiscountSecond(price_reducing_code, used=True, readonly=True)
                     if discount_second.code:
                         # Make sure discount applied on discount API before pass to the payment
                         amount_per_package = discount_second.price(discount_code, currency, name)
