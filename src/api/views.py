@@ -50,6 +50,34 @@ PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
 
+class BaseLandingPageView(View):
+    captcha = False
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_V2_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY
+
+    def check_captcha(self, request):
+        if self.captcha:
+            try:
+                if 'g-recaptcha-response' in request.POST:  # form data
+                    recaptcha = request.POST.get('g-recaptcha-response')
+                else:
+                    recaptcha = json.loads(request.body)['g-recaptcha-response']  # json data
+            except Exception as e:
+                recaptcha = None
+            if recaptcha is None:
+                return False
+            user_ip = real_ip(request)
+            values = {
+                'secret': self.captcha_secret_key,
+                'response': recaptcha,
+                'remoteip': user_ip,
+            }
+            captcha_response = requests.post(settings.CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            return result
+        return True
+
+
 class SmsService(BasePaymentViewVN):
     def check_hash(
             self,
@@ -596,14 +624,7 @@ class LocationWardView(View):
         }), content_type='application/json', status=200)
 
 
-class LandingPageB2BView(View):
-    captcha = False
-    captcha_site_key = settings.GOOGLE_RECAPTCHA_V2_SITE_KEY
-    captcha_secret_key = settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY
-    captcha_context = {
-        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_V2_SITE_KEY,
-        'captcha': captcha
-    }
+class LandingPageB2BView(BaseLandingPageView):
     email_template_folder = 'emails/elsa-b2b'
     receiver_email = "b2bsupport@elsanow.io"
     if settings.ELSA_STAGE in ('development', 'staging'):
@@ -612,19 +633,6 @@ class LandingPageB2BView(View):
     duplicate_email_subject = "[duplicate contact] New MQL from B2B landing page"
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
-
-    def check_captcha(self, request):
-        if self.captcha:
-            user_ip = real_ip(request)
-            values = {
-                'secret': self.captcha_secret_key,
-                'response': json.loads(request.body).get(u'g-recaptcha-response', None),
-                'remoteip': user_ip,
-            }
-            captcha_response = requests.post(settings.CAPTCHA_URL, params=values)
-            result = json.loads(captcha_response.text)['success']
-            return result
-        return True
 
     def get_referrer(self, request):
         url = request.META.get('HTTP_REFERER', '')
@@ -639,7 +647,6 @@ class LandingPageB2BView(View):
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
         request_data = request.body
-        json_data = None
         try:
             json_data = json.loads(request_data)
         except json.JSONDecodeError as e:
@@ -1649,8 +1656,10 @@ class CheckMomo(View):
         return HttpResponse(template.render(RequestContext(request)))
 
 
-class ContactSubmit(View):
+class ContactSubmit(BaseLandingPageView):
     captcha = True
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SECRET_KEY
 
     email_template_folder = 'emails'
     receiver_email = "support@elsanow.io"
@@ -1660,6 +1669,12 @@ class ContactSubmit(View):
 
     def post(self, request):
         request_data = request.body
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
         try:
             json_data = json.loads(request_data)
         except json.JSONDecodeError as e:
@@ -1699,9 +1714,9 @@ class ContactSubmit(View):
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject
-        email.send_mail_v3_async(
+        email.send_mail_v4_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content
+            html_body=html_content, cc_to_b2bsupport=False
         )
 
 
@@ -1829,8 +1844,13 @@ class RequestAPIKey(LandingPageB2BView):
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
 
-class ApplicationForm(View):
-    def send_email(self, payload, receiver_email, attachment):
+class ApplicationForm(BaseLandingPageView):
+    captcha = True
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SECRET_KEY
+
+    @staticmethod
+    def send_email(payload, receiver_email, attachment):
         plaintext = get_template('emails/application-form.txt')
         htmly = get_template(f'emails/application-form.html')
         email_fill_dict = {
@@ -1842,6 +1862,7 @@ class ApplicationForm(View):
             'city': payload.get('city', ''),
             'country': payload.get('country', ''),
             'note': payload.get('note', ''),
+            'position_url': payload.get('url', ''),
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
@@ -1853,6 +1874,12 @@ class ApplicationForm(View):
     def post(self, request):
         error = {}
         attachment = None
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
         if 'first_name' not in request.POST:
             error['first_name'] = 'required'
         if 'last_name' not in request.POST:
