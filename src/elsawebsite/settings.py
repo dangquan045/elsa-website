@@ -576,3 +576,4 @@ SPEECH_SCORE_AUDIO_URL = os.getenv('SPEECH_SCORE_AUDIO_URL')
 
 GOTIT_PIN = os.getenv('GOTIT_PIN')
 GOTIT_API = os.getenv('GOTIT_API')
+BI_AUTH_KEY = os.getenv('BI_AUTH_KEY')

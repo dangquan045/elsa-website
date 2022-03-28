@@ -456,7 +456,12 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                     gsheet_id = '1Hg48VC31w3MgpCX4AOICcAoOE8AHwkBr3y5HN9l7vJM'
                     write_to_gsheet(gsheet_id)
                 else:
-                    write_to_gsheet(influencer.gsheet_id)
+                    tmp = influencer.gsheet_id.split('/')
+                    gsheet_id = tmp[0]
+                    for s in tmp:
+                        if len(s) > len(gsheet_id):
+                            gsheet_id = s
+                    write_to_gsheet(gsheet_id)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
             except Influencer.MultipleObjectsReturned:

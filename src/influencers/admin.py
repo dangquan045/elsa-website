@@ -19,8 +19,15 @@ class MyAdmin(admin.ModelAdmin):
                            obj.influencer_id)
 
     def gsheet(self, obj):
+        gsheet_id = 'need_updating'
+        if obj.gsheet_id != 'need_updating':
+            tmp = obj.gsheet_id.split('/')
+            gsheet_id = tmp[0]
+            for s in tmp:
+                if len(s) > len(gsheet_id):
+                    gsheet_id = s
         return format_html('<a href="https://docs.google.com/spreadsheets/d/{}/">View</a>',
-                           obj.gsheet_id) if obj.gsheet_id != 'need_updating' else obj.gsheet_id
+                           gsheet_id) if gsheet_id != 'need_updating' else gsheet_id
 
     link.short_description = 'LINK'
     gsheet.short_description = 'GSHEET'
