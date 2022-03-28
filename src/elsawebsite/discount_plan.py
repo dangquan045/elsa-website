@@ -205,7 +205,7 @@ class DiscountSecond:
     discount_code = ''
     unique_code = ''
 
-    def __init__(self, price_reducing_second_code, used=False, method='', membership='', price='', prefix='', lead_source=''):
+    def __init__(self, price_reducing_second_code, used=False, method='', membership='', price='', prefix='', lead_source='', readonly=False):
         # used: mark the unique code is used (for COD) or not
         _ = UniqueDiscountCode.split(price_reducing_second_code)
         if len(_) == 2:
@@ -233,6 +233,8 @@ class DiscountSecond:
             self.code = DiscountCode.get(code=discount_code)
             if self.code:
                 if used:
+                    if readonly:
+                        return
                     UniqueDiscountCode.mark_used(unique_code,
                                                  discount_code=discount_code,
                                                  method=method,
