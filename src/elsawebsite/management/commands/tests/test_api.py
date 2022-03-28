@@ -4,7 +4,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.http import HttpRequest
 
 from api.models import YouthUnionSchool
-from api.youth_union import UnionSchoolView
+from api.views_youth_union import UnionSchoolView
 
 
 class Command(BaseCommand):

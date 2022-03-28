@@ -2,7 +2,7 @@ import logging
 
 from django.http import HttpResponse
 
-from api.cache_model import HtmlCacheKeys
+from api.models_cache import HtmlCacheKeys
 from elsawebsite.utils import get_country
 from elsawebsite.utils.s3 import set_cache_string, get_cache_string, is_exist
 from helper.profile import create_cache_decorator_for_get_view

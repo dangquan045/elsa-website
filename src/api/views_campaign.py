@@ -17,7 +17,7 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
+from api.models_campaign import VipWaitingList, CampaignRegistration, CampaignActionType
 from helper import profile as pf
 from elsawebsite.utils import (
     email

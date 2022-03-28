@@ -144,7 +144,7 @@ class Logit(View):
             ],
         }, {
             'color': 'danger',
-            'text': message + '\n @louis (Hung Vu) @Quyen Chu <@UPNHMH4B0> <@UE6KX0GLW>',
+            'text': message,
             'link_names': True,
             'ts': time.time(),
         }]
@@ -443,9 +443,9 @@ class GenerateDiscountCode(View):
         context = {
             'discounts': []
         }
-        
+
         context['discounts'] = self.list_discount_code()
-    
+
         return render(request, 'crm/generate-discount-code.html', context)
 
     @staticmethod
@@ -454,7 +454,7 @@ class GenerateDiscountCode(View):
         response = HttpResponse(content_type='text/csv')
         writer = csv.writer(response)
         writer.writerow(['DiscountCode'])
-        
+
         for code in discount_code:
             output.append([code])
         writer.writerows(output)
@@ -470,7 +470,7 @@ class GenerateDiscountCode(View):
             'msg': '',
             'output': '',
             'discounts': self.list_discount_code()
-        }        
+        }
         if not code:
             context['error'] = True
             context['msg'] = 'Discount count is not exist!'
@@ -485,7 +485,7 @@ class GenerateDiscountCode(View):
             context['error'] = True
             context['msg'] = 'Please set quantity <= 2000 to avoid timeout!'
             return render(request, 'crm/generate-discount-code.html', context)
-        
+
         try:
             result = UniqueDiscountCode.batch_new(quantity, discount_code=code, chunk_size=100)
         except Exception as e:
@@ -498,4 +498,4 @@ class GenerateDiscountCode(View):
             return self._export_csv(result)
 
         return render(request, 'crm/generate-discount-code.html', context)
-        
+

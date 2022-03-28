@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import hmac
 import json
@@ -8,9 +9,11 @@ from datetime import datetime
 from urllib import parse
 
 import hubspot.crm as b2bcrm
+import pylibmagic
+import magic
 import requests
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template import Template, RequestContext
 from django.template.loader import get_template
@@ -18,7 +21,7 @@ from django.views import View
 from django.utils.decorators import method_decorator
 from ratelimit.decorators import ratelimit
 
-from api.cache_model import HtmlCacheKeys
+from api.models_cache import HtmlCacheKeys
 from api.config import prices
 from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (
@@ -45,6 +48,34 @@ from influencers.models import Partnership
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
+
+
+class BaseLandingPageView(View):
+    captcha = False
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_V2_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY
+
+    def check_captcha(self, request):
+        if self.captcha:
+            try:
+                if 'g-recaptcha-response' in request.POST:  # form data
+                    recaptcha = request.POST.get('g-recaptcha-response')
+                else:
+                    recaptcha = json.loads(request.body)['g-recaptcha-response']  # json data
+            except Exception as e:
+                recaptcha = None
+            if recaptcha is None:
+                return False
+            user_ip = real_ip(request)
+            values = {
+                'secret': self.captcha_secret_key,
+                'response': recaptcha,
+                'remoteip': user_ip,
+            }
+            captcha_response = requests.post(settings.CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            return result
+        return True
 
 
 class SmsService(BasePaymentViewVN):
@@ -593,14 +624,7 @@ class LocationWardView(View):
         }), content_type='application/json', status=200)
 
 
-class LandingPageB2BView(View):
-    captcha = False
-    captcha_site_key = settings.GOOGLE_RECAPTCHA_V2_SITE_KEY
-    captcha_secret_key = settings.GOOGLE_RECAPTCHA_V2_SECRET_KEY
-    captcha_context = {
-        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_V2_SITE_KEY,
-        'captcha': captcha
-    }
+class LandingPageB2BView(BaseLandingPageView):
     email_template_folder = 'emails/elsa-b2b'
     receiver_email = "b2bsupport@elsanow.io"
     if settings.ELSA_STAGE in ('development', 'staging'):
@@ -609,19 +633,6 @@ class LandingPageB2BView(View):
     duplicate_email_subject = "[duplicate contact] New MQL from B2B landing page"
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
     base_hubspot_contact_url = "https://app.hubspot.com/contacts/7353637/contact/{}/"
-
-    def check_captcha(self, request):
-        if self.captcha:
-            user_ip = real_ip(request)
-            values = {
-                'secret': self.captcha_secret_key,
-                'response': json.loads(request.body).get(u'g-recaptcha-response', None),
-                'remoteip': user_ip,
-            }
-            captcha_response = requests.post(settings.CAPTCHA_URL, params=values)
-            result = json.loads(captcha_response.text)['success']
-            return result
-        return True
 
     def get_referrer(self, request):
         url = request.META.get('HTTP_REFERER', '')
@@ -636,7 +647,6 @@ class LandingPageB2BView(View):
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
         request_data = request.body
-        json_data = None
         try:
             json_data = json.loads(request_data)
         except json.JSONDecodeError as e:
@@ -742,6 +752,19 @@ class LandingPageB2BView(View):
             # In case the contact does not exist
             logger.info(f"Hubspot lead with informations: email: {contact_email}, phone: {phone_number},"
                         f"{ads_kwargs}, {cross_object}")
+            company_obj, json_resp = self.hubspot_new_company_and_contact(hubspot_tool=hubspot_tool,
+                                                                          company_name=organization_name,
+                                                                          client_email=contact_email,
+                                                                          client_full_name=name,
+                                                                          client_phone_number=phone_number,
+                                                                          job_title=job_title,
+                                                                          message=message,
+                                                                          ads_kwargs=ads_kwargs,
+                                                                          company_kwargs=company_kwargs,
+                                                                          contact_kwargs=contact_kwargs,
+                                                                          cross_object=cross_object)
+            """
+            # TODO: remove
             try:
                 company_obj = hubspot_tool.create_new_company_and_contact(
                     company_name=organization_name,
@@ -755,7 +778,6 @@ class LandingPageB2BView(View):
                     contact_kwargs=contact_kwargs,
                     cross_object=cross_object,
                 )
-
             except DuplicateDataError as e:
                 json_resp = {
                     "success": False,
@@ -778,26 +800,33 @@ class LandingPageB2BView(View):
                     return HttpResponse(status=400, content=json.dumps(json_resp))
                 else:
                     raise ee
+            """
+            if json_resp is not None:
+                return HttpResponse(status=400, content=json.dumps(json_resp))
 
-            if company_obj:
+            if company_obj is not None:
                 company_id = company_obj.id
                 self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
                                               company_size, job_title, contact_email, country, phone_number, message,
                                               type_of_contact, lead_source, promotion_package, job_function,
                                               website_url, fanpage_url, distributor_experience,
                                               contact_id, company_id, need=need, industry=industry)
-                # TODO: send to client
-                plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
-                htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
-                email_fill_dict = {
-                    "contact_name": name,
-                }
-                text_content = plaintext.render(email_fill_dict)
-                html_content = htmly.render(email_fill_dict)
+
+            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Request Confirmation - Your ELSA demo is on its way!")
+            """
+            # TODO: remove
+            plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
+            htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
+            email_fill_dict = {
+                "contact_name": name,
+            }
+            text_content = plaintext.render(email_fill_dict)
+            html_content = htmly.render(email_fill_dict)
             email.send_mail_v3_async(
                 to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
                 text_body=text_content, html_body=html_content
             )
+            """
         else:
             # In case the contact already exist
             self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
@@ -857,6 +886,58 @@ class LandingPageB2BView(View):
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
             html_body=html_content
         )
+
+    def send_email_to_client(self, contact_name: str, contact_email: str, subject: str):
+        plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
+        htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
+        email_fill_dict = {
+            "contact_name": contact_name,
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        email.send_mail_v3_async(
+            to_addrs=[contact_email], subject=subject,
+            text_body=text_content, html_body=html_content
+        )
+
+    def hubspot_new_company_and_contact(self, hubspot_tool, company_name, client_email, client_full_name, client_phone_number, job_title,
+                                        message, ads_kwargs={}, company_kwargs={}, contact_kwargs={}, cross_object={}):
+        try:
+            company_obj = hubspot_tool.create_new_company_and_contact(
+                company_name=company_name,
+                client_email=client_email,
+                client_full_name=client_full_name,
+                client_phone_number=client_phone_number,
+                job_title=job_title,
+                message=message,
+                ads_kwargs=ads_kwargs,
+                company_kwargs=company_kwargs,
+                contact_kwargs=contact_kwargs,
+                cross_object=cross_object,
+            )
+            return company_obj, None
+        except DuplicateDataError as e:
+            json_resp = {
+                "success": False,
+                "error_code": "DUPLICATE_COMPANY",
+                "msg": str(e)
+            }
+            return None, json_resp
+        except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
+            logger.exception('hubspot error')
+            try:
+                _ = json.loads(ee.body)
+            except:
+                raise ee
+            if _.get('category'):
+                json_resp = {
+                    "success": False,
+                    "error_code": _.get('category'),
+                    "msg": _.get('message')
+                }
+                return None, json_resp
+            else:
+                raise ee
 
 
 class ShopeePayStatus(View):
@@ -968,7 +1049,6 @@ class PartnerRegistry(View):
                       "utm_term"]
         ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
         hubspot_tool = HubSpotTool()
-        company_obj = None
 
         contact_kwargs = {
             "type_of_contact": type_of_contact,
@@ -1576,8 +1656,10 @@ class CheckMomo(View):
         return HttpResponse(template.render(RequestContext(request)))
 
 
-class ContactSubmit(View):
+class ContactSubmit(BaseLandingPageView):
     captcha = True
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SECRET_KEY
 
     email_template_folder = 'emails'
     receiver_email = "support@elsanow.io"
@@ -1587,6 +1669,12 @@ class ContactSubmit(View):
 
     def post(self, request):
         request_data = request.body
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
         try:
             json_data = json.loads(request_data)
         except json.JSONDecodeError as e:
@@ -1626,27 +1714,15 @@ class ContactSubmit(View):
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject
-        email.send_mail_v3_async(
+        email.send_mail_v4_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content
+            html_body=html_content, cc_to_b2bsupport=False
         )
 
 
 class RequestAPIKey(LandingPageB2BView):
-    def send_email(self, contact_name, contact_email):
-        plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
-        htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
-        email_fill_dict = {
-            "contact_name": contact_name,
-        }
-        text_content = plaintext.render(email_fill_dict)
-        html_content = htmly.render(email_fill_dict)
-        email.send_mail_v3_async(
-            to_addrs=[contact_email], subject="Greetings from ELSA! We’ve got your inquiry",
-            text_body=text_content, html_body=html_content
-        )
-
-    def send_email_to_support(self, company_name, contact_name, contact_email, country, contact_phone_number, note, plan):
+    def send_email_to_support(self, company_name, contact_name, contact_email, country, contact_phone_number, note, plan,
+                              contact_id='', company_id='', _type='New'):
         plaintext = get_template('emails/request-api-notify-en.txt')
         htmly = get_template('emails/request-api-notify-en.html')
         email_fill_dict = {
@@ -1657,18 +1733,18 @@ class RequestAPIKey(LandingPageB2BView):
             "contact_phone_number": contact_phone_number,
             "plan": plan,
             "note": note,
-            # "company_hubspot_url": self.base_hubspot_company_url.format(company_id),
+            "contact_hubspot_url": self.base_hubspot_contact_url.format(contact_id),
+            "company_hubspot_url": self.base_hubspot_company_url.format(company_id),
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
         subject = 'New request API Key'
+        if _type != 'New':
+            subject = '[duplicate contact] ' + subject
         email.send_mail_v3_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
             html_body=html_content
         )
-
-    def send_hubspot(self):
-        pass
 
     def post(self, request):
         request_data = request.body
@@ -1701,35 +1777,147 @@ class RequestAPIKey(LandingPageB2BView):
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        country = json_data.get('country', '')
-        plan = json_data.get('plan', '')
-        inquiry = json_data.get('inquiry', '')
+        country = json_data.get("country", "")
+        plan = json_data.get("plan", "")
+        detail_inquiry = json_data.get("inquiry", "")
 
-        self.send_email(contact_name=name, contact_email=contact_email)
-        self.send_email_to_support(company_name=company_name,
-                                   contact_name=name,
-                                   contact_email=contact_email,
-                                   contact_phone_number=phone_number,
-                                   note=inquiry,
-                                   plan=plan,
-                                   country=country)
-        """
         # search email/phone_number before create new hubspot contact object
         hubspot_tool = HubSpotTool()
         contact_id = hubspot_tool.get_contact_id(email=contact_email, phone_number=phone_number)
         if not contact_id:
             # In case the contact does not exist
             logger.info(f"Hubspot lead with information: email: {contact_email}, phone: {phone_number}")
-            self.send_email(contact_name=name, contact_email=contact_email)
+            contact_kwargs = {
+                "user_plan": plan,
+                "detail_inquiry": detail_inquiry,
+                "hubspot_owner_id": "146382441"  # Gretchen Nguyen
+            }
+            cross_object = {
+                "country": country,
+                "lead_source": "Website / Landing page",
+                "hs_lead_status": "NEW",
+            }
+            company_obj, json_resp = self.hubspot_new_company_and_contact(hubspot_tool=hubspot_tool,
+                                                                          company_name=company_name,
+                                                                          client_email=contact_email,
+                                                                          client_full_name=name,
+                                                                          client_phone_number=phone_number,
+                                                                          job_title='',
+                                                                          message='',
+                                                                          contact_kwargs=contact_kwargs,
+                                                                          cross_object=cross_object)
+
+            if json_resp is not None:
+                return HttpResponse(status=400, content=json.dumps(json_resp))
+
+            if company_obj is not None:
+                company_id = company_obj.id
+                self.send_email_to_support(company_name=company_name,
+                                           contact_name=name,
+                                           contact_email=contact_email,
+                                           contact_phone_number=phone_number,
+                                           note=detail_inquiry,
+                                           plan=plan,
+                                           country=country,
+                                           contact_id=contact_id,
+                                           company_id=company_id)
+            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Greetings from ELSA! We’ve got your inquiry")
         else:
             # In case the contact already exist
+            self.send_email_to_support(company_name=company_name,
+                                       contact_name=name,
+                                       contact_email=contact_email,
+                                       contact_phone_number=phone_number,
+                                       note=detail_inquiry,
+                                       plan=plan,
+                                       country=country,
+                                       contact_id=contact_id,
+                                       _type="Duplicated")
             json_resp = {
                 "success": False,
                 "error_code": "CONTACT_EXISTS"
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
-        """
         json_resp = {
             "success": True
         }
         return HttpResponse(status=200, content=json.dumps(json_resp))
+
+
+class ApplicationForm(BaseLandingPageView):
+    captcha = True
+    captcha_site_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY
+    captcha_secret_key = settings.GOOGLE_RECAPTCHA_INVISIBLE_SECRET_KEY
+
+    @staticmethod
+    def send_email(payload, receiver_email, attachment):
+        plaintext = get_template('emails/application-form.txt')
+        htmly = get_template(f'emails/application-form.html')
+        email_fill_dict = {
+            'first_name': payload.get('first_name', ''),
+            'last_name': payload.get('last_name', ''),
+            'email': payload.get('email', ''),
+            'phone_number': payload.get('phone_number', ''),
+            'profile_url': payload.get('profile_url', ''),
+            'city': payload.get('city', ''),
+            'country': payload.get('country', ''),
+            'note': payload.get('note', ''),
+            'position_url': payload.get('url', ''),
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        email.send_mail_v4_async(
+            to_addrs=[receiver_email], subject='New Application', cc_to_b2bsupport=False,
+            text_body=text_content, html_body=html_content, attachment=attachment
+        )
+
+    def post(self, request):
+        error = {}
+        attachment = None
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+        if 'first_name' not in request.POST:
+            error['first_name'] = 'required'
+        if 'last_name' not in request.POST:
+            error['last_name'] = 'required'
+        if 'email' not in request.POST:
+            error['email'] = 'required'
+        if 'phone_number' not in request.POST:
+            error['phone_number'] = 'required'
+        if 'country' not in request.POST:
+            error['country'] = 'required'
+        if 'resume_file' not in request.FILES:
+            error['resume_file'] = 'required'
+        else:
+            uploaded_file = request.FILES['resume_file']
+            buffer = uploaded_file.read()
+            # todo: validate real mime type
+            mime = magic.from_buffer(buffer, mime=True)
+            if mime not in [
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'text/plain'
+            ]:
+                error['resume_file'] = 'content_type'
+            else:
+                attachment = {
+                    "file_content": base64.b64encode(buffer).decode(),
+                    "file_name": uploaded_file.name,
+                    "file_type": mime,
+                }
+        if len(error) > 0:
+            return JsonResponse({'success': False, 'error': error})
+
+        payload = json.loads(json.dumps(request.POST))
+        receiver_email = 'people@elsanow.io'
+        if payload['country'].lower() == 'vn':
+            receiver_email = 'hrvn@elsanow.io'
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            receiver_email = 'quyen+2022@elsanow.io'
+        self.send_email(payload, receiver_email, attachment)
+        return JsonResponse({'success': True})
