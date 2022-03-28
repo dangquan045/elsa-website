@@ -6,4 +6,5 @@ URL of LinkedIn profile: {{ profile_url }}
 City: {{ city }}
 Country: {{ country }}
 Note: {{ note }}
+URL of this position: {{ position_url }}
 Attach Resume
