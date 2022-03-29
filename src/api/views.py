@@ -1915,7 +1915,7 @@ class ApplicationForm(BaseLandingPageView):
 
         payload = json.loads(json.dumps(request.POST))
         receiver_email = 'people@elsanow.io'
-        if payload['country'].lower() == 'vn':
+        if payload['country_iso2'].lower() == 'vn':
             receiver_email = 'hrvn@elsanow.io'
         if settings.ELSA_STAGE in ('development', 'staging'):
             receiver_email = 'quyen+2022@elsanow.io'
