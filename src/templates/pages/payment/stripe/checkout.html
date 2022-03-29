@@ -10,13 +10,36 @@
     </script>
 {% endblock %}
 {% block style %}
-        <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}?v=1">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?v=2">
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/tooltip.css" %}?v=1">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?v=2">
+    <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <style>
-        
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: normal;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf');
+        }
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 500;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf');
+        }
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 600;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
+        }
+        @font-face {
+            font-family: 'SF Pro Display Heavy';
+            font-weight: 900;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Heavy.ttf');
+        }
     </style>
 {% endblock %}
 {% block content %}
@@ -161,6 +184,7 @@
                                     <p id="one_day_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                         {% blocktrans with price=prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency days=prices.trial_period_days.one_day_credit %}A recurring charge of {{ price }} will automatically apply at the end of your trial, starting on <span class="pro-date"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free {{ days }} Day Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
                                     </p>
+                                    <p>Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.</p>
                                 </form>
                             </div>
                         </div>
