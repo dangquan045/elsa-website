@@ -1716,7 +1716,7 @@ class ContactSubmit(BaseLandingPageView):
         subject = self.email_subject
         email.send_mail_v4_async(
             to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
-            html_body=html_content, cc_to_b2bsupport=False
+            html_body=html_content, cc_to_b2bsupport=False, from_addr=contact_email
         )
 
 
