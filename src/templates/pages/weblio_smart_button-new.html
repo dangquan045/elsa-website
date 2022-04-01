@@ -438,17 +438,17 @@
                      発音の改善ポイントを音素(音ごと)にAIが教えてくれます
                  </div>
    
-                <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;visibility: hidden;">
-                    <div class="hour col-4 col-lg-4" style="background-color: rgba(0,0,0,0.5);">
+                <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;{%if not extra_info or not extra_info.countdown %}visibility: hidden;{%endif%}">
+                    <div class="hour col-4 col-lg-4">
                         <h1 id="hour">11</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">時間</h4>
 
                     </div>
-                    <div class="minutes col-4 col-lg-4" style="background-color: rgba(0,0,0,0.5);">
+                    <div class="minutes col-4 col-lg-4">
                         <h1 id="minutes">39</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">分</h4>
                     </div>
-                    <div class="seconds col-4 col-lg-4" style="background-color: rgba(0,0,0,0.5);">
+                    <div class="seconds col-4 col-lg-4">
                         <h1 id="seconds">26</h1>
                         <h4 class="time-caption">秒</h4>
                     </div>
