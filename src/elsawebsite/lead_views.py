@@ -29,7 +29,7 @@ from api.views_fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction, GotitDiscountCode
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.landing_views import LandingPageDiscount
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.throttling import real_ip
@@ -57,6 +57,34 @@ logger = logging.getLogger(__name__)
 # log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
 #                                                                         pre_message='Visiting cookie log on pre-payment view',
 #                                                                         pos_message='Useful for tracking user')
+
+def membership_validator(req):
+    def _membership_validate():
+        if req.method == 'GET':
+            membership = req.GET.get('membership')
+            if membership is not None:
+                memberships = MultiMembership.break_memberships(membership)
+                for key in memberships:
+                    if key not in PACKAGES:
+                        logger.warning(f'400 wrong membership! {membership}')
+                        return False
+                return True
+        elif req.method == 'POST':
+            membership = req.POST.get('membership')
+            memberships = MultiMembership.break_memberships(membership)
+            if membership is not None:
+                for key in memberships:
+                    if key not in PACKAGES:
+                        logger.warning(f'400 wrong membership! {membership}')
+                        return False
+                return True
+        return False
+    if not _membership_validate():
+        return HttpResponse('wrong membership!', status=400)
+
+
+validate_membership_decorator = pf.create_validation_decorator_for_class(membership_validator,
+                                                                         HttpResponse('Invalidated', status=400))
 
 
 # @log_cookie_all_view_function
@@ -484,6 +512,11 @@ class DiscountAPI(BaseLeadView):
 
     def post(self, request):
         data = self.get_data(request.POST, request)
+        memberships = MultiMembership.break_memberships(data['membership'])
+        for key in memberships:
+            if key not in PACKAGES:
+                logger.warning(f'400 wrong membership! {data["membership"]}')
+                return HttpResponse('Invalidated', status=400)  # using word Invalidated to warn hacker, no need detail
         return JsonResponse(self.handle(data))
 
 
@@ -523,6 +556,7 @@ class DiscountMultiAPI(DiscountAPI):
         return new_price
 
 
+# @validate_membership_decorator
 class DiscountAPIPaypal(DiscountMultiAPI):
     default_currency = 'usd'
 
