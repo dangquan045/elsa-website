@@ -291,6 +291,33 @@ def logger_args(func):
     return wrapper
 
 
+def create_validation_decorator_for_class(validator, fail_case_response=None):
+    """
+    :param validator: function to validate input and return response in fail cases
+    :param fail_case_response: optional - overwrite the validator response
+    :return:
+    """
+    def validate(cls):
+        class WrapperClass(cls):
+            def get(self, request):
+                _fail_case_response = validator(request)
+                if not _fail_case_response:
+                    response = super(WrapperClass, self).get(request)
+                    return response
+                else:
+                    return fail_case_response or _fail_case_response
+
+            def post(self, request):
+                _fail_case_response = validator(request)
+                if not _fail_case_response:
+                    response = super(WrapperClass, self).post(request)
+                    return response
+                else:
+                    return fail_case_response or _fail_case_response
+        return WrapperClass
+    return validate
+
+
 if __name__ == '__main__':
     def test_async():
         from time import sleep
