@@ -800,6 +800,7 @@ class PaymentCOD(BaseView):
             return HttpResponseRedirect('/')
 
 
+@validate_membership_decorator
 class MomoUrl(BaseLeadView):
     """
     GET: api to get momo_url
@@ -820,6 +821,7 @@ class MomoUrlDiscount(DiscountMultiAPI):
         return JsonResponse({'pay_url': res['momo_url']})
 
 
+@validate_membership_decorator
 class MojoUrl(BaseLeadView):
     http_method_names = ['get']
     get_api = 'gen mojo payment url'
@@ -844,6 +846,7 @@ class MojoUrl(BaseLeadView):
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
 
+@validate_membership_decorator
 class XenditUrl(BaseLeadView):
     http_method_names = ['get']
     get_api = 'gen xendit payment url'
@@ -869,6 +872,7 @@ class XenditUrl(BaseLeadView):
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
 
+@validate_membership_decorator
 class PayooForm(BaseLeadView):
     http_method_names = ['get']
     get_api = 'gen payoo params form'
