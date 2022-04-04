@@ -910,6 +910,7 @@ class PayooFormDiscount(DiscountMultiAPI):
         return JsonResponse(res)
 
 
+@validate_membership_decorator
 class StripeSubOrder(BaseLeadView):
     http_method_names = ['get']
 
