@@ -948,17 +948,8 @@
     </script>
     <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
-    <!-- <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script> -->
     {% include "promo_campaigns/section/stripe_section.html" %}
     <script type="text/javascript">
-        // var button = document.getElementById('elsa-paypal');
-        // button.addEventListener('click', function() {
-        //     gtag('event', 'click', {
-        //         'event_category': 'CTA click',
-        //         'event_label': 'Pay with PayPal',
-        //         'value': 'Pay with PayPal'
-        //     });
-        // }, false);
         $('.btn-cta').click(function() {
             var buttonText = jQuery(this).text();
             gtag('event', 'click', {
@@ -967,7 +958,6 @@
                 'value': $.trim(buttonText)
             });
         });
-        var 
         var x = setInterval(function() {
             if (!window.real_countdown) {
                 if (document.body.contains(document.getElementById("hour"))) {
@@ -994,7 +984,7 @@
             } else {
                 if (document.body.contains(document.getElementById("day"))) {
                     // Get todays date and time
-                    const end = Date.parse('09 Apr 2022 12:00:00 GMT+9');
+                    const end = Date.parse(real_countdown);
                     var now = new Date();
                     // get total seconds between the times
                     var delta = Math.abs(end - now) / 1000;
@@ -1012,7 +1002,7 @@
                     delta -= minutes * 60;
 
                     // what's left is seconds
-                    var seconds = delta % 60;  // in theory the modulus is not required
+                    var seconds = parseInt(delta % 60);  // in theory the modulus is not required
                     if (days.toString().length === 1) {
                         days = '0' + days;
                     }
@@ -1025,14 +1015,14 @@
                     if (seconds.toString().length === 1) {
                         seconds = '0' + seconds;
                     }
-                    document.getElementById("dat").innerHTML = days;
+                    document.getElementById("day").innerHTML = days;
                     document.getElementById("hour").innerHTML = hours;
                     document.getElementById("minutes").innerHTML = minutes;
                     document.getElementById("seconds").innerHTML = seconds;
                 }
             }
             
-        }, 10);
+        }, 1000);
     </script>
 </body>
 
