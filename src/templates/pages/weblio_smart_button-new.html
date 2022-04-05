@@ -439,6 +439,7 @@
                  </div>
    
                 <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;{%if not extra_info or not extra_info.countdown %}visibility: hidden;{%endif%}">
+                    {%if not extra_info or not extra_info.real_countdown %}
                     <div class="hour col-4 col-lg-4">
                         <h1 id="hour">11</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">時間</h4>
@@ -452,6 +453,29 @@
                         <h1 id="seconds">26</h1>
                         <h4 class="time-caption">秒</h4>
                     </div>
+                    {% else %} 
+                    <script>
+                        var real_countdown = "{{extra_info.real_countdown|safe}}";
+                    </script>
+                    <div class="day col-3 col-lg-3">
+                        <h1 id="day">11</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">時間</h4>
+
+                    </div>
+                    <div class="hour col-3 col-lg-3">
+                        <h1 id="hour">11</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">時間</h4>
+
+                    </div>
+                    <div class="minutes col-3 col-lg-3">
+                        <h1 id="minutes">39</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">分</h4>
+                    </div>
+                    <div class="seconds col-3 col-lg-3">
+                        <h1 id="seconds">26</h1>
+                        <h4 class="time-caption">秒</h4>
+                    </div>
+                    {%endif%}
                 </div>
                 <!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
 								あなただけに大幅割引！
@@ -924,7 +948,7 @@
     </script>
     <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
-    <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script>
+    <!-- <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script> -->
     {% include "promo_campaigns/section/stripe_section.html" %}
     <script type="text/javascript">
         // var button = document.getElementById('elsa-paypal');
@@ -943,6 +967,71 @@
                 'value': $.trim(buttonText)
             });
         });
+        var x = setInterval(function() {
+            if (!window.real_countdown) {
+                if (document.body.contains(document.getElementById("hour"))) {
+                    // Get todays date and time
+                    var now = new Date();
+
+                    var hours = 23 - now.getHours();
+                    var minutes = 59 - now.getMinutes();
+                    var seconds = 60 - now.getSeconds();
+                    // Display the result in the element with id="demo"
+                    if (hours.toString().length === 1) {
+                        hours = '0' + hours;
+                    }
+                    if (minutes.toString().length === 1) {
+                        minutes = '0' + minutes;
+                    }
+                    if (seconds.toString().length === 1) {
+                        seconds = '0' + seconds;
+                    }
+                    document.getElementById("hour").innerHTML = hours;
+                    document.getElementById("minutes").innerHTML = minutes;
+                    document.getElementById("seconds").innerHTML = seconds;
+                }
+            } else {
+                if (document.body.contains(document.getElementById("day"))) {
+                    // Get todays date and time
+                    const end = Date.parse(real_countdown);
+                    var now = new Date();
+                    // get total seconds between the times
+                    var delta = Math.abs(end - now) / 1000;
+
+                    // calculate (and subtract) whole days
+                    var days = Math.floor(delta / 86400);
+                    delta -= days * 86400;
+
+                    // calculate (and subtract) whole hours
+                    var hours = Math.floor(delta / 3600) % 24;
+                    delta -= hours * 3600;
+
+                    // calculate (and subtract) whole minutes
+                    var minutes = Math.floor(delta / 60) % 60;
+                    delta -= minutes * 60;
+
+                    // what's left is seconds
+                    var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+                    if (days.toString().length === 1) {
+                        days = '0' + days;
+                    }
+                    if (hours.toString().length === 1) {
+                        hours = '0' + hours;
+                    }
+                    if (minutes.toString().length === 1) {
+                        minutes = '0' + minutes;
+                    }
+                    if (seconds.toString().length === 1) {
+                        seconds = '0' + seconds;
+                    }
+                    document.getElementById("day").innerHTML = days;
+                    document.getElementById("hour").innerHTML = hours;
+                    document.getElementById("minutes").innerHTML = minutes;
+                    document.getElementById("seconds").innerHTML = seconds;
+                }
+            }
+            
+        }, 1000);
     </script>
 </body>
 
