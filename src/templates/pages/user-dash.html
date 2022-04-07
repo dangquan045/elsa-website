@@ -158,7 +158,7 @@
                         <input type="password" placeholder="Password" name="password"><br>
                         <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
                         {% if captcha %}
-                        <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                        <div class="g-recaptcha" data-sitekey="{{GOOGLE_RECAPTCHA_SITE_KEY}}" data-theme="dark"></div>
                         {% endif %}
                         <button class="screen-btn" id="login-btn">Log In</button>
                       </form>

@@ -4,6 +4,7 @@ from django.views import View, defaults
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
 from elsawebsite.utils.notification import backend_notification
+from .utils.captcha import captcha_decorator
 from .utils.throttling import real_ip
 
 from .utils import *
@@ -42,6 +43,11 @@ def handle_redeem(voucher, user_ip, session_token):
 
 
 def redeem(request, voucher, user_ip, session_token, country=''):
+    captcha_context = {
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY': settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY,
+        'captcha': s3.IS_CAPTCHA['captcha']
+    }
     logger.info(f'Redem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
     # template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
     template_redeem = 'pages/redeem.html'
@@ -53,7 +59,8 @@ def redeem(request, voucher, user_ip, session_token, country=''):
                       {'error': ugettext_lazy('Losing session, please login again!'),
                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
     session_context = {"server": server, "session_token": session_token,
-                       'captcha_invalid': ugettext_lazy('Invalid captcha')}
+                       'captcha_invalid': ugettext_lazy('Invalid captcha'),
+                       **captcha_context}
     if not voucher:
         session_context['error'] = ugettext_lazy('Missing voucher')
         return render(request, template_redeem, session_context)
@@ -137,9 +144,10 @@ def redeem(request, voucher, user_ip, session_token, country=''):
 class LoginView(View):
     lang = ''
     country = ''
-    captcha = s3.IS_CAPTCHA
+    captcha = s3.IS_CAPTCHA['captcha']
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY': settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY,
         'captcha': s3.IS_CAPTCHA
     }
 
@@ -180,6 +188,9 @@ class LoginView(View):
         template_login, _ = self.get_template()
         return render(request, template_login, {'error': message, **self.captcha_context,
                                                 'captcha_invalid': ugettext_lazy('Invalid captcha')})
+
+    def captcha_invalid_response(self, request):
+        return self.error_case(request, ugettext_lazy('Invalid captcha'))
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
@@ -246,7 +257,7 @@ class LoginView(View):
                 if voucher != "":
                     return redeem(request, voucher, user_ip, session_token, country=country)
                 # render redeem form after login
-                return render(request, template_redeem, session_context)
+                return render(request, template_redeem, {**session_context, **self.captcha_context})
             except:
                 logger.exception('Login return empty session')
                 return redirect('login')
@@ -263,6 +274,7 @@ class LoginView(View):
             return self.error_case(request, error)
 
 
+@captcha_decorator()
 class RedeemVoucherView(LoginView):
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
@@ -462,7 +474,7 @@ class Dashboard(View):
     def get(self, request):
         set_lang(request)
         login_context = {
-            'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+            'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
             'captcha': self.captcha,
             'captcha_invalid': ugettext_lazy('Invalid captcha')
         }

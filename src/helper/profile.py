@@ -300,7 +300,7 @@ def create_validation_decorator_for_class(validator, fail_case_response=None):
     def validate(cls):
         class WrapperClass(cls):
             def get(self, request):
-                _fail_case_response = validator(request)
+                _fail_case_response = validator(super(WrapperClass, self), request)
                 if not _fail_case_response:
                     response = super(WrapperClass, self).get(request)
                     return response
@@ -308,7 +308,7 @@ def create_validation_decorator_for_class(validator, fail_case_response=None):
                     return fail_case_response or _fail_case_response
 
             def post(self, request):
-                _fail_case_response = validator(request)
+                _fail_case_response = validator(super(WrapperClass, self), request)
                 if not _fail_case_response:
                     response = super(WrapperClass, self).post(request)
                     return response

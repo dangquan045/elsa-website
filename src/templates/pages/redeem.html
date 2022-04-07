@@ -79,6 +79,9 @@
             }
         }
     </style>
+    {% if captcha %}
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    {% endif %}
 </head>
 
 <body style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url('https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg'); background-size: cover;">
@@ -99,12 +102,13 @@
                         <p style="color: red; font-weight: bold;">{{ error }}</p>
                         <form action="/app/redeem" method="post" id="frm">
                             <div class="input-group">
+                                <input type="hidden" name="g-recaptcha-version" value="2">
                                 <input type="hidden" name="server" value={{ server }}>
                                 <input type="hidden" name="session_token" value={{ session_token }}>
                                 <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
                                 <input type="text" class="form-control" name="voucher" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
                             </div>
-                            <button class='screen-btn' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
+                            <button class='screen-btn g-recaptcha' data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onSubmit' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
                         </form>
                     </div>
                     <!-- <div id="result-screen">
@@ -123,7 +127,10 @@
 <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
 
 <script>
-    $('#frm').bind('submit', function (e) {
+    function onSubmit(token) {
+        document.getElementById("frm").submit();
+    }
+    $('#xfrm').bind('submit', function (e) {
         loadingL();
         var button = $('#redeem-btn');
 
