@@ -222,7 +222,7 @@
                             </div>
                             <div class="cta">
                                 <a href="javascript:;" data-type="six_months_credit"
-                                   {% if country == 'VN' %}onclick="payment.step1(1)"
+                                   {% if country == 'VN' %}onclick="payment.step1(3)"
                                    {% else %}onclick="selectPackage('six_months')" {% endif %}
                                    class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                     {% blocktrans with discount=prices.discount_percent.six_months_credit %}Get
@@ -685,12 +685,8 @@
 
     function selectPackage(package) {
         var membership = package;
-        if (package === 'one_year') {
-            membership = 'one_year_credit';
-        } else if (package === 'six_months') {
+        if (package === 'six_months') {
             membership = 'six_months_credit';
-        } else if (package === 'life_time') {
-            membership = 'lifetime_membership';
         }
         var e = $(this).data("type");
 
