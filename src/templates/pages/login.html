@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
     <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-    <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/login.css" %}?v=1.1">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
     <!-- Google Analytics -->
@@ -94,6 +94,12 @@
             }
         );
     }
+    function onFbLogin(token) {
+        checkLoginState('login');
+    }
+    function onFbSignup(token) {
+        checkLoginState('signup');
+    }
 
     // Load the SDK asynchronously
     (function (d, s, id) {
@@ -139,8 +145,8 @@
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="fb_login_token" name="facebook_token">
                             <input type="hidden" name="type" value="fb_login">
+                            <button class="screen-btn facebook-btn g-recaptcha" id="fb_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onFbLogin'>{% trans 'Login with facebook' %}</button>
                         </form>
-                        <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">{% trans 'Login with facebook' %}</button>
                         <br>
                         <!-- facebook login -->
 
@@ -178,8 +184,9 @@
                             <input type="hidden" name="type" value="fb_signup">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" name="finish_onboard" value="false">
+                            <button class="screen-btn facebook-btng-recaptcha" id="fb_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onFbSignup'>{% trans 'Sign up with facebook' %}</button>
+
                         </form>
-                        <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">{% trans 'Sign up with facebook' %}</button>
                         <br>
                         <!-- facebook signup -->
 
@@ -256,8 +263,10 @@
 {% if captcha %}
 <script type="text/javascript">
 	var CaptchaCallback = function() {
-		grecaptcha.render('RecaptchaField1', {'sitekey' : '6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0'});
-		grecaptcha.render('RecaptchaField2', {'sitekey' : '6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0'});
+		grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
+		grecaptcha.render('RecaptchaField2', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
+        grecaptcha.render('fb_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+		grecaptcha.render('fb_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
 	};
 </script>
 {% endif %}
