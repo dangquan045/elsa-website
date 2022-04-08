@@ -123,19 +123,21 @@
 {% include "pieces/loader.html" %}
 <!-- Javascript -->
 <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+<!-- <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script> -->
+<!-- <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script> -->
 
 <script>
     function onSubmit(token) {
+        loadingL();
         document.getElementById("frm").submit();
+        stopLoadingL();
     }
     $('#xfrm').bind('submit', function (e) {
         loadingL();
         var button = $('#redeem-btn');
 
         // Disable the submit button while evaluating if the form should be submitted
-        button.prop('disabled', true);
+        button.prop('disabled', true);  // require boostrap js
         button.button('loading');
         var valid = true;
 
