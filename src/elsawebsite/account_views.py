@@ -141,6 +141,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         return render(request, template_redeem, session_context)
 
 
+@captcha_decorator()
 class LoginView(View):
     lang = ''
     country = ''
@@ -190,7 +191,10 @@ class LoginView(View):
                                                 'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
     def captcha_invalid_response(self, request):
-        return self.error_case(request, ugettext_lazy('Invalid captcha'))
+        template_login, _ = self.get_template()
+        message = ugettext_lazy('Invalid captcha')
+        return render(request, template_login, {'error': message, **self.captcha_context,
+                                                'captcha_invalid': message})
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
@@ -210,9 +214,9 @@ class LoginView(View):
 
         # user_ip based on utils/throttling.py
         user_ip = real_ip(request)
-        if not facebook_token:
-            if not self.check_capcha(request):
-                return self.error_case(request, ugettext_lazy('Invalid captcha'))
+        # if not facebook_token:
+        #     if not self.check_capcha(request):
+        #         return self.error_case(request, ugettext_lazy('Invalid captcha'))
 
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
@@ -276,6 +280,11 @@ class LoginView(View):
 
 @captcha_decorator()
 class RedeemVoucherView(LoginView):
+    def captcha_invalid_response(self, request):
+        _, template_redeem = self.get_template()
+        message = ugettext_lazy('Invalid captcha')
+        return render(request, template_redeem, {'error': message, **self.captcha_context,
+                                                'captcha_invalid': message})
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
