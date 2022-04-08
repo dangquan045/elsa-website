@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.contrib.postgres.fields import JSONField
+import datetime
 
 
 # Create your models here.
@@ -83,3 +84,20 @@ class Partnership(models.Model):
 	hubspot_resp = JSONField(null=True, blank=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
+
+class Cost(models.Model):
+	def set_current_month():
+		today = datetime.datetime.today()
+		return today.month
+	def set_current_year():
+		today = datetime.datetime.today()
+		return today.year
+	
+	influencer_id = models.CharField(max_length=100, primary_key=True)
+	year = models.IntegerField(default=set_current_year)
+	month = models.IntegerField(default=set_current_month)
+	cost = models.DecimalField(max_digits=9, decimal_places=2, null=True, blank=True)
+	created = models.DateTimeField(auto_now_add=True)
+	updated = models.DateTimeField(auto_now=True)
+
+	

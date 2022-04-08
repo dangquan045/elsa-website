@@ -4,8 +4,7 @@ from django.contrib import admin
 # Register your models here.
 from django.utils.html import format_html
 
-from .models import Influencer
-
+from .models import Influencer, Cost
 
 class MyAdmin(admin.ModelAdmin):
     list_display = ('influencer_id', 'link', 'country', 'influencer_name',
@@ -32,5 +31,11 @@ class MyAdmin(admin.ModelAdmin):
     link.short_description = 'LINK'
     gsheet.short_description = 'GSHEET'
 
+class MyAdminCost(admin.ModelAdmin):
+    list_display = ('influencer_id', 'year', 'month', 'cost', 'updated')
+    search_fields = ['influencer_id']
+
+
 admin.site.register(Influencer, MyAdmin)
+admin.site.register(Cost, MyAdminCost)
 # admin.site.register(MembershipPrice)
