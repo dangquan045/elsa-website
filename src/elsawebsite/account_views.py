@@ -506,17 +506,19 @@ class Dashboard(View):
             'captcha_invalid': ugettext_lazy('Invalid captcha')
         }
         # get google captcha
-        if self.captcha:
-            CAPTCHA_URL = settings.CAPTCHA_URL
-            values = {
-                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-                'response': request.POST.get(u'g-recaptcha-response', None),
-                'remoteip': user_ip,
-            }
-            captcha_response = requests.post(CAPTCHA_URL, params=values)
-            result = json.loads(captcha_response.text)['success']
-        else:
-            result = True
+        result = True
+        if not facebook_token:
+            if self.captcha:
+                CAPTCHA_URL = settings.CAPTCHA_URL
+                values = {
+                    'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                    'response': request.POST.get(u'g-recaptcha-response', None),
+                    'remoteip': user_ip,
+                }
+                captcha_response = requests.post(CAPTCHA_URL, params=values)
+                result = json.loads(captcha_response.text)['success']
+            else:
+                result = True
         if not result:
             logger.warning('Invalid captcha')
             login_context['error'] = ugettext_lazy('Only humans allowed!')
