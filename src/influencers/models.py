@@ -34,6 +34,10 @@ class Influencer(models.Model):
 	template_map = JSONField(null=True, blank=True)
 	promotion_map = JSONField(null=True, blank=True)
 	lead_source = models.CharField(max_length=30, default=None, null=True, blank=True)
+	media_source_app = models.CharField(max_length=100, default=None, null=True, blank=True)
+	owner = models.CharField(max_length=200, default=None, null=True, blank=True)
+	comission = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+	start_date = models.DateTimeField(default=timezone.now)
 	promotion = models.TextField(null=True, blank=True)
 	inactive_redirect_link = models.CharField(max_length=300, null=True, blank=True)
 
