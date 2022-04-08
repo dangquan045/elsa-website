@@ -155,7 +155,7 @@
 						<input type="password" placeholder="Mật khẩu" name="password" required="required"><br>
 						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Quên mật khẩu?</a><br>
 						{% if captcha %}
-						<div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+						<div class="g-recaptcha" data-sitekey="{{GOOGLE_RECAPTCHA_SITE_KEY}}" data-theme="dark"></div>
 						{% endif %}						
 						<button class="screen-btn" id="login-btn">Đăng nhập</button>
 					  </form>

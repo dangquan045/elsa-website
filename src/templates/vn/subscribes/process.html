@@ -270,7 +270,7 @@
                         <input type="password" placeholder="Mật Khẩu" name="password" id="password" class="form-control"
                                required="required">
                         {% if captcha %}
-                            <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0"
+                            <div class="g-recaptcha" data-sitekey="{{GOOGLE_RECAPTCHA_SITE_KEY}}"
                                  data-theme="dark"></div>
                         {% endif %}
                     </div>

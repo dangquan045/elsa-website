@@ -58,7 +58,7 @@ logger = logging.getLogger(__name__)
 #                                                                         pre_message='Visiting cookie log on pre-payment view',
 #                                                                         pos_message='Useful for tracking user')
 
-def membership_validator(req):
+def membership_validator(view, req):
     def _membership_validate():
         if req.method == 'GET':
             membership = req.GET.get('membership')
