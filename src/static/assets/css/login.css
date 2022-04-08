@@ -112,7 +112,8 @@ button.submit-btn:hover {
 /*              Voucher CSS               */
 /******************************************/
 #redeem-voucher-screen {
-	transform: translateY(25%);
+	/* transform: translateY(25%); */
+	margin-top: 30px;
 	padding: 30px;
 	/*background:  #fcce54;*/
 	background-color: white;
