@@ -303,10 +303,11 @@ class RedeemVoucherView(LoginView):
         return redeem(request, voucher, user_ip, session_token, country=country)
 
 
-class RedeemVoucherVNView(RedeemVoucherView):
-    lang = 'vi'
+# class RedeemVoucherVNView(RedeemVoucherView):
+#     lang = 'vi'
 
 
+@captcha_decorator()
 class SignUp(LoginView):
 
     def post(self, request):
@@ -324,8 +325,8 @@ class SignUp(LoginView):
         user_ip = real_ip(request)
         country = get_ip(request)
         _, template_redeem = self.get_template()
-        if not self.check_capcha(request):
-            return self.error_case(request, ugettext_lazy('Invalid captcha'))
+        # if not self.check_capcha(request):
+        #     return self.error_case(request, ugettext_lazy('Invalid captcha'))
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
