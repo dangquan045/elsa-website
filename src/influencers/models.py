@@ -86,13 +86,16 @@ class Partnership(models.Model):
 	updated = models.DateTimeField(auto_now=True)
 
 class Cost(models.Model):
-	def set_today():
+	def set_current_month():
 		today = datetime.datetime.today()
-		return today
+		return today.month
+	def set_current_year():
+		today = datetime.datetime.today()
+		return today.year
 	
 	influencer_id = models.CharField(max_length=100, primary_key=True)
-	year = models.IntegerField(default=set_today().year)
-	month = models.IntegerField(default=set_today().month)
+	year = models.IntegerField(default=set_current_year)
+	month = models.IntegerField(default=set_current_month)
 	cost = models.DecimalField(max_digits=9, decimal_places=2, null=True, blank=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
