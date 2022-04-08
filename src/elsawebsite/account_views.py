@@ -373,7 +373,7 @@ class SignUp(LoginView):
                 # else:
                 #     session_context['welcome_message'] = 'Welcome to Elsa!'
                 session_context['welcome_message'] = ugettext_lazy('Welcome to Elsa!')
-                return render(request, template_redeem, session_context)
+                return render(request, template_redeem,  {**session_context, **self.captcha_context})
             except:
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
