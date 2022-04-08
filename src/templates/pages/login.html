@@ -141,6 +141,7 @@
 
                         <!-- facebook login -->
                         <form action="/app/login" method="post" id="fb_login">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="fb_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="fb_login_token" name="facebook_token">
@@ -180,12 +181,12 @@
 
                         <!-- facebook signup -->
                         <form action="/app/signup" method="post" id="fb_signup">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="fb_signup_token" name="facebook_token">
                             <input type="hidden" name="type" value="fb_signup">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" name="finish_onboard" value="false">
                             <button class="screen-btn facebook-btng-recaptcha" id="fb_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onFbSignup'>{% trans 'Sign up with facebook' %}</button>
-
                         </form>
                         <br>
                         <!-- facebook signup -->
