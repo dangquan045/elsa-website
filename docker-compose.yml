@@ -1,5 +1,14 @@
 version: '2.3'
 services:
+  db:
+    image: postgres
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=website
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+
   website:
     build:
       context: .
@@ -8,11 +17,17 @@ services:
     ports:
       - "5000:8000"
     tty: true
-    network_mode: bridge
+#    network_mode: bridge
     volumes:
       - ./src:/var/www/elsa
     working_dir: /var/www/elsa
     environment:
       - PYTHONPATH=/var/www/elsa
       - DJANGO_SETTINGS_MODULE=elsawebsite.settings
+      - POSTGRES_NAME=website
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    depends_on:
+      - db
+#    entrypoint: python3 manage.py migrate
     entrypoint: python3 manage.py runserver 0.0.0.0:8000
