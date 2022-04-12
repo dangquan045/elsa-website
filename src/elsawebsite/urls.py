@@ -96,34 +96,34 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     url(r'^admin/', admin.site.urls),
-    # url(r"^$", views.Home.as_view(), name="home"),
-    # url(r"^home$", views.Home.as_view(), name="home2"),
-    # url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
-    # url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
-    # url(_(r"^introduce/"), views.About.as_view(), name="introduce"),
-    # url(_(r"^contact"), views.Contact.as_view(), name="contact"),
-    # url(_(r"^contact/"), views.Contact.as_view(), name="contact"),
-    # url(r"^refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
-    # url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
-    # url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
-    # url(r"^b2bthankyou$", views.LPB2BThankYouView.as_view(), name="b2bthankyou"),
-    # url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name="product-b2b"),
-    # url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
-    # url(_(r"^products/"), views.Products.as_view(), name="product"),
-    # # ----------------------------------------------------------------------------------------
-    # url("^promembership/", promotion_views.Promembership.as_view(), name="promembership"),  # a link on home page
-    # url(r"^elsa-pro$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
-    # url(r"^product$", promotion_views.MainPro.as_view(), name="product"),
-    # # url(r"^elsa-pro/(?P<referral_id>.*)/$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
-    # url(r"^new-package$", landing_views.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
-    # # ----------------------------------------------------------------------------------------
-    #
-    #
-    # url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
-    # url(r"^inf/$", landing_views.LandingPageDiscount.as_view(), name="inf"),
-    # url(r"^base/inf$", landing_views.LandingPageBaseInf.as_view(), name="base_inf"),
-    # url(r'^promo/', include('elsawebsite.urls_promo')),
-    # url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
+    url(r"^$", views.Home.as_view(), name="home"),
+    url(r"^home$", views.Home.as_view(), name="home2"),
+    url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
+    url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
+    url(_(r"^introduce/"), views.About.as_view(), name="introduce"),
+    url(_(r"^contact"), views.Contact.as_view(), name="contact"),
+    url(_(r"^contact/"), views.Contact.as_view(), name="contact"),
+    url(r"^refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
+    url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
+    url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
+    url(r"^b2bthankyou$", views.LPB2BThankYouView.as_view(), name="b2bthankyou"),
+    url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name="product-b2b"),
+    url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
+    url(_(r"^products/"), views.Products.as_view(), name="product"),
+    # ----------------------------------------------------------------------------------------
+    url("^promembership/", promotion_views.Promembership.as_view(), name="promembership"),  # a link on home page
+    url(r"^elsa-pro$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
+    url(r"^product$", promotion_views.MainPro.as_view(), name="product"),
+    # url(r"^elsa-pro/(?P<referral_id>.*)/$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
+    url(r"^new-package$", landing_views.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
+    # ----------------------------------------------------------------------------------------
+
+
+    url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
+    url(r"^inf/$", landing_views.LandingPageDiscount.as_view(), name="inf"),
+    url(r"^base/inf$", landing_views.LandingPageBaseInf.as_view(), name="base_inf"),
+    url(r'^promo/', include('elsawebsite.urls_promo')),
+    url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
