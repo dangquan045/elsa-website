@@ -20,7 +20,29 @@ Installation
 
 Run with docker on local
 ------------------
+##### build
+
+```
+docker-compose build
+```
+##### Case 1: Using available database
+on docker-compose.yml open comment `network_mode: bridge`
 on your .env file, set `DATABASES_HOST=host.docker.internal`
+```bash
+docker-compose up
+```
+##### Case 2: Using new database
+on your .env file, set `DATABASES_HOST=db`
+####### migrations
+on docker-compose.yml open comment `entrypoint: python3 manage.py migrate`
+
+go to elsawebsite/urls.py comment most of pattern to avoid migrations error
+```
+docker-compose up -d
+```
+####### run
+on docker-compose.yml open comment `entrypoint: python3 manage.py runserver 0.0.0.0:8000`
+ 
 ```bash
 docker-compose up
 ```
