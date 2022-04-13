@@ -232,7 +232,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "video_challenge": post_data.get("video_challenge", ""),
         "yob": post_data.get("yob", ""),
         "school": post_data.get("school", ""),
-
+        "Street": post_data.get("Street", ""),
+        "DOB": post_data.get("DOB", ""),
     }
 
     crm_insert_data = {
