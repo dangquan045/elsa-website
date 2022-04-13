@@ -8,6 +8,9 @@ from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
 from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip
 from influencers.models import Influencer
 import logging
+from datetime import datetime
+from dateutil.parser import parse
+import pytz
 
 
 class InfluencerView(BaseLandingView):
@@ -53,7 +56,7 @@ class InfluencerView(BaseLandingView):
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':
-                    country = 'EN'
+                        country = 'EN'
             user_language = request.GET.get('_lang_')
             if user_language:
                 try:
@@ -91,6 +94,19 @@ class InfluencerView(BaseLandingView):
                 memberships = influencer.extra_info.get('memberships', self.memberships)
                 partner_logo = influencer.extra_info.get('partner_logo', '')
                 campaign_text = influencer.extra_info.get('campaign_text', {}).get(user_language.lower(), {})
+
+                countdown = influencer.extra_info.get('countdown', False)
+                real_countdown = influencer.extra_info.get('real_countdown', '')
+                after_countdown_discount_code = influencer.extra_info.get('after_countdown_discount_code', '')
+                if countdown and real_countdown != '':
+                    datetime_utc_now = datetime.utcnow().replace(tzinfo=pytz.utc)
+                    datetime_real_countdown = parse(real_countdown.replace("GMT", ''))
+                    is_expired = datetime_real_countdown < datetime_utc_now
+
+                    #check if real_countdown expired today =>> apply after_countdown_discount_code
+                    if is_expired and after_countdown_discount_code != '':
+                        self.prefix = after_countdown_discount_code
+                        print(self.prefix)
             else:
                 memberships = self.memberships
                 partner_logo = ''

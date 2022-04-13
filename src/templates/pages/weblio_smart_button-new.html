@@ -982,6 +982,9 @@
                     document.getElementById("seconds").innerHTML = seconds;
                 }
             } else {
+                if(Date.parse(real_countdown) < Date.now()) {
+                    document.querySelector(".count-down").style.visibility = "hidden";
+                }
                 if (document.body.contains(document.getElementById("day"))) {
                     // Get todays date and time
                     const end = Date.parse(real_countdown);
