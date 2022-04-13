@@ -982,47 +982,49 @@
                     document.getElementById("seconds").innerHTML = seconds;
                 }
             } else {
-                if(Date.parse(real_countdown) < Date.now()) {
+                if (Date.parse(real_countdown) <= Date.now()) {
                     document.querySelector(".count-down").style.visibility = "hidden";
+                } else {
+                    if (document.body.contains(document.getElementById("day"))) {
+                        // Get todays date and time
+                        const end = Date.parse(real_countdown);
+                        var now = new Date();
+                        // get total seconds between the times
+                        var delta = Math.abs(end - now) / 1000;
+
+                        // calculate (and subtract) whole days
+                        var days = Math.floor(delta / 86400);
+                        delta -= days * 86400;
+
+                        // calculate (and subtract) whole hours
+                        var hours = Math.floor(delta / 3600) % 24;
+                        delta -= hours * 3600;
+
+                        // calculate (and subtract) whole minutes
+                        var minutes = Math.floor(delta / 60) % 60;
+                        delta -= minutes * 60;
+
+                        // what's left is seconds
+                        var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+                        if (days.toString().length === 1) {
+                            days = '0' + days;
+                        }
+                        if (hours.toString().length === 1) {
+                            hours = '0' + hours;
+                        }
+                        if (minutes.toString().length === 1) {
+                            minutes = '0' + minutes;
+                        }
+                        if (seconds.toString().length === 1) {
+                            seconds = '0' + seconds;
+                        }
+                        document.getElementById("day").innerHTML = days;
+                        document.getElementById("hour").innerHTML = hours;
+                        document.getElementById("minutes").innerHTML = minutes;
+                        document.getElementById("seconds").innerHTML = seconds;
+                    }
                 }
-                if (document.body.contains(document.getElementById("day"))) {
-                    // Get todays date and time
-                    const end = Date.parse(real_countdown);
-                    var now = new Date();
-                    // get total seconds between the times
-                    var delta = Math.abs(end - now) / 1000;
-
-                    // calculate (and subtract) whole days
-                    var days = Math.floor(delta / 86400);
-                    delta -= days * 86400;
-
-                    // calculate (and subtract) whole hours
-                    var hours = Math.floor(delta / 3600) % 24;
-                    delta -= hours * 3600;
-
-                    // calculate (and subtract) whole minutes
-                    var minutes = Math.floor(delta / 60) % 60;
-                    delta -= minutes * 60;
-
-                    // what's left is seconds
-                    var seconds = parseInt(delta % 60);  // in theory the modulus is not required
-                    if (days.toString().length === 1) {
-                        days = '0' + days;
-                    }
-                    if (hours.toString().length === 1) {
-                        hours = '0' + hours;
-                    }
-                    if (minutes.toString().length === 1) {
-                        minutes = '0' + minutes;
-                    }
-                    if (seconds.toString().length === 1) {
-                        seconds = '0' + seconds;
-                    }
-                    document.getElementById("day").innerHTML = days;
-                    document.getElementById("hour").innerHTML = hours;
-                    document.getElementById("minutes").innerHTML = minutes;
-                    document.getElementById("seconds").innerHTML = seconds;
-                }
+                
             }
             
         }, 1000);
