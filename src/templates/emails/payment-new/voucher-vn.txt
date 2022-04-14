@@ -16,7 +16,7 @@ LƯU Ý: Mã code chỉ có thể kích hoạt đúng MỘT lần trên MỘT t�
 
 Hướng dẫn nhập mã:
 
-Truy cập trang web https:/elsaspeak.com/kichhoat
+Truy cập trang web https://elsaspeak.com/kichhoat
 - Đăng nhập vào tài khoản ELSA bằng email/facebook => Đánh dấu tick vào ô "Tôi không phải là người máy" (Nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở website này bằng cách nhấp vào nút “Đăng ký”)
 - Nhập mã kích hoạt với các kí tự viết IN HOA và bấm “Redeem” → Mã được kích hoạt thành công.
 - Mở ứng dụng ELSA Speak, đăng xuất và đăng nhập lại ELSA Speak bằng email/facebook vừa kích hoạt để hệ thống cập nhật.
