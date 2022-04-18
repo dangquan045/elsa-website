@@ -15,8 +15,8 @@ class Migration(migrations.Migration):
             name='Cost',
             fields=[
                 ('influencer_id', models.CharField(max_length=100, primary_key=True, serialize=False)),
-                ('year', models.IntegerField(default=influencers.models.Cost.set_current_year)),
-                ('month', models.IntegerField(default=influencers.models.Cost.set_current_month)),
+                ('year', models.IntegerField(default=influencers.models.set_current_year)),
+                ('month', models.IntegerField(default=influencers.models.set_current_month)),
                 ('cost', models.DecimalField(blank=True, decimal_places=2, max_digits=9, null=True)),
                 ('created', models.DateTimeField(auto_now_add=True)),
                 ('updated', models.DateTimeField(auto_now=True)),
