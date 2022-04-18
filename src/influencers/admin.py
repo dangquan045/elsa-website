@@ -6,11 +6,19 @@ from django.utils.html import format_html
 
 from .models import Influencer, Cost
 
+
+class CostInline(admin.TabularInline):
+    model = Cost
+
+
 class MyAdmin(admin.ModelAdmin):
     list_display = ('influencer_id', 'link', 'country', 'influencer_name',
                     'discount_code', 'default_discount_code', 'template',
                     'paypal_id', 'gsheet', 'active', 'updated')
     search_fields = ('influencer_id', 'discount_code', 'template')
+    inlines = [
+        CostInline,
+    ]
 
     def link(self, obj):
         return format_html('<a href="{}/inf/{}/">View</a>',
@@ -30,6 +38,7 @@ class MyAdmin(admin.ModelAdmin):
 
     link.short_description = 'LINK'
     gsheet.short_description = 'GSHEET'
+
 
 class MyAdminCost(admin.ModelAdmin):
     list_display = ('influencer_id', 'year', 'month', 'cost', 'updated')

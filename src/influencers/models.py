@@ -96,11 +96,10 @@ def set_current_year():
 
 
 class Cost(models.Model):
-	influencer_id = models.OneToOneField(
+	influencer_id = models.ForeignKey(
 		Influencer,
 		null=True,
-		on_delete=models.SET_NULL,
-		primary_key=False,
+		on_delete=models.CASCADE,
 	)
 	year = models.IntegerField(default=set_current_year)
 	month = models.IntegerField(default=set_current_month)
