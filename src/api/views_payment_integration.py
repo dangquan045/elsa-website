@@ -13,6 +13,7 @@ from django.views import View
 from api.views import CheckMomo
 from elsawebsite import settings
 from elsawebsite.baseviews import BasePaymentViewVN
+from elsawebsite.utils.payment_check import check_momo_order
 from elsawebsite.utils.throttling import real_ip
 
 logger = logging.getLogger(__name__)
@@ -45,7 +46,7 @@ class BotCakeMomo(BasePaymentViewVN):
         membership = request.POST.get('membership')
         vnd_amount = request.POST.get('amount')
 
-        check = CheckMomo._get_momo_date(order_id, request_id)
+        check = check_momo_order(order_id, request_id)
         if not check or check[1]['resultCode'] != 0:
             return HttpResponse('Payment failed!', status=400)
         if settings.MOMO_PARTNER_CODE and check[1]['partnerCode'] != settings.MOMO_PARTNER_CODE:

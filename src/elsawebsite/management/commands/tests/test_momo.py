@@ -1,16 +1,20 @@
+import json
+
 from django.core.management.base import BaseCommand
 import unittest
 
 
 # Write your test case here
 from api.views import CheckMomo
+from elsawebsite.utils.payment_check import check_momo_order, check_payoo_order
 
 
 class Test(unittest.TestCase):
     def test_momo(self):
         'orderId=GJX6RPE16&requestId=1640937963817id'
         # print(CheckMomo().get_momo_data('3360854000163609864'))
-        print(CheckMomo._get_momo_date('GJX6RPE16', '1640937963817id'))
+        # print(check_momo_order('GJX6RPE16', '1640937963817id'))
+        print(json.loads(check_payoo_order('3360854000191146243_payoo_1874', '20220419')[1]['ResponseData'])['ResponseCode'])
         self.assertEqual('dummy', 'dummy')
 
 
