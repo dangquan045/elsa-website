@@ -398,9 +398,9 @@ def resetPassword(request):
         set_lang(request)
         email = request.POST.get('email', '').strip()
         server = request.POST.get('pw-server')
-        country = get_ip(request)
+        # country = get_ip(request)
 
-        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+        template_login = 'pages/login.html'
 
         if not email:
             return render(request, template_login, {'error': ugettext_lazy('Missing email'),
@@ -417,8 +417,7 @@ def resetPassword(request):
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         logger.info(f"Reset password {headers} -- {response.status_code}, {response.text}")
         # message = json.loads(response.text)['message'] + ""
-        message = "Một liên kết đã được gửi tới {} để thay đổi mật khẩu của bạn. Vui lòng kiểm tra email của bạn và thư mục Spam".format(
-            email) if country == 'VN' else "A link was sent to {} to change your password. Please check your email and the Spam folder.".format(
+        message = "A link was sent to {} to change your password. Please check your email and the Spam folder.".format(
             email)
         if response.status_code == 200:
             return render(request, template_login, {"error": message,
@@ -465,8 +464,8 @@ class ResetPassView(View):
             "password": password
         }
         response = requests.post(LOGIN_URL, headers=headers, json=data)
-        country = get_ip(request)
-        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+        # country = get_ip(request)
+        template_login = 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
             return render(request, template_login,
