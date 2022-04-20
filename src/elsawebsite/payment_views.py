@@ -20,7 +20,7 @@ from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeSubTweak, StripeOnetimeTweak, \
-    ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check
+    ShopeeTweak, generate_redirect_shopee_signature, generate_shopee_signature_check, covert_time_delta
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP, MultiMembership
@@ -30,6 +30,7 @@ from .utils import fpt
 from .utils import get_ip, get_device
 from .utils import payment_portal
 from .utils import zoho
+from .utils.payment_check import check_payoo_order
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -1483,15 +1484,36 @@ class PayooNotify(BasePaymentViewVN):
                 logger.exception("/notify_payoo: Get PaymentNotification from {}".format(data))
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 
-            dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
+            # dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
+            #
+            # payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
+            #
+            # if payoo_checksum.upper() != signature:
+            #     logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
+            #     if data['PaymentNotification'].get('PaymentMethod') == 'QRCODE':
+            #         return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+            #     return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
 
-            payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
+            check = None
+            try:
+                order_ship_date = PaymentNotification.get('order_ship_date',
+                                                          covert_time_delta(0, 0).strftime('%d/%m/%Y')).split('/')
+                order_ship_date.reverse()
+                check = check_payoo_order(order_no, ''.join(order_ship_date))
+                if json.loads(check[1]['ResponseData'])['ResponseCode'] not in (0, 2, 4):
+                    raise ValueError(f"ResponseCode {json.loads(check[1]['ResponseData'])['ResponseCode']}")
+                    # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+            except:
+                logger.exception(f'check payoo order fail {check}')
+                dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
 
-            if payoo_checksum.upper() != signature:
-                logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
-                if data['PaymentNotification'].get('PaymentMethod') == 'QRCODE':
-                    return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-                return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
+                payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
+
+                if payoo_checksum.upper() != signature:
+                    logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
+                    if data['PaymentNotification'].get('PaymentMethod') == 'QRCODE':
+                        return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+                    return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
             try:
                 voucher_created = self.check_voucher_created(order_no)
             except Exception as e:

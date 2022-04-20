@@ -38,6 +38,7 @@ from elsawebsite.utils import (
     zoho, s3, email
 )
 from elsawebsite.utils.affiliate_tracking import Affiliate
+from elsawebsite.utils.payment_check import check_momo_order
 from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
 from payoo.models import MomoOrder
@@ -1487,32 +1488,11 @@ class CheckMomo(View):
                 '</form>' \
                 '<img src="https://elsaspeak.com/wp-content/uploads/2021/03/paypal_example.png"  style="width: 45vw; float: right;">'
 
-    @staticmethod
-    def _get_momo_date(order_id, request_id):
-        partner_code = settings.MOMO_PARTNER_CODE
-        access_key = settings.MOMO_ACCESS_KEY
-        serect_key = settings.MOMO_SECRET_KEY
-        momo_endpoint = 'https://payment.momo.vn/v2/gateway/api/query'
-        raw_signature = f'accessKey={access_key}&orderId={order_id}&partnerCode={partner_code}&requestId={request_id}'
-        h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
-        signature = h.hexdigest()
-        body = {
-            "partnerCode": str(partner_code),
-            "requestId": str(request_id),
-            "orderId": str(order_id),
-            "signature": str(signature),
-            "lang": "en"
-        }
-        response = requests.post(momo_endpoint, json=body)
-        if response.status_code == 200:
-            return [order_id, response.json()]
-        return None
-
     def get_momo_data(self, crm_id):
         orders = MomoOrder.get_orders(crm_id)
         data = []
         for order in orders:
-            _ = self._get_momo_date(order.order_no, order.session)
+            _ = check_momo_order(order.order_no, order.session)
             if _:
                 data.append(_)
         return data
