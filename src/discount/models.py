@@ -72,6 +72,20 @@ class DiscountCode(models.Model):
     oxford_advanced_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     oxford_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    k12_book_1_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_2_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_3_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_4_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_5_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_6_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+
+    k12_book_1_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_2_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_3_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_4_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_5_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_6_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
     # oxford_starter_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     # oxford_elementary_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     # oxford_pre_intermediate_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
@@ -196,6 +210,13 @@ class DiscountCode(models.Model):
             "oxford_upper_intermediate": [self.oxford_upper_intermediate_percent, self.oxford_upper_intermediate_money],
             "oxford_advanced": [self.oxford_advanced_percent, self.oxford_advanced_money],
             "oxford_all_books": [self.oxford_all_books_percent, self.oxford_all_books_money],
+            # --------
+            "K12_BOOK_1": [self.k12_book_1_percent, self.k12_book_1_money],
+            "K12_BOOK_2": [self.k12_book_2_percent, self.k12_book_2_money],
+            "K12_BOOK_3": [self.k12_book_3_percent, self.k12_book_3_money],
+            "K12_BOOK_4": [self.k12_book_4_percent, self.k12_book_4_money],
+            "K12_BOOK_5": [self.k12_book_5_percent, self.k12_book_5_money],
+            "K12_BOOK_6": [self.k12_book_6_percent, self.k12_book_6_money],
         }
 
     def apply_discount(self, price, memberships):
