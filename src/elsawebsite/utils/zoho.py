@@ -32,7 +32,13 @@ PACAKGES = [
     "oxford_intermediate",
     "oxford_upper_intermediate",
     "oxford_advanced",
-    "oxford_all_books"
+    "oxford_all_books",
+    "K12_BOOK_1",
+    "K12_BOOK_2",
+    "K12_BOOK_3",
+    "K12_BOOK_6",
+    "K12_BOOK_7",
+    "K12_BOOK_10"
 ]
 
 
