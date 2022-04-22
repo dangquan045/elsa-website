@@ -599,7 +599,7 @@ class DiscountAPIPaypal(DiscountMultiAPI):
                              order_id=order_no,
                              amount=str(amt),
                              method='paypal'
-                             )
+                            )
 
         return {
             'signature': signature,
