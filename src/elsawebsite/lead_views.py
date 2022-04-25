@@ -8,6 +8,7 @@ import logging
 import random
 import time
 from urllib import parse
+from urllib.parse import urlparse
 
 import requests
 import urllib
@@ -254,6 +255,7 @@ class DiscountAPI(BaseLeadView):
                                                                     price_reducing_code=data['voucher'], data_type=data['type'],
                                                                     lead_source=data['lead_source'],
                                                                     check_external_vouchers=data['check_external_vouchers'],
+                                                                    domain=data.get('domain', settings.DOMAIN)
                                                                     )
             if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
@@ -477,6 +479,7 @@ class DiscountAPI(BaseLeadView):
             }
 
     def get_data(self, data_dict, request):
+        parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
         data = {
             'voucher': data_dict.get('voucher', ''),
             'discount_code': data_dict.get('discount_code', ''),
@@ -498,7 +501,8 @@ class DiscountAPI(BaseLeadView):
             'cookie': request.COOKIES,
             'user_ip': real_ip(request),
             'device': get_device(request),
-            'external_vouchers': []
+            'external_vouchers': [],
+            'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
         }
         if data_dict.getlist('gotit_vouchers[]'):
             gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])
@@ -890,10 +894,12 @@ class PayooForm(BaseLeadView):
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
         return HttpResponse(json.dumps(payment_portal.generate_payoo_params(amount_order,
                                                                             order_description, membership, name, phone,
                                                                             email, record_id, discount_code, data_type=_type,
-                                                                            lead_source=lead_source)
+                                                                            lead_source=lead_source,
+                                                                            domain=f'{parsed_url.scheme}://{parsed_url.netloc}')
                                        ), content_type='application/json')
 
 
