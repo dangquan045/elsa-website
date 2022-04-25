@@ -923,7 +923,7 @@
         });
         $('#slider').on('slid.bs.carousel', function () {
             var fromIndex = $('div.active').index();
-            var selected = $('.item-' + toIndex);
+            var selected = $('.item-' + fromIndex);
             selected.addClass("back-ground-active");
             selected.find('.title-item').addClass('title-active');
             selected.find('.slider-text').css("opacity", 1);
