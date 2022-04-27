@@ -35,9 +35,12 @@ class TokenHandler(metaclass=Singleton):
         self.base_auth_url: str = settings.ZOHO_CRM_REFRESH_TOKEN_URL
         self.redirect_uri: str = settings.ZOHO_CRM_REDIRECT_URI
         self.scope: str = settings.ZOHO_CRM_SCOPE
-        self.client_id: str = settings.ZOHO_CRM_CLIENT_ID
-        self.client_secret: str = settings.ZOHO_CRM_CLIENT_SECRET
-        self.refresh_token: str = settings.ZOHO_CRM_REFRESH_TOKEN
+        # self.client_id: str = settings.ZOHO_CRM_CLIENT_ID  # someone delete it https://api-console.zoho.com
+        # self.client_secret: str = settings.ZOHO_CRM_CLIENT_SECRET
+        # self.refresh_token: str = settings.ZOHO_CRM_REFRESH_TOKEN
+        self.client_id: str = settings.ZOHO_CLIENT_ID
+        self.client_secret: str = settings.ZOHO_CLIENT_SECRET
+        self.refresh_token: str = settings.ZOHO_REFRESH_TOKEN
 
     def __repr__(self):
         return object.__repr__(self)
