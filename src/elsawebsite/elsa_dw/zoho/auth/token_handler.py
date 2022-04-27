@@ -78,7 +78,7 @@ class TokenHandler(metaclass=Singleton):
 
         try:
             if response.status_code == 200:
-                logger.warning(f'zohoooo: {response.text}')
+                logger.warning(f'zohoooo: {url} {response.text}')
                 response_json = response.json()
                 access_token = response_json.get("access_token")
                 self._persistence_token(access_token)
