@@ -20,7 +20,9 @@ function selectOriginPackage(package) {
     } else if (package === 'one_day_credit') {
         selectPackage('one_day')
     } else {
-        trackingError({errorMessage: 'wrong package: ' + package})
+        trackingError({
+            errorMessage: 'wrong package: ' + package
+        })
     }
     $('.modal-title').hide();
     $('.payment-sub-button').hide();
@@ -46,7 +48,7 @@ function selectPackage(package) {
     } else {
         membership = `${package}_credit`;
         var trial_days = 0;
-        if(prices.trial_period_days[membership])
+        if (prices.trial_period_days[membership])
             trial_days = prices.trial_period_days[membership];
         var year = new Date().getFullYear();
         var month = new Date().getMonth();
@@ -56,8 +58,8 @@ function selectPackage(package) {
         if (trial_days > 0) {
             date = new Date(year, month, day + trial_days);
             if (typeof free_trial_text != "undefined" && !window.content_obj) {
-                free_trial_text = free_trial_text.replace('trial_days',trial_days)
-                    $('#stripe-form button').text(free_trial_text);
+                free_trial_text = free_trial_text.replace('trial_days', trial_days)
+                $('#stripe-form button').text(free_trial_text);
             }
         } else {
             if (package === 'two_years') {
@@ -103,6 +105,102 @@ function selectPackage(package) {
     $('#stripe-form input[name="item_name"]').val(membership);
 }
 
+function selectInfPackage(package) {
+    var membership = package;
+    if (package === 'lifetime_membership') {
+        $('.recurring-alert').hide();
+        $('.modal-title').hide();
+        $(`.${package}-title`).show();
+        if (typeof confirm_text != "undefined") {
+            $('#stripe-form button').text(confirm_text);
+        }
+
+        $("#only-stripe-payment-method-label").hide();
+        $("#all-payment-method-label").show();
+
+        $("#elsa-paypal-option-btn").show();
+        $("#elsa-stripe-option-btn").css("max-width", "");
+        $("#elsa-stripe-option-btn").css("width", "");
+    } else {
+        var trial_days = 0;
+        if (prices.trial_period_days[membership])
+            trial_days = prices.trial_period_days[membership];
+        var year = new Date().getFullYear();
+        var month = new Date().getMonth();
+        var day = new Date().getDate();
+        var date = '';
+        var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        if (trial_days > 0) {
+            date = new Date(year, month, day + trial_days);
+            if (typeof free_trial_text != "undefined" && !window.content_obj) {
+                free_trial_text = free_trial_text.replace('trial_days', trial_days);
+                $('#stripe-form button').text(free_trial_text);
+            }
+        } else {
+            if (package === 'two_years_credit') {
+                date = new Date(year + 2, month, day);
+            } else if (package === 'one_year_credit') {
+                date = new Date(year + 1, month, day);
+            } else if (package === 'six_months_credit') {
+                date = new Date(year, month + 6, day);
+            } else if (package === 'three_months_credit') {
+                date = new Date(year, month + 3, day);
+            } else if (package === 'one_month_credit') {
+                date = new Date(year, month + 1, day);
+            } else if (package === 'one_day_credit') {
+                date = new Date(year, month, day + 1);
+            }
+            // if (typeof subscribe_text != "undefined" && !window.content_obj) {
+            //     $('#stripe-form button').text(subscribe_text);
+            // }
+        }
+        $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+        $('.recurring-alert').hide();
+        $('.modal-title').hide();
+        $(`.${package}-title`).show();
+        $(`#${package}_text`).show();
+        $(`#${membership}_text`).show();
+        $(`#${membership}_second_text`).show();
+
+        $("#only-stripe-payment-method-label").show();
+        $("#all-payment-method-label").hide();
+
+        $("#elsa-paypal-option-btn").hide();
+        $("#elsa-stripe-option-btn").css("max-width", "100%");
+        $("#elsa-stripe-option-btn").css("width", "100%");
+    }
+
+    $(".plan-summary").hide();
+    $(`#${package}_summary`).show();
+    var e = $(this).data("type");
+
+    $('#paypal-form input[name="item_name"]').val(membership);
+    // we using currency USD for currency not support paypal
+    $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
+
+    $('#stripe-form input[name="item_name"]').val(membership);
+    renderDropdownPackage();
+}
+
+var renderDropdownPackage = function () {
+    console.log(prices)
+    var membership = $('#stripe-form input[name="item_name"]').val();
+    resetPackageSelected();
+    renderPackageSelector();
+    $("#package-form select").val(membership);
+    $('.label-change').append(optionElements[membership]);
+    $('.label-change').append('<hr class="price-hr" width="1"/>');
+    $('.label-change').find('.price').removeClass('mr-64');
+    $('.dropdown-packages').find('.' + membership).addClass('package-active');
+}
+
+var resetPackageSelected = function () {
+    $("#package-form select").empty();
+    $('.label-change').empty();
+    $('.dropdown-packages').find('.package-info').removeClass('package-active');
+}
+
 var showPayErrorAlert = function (message) {
     $('#pay-error').show();
     $('#pay-error').text(message);
@@ -113,7 +211,9 @@ var showPayErrorAlert = function (message) {
 
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
-        trackingError({errorMessage: 'Missing login/signup popup'});
+        trackingError({
+            errorMessage: 'Missing login/signup popup'
+        });
         return;
     }
     $("#js-elsa-signup").modal('hide');
@@ -172,7 +272,9 @@ var getEmailPaymentForm = function () {
         var email_payment_form_val = $("#js-elsa-upgrade #email").val();
         return email_payment_form_val ? email_payment_form_val : null;
     } catch (error) {
-        trackingError({errorMessage: 'get email: ' + error.message})
+        trackingError({
+            errorMessage: 'get email: ' + error.message
+        })
         return ''
     }
 }
@@ -188,9 +290,9 @@ var getSessionEmailOrEmailPaymentForm = function () {
 }
 
 var getSessionEmailOrEmailPaymentFormOrUserId = function () {
-    var email = getSessionEmailOrUserId()
+    var email = getSessionEmailOrUserId();
     if (!email) {
-        email = getEmailPaymentForm()
+        email = getEmailPaymentForm();
     }
     return email
 }
@@ -217,7 +319,7 @@ var showPayWithAccountModal = function () {
     $("#js-elsa-upgrade").modal("show");
 };
 
-var gaTrackingConfirmedLogin = function() {
+var gaTrackingConfirmedLogin = function () {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
         'event': 'confirmed_login',
@@ -249,20 +351,20 @@ var showConfirmAccountPopup = function () {
 var accountConfirm = function (value) {
     PAY_WITH_ACCOUNT = value;
     $("#js-elsa-account-confirm").modal("hide");
-    handleConfirmAccountAction();    
+    handleConfirmAccountAction();
 }
 
 var initAccount = function () {
     const name = getRawParams('username');
     const id = getRawParams('id');
     const email = getRawParams('email');
-    if (name && name.length> 0)  {
+    if (name && name.length > 0) {
         $('#uname').html(name + ', ');
     }
-    if (id && id.length> 0)  {
+    if (id && id.length > 0) {
         USER_EXTERNAL_ID = id;
     }
-    if (email && email.length> 0)  {
+    if (email && email.length > 0) {
         USER_EMAIL = email;
         $('#uemail').text(email);
     }

@@ -263,3 +263,9 @@ def locale_format_price(price, currency_code):
     except Exception as e:
         logger.warning(f"locale_format_price {str(e)}")
         return price
+
+
+@register.filter(name='sort')
+def listsort(x):
+    return {k: v for k, v in sorted(x.items(), key=lambda item: item[1], reverse=True)}
+

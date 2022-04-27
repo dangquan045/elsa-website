@@ -500,96 +500,97 @@
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function(){
-    $(document).ready(function () {
-      $('.name').change(function () {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-              'event': 'input',
-              'label': 'card_name'
-          });
-      });
-      $('#login-form').find('input').change(function () {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-              'event': 'input',
-          });
-      });
-      $('#signup-form').find('input').change(function () {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-              'event': 'input',
-          });
-      });
-      $('.btn-cta').click(function () {
-          var packageText = jQuery(this).data('type');
-          gtag('event', 'click', {
-              'event_category': 'CTA click',
-              'event_label': $.trim(packageText),
-              'value': $.trim(packageText)
-          });
-      });
-      (function () {
-          const second = 1000,
-              minute = second * 60,
-              hour = minute * 60,
-              day = hour * 24;
-              if(info.countdown_option == 'magic_countdown') {
-                var date = new Date();
-                var endDate = date.setHours(23,59,59,999);
-              }
-              else
-              {
-                var endDate = info.countdown_end_date
-              }
-              let countDown = new Date(endDate).getTime(),
-              x = setInterval(function () {
-                  let now = new Date().getTime(),
-                      distance = countDown - now;
-                  if (distance > 0) {
-                      document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2),
-                          document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2),
-                          document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2)
-                  }
-                  //do something later when date is reached
-                  if (distance == 0) {
-                      clearInterval(x);
-                      location.reload()
-                  }
-                  //seconds
-              }, 0)
-      }());
-    })
-  });
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function () {
+            $('.name').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                    'label': 'card_name'
+                });
+            });
+            $('#login-form').find('input').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                });
+            });
+            $('#signup-form').find('input').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                });
+            });
+            $('.btn-cta').click(function () {
+                var packageText = jQuery(this).data('type');
+                gtag('event', 'click', {
+                    'event_category': 'CTA click',
+                    'event_label': $.trim(packageText),
+                    'value': $.trim(packageText)
+                });
+            });
+            (function () {
+                const second = 1000,
+                    minute = second * 60,
+                    hour = minute * 60,
+                    day = hour * 24;
+                if (info.countdown_option == 'magic_countdown') {
+                    var date = new Date();
+                    var endDate = date.setHours(23, 59, 59, 999);
+                } else {
+                    var endDate = info.countdown_end_date
+                }
+                let countDown = new Date(endDate).getTime(),
+                    x = setInterval(function () {
+                        let now = new Date().getTime(),
+                            distance = countDown - now;
+                        if (distance > 0) {
+                            var element = document.getElementById("days");
+                            if (typeof (element) != 'undefined' && element != null) {
+                                document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2);
+                                document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2);
+                                document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2);
+                            }
+                        }
+                        //do something later when date is reached
+                        if (distance == 0) {
+                            clearInterval(x);
+                            location.reload()
+                        }
+                        //seconds
+                    }, 0)
+            }());
+        })
+    });
 </script>
 <script type="text/javascript">
-  document.addEventListener('DOMContentLoaded', function(){
-      $(document).ready(function () {
-        $(document).on('click', function () {
-            $('.collapse').collapse('hide');
-        });
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function () {
+            $(document).on('click', function () {
+                $('.collapse').collapse('hide');
+            });
 
-        $('#slider').on('slide.bs.carousel', function () {
-            toIndex = $('div.active').index();
-            $('.item-' + toIndex).removeClass("back-ground-active");
-            $('.item-' + toIndex).find('.title-item').removeClass("title-active");
-            $('.item-' + toIndex).find('.icon-active').hide();
-            $('.item-' + toIndex).find('.icon-inactive').show();
-        });
+            $('#slider').on('slide.bs.carousel', function () {
+                toIndex = $('div.active').index();
+                $('.item-' + toIndex).removeClass("back-ground-active");
+                $('.item-' + toIndex).find('.title-item').removeClass("title-active");
+                $('.item-' + toIndex).find('.icon-active').hide();
+                $('.item-' + toIndex).find('.icon-inactive').show();
+            });
 
-        $('#slider').on('slid.bs.carousel', function () {
-            fromIndex = $('div.active').index();
-            $('.item-' + fromIndex).addClass("back-ground-active");
-            $('.item-' + fromIndex).find('.title-item').addClass('title-active');
-            $('.item-' + fromIndex).find('.icon-active').show();
-            $('.item-' + fromIndex).find('.icon-inactive').hide();
-        });
+            $('#slider').on('slid.bs.carousel', function () {
+                fromIndex = $('div.active').index();
+                $('.item-' + fromIndex).addClass("back-ground-active");
+                $('.item-' + fromIndex).find('.title-item').addClass('title-active');
+                $('.item-' + fromIndex).find('.icon-active').show();
+                $('.item-' + fromIndex).find('.icon-inactive').hide();
+            });
 
-        $(function () {
-            $('.lazy').Lazy();
-        });
+            $(function () {
+                $('.lazy').Lazy();
+            });
 
-        $("#testimonial-slider").owlCarousel({
+            $("#testimonial-slider").owlCarousel({
                 items: 4,
                 itemsDesktop: [1600, 3],
                 itemsDesktopSmall: [1100, 2],
@@ -598,45 +599,45 @@
                 navigationText: ["", ""],
                 pagination: true,
                 autoPlay: true
-        });
+            });
 
-        $("#benefits-slider").owlCarousel({
+            $("#benefits-slider").owlCarousel({
                 items: 1,
                 autoPlay: true,
-                autoWidth:true,
-                loop:true,
+                autoWidth: true,
+                loop: true,
                 animateOut: 'fadeOut'
-        });
+            });
 
-        $("#benefits-mobile-slider").owlCarousel({
+            $("#benefits-mobile-slider").owlCarousel({
                 items: 1,
                 autoPlay: true,
-                loop:true
+                loop: true
+            });
+
+            $('.item-slide-width').click(function () {
+                $('.item-slide-width').removeClass('back-ground-active')
+                $('.item-slide-width').find('.title-item').removeClass("title-active");
+                $('.item-slide-width').find('.icon-active').hide();
+                $('.item-slide-width').find('.icon-inactive').show();
+                $(this).addClass('back-ground-active')
+                $(this).find('.title-item').addClass('title-active');
+                $(this).find('.icon-active').show();
+                $(this).find('.icon-inactive').hide();
+                $('.owl-carousel').trigger('next.owl.carousel');
+                $('.owl-carousel').trigger('to.owl.carousel', 2)
+            });
         });
 
-        $('.item-slide-width').click(function(){
-            $('.item-slide-width').removeClass('back-ground-active')
-            $('.item-slide-width').find('.title-item').removeClass("title-active");
-            $('.item-slide-width').find('.icon-active').hide();
-            $('.item-slide-width').find('.icon-inactive').show();
-            $(this).addClass('back-ground-active')
-            $(this).find('.title-item').addClass('title-active');
-            $(this).find('.icon-active').show();
-            $(this).find('.icon-inactive').hide();
-            $('.owl-carousel').trigger('next.owl.carousel');
-            $('.owl-carousel').trigger('to.owl.carousel', 2)
-        });
-      });
-
-      var getRawParams = function (name) {
-          var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
-          return match && decodeURIComponent(match[1]);
-      }
-      var name = getRawParams('username');
-      if (name && name.length > 0)  {
-          $('#uname').html(name + ', ');
-      }
-  });
+        var getRawParams = function (name) {
+            var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1]);
+        }
+        var name = getRawParams('username');
+        if (name && name.length > 0) {
+            $('#uname').html(name + ', ');
+        }
+    });
 </script>
 
 {% block Payment %}{% endblock %}

@@ -1,15 +1,16 @@
 {% load static %}
 {% load i18n %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-<script src="https://js.stripe.com/v3/"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
 <script>
 {% if environ != 'PROD' %}
     var base_payment_url = "https://payment-stag.elsanow.co";
-    var stripe = Stripe("pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r");
+    var stripe_pk = "pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r";
 {% else %}
     var base_payment_url = "https://payment.elsanow.co";
-    var stripe = Stripe("pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1");
+    var stripe_pk = "pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1";
 {% endif %}
+    var stripe;
+
     var confirm_text = "{% trans 'Confirm' %}";
     var subscribe_text = "{% trans 'Start My Free 7 Day Trial' %}";
     var required_validate_msg = "{% trans 'This field is required.' %}";
@@ -25,10 +26,13 @@
 </script>
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.7"></script>
-<script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.1.3"></script>
-<script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
-<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.1.16"></script>
-<script defer src="{% static "assets/v2/scripts/pay-add-method-produc-page-checkout.js" %}?v=0.0.21"></script>
-<script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit">
-</script>
-{% include "promo_campaigns/section/amplitude.html" %}
+<script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.2.3"></script>
+<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.2.3"></script>
+{% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
+<script defer src="{% static "assets/v2/scripts/pay-add-method-produc-page-checkout.js" %}?v=0.1.0"></script>
+<script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
+<script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
+{% if environ != 'DEV' %}
+    <script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
+    {% include "promo_campaigns/section/amplitude.html" %}
+{% endif %}

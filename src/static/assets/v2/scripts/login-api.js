@@ -2,29 +2,76 @@ var widget1;
 var widget2;
 var widget3;
 var widget4;
-var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW'
-window.onloadCallback = function () {
-    widget1 = grecaptcha.render('RecaptchaField1', {
-        'sitekey': sitekey,
-        'size': "invisible",
-        'callback': onSubmitLogin
-    });
-    widget2 = grecaptcha.render('RecaptchaField2', {
-        'sitekey': sitekey,
-        'size': "invisible",
-        'callback': onSubmitSignUp
-    });
-    widget3 = grecaptcha.render('RecaptchaField3', {
-        'sitekey': sitekey,
-        'size': "invisible",
-        'callback': fbSubmitloginForm
-    });
-    widget4 = grecaptcha.render('RecaptchaField4', {
-        'sitekey': sitekey,
-        'size': "invisible",
-        'callback': fbSubmitSignupForm
-    });
+var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
+
+var onloadCallback = function () {
+    var element1 = document.getElementById('RecaptchaField1');
+    if (element1 != null) {
+        widget1 = grecaptcha.render('RecaptchaField1', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': onSubmitLogin
+        });
+    }
+    var element2 = document.getElementById('RecaptchaField2');
+    if (element2 != null) {
+        widget2 = grecaptcha.render('RecaptchaField2', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': onSubmitSignUp
+        });
+    }
+    var element3 = document.getElementById('RecaptchaField3');
+    if (element3 != null) {
+        widget3 = grecaptcha.render('RecaptchaField3', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': fbSubmitloginForm
+        });
+    }
+    var element4 = document.getElementById('RecaptchaField4');
+    if (element4 != null) {
+        widget4 = grecaptcha.render('RecaptchaField4', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': fbSubmitSignupForm
+        });
+    }
 };
+
+window.onload = function () {
+    if (window.jQuery) {
+        // jQuery is loaded
+        jQuery.validator.addMethod("special_password", function (value, element) {
+            return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/i.test(value);
+        }, "The password must contain at least six characters, at least one number and both lower and uppercase letters");
+
+        jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
+            if (this.optional(element)) {
+                return this.optional(element);
+            }
+            var parts = [];
+            var length = param.length;
+            var target = $(param.target).val();
+            for (var startPos = 0; startPos <= target.length - length; startPos++) {
+                parts.push(target.substr(startPos, length));
+            }
+            var checked = true;
+            if (target.split("@").length > 0) {
+                if (value.includes(target.split("@")[0])) {
+                    checked = false;
+                }
+            }
+            for (var i = 0; i < parts.length && checked; i++) {
+                if (value.includes(parts[i])) {
+                    checked = false;
+                }
+            }
+            return checked;
+        }, "The password can not contain any part of you provided email address.");
+    }
+}
+
 window.fbAsyncInit = function () {
     FB.init({
         appId: '817185751731429',
@@ -72,18 +119,19 @@ function processResponse(response, type) {
         // fbSubmitSignupForm(response.authResponse.accessToken);
     }
 }
+
 function amplitudeEvent(email, event, label) {
-    if(event == "confirmed_signup")
+    if (event == "confirmed_signup")
         amp_event = "On Sign Up";
     else
         amp_event = "On Login";
-    if(label == "fb")
+    if (label == "fb")
         amp_user_type = "FACEBOOK_USER";
     else
         amp_user_type = "EMAIL_USER"
     var userProperties = {
         'Email': email,
-        'User Type':amp_user_type
+        'User Type': amp_user_type
     };
     if (window.amplitude) {
         amplitude.getInstance().setUserProperties(userProperties);
@@ -159,7 +207,11 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
     window.session_token = sessionToken
     var object = {
         value: sessionToken,
-        profile: {email: email, userId: userId, type: type},
+        profile: {
+            email: email,
+            userId: userId,
+            type: type
+        },
         timestamp: new Date().getTime(),
         lead_source: LEAD_SOURCE,
         discount_code: DISCOUNT_CODE,
@@ -248,34 +300,6 @@ var showLoginMessageModal = function (type, message) {
     }
 
 }
-
-jQuery.validator.addMethod("special_password", function (value, element) {
-    return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/i.test(value);
-}, "The password must contain at least six characters, at least one number and both lower and uppercase letters");
-
-jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
-    if (this.optional(element)) {
-        return this.optional(element);
-    }
-    var parts = [];
-    var length = param.length;
-    var target = $(param.target).val();
-    for (var startPos = 0; startPos <= target.length - length; startPos++) {
-        parts.push(target.substr(startPos, length));
-    }
-    var checked = true;
-    if (target.split("@").length > 0) {
-        if (value.includes(target.split("@")[0])) {
-            checked = false;
-        }
-    }
-    for (var i = 0; i < parts.length && checked; i++) {
-        if (value.includes(parts[i])) {
-            checked = false;
-        }
-    }
-    return checked;
-}, "The password can not contain any part of you provided email address.");
 
 var onSubmitLogin = function (token) {
     const email = document.getElementById('login_email').value;
@@ -430,7 +454,7 @@ $("document").ready(function () {
     $('#change2-login-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-signup-container').hide();
-        $('#js-elsa-login-container').show(400, function(){
+        $('#js-elsa-login-container').show(400, function () {
             $(this).trigger('show');
         });
     });
@@ -438,7 +462,7 @@ $("document").ready(function () {
     $('#change2-signup-btn').click(function (event) {
         event.preventDefault();
         $('#js-elsa-login-container').hide();
-        $('#js-elsa-signup-container').show(400, function(){
+        $('#js-elsa-signup-container').show(400, function () {
             $(this).trigger('show');
         });
     });
