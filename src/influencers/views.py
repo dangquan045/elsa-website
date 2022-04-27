@@ -26,7 +26,7 @@ class InfluencerView(BaseLandingView):
     lang_by_country = {
         'VN': 'vi',
         'JP': 'ja',
-        'IN': 'ih',  # India
+        'IN': 'hi',  # India
         # 'EN': 'en',  # Global
         'US': 'en',
         'ID': 'id',  # Indoneisa
@@ -102,11 +102,9 @@ class InfluencerView(BaseLandingView):
                     datetime_utc_now = datetime.utcnow().replace(tzinfo=pytz.utc)
                     datetime_real_countdown = parse(real_countdown.replace("GMT", ''))
                     is_expired = datetime_real_countdown < datetime_utc_now
-
-                    #check if real_countdown expired today =>> apply after_countdown_discount_code
+                    # check if real_countdown expired today =>> apply after_countdown_discount_code
                     if is_expired and after_countdown_discount_code != '':
                         self.prefix = after_countdown_discount_code
-                        print(self.prefix)
             else:
                 memberships = self.memberships
                 partner_logo = ''
@@ -117,6 +115,21 @@ class InfluencerView(BaseLandingView):
                 user_language = 'en'
                 set_lang(request, lang=user_language)
 
+            # TODO: validate memberships
+            package_of_discount_code = []
+            if 'discount_prices' in prices:
+                package_of_discount_code = list(prices['discount_prices'].keys())
+                if len(memberships) > 0:
+                    for membership in memberships:
+                        if membership not in package_of_discount_code:
+                            memberships.remove(membership)
+
+            print(f'user_language={user_language}')
+            language_code = self.get_language_code(request, influencer.country)
+            order_description = ORDER_DESCRIPTION.get(language_code)
+            if not order_description:
+                order_description = ORDER_DESCRIPTION.get(user_language)
+
             context = {
                 "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
@@ -125,20 +138,22 @@ class InfluencerView(BaseLandingView):
                 'elsa_info': get_elsa_info(),
                 'configuration_global': configuration(),
                 'prices': prices,
-                'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                'order_description': order_description,
                 'environ': settings.ENVIRON,
                 'extra_info': influencer.extra_info,
+                'banner_title': influencer.banner_title or '',
+                'tracking_link': influencer.tracking_link or '',
                 # ----
                 'extra_promotion': extra_promotion,
                 'deal_name': influencer.influencer_name,
                 'discount_code': self.prefix,
                 'online_code': self.prefix,
                 'lead_source': influencer.lead_source or '',
-                'web_tracking_lead_source':  f"{influencer.lead_source}_{self.prefix}",
+                'web_tracking_lead_source': f"{influencer.lead_source}_{self.prefix}",
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
                 'country': country,
-                'LANGUAGE_CODE': self.get_language_code(request, influencer.country),
+                'LANGUAGE_CODE': language_code,
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 # ----
@@ -147,11 +162,13 @@ class InfluencerView(BaseLandingView):
                 'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
                 'payment_url': self.payment_url,
                 'partner_logo': partner_logo,
+                'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
             }
-
+            logging.info(f'Influencer context {context}')
             return render(request, template, context)
         except Influencer.DoesNotExist:
             return HttpResponseNotFound('<h1>Page not found</h1>')
         except Exception as e:
+            logging.info(f'Influencer Exception {e}')
             # logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')

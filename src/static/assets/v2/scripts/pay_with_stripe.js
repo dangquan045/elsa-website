@@ -12,9 +12,11 @@ var products = [];
 var payment_method_id = '-1';
 var sessionTokenOnPay = '';
 var emailOnPay = '';
+var reCAPTCHA_v3_site_key = '6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh';
+var reCAPTCHA_response;
 
 
-function getReturnUrl(paymentId, order_id) {
+function getReturnUrl() {
     var _package = $('#stripe-form input[name="item_name"]').val();
     if (_package === 'lifetime_membership') {
         return `${location.origin}/payment/thank-you/stripe`;
@@ -67,7 +69,11 @@ function stripePaymentMethodHandler(result) {
                 'payment_method_id': payment_method_id,
                 'product_id': sub_stripe_payment.productId,
                 'return_url': getReturnUrl(),
-                'token': token
+                'token': token,
+                'verify': {
+                    'checksum': reCAPTCHA_response,
+                    'version': '3',
+                }
             };
 
             if (payment_method_id === '-1') {
@@ -81,7 +87,8 @@ function stripePaymentMethodHandler(result) {
     }
 }
 
-var initStripe = function () {
+var stripeReadyHandler = function () {
+    stripe = Stripe(stripe_pk);
     var elements = stripe.elements();
     var style = {
         base: {
@@ -116,23 +123,27 @@ var initStripe = function () {
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
-        // need to check sessionToken here
-        sessionTokenOnPay = getSessionToken()
-        emailOnPay = getSessionEmailOrUserId()
-        if (!sessionTokenOnPay || !emailOnPay) {
-            showSigninRequiredModal();
-        } else {
-            loadingL();
-            lockStripeSubmit();
-            if (payment_method_id === '-1') {
-                stripe.createToken(cardElement, {
-                    name: $('#name').val()
-                }).then(stripePaymentMethodHandler);
-            } else {
-                stripePaymentMethodHandler({token: {id: 'placeholder'}})
-            }
-        }
-
+        grecaptcha.ready(function () {
+            grecaptcha.execute(reCAPTCHA_v3_site_key, {action: 'submit'}).then(function (token) {
+                reCAPTCHA_response = token;
+                // need to check sessionToken here
+                sessionTokenOnPay = getSessionToken()
+                emailOnPay = getSessionEmailOrUserId()
+                if (!sessionTokenOnPay || !emailOnPay) {
+                    showSigninRequiredModal();
+                } else {
+                    loadingL();
+                    lockStripeSubmit();
+                    if (payment_method_id === '-1') {
+                        stripe.createToken(cardElement, {
+                            name: $('#name').val()
+                        }).then(stripePaymentMethodHandler);
+                    } else {
+                        stripePaymentMethodHandler({token: {id: 'placeholder'}})
+                    }
+                }
+            });
+        });
     });
 };
 
@@ -148,7 +159,7 @@ var payWithCard = function (json) {
             xhr.setRequestHeader('x-session-token', sessionTokenOnPay);
             xhr.setRequestHeader('store', 'stripe');
         },
-        success: function (data, textStatus, jQxhr) {
+        success: function (data, _textStatus, _jQxhr) {
             // trackPayment();
             if (data.status === 'pending') {
                 top.location.href = data.verify;
@@ -158,7 +169,7 @@ var payWithCard = function (json) {
                 window.location.href = getThankYouUrl(null, json.order_id);
             }
         },
-        error: function (jqXhr, status, error) {
+        error: function (jqXhr, _status, _error) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
@@ -180,7 +191,7 @@ var payWithCardSubscription = function (token, json) {
             xhr.setRequestHeader('x-session-token', token);
             xhr.setRequestHeader('store', 'stripe');
         },
-        success: function (data, textStatus, jQxhr) {
+        success: function (data, _textStatus, _jQxhr) {
             // trackPayment();
             if (data.verify) {
                 window.location.href = data.verify
@@ -192,7 +203,7 @@ var payWithCardSubscription = function (token, json) {
             stopLoadingL();
             unlockStripeSubmit();
         },
-        error: function (jqXhr, textStatus, errorThrown) {
+        error: function (jqXhr, _textStatus, _errorThrown) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
@@ -212,6 +223,10 @@ var prepareOnetimePayWithCard = function (order_no, token) {
         'payment_method_id': payment_method_id,
         'return_url': getReturnUrl(),
         'token': token,
+        'verify': {
+            'checksum': reCAPTCHA_response,
+            'version': '3',
+        }
     };
 
     if (payment_method_id === '-1') {
@@ -255,7 +270,7 @@ var onetimeStripeOrder = function (token) {
                 'session_token': sessionTokenOnPay,
                 'email': emailOnPay
             },
-            function (data, status, xhr) {
+            function (data, _status, _xhr) {
                 if (data['order_no']) {
                     var order_no = data['order_no'];
                     var json = {
@@ -271,7 +286,7 @@ var onetimeStripeOrder = function (token) {
                     showUpgradeErrorModal();
                 }
             }
-        ).fail(function (xhr, status, error) {
+        ).fail(function (_xhr, _status, _error) {
             stopLoadingL();
             unlockStripeSubmit();
             showUpgradeErrorModal();
@@ -300,7 +315,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
         success: function (data) {
             callback_create_stripe_order(data)
         }
-    }).fail(function (xhr, status, error) {
+    }).fail(function (_xhr, _status, _error) {
         showUpgradeErrorModal();
     });
 };
@@ -346,7 +361,7 @@ function getPayments() {
                 setPaymentMethodId('-1');
             }
         },
-    }).fail(function (xhr, status, error) {
+    }).fail(function (_xhr, _status, _error) {
         showUpgradeErrorModal();
     });
 }
@@ -454,18 +469,4 @@ $("document").ready(function () {
         setPaymentMethodId(this.value);
         resetError();
     });
-
-    initStripe();
 });
-
-// function trackPayment() {
-// Move to thankyou page
-// var _package = $('#stripe-form input[name="item_name"]').val();
-// var _price =  prices.usd[_package];
-// window.dataLayer = window.dataLayer || [];
-// window.dataLayer.push({
-//     'event': 'confirmed_payment',
-//     'price': _price,
-//     'product': _package
-// });
-// }
