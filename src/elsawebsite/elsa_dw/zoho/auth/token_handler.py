@@ -6,6 +6,7 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 import os
+import time
 from pathlib import Path, PurePosixPath
 from urllib.parse import urljoin
 
@@ -23,6 +24,7 @@ from ..commons.crm_utils import Singleton
 logger = logging.getLogger(__name__)
 logger.debug(f"""ZOHO CRM AUTHENTICATOR::: STARTING......""")
 server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
+rerun = 0
 
 
 @attr.s(repr=False)
@@ -68,6 +70,7 @@ class TokenHandler(metaclass=Singleton):
             raise ex
 
     def refresh_access_token(self):
+        global rerun
         logger.info(f"{type(self).__name__}::: Refresh new token from server.....")
         url = (urljoin(self.base_auth_url, "token") +
                f"?refresh_token={self.refresh_token}"
@@ -78,10 +81,18 @@ class TokenHandler(metaclass=Singleton):
 
         try:
             if response.status_code == 200:
-                logger.warning(f'zohoooo: {url} {response.text}')
                 response_json = response.json()
                 access_token = response_json.get("access_token")
+                if not access_token:
+                    logger.error(f'zohoooo: {url} {response.text}')
+                    rerun += 1
+                    if rerun < 3:
+                        time.sleep(1)
+                        access_token = self.refresh_access_token()
+                        return access_token
+                rerun = 0
                 self._persistence_token(access_token)
+
                 return access_token
 
         except Exception as ex:
