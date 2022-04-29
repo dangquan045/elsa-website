@@ -1592,7 +1592,7 @@
                                         </p>
                                         {% if discount_percent and discount_percent != 0 %}
                                             <p class="discount inf-flex inf-align-center">
-                                                <span>{{ discount_percent|floatformat:"0" }}% off</span>
+                                                <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                                             </p>
                                             <p class="price">
                                                 {{ discount_prices|intcomma:False|currency:prices.currency }}
@@ -1611,7 +1611,7 @@
                                         </p>
                                         {% if first_cycle_percent and first_cycle_percent != 0 %}
                                             <p class="discount inf-flex inf-align-center">
-                                                <span>{{ first_cycle_percent|floatformat:"0" }}% off</span>
+                                                <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                                             </p>
                                             <p class="price">
                                                 {{ first_cycle_prices|intcomma:False|currency:prices.currency }}
@@ -1619,7 +1619,7 @@
                                         {% endif %}
                                     {% endif %}
                                     <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" class="select-btn select-plan select-package">
-                                        <p class="select-btn-text">SELECT</p>
+                                        <p class="select-btn-text">{% trans 'SELECT' %}</p>
                                     </a>
                                 </div>
                             {% endif %}
@@ -1632,24 +1632,36 @@
 {% endwith %}
 <!-- Section Why ELSA Pro  -->
 <section class="why-elsa-pro">
-    <h1>Why ELSA Pro?</h1>
+    <h1>{% trans 'Why ELSA Pro?' %}</h1>
     <div class="table">
         <table>
             <tbody>
             <tr>
-                <th class="text-left pl-2">Features</th>
-                <th class="p-0" width="21%"><p class="elsa-free m-0">ELSA Free</p></th>
-                <th class="p-0 green table-inner-box-top" width="22%"><p class="elsa-pro">ELSA Pro</p></th>
+                <th class="text-left pl-2">
+                    {% trans 'Features' %}
+                </th>
+                <th class="p-0" width="21%">
+                    <p class="elsa-free m-0">{% trans 'ELSA Free' %}</p>
+                </th>
+                <th class="p-0 green table-inner-box-top" width="22%">
+                    <p class="elsa-pro">{% trans 'ELSA Pro' %}</p>
+                </th>
             </tr>
             <tr>
-                <td class="text-left td">Lessons <span class="desktop-inline">Covering 44 English Language Sounds and Various Topics.</span>
+                <td class="text-left td">
+                    {% blocktrans trimmed %}Lessons <span class="desktop-inline">Covering 44 English Language Sounds and Various Topics.</span>{% endblocktrans %}
                 </td>
-                <td>Limited</td>
-                <td class="table-inner-box-middle"><p>5400+</p></td>
+                <td>
+                    {% trans 'Limited' %}
+                </td>
+                <td class="table-inner-box-middle">
+                    <p>5400+</p>
+                </td>
             </tr>
             <tr>
-                <td class="text-left td">Ad-Free Experience
-                    <span class="desktop-inline"> to Help You Stay Focused.</span></td>
+                <td class="text-left td">
+                    {% blocktrans trimmed %}Ad-Free Experience <span class="desktop-inline"> to Help You Stay Focused.</span>{% endblocktrans %}
+                </td>
                 <td>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"></path>
@@ -1666,25 +1678,9 @@
                 </td>
             </tr>
             <tr>
-                <td class="text-left td">Detailed Analysis of Your Speaking Score</td>
-                <td>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"></path>
-                        <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"></rect>
-                        <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"></rect>
-                    </svg>
+                <td class="text-left td">
+                    {% trans 'Detailed Analysis of Your Speaking Score' %}
                 </td>
-                <td class="table-inner-box-middle">
-                    <p>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"></path>
-                            <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"></path>
-                        </svg>
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td class="text-left td">Daily Customized Coaching Program</td>
                 <td>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"></path>
@@ -1703,7 +1699,28 @@
             </tr>
             <tr>
                 <td class="text-left td">
-                    <span class="mobile-inline">Progress Tracking</span><span class="desktop-inline">Tools to Track Your Progress and Achievements</span>
+                    {% trans 'Daily Customized Coaching Program' %}
+                </td>
+                <td>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"></path>
+                        <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"></rect>
+                        <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"></rect>
+                    </svg>
+                </td>
+                <td class="table-inner-box-middle">
+                    <p>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"></path>
+                            <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td class="text-left td">
+                    <span class="mobile-inline">{% trans 'Progress Tracking' %}</span>
+                    <span class="desktop-inline">{% trans 'Tools to Track Your Progress and Achievements' %}</span>
                 </td>
                 <td>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1727,8 +1744,8 @@
 </section>
 <!-- Section ELSA Pro Benefits  -->
 <section class="elsa-pro-benefits">
-    <h1>ELSA Pro Benefits</h1>
-    <h2>Make faster progress with full access to the latest and greatest from ELSA</h2>
+    <h1>{% trans 'ELSA Pro Benefits' %}</h1>
+    <h2>{% trans 'Make faster progress with full access to the latest and greatest from ELSA' %}</h2>
     <div class="slider-box">
         <div class="slider-content">
             <div class="row item-slide-width item-0" data-target="#slider" data-slide-to="0">
@@ -1737,9 +1754,10 @@
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active" style="display: none;">
                 </div>
                 <div class="col-md-10">
-                    <p class="title-item">Lessons</p>
-                    <p class="slider-text" style="opacity: 0.8;">Over 5,000 lessons are organized into the 22 key
-                        skills needed to master English pronunciation, with new lessons added regularly.</p>
+                    <p class="title-item">{% trans 'Lessons' %}</p>
+                    <p class="slider-text" style="opacity: 0.8;">
+                        {% blocktrans trimmed %}Over {{ elsa_info.number_of_lessons }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}
+                    </p>
                 </div>
             </div>
             <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
@@ -1748,10 +1766,10 @@
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active none" style="display: none;">
                 </div>
                 <div class="col-md-10">
-                    <p class="title-item">Ad-Free Experience</p>
-                    <p class="slider-text" style="opacity: 0.8;">Your time is valuable. ELSA Pro’s ad-free experience
-                        will help you stay
-                        focused and complete lessons faster.</p>
+                    <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
+                    <p class="slider-text" style="opacity: 0.8;">
+                        {% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}
+                    </p>
                 </div>
             </div>
             <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
@@ -1760,10 +1778,10 @@
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active none" style="display: none;">
                 </div>
                 <div class="col-md-10">
-                    <p class="title-item">Detailed Speech Analysis</p>
-                    <p class="slider-text" style="opacity: 0.8;">Our AI technology provides insight into your speaking
-                        strengths and
-                        weaknesses so you can identify top areas for improvement.</p>
+                    <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
+                    <p class="slider-text" style="opacity: 0.8;">
+                        {% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}
+                    </p>
                 </div>
             </div>
             <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
@@ -1772,10 +1790,10 @@
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active none" style="display: none;">
                 </div>
                 <div class="col-md-10">
-                    <p class="title-item">Customized Learning Plans</p>
-                    <p class="slider-text" style="opacity: 0.8;">We are constantly reassessing your English
-                        pronunciation, delivering
-                        daily customized learning plans to help you improve quickly.</p>
+                    <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
+                    <p class="slider-text" style="opacity: 0.8;">
+                        {% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}
+                    </p>
                 </div>
             </div>
             <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
@@ -1784,10 +1802,10 @@
                     <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active none" style="display: none;">
                 </div>
                 <div class="col-md-10">
-                    <p class="title-item">Progress Tracking</p>
-                    <p class="slider-text" style="opacity: 0.8;">ELSA tracks your progress so you can see how far you’ve
-                        come. You may be
-                        surprised by how quickly you’ll grow.</p>
+                    <p class="title-item">{% trans 'Progress Tracking' %}</p>
+                    <p class="slider-text" style="opacity: 0.8;">
+                        {% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}
+                    </p>
                 </div>
             </div>
         </div>
@@ -1854,9 +1872,10 @@
                         </picture>
                     </div>
                     <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">Lessons</p>
-                        <p class="slider-text">Over 5,000 lessons are organized into the 22 key skills needed to master
-                            English pronunciation, with new lessons added regularly.</p>
+                        <p class="title-item">{% trans 'Lessons' %}</p>
+                        <p class="slider-text">
+                            {% blocktrans trimmed %}Over {{ elsa_info.number_of_lessons }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -1869,9 +1888,9 @@
                         </picture>
                     </div>
                     <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">Ad-Free Experience</p>
-                        <p class="slider-text">Your time is valuable. ELSA Pro’s ad-free experience will help you stay
-                            focused and complete lessons faster.</p>
+                        <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
+                        <p class="slider-text">
+                            {% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1884,9 +1903,9 @@
                         </picture>
                     </div>
                     <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">Detailed Speech Analysis</p>
-                        <p class="slider-text">Our AI technology provides insight into your speaking strengths and
-                            weaknesses so you can identify top areas for improvement.</p>
+                        <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
+                        <p class="slider-text">
+                            {% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1899,9 +1918,9 @@
                         </picture>
                     </div>
                     <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">Customized Learning Plans</p>
-                        <p class="slider-text">We are constantly reassessing your English pronunciation, delivering
-                            daily customized learning plans to help you improve quickly.</p>
+                        <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
+                        <p class="slider-text">
+                            {% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1914,9 +1933,9 @@
                         </picture>
                     </div>
                     <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">Progress Tracking</p>
-                        <p class="slider-text">ELSA tracks your progress so you can see how far you’ve come. You may be
-                            surprised by how quickly you’ll grow.</p>
+                        <p class="title-item">{% trans 'Progress Tracking' %}</p>
+                        <p class="slider-text">
+                            {% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1925,63 +1944,63 @@
 </section>
 <!-- Section ELSA by The Numbers  -->
 <section class="elsa-by-numbers inf-flex inf-align-center">
-    <h1>ELSA by the Numbers</h1>
-    <p class="sub__title">27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university.</p>
+    <h1>{% trans 'ELSA by the Numbers' %}</h1>
+    <p class="sub__title">{% trans '27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university.' %}</p>
     <div class="percent-boxes inf-flex">
         <div class="percent-box inf-flex inf-align-center">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/90.png" style="">
             <p class="percent-1">90%</p>
-            <p class="percent-text-1">see an improvement in<br>pronunciation</p>
+            <p class="percent-text-1">{% blocktrans trimmed %}see an improvement in<br>pronunciation{% endblocktrans %}</p>
         </div>
         <div class="percent-box inf-flex inf-align-center">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/95.png" style="">
             <p class="percent-2">95%</p>
-            <p class="percent-text-1">express higher confidence<br>in speaking English</p>
+            <p class="percent-text-1">{% blocktrans trimmed %}express higher confidence<br>in speaking English{% endblocktrans %}</p>
         </div>
         <div class="percent-box inf-flex inf-align-center">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/68.png" style="">
             <p class="percent-3">68%</p>
-            <p class="percent-text-1">feel they speak<br>more clearly</p>
+            <p class="percent-text-1">{% blocktrans trimmed %}feel they speak<br>more clearly{% endblocktrans %}</p>
         </div>
     </div>
-    <p class="percent-text">(*Based on learners who use ELSA for 10 minutes a day for three months.)</p>
+    <p class="percent-text">(*{% trans 'Based on learners who use ELSA for 10 minutes a day for three months.' %})</p>
     <div class="number-sec inf-flex inf-align-center">
         <div class="number-text">
-            <h2>Join millions speaking English more confidently with ELSA</h2>
+            <h2>{% trans 'Join millions speaking English more confidently with ELSA' %}</h2>
         </div>
         <div class="number-line"></div>
         <div class="number-box">
             <img class="lazy number-box-img" src="https://d1t11jpd823i7r.cloudfront.net/homepage/starts-a.svg" style="">
             <p class="text">
                 {% if elsa_info and elsa_info.rating_point %}
-                    {{ elsa_info.rating_point|default:'4.5' |safe }} Stars
+                    {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
                 {% else %}
-                    4.5 Stars
+                    4.5 {% trans 'Stars' %}
                 {% endif %}
             </p>
-            <p class="sub-text">Average Rating *</p>
+            <p class="sub-text">{% trans 'Average Rating' %} *</p>
         </div>
         <div class="number-box">
             <img class="lazy number-box-img-1" src="https://d1t11jpd823i7r.cloudfront.net/homepage/rating-a.svg" style="">
             <p class="text">
                 {% if elsa_info and elsa_info.number_of_rating_users %}
-                    {{ elsa_info.number_of_rating_users|default:'460K' |safe}}+ Ratings
+                    {{ elsa_info.number_of_rating_users|default:'460K' |safe}}+ {% trans 'Ratings' %}
                 {% else %}
-                    460K+ Ratings
+                    460K+ {% trans 'Ratings' %}
                 {% endif %}
             </p>
-            <p class="sub-text"> On iOS and Google Play</p>
+            <p class="sub-text">{% trans 'On iOS and Google Play' %}</p>
         </div>
         <div class="number-box">
             <img class="lazy number-box-img-2" src="https://d1t11jpd823i7r.cloudfront.net/homepage/downloads-a.svg" style="">
             <p class="text">
                 {% if elsa_info and elsa_info.number_of_rating_users %}
-                    {{ elsa_info.number_of_downloads|default:'40M' |safe}}+ Downloads
+                    {{ elsa_info.number_of_downloads|default:'40M' |safe}}+ {% trans 'Downloads' %}
                 {% else %}
-                    40M+ Downloads
+                    40M+ {% trans 'Downloads' %}
                 {% endif %}
             </p>
-            <p class="sub-text"> On iOS and Google Play</p>
+            <p class="sub-text">{% trans 'On iOS and Google Play' %}</p>
         </div>
     </div>
 </section>
@@ -1992,22 +2011,18 @@
     <div class="sub inf-align-center inf-flex">
         <img class="active-img" src="https://d1t11jpd823i7r.cloudfront.net/influencer/start-learning.svg">
         <img class="inactive-img" src="https://d1t11jpd823i7r.cloudfront.net/influencer/start-learning-diable.svg">
-        <h3>
-            Start Learning
-        </h3>
-        <p>Take advantage of the exclusive discount and kick start your learning right away!</p>
-        <a class="orange" href="#pricing">Start Subscription</a>
+        <h3>{% trans 'Start Learning' %}</h3>
+        <p>{% trans 'Take advantage of the exclusive discount and kick start your learning right away!' %}</p>
+        <a class="orange" href="#pricing">{% trans 'Start Subscription' %}</a>
     </div>
     <div class="saperator"></div>
     <div class="sub inf-align-center inf-flex disable">
         <img class="active-img" src="https://d1t11jpd823i7r.cloudfront.net/influencer/subscribe.svg">
         <img class="inactive-img" src="https://d1t11jpd823i7r.cloudfront.net/influencer/subscribe-disable.svg">
-        <h3>
-            Not ready to subscribe?
-        </h3>
-        <p>Try the app FREE for 7 days instead.</p>
-        <span>Full price applied after 7 days</span>
-        <a class="blue" href="{{ tracking_link|default:'#pricing'|safe }}">Start Free Trial</a>
+        <h3>{% trans 'Not ready to subscribe?' %}</h3>
+        <p>{% trans 'Try the app FREE for 7 days instead.' %}</p>
+        <span>{% trans 'Full price applied after 7 days' %}</span>
+        <a class="blue" href="{{ tracking_link|default:'#pricing'|safe }}">{% trans 'Start Free Trial' %}</a>
     </div>
 </div>
 <!-- Section Footer  -->
@@ -2018,7 +2033,7 @@
         </a>
     </div>
     <div class="download-container">
-        <p>Try 7-day ELSA Pro for free</p>
+        <p>{% trans 'Try 7-day ELSA Pro for free' %}</p>
         <a href="{{ tracking_link|default:'https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886'|safe }}" target="_blank">
             <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/Appstore.png" class="appstore lazy">
         </a>
