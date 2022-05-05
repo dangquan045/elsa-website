@@ -28,6 +28,7 @@ from api.models import (
     LCProvinceModel,
     LCDistrictModel, LCWardModel
 )
+from configuration.data import get_elsa_info
 from elsawebsite import utils
 from elsawebsite.baseviews import BasePaymentViewVN, BaseView
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
@@ -1901,3 +1902,8 @@ class ApplicationForm(BaseLandingPageView):
             receiver_email = 'quyen+2022@elsanow.io'
         self.send_email(payload, receiver_email, attachment)
         return JsonResponse({'success': True})
+
+
+class ElsaGlobalConfig(View):
+    def get(self, request):
+        return JsonResponse({'elsa_info': get_elsa_info()})
