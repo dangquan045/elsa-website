@@ -85,5 +85,6 @@ urlpatterns = [
 	url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
 	url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
 	url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
+	url(r"^elsa-config$", views.ElsaGlobalConfig.as_view(), name="elsa-config"),
 ]
 
