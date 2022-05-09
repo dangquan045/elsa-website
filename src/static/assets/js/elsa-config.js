@@ -30,4 +30,6 @@ function fetchElsaInfo() {
 }
 if (!elsa_info){
     fetchElsaInfo();
+} else {
+    updateElsaInfo();
 }
