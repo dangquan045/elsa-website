@@ -55,13 +55,14 @@ class ConfigEdit(View):
         data = request.POST.dict()
         data['info'] = json.loads(data['info'])
         try:
-            obj = self._models.objects.get(id=1)
-            data['info'].update(obj.info)
+            obj = self._models.objects.get(id=_id)
+            obj.info.update(data['info'])
+            data['info'] = obj.info
             obj, _ = self._models.objects.update_or_create(defaults=data, id=_id)
             self.update_cache(obj)
         except IntegrityError as e:
             return HttpResponse(json.dumps({'error': str(e)}), content_type='application/json', status=200)
-        return HttpResponse(json.dumps({'success': _id}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'success': _id, **data}), content_type='application/json', status=200)
 
     def update_cache(self, obj):
         update_configuration(obj.info, key=self.key)
