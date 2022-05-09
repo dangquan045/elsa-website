@@ -1647,10 +1647,10 @@
                 <td>Limited</td>
                 <td class="table-inner-box-middle"><p>
                     {% if elsa_info and elsa_info.number_of_lessons %}
-                        {{ elsa_info.number_of_lessons|default:'5400' |safe }}
+                        {{ elsa_info.number_of_lessons|default:'5400' |safe }}+
                     {% else %}
-                        5400
-                    {% endif %}+
+                        5400+
+                    {% endif %}
                 </p></td>
             </tr>
             <tr>
