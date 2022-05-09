@@ -33,13 +33,15 @@ class ConfigEdit(View):
     keys = ['name', 'info']
     _template = 'vn/edit_form_configuration.html'
     key = CONFIGURATION_GLOBAL_KEY
+    allow_keys = ['affiliate_vn', 'shopee_discount', 'payment_vn_online_discount_hook']
 
     def get(self, request):
         context = {
             'title': 'Global configuration',
             'description': '',
             'keys': self.keys,
-            'name': 'hide'
+            'name': 'hide',
+            'allow_keys': self.allow_keys
         }
         try:
             rows = self._models.objects.get(id=1)
@@ -53,6 +55,8 @@ class ConfigEdit(View):
         data = request.POST.dict()
         data['info'] = json.loads(data['info'])
         try:
+            obj = self._models.objects.get(id=1)
+            data['info'].update(obj.info)
             obj, _ = self._models.objects.update_or_create(defaults=data, id=_id)
             self.update_cache(obj)
         except IntegrityError as e:
@@ -62,3 +66,7 @@ class ConfigEdit(View):
     def update_cache(self, obj):
         update_configuration(obj.info, key=self.key)
         # print(CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY])
+
+
+class ConfigEditElsaInfo(ConfigEdit):
+    allow_keys = ['app']
