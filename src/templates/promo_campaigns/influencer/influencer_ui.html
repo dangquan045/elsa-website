@@ -1645,7 +1645,13 @@
                 <td class="text-left td">Lessons <span class="desktop-inline">Covering 44 English Language Sounds and Various Topics.</span>
                 </td>
                 <td>Limited</td>
-                <td class="table-inner-box-middle"><p>5400+</p></td>
+                <td class="table-inner-box-middle"><p>
+                    {% if elsa_info and elsa_info.number_of_lessons %}
+                        {{ elsa_info.number_of_lessons|default:'5400' |safe }}
+                    {% else %}
+                        5400
+                    {% endif %}+
+                </p></td>
             </tr>
             <tr>
                 <td class="text-left td">Ad-Free Experience
@@ -1738,7 +1744,13 @@
                 </div>
                 <div class="col-md-10">
                     <p class="title-item">Lessons</p>
-                    <p class="slider-text" style="opacity: 0.8;">Over 5,000 lessons are organized into the 22 key
+                    <p class="slider-text" style="opacity: 0.8;">Over 
+                        {% if elsa_info and elsa_info.number_of_lessons_format %}
+                            {{ elsa_info.number_of_lessons_format|default:'5,000' |safe }}
+                        {% else %}
+                            5,000
+                        {% endif %}
+                        lessons are organized into the 22 key
                         skills needed to master English pronunciation, with new lessons added regularly.</p>
                 </div>
             </div>
@@ -1855,7 +1867,13 @@
                     </div>
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">Lessons</p>
-                        <p class="slider-text">Over 5,000 lessons are organized into the 22 key skills needed to master
+                        <p class="slider-text">Over 
+                            {% if elsa_info and elsa_info.number_of_lessons_format %}
+                                {{ elsa_info.number_of_lessons_format|default:'5,000' |safe }}
+                            {% else %}
+                                5,000
+                            {% endif %}
+                            lessons are organized into the 22 key skills needed to master
                             English pronunciation, with new lessons added regularly.</p>
                     </div>
                 </div>
@@ -1964,8 +1982,8 @@
         <div class="number-box">
             <img class="lazy number-box-img-1" src="https://d1t11jpd823i7r.cloudfront.net/homepage/rating-a.svg" style="">
             <p class="text">
-                {% if elsa_info and elsa_info.number_of_rating_users %}
-                    {{ elsa_info.number_of_rating_users|default:'460K' |safe}}+ Ratings
+                {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                    {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ Ratings
                 {% else %}
                     460K+ Ratings
                 {% endif %}
@@ -1975,8 +1993,8 @@
         <div class="number-box">
             <img class="lazy number-box-img-2" src="https://d1t11jpd823i7r.cloudfront.net/homepage/downloads-a.svg" style="">
             <p class="text">
-                {% if elsa_info and elsa_info.number_of_rating_users %}
-                    {{ elsa_info.number_of_downloads|default:'40M' |safe}}+ Downloads
+                {% if elsa_info and elsa_info.number_of_downloads_short %}
+                    {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ Downloads
                 {% else %}
                     40M+ Downloads
                 {% endif %}
