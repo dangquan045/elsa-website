@@ -253,7 +253,7 @@ class SignUp(LoginView):
             _error = ugettext('Email already exists. Please sign in.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif response.status_code == 422:
-            _error = ugettext("Password must contain at least 8 characters, at least one uppercase letter and at least one special character !\"#$%&'()*+,-./:;<=>?")
+            _error = ugettext("Password must contain at least 8 characters, at least one uppercase and one lowercase letter and at least one special character @!\"#$%&'()*+,-./:;<=>?")
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
