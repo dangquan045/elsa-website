@@ -4,9 +4,10 @@ resetPassword.hash = ''
 resetPassword.submitReset = function () {
     const passwordInput = $("#newPassword").val();
     const confirmPassword = $("#confirmPassword").val();
+    const invalid_msg = "Password must contain at least 8 characters, at least one uppercase letter and at least one special character !\"#$%&'()*+,-./:;<=>?";
     let msg = '';
-    if ((passwordInput).search(/^[^ \n\t]{6,}$/) == -1) {
-        msg = "The password must have at least 6 characters.";
+    if ((passwordInput).search(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/) == -1) {
+        msg = invalid_msg;
         resetPassword.showError(true, msg);
     } else if (passwordInput !== confirmPassword) {
         msg = "Password don't match.";
@@ -28,7 +29,7 @@ resetPassword.submitReset = function () {
                     resetPassword.showError(true, msg);
                 },
                 422: function () {
-                    msg = "Password must contain at least 8 characters, at least one uppercase letter and at least one special character !\"#$%&'()*+,-./:;<=>?";
+                    msg = invalid_msg;
                     resetPassword.showError(true, msg);
                 },
                 200: function () {
@@ -37,7 +38,7 @@ resetPassword.submitReset = function () {
                     $('#login-screen').html(new EJS({url: '/assets/v2/tpl/resetpass.ejs?v=1.0.0'}).render({url: redirect_url}));
                 },
                 500: function (event) {
-                    var newDoc = document.open("text/html", "replace");
+                    const newDoc = document.open("text/html", "replace");
                     newDoc.write(event.responseText);
                     newDoc.close();
                 }
