@@ -43,8 +43,8 @@ window.onload = function () {
     if (window.jQuery) {
         // jQuery is loaded
         jQuery.validator.addMethod("special_password", function (value, element) {
-            return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/i.test(value);
-        }, "The password must contain at least six characters, at least one number and both lower and uppercase letters");
+            return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/i.test(value);
+        }, special_password_validate_msg);
 
         jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
             if (this.optional(element)) {
@@ -342,8 +342,8 @@ $("document").ready(function () {
             },
             password: {
                 required: true,
-                minlength: 6,
-                // special_password: true,
+                minlength: 8,
+                special_password: true,
                 // notContainEmailPart: {
                 //     target: "#signup_email",
                 //     length: 5
@@ -367,7 +367,7 @@ $("document").ready(function () {
             password: {
                 required: required_validate_msg,
                 minlength: min_length_validate_msg,
-                // special_password: special_password_validate_msg,
+                special_password: special_password_validate_msg,
                 // notContainEmailPart: notContainEmailPart_validate_msg
             },
             email: {

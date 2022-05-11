@@ -15,7 +15,7 @@
     var free_trial_text = "{% trans 'Start my 7-day Free Trial' %}";
     var required_validate_msg = "{% trans 'This field is required.' %}";
     var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
-    var special_password_validate_msg = "{% trans 'The password must contain at least eight characters, at least one number and both lower and uppercase letters' %}";
+    var special_password_validate_msg = "{% blocktrans %}The password must contain at least 8 characters, including both uppercase and lowercase characters and at least one special character @!\"#$%&'()*+,-./:;<=>?{% endblocktrans %}";
     var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
     var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
     var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
@@ -38,7 +38,7 @@
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.2.3"></script>
 {% endif %}
-<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.2.3"></script>
+<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.2.4"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
 <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.3.1"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
