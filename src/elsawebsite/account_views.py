@@ -13,7 +13,6 @@ from django.utils.translation import ugettext_lazy
 
 logger = logging.getLogger(__name__)
 
-
 sorry_message = ugettext_lazy('Service is not available! We are sorry for this inconvenient. Please try again later.')
 not_found_message = ugettext_lazy('Sorry, we can not find your account, please try again later!')
 
@@ -284,7 +283,7 @@ class RedeemVoucherView(LoginView):
         _, template_redeem = self.get_template()
         message = ugettext_lazy('Invalid captcha')
         return render(request, template_redeem, {'error': message, **self.captcha_context,
-                                                'captcha_invalid': message})
+                                                 'captcha_invalid': message})
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
@@ -373,13 +372,16 @@ class SignUp(LoginView):
                 # else:
                 #     session_context['welcome_message'] = 'Welcome to Elsa!'
                 session_context['welcome_message'] = ugettext_lazy('Welcome to Elsa!')
-                return render(request, template_redeem,  {**session_context, **self.captcha_context})
+                return render(request, template_redeem, {**session_context, **self.captcha_context})
             except:
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
         elif response.status_code == 409:
             # _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
             _error = ugettext_lazy('Email already exists. Please sign in.')
+            return self.error_case(request, _error)
+        elif response.status_code == 422:
+            _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase letter and at least one special character !\"#$%&'()*+,-./:;<=>?")
             return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
@@ -417,8 +419,7 @@ def resetPassword(request):
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         logger.info(f"Reset password {headers} -- {response.status_code}, {response.text}")
         # message = json.loads(response.text)['message'] + ""
-        message = "A link was sent to {} to change your password. Please check your email and the Spam folder.".format(
-            email)
+        message = "A link was sent to {} to change your password. Please check your email and the Spam folder.".format(email)
         if response.status_code == 200:
             return render(request, template_login, {"error": message,
                                                     'captcha_invalid': ugettext_lazy('Invalid captcha')})
@@ -426,8 +427,8 @@ def resetPassword(request):
             backend_notification(PASSWORD_RESET_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
-                      {"error": sorry_message,
-                       'captcha_invalid': ugettext_lazy('Invalid captcha')})
+                          {"error": sorry_message,
+                           'captcha_invalid': ugettext_lazy('Invalid captcha')})
         else:  # or response.status_code == 404
             # error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
             error = ugettext_lazy('Invalid Email Address')
@@ -452,18 +453,22 @@ class ResetPassView(View):
         password = request.POST.get('password')
         user_ip = real_ip(request)
         LOGIN_URL = settings.PRODUCTION_URL + "/api/v1/password/reset"
+        TOKEN = settings.PRODUCTION_TOKEN
         if settings.ELSA_STAGE in ('development', 'staging'):
             LOGIN_URL = settings.STAGING_URL + "/api/v1/password/reset"
+            TOKEN = settings.DEVELOPMENT_TOKEN
 
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN,
-                                        "X-Forwarded-For": user_ip,
-                                        "cf-connecting-ip": user_ip}
+        headers = {
+            "x-access-token": TOKEN,
+            "X-Forwarded-For": user_ip,
+            "cf-connecting-ip": user_ip
+        }
         data = {
             "hash": hash,
             "password": password
         }
         response = requests.post(LOGIN_URL, headers=headers, json=data)
+        print(f'reset pass: {LOGIN_URL} headers={headers} json={data} status_code={response.status_code} text={response.text}')
         # country = get_ip(request)
         template_login = 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
