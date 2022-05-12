@@ -152,7 +152,7 @@
         }
 
         .hero-section .content-container .content {
-            width: 66%;
+            width: 67%;
             padding-top: 4.8em;
             text-align: center;
         }
@@ -330,6 +330,7 @@
             flex: 0 0 100% !important;
             max-width: 100% !important;
             text-align: left !important;
+            align-items: flex-start;
         }
 
         @media (max-width: 1440px) {
@@ -380,18 +381,17 @@
                 -webkit-box-pack: start;
                 -ms-flex-pack: start;
                 justify-content: flex-start;
-                padding-bottom: 5.6em;
+                padding-bottom: 3em;
             }
 
             .hero-section .content-container .content {
-                text-align: center;
-                width: 100%;
-                padding-top: 1.2em;
+                text-align: center !important;
+                width: 100% !important;
+                padding-top: 5.2em;
             }
 
             .hero-section .content-container .content h1 {
-                padding: 0 1em;
-                width: 100%;
+                width: 96%;
             }
 
             .hero-section .content-container .content .pricing-boxes {
@@ -402,7 +402,7 @@
             .hero-section .content-container .content .pricing-boxes .pricing-box {
                 margin: 0 2.4em;
                 flex: unset;
-                max-width: unset;
+                max-width: unset !important;
             }
 
             .hero-section .content-container .content img {
@@ -1578,7 +1578,7 @@
                     {% for membership in package_of_discount_code %}
                         {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
                             {% if price %}
-                                <div class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}">
+                                <div id="{% if discount_percent and discount_percent != 0 %} {% else %} no-offer {% endif %}" class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}">
                                     {% if membership == 'lifetime_membership' %}
                                         <p class="package {% if discount_percent and discount_percent == 0 %} no-offer {% endif %}">
                                             {% if name and name|get_item:LANGUAGE_CODE %}
