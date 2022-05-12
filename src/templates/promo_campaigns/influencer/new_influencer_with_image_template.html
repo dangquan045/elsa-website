@@ -22,13 +22,13 @@
             margin-left: 1em;
         }
 
-        {% if number_of_plans != 4 %}
-
-            .hero-section .content-container .influencer-image img {
-              margin-bottom: -12em;
-            }
-            
-        {% endif %}
+        {% with number_of_plans=package_of_discount_code|length %}
+            {% if number_of_plans != 4 %}
+                .hero-section .content-container .influencer-image img {
+                    margin-bottom: -12em;
+                }
+            {% endif %}
+        {% endwith %}
 
         .hero-section .content-container .content {
             width: 48% !important;
