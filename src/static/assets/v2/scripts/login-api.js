@@ -43,7 +43,7 @@ window.onload = function () {
     if (window.jQuery) {
         // jQuery is loaded
         jQuery.validator.addMethod("special_password", function (value, element) {
-            return this.optional(element) || /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/i.test(value);
+            return this.optional(element) || /^(?=.*[A-Z])(?=.*[0-9(@^!"#$%&'()*+,-./:;<=>?])(?=\S+$).{8,}$/.test(value);
         }, special_password_validate_msg);
 
         jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
