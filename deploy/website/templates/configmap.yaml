@@ -73,6 +73,16 @@ data:
         proxy_redirect     off;
         proxy_set_header   Host $host;
       }
+      location = /elsa-app {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
+      location ~ "^/([a-z]{2,2}/)(elsa-app)" {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
 
       location ~ "^/s3/" {
         proxy_pass         http://{{ .Values.nginx.s3_url }};
