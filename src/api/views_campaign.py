@@ -654,7 +654,7 @@ class registerCampaignK12(VipWaittingList):
             if not deals:
                 return HttpResponse(json.dumps({'error': 'email not belong to zoho'}),
                                     content_type='application/json', status=400)
-            register, created = CampaignK12Registration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
+            register, created = CampaignK12Registration.get_or_create(email=email_, lang=lang, campaign_code=self.CAMPAIGN_CODE)
             if created:
                 data['invite_id'] = register.invite_id
                 # if settings.ELSA_STAGE == 'staging':
