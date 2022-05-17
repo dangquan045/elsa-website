@@ -961,10 +961,9 @@
     <!-- Section ELSA by The Numbers  -->
     <style type="text/css">
         .elsa-by-numbers {
-            background: url(https://d1t11jpd823i7r.cloudfront.net/influencer/elsa-by-numbers-bg.svg);
             font-size: 10px;
             width: 100%;
-            background-color: #f0f0f0;
+            background-color: #ffffff;
             height: auto;
             background-repeat: no-repeat;
             background-size: cover;
@@ -1168,19 +1167,48 @@
                 flex-wrap: wrap;
                 flex-direction: column;
                 align-items: center;
+                margin: 0;
+                margin-top: 7.6em;
             }
 
             .percent-box {
                 flex-basis: unset;
-                margin: 0 0.3125em 6em;
+                margin: 0 0.3125em 0;
+                border: 1px solid rgba(18, 17, 49, 0.1);
+            }
+
+            .percent-boxes .box-1 {
+                border-radius: 1.6em 1.6em 0 0;
+                border-bottom: none;
+            }
+
+            .percent-boxes .box-2 {
+                border-radius:0;
+                border-bottom: none;
+            }
+
+            .percent-boxes .box-2 {
+                border-radius:0 0 1.6em 1.6em;
             }
 
             .percent-text {
                 text-align: center;
-                padding: 0 3em;
+                padding: 0 1em;
                 letter-spacing: 0.2px;
                 color: #8181A5;
                 opacity: 0.8;
+            }
+
+            .percent-text-1 {
+                font-size: 1.6em;
+                color: #121131;
+                font-weight: 400;
+                text-align: center;
+                margin: 0.6em 0 3.5em 0;
+            }
+
+            .percent-1, .percent-2, .percent-3 {
+                font-size: 3.2em;
             }
 
             .number-sec {
@@ -1189,6 +1217,9 @@
                 height: auto;
                 max-width: 34.4em;
                 text-align: center;
+                border: 1px solid rgba(18, 17, 49, 0.1);
+                background-color: white;
+                border-radius: 1.6em;
             }
 
             .number-line {
@@ -1196,11 +1227,31 @@
             }
 
             .number-box .sub-text {
-                margin-bottom: 2em;
+                margin-bottom: 3em;
+                color: #8181A5;
+                letter-spacing: 0.2px;
+                margin-top: 0.45em;
+
             }
 
             .number-text {
                 margin-top: 2em;
+            }
+
+            .number-text h2 {
+                font-size: 2em;
+                color: #121131;
+                letter-spacing: 0.38px;
+                margin: 0;
+                text-align: left;
+                max-width: 12.5em;
+            }
+
+            .number-box .text {
+                font-size: 2em;
+                font-weight: 700;
+                color: #121131;
+                margin: 0;
             }
         }
 
@@ -1998,17 +2049,17 @@
     <p class="sub__title">27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university.</p>
     <p class="percent-text mobile">(*Based on learners who use ELSA for 10 minutes a day for three months.)</p>
     <div class="percent-boxes inf-flex">
-        <div class="percent-box inf-flex inf-align-center">
+        <div class="percent-box inf-flex inf-align-center box-1">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/90.png" style="">
             <p class="percent-1">90%</p>
             <p class="percent-text-1">see an improvement in<br>pronunciation</p>
         </div>
-        <div class="percent-box inf-flex inf-align-center">
+        <div class="percent-box inf-flex inf-align-center box-2">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/95.png" style="">
             <p class="percent-2">95%</p>
             <p class="percent-text-1">express higher confidence<br>in speaking English</p>
         </div>
-        <div class="percent-box inf-flex inf-align-center">
+        <div class="percent-box inf-flex inf-align-center box-3">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/68.png" style="">
             <p class="percent-3">68%</p>
             <p class="percent-text-1">feel they speak<br>more clearly</p>
