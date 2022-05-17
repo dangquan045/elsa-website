@@ -333,14 +333,6 @@
             align-items: flex-start;
         }
 
-        .elsa-modal .modal-body {
-            padding: 2em !important;
-        }
-        
-        #js-elsa-upgrade .modal-dialog-centered, .modal-dialog {
-            width: auto !important;
-        }
-
         @media (max-width: 1440px) {
             .hero-section {
                 font-size: 10px;
@@ -417,6 +409,18 @@
 
             .hero-section .content-container .content img {
                 width: 42.93vw;
+            }
+
+            .elsa-modal .modal-content {
+                width: 35em;
+            }
+
+            .elsa-modal .modal-body {
+                padding: 2em !important;
+            }
+
+            #js-elsa-upgrade .modal-dialog-centered, .modal-dialog {
+                width: auto !important;
             }
         }
 
@@ -1146,6 +1150,20 @@
                 background-position-x: 25%;
             }
 
+            .elsa-by-numbers h1 {
+                margin-top: 2.35em;
+                color: #121131;
+                font-size: 2.4em;
+            }
+
+            .elsa-by-numbers .sub__title {
+                font-size: 1.6em;
+                opacity: 1;
+                color: #575579;
+                margin-bottom: 0.5em;
+                margin-top: 0.5em;
+            }
+
             .percent-boxes {
                 flex-wrap: wrap;
                 flex-direction: column;
@@ -1160,6 +1178,9 @@
             .percent-text {
                 text-align: center;
                 padding: 0 3em;
+                letter-spacing: 0.2px;
+                color: #8181A5;
+                opacity: 0.8;
             }
 
             .number-sec {
@@ -1975,6 +1996,7 @@
 <section class="elsa-by-numbers inf-flex inf-align-center">
     <h1>ELSA by the Numbers</h1>
     <p class="sub__title">27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university.</p>
+    <p class="percent-text mobile">(*Based on learners who use ELSA for 10 minutes a day for three months.)</p>
     <div class="percent-boxes inf-flex">
         <div class="percent-box inf-flex inf-align-center">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/90.png" style="">
@@ -1992,7 +2014,7 @@
             <p class="percent-text-1">feel they speak<br>more clearly</p>
         </div>
     </div>
-    <p class="percent-text">(*Based on learners who use ELSA for 10 minutes a day for three months.)</p>
+    <p class="percent-text desktop">(*Based on learners who use ELSA for 10 minutes a day for three months.)</p>
     <div class="number-sec inf-flex inf-align-center">
         <div class="number-text">
             <h2>Join millions speaking English more confidently with ELSA</h2>
