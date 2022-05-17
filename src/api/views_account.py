@@ -98,23 +98,27 @@ class LoginView(View):
         # Check if it is a fb login
         if request_type == 'fb_login':
             if not facebook_token:
-                return HttpResponse(json.dumps(
-                    {'msg': ugettext('Fail to login with facebook, please try again!')}), content_type='application/json', status=400)
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to login with facebook, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
             body = {"facebook_token": facebook_token}
         else:
             if not email or not password:
-                return HttpResponse(json.dumps(
-                    {'msg': ugettext('Missing email or password')}), content_type='application/json', status=400)
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Missing email or password')}),
+                    content_type='application/json',
+                    status=400
+                )
             body = {"email": email, "password": password}
-        print(
-            f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
+        print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(LOGIN_URL, headers=headers, json=body)
         except:
             print(f'Fail to request login server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        print(
-            f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 res = json.loads(response.text)
@@ -123,14 +127,14 @@ class LoginView(View):
                 user_email = email
                 if request_type == 'fb_login':
                     user = self._get_elsa_user_by_id(external_id)
-                    if (user and user['email']):
+                    if user and user['email']:
                         user_email = user['email']
 
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
                     return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email':user_email,'server': server}), content_type='application/json', status=201)
+                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email': user_email, 'server': server}), content_type='application/json', status=201)
             except:
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
@@ -158,7 +162,7 @@ class LoginView(View):
         url_parts = urlparse(cooked.url)
         data = url_parts.query
         cooked.headers["ELSA_SIGNATURE"] = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
-                            data.encode("UTF-8"), hashlib.sha256).hexdigest()
+                                                    data.encode("UTF-8"), hashlib.sha256).hexdigest()
         cooked.headers["ELSA_ACCESS"] = settings.VOUCHER_ELSA_ACCESS
         rsp = s.send(cooked)
         rsp.raise_for_status()
@@ -167,6 +171,7 @@ class LoginView(View):
         if not customers:
             return None
         return customers[0]
+
 
 class SignUp(LoginView):
 
@@ -210,53 +215,50 @@ class SignUp(LoginView):
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
-        logger.info(
-            f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
+        logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
         except:
             logger.exception(f'Fail to request signup server')
-            return HttpResponse(json.dumps(
-                {'msg': sorry_message}), content_type='application/json', status=501)
-        logger.info(
-            f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
+        print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+        logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 201:
             # sign users in after they have successfully signed up
-            logger.info(
-                f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
+            logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
             try:
                 login_response = requests.post(
                     LOGIN_URL, headers=headers, json=body)
             except:
                 logger.exception(f'Fail to request signup server')
-                return HttpResponse(json.dumps(
-                    {'msg': sorry_message}), content_type='application/json', status=501)
-            logger.info(
-                f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
+                return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
+            logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
             res = json.loads(login_response.text)
             session_token = res['session']
             external_id = res['profile']['external_id']
             user_email = email
             if request_type == 'fb_signup':
                 user = self._get_elsa_user_by_id(external_id)
-                if (user and user['email']):
+                if user and user['email']:
                     user_email = user['email']
             # get session token to pass to voucher
-            return HttpResponse(json.dumps(
-                {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id,'user_email':user_email,'server': server}), content_type='application/json', status=201)
+            return HttpResponse(
+                json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email': user_email, 'server': server}),
+                content_type='application/json',
+                status=201
+            )
 
         elif response.status_code == 409:
             # _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Account already exists. Please log in.'
             _error = ugettext('Email already exists. Please sign in.')
-            return HttpResponse(json.dumps(
-                {'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 422:
+            _error = ugettext("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?")
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
-            return HttpResponse(json.dumps(
-                {'msg': sorry_message}), content_type='application/json', status=501)
+            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         else:  # or response.status_code == 404
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
             _error = ugettext('Please try again without special characters in your password.')
-            return HttpResponse(json.dumps(
-                {'msg': _error}), content_type='application/json', status=400)
-
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
