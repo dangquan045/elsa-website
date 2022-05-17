@@ -594,14 +594,39 @@ class EmailInviteFriendTmp(View):
         return render(request, template, context=data)
 
 class registerCampaignK12(VipWaittingList):
+    CAMPAIGN_CODE = "K12"
     def validate_email(self, email):
         return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
+
+    def get(self, request):
+        _email = request.GET.get('email')
+        register = CampaignK12Registration.get_by_camp_email(_email, self.CAMPAIGN_CODE)
+        if register:
+            data = {
+                "referrals_count": register.referrals_count,
+                "invite_id": register.invite_id,
+                "lotteries": []
+            }
+            lotteries = CampaignK12EntryIDs.get_lottery_code_by_camp_email(register.id)
+            for lottery in lotteries:
+                entry = {
+                    "deal_name": lottery.deal_name,
+                    "entry_id": lottery.entry_id
+                }
+                data["lotteries"].append(entry)
+            return HttpResponse(
+            json.dumps(data),
+            content_type='application/json', status=200)
+        else:
+            return HttpResponse(
+                    f"The email {_email} not register yet.",
+                    content_type='application/json', status=404)
 
     def post(self, request):
         payload = json.loads(request.body.decode('utf-8'))
         _email = payload.get('email')
         lang = payload.get('lang')
-        campaign_code = "K12"
+        
         if not lang:
             url = request.META.get('HTTP_REFERER', '')
             if url:
@@ -618,7 +643,7 @@ class registerCampaignK12(VipWaittingList):
             return HttpResponse(json.dumps({'error': 'email not valid format'}),
                                 content_type='application/json', status=400)
         
-        register = CampaignK12Registration.get_by_camp_email(email_, campaign_code)
+        register = CampaignK12Registration.get_by_camp_email(email_, self.CAMPAIGN_CODE)
         data = {
             "email": email_,
             "lang": lang,
@@ -631,6 +656,7 @@ class registerCampaignK12(VipWaittingList):
                                     content_type='application/json', status=400)
             register, created = CampaignK12Registration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
             if created:
+                data['invite_id'] = register.invite_id
                 # if settings.ELSA_STAGE == 'staging':
                 #     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 # else:
@@ -646,6 +672,7 @@ class registerCampaignK12(VipWaittingList):
                     json.dumps(data),
                     content_type='application/json', status=200)
         else:
+            data['invite_id'] = register.invite_id
             return HttpResponse(
             json.dumps(data),
             content_type='application/json', status=200)
