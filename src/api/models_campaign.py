@@ -197,3 +197,55 @@ class CampaignEntryIDs(ElsaModel):
     unique_fields = ["entry_id"]
     entry_id = models.CharField(max_length=100)
     camp_email_reg = models.ForeignKey(CampaignRegistration, on_delete=models.CASCADE)
+
+class CampaignK12Registration(ElsaModel):
+    unique_fields = ['email', 'campaign_code']
+    campaign_code = models.CharField(max_length=100)
+    email = models.CharField(max_length=100)
+    referrals_count = models.IntegerField(default=0)
+    invite_id = models.CharField(max_length=160, unique=True)
+    lang = models.CharField(max_length=6, default='en')
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['email', 'campaign_code'], name='campaign_registrationk12_idx'),
+        ]
+
+    def get_referral_id(self):
+        return f'{self.campaign_code}:{self.lang}:{self.email}'
+    
+    @classmethod
+    def gen_new_id(cls):
+        _id = f"k12-{str(uuid.uuid4()).replace('-', '')[:10]}"
+        while cls._get_one(invite_id=_id):
+            _id = f"k12-{str(uuid.uuid4()).replace('-', '')[:10]}"
+        return _id
+
+    @classmethod
+    def get_by_camp_email(cls, email, campaign_code):
+        return cls._get_one(email=email, campaign_code=campaign_code)
+    
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['email', 'lang', 'campaign_code', 'invite_id']
+        kwargs['invite_id'] = cls.gen_new_id()
+        obj, created = cls._get_or_create(fields, **kwargs)
+        return obj, created
+
+class CampaignK12EntryIDs(ElsaModel):
+    unique_fields = ["entry_id"]
+    deal_email = models.CharField(max_length=100, null=True, blank=True)
+    deal_name = models.CharField(max_length=100, null=True, blank=True)
+    entry_id = models.CharField(max_length=100, unique=True)
+    camp_email_reg = models.ForeignKey(CampaignK12Registration, on_delete=models.CASCADE)
+
+    @classmethod
+    def gen_new_entry_id(cls):
+        entry_id = str(uuid.uuid4())[:15]
+        while cls._get_one(entry_id=entry_id):
+            entry_id = str(uuid.uuid4())[:15]
+        return entry_id
+
+    @classmethod
+    def get_lottery_code_by_camp_email(cls, camp_email_id):
+        return cls.objects.filter(camp_email_reg=camp_email_id)

@@ -17,10 +17,16 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.models_campaign import VipWaitingList, CampaignRegistration, CampaignActionType
+from api.models_campaign import (
+    VipWaitingList, 
+    CampaignRegistration, 
+    CampaignActionType,
+    CampaignK12Registration,
+    CampaignK12EntryIDs
+)
 from helper import profile as pf
 from elsawebsite.utils import (
-    email
+    email, zoho
 )
 
 import json
@@ -586,3 +592,87 @@ class EmailInviteFriendTmp(View):
         elif lang == 'ja':
             template = 'emails/campaign/iphone12/email_invitation-ja.html'
         return render(request, template, context=data)
+
+class registerCampaignK12(VipWaittingList):
+    CAMPAIGN_CODE = "K12"
+    def validate_email(self, email):
+        return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
+
+    def get(self, request):
+        _email = request.GET.get('email')
+        register = CampaignK12Registration.get_by_camp_email(_email, self.CAMPAIGN_CODE)
+        if register:
+            data = {
+                "referrals_count": register.referrals_count,
+                "invite_id": register.invite_id,
+                "lotteries": []
+            }
+            lotteries = CampaignK12EntryIDs.get_lottery_code_by_camp_email(register.id)
+            for lottery in lotteries:
+                entry = {
+                    "deal_name": lottery.deal_name,
+                    "entry_id": lottery.entry_id
+                }
+                data["lotteries"].append(entry)
+            return HttpResponse(
+            json.dumps(data),
+            content_type='application/json', status=200)
+        else:
+            return HttpResponse(
+                    f"The email {_email} not register yet.",
+                    content_type='application/json', status=404)
+
+    def post(self, request):
+        payload = json.loads(request.body.decode('utf-8'))
+        _email = payload.get('email')
+        lang = payload.get('lang')
+        
+        if not lang:
+            url = request.META.get('HTTP_REFERER', '')
+            if url:
+                _ = url.split('/')
+                if len(_) > 3:
+                    _lang = _[3]
+                    if _lang in ('en', 'vi', 'ja'):
+                        lang = _lang
+        if not lang:
+            lang = 'en'
+        email_ = parse.unquote(_email)
+        valid_email = self.validate_email(email_)
+        if not valid_email:
+            return HttpResponse(json.dumps({'error': 'email not valid format'}),
+                                content_type='application/json', status=400)
+        
+        register = CampaignK12Registration.get_by_camp_email(email_, self.CAMPAIGN_CODE)
+        data = {
+            "email": email_,
+            "lang": lang,
+        }
+        if not register:
+            # validate email belong to Zoho user
+            deals = zoho.search_deal_by_email(email_)
+            if not deals:
+                return HttpResponse(json.dumps({'error': 'email not belong to zoho'}),
+                                    content_type='application/json', status=400)
+            register, created = CampaignK12Registration.get_or_create(email=email_, lang=lang, campaign_code=self.CAMPAIGN_CODE)
+            if created:
+                data['invite_id'] = register.invite_id
+                # if settings.ELSA_STAGE == 'staging':
+                #     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
+                # else:
+                #     unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
+                # data['unsubcribe'] = unsubcribe
+                # data['link_invite'] = register.invite_link
+                # if not data["is_exist_email_elsa"] or not data[
+                #     'is_old_elsa_acc']:  # check user download and sign-up app after start_date campaign
+                #     data[
+                #         "signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP  # 20 entries for download and sign-up in campaign time
+                #     self.send_email_confirm(data)
+                return HttpResponse(
+                    json.dumps(data),
+                    content_type='application/json', status=200)
+        else:
+            data['invite_id'] = register.invite_id
+            return HttpResponse(
+            json.dumps(data),
+            content_type='application/json', status=200)
