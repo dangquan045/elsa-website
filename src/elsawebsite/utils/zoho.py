@@ -241,7 +241,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Street": post_data.get("Street", ""),
         "DOB1": post_data.get("DOB", ""),
         "Landing_Page": post_data.get("landing_page", ""),
-        "affiliate_id": post_data.get("affiliate_id", "")
+        "affiliate_id": post_data.get("affiliate_id", ""),
+        "Old_Package": post_data.get("old_package", "")
     }
 
     crm_insert_data = {
