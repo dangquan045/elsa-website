@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-18 09:40+0000\n"
+"POT-Creation-Date: 2022-05-18 14:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,16 +21,14 @@ msgstr ""
 msgid "Fail to login with facebook, please try again!"
 msgstr ""
 
-
-#| msgid "Confirm your password"
 msgid "Missing email or password"
 msgstr "パスワードを確認"
 
 msgid "Email already exists. Please sign in."
 msgstr ""
 
-msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
-msgstr "パスワードは8文字以上で,大文字1文字以上,数字または特殊文字（@!\"#$%&'()*+,-./:;<=>?）1文字以上を含む必要があります。 "
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "パスワードは8文字以上で,大文字1文字以上,数字または特殊文字（@!&#34;#$&#37;&'()*+,-./:;<=>?）1文字以上を含む必要があります。 "
 
 msgid "Please try again without special characters in your password."
 msgstr ""
@@ -107,8 +105,6 @@ msgstr ""
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-
-#| msgid "Your email"
 msgid "Your email is invalid!"
 msgstr "メールアドレス"
 
@@ -175,13 +171,9 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-
-#| msgid "Your password"
 msgid "Change password"
 msgstr "パスワード"
 
-
-#| msgid "Log In"
 msgid "Log out"
 msgstr "ログイン"
 
@@ -404,8 +396,6 @@ msgstr ""
 msgid "Careers"
 msgstr ""
 
-
-#| msgid "Start Learning"
 msgid "English Learning"
 msgstr "学習を始める"
 
@@ -418,8 +408,6 @@ msgstr ""
 msgid "Speaking"
 msgstr ""
 
-
-#| msgid "ELSA Free"
 msgid "ELSA Speak"
 msgstr "ELSA無料版"
 
@@ -474,8 +462,6 @@ msgstr ""
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr ""
 
-
-#| msgid "Your email"
 msgid " Your Email "
 msgstr "メールアドレス"
 
@@ -618,8 +604,6 @@ msgstr ""
 msgid "Proof of enrollment - please submit a photo of your student ID"
 msgstr ""
 
-
-#| msgid "Select a plan"
 msgid "Select Image"
 msgstr "プランを選択"
 
@@ -701,8 +685,6 @@ msgstr ""
 msgid "lessons covered"
 msgstr ""
 
-
-#| msgid "Average Rating"
 msgid "users rating"
 msgstr "平均評価"
 
@@ -736,24 +718,18 @@ msgstr ""
 msgid "Sign up with facebook"
 msgstr "Facebookで登録"
 
-
-#| msgid "Your email"
 msgid "Your name"
 msgstr "メールアドレス"
 
 msgid "Your email"
 msgstr "メールアドレス"
 
-
-#| msgid "Confirm your password"
 msgid "Confirm your email"
 msgstr "パスワードを確認"
 
 msgid "Your password"
 msgstr "パスワード"
 
-
-#| msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
 msgstr "続行することにより,お客様はELSAの<a href=\"/terms\">利用規約</a>および<a href=\"/privacy\">プライバシーポリシー</a>に同意することになります。"
 
@@ -781,8 +757,6 @@ msgstr "名前（カードに記載された名前）"
 msgid "Card details"
 msgstr "カードの詳細"
 
-
-#| msgid "Start Free Trial"
 msgid "Start My Free 7 Day Trial"
 msgstr "無料体験を始める"
 
@@ -796,8 +770,6 @@ msgstr "エラー"
 msgid "Please login and try again later."
 msgstr "ログインして再度お試しください。"
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Congratulations on your commitment to improve your English speaking skills!"
 msgstr "この特典を使って、より綺麗な英語の発音を手に入れよう！"
 
@@ -924,13 +896,9 @@ msgstr ""
 msgid "What can we help you with?"
 msgstr ""
 
-
-#| msgid "Downloads"
 msgid "Download app"
 msgstr "ダウンロード"
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "We help people to improve your English pronunciation instantly with ELSA!"
 msgstr "この特典を使って、より綺麗な英語の発音を手に入れよう！"
 
@@ -952,8 +920,6 @@ msgstr ""
 msgid "Enabling 1.5 billion global English learners to increase language fluency."
 msgstr ""
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "pronounce <br/> more clearly"
 msgstr "よりはっきり話せるように<br>なったと感じる"
 
@@ -963,13 +929,9 @@ msgstr ""
 msgid " Free interactive pronunciation dictionary"
 msgstr ""
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "speak <br/> more easily"
 msgstr "よりはっきり話せるように<br>なったと感じる"
 
-
-#| msgid "Lessons"
 msgid " fun lessons"
 msgstr "レッスン"
 
@@ -985,8 +947,6 @@ msgstr ""
 msgid "Gain confidence to grab opportunities in life and career"
 msgstr ""
 
-
-#| msgid "Features"
 msgid "New Feature"
 msgstr "特徴"
 
@@ -1014,8 +974,6 @@ msgstr ""
 msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
 msgstr ""
 
-
-#| msgid "Detailed Speech Analysis"
 msgid "Digital Media Specialist"
 msgstr "詳細なスピーチ分析"
 
@@ -1031,8 +989,6 @@ msgstr ""
 msgid "Brand Manager, P&G"
 msgstr ""
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "pronounced <br/> more clearly"
 msgstr "よりはっきり話せるように<br>なったと感じる"
 
@@ -1063,8 +1019,6 @@ msgstr ""
 msgid " Most Practical Topics and "
 msgstr ""
 
-
-#| msgid "Lessons"
 msgid " Fun Lessons"
 msgstr "レッスン"
 
@@ -1110,8 +1064,6 @@ msgstr ""
 msgid "Lessons' contents are updated constantly"
 msgstr ""
 
-
-#| msgid "Lessons"
 msgid "lessons"
 msgstr "レッスン"
 
@@ -1138,8 +1090,6 @@ msgstr ""
 msgid "Functions"
 msgstr ""
 
-
-#| msgid "ELSA Free"
 msgid "Free"
 msgstr "ELSA無料版"
 
@@ -1287,13 +1237,9 @@ msgstr ""
 msgid "Activate ELSA code"
 msgstr ""
 
-
-#| msgid "ELSA Pro"
 msgid "GET ELSA PRO"
 msgstr "ELSAプロ"
 
-
-#| msgid "Start your subscription"
 msgid "Practice your pronunciation"
 msgstr "購読を始める"
 
@@ -1366,8 +1312,6 @@ msgstr "スピーキングスコアの詳細な分析"
 msgid "Daily Customized Coaching Program"
 msgstr "毎日カスタマイズされる指導プログラム"
 
-
-#| msgid "Tools to Track Your Progress and Achievements"
 msgid "Track Your Progress and Achievements"
 msgstr "進捗と実績を管理するツール"
 
@@ -1377,44 +1321,30 @@ msgstr "ELSAプロの利点"
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "ELSAの最新・最高の機能をフル活用してぐんぐん上達"
 
-
-#| msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "正しい英語の発音をマスターするために必要な22種類の主要スキルが網羅された3,000以上のレッスンを作成しました。私たちのELSAは、さらに多くのレッスンを開発しております。"
 
-
-#| msgid "ELSA Free"
 msgid "Ad-Free"
 msgstr "ELSA無料版"
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "時間は大切です。広告が表示されないELSAプロなら,集中力を保ち,レッスンを早く完了することができます。"
 
-
-#| msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "AIテクノロジーを使って,あなたのスピーチの長所と短所を把握し,改善すべき上位の分野を特定することができます。"
 
-
-#| msgid "Customized Learning Plans"
 msgid "Daily Customized Learning Plans"
 msgstr "カスタマイズされた学習計画"
 
-
-#| msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "あなたの英語の発音を常に見直し,毎日カスタマイズされた学習プランをご用意。短期間での上達をサポートします。"
 
 msgid "Track Your Progress"
 msgstr ""
 
-
-#| msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSAはあなたの進歩を追跡するので,どれだけ成長したかを確認することができます。自分の成長の早さに驚くかもしれません。"
 
-
-#| msgid "Join millions speaking English more confidently with ELSA"
 msgid "Anybody can speak English confidently"
 msgstr "ELSAの何百万ものユーザーに仲間入りし,もっと自信を持って英語を話せるようになりましょう"
 
@@ -1433,26 +1363,18 @@ msgstr ""
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "ELSAの何百万ものユーザーに仲間入りし,もっと自信を持って英語を話せるようになりましょう"
 
-
-#| msgid "Stars"
 msgid "4.6 Stars"
 msgstr "スター"
 
-
-#| msgid "Average Rating"
 msgid "Average rating"
 msgstr "平均評価"
 
-
-#| msgid "Ratings"
 msgid "175K+ Ratings"
 msgstr "評価"
 
 msgid "On iOS and Google Play"
 msgstr "iOSおよびGoogle Playにて"
 
-
-#| msgid "Downloads"
 msgid "13M+ Downloads"
 msgstr "ダウンロード"
 
@@ -1462,8 +1384,6 @@ msgstr ""
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr ""
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Let's improve your <br>English pronunciation instantly!"
 msgstr "この特典を使って、より綺麗な英語の発音を手に入れよう！"
 
@@ -1641,8 +1561,6 @@ msgstr ""
 msgid "ADD CREDIT OR DEBIT CARD"
 msgstr ""
 
-
-#| msgid "Start Free Trial"
 msgid "Start my 7-day Free Trial"
 msgstr "無料体験を始める"
 
@@ -1676,7 +1594,6 @@ msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr ""
 
 #, python-format
-#| msgid "%(number)s+ lessons"
 msgid "%(number)s+ users from 101 countries"
 msgstr "37個のトピックスを含むレッスンが%(number)s+以上"
 
@@ -1738,7 +1655,6 @@ msgid "The lessons are always updated"
 msgstr ""
 
 #, python-format
-#| msgid "%(number)s+ lessons"
 msgid "%(number)s+ lessons covering 37 topics"
 msgstr "37個のトピックスを含むレッスンが%(number)s+以上"
 
@@ -1844,8 +1760,6 @@ msgstr ""
 msgid "Free entrance test"
 msgstr ""
 
-
-#| msgid "Customized Learning Plans"
 msgid "Get your customized learning path"
 msgstr "カスタマイズされた学習計画"
 
@@ -1864,8 +1778,6 @@ msgstr ""
 msgid "ELSA’s dictionary"
 msgstr ""
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Check your pronunciation instantly!"
 msgstr "この特典を使って、より綺麗な英語の発音を手に入れよう！"
 
@@ -1962,13 +1874,9 @@ msgstr ""
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 msgstr ""
 
-
-#| msgid "see an improvement in<br>pronunciation"
 msgid "Improve their pronunciation"
 msgstr "発音の上達を<br>実感"
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "Speak more clearly"
 msgstr "よりはっきり話せるように<br>なったと感じる"
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-18 10:39+0000\n"
+"POT-Creation-Date: 2022-05-18 14:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,16 +21,14 @@ msgstr ""
 msgid "Fail to login with facebook, please try again!"
 msgstr ""
 
-
-#| msgid "Confirm your password"
 msgid "Missing email or password"
 msgstr "Confirme a sua palavra-passe"
 
 msgid "Email already exists. Please sign in."
 msgstr ""
 
-msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
-msgstr "A palavra-passe deve conter pelo menos 8 caracteres, pelo menos um carácter maiúsculo e pelo menos um número ou um carácter especial @!\"#$%&'()*+,-./:;<=>?"
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "A palavra-passe deve conter pelo menos 8 caracteres, pelo menos um carácter maiúsculo e pelo menos um número ou um carácter especial @!&#34;#$&#37;&'()*+,-./:;<=>?"
 
 msgid "Please try again without special characters in your password."
 msgstr ""
@@ -107,8 +105,6 @@ msgstr ""
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-
-#| msgid "Your email"
 msgid "Your email is invalid!"
 msgstr "O seu e-mail"
 
@@ -175,8 +171,6 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-
-#| msgid "Your password"
 msgid "Change password"
 msgstr "A sua palavra-passe"
 
@@ -402,8 +396,6 @@ msgstr ""
 msgid "Careers"
 msgstr ""
 
-
-#| msgid "Start Learning"
 msgid "English Learning"
 msgstr "Comece a Aprender"
 
@@ -416,8 +408,6 @@ msgstr ""
 msgid "Speaking"
 msgstr ""
 
-
-#| msgid "ELSA Free"
 msgid "ELSA Speak"
 msgstr "ELSA Grátis"
 
@@ -472,8 +462,6 @@ msgstr ""
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr ""
 
-
-#| msgid "Your email"
 msgid " Your Email "
 msgstr "O seu e-mail"
 
@@ -616,8 +604,6 @@ msgstr ""
 msgid "Proof of enrollment - please submit a photo of your student ID"
 msgstr ""
 
-
-#| msgid "Select a plan"
 msgid "Select Image"
 msgstr "Selecione um plano"
 
@@ -699,8 +685,6 @@ msgstr ""
 msgid "lessons covered"
 msgstr ""
 
-
-#| msgid "Average Rating"
 msgid "users rating"
 msgstr "Classificação Média"
 
@@ -716,13 +700,9 @@ msgstr "Inicie sessão no Facebook"
 msgid "Email"
 msgstr ""
 
-
-#| msgid "Your password"
 msgid "Password"
 msgstr "A sua palavra-passe"
 
-
-#| msgid "Confirm your password"
 msgid "Forgot your password?"
 msgstr "Confirme a sua palavra-passe"
 
@@ -738,24 +718,18 @@ msgstr ""
 msgid "Sign up with facebook"
 msgstr "Registe-se no Facebook"
 
-
-#| msgid "Your email"
 msgid "Your name"
 msgstr "O seu e-mail"
 
 msgid "Your email"
 msgstr "O seu e-mail"
 
-
-#| msgid "Confirm your password"
 msgid "Confirm your email"
 msgstr "Confirme a sua palavra-passe"
 
 msgid "Your password"
 msgstr "A sua palavra-passe"
 
-
-#| msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
 msgstr "Ao continuar, concorda com os <a href=\"/terms\">Termos de Utilização</a> e <a href=\"/privacy\">Política de Privacidade</a> do ELSA."
 
@@ -783,8 +757,6 @@ msgstr "Nome (como aparece no seu cartão)"
 msgid "Card details"
 msgstr "Informações do cartão"
 
-
-#| msgid "Start Free Trial"
 msgid "Start My Free 7 Day Trial"
 msgstr "Iniciar Teste Gratuito"
 
@@ -798,8 +770,6 @@ msgstr "Erro"
 msgid "Please login and try again later."
 msgstr "Inicie sessão e tente novamente mais tarde."
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Congratulations on your commitment to improve your English speaking skills!"
 msgstr "Solicite seu presente e melhore sua pronúncia em inglês instantaneamente!"
 
@@ -926,13 +896,9 @@ msgstr ""
 msgid "What can we help you with?"
 msgstr ""
 
-
-#| msgid "Downloads"
 msgid "Download app"
 msgstr "Transferências"
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "We help people to improve your English pronunciation instantly with ELSA!"
 msgstr "Solicite seu presente e melhore sua pronúncia em inglês instantaneamente!"
 
@@ -954,8 +920,6 @@ msgstr ""
 msgid "Enabling 1.5 billion global English learners to increase language fluency."
 msgstr ""
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "pronounce <br/> more clearly"
 msgstr "sentem que falam<br>mais claramente"
 
@@ -965,13 +929,9 @@ msgstr ""
 msgid " Free interactive pronunciation dictionary"
 msgstr ""
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "speak <br/> more easily"
 msgstr "sentem que falam<br>mais claramente"
 
-
-#| msgid "Lessons"
 msgid " fun lessons"
 msgstr "Lições"
 
@@ -987,8 +947,6 @@ msgstr ""
 msgid "Gain confidence to grab opportunities in life and career"
 msgstr ""
 
-
-#| msgid "Features"
 msgid "New Feature"
 msgstr "Funcionalidades"
 
@@ -1016,8 +974,6 @@ msgstr ""
 msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
 msgstr ""
 
-
-#| msgid "Detailed Speech Analysis"
 msgid "Digital Media Specialist"
 msgstr "Análise Detalhada da Expressão Oral"
 
@@ -1033,8 +989,6 @@ msgstr ""
 msgid "Brand Manager, P&G"
 msgstr ""
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "pronounced <br/> more clearly"
 msgstr "sentem que falam<br>mais claramente"
 
@@ -1065,8 +1019,6 @@ msgstr ""
 msgid " Most Practical Topics and "
 msgstr ""
 
-
-#| msgid "Lessons"
 msgid " Fun Lessons"
 msgstr "Lições"
 
@@ -1112,8 +1064,6 @@ msgstr ""
 msgid "Lessons' contents are updated constantly"
 msgstr ""
 
-
-#| msgid "Lessons"
 msgid "lessons"
 msgstr "Lições"
 
@@ -1140,8 +1090,6 @@ msgstr ""
 msgid "Functions"
 msgstr ""
 
-
-#| msgid "ELSA Free"
 msgid "Free"
 msgstr "ELSA Grátis"
 
@@ -1289,13 +1237,9 @@ msgstr ""
 msgid "Activate ELSA code"
 msgstr ""
 
-
-#| msgid "ELSA Pro"
 msgid "GET ELSA PRO"
 msgstr "ELSA Pro"
 
-
-#| msgid "Start your subscription"
 msgid "Practice your pronunciation"
 msgstr "Iniciar a sua assinatura"
 
@@ -1356,8 +1300,6 @@ msgstr "ELSA Grátis"
 msgid "ELSA Pro"
 msgstr "ELSA Pro"
 
-
-#| msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sounds and Various Topics.</span>"
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Lições <span class=\"desktop-inline\">que Abrangem 44 Sons de Língua Inglesa e Vários Tópicos.</span>"
 
@@ -1370,8 +1312,6 @@ msgstr "Análise Detalhada da sua Pontuação de Expressão Oral"
 msgid "Daily Customized Coaching Program"
 msgstr "Programa de Formação Personalizada Diária"
 
-
-#| msgid "Tools to Track Your Progress and Achievements"
 msgid "Track Your Progress and Achievements"
 msgstr "Ferramentas para Monitorizar o seu Progresso e Conquistas"
 
@@ -1381,44 +1321,30 @@ msgstr "Benefícios do ELSA Pro"
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Faça progressos mais rápidos com acesso total aos melhores e mais recentes conteúdos do ELSA"
 
-
-#| msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "Mais de %(elsa_info.number_of_lessons)s lições são organizadas nas 22 competências chave necessárias para dominar a pronúncia inglesa, com novas lições acrescentadas regularmente."
 
-
-#| msgid "ELSA Free"
 msgid "Ad-Free"
 msgstr "ELSA Grátis"
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "O seu tempo é valioso. A experiência sem anúncios do ELSA Pro irá ajudá-lo a manter-se concentrado e a concluir as lições mais rapidamente."
 
-
-#| msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "A nossa tecnologia de IA fornece uma visão dos seus pontos fortes e fracos para que possa identificar as principais áreas de melhoria."
 
-
-#| msgid "Customized Learning Plans"
 msgid "Daily Customized Learning Plans"
 msgstr "Planos de Aprendizagem Personalizados"
 
-
-#| msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "Estamos constantemente a reavaliar a sua pronúncia inglesa, fornecendo diariamente planos de aprendizagem personalizados para o ajudar a melhorar rapidamente."
 
 msgid "Track Your Progress"
 msgstr ""
 
-
-#| msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "O ELSA monitoriza o seu progresso para que possa ver até onde chegou. Poderá ficar surpreendido com a rapidez com que crescerá."
 
-
-#| msgid "Join millions speaking English more confidently with ELSA"
 msgid "Anybody can speak English confidently"
 msgstr "Junte-se a milhões de pessoas falando inglês de forma mais confiante com o ELSA"
 
@@ -1437,26 +1363,18 @@ msgstr ""
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Junte-se a milhões de pessoas falando inglês de forma mais confiante com o ELSA"
 
-
-#| msgid "Stars"
 msgid "4.6 Stars"
 msgstr "Estrelas"
 
-
-#| msgid "Average Rating"
 msgid "Average rating"
 msgstr "Classificação Média"
 
-
-#| msgid "Ratings"
 msgid "175K+ Ratings"
 msgstr "Avaliações"
 
 msgid "On iOS and Google Play"
 msgstr "No iOS e no Google Play"
 
-
-#| msgid "Downloads"
 msgid "13M+ Downloads"
 msgstr "Transferências"
 
@@ -1466,8 +1384,6 @@ msgstr ""
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr ""
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Let's improve your <br>English pronunciation instantly!"
 msgstr "Solicite seu presente e melhore sua pronúncia em inglês instantaneamente!"
 
@@ -1508,7 +1424,6 @@ msgid "Tools to Track Your Progress and Achievements"
 msgstr "Ferramentas para Monitorizar o seu Progresso e Conquistas"
 
 #, python-format
-#| msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr "Mais de %(number)s lições são organizadas nas 22 competências chave necessárias para dominar a pronúncia inglesa, com novas lições acrescentadas regularmente."
 
@@ -1646,8 +1561,6 @@ msgstr ""
 msgid "ADD CREDIT OR DEBIT CARD"
 msgstr ""
 
-
-#| msgid "Start Free Trial"
 msgid "Start my 7-day Free Trial"
 msgstr "Iniciar Teste Gratuito"
 
@@ -1681,7 +1594,6 @@ msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr ""
 
 #, python-format
-#| msgid "%(number)s+ lessons"
 msgid "%(number)s+ users from 101 countries"
 msgstr "%(number)s+ ições cobrindo 37 tópicos"
 
@@ -1743,7 +1655,6 @@ msgid "The lessons are always updated"
 msgstr ""
 
 #, python-format
-#| msgid "%(number)s+ lessons"
 msgid "%(number)s+ lessons covering 37 topics"
 msgstr "%(number)s+ ições cobrindo 37 tópicos"
 
@@ -1849,8 +1760,6 @@ msgstr ""
 msgid "Free entrance test"
 msgstr ""
 
-
-#| msgid "Customized Learning Plans"
 msgid "Get your customized learning path"
 msgstr "Planos de Aprendizagem Personalizados"
 
@@ -1869,8 +1778,6 @@ msgstr ""
 msgid "ELSA’s dictionary"
 msgstr ""
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Check your pronunciation instantly!"
 msgstr "Solicite seu presente e melhore sua pronúncia em inglês instantaneamente!"
 
@@ -1967,13 +1874,9 @@ msgstr ""
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 msgstr ""
 
-
-#| msgid "see an improvement in<br>pronunciation"
 msgid "Improve their pronunciation"
 msgstr "sentem que melhoraram a<br>pronúncia"
 
-
-#| msgid "feel they speak<br>more clearly"
 msgid "Speak more clearly"
 msgstr "sentem que falam<br>mais claramente"
 
