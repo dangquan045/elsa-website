@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-18 10:29+0000\n"
+"POT-Creation-Date: 2022-05-18 14:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,16 +21,14 @@ msgstr ""
 msgid "Fail to login with facebook, please try again!"
 msgstr ""
 
-
-#| msgid "Confirm your password"
 msgid "Missing email or password"
 msgstr "Konfirmasikan kata sandi Anda"
 
 msgid "Email already exists. Please sign in."
 msgstr ""
 
-msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
-msgstr "Kata sandi harus berisi paling sedikit 8 karakter, setidaknya satu karakter huruf besar dan paling sedikit satu angka atau satu karakter khusus @!\"#$%&'()*+,-./:;<=>?"
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "Kata sandi harus berisi paling sedikit 8 karakter, setidaknya satu karakter huruf besar dan paling sedikit satu angka atau satu karakter khusus @!&#34;#$&#37;&'()*+,-./:;<=>?"
 
 msgid "Please try again without special characters in your password."
 msgstr ""
@@ -107,8 +105,6 @@ msgstr ""
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-
-#| msgid "Your email"
 msgid "Your email is invalid!"
 msgstr "Email Anda"
 
@@ -175,8 +171,6 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-
-#| msgid "Your password"
 msgid "Change password"
 msgstr "Kata sandi Anda"
 
@@ -267,13 +261,9 @@ msgstr ""
 msgid "It’s easy to track the learning progress of your employees."
 msgstr ""
 
-
-#| msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months."
 msgstr "Peningkatan signifikan dalam kemampuan berbicara dan kepercayaan diri setelah 3-6 bulan:"
 
-
-#| msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
 msgstr "Peningkatan signifikan dalam kemampuan berbicara dan kepercayaan diri setelah 3-6 bulan:"
 
@@ -406,8 +396,6 @@ msgstr ""
 msgid "Careers"
 msgstr ""
 
-
-#| msgid "Start Learning"
 msgid "English Learning"
 msgstr "Mulai Belajar"
 
@@ -420,8 +408,6 @@ msgstr ""
 msgid "Speaking"
 msgstr ""
 
-
-#| msgid "ELSA Free"
 msgid "ELSA Speak"
 msgstr "ELSA Gratis"
 
@@ -476,8 +462,6 @@ msgstr ""
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr ""
 
-
-#| msgid "Your email"
 msgid " Your Email "
 msgstr "Email Anda"
 
@@ -620,8 +604,6 @@ msgstr ""
 msgid "Proof of enrollment - please submit a photo of your student ID"
 msgstr ""
 
-
-#| msgid "Select a plan"
 msgid "Select Image"
 msgstr "Pilih paket langganan"
 
@@ -703,8 +685,6 @@ msgstr ""
 msgid "lessons covered"
 msgstr ""
 
-
-#| msgid "Average Rating"
 msgid "users rating"
 msgstr "Peringkat Rata-Rata"
 
@@ -720,13 +700,9 @@ msgstr "Login dengan Facebook"
 msgid "Email"
 msgstr ""
 
-
-#| msgid "Your password"
 msgid "Password"
 msgstr "Kata sandi Anda"
 
-
-#| msgid "Confirm your password"
 msgid "Forgot your password?"
 msgstr "Konfirmasikan kata sandi Anda"
 
@@ -742,16 +718,12 @@ msgstr ""
 msgid "Sign up with facebook"
 msgstr "Mendaftar dengan Facebook"
 
-
-#| msgid "Your email"
 msgid "Your name"
 msgstr "Email Anda"
 
 msgid "Your email"
 msgstr "Email Anda"
 
-
-#| msgid "Confirm your password"
 msgid "Confirm your email"
 msgstr "Konfirmasikan kata sandi Anda"
 
@@ -785,8 +757,6 @@ msgstr "Nama (sesuai yang tercantum pada kartu Anda)"
 msgid "Card details"
 msgstr "Rincian kartu"
 
-
-#| msgid "Start Free Trial"
 msgid "Start My Free 7 Day Trial"
 msgstr "Mulai Percobaan Gratis"
 
@@ -800,8 +770,6 @@ msgstr "Masalah"
 msgid "Please login and try again later."
 msgstr "Silakan login dan coba lagi nanti."
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Congratulations on your commitment to improve your English speaking skills!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
@@ -1131,16 +1099,12 @@ msgstr ""
 msgid "Lessons"
 msgstr "Pelajaran"
 
-
-#| msgid "Speak more clearly"
 msgid "Pronounce<br /> more clearly"
 msgstr "berbicara Bahasa Inggris lebih jelas"
 
 msgid "Easier<br /> to talk"
 msgstr ""
 
-
-#| msgid "Feel more confidence"
 msgid "More confident"
 msgstr "merasa lebih percaya diri"
 
@@ -1264,8 +1228,6 @@ msgstr ""
 msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 msgstr ""
 
-
-#| msgid "Elsa dictionary"
 msgid "ELSA dictionary"
 msgstr "Kamus ELSA"
 
@@ -1275,13 +1237,9 @@ msgstr ""
 msgid "Activate ELSA code"
 msgstr ""
 
-
-#| msgid "ELSA Pro"
 msgid "GET ELSA PRO"
 msgstr "ELSA Pro"
 
-
-#| msgid "Improve their pronunciation"
 msgid "Practice your pronunciation"
 msgstr "meningkatkan kemampuan berbicaranya"
 
@@ -1342,8 +1300,6 @@ msgstr "ELSA Gratis"
 msgid "ELSA Pro"
 msgstr "ELSA Pro"
 
-
-#| msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sounds and Various Topics.</span>"
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Pelajaran <span class=\"desktop-inline\">Membahas 44 Suara Bahasa Inggris dan Berbagai Topik.</span>"
 
@@ -1365,7 +1321,6 @@ msgstr "Manfaat ELSA Pro"
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Raih kemajuan lebih cepat dengan akses penuh ke fitur-fitur terbaru dan terhebat dari ELSA"
 
-
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "Lebih dari 3,000 pelajaran ditata menjadi 22 keterampilan kunci yang diperlukan untuk menguasai pengucapan bahasa Inggris, dan pelajaran-pelajaran baru senantiasa ditambahkan."
 
@@ -1375,31 +1330,21 @@ msgstr ""
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Waktu Anda sangat berharga. Pengalaman tanpa iklan ELSA Pro akan membantu Anda tetap fokus dan menyelesaikan pelajaran lebih cepat."
 
-
-#| msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "Teknologi AI kami memberikan wawasan tentang kekuatan dan kelemahan berbicara Anda sehingga Anda dapat mengidentifikasi bidang perbaikan terpenting."
 
-
-#| msgid "Customized Learning Plans"
 msgid "Daily Customized Learning Plans"
 msgstr "Rencana Pembelajaran Terkustomisasi"
 
-
-#| msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "Kami terus menilai ulang pengucapan bahasa Inggris Anda, memberikan rencana pembelajaran harian terkustomisasi untuk membantu Anda meningkatkan kemampuan dengan cepat."
 
 msgid "Track Your Progress"
 msgstr ""
 
-
-#| msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA melacak kemajuan Anda sehingga Anda dapat melihat seberapa jauh perkembangan Anda. Anda mungkin akan terkejut melihat seberapa cepat Anda berkembang."
 
-
-#| msgid "Join millions speaking English more confidently with ELSA"
 msgid "Anybody can speak English confidently"
 msgstr "Bergabunglah dengan jutaan orang yang lebih percaya diri berbicara dalam bahasa Inggris bersama ELSA"
 
@@ -1418,8 +1363,6 @@ msgstr ""
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Bergabunglah dengan jutaan orang yang lebih percaya diri berbicara dalam bahasa Inggris bersama ELSA"
 
-
-#| msgid "Stars"
 msgid "4.6 Stars"
 msgstr "Bintang"
 
@@ -1432,8 +1375,6 @@ msgstr ""
 msgid "On iOS and Google Play"
 msgstr "Di iOS dan Google Play"
 
-
-#| msgid "Downloads"
 msgid "13M+ Downloads"
 msgstr "Unduhan"
 
@@ -1443,8 +1384,6 @@ msgstr ""
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr ""
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Let's improve your <br>English pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
@@ -1622,8 +1561,6 @@ msgstr ""
 msgid "ADD CREDIT OR DEBIT CARD"
 msgstr ""
 
-
-#| msgid "Start Free Trial"
 msgid "Start my 7-day Free Trial"
 msgstr "Mulai Percobaan Gratis"
 
@@ -1657,7 +1594,6 @@ msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr ""
 
 #, python-format
-#| msgid "%(number)s+ lessons"
 msgid "%(number)s+ users from 101 countries"
 msgstr "%(number)s+ pelajaran yang mencakup 37 topik"
 
@@ -1712,8 +1648,6 @@ msgstr ""
 msgid "BUY ELSA PRO 2 YEARs"
 msgstr ""
 
-
-#| msgid "Elsa dictionary"
 msgid "ELSA Dictionary"
 msgstr "Kamus ELSA"
 
@@ -1721,7 +1655,6 @@ msgid "The lessons are always updated"
 msgstr ""
 
 #, python-format
-#| msgid "%(number)s+ lessons"
 msgid "%(number)s+ lessons covering 37 topics"
 msgstr "%(number)s+ pelajaran yang mencakup 37 topik"
 
@@ -1827,8 +1760,6 @@ msgstr ""
 msgid "Free entrance test"
 msgstr ""
 
-
-#| msgid "Customized Learning Plans"
 msgid "Get your customized learning path"
 msgstr "Rencana Pembelajaran Terkustomisasi"
 
@@ -1844,13 +1775,9 @@ msgstr ""
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr ""
 
-
-#| msgid "Elsa dictionary"
 msgid "ELSA’s dictionary"
 msgstr "Kamus ELSA"
 
-
-#| msgid "Claim your gift and improve your English pronunciation instantly!"
 msgid "Check your pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
