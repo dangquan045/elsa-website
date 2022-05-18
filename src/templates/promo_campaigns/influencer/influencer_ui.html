@@ -152,7 +152,7 @@
         }
 
         .hero-section .content-container .content {
-            width: 66%;
+            width: 67%;
             padding-top: 4.8em;
             text-align: center;
         }
@@ -330,6 +330,7 @@
             flex: 0 0 100% !important;
             max-width: 100% !important;
             text-align: left !important;
+            align-items: flex-start;
         }
 
         @media (max-width: 1440px) {
@@ -380,33 +381,46 @@
                 -webkit-box-pack: start;
                 -ms-flex-pack: start;
                 justify-content: flex-start;
-                padding-bottom: 5.6em;
             }
 
             .hero-section .content-container .content {
-                text-align: center;
-                width: 100%;
-                padding-top: 1.2em;
+                text-align: center !important;
+                width: 100% !important;
+                padding-top: 4.8em;
             }
 
             .hero-section .content-container .content h1 {
-                padding: 0 1em;
-                width: 100%;
+                width: 70%;
+                font-size: 2.4em;
+                margin-top: 1.65em;
             }
 
             .hero-section .content-container .content .pricing-boxes {
-                margin-top: 4.5em;
+                margin-top: 4em;
                 flex-direction: column;
+                margin-bottom: 5.6em;
             }
 
             .hero-section .content-container .content .pricing-boxes .pricing-box {
                 margin: 0 2.4em;
                 flex: unset;
-                max-width: unset;
+                max-width: unset !important;
             }
 
             .hero-section .content-container .content img {
                 width: 42.93vw;
+            }
+
+            .elsa-modal .modal-content {
+                width: 35em;
+            }
+
+            .elsa-modal .modal-body {
+                padding: 2em !important;
+            }
+
+            #js-elsa-upgrade .modal-dialog-centered, .modal-dialog {
+                width: auto !important;
             }
         }
 
@@ -625,12 +639,24 @@
                 font-size: 12px;
             }
 
+            .why-elsa-pro h1 {
+                font-size: 2.4em;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+                margin-top: 1.65em;
+                margin-bottom: 1em;
+            }
+
             .why-elsa-pro .table {
                 max-width: 69em;
             }
 
+            .why-elsa-pro .table table {
+                width: 88%;
+            }
+
             .table table tr td:first-child, .table table tr th:first-child {
-                padding-left: 1em;
+                padding-left: 1.6em !important;
             }
 
             .mobile-inline {
@@ -639,6 +665,18 @@
 
             .desktop-inline {
                 display: none !important;
+            }
+
+            .elsa-pro {
+                width: 3.4em;
+            }
+
+            .desktop {
+                display: none !important;
+            }
+
+            .mobile {
+                display: block !important;
             }
         }
 
@@ -926,7 +964,7 @@
             background: url(https://d1t11jpd823i7r.cloudfront.net/influencer/elsa-by-numbers-bg.svg);
             font-size: 10px;
             width: 100%;
-            background-color: #f0f0f0;
+            background-color: #ffffff;
             height: auto;
             background-repeat: no-repeat;
             background-size: cover;
@@ -1110,42 +1148,121 @@
                 font-size: 12px;
                 height: auto;
                 background-position-x: 25%;
+                background: unset !important;
+            }
+
+            .elsa-by-numbers h1 {
+                margin-top: 2.35em;
+                color: #121131;
+                font-size: 2.4em;
+            }
+
+            .elsa-by-numbers .sub__title {
+                font-size: 1.6em;
+                opacity: 1;
+                color: #575579;
+                margin-bottom: 0.5em;
+                margin-top: 0.5em;
+                padding:0 3em;
             }
 
             .percent-boxes {
                 flex-wrap: wrap;
                 flex-direction: column;
                 align-items: center;
+                margin: 0;
+                margin-top: 7.6em;
+                max-width: 32.7em;
             }
 
             .percent-box {
                 flex-basis: unset;
-                margin: 0 0.3125em 6em;
+                margin: 0 0.3125em 0;
+                border: 1px solid rgba(18, 17, 49, 0.1);
+            }
+
+            .percent-boxes .box-1 {
+                border-radius: 1.6em 1.6em 0 0;
+                border-bottom: none;
+            }
+
+            .percent-boxes .box-2 {
+                border-radius:0;
+                border-bottom: none;
+            }
+
+            .percent-boxes .box-3 {
+                border-radius:0 0 1.6em 1.6em;
             }
 
             .percent-text {
                 text-align: center;
-                padding: 0 3em;
+                padding: 0 1em;
+                letter-spacing: 0.2px;
+                color: #8181A5;
+                opacity: 0.8;
+            }
+
+            .percent-text-1 {
+                font-size: 1.6em;
+                color: #121131;
+                font-weight: 400;
+                text-align: center;
+                margin: 0.6em 0 3.5em 0;
+            }
+
+            .percent-1, .percent-2, .percent-3 {
+                font-size: 3.2em;
             }
 
             .number-sec {
                 flex-wrap: wrap;
                 flex-direction: column;
                 height: auto;
-                max-width: 34.4em;
+                max-width: 32.7em;
                 text-align: center;
+                border: 1px solid rgba(18, 17, 49, 0.1);
+                background-color: white;
+                border-radius: 1.6em;
+                margin-top: 2.4em;
             }
 
             .number-line {
-                transform: rotate(90deg);
+                width: 30em;
+                border: none;
+                height: 0;
+                border-top: 1px solid rgba(18, 17, 49, 0.1);
+                margin: 3.2em 0;
             }
 
             .number-box .sub-text {
-                margin-bottom: 2em;
+                margin-bottom: 3.5em;
+                color: #8181A5;
+                letter-spacing: 0.2px;
+                margin-top: 0.5em;
+                font-size: 1.6em;
+
             }
 
             .number-text {
-                margin-top: 2em;
+                margin-top: 4em;
+            }
+
+            .number-text h2 {
+                font-size: 2em;
+                color: #121131;
+                letter-spacing: 0.38px;
+                margin: 0;
+                text-align: left;
+                max-width: 12.5em;
+                font-weight: 700;
+            }
+
+            .number-box .text {
+                font-size: 2em;
+                font-weight: 700;
+                color: #121131;
+                margin: 0;
             }
         }
 
@@ -1277,7 +1394,7 @@
             color: #ABABC7 !important
         }
 
-        .cta .disable a {
+        .cta .disable .blue, .cta .disable .orange {
             background: unset !important;
             background-color: #ABABC7 !important;
         }
@@ -1336,11 +1453,63 @@
                 flex-wrap: wrap;
                 flex-direction: column;
                 align-items: center;
-                max-width: 34.4em;
+                max-width: 32.7em;
+                border: none;
+                padding: 0;
+                box-shadow: unset;
             }
 
             .cta .saperator {
-                width: 100%;
+                display: none;
+            }
+
+            .cta .sub {
+                border: 1px solid rgba(18, 17, 49, 0.1);
+                border-radius: 1.6em;
+                margin-top: 2.4em;
+                max-width: unset;
+                padding: 2.4em;
+            }
+
+            .cta .sub h3 {
+                font-size: 2.4em;
+                margin-bottom: 0.34em;
+            }
+
+            .cta .sub p {
+                font-size: 1.6em;
+                line-height: 1.5em;
+                letter-spacing: 0.2px;
+                color: #575579;
+                padding: 0;
+            }
+
+            .cta .sub a {
+                font-size: 1.4em;
+                letter-spacing: 0.2px;
+                margin: 0;
+                margin-top: 1.7em;
+                width: 13.1em;
+                height: 1.77em;
+                align-items: center;
+                justify-content: center;
+                display: flex;
+            }
+
+            .cta .sub img {
+                display: none !important;
+            }
+
+            .cta .disable h3, .cta .disable p {
+                color: #1D186C !important;
+            }
+
+            .cta .disable .blue {
+                background: linear-gradient(180.04deg, #6EE8FF 0.45%, #3A87FF 101.21%) !important;
+            }
+
+            .cta .disable .orange {
+                background: linear-gradient(180deg, #FAC84E 1.25%, #F07C33 101.25%) !important;
             }
         }
 
@@ -1481,18 +1650,22 @@
         @media (max-width: 840px) {
             footer {
                 font-size: 12px;
-                padding: 2em 2em;
-                flex-wrap: wrap;
-                flex-direction: column;
+                padding: 0em 2.4em;
+                flex-direction: row;
                 align-items: center;
                 height: 7.6em;
+            }
+
+            footer .copyright {
+                flex: 0 0 50%;
+                max-width: 50%;
             }
 
             .new-footer-section {
                 flex-wrap: wrap;
                 flex-direction: column;
                 align-items: center;
-                padding: 4em;
+                padding: 3.2em;
                 font-size: 12px;
             }
 
@@ -1501,8 +1674,13 @@
             }
 
             .new-footer-section .logo img {
-                width: 37.41vw;
+                width: 40.41vw;
                 max-width: 150px;
+                margin-bottom: 2.4em;
+            }
+
+            .download-container p {
+                margin-bottom: 1em;
             }
 
             .download-container .appstore {
@@ -1557,7 +1735,7 @@
         <div class="content-container inf-flex">
             {% block with_image %}{% endblock %}
             <div class="content">
-                <a href="https://elsaspeak.com/en/" target="_blank">
+                <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
                 </a>
                 {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
@@ -1578,7 +1756,7 @@
                     {% for membership in package_of_discount_code %}
                         {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
                             {% if price %}
-                                <div class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}">
+                                <div id="{% if discount_percent and discount_percent != 0 %}{% else %}no-offer{% endif %}" class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}">
                                     {% if membership == 'lifetime_membership' %}
                                         <p class="package {% if discount_percent and discount_percent == 0 %} no-offer {% endif %}">
                                             {% if name and name|get_item:LANGUAGE_CODE %}
@@ -1632,41 +1810,39 @@
 {% endwith %}
 <!-- Section Why ELSA Pro  -->
 <section class="why-elsa-pro">
-    <h1>{% trans 'Why ELSA Pro?' %}</h1>
+     <h1>{% trans 'Why ELSA Pro?' %}</h1>
     <div class="table">
         <table>
             <tbody>
             <tr>
-                <th class="text-left pl-2">
-                    {% trans 'Features' %}
-                </th>
+                <th class="text-left pl-2">{% trans 'Features' %}</th>
                 <th class="p-0" width="21%">
-                    <p class="elsa-free m-0">{% trans 'ELSA Free' %}</p>
+                    <p class="elsa-free m-0">{% blocktrans trimmed %}<span class="desktop">ELSA</span> Free{% endblocktrans %}</p>
                 </th>
                 <th class="p-0 green table-inner-box-top" width="22%">
-                    <p class="elsa-pro">{% trans 'ELSA Pro' %}</p>
+                    <p class="elsa-pro">{% blocktrans trimmed %}<span class="desktop">ELSA</span> Pro{% endblocktrans %}</p>
                 </th>
             </tr>
             <tr>
                 <td class="text-left td">
-                    {% blocktrans trimmed %}Lessons <span class="desktop-inline">Covering 44 English Language Sounds and Various Topics.</span>{% endblocktrans %}
+                	{% blocktrans trimmed %}Lessons <span class="desktop-inline">Covering 44 English Language Sounds and Various Topics.</span>{% endblocktrans %}
                 </td>
-                <td>
-                    {% trans 'Limited' %}
-                </td>
+                <td>{% trans 'Limited' %}</td>
                 <td class="table-inner-box-middle">
-                    <p>5400+</p>
+                    <p>
+                        {% if elsa_info and elsa_info.number_of_lessons %}
+                            {{ elsa_info.number_of_lessons|default:'5400' |safe }}+
+                        {% else %}
+                            5400+
+                        {% endif %}
+                    </p>
                 </td>
             </tr>
             <tr>
                 <td class="text-left td">
-                    {% blocktrans trimmed %}Ad-Free Experience <span class="desktop-inline"> to Help You Stay Focused.</span>{% endblocktrans %}
+                	{% blocktrans trimmed %}Ad-Free Experience <span class="desktop-inline"> to Help You Stay Focused.</span>{% endblocktrans %}
                 </td>
                 <td>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"></path>
-                        <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"></path>
-                    </svg>
                 </td>
                 <td class="table-inner-box-middle">
                     <p>
@@ -1756,8 +1932,10 @@
                 <div class="col-md-10">
                     <p class="title-item">{% trans 'Lessons' %}</p>
                     <p class="slider-text" style="opacity: 0.8;">
-                        {% blocktrans trimmed %}Over {{ elsa_info.number_of_lessons }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}
-                    </p>
+                    	{% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
+                    	Over {{ number }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.
+                        {% endblocktrans %}
+					</p>
                 </div>
             </div>
             <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
@@ -1874,8 +2052,10 @@
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">{% trans 'Lessons' %}</p>
                         <p class="slider-text">
-                            {% blocktrans trimmed %}Over {{ elsa_info.number_of_lessons }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}
-                        </p>
+                        	{% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
+                        	Over {{ number }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.
+                            {% endblocktrans %}
+						</p>
                     </div>
                 </div>
             </div>
@@ -1889,8 +2069,7 @@
                     </div>
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
-                        <p class="slider-text">
-                            {% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
+                        <p class="slider-text">{% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1904,8 +2083,7 @@
                     </div>
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
-                        <p class="slider-text">
-                            {% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
+                        <p class="slider-text">{% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1919,8 +2097,7 @@
                     </div>
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
-                        <p class="slider-text">
-                            {% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
+                        <p class="slider-text">{% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1934,8 +2111,7 @@
                     </div>
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">{% trans 'Progress Tracking' %}</p>
-                        <p class="slider-text">
-                            {% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
+                        <p class="slider-text">{% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
                     </div>
                 </div>
             </div>
@@ -1946,24 +2122,25 @@
 <section class="elsa-by-numbers inf-flex inf-align-center">
     <h1>{% trans 'ELSA by the Numbers' %}</h1>
     <p class="sub__title">{% trans '27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university.' %}</p>
+    <p class="percent-text mobile">(*{% trans 'Based on learners who use ELSA for 10 minutes a day for three months.' %})</p>
     <div class="percent-boxes inf-flex">
-        <div class="percent-box inf-flex inf-align-center">
+        <div class="percent-box inf-flex inf-align-center box-1">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/90.png" style="">
             <p class="percent-1">90%</p>
             <p class="percent-text-1">{% blocktrans trimmed %}see an improvement in<br>pronunciation{% endblocktrans %}</p>
         </div>
-        <div class="percent-box inf-flex inf-align-center">
+        <div class="percent-box inf-flex inf-align-center box-2">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/95.png" style="">
             <p class="percent-2">95%</p>
             <p class="percent-text-1">{% blocktrans trimmed %}express higher confidence<br>in speaking English{% endblocktrans %}</p>
         </div>
-        <div class="percent-box inf-flex inf-align-center">
+        <div class="percent-box inf-flex inf-align-center box-3">
             <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/68.png" style="">
             <p class="percent-3">68%</p>
             <p class="percent-text-1">{% blocktrans trimmed %}feel they speak<br>more clearly{% endblocktrans %}</p>
         </div>
     </div>
-    <p class="percent-text">(*{% trans 'Based on learners who use ELSA for 10 minutes a day for three months.' %})</p>
+    <p class="percent-text desktop">(*{% trans 'Based on learners who use ELSA for 10 minutes a day for three months.' %})</p>
     <div class="number-sec inf-flex inf-align-center">
         <div class="number-text">
             <h2>{% trans 'Join millions speaking English more confidently with ELSA' %}</h2>
@@ -1983,8 +2160,8 @@
         <div class="number-box">
             <img class="lazy number-box-img-1" src="https://d1t11jpd823i7r.cloudfront.net/homepage/rating-a.svg" style="">
             <p class="text">
-                {% if elsa_info and elsa_info.number_of_rating_users %}
-                    {{ elsa_info.number_of_rating_users|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                    {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
                 {% else %}
                     460K+ {% trans 'Ratings' %}
                 {% endif %}
@@ -1994,8 +2171,8 @@
         <div class="number-box">
             <img class="lazy number-box-img-2" src="https://d1t11jpd823i7r.cloudfront.net/homepage/downloads-a.svg" style="">
             <p class="text">
-                {% if elsa_info and elsa_info.number_of_rating_users %}
-                    {{ elsa_info.number_of_downloads|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                {% if elsa_info and elsa_info.number_of_downloads_short %}
+                    {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
                 {% else %}
                     40M+ {% trans 'Downloads' %}
                 {% endif %}
