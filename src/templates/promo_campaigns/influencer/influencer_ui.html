@@ -1647,18 +1647,23 @@
         @media (max-width: 840px) {
             footer {
                 font-size: 12px;
-                padding: 2em 2em;
+                padding: 0em 2.4em;
                 flex-wrap: wrap;
                 flex-direction: column;
                 align-items: center;
                 height: 7.6em;
             }
 
+            footer .copyright {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+
             .new-footer-section {
                 flex-wrap: wrap;
                 flex-direction: column;
                 align-items: center;
-                padding: 4em;
+                padding: 3.2em;
                 font-size: 12px;
             }
 
@@ -1667,8 +1672,13 @@
             }
 
             .new-footer-section .logo img {
-                width: 37.41vw;
+                width: 40.41vw;
                 max-width: 150px;
+                margin-bottom: 2.4em;
+            }
+
+            .download-container p {
+                margin-bottom: 1em;
             }
 
             .download-container .appstore {
