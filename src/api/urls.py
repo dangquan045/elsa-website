@@ -77,6 +77,7 @@ urlpatterns = [
 	url(r"^campaign/invite-friend-tmp$", views_campaign.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
 	url(r"^signup", views_account.SignUp.as_view(), name="signup"),
 	url(r"^login", views_account.LoginView.as_view(), name="login"),
+	url(r"^profile", views_account.ProfileView.as_view(), name="profile"),
 	# url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
 	url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
 	url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),

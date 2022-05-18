@@ -262,3 +262,42 @@ class SignUp(LoginView):
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
             _error = ugettext('Please try again without special characters in your password.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+
+
+class ProfileView(View):
+    def patch(self, request):
+        # form params
+        data = json.loads(request.body.decode('utf-8'))
+        native_language = data['native_language']
+        self_proficiency = data['self_proficiency']
+        learning_purpose = data['learning_purpose']
+        learning_commitment = data['learning_commitment']
+        TOKEN = data['session_token']
+        
+        headers = {
+            "x-session-token": TOKEN,
+        }
+
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            SIGNUP_URL = settings.STAGING_SIGNUP_URL
+        else:
+            SIGNUP_URL = settings.SIGNUP_URL
+
+        body = {"native_language": native_language, "self_proficiency": int(self_proficiency),
+                    "learning_purpose": learning_purpose, "learning_commitment": int(learning_commitment)}
+        print(body)
+        try:
+            response = requests.patch(SIGNUP_URL, headers=headers, json=body)
+        except:
+            print(f'Fail to update profile server')
+            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
+        
+        if response.status_code == 202:
+            return HttpResponse(json.dumps({'msg': 'The user account is being updated.'}), content_type='application/json', status=201)
+        elif response.status_code == 401:
+            return HttpResponse(json.dumps({'msg': 'A valid session_token required.'}), content_type='application/json', status=401)
+        else:
+            _error = ugettext('User update failed.')
+            print(SIGNUP_URL, headers,body)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+
