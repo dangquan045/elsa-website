@@ -1756,8 +1756,8 @@
                     {% for membership in package_of_discount_code %}
                         {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
                             {% if price %}
-                                <div id="{% if discount_percent and discount_percent != 0 %}{% else %}no-offer{% endif %}" class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}">
                                     {% if membership == 'lifetime_membership' %}
+                                    <div id="{% if discount_percent and discount_percent != 0 %}{% else %}no-offer{% endif %}" class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}"></div>
                                         <p class="package {% if discount_percent and discount_percent == 0 %} no-offer {% endif %}">
                                             {% if name and name|get_item:LANGUAGE_CODE %}
                                                 {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
@@ -1776,7 +1776,12 @@
                                                 {{ discount_prices|intcomma:False|currency:prices.currency }}
                                             </p>
                                         {% endif %}
+                                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" class="select-btn select-plan select-package">
+                                            <p class="select-btn-text">SELECT</p>
+                                        </a>
+                                    </div>
                                     {% else %}
+                                    <div id="{% if first_cycle_percent and first_cycle_percent != 0 %}{% else %}no-offer{% endif %}" class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }}"></div>
                                         <p class="package {% if first_cycle_percent and first_cycle_percent == 0 %} no-offer {% endif %}">
                                             {% if name and name|get_item:LANGUAGE_CODE %}
                                                 {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
@@ -1795,11 +1800,12 @@
                                                 {{ first_cycle_prices|intcomma:False|currency:prices.currency }}
                                             </p>
                                         {% endif %}
+                                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" class="select-btn select-plan select-package">
+                                            <p class="select-btn-text">SELECT</p>
+                                        </a>
+                                    </div>
                                     {% endif %}
-                                    <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" class="select-btn select-plan select-package">
-                                        <p class="select-btn-text">SELECT</p>
-                                    </a>
-                                </div>
+
                             {% endif %}
                         {% endwith %}
                     {% endfor %}
