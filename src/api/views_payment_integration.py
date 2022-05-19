@@ -10,7 +10,6 @@ from django.http import HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
 from django.views import View
 
-from api.views import CheckMomo
 from elsawebsite import settings
 from elsawebsite.baseviews import BasePaymentViewVN
 from elsawebsite.utils.payment_check import check_momo_order

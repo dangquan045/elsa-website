@@ -4,7 +4,7 @@ from ratelimit.decorators import ratelimit
 
 from api import views, views_assessment_test, views_fundiin, views_cron, views_campaign, views_report, \
 	views_b2b_payment, views_account, \
-	views_proxy, views_payment_integration
+	views_proxy, views_payment_integration, views_payment_check
 from api.views_test import aff_test
 
 
@@ -30,8 +30,10 @@ urlpatterns = [
 	url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
 	url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
 	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
-	url(r"^check-paypal$", login_required(views.CheckPaypal.as_view()), name="check-paypal"),
+	url(r"^check-paypal$", login_required(views_payment_check.CheckPaypal.as_view()), name="check-paypal"),
 	# url(r"^check-momo$", login_required(views.CheckMomo.as_view()), name="check-momo"),
+	# url(r"^check-payoo$", login_required(views.CheckMomo.as_view()), name="check-payoo"),
+	# url(r"^check-shopee$", login_required(views.CheckMomo.as_view()), name="check-shopee"),
 	url(r"^rerun/affiliate_tracking$", views_cron.AffiliateRerunFailCase.as_view(), name="affiliate-tracking$"),
 	url(r"^cron/cron-gsheet$", views_cron.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron/clean$", views_cron.CleanCron.as_view(), name="cron-clear"),
