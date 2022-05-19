@@ -128,7 +128,6 @@ class AdminLoginView(MyRedirectView):
 urlpatterns += i18n_patterns(
     url(r'^admin/login/?$', AdminLoginView.as_view(), name='admin:login'),
     url(r'^admin/dev-login/?$', admin.site.login, name='default-admin-login'),
-    url(r'^admin/', include(admin.site.urls)),
     url(r'^admin/', admin.site.urls),
     url(r"^$", views.Home.as_view(), name="home"),
     url(r"^home$", views.Home.as_view(), name="home2"),
