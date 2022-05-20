@@ -17,15 +17,28 @@
             margin-left: 0;
         }
 
-        .hero-section .content-container .influencer-image img {
+        .hero-section .content-container .influencer-image .desktop {
             width: 40.2vw;
             margin-left: 1em;
         }
 
+        .hero-section .content-container .influencer-image .mobile {
+            display: none;
+        }
+
+        {% with number_of_plans=package_of_discount_code|length %}
+            {% if number_of_plans != 4 %}
+                .hero-section .content-container .influencer-image img {
+                    margin-bottom: -12em;
+                }
+            {% endif %}
+        {% endwith %}
+
+
         .hero-section .content-container .content {
-            width: 48% !important;
-            padding-top: 7.2em !important;
-            text-align: left !important;
+            width: 48%;
+            padding-top: 4.2em !important;
+            text-align: left;
         }
 
         .hero-section .content-container {
@@ -57,17 +70,61 @@
                 padding: 0;
             }
 
-            .hero-section .content-container .influencer-image img {
+            .hero-section .content-container .influencer-image .mobile {
                 width: 72.5vw;
+                display: unset;
+                margin-bottom: -12em;
+            }
+
+            .hero-section .content-container .influencer-image .desktop {
+                display: none;
             }
         }
+
+        {% with number_of_plans=package_of_discount_code|length %}
+            {% if number_of_plans == 3 %}
+            @media (min-width: 841px) {
+
+                .hero-section .content-container .content .pricing-boxes .no-offer-box {
+                    flex: 0 0 20% !important;
+                }
+
+                .hero-section .content-container .content .pricing-boxes .pricing-box .package {
+                    flex: 0 0 60% !important;
+                }
+
+                .hero-section .content-container .content .pricing-boxes .no-offer-box .package {
+                    flex: 0 0 100% !important;
+                    max-width: 100% !important;
+                }
+
+                .hero-section .content-container .content .pricing-boxes .pricing-box .normal-price {
+                    flex: 0 0 50% !important;
+                    max-width: 50% !important;
+                    text-align: left !important;
+                }
+
+                .hero-section .content-container .content .pricing-boxes .pricing-box .discount {
+                    margin-top: -4em !important;
+                }
+
+                .hero-section .content-container .content .pricing-boxes .pricing-box .price {
+                    flex: 0 0 100%;
+                    max-width: 100%;
+                    align-items: flex-start;
+                }
+            }
+            {% endif %}
+        {% endwith %}
+
     </style>
 {% endblock %}
 
 {% block with_image %}
     {% if extra_info and extra_info.influencer_desktop_image %}
         <div class="influencer-image inf-flex">
-            <img src="{{ extra_info.influencer_desktop_image|default:'' }}"/>
+            <img class="desktop" src="{{ extra_info.influencer_desktop_image|default:'' }}"/>
+            <img class="mobile" src="{{ extra_info.influencer_mobile_image|default:'' }}"/>
         </div>
     {% endif %}
 {% endblock %}
