@@ -34,6 +34,7 @@
             font-style: normal;
             font-weight: normal;
             margin: 0;
+            line-height: 1.5;
             flex-wrap: wrap;
             flex-direction: column;
             overflow: unset;
@@ -718,156 +719,251 @@
     </style>
     <!-- Section ELSA Pro Benefits  -->
     <style type="text/css">
+    .elsa-pro-benefits {
+        height: auto;
+        background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/table-bg.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100%;
+        position: relative;
+        display: flex;
+        font-size: 10px;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        text-align: center;
+        flex-wrap: wrap;
+        flex-direction: row;
+        align-items: center;
+        padding-bottom: 8em;
+    }
+
+    .elsa-pro-benefits h1 {
+        width: 100%;
+        margin: 0;
+        margin-top: 1.4em;
+        text-align: center;
+        color: #121131;
+        font-weight: 600;
+        font-size: 4em;
+        line-height: 1.2em;
+    }
+
+    .elsa-pro-benefits h2 {
+        width: 100%;
+        margin: 0;
+        margin-top: 0.5em;
+        margin-bottom: 3.5em;
+        font-weight: 400;
+        font-size: 1.6em;
+        line-height: 1.5em;
+        text-align: center;
+        letter-spacing: 0.2px;
+        color: #575579;
+    }
+
+    .slider-box {
+        position: relative;
+        width: 100%;
+        max-width: 135.8em;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        text-align: left;
+        padding: 0;
+        margin-bottom: 8.9em;
+    }
+
+    .title-item {
+        font-size: 2.6em;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .slider-text {
+        font-size: 0.9em;
+        font-weight: 400;
+        opacity: 0.8;
+        margin: 0;
+        color: #121131;
+    }
+
+    .slider-content {
+        -ms-flex: 0 0 55%;
+        flex: 0 0 55%;
+        max-width: 55%;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    .item-slide-width {
+        max-width: 100%;
+        width: 66.6em;
+        cursor: pointer;
+        padding: 1.6em;
+        display: -ms-flexbox;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .item-slide-width img {
+        max-width: 100%;
+        width: 4em;
+        margin-right: 3.5em;
+        margin-top: 1em;
+        flex: 0 0 5%;
+    }
+
+    .slider-block {
+        padding-left: 0;
+        padding-right: 0;
+        -ms-flex: 0 0 45%;
+        flex: 0 0 45%;
+        max-width: 45%;
+        justify-content: flex-end;
+        display: flex;
+    }
+
+    #slider.carousel {
+        width: 44em;
+        max-width: 100%;
+    }
+
+    .back-ground-active, .item-slide-width:hover {
+        background: rgba(71, 141, 255, 0.1);
+        border-radius: 2.4em;
+    }
+
+   .w-image {
+        width: 43.1em;
+        max-width: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transition: -webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55), -webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    .mobile-carousel {
+        display: none;
+    }
+
+    #carouselBulletImage {
+        position: relative;
+        padding: 0;
+        padding-bottom: 9rem;
+        width: 34.3em;
+        max-width: 100%;
+    }
+
+    .carousel-indicators {
+        position: relative;
+        right: 0;
+        bottom: 0;
+        top: 92em;
+        left: 0;
+        z-index: 15;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-pack: center;
+        justify-content: center;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .d-none {
+        display: none;
+    }
+    .back-ground-active .title-item, .item-slide-width:hover .title-item {
+        color: #478DFF;
+    }
+
+    .back-ground-active .title-item, .item-slide-width:hover .title-item  .slider-text{
+        opacity: 1 !important;
+    }
+
+    .back-ground-active .icon-active, .item-slide-width:hover .icon-active {
+        display: block !important;
+    }
+
+    .back-ground-active .icon-inactive, .item-slide-width:hover .icon-inactive {
+        display: none;
+    }
+
+    @media (max-width: 1440px) {
         .elsa-pro-benefits {
-            height: auto;
-            background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/table-bg.svg);
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: 100%;
-            position: relative;
-            display: flex;
-            font-size: 9px;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-            text-align: center;
-            flex-wrap: wrap;
-            flex-direction: row;
-            align-items: center;
+            font-size: 8px;
         }
+    }
 
-        .elsa-pro-benefits h1 {
-            width: 100%;
-            margin: 0;
-            margin-top: 1.4em;
-            text-align: center;
-            color: #121131;
-            font-weight: 600;
-            font-size: 4em;
-            line-height: 1.2em;
+    @media (max-width: 1400px) {
+        .elsa-pro-benefits {
+            font-size: 7.5px;
         }
+    }
 
-        .elsa-pro-benefits h2 {
-            width: 100%;
-            margin: 0;
-            margin-top: 0.5em;
-            margin-bottom: 3.5em;
-            font-weight: 400;
-            font-size: 1.6em;
-            line-height: 1.5em;
-            text-align: center;
-            letter-spacing: 0.2px;
-            color: #575579;
+    @media (max-width: 1200px) {
+        .elsa-pro-benefits {
+            font-size: 6.5px;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .elsa-pro-benefits {
+            font-size: 6px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .elsa-pro-benefits {
+            font-size: 5px;
+        }
+    }
+
+    @media (min-width: 1441px) {
+        .elsa-pro-benefits {
+            font-size: 0.6vw !important;
+        }
+    }
+
+    @media (max-width: 840px) {
+        .elsa-pro-benefits {
+            font-size: 12px;
         }
 
         .slider-box {
-            position: relative;
-            width: 100%;
-            max-width: 124em;
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-            text-align: left;
-            padding: 0;
-            margin-bottom: 8.9em;
-        }
-
-        .title-item {
-            font-size: 2.4em;
-            line-height: 1.1em;
-            font-weight: 700;
-            margin: 0;
-            margin-bottom: 0.33em;
-        }
-
-        .slider-text {
-            font-size: 2em;
-            line-height: 1.6em;
-            font-weight: 400;
-            opacity: 0.8;
-            margin: 0;
-        }
-
-        .slider-content {
-            -ms-flex: 0 0 51%;
-            flex: 0 0 51%;
-            max-width: 51%;
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-        }
-
-        .item-slide-width {
-            max-width: 100%;
-            width: 60.6em;
-            cursor: pointer;
-            padding: 1.6em 3.2em 0;
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-        }
-
-        .item-slide-width .icon img {
-            max-width: 100%;
-            width: 3.4em;
-        }
-
-        .slider-block {
-            padding-left: 0;
-            padding-right: 0;
-            -ms-flex: 0 0 49%;
-            flex: 0 0 49%;
-            max-width: 49%;
-            justify-content: flex-end;
-            display: flex;
-        }
-
-        #slider.carousel {
-            width: 44em;
-            max-width: 100%;
-        }
-
-        .carousel-item {
-            width: 39.1em;
-            max-width: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            transition: -webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55), -webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        }
-
-        .back-ground-active, .item-slide-width:hover {
-            background: rgba(71, 141, 255, 0.1);
-            border-radius: 2.4em;
-        }
-
-        .carousel-item .w-image {
-            width: 39em;
-        }
-
-        .mobile-carousel {
             display: none;
         }
 
-        #carouselBulletImage {
-            position: relative;
-            padding: 0;
-            padding-bottom: 9rem;
-            width: 34.3em;
-            max-width: 100%;
+        .mobile-carousel {
+            display: block;
+        }
+
+        .carousel-item .w-image {
+            width: 32em;
+        }
+
+        .elsa-pro-benefits h1 {
+            margin-top: 1.7em;
+            font-weight: 700;
+            font-size: 2.4em;
+        }
+
+        .elsa-pro-benefits h2 {
+            padding: 0 3em;
+            margin-bottom: 0;
         }
 
         .carousel-indicators {
             position: relative;
             right: 0;
             bottom: 0;
-            top: 92em;
+            top: 98em;
             left: 0;
-            z-index: 15;
+            z-index: 672;
             display: -ms-flexbox;
             display: flex;
             -ms-flex-pack: center;
@@ -876,88 +972,87 @@
             list-style: none;
         }
 
-        .title-active, .item-slide-width:hover .title-item {
-            color: #478DFF;
+        .carousel-indicators li {
+            width: 0.8em;
+            height: 0.8em;
+            background: #D6D6EA;
+            border-radius: 10em;
+            box-sizing: content-box;
+            -ms-flex: 0 1 auto;
+            flex: 0 1 auto;
+            margin-right: 0.3em;
+            margin-left: 0.3em;
+            text-indent: -999px;
+            cursor: pointer;
+            background-clip: padding-box;
+            transition: opacity .6s ease;
         }
 
-        @media (max-width: 1440px) {
-            .elsa-pro-benefits {
-                font-size: 8px;
-            }
+        .carousel-indicators .active {
+            width: 6.7em;
+            height: 0.8em;
+            background: #478DFF;
+            border-radius: 10em;
         }
 
-        @media (max-width: 1400px) {
-            .elsa-pro-benefits {
-                font-size: 7.5px;
-            }
+        .w-image-m {
+            max-width: 31.7em;
+            width: 100%;
         }
 
-        @media (max-width: 1200px) {
-            .elsa-pro-benefits {
-                font-size: 6.5px;
-            }
+        .slider-slide .content  {
+            background: rgba(71, 141, 255, 0.1);
+            border-radius: 2.4em;
+            width: 28.1em;
+            height: 22.2em;
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            flex-direction: column;
+            margin-top: 2.4em;
+            padding: 2.4em;
         }
 
-        @media (max-width: 1100px) {
-            .elsa-pro-benefits {
-                font-size: 6px;
-            }
+        .title-item {
+            font-size: 2.4em;
+            margin-top: 0.7em;
+            margin-bottom: 0.13em;
+            text-align: left;
         }
 
-        @media (max-width: 992px) {
-            .elsa-pro-benefits {
-                font-size: 5px;
-            }
+        .slider-text {
+            font-size: 1.6em;
+            letter-spacing: 0.25px;
+            text-align: left;
+
         }
+    }
 
-        @media (min-width: 1441px) {
-            .elsa-pro-benefits {
-                font-size: 0.6vw !important;
-            }
+    @media (max-width: 768px) {
+        .elsa-pro-benefits {
+            font-size: 11.5px;
         }
+    }
 
-        @media (max-width: 840px) {
-            .elsa-pro-benefits {
-                font-size: 12px;
-            }
-
-            .slider-box {
-                display: none;
-            }
-
-            .mobile-carousel {
-                display: block;
-            }
-
-            .carousel-item .w-image {
-                width: 32em;
-            }
+    @media (max-width: 610px) {
+        .elsa-pro-benefits {
+            font-size: 11px;
         }
+    }
 
-        @media (max-width: 768px) {
-            .elsa-pro-benefits {
-                font-size: 11.5px;
-            }
+    @media (max-width: 500px) {
+        .elsa-pro-benefits {
+            font-size: 10px;
         }
+    }
 
-        @media (max-width: 610px) {
-            .elsa-pro-benefits {
-                font-size: 11px;
-            }
+    @media (max-width: 440px) {
+        .elsa-pro-benefits {
+            font-size: 10px;
         }
+    }
 
-        @media (max-width: 500px) {
-            .elsa-pro-benefits {
-                font-size: 10px;
-            }
-        }
-
-        @media (max-width: 440px) {
-            .elsa-pro-benefits {
-                font-size: 10px;
-            }
-        }
-    </style>
+</style>
     <!-- Section ELSA by The Numbers  -->
     <style type="text/css">
         .elsa-by-numbers {
@@ -1929,206 +2024,155 @@
         </table>
     </div>
 </section>
+
 <!-- Section ELSA Pro Benefits  -->
+
 <section class="elsa-pro-benefits">
     <h1>{% trans 'ELSA Pro Benefits' %}</h1>
     <h2>{% trans 'Make faster progress with full access to the latest and greatest from ELSA' %}</h2>
     <div class="slider-box">
         <div class="slider-content">
-            <div class="row item-slide-width item-0" data-target="#slider" data-slide-to="0">
-                <div class="icon">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon.svg" class="icon-inactive none" style="display: inline;">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active" style="display: none;">
-                </div>
-                <div class="col-md-10">
-                    <p class="title-item">{% trans 'Lessons' %}</p>
-                    <p class="slider-text" style="opacity: 0.8;">
-                    	{% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
-                    	Over {{ number }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.
+            <div id="item-0" class="item-slide-width item-0" onclick="slide(0)">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon.svg" class="icon-inactive">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active d-none">
+                <p class="title-item  title-active">{% trans 'Lessons' %}</br>
+                    <span class="slider-text" style="opacity: 1;">
+                        {% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
+                        Over {{ number }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.
                         {% endblocktrans %}
-					</p>
-                </div>
+                    </span>
+				</p>
             </div>
-            <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
-                <div class="icon">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon.svg" class="icon-inactive">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active none" style="display: none;">
-                </div>
-                <div class="col-md-10">
-                    <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
-                    <p class="slider-text" style="opacity: 0.8;">
+            <div id="item-1" class="item-slide-width item-1" onclick="slide(1)">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon.svg" class="icon-inactive">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active d-none">
+                <p class="title-item">{% trans 'Ad-Free Experience' %}</br>
+                    <span class="slider-text">
                         {% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}
-                    </p>
-                </div>
+                    </span>
+                </p>
             </div>
-            <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
-                <div class="icon">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon.svg" class="icon-inactive">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active none" style="display: none;">
-                </div>
-                <div class="col-md-10">
-                    <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
-                    <p class="slider-text" style="opacity: 0.8;">
+            <div id="item-2" class="item-slide-width item-2" onclick="slide(2)">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon.svg" class="icon-inactive">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active d-none">
+                <p class="title-item">{% trans 'Detailed Speech Analysis' %}</br>
+                    <span class="slider-text">
                         {% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}
-                    </p>
-                </div>
+                    </span>
+                </p>
             </div>
-            <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
-                <div class="icon">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon.svg" class="icon-inactive">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active none" style="display: none;">
-                </div>
-                <div class="col-md-10">
-                    <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
-                    <p class="slider-text" style="opacity: 0.8;">
+            <div id="item-3" class="item-slide-width item-3" onclick="slide(3)">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon.svg" class="icon-inactive">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active d-none">
+                <p class="title-item">{% trans 'Customized Learning Plans' %}</br>
+                    <span class="slider-text">
                         {% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}
-                    </p>
-                </div>
+                    </span>
+                </p>
             </div>
-            <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
-                <div class="icon">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon.svg" class="icon-inactive">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active none" style="display: none;">
-                </div>
-                <div class="col-md-10">
-                    <p class="title-item">{% trans 'Progress Tracking' %}</p>
-                    <p class="slider-text" style="opacity: 0.8;">
+            <div id="item-4" class="item-slide-width item-4" onclick="slide(4)">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon.svg" class="icon-inactive">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active d-none" >
+                <p class="title-item">{% trans 'Progress Tracking' %}</br>
+                    <span class="slider-text">
                         {% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}
-                    </p>
-                </div>
+                    </span>
+                </p>
             </div>
         </div>
         <div class="slider-block">
-            <div id="slider" class="carousel slide" data-ride="carousel">
-                <ol class="carousel-indicators none">
-                    <li data-target="#slider" data-slide-to="0" class="active"></li>
-                    <li data-target="#slider" data-slide-to="1" class=""></li>
-                    <li data-target="#slider" data-slide-to="2" class=""></li>
-                    <li data-target="#slider" data-slide-to="3" class=""></li>
-                    <li data-target="#slider" data-slide-to="4" class=""></li>
-                    <li data-target="#slider" data-slide-to="5"></li>
-                </ol>
-                <div class="carousel-inner m-auto">
-                    <div class="carousel-item active">
-                        <picture class="d-block w-image lazyloaded">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(min-width: 841px)">
-                            <img class="d-block w-image ls-is-cached lazyloaded" alt="">
-                        </picture>
-                    </div>
-                    <div class="carousel-item">
-                        <picture class="d-block w-image lazyloaded">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(min-width: 841px)">
-                            <img class="d-block w-image ls-is-cached lazyloaded" alt="">
-                        </picture>
-                    </div>
-                    <div class="carousel-item">
-                        <picture class="d-block w-image lazyloaded">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(min-width: 841px)">
-                            <img class="d-block w-image ls-is-cached lazyloaded" alt="">
-                        </picture>
-                    </div>
-                    <div class="carousel-item">
-                        <picture class="d-block w-image lazyloaded">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(min-width: 841px)">
-                            <img class="d-block w-image ls-is-cached lazyloaded" alt="">
-                        </picture>
-                    </div>
-                    <div class="carousel-item">
-                        <picture class="d-block w-image lazy lazyloaded">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(min-width: 841px)">
-                            <img class="d-block w-image ls-is-cached lazyloaded" alt="">
-                        </picture>
-                    </div>
-                </div>
-            </div>
+            <picture class="w-image lazyloaded item-image-0">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(min-width: 841px)">
+                <img class="w-image ls-is-cached lazyloaded item-image-0" alt="">
+            </picture>
+            <picture class="d-none w-image lazyloaded item-image-1">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(min-width: 841px)">
+                <img class="w-image ls-is-cached lazyloaded item-image-1" alt="">
+            </picture>
+            <picture class="d-none w-image lazyloaded item-image-2">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(min-width: 841px)">
+                <img class="w-image ls-is-cached lazyloaded item-image-2" alt="">
+            </picture>
+            <picture class="d-none w-image lazyloaded item-image-3">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(min-width: 841px)">
+                <img class="w-image ls-is-cached lazyloaded item-image-3" alt="">
+            </picture>
+            <picture class="d-none w-image lazy lazyloaded item-image-4">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(min-width: 841px)">
+                <img class="w-image ls-is-cached lazyloaded item-image-4" alt="">
+            </picture>
         </div>
     </div>
-    <div id="carouselBulletImage" class="carousel slide m-auto mobile-carousel" data-ride="carousel">
+    <div class="mobile-carousel">
         <ol class="carousel-indicators">
-            <li data-target="#carouselBulletImage" data-slide-to="0" class="active"></li>
-            <li data-target="#carouselBulletImage" data-slide-to="1"></li>
-            <li data-target="#carouselBulletImage" data-slide-to="2"></li>
-            <li data-target="#carouselBulletImage" data-slide-to="3"></li>
-            <li data-target="#carouselBulletImage" data-slide-to="4"></li>
+            <li onclick="mobileSlide(0)" class="active" id="item-nav-0"></li>
+            <li onclick="mobileSlide(1)" id="item-nav-1"></li>
+            <li onclick="mobileSlide(2)" id="item-nav-2"></li>
+            <li onclick="mobileSlide(3)" id="item-nav-3"></li>
+            <li onclick="mobileSlide(4)" id="item-nav-4"></li>
         </ol>
-        <div class="carousel-inner m-auto">
-            <div class="carousel-item active">
-                <div class="row">
-                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                        <picture class="d-block w-image slider-mob-img lazyloaded">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(max-width: 840px)">
-                            <img class="d-block w-image slider-mob-img ls-is-cached lazyloaded" alt="">
-                        </picture>
-                    </div>
-                    <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">{% trans 'Lessons' %}</p>
-                        <p class="slider-text">
-                        	{% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
-                        	Over {{ number }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.
-                            {% endblocktrans %}
-						</p>
-                    </div>
-                </div>
+        <div class="slider-slide" id="item-m-0">
+            <picture class="w-image-m lazyloaded">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(max-width: 840px)">
+                <img class="w-image-m ls-is-cached lazyloaded" alt="">
+            </picture>
+            <div class="content">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg">
+                <p class="title-item">{% trans 'Lessons' %}</p>
+                <p class="slider-text">
+                    {% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
+                    Over {{ number }} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.
+                    {% endblocktrans %}
+                </p>
             </div>
-            <div class="carousel-item">
-                <div class="row">
-                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                        <picture class="d-block w-image slider-mob-img lazyload">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(max-width: 840px)">
-                            <img class="d-block w-image slider-mob-img lazyload" alt="">
-                        </picture>
-                    </div>
-                    <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
-                        <p class="slider-text">{% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
-                    </div>
-                </div>
+        </div>
+        <div class="d-none slider-slide" id="item-m-1">
+            <picture class=" w-image-m lazyload">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(max-width: 840px)">
+                <img class=" w-image-m slider-mob-img lazyload" alt="">
+            </picture>
+            <div class="content">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" >
+                <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
+                <p class="slider-text">{% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
             </div>
-            <div class="carousel-item">
-                <div class="row">
-                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                        <picture class="d-block w-image slider-mob-img lazyload">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(max-width: 840px)">
-                            <img class="d-block w-image slider-mob-img lazyload" alt="">
-                        </picture>
-                    </div>
-                    <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
-                        <p class="slider-text">{% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
-                    </div>
-                </div>
+        </div>
+        <div class="d-none slider-slide" id="item-m-2">
+            <picture class=" w-image-m lazyload">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(max-width: 840px)">
+                <img class=" w-image-m slider-mob-img lazyload" alt="">
+            </picture>
+            <div class="content">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg">
+                <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
+                <p class="slider-text">{% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
             </div>
-            <div class="carousel-item">
-                <div class="row">
-                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                        <picture class="d-block w-image slider-mob-img lazyload">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(max-width: 840px)">
-                            <img class="d-block w-image slider-mob-img lazyload" alt="">
-                        </picture>
-                    </div>
-                    <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
-                        <p class="slider-text">{% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
-                    </div>
-                </div>
+        </div>
+        <div class="d-none slider-slide" id="item-m-3">
+            <picture class=" w-image-m lazyload">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(max-width: 840px)">
+                <img class=" w-image-m slider-mob-img lazyload" alt="">
+            </picture>
+            <div class="content">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg">
+                <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
+                <p class="slider-text">{% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
             </div>
-            <div class="carousel-item">
-                <div class="row">
-                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
-                        <picture class="d-block w-image slider-mob-img lazyload">
-                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(max-width: 840px)">
-                            <img class="d-block w-image slider-mob-img lazyload" alt="">
-                        </picture>
-                    </div>
-                    <div class="col-lg-7 col-md-12 ">
-                        <p class="title-item">{% trans 'Progress Tracking' %}</p>
-                        <p class="slider-text">{% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
-                    </div>
-                </div>
+        </div>
+        <div class="d-none slider-slide" id="item-m-4">
+            <picture class=" w-image-m lazyload">
+                <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(max-width: 840px)">
+                <img class=" w-image-m slider-mob-img lazyload" alt="">
+            </picture>
+            <div class="content">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg">
+                <p class="title-item">{% trans 'Progress Tracking' %}</p>
+                <p class="slider-text">{% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
             </div>
         </div>
     </div>
 </section>
+
 <!-- Section ELSA by The Numbers  -->
 <section class="elsa-by-numbers inf-flex inf-align-center">
     <h1>{% trans 'ELSA by the Numbers' %}</h1>
@@ -2254,3 +2298,46 @@
 </body>
 
 </html>
+
+
+<script>
+
+    let i =0;
+    slide(i)
+
+    setInterval(function(){
+        if(i>4)
+            i=0
+        slide(i)
+        mobileSlide(i)
+        i++
+    },6000);
+
+    function slide(pos) {
+        i=pos
+        const collection = document.getElementsByClassName("w-image");
+        for (let k = 0; k < collection.length; k++) {
+            collection[k].style.display = "none";
+        }
+        for (let m = 0; m <= 4; m++) {
+            document.getElementById('item-' + m).classList.remove("back-ground-active")
+        } 
+        document.getElementById('item-' + pos).classList.add("back-ground-active")
+        const collection2 = document.getElementsByClassName('item-image-' + pos);
+        for (let j = 0; j < collection2.length; j++) {
+            collection2[j].style.display = "block";
+        }
+    }
+    
+    function mobileSlide(pos) {
+        for (let p = 0; p <= 4; p++) {
+            document.getElementById('item-nav-' + p).classList.remove("active")
+        }
+        for (let n = 0; n <= 4; n++) {
+            document.getElementById('item-m-' + n).classList.add("d-none")
+        }
+        document.getElementById('item-m-' + pos).classList.remove("d-none")
+        document.getElementById('item-nav-' + pos).classList.add("active")
+    }
+
+</script>
