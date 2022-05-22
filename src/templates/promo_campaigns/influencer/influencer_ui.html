@@ -846,7 +846,7 @@
         display: none;
     }
 
-    .d-none {
+    .show {
         display: none;
     }
     .back-ground-active .title-item, .item-slide-width:hover .title-item {
@@ -2008,7 +2008,7 @@
         <div class="slider-content">
             <div id="item-0" class="item-slide-width item-0" onclick="slide(0)">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon.svg" class="icon-inactive">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active d-none">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active show">
                 <p class="title-item  title-active">{% trans 'Lessons' %}</br>
                     <span class="slider-text" style="opacity: 1;">
                         {% blocktrans with number=elsa_info.number_of_lessons_format|default:'5,000' trimmed %}
@@ -2019,7 +2019,7 @@
             </div>
             <div id="item-1" class="item-slide-width item-1" onclick="slide(1)">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon.svg" class="icon-inactive">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active d-none">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active show">
                 <p class="title-item">{% trans 'Ad-Free Experience' %}</br>
                     <span class="slider-text">
                         {% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}
@@ -2028,7 +2028,7 @@
             </div>
             <div id="item-2" class="item-slide-width item-2" onclick="slide(2)">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon.svg" class="icon-inactive">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active d-none">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active show">
                 <p class="title-item">{% trans 'Detailed Speech Analysis' %}</br>
                     <span class="slider-text">
                         {% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}
@@ -2037,7 +2037,7 @@
             </div>
             <div id="item-3" class="item-slide-width item-3" onclick="slide(3)">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon.svg" class="icon-inactive">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active d-none">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active show">
                 <p class="title-item">{% trans 'Customized Learning Plans' %}</br>
                     <span class="slider-text">
                         {% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}
@@ -2046,7 +2046,7 @@
             </div>
             <div id="item-4" class="item-slide-width item-4" onclick="slide(4)">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon.svg" class="icon-inactive">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active d-none" >
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active show" >
                 <p class="title-item">{% trans 'Progress Tracking' %}</br>
                     <span class="slider-text">
                         {% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}
@@ -2059,19 +2059,19 @@
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(min-width: 841px)">
                 <img class="w-image ls-is-cached lazyloaded item-image-0" alt="">
             </picture>
-            <picture class="d-none w-image lazyloaded item-image-1">
+            <picture class="show w-image lazyloaded item-image-1">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(min-width: 841px)">
                 <img class="w-image ls-is-cached lazyloaded item-image-1" alt="">
             </picture>
-            <picture class="d-none w-image lazyloaded item-image-2">
+            <picture class="show w-image lazyloaded item-image-2">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(min-width: 841px)">
                 <img class="w-image ls-is-cached lazyloaded item-image-2" alt="">
             </picture>
-            <picture class="d-none w-image lazyloaded item-image-3">
+            <picture class="show w-image lazyloaded item-image-3">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(min-width: 841px)">
                 <img class="w-image ls-is-cached lazyloaded item-image-3" alt="">
             </picture>
-            <picture class="d-none w-image lazy lazyloaded item-image-4">
+            <picture class="show w-image lazy lazyloaded item-image-4">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(min-width: 841px)">
                 <img class="w-image ls-is-cached lazyloaded item-image-4" alt="">
             </picture>
@@ -2100,7 +2100,7 @@
                 </p>
             </div>
         </div>
-        <div class="d-none slider-slide" id="item-m-1">
+        <div class="show slider-slide" id="item-m-1">
             <picture class=" w-image-m lazyload">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(max-width: 840px)">
                 <img class=" w-image-m slider-mob-img lazyload" alt="">
@@ -2111,7 +2111,7 @@
                 <p class="slider-text">{% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
             </div>
         </div>
-        <div class="d-none slider-slide" id="item-m-2">
+        <div class="show slider-slide" id="item-m-2">
             <picture class=" w-image-m lazyload">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(max-width: 840px)">
                 <img class=" w-image-m slider-mob-img lazyload" alt="">
@@ -2122,7 +2122,7 @@
                 <p class="slider-text">{% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
             </div>
         </div>
-        <div class="d-none slider-slide" id="item-m-3">
+        <div class="show slider-slide" id="item-m-3">
             <picture class=" w-image-m lazyload">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(max-width: 840px)">
                 <img class=" w-image-m slider-mob-img lazyload" alt="">
@@ -2133,7 +2133,7 @@
                 <p class="slider-text">{% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
             </div>
         </div>
-        <div class="d-none slider-slide" id="item-m-4">
+        <div class="show slider-slide" id="item-m-4">
             <picture class=" w-image-m lazyload">
                 <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(max-width: 840px)">
                 <img class=" w-image-m slider-mob-img lazyload" alt="">
@@ -2308,9 +2308,9 @@
             document.getElementById('item-nav-' + p).classList.remove("active")
         }
         for (let n = 0; n <= 4; n++) {
-            document.getElementById('item-m-' + n).classList.add("d-none")
+            document.getElementById('item-m-' + n).classList.add("show")
         }
-        document.getElementById('item-m-' + pos).classList.remove("d-none")
+        document.getElementById('item-m-' + pos).classList.remove("show")
         document.getElementById('item-nav-' + pos).classList.add("active")
     }
 
