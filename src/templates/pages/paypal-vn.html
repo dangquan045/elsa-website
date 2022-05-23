@@ -3,7 +3,7 @@
    <div class="card" style="padding: 20px; margin: 20px;">
       <img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
       {% if error_message %}
-      <h5 style="color: red;">Thanh toán của bạn không được thực hiện. Vui lòng thử lại</h5>
+      <h5 style="color: red;">{{error_message}}</h5>
       <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
       {% else  %}
       <p>Thân gửi <strong>{{name}}</strong>, </p>

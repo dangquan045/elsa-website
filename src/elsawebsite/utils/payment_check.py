@@ -5,6 +5,8 @@ import json
 import requests
 from django.conf import settings
 
+from elsawebsite.utils import payment_portal
+
 
 def check_momo_order(order_id, request_id):
     partner_code = settings.MOMO_PARTNER_CODE
@@ -54,3 +56,7 @@ def check_payoo_order(order_id, purchase_date):
     if response.status_code == 200:
         return [order_id, response.json()]
     return None
+
+
+def check_shopee_order(order_no, amount, method):
+    return payment_portal.get_shopee_pay_status(order_no, amount, method)
