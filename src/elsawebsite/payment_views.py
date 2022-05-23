@@ -1615,7 +1615,7 @@ class ShopeeNotify(BasePaymentViewVN):
         else:
             data = data[0]
         check_signature = generate_redirect_shopee_signature(data, key)
-        if signature != check_signature:
+        if parse.unquote(signature) != check_signature:
             return render(request, fail_template,
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
 
