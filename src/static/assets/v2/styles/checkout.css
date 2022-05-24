@@ -4,18 +4,21 @@
     font-style: normal;
     src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf') format('truetype');
 }
+
 @font-face {
     font-family: 'SF Pro Display' !important;
     font-weight: 500;
     font-style: normal;
     src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf') format('truetype');
 }
+
 @font-face {
     font-family: 'SF Pro Display' !important;
     font-weight: 600;
     font-style: normal;
     src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf') format('truetype');
 }
+
 body, html {
     background: #ffffff;
     font-family: 'SF Pro Display' !important;
@@ -27,6 +30,7 @@ body, html {
     width: 100%;
     color: #121131;
 }
+
 .navbar {
     position: relative;
     min-height: 64px;
@@ -37,6 +41,7 @@ body, html {
     text-align: center;
     display: block;
 }
+
 .elsa-modal .modal-content {
     width: 688px;
     margin: auto;
@@ -44,13 +49,16 @@ body, html {
     box-sizing: border-box;
     border-radius: 8px;
 }
+
 .elsa-modal .modal-title {
     font-size: 24px;
     margin-left: 9px;
 }
+
 .elsa-modal .modal-body {
     padding: 25px;
 }
+
 nav img {
     height: 41px;
     margin: 2px 0 16px 60px;
@@ -63,9 +71,11 @@ nav img {
     float: right;
     margin: 0px 60px 30px 0px;
 }
+
 .header-text .email {
     margin: auto;
 }
+
 .header-text .log-out {
     color: #EB5757;
     text-align: right;
@@ -155,17 +165,19 @@ nav img {
 #payment-request-button {
     margin-bottom: 32px;
 }
+
 #package-form .form-select {
-    height: 66px; 
-    border-radius: .25rem; 
-    color: #D1D1D6;; 
-    font-weight: 500; 
+    height: 66px;
+    border-radius: .25rem;
+    color: #D1D1D6;;
+    font-weight: 500;
     font-size: 20px;
     line-height: 30px;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
 }
+
 #package-form .label-change {
     z-index: 100;
     background: none;
@@ -175,6 +187,7 @@ nav img {
     width: 100%;
     cursor: pointer;
 }
+
 .package-info {
     display: flex;
     width: 100%;
@@ -186,7 +199,7 @@ nav img {
 
 .price-hr {
     border: 0;
-    border-top: 43px solid rgba(0,0,0,.1);
+    border-top: 43px solid rgba(0, 0, 0, .1);
     margin-right: 4rem;
 }
 
@@ -237,6 +250,7 @@ nav img {
 .d-none {
     display: none;
 }
+
 /* Buttons and links */
 #stripe-form button {
     background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
@@ -268,13 +282,16 @@ nav img {
     opacity: 0.5;
     cursor: default;
 }
+
 #js-elsa-upgrade .modal-dialog-centered {
     width: 100%;
 }
+
 #js-elsa-upgrade .active {
     background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%) border-box;
     border: 2px solid transparent;
 }
+
 #package-form:after {
     content: '\f078';
     font: normal normal normal 15px/1 FontAwesome;
@@ -291,6 +308,7 @@ nav img {
     cursor: pointer;
     pointer-events: none;
 }
+
 #tooltip-question {
     float: right;
     opacity: 1 !important;
@@ -307,12 +325,13 @@ nav img {
     position: absolute;
     z-index: 104;
     bottom: 125%;
-    left: unset; 
+    left: unset;
     right: -1013%;
-    margin-left:0;
+    margin-left: 0;
     opacity: 0;
     transition: opacity 0.3s;
 }
+
 .elsa-upgrade-error {
     text-align: center;
     color: white;
@@ -325,6 +344,7 @@ nav img {
     background-color: #f8d7da;
     border-color: #f5c6cb;
 }
+
 .alert-success {
     position: absolute;
     padding: 9px 20px;
@@ -341,9 +361,11 @@ nav img {
     border-radius: 8px;
     z-index: 99;
 }
+
 .alert-success img {
     vertical-align: bottom;
 }
+
 #js-elsa-upgrade .alert {
     position: relative;
     padding: .75rem 1.25rem;
@@ -351,6 +373,7 @@ nav img {
     border: 1px solid transparent;
     border-radius: .25rem;
 }
+
 #js-elsa-upgrade label {
     font-size: 14px;
     color: #121131;
@@ -361,9 +384,11 @@ nav img {
     background-color: #e9ecef00;
     opacity: 1;
 }
+
 .mobile {
     display: none;
 }
+
 .desktop {
     display: unset;
 }
@@ -372,9 +397,11 @@ nav img {
     .mobile {
         display: unset;
     }
+
     .desktop {
         display: none;
     }
+
     .package-info .duration {
         font-size: 1rem;
     }
@@ -447,5 +474,26 @@ nav img {
         margin-left: -36px;
         width: 165%;
         height: 38px;
+    }
+
+    .navbar {
+        margin-bottom: unset;
+    }
+
+    .navbar .mobile {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .navbar .mobile img {
+        margin: unset;
+    }
+
+    .navbar .mobile .header-text {
+        margin: unset;
+    }
+
+    .elsa-modal .modal-content {
+        border: unset;
     }
 }
