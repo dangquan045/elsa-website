@@ -40,7 +40,7 @@
             position: relative;
             width: 100%;
         }
-        
+
         .modal-dialog {
             max-width: 68.8em !important;
             width: 100% !important;
@@ -389,7 +389,7 @@
                         {% if membership != "lifetime_membership" %}
                             {% trans 'Start your subscription' %}
                         {% else %}
-                            Claim Your Special Offer
+                            {% trans 'Claim Your Special Offer' %}
                         {% endif %}
                     </h5>
                 {% endfor %}
@@ -401,7 +401,7 @@
                 <div class="elsa-upgrade-container">
                     <div class="elsa-payment-method">
                         <div class="label">
-                            <label for="card-element" id="sub-title-label">Select a plan</label>
+                            <label for="card-element" id="sub-title-label">{% trans 'Select a plan' %}</label>
                         </div>
                         <div class="input">
                             <form class="input-group" id="package-form" style="margin-bottom:20px;">
@@ -416,13 +416,11 @@
                                                     {% if membership == 'lifetime_membership' %}
                                                         <span class="price mr-64">
                                                             <b class="ppm">{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
-                                                            <!--<br>-->
                                                             <del>{{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
                                                         </span>
                                                     {% elif prices.first_cycle_percent|get_item:membership > 0 %}
                                                     <span class="price mr-64">
                                                         <b class="ppm">{{ prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
-                                                        <!--<br>-->
                                                         <del>{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
                                                     </span>
                                                     {% else %}
@@ -440,10 +438,8 @@
                     </div>
                     <div class="elsa-payment-method" id="elsa-payment-method">
                         <div class="label">
-                            <label for="card-element"
-                                   id="only-stripe-payment-method-label">Enter your credit card information</label>
-                            <label for="card-element"
-                                   id="all-payment-method-label">Select a payment method</label>
+                            <label for="card-element" id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
+                            <label for="card-element" id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
                             <div class="card elsa-card active" style="height: 56px;">
@@ -479,17 +475,18 @@
                             <input type="hidden" name="order_no">
                             {% comment %} <input type="hidden" name="email" id="email"> {% endcomment %}
                             <div class="form-group stripe-form-group hide" id="email-form-group">
-                                <label for="name">Email (Add email address to receives invoices</label>
+                                <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
                                 <input id="email" name="email" class="form-control" value="" required/>
                             </div>
                             <div class="form-group stripe-form-group name hide">
-                                <label for="name">Name (as appears on your card)</label>
+                                <label for="name">{% trans 'Name (as appears on your card)' %}</label>
                                 <input id="name" name="name" class="form-control" value="" required/>
                             </div>
                             <div class="stripe-form-group cardbox hide">
-                                <label>Card details</label>
+                                <label>{% trans 'Card details' %}</label>
                                 <div id="card-element" class="card-element">
-                                    <!--Stripe.js injects the Card Element--></div>
+                                    <!--Stripe.js injects the Card Element-->
+                                </div>
                             </div>
                             <!-- We'll put the error messages in this element -->
                             <p id="card-error" role="alert"></p>
@@ -498,20 +495,20 @@
                                 <a href="javascript:;" onclick="logoutAndShowLoginModal()">{% trans 'Sign out and use another account.' %}</a>
                             </div>
                             <button id="submit-stripe" type="submit">
-                                Subscribe
+                                {% trans 'Subscribe' %}
                             </button>
                             {% for membership in prices.discount_prices %}
                                 <p id="{{ membership }}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                    {% blocktrans with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}
+                                    {% blocktrans trimmed with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}
                                         A recurring charge of {{ price }} will automatically apply, starting on
                                         <span class="date"></span>. You may cancel at any time before the next
-                                        billing date. By clicking 'Subscribe’, you agree to our
+                                        billing date. By clicking 'Subscribe', you agree to our
                                         <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize
                                         this recurring charge.{% endblocktrans %}
                                 </p>
                                 <p id="{{ membership }}_second_text" class="recurring-alert" style="display:none; text-align: justify;">
-                                    Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>
-                                    for subscription cancellation 24 hours before the last day of trial.</p>
+                                    {% blocktrans trimmed %}Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.{% endblocktrans %}
+                                </p>
                             {% endfor %}
                         </form>
                     </div>
@@ -567,8 +564,7 @@
             </div>
             <div class="modal-body">
                 <div class="elsa-upgrade-container">
-                    <p>{% blocktrans %}You already had an account as <span id="uemail"></span>. Do you want to continue
-                        with this?{% endblocktrans %}</p>
+                    <p>{% blocktrans trimmed %}You already had an account as <span id="uemail"></span>. Do you want to continue with this?{% endblocktrans %}</p>
                 </div>
             </div>
             <div class="modal-footer">
