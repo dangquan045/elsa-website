@@ -677,7 +677,6 @@ class registerCampaignK12(VipWaittingList):
 
     def send_email_signup(self, data):
         plaintext = get_template(f'emails/campaign/k12/signup.txt')
-        import pdb; pdb.set_trace()
         email_subject = "Thank you for joining the K12!"
         template = f'emails/campaign/k12/signup.html'
         htmly = get_template(template)
