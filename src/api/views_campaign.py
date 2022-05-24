@@ -663,16 +663,27 @@ class registerCampaignK12(VipWaittingList):
                 #     unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 # data['unsubcribe'] = unsubcribe
                 # data['link_invite'] = register.invite_link
-                # if not data["is_exist_email_elsa"] or not data[
-                #     'is_old_elsa_acc']:  # check user download and sign-up app after start_date campaign
-                #     data[
-                #         "signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP  # 20 entries for download and sign-up in campaign time
-                #     self.send_email_confirm(data)
+                self.send_email_signup(data)
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
         else:
             data['invite_id'] = register.invite_id
+
+            self.send_email_signup(data)
             return HttpResponse(
             json.dumps(data),
             content_type='application/json', status=200)
+
+    def send_email_signup(self, data):
+        plaintext = get_template(f'emails/campaign/k12/signup.txt')
+        import pdb; pdb.set_trace()
+        email_subject = "Thank you for joining the K12!"
+        template = f'emails/campaign/k12/signup.html'
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('K12 signup account',)
+        )
