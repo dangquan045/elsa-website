@@ -127,8 +127,8 @@ var stripeReadyHandler = function () {
             grecaptcha.execute(reCAPTCHA_v3_site_key, {action: 'submit'}).then(function (token) {
                 reCAPTCHA_response = token;
                 // need to check sessionToken here
-                sessionTokenOnPay = getSessionToken()
-                emailOnPay = getSessionEmailOrUserId()
+                sessionTokenOnPay = getSessionToken();
+                emailOnPay = getSessionEmailOrUserId();
                 if (!sessionTokenOnPay || !emailOnPay) {
                     showSigninRequiredModal();
                 } else {
@@ -367,6 +367,12 @@ function getPayments() {
 }
 
 function showSigninRequiredModal() {
+    var eleSignup = document.getElementById('js-elsa-signup');
+    if (eleSignup === null) {
+        // redirect if don't have signup/login modal
+        window.location.href = '/en/product';
+    }
+
     $('#js-elsa-signin-required').modal('show');
     $('#js-elsa-upgrade').modal('hide');
     stopLoadingL();
@@ -421,11 +427,18 @@ var checkStripe = function () {
             _web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
         }
     }
-    loadingL();
-    if (_package === 'lifetime_membership') {
-        onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
+    // double check session expired
+    sessionTokenOnPay = getSessionToken();
+    emailOnPay = getSessionEmailOrUserId();
+    if (!sessionTokenOnPay || !emailOnPay) {
+        showSigninRequiredModal();
     } else {
-        subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
+        loadingL();
+        if (_package === 'lifetime_membership') {
+            onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
+        } else {
+            subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
+        }
     }
 };
 
