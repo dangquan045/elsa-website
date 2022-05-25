@@ -658,7 +658,7 @@ class registerCampaignK12(VipWaittingList):
             if created:
                 deals_dict = json.loads(deals)
                 data['invite_id'] = register.invite_id
-                data['deal_name'] = deals_dict['data'][0]['Deal_Name'] if deals_dict['data'][0]['Deal_Name'] else email_
+                data['deal_name'] = deals_dict['data'][0]['Deal_Name'] if "data" in deals_dict and 'Deal_Name' in deals_dict['data'][0] else email_
                 # if settings.ELSA_STAGE == 'staging':
                 #     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 # else:
