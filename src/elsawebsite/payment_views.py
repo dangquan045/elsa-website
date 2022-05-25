@@ -829,7 +829,7 @@ class MojoReturn(BasePaymentView):
                     order_no = self.get_order_no(payment_request_id, payment_info)
                     self.wait_for_voucher(order_no)
                 except:
-                    logger.exception('wait_for_voucher on payoo thankyou api')
+                    logger.exception('wait_for_voucher on mojo thankyou api')
                     return render(request, fail_template,
                                   {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
                 voucher_list = self.get_voucher_list(order_no)
@@ -1173,7 +1173,7 @@ class MomoReturn(BasePaymentViewVN):
             except:
                 logger.exception('wait_for_voucher on momo thankyou api')
                 return render(request, fail_template,
-                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+                              {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
 
             if discount_code == 'SUBSCRIPT':
                 # wait for subsciption and show result if success, return voucher (manual redeem) if false
@@ -1373,7 +1373,7 @@ class PayooNotify(BasePaymentViewVN):
             except:
                 logger.exception('wait_for_voucher on payoo thankyou api')
                 return render(request, fail_template,
-                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+                              {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
 
             if discount_code == 'SUBSCRIPT':
                 # wait for subsciption and show result if success, return voucher for manual redeem if false
@@ -1615,7 +1615,7 @@ class ShopeeNotify(BasePaymentViewVN):
         else:
             data = data[0]
         check_signature = generate_redirect_shopee_signature(data, key)
-        if signature != check_signature:
+        if parse.unquote(signature) != check_signature:
             return render(request, fail_template,
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
 
@@ -1624,7 +1624,7 @@ class ShopeeNotify(BasePaymentViewVN):
         except:
             logger.exception('wait_for_voucher on momo thankyou api')
             return render(request, fail_template,
-                          {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+                          {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
         crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
             self._tweak.get_user_info(order_id)
         if discount_code == 'SUBSCRIPT':

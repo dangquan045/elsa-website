@@ -431,6 +431,7 @@ ENVIRON = os.getenv('ENVIRON', 'DEV')
 SOCIAL_AUTH_URL_NAMESPACE = 'social'
 LOGIN_URL = '/internal/login/'
 LOGIN_REDIRECT_URL = '/internal/'
+LOGOUT_REDIRECT_URL = '/internal/login/'
 SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.getenv('SOCIAL_AUTH_GOOGLE_OAUTH2_KEY')  # CLient Key
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.getenv('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET')  # Secret Key
 SOCIAL_AUTH_GOOGLE_WHITELISTED_DOMAINS = ['elsanow.io']
@@ -565,7 +566,7 @@ if ELSA_STAGE == 'production':
         '203.162.56.17',
         '143.92.76.1',
         '143.92.76.2',
-        '118.71.218.155',  # ELSA ADMIN IP
+        '42.117.210.219',  # ELSA ADMIN IP
     ]
 SHOPEE_METHOD = 'shopee'
 
