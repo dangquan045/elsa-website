@@ -669,8 +669,6 @@ class registerCampaignK12(VipWaittingList):
                     content_type='application/json', status=200)
         else:
             data['invite_id'] = register.invite_id
-
-            self.send_email_signup(data)
             return HttpResponse(
             json.dumps(data),
             content_type='application/json', status=200)
