@@ -677,7 +677,7 @@ class registerCampaignK12(VipWaittingList):
 
     def send_email_signup(self, data):
         plaintext = get_template(f'emails/campaign/k12/signup.txt')
-        email_subject = "Thank you for joining the K12!"
+        email_subject = 'Chúc mừng bạn đã đăng ký thành công chương trình giới thiệu học viên "ELSA For Students"'
         template = f'emails/campaign/k12/signup.html'
         htmly = get_template(template)
         text_content = plaintext.render(data)
