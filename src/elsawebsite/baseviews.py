@@ -266,8 +266,8 @@ class BaseView(View):
     def get_stripe_token(*args, **kwargs):
         return payment_portal.get_stripe_token(*args, **kwargs)
 
-    @staticmethod
-    def generate_lottery_code(lead_id, deal_email, deal_name):
+    # @staticmethod
+    def generate_lottery_code(self, lead_id, deal_email, deal_name):
         # TODO: remove after event finish
         lead_info = zoho.get_lead_by_lead_id(lead_id)
         if lead_info:
@@ -277,11 +277,32 @@ class BaseView(View):
                 if invite_id:
                     referral_data = CampaignK12Registration.get_by_invite_id(invite_id)
                     if referral_data:
-                        CampaignK12EntryIDs.get_or_create(deal_email=deal_email, deal_name=deal_name, camp_email_reg=referral_data)
+                        entry, _ = CampaignK12EntryIDs.get_or_create(deal_email=deal_email, deal_name=deal_name, camp_email_reg=referral_data)
                         referral_data.referrals_count += 1
                         referral_data.save()
+                        data_email = {
+                            "email": referral_data.email,
+                            "name": referral_data.email,
+                            "referrals_count": referral_data.referrals_count,
+                            "invite_id": referral_data.invite_id,
+                            "entry_id": entry.entry_id
+                        }
+                        self.send_email_entry(data_email)
             except Exception:
                 logger.exception(f'no lead {lead_id} info')
+
+    @staticmethod
+    def send_email_entry(data):
+        plaintext = get_template(f'emails/campaign/k12/entries.txt')
+        email_subject = f'{data["name"]}ơi, Bạn vừa nhận thêm 1 mã dự thưởng từ chương trình giới thiệu học viên "ELSA For Students"'
+        template = f'emails/campaign/k12/entries.html'
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('K12 entry lottery',)
+        )
 
 
 class BasePaymentView(BaseView, s3.Converter):
