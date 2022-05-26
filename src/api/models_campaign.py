@@ -1,14 +1,10 @@
-import json
-import re
-import uuid
 import random
-
-from django.db import models, IntegrityError
+import string
+import uuid
 from datetime import timedelta
 
-from django.db.models import F
+from django.db import models
 from django.utils import timezone
-from django.contrib.postgres.fields import JSONField
 
 from elsawebsite.utils.branchio import CreateReferralLink
 from .models import ElsaModel
@@ -118,7 +114,7 @@ class CampaignRegistration(ElsaModel):
 
     def get_referral_id(self):
         return f'{self.campaign_code}:{self.lang}:{self.get_order()}:{self.email}'
-    
+
     def get_order(self):
         return self.id
         # if not self.order:
@@ -131,7 +127,7 @@ class CampaignRegistration(ElsaModel):
     @classmethod
     def get_by_camp_email(cls, email, campaign_code):
         return cls._get_one(email=email, campaign_code=campaign_code)
-    
+
     @classmethod
     def get_or_create(cls, **kwargs):
         fields = ['email', 'lang', 'campaign_code']
@@ -198,6 +194,7 @@ class CampaignEntryIDs(ElsaModel):
     entry_id = models.CharField(max_length=100)
     camp_email_reg = models.ForeignKey(CampaignRegistration, on_delete=models.CASCADE)
 
+
 class CampaignK12Registration(ElsaModel):
     unique_fields = ['email', 'campaign_code']
     campaign_code = models.CharField(max_length=100)
@@ -213,7 +210,7 @@ class CampaignK12Registration(ElsaModel):
 
     def get_referral_id(self):
         return f'{self.campaign_code}:{self.lang}:{self.email}'
-    
+
     @classmethod
     def gen_new_id(cls):
         _id = f"k12-{str(uuid.uuid4()).replace('-', '')[:10]}"
@@ -224,13 +221,18 @@ class CampaignK12Registration(ElsaModel):
     @classmethod
     def get_by_camp_email(cls, email, campaign_code):
         return cls._get_one(email=email, campaign_code=campaign_code)
-    
+
     @classmethod
     def get_or_create(cls, **kwargs):
         fields = ['email', 'lang', 'campaign_code', 'invite_id']
         kwargs['invite_id'] = cls.gen_new_id()
         obj, created = cls._get_or_create(fields, **kwargs)
         return obj, created
+
+    @classmethod
+    def get_by_invite_id(cls, invite_id):
+        return cls._get_one(invite_id=invite_id)
+
 
 class CampaignK12EntryIDs(ElsaModel):
     unique_fields = ["entry_id"]
@@ -241,11 +243,18 @@ class CampaignK12EntryIDs(ElsaModel):
 
     @classmethod
     def gen_new_entry_id(cls):
-        entry_id = str(uuid.uuid4())[:15]
+        entry_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=15))
         while cls._get_one(entry_id=entry_id):
-            entry_id = str(uuid.uuid4())[:15]
+            entry_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=15))
         return entry_id
 
     @classmethod
     def get_lottery_code_by_camp_email(cls, camp_email_id):
         return cls.objects.filter(camp_email_reg=camp_email_id)
+
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['deal_email', 'deal_name', 'camp_email_reg', 'entry_id']
+        kwargs['entry_id'] = cls.gen_new_entry_id()
+        obj, created = cls._get_or_create(fields, **kwargs)
+        return obj, created
