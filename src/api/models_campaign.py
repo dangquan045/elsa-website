@@ -199,6 +199,7 @@ class CampaignK12Registration(ElsaModel):
     unique_fields = ['email', 'campaign_code']
     campaign_code = models.CharField(max_length=100)
     email = models.CharField(max_length=100)
+    deal_name = models.CharField(max_length=100, null=True, blank=True)
     referrals_count = models.IntegerField(default=0)
     invite_id = models.CharField(max_length=160, unique=True)
     lang = models.CharField(max_length=6, default='en')
@@ -224,7 +225,7 @@ class CampaignK12Registration(ElsaModel):
 
     @classmethod
     def get_or_create(cls, **kwargs):
-        fields = ['email', 'lang', 'campaign_code', 'invite_id']
+        fields = ['email', 'deal_name', 'lang', 'campaign_code', 'invite_id']
         kwargs['invite_id'] = cls.gen_new_id()
         obj, created = cls._get_or_create(fields, **kwargs)
         return obj, created

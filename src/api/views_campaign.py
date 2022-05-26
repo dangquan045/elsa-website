@@ -651,14 +651,15 @@ class registerCampaignK12(VipWaittingList):
         if not register:
             # validate email belong to Zoho user
             deals = zoho.search_deal_by_email(email_)
+            deals_dict = json.loads(deals)
+            deal_name = deals_dict['data'][0]['Deal_Name'] if "data" in deals_dict and 'Deal_Name' in deals_dict['data'][0] else None
             if not deals:
                 return HttpResponse(json.dumps({'error': 'email not belong to zoho'}),
                                     content_type='application/json', status=400)
-            register, created = CampaignK12Registration.get_or_create(email=email_, lang=lang, campaign_code=self.CAMPAIGN_CODE)
+            register, created = CampaignK12Registration.get_or_create(email=email_, deal_name=deal_name, lang=lang, campaign_code=self.CAMPAIGN_CODE)
             if created:
-                deals_dict = json.loads(deals)
                 data['invite_id'] = register.invite_id
-                data['deal_name'] = deals_dict['data'][0]['Deal_Name'] if "data" in deals_dict and 'Deal_Name' in deals_dict['data'][0] else email_
+                data['deal_name'] = deal_name if deal_name else email_
                 # if settings.ELSA_STAGE == 'staging':
                 #     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 # else:

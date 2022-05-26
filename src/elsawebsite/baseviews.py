@@ -282,7 +282,7 @@ class BaseView(View):
                         referral_data.save()
                         data_email = {
                             "email": referral_data.email,
-                            "name": referral_data.email,
+                            "name": referral_data.deal_name if referral_data.deal_name else referral_data.email,
                             "referrals_count": referral_data.referrals_count,
                             "invite_id": referral_data.invite_id,
                             "entry_id": entry.entry_id
