@@ -1,14 +1,10 @@
-import json
-import re
-import uuid
 import random
-
-from django.db import models, IntegrityError
+import string
+import uuid
 from datetime import timedelta
 
-from django.db.models import F
+from django.db import models
 from django.utils import timezone
-from django.contrib.postgres.fields import JSONField
 
 from elsawebsite.utils.branchio import CreateReferralLink
 from .models import ElsaModel
@@ -247,9 +243,9 @@ class CampaignK12EntryIDs(ElsaModel):
 
     @classmethod
     def gen_new_entry_id(cls):
-        entry_id = str(uuid.uuid4())[:15]
+        entry_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=15))
         while cls._get_one(entry_id=entry_id):
-            entry_id = str(uuid.uuid4())[:15]
+            entry_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=15))
         return entry_id
 
     @classmethod
