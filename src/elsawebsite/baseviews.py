@@ -294,7 +294,7 @@ class BaseView(View):
     @staticmethod
     def send_email_entry(data):
         plaintext = get_template(f'emails/campaign/k12/entries.txt')
-        email_subject = f'{data["name"]}ơi, Bạn vừa nhận thêm 1 mã dự thưởng từ chương trình giới thiệu học viên "ELSA For Students"'
+        email_subject = f'{data["name"]} ơi, Bạn vừa nhận thêm 1 mã dự thưởng từ chương trình giới thiệu học viên "ELSA For Students"'
         template = f'emails/campaign/k12/entries.html'
         htmly = get_template(template)
         text_content = plaintext.render(data)

@@ -660,12 +660,11 @@ class registerCampaignK12(VipWaittingList):
             if created:
                 data['invite_id'] = register.invite_id
                 data['deal_name'] = deal_name if deal_name else email_
-                # if settings.ELSA_STAGE == 'staging':
-                #     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
-                # else:
-                #     unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
-                # data['unsubcribe'] = unsubcribe
-                # data['link_invite'] = register.invite_link
+                if settings.ELSA_STAGE == 'staging':
+                    invite_link = f'https://vn-stag.elsaspeak.com/elsa-for-students/?ref={data["invite_id"]}'
+                else:
+                    invite_link = f'https://vn.elsaspeak.com/elsa-for-students/?ref={data["invite_id"]}'
+                data['invite_link'] = invite_link
                 self.send_email_signup(data)
                 return HttpResponse(
                     json.dumps(data),
