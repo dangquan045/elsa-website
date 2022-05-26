@@ -242,6 +242,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "DOB1": post_data.get("DOB", ""),
         "Landing_Page": post_data.get("landing_page", ""),
         "affiliate_id": post_data.get("affiliate_id", ""),
+        "invite_id": post_data.get("invite_id", ""),
         "Old_Package": post_data.get("old_package", "")
     }
 

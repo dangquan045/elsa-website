@@ -656,18 +656,16 @@ class registerCampaignK12(VipWaittingList):
                                     content_type='application/json', status=400)
             register, created = CampaignK12Registration.get_or_create(email=email_, lang=lang, campaign_code=self.CAMPAIGN_CODE)
             if created:
+                deals_dict = json.loads(deals)
                 data['invite_id'] = register.invite_id
+                data['deal_name'] = deals_dict['data'][0]['Deal_Name'] if "data" in deals_dict and 'Deal_Name' in deals_dict['data'][0] else email_
                 # if settings.ELSA_STAGE == 'staging':
                 #     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 # else:
                 #     unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 # data['unsubcribe'] = unsubcribe
                 # data['link_invite'] = register.invite_link
-                # if not data["is_exist_email_elsa"] or not data[
-                #     'is_old_elsa_acc']:  # check user download and sign-up app after start_date campaign
-                #     data[
-                #         "signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP  # 20 entries for download and sign-up in campaign time
-                #     self.send_email_confirm(data)
+                self.send_email_signup(data)
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
@@ -676,3 +674,15 @@ class registerCampaignK12(VipWaittingList):
             return HttpResponse(
             json.dumps(data),
             content_type='application/json', status=200)
+
+    def send_email_signup(self, data):
+        plaintext = get_template(f'emails/campaign/k12/signup.txt')
+        email_subject = 'Chúc mừng bạn đã đăng ký thành công chương trình giới thiệu học viên "ELSA For Students"'
+        template = f'emails/campaign/k12/signup.html'
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('K12 signup account',)
+        )

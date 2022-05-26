@@ -94,7 +94,40 @@ urlpatterns = [
 ]
 
 
+class HttpResponseRedirect(HttpResponseRedirectBase):
+    status_code = 307
+
+
+class HttpResponsePermanentRedirect(HttpResponseRedirectBase):
+    status_code = 307
+
+
+class MyRedirectView(RedirectView):
+    def post(self, request, *args, **kwargs):
+        _url = self.get_redirect_url(*args, **kwargs)
+        if url:
+            if self.permanent:
+                return HttpResponsePermanentRedirect(_url)
+            else:
+                return HttpResponseRedirect(_url)
+        else:
+            logger.warning(
+                'Gone: %s', request.path,
+                extra={'status_code': 410, 'request': request}
+            )
+            return HttpResponseGone()
+
+
+class AdminLoginView(MyRedirectView):
+    permanent = True
+
+    def get_redirect_url(self, *args, **kwargs):
+        return f'/internal/login?next={self.request.GET.get("next")}'
+
+
 urlpatterns += i18n_patterns(
+    url(r'^admin/login/?$', AdminLoginView.as_view(), name='admin:login'),
+    url(r'^admin/dev-login/?$', admin.site.login, name='default-admin-login'),
     url(r'^admin/', admin.site.urls),
     url(r"^$", views.Home.as_view(), name="home"),
     url(r"^home$", views.Home.as_view(), name="home2"),
@@ -127,38 +160,14 @@ urlpatterns += i18n_patterns(
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
-urlpatterns += [
-    url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
-    url(r"^admin/password_reset/done/$",
-        auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
-    url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
-        name="password_reset_confirm"),
-    url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
-]
-
-
-class HttpResponseRedirect(HttpResponseRedirectBase):
-    status_code = 307
-
-
-class HttpResponsePermanentRedirect(HttpResponseRedirectBase):
-    status_code = 307
-
-
-class MyRedirectView(RedirectView):
-    def post(self, request, *args, **kwargs):
-        _url = self.get_redirect_url(*args, **kwargs)
-        if url:
-            if self.permanent:
-                return HttpResponsePermanentRedirect(_url)
-            else:
-                return HttpResponseRedirect(_url)
-        else:
-            logger.warning(
-                'Gone: %s', request.path,
-                extra={'status_code': 410, 'request': request}
-            )
-            return HttpResponseGone()
+# urlpatterns += [
+#     url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
+#     url(r"^admin/password_reset/done/$",
+#         auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
+#     url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
+#         name="password_reset_confirm"),
+#     url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+# ]
 
 
 class InfluencerRedirectView(MyRedirectView):
