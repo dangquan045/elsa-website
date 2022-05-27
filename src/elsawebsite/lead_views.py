@@ -114,14 +114,6 @@ class NewPaymentSubscription(NewPayment):
 
 # @log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
-    """
-    This view is used for Influencers to promote their fan with discount code
-    For Tracking, need to set `lead_source_default`, `prefix_default`
-    utm_source need to be update to database and crm when user using discount code
-    """
-    utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
-    lead_source_default = 'Affiliate'
-    prefix_default = 'INFVN'
     not_allow_cod = True
     allow_paypal = False
     tracking_lead = False
