@@ -1,1 +1,15 @@
-email confirm
+Chúc mừng bạn!
+
+Đã có {{referrals_count}} người mua gói học qua link của bạn
+
+Bạn đã nhận thêm 1 mã dự thưởng mới
+
+{{entry_id}}
+
+Xem chi tiết
+
+https://vn.elsaspeak.com/k12/referrals/?email={{email}}
+
+Hãy tiếp tục giới thiệu bạn bè để tăng khả năng trúng thưởng.
+
+https://vn.elsaspeak.com/elsa-for-students?ref={{invite_id}}

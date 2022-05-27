@@ -1,1 +1,12 @@
-email signup
+Chào {{deal_name}}
+
+Chúc mừng bạn đã đăng ký thành công chương trình "GIỚI THIỆU ELSA FOR STUDENTS, NHẬN QUÀ LINH ĐÌNH".
+
+Link giới thiệu của bạn là:
+
+{{invite_link}}
+
+Đăng nhập bằng Email để xem thống kê các lượt giới thiệu thành công của bạn tại đây
+https://vn.elsaspeak.com/k12/referrals/?email={{email}}
+
+Hãy giới thiệu bạn bè ngay hôm nay để tăng khả năng trúng thưởng, tổng giá trị lên đến 300,000,000 VNĐ.
