@@ -995,11 +995,16 @@ class MultiMembership:
         for name in memberships:
             membership_discount_first = discount_first.get(name)
             result[name] = membership_discount_first
-
-        order_description = ' and '.join(
-            [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
-        order_description_short = ' and '.join(
-            [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+        quantity = sum(memberships.values())
+        if quantity > 1:
+            order_description = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
+            order_description_short = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+        else:
+            for name in memberships:
+                order_description = result[name]["order_description"]
+                order_description_short = result[name]["order_description_short"]
         discount_payoo_momo = 0
         discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships]) + discount_payoo_momo
         base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])

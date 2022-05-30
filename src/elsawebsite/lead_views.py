@@ -524,7 +524,7 @@ class DiscountMultiAPI(DiscountAPI):
         :param data: Dictionary object (mutable)
         :return:
         """
-        discount_first = self.get_first_discount_plan(data['membership'],
+        discount_first = self.get_first_discount_multiple_membership_info_dict(data['membership'],
                                                       discount_code=data['discount_code'],
                                                       currency=data['currency'])
         print(discount_first)
@@ -835,7 +835,7 @@ class MojoUrl(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_mojo_url(record_id, membership, amount, order_description,
                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
                                                    )
@@ -861,7 +861,7 @@ class XenditUrl(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_xendit_url(record_id, membership, amount, order_description,
                                                      discount_code, email, phone, name, _type, lead_source=lead_source,
                                                      )
@@ -885,7 +885,7 @@ class PayooForm(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
         return HttpResponse(json.dumps(payment_portal.generate_payoo_params(amount_order,
                                                                             order_description, membership, name, phone,
@@ -927,7 +927,7 @@ class StripeSubOrder(BaseLeadView):
 
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
 
         user_token = ''
         extra_info = {
@@ -1143,8 +1143,9 @@ class AjaxPayment(BaseLeadView):
         utm_term = request.POST.get('term', '')
 
         currency = request.POST.get('currency', 'vnd')
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code,
-                                                          currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
         # TODO: refactor with momo/payoo discount
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),

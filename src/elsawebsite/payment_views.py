@@ -1830,7 +1830,7 @@ class PaymentFix(BasePaymentViewVN):
         currency = 'vnd'
         price_reducing_code = data.get('price_reducing_code', '')
 
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
         discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
@@ -1877,7 +1877,7 @@ class MomoFix(PaymentFix):
                 logger.warning(f'Old payoo payment {_}')
                 return render(request, self.get_fail_template('VN'),
                               {"error_message": "Your payment did not go through. Please try again"})
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
         discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
@@ -1909,7 +1909,7 @@ class MomoFix(PaymentFix):
                 return render(request, self.get_fail_template('VN'),
                               {"error_message": "Your payment did not go through. Please try again"})
             customer_name = customer_email
-            order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+            order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
             # TODO: recalculate real price if price_reducing_code is not null
             vnd_amount = amount_order
             total_amount = self.convert_to_usd(amount_order, currency='vnd')
@@ -1945,11 +1945,12 @@ class PayooFix(PaymentFix):
             except (ValueError, IndexError):
                 logger.info(f'Old payoo payment {_}')
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
         discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
         price_reducing_code = ''
+        lead_source = ''
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
                                    total_amount, vnd_amount, customer_name, customer_email, phone, _type,
@@ -1979,7 +1980,7 @@ class PayooFix(PaymentFix):
                     return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                 customer_name = name
                 tx = crm_id
-                order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+                order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
                 vnd_amount = amount_order
                 total_amount = self.convert_to_usd(amount_order, currency='vnd')
                 discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
