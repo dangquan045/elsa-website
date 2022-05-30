@@ -968,7 +968,7 @@ class MultiMembership:
 
     @staticmethod
     def get_base_amount_single(membership, *args, **kwargs):
-        return BaseView.get_first_discount_amount_and_description(membership, *args, **kwargs)
+        return BaseView().get_first_discount_amount_and_description(membership, *args, **kwargs)
 
     @staticmethod
     def break_memberships(membership):
