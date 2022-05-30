@@ -2224,7 +2224,7 @@
         <h3>{% trans 'Not ready to subscribe?' %}</h3>
         <p>{% trans 'Try the app FREE for 7 days instead.' %}</p>
         <span>{% trans 'Full price applied after 7 days' %}</span>
-        <a class="blue" href="{{ tracking_link|default:'#pricing'|safe }}">{% trans 'Start Free Trial' %}</a>
+        <a class="blue ga-pricing-track" id="start-free-trial" href="{{ tracking_link|default:'#pricing'|safe }}">{% trans 'Start Free Trial' %}</a>
     </div>
 </div>
 <!-- Section Footer  -->
