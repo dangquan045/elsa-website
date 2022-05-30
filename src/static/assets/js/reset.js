@@ -4,7 +4,7 @@ resetPassword.hash = ''
 resetPassword.submitReset = function () {
     const passwordInput = $("#newPassword").val();
     const confirmPassword = $("#confirmPassword").val();
-    const invalid_msg = "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?";
+    const invalid_msg = "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?";
     let msg = '';
     if ((passwordInput).search(/^(?=.*[A-Z])(?=.*[0-9(@^!"#$%&'()*+,-./:;<=>?])(?=\S+$).{8,}$/) == -1) {
         msg = invalid_msg;

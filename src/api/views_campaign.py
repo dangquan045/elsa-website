@@ -17,10 +17,16 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.models_campaign import VipWaitingList, CampaignRegistration, CampaignActionType
+from api.models_campaign import (
+    VipWaitingList, 
+    CampaignRegistration, 
+    CampaignActionType,
+    CampaignK12Registration,
+    CampaignK12EntryIDs
+)
 from helper import profile as pf
 from elsawebsite.utils import (
-    email
+    email, zoho
 )
 
 import json
@@ -586,3 +592,97 @@ class EmailInviteFriendTmp(View):
         elif lang == 'ja':
             template = 'emails/campaign/iphone12/email_invitation-ja.html'
         return render(request, template, context=data)
+
+class registerCampaignK12(VipWaittingList):
+    CAMPAIGN_CODE = "K12"
+    def validate_email(self, email):
+        return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
+
+    def get(self, request):
+        _email = request.GET.get('email')
+        register = CampaignK12Registration.get_by_camp_email(_email, self.CAMPAIGN_CODE)
+        if register:
+            data = {
+                "referrals_count": register.referrals_count,
+                "invite_id": register.invite_id,
+                "lotteries": []
+            }
+            lotteries = CampaignK12EntryIDs.get_lottery_code_by_camp_email(register.id)
+            for lottery in lotteries:
+                entry = {
+                    "deal_name": lottery.deal_name,
+                    "entry_id": lottery.entry_id
+                }
+                data["lotteries"].append(entry)
+            return HttpResponse(
+            json.dumps(data),
+            content_type='application/json', status=200)
+        else:
+            return HttpResponse(
+                    f"The email {_email} not register yet.",
+                    content_type='application/json', status=404)
+
+    def post(self, request):
+        payload = json.loads(request.body.decode('utf-8'))
+        _email = payload.get('email')
+        lang = payload.get('lang')
+        
+        if not lang:
+            url = request.META.get('HTTP_REFERER', '')
+            if url:
+                _ = url.split('/')
+                if len(_) > 3:
+                    _lang = _[3]
+                    if _lang in ('en', 'vi', 'ja'):
+                        lang = _lang
+        if not lang:
+            lang = 'en'
+        email_ = parse.unquote(_email)
+        valid_email = self.validate_email(email_)
+        if not valid_email:
+            return HttpResponse(json.dumps({'error': 'email not valid format'}),
+                                content_type='application/json', status=400)
+        
+        register = CampaignK12Registration.get_by_camp_email(email_, self.CAMPAIGN_CODE)
+        data = {
+            "email": email_,
+            "lang": lang,
+        }
+        if not register:
+            # validate email belong to Zoho user
+            deals = zoho.search_deal_by_email(email_)
+            deals_dict = json.loads(deals)
+            deal_name = deals_dict['data'][0]['Deal_Name'] if "data" in deals_dict and 'Deal_Name' in deals_dict['data'][0] else None
+            if not deals:
+                return HttpResponse(json.dumps({'error': 'email not belong to zoho'}),
+                                    content_type='application/json', status=400)
+            register, created = CampaignK12Registration.get_or_create(email=email_, deal_name=deal_name, lang=lang, campaign_code=self.CAMPAIGN_CODE)
+            if created:
+                data['invite_id'] = register.invite_id
+                data['deal_name'] = deal_name if deal_name else email_
+                if settings.ELSA_STAGE == 'staging':
+                    invite_link = f'https://vn-stag.elsaspeak.com/elsa-for-students/?ref={data["invite_id"]}'
+                else:
+                    invite_link = f'https://vn.elsaspeak.com/elsa-for-students/?ref={data["invite_id"]}'
+                data['invite_link'] = invite_link
+                self.send_email_signup(data)
+                return HttpResponse(
+                    json.dumps(data),
+                    content_type='application/json', status=200)
+        else:
+            data['invite_id'] = register.invite_id
+            return HttpResponse(
+            json.dumps(data),
+            content_type='application/json', status=200)
+
+    def send_email_signup(self, data):
+        plaintext = get_template(f'emails/campaign/k12/signup.txt')
+        email_subject = 'Chúc mừng bạn đã đăng ký thành công chương trình giới thiệu học viên "ELSA For Students"'
+        template = f'emails/campaign/k12/signup.html'
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('K12 signup account',)
+        )

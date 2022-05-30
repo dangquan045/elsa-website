@@ -18,6 +18,7 @@ from django.utils.http import is_safe_url
 from django.views import View
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
+from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from configuration.data import configuration
 from discount.models import DiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
@@ -265,6 +266,44 @@ class BaseView(View):
     def get_stripe_token(*args, **kwargs):
         return payment_portal.get_stripe_token(*args, **kwargs)
 
+    # @staticmethod
+    def generate_lottery_code(self, lead_id, deal_email, deal_name):
+        # TODO: remove after event finish
+        lead_info = zoho.get_lead_by_lead_id(lead_id)
+        if lead_info:
+            try:
+                json_data = json.loads(lead_info)["data"][0]
+                invite_id = json_data.get('invite_id')
+                if invite_id:
+                    referral_data = CampaignK12Registration.get_by_invite_id(invite_id)
+                    if referral_data:
+                        entry, _ = CampaignK12EntryIDs.get_or_create(deal_email=deal_email, deal_name=deal_name, camp_email_reg=referral_data)
+                        referral_data.referrals_count += 1
+                        referral_data.save()
+                        data_email = {
+                            "email": referral_data.email,
+                            "name": referral_data.deal_name if referral_data.deal_name else referral_data.email,
+                            "referrals_count": referral_data.referrals_count,
+                            "invite_id": referral_data.invite_id,
+                            "entry_id": entry.entry_id
+                        }
+                        self.send_email_entry(data_email)
+            except Exception:
+                logger.exception(f'no lead {lead_id} info')
+
+    @staticmethod
+    def send_email_entry(data):
+        plaintext = get_template(f'emails/campaign/k12/entries.txt')
+        email_subject = f'{data["name"]} ơi, Bạn vừa nhận thêm 1 mã dự thưởng từ chương trình giới thiệu học viên "ELSA For Students"'
+        template = f'emails/campaign/k12/entries.html'
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('K12 entry lottery',)
+        )
+
 
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
@@ -400,6 +439,9 @@ class BasePaymentView(BaseView, s3.Converter):
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
                 else:
+                    # TODO: hook to K12, remove after event finish
+                    if lead_source == 'LPK12-6710':
+                        self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
                     # TODO: update vnd_amount to before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list)

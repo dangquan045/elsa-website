@@ -381,7 +381,7 @@ class SignUp(LoginView):
             _error = ugettext_lazy('Email already exists. Please sign in.')
             return self.error_case(request, _error)
         elif response.status_code == 422:
-            _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?")
+            _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
             return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
