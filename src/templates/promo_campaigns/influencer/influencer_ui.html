@@ -23,6 +23,7 @@
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
+    <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
     {% block payment_css %}{% endblock %}
 
     <style type="text/css">
@@ -1799,7 +1800,7 @@
         <div class="content-container inf-flex">
             {% block with_image %}{% endblock %}
             <div class="content">
-                <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img">
+                <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img ga-track" id="ELSA-logo">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
                 </a>
                 {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
@@ -1841,7 +1842,7 @@
                                                 {{ discount_prices|intcomma:False|currency:prices.currency }}
                                             </p>
                                         {% endif %}
-                                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" class="select-btn select-plan select-package">
+                                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
                                             <p class="select-btn-text">{% trans 'SELECT' %}</p>
                                         </a>
                                     </div>
@@ -1865,7 +1866,7 @@
                                                 {{ first_cycle_prices|intcomma:False|currency:prices.currency }}
                                             </p>
                                         {% endif %}
-                                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" class="select-btn select-plan select-package">
+                                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
                                             <p class="select-btn-text">{% trans 'SELECT' %}</p>
                                         </a>
                                     </div>
@@ -2583,7 +2584,7 @@
         <img class="inactive-img" src="https://d1t11jpd823i7r.cloudfront.net/influencer/start-learning-diable.svg">
         <h3>{% trans 'Start Learning' %}</h3>
         <p>{% trans 'Take advantage of the exclusive discount and kick start your learning right away!' %}</p>
-        <a class="orange" href="#pricing">{% trans 'Start Subscription' %}</a>
+        <a class="orange ga-pricing-track" id="pricing-shown" href="#pricing">{% trans 'Start Subscription' %}</a>
     </div>
     <div class="saperator"></div>
     <div class="sub inf-align-center inf-flex disable">
@@ -2604,10 +2605,10 @@
     </div>
     <div class="download-container">
         <p>{% trans 'Try 7-day ELSA Pro for free' %}</p>
-        <a href="{{ tracking_link|default:'https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886'|safe }}" target="_blank">
+        <a href="{{ tracking_link|default:'https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886'|safe }}" target="_blank" class="download-app" id="app-store">
             <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/Appstore.png" class="appstore lazy">
         </a>
-        <a href="{{ tracking_link|default:'https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US&gl=US'|safe }}" class="mlll-15" target="_blank">
+        <a href="{{ tracking_link|default:'https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US&gl=US'|safe }}" class="mlll-15 download-app" id="google-play" target="_blank">
             <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/GooglePlay.png" class="googleplay lazy">
         </a>
     </div>
