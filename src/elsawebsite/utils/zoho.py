@@ -966,3 +966,21 @@ def clone_deal_from_deal(in_deal_id):
 
     except Exception as ex:
         raise ex
+
+def search_deal_by_email(email):
+    try:
+        crm_client = crm_client_handler()
+        response = crm_client.DEALS.search_deal(email=email)
+        if response.status_code == 401:
+            crm_client = crm_client_handler(refresh=True)
+            response = crm_client.DEALS.search_deal(email=email)
+            return response.text
+
+        elif response.status_code == 200:
+            return response.text
+
+        else:
+            return response.text
+    except Exception as ex:
+        logger.error(ex)
+        raise ex

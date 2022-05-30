@@ -79,6 +79,7 @@ urlpatterns = [
 	url(r"^campaign/invite-friend-tmp$", views_campaign.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
 	url(r"^signup", views_account.SignUp.as_view(), name="signup"),
 	url(r"^login", views_account.LoginView.as_view(), name="login"),
+	url(r"^profile", views_account.ProfileView.as_view(), name="profile"),
 	# url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
 	url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
 	url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),
@@ -88,5 +89,6 @@ urlpatterns = [
 	url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
 	url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
 	url(r"^elsa-config$", views.ElsaGlobalConfig.as_view(), name="elsa-config"),
+	url(r"^campaign/k12$", views_campaign.registerCampaignK12.as_view(), name="campaign-registration"),
 ]
 
