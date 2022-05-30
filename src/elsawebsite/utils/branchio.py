@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 os.environ.setdefault("BRANCHIO_DOMAIN", "https://api2.branch.io")
 os.environ.setdefault("BRANCH_IO_KEY", "key_test_ihvsWUlPDLm53I8LJvfH6niaEwaYUSAp")
 os.environ.setdefault(
-    "BRANCHIO_REDIRECT_URL", "https://web-stag.elsanow.co/vi/promo/referral/"
+    "BRANCHIO_REDIRECT_URL", "https://elsaspeak.com/en/elsa-social"
 )
 BRANCHIO_DOMAIN = os.environ.get("BRANCHIO_DOMAIN")
 BRANCHIO_KEY = os.environ.get("BRANCH_IO_KEY")

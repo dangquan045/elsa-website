@@ -5,16 +5,16 @@ import unittest
 
 
 # Write your test case here
-from api.views import CheckMomo
+# from api.views import CheckMomo
 from elsawebsite.utils.payment_check import check_momo_order, check_payoo_order
 
 
 class Test(unittest.TestCase):
     def test_momo(self):
-        'orderId=GJX6RPE16&requestId=1640937963817id'
+        # 'orderId=GJX6RPE16&requestId=1640937963817id'
         # print(CheckMomo().get_momo_data('3360854000163609864'))
-        # print(check_momo_order('GJX6RPE16', '1640937963817id'))
-        print(json.loads(check_payoo_order('3360854000191146243_payoo_1874', '20220419')[1]['ResponseData'])['ResponseCode'])
+        # print(check_momo_order('3360854000191441011_momo_9f0b', 'b25lX3llYXJfY3JlZGl0X18wNzgyMjc1MjAxX19sZXRyYW50b3V5ZW4xMTJAZ21haWwuY29tX19WTlRFTF9fTUVJQ0hBTl9fTEVBRF9fCEzDqiBUcuG6p24gVOG7kSBVecOqbl9fTFAyNA=='))
+        print(json.loads(check_payoo_order('3360854000199584568_payoo_5004', '20220523')[1]['ResponseData']))
         self.assertEqual('dummy', 'dummy')
 
 

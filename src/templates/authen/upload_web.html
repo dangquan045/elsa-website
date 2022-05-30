@@ -159,6 +159,27 @@
             });
             return false;
         }
+        function convert_to_webp(myFile, callback) {
+            const image = new Image();
+            image.onload = () => {
+
+            const canvas = document.createElement('canvas');
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+            canvas.getContext('2d').drawImage(image, 0, 0);
+            canvas.toBlob((blob) => {
+                
+                // Now we have a `blob` containing webp data
+
+                // Use the file rename trick to turn it back into a file
+                const myImage = new File([blob], 'my-new-name.webp', { type: blob.type });
+                callback(myImage);
+            }, 'image/webp');
+
+            };
+
+            image.src = URL.createObjectURL(myFile);
+        }
     </script>
 </body>
 </html>
