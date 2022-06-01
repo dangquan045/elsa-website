@@ -40,3 +40,4 @@
 # from .tests.test_affiliate_tracking import Command
 from .tests.test_momo import Command
 # from .tests.test_gsheet_id import Command
+# from .tests.test_login_session import Command

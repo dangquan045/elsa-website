@@ -459,6 +459,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                     tmp = influencer.gsheet_id.split('/')
                     gsheet_id = tmp[0]
                     for s in tmp:
+                        # if s in ('https:', 'docs.google.com', 'spreadsheets', 'd', 'edit#gid=0'):
+                        #     continue
                         if len(s) > len(gsheet_id):
                             gsheet_id = s
                     write_to_gsheet(gsheet_id)

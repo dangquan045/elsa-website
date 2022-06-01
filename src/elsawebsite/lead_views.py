@@ -114,14 +114,6 @@ class NewPaymentSubscription(NewPayment):
 
 # @log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
-    """
-    This view is used for Influencers to promote their fan with discount code
-    For Tracking, need to set `lead_source_default`, `prefix_default`
-    utm_source need to be update to database and crm when user using discount code
-    """
-    utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
-    lead_source_default = 'Affiliate'
-    prefix_default = 'INFVN'
     not_allow_cod = True
     allow_paypal = False
     tracking_lead = False
@@ -532,7 +524,7 @@ class DiscountMultiAPI(DiscountAPI):
         :param data: Dictionary object (mutable)
         :return:
         """
-        discount_first = self.get_first_discount_plan(data['membership'],
+        discount_first = self.get_first_discount_multiple_membership_info_dict(data['membership'],
                                                       discount_code=data['discount_code'],
                                                       currency=data['currency'])
         print(discount_first)
@@ -843,7 +835,7 @@ class MojoUrl(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_mojo_url(record_id, membership, amount, order_description,
                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
                                                    )
@@ -869,7 +861,7 @@ class XenditUrl(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_xendit_url(record_id, membership, amount, order_description,
                                                      discount_code, email, phone, name, _type, lead_source=lead_source,
                                                      )
@@ -893,7 +885,7 @@ class PayooForm(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
         parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
         return HttpResponse(json.dumps(payment_portal.generate_payoo_params(amount_order,
                                                                             order_description, membership, name, phone,
@@ -935,7 +927,7 @@ class StripeSubOrder(BaseLeadView):
 
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
 
         user_token = ''
         extra_info = {
@@ -1130,12 +1122,19 @@ class AjaxVat(BaseLeadView):
 # -> mapping to Tomia name: if .startwiths('1') ...
 class AjaxPayment(BaseLeadView):
     def post(self, request):
-        print("CALL AJAX")
         email = request.POST.get('email', '')
-        membership = request.POST.get('membership') or 'lifetime_membership'
-        # memberships = self.break_memberships(membership)
-        # membership = list(memberships.keys())[0]
-        # TODO: allow multi - Just comment 2 line above
+        membership = request.POST.get('membership')
+        membership_dict_raw = request.POST.get('membership_dict')
+        membership_dict = None
+        if not membership and membership_dict_raw:
+            try:
+                membership_dict = json.loads(membership_dict_raw)
+                membership = MultiMembership.join_memberships(membership_dict)
+            except:
+                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+        membership = membership or 'lifetime_membership'
+        if not self.validate_membership(membership, membership_dict=membership_dict):
+            return HttpResponse(json.dumps({'record_id': '', 'error': 'incorrect membership'}), content_type='application/json')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', '')
@@ -1151,8 +1150,9 @@ class AjaxPayment(BaseLeadView):
         utm_term = request.POST.get('term', '')
 
         currency = request.POST.get('currency', 'vnd')
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code,
-                                                          currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
         # TODO: refactor with momo/payoo discount
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),

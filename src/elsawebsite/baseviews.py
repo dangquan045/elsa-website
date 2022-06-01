@@ -113,26 +113,26 @@ class BaseView(View):
             redirect_url = '/'
         return redirect_url
 
-    @staticmethod
-    def get_amount(membership, *args, **kwargs):
-        order_description, amount_order = BaseView.get_first_discount(membership, *args, **kwargs)
-        discount_payoo_momo = 0
-        # if membership in ('one_year_credit', 'lifetime_membership'):
-        #     discount_payoo_momo = -30000
-        return order_description, int(amount_order) + discount_payoo_momo
+    # def get_amount_discount_by_payment_method(self, membership, *args, **kwargs):
+    #     order_description, amount_order = self.get_first_discount_amount_and_description(membership, *args, **kwargs)
+    #     discount_payoo_momo = 0
+    #     # if membership in ('one_year_credit', 'lifetime_membership'):
+    #     #     discount_payoo_momo = -30000
+    #     return order_description, int(amount_order) + discount_payoo_momo
 
     @staticmethod
-    def get_first_discount_plan(membership, discount_code='', currency=''):
+    def get_first_discount_single_membership_info_dict(membership, discount_code='', currency=''):
         discount_first = DiscountFirst(discount_code, currency)
         return discount_first.get(membership)
 
-    @staticmethod
-    def get_first_discount(membership, discount_code='', currency=''):
-        discount_first = DiscountFirst(discount_code, currency)
-        _ = discount_first.get(membership)
+    def get_first_discount_amount_and_description(self, membership, discount_code='', currency=''):
+        _ = self.get_first_discount_single_membership_info_dict(membership, discount_code=discount_code, currency=currency)
         if currency == 'usd':
             return _['order_description'], _['usd']
         return _['order_description'], _['discount_price']
+
+    def get_final_amount_and_description(self, membership, *args, **kwargs):
+        return self.get_first_discount_amount_and_description(membership, *args, **kwargs)
 
     @staticmethod
     def is_mobile(request):
@@ -1000,9 +1000,17 @@ class BasePaymentView(BaseView, s3.Converter):
 
 
 class MultiMembership:
+    """
+    History
+    - First version:
+    + support string format: 2 x lifetime_membership and 3 x one_year_credit ...
+    + Break string membership to dict format: {'lifetime_membership' : 2, 'one_year_credit': 3}
+    - TODO: Support dict membership input
+    """
+
     @staticmethod
-    def get_base_amount(membership, *args, **kwargs):
-        return BaseView.get_first_discount(membership, *args, **kwargs)
+    def get_base_amount_single(membership, *args, **kwargs):
+        return BaseView().get_first_discount_amount_and_description(membership, *args, **kwargs)
 
     @staticmethod
     def break_memberships(membership):
@@ -1014,21 +1022,31 @@ class MultiMembership:
             memberships[name] = int(number)
         return memberships
 
-    def get_discount_percent(self, discount_code, currency, amt, membership):
-        return self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)['discount_percent']
+    @staticmethod
+    def join_memberships(memberships):
+        return ' and '.join(
+            [f'{memberships[name]} x {name}' for name in memberships if memberships[name]])
 
-    def get_first_discount_plan(self, membership, discount_code='', currency=''):
+    def get_discount_percent(self, discount_code, currency, amt, membership):
+        return self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)['discount_percent']
+
+    def get_first_discount_multiple_membership_info_dict(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
         discount_first = DiscountFirst(discount_code, currency)
         result = {}
         for name in memberships:
             membership_discount_first = discount_first.get(name)
             result[name] = membership_discount_first
-
-        order_description = ' and '.join(
-            [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
-        order_description_short = ' and '.join(
-            [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+        quantity = sum(memberships.values())
+        if quantity > 1:
+            order_description = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
+            order_description_short = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+        else:
+            for name in memberships:
+                order_description = result[name]["order_description"]
+                order_description_short = result[name]["order_description_short"]
         discount_payoo_momo = 0
         discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships]) + discount_payoo_momo
         base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
@@ -1047,31 +1065,37 @@ class MultiMembership:
             'base_usd': base_usd,
         }
 
-    def get_amount(self, membership, discount_code='', currency=''):
-        memberships = self.break_memberships(membership)
-        result = {}
-        discount_payoo_momo = 0
-        for name in memberships:
-            order_description, amount_order = self.get_base_amount(name, discount_code=discount_code, currency=currency)
-            result[name] = (order_description, amount_order)
-            # if name in ('one_year_credit', 'lifetime_membership'):
-            #     discount_payoo_momo = -30000
-        if sum(memberships.values()) > 1:
-            order_description = ' + '.join(
-                [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-        else:
-            for name in memberships:
-                order_description = result[name][0]
-        amount_order = sum([result[name][1] * memberships[name] for name in memberships]) + discount_payoo_momo
+    def get_first_discount_amount_and_description(self, membership, discount_code='', currency=''):
+        _ = self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+        if currency == 'usd':
+            return _['order_description'], _['usd']
+        return _['order_description'], _['discount_price']
 
-        return order_description, amount_order
+    # def get_amount_discount_by_payment_method(self, membership, discount_code='', currency=''):
+    #     memberships = self.break_memberships(membership)
+    #     result = {}
+    #     discount_payoo_momo = 0
+    #     for name in memberships:
+    #         order_description, amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=currency)
+    #         result[name] = (order_description, amount_order)
+    #         # if name in ('one_year_credit', 'lifetime_membership'):
+    #         #     discount_payoo_momo = -30000
+    #     if sum(memberships.values()) > 1:
+    #         order_description = ' + '.join(
+    #             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+    #     else:
+    #         for name in memberships:
+    #             order_description = result[name][0]
+    #     amount_order = sum([result[name][1] * memberships[name] for name in memberships]) + discount_payoo_momo
+    #
+    #     return order_description, amount_order
 
     def get_amount_dict(self, membership, discount_code, currency):
         memberships = self.break_memberships(membership)
         amount_dict = {}
 
         for name in memberships:
-            order_description, amount_per_package = self.get_base_amount(name,
+            order_description, amount_per_package = self.get_base_amount_single(name,
                                                                          discount_code=discount_code,
                                                                          currency=currency)
             amount_dict[name] = amount_per_package
@@ -1087,7 +1111,7 @@ class MultiMembership:
 
             for name in memberships:
                 quantity = memberships[name]
-                order_description, amount_per_package = self.get_base_amount(name,
+                order_description, amount_per_package = self.get_base_amount_single(name,
                                                                              discount_code=discount_code,
                                                                              currency=currency)
                 if price_reducing_code != '':
@@ -1187,7 +1211,7 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
         total_amt = 0
         total_quantity = 0
         for name in memberships:
-            _, usd_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
+            _, usd_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
             if code:
                 usd_amount_order = round(code.apply_discount(usd_amount_order, name)[name])
             total_amt += usd_amount_order * memberships[name]
@@ -1230,7 +1254,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         total_quantity = 0
         remaining_amt = amt
         for name in memberships:
-            _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
+            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
             if code:
                 vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
@@ -1264,7 +1288,6 @@ class BaseLead(BasePaymentView):
     post_template = 'vn/pay_now_payment.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
-    utm_source_default = ''
     lead_source_default = ''
     prefix_default = 'TELVI'
     allow_discount = True
@@ -1288,6 +1311,9 @@ class BaseLead(BasePaymentView):
         search = request.POST.get('search', self.get_referrer(request))
         return self.search_to_json(search)
 
+    def get_first_discount_membership_info_dict(self, membership, discount_code='', currency=''):
+        return self.get_first_discount_single_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                crm_type='LEAD',
                ):
@@ -1301,8 +1327,9 @@ class BaseLead(BasePaymentView):
         # else:
         #     if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
         #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
-        discount_first = self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        discount_first = self.get_first_discount_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+        order_description = discount_first['order_description']
+        amount_order = discount_first['discount_price']
         return render(request, self.post_template,
                       {
                           'environ': settings.ENVIRON,
@@ -1335,108 +1362,173 @@ class BaseLead(BasePaymentView):
                           'currency': currency,
                       })
 
-    def handle_registration_form(self, request):
-        email = request.POST.get('email', '')
-        membership = request.POST.get('membership', 'lifetime_membership')
-        name = request.POST.get('name', '')
-        phone = request.POST.get('phone', '')
-        lead_source = request.POST.get('lead_source', self.lead_source_default)
-        facebook_adset = request.POST.get('facebook_adset', '')
-        discount_code = request.POST.get('discount_code', self.prefix_default)
+    # def handle_registration_form(self, request):
+    #     email = request.POST.get('email', '')
+    #     membership = request.POST.get('membership', 'lifetime_membership')
+    #     name = request.POST.get('name', '')
+    #     phone = request.POST.get('phone', '')
+    #     lead_source = request.POST.get('lead_source', self.lead_source_default)
+    #     facebook_adset = request.POST.get('facebook_adset', '')
+    #     discount_code = request.POST.get('discount_code', self.prefix_default)
+    #
+    #     gclid_field = request.POST.get('gclid_field', '')
+    #
+    #     utm_source = request.POST.get('source')
+    #     utm_campaign = request.POST.get('campaign', '')
+    #     utm_content = request.POST.get('content', '')
+    #     utm_term = request.POST.get('term', '')
+    #
+    #     currency = request.POST.get('currency', 'vnd')
+    #     # TODO: self.get_amount
+    #     order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code,
+    #                                                               currency=currency)
+    #     # -----------------------------
+    #     new_param = {
+    #         'campaign_id': request.POST.get('campaign_id'),
+    #         'adset_id': request.POST.get('adset_id'),
+    #         'ads_id': request.POST.get('ad_id'),
+    #         'Amount': amount_order,
+    #         'Package_Name': order_description.upper(),
+    #     }
+    #     email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+    #                                                         email) else email
+    #     lead = self.check_phone_submit(phone, lead_source)
+    #     if lead:
+    #         crm_id = lead.CRMID
+    #         return HttpResponseRedirect(f'/payment/payment-lead/{crm_id}?prefix={discount_code}')
+    #     _ = self.validate_form(phone, name)
+    #     if not _['status']:
+    #         # TODO: come back with error message or create fake lead?
+    #         url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
+    #         message = _["message"]
+    #         if '?' in url:
+    #             url = url + f'&error={message}'
+    #         else:
+    #             url = url + f'?error={message}'
+    #         return HttpResponseRedirect(url)
+    #     is_fake = False
+    #     try:
+    #         query_dict = self.get_query_dict(request)
+    #         post_data = request.POST.dict()
+    #         order_info = {
+    #             'Lead_source': lead_source,
+    #             'Discount_Code': discount_code,
+    #             'Amount': amount_order,
+    #             'Package': membership,
+    #             'Package_Name': order_description.upper(),
+    #             'Currency': currency.upper(),
+    #         }
+    #         crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+    #                                       post_data=post_data, query_dict=query_dict, order_info=order_info,
+    #                                       cookie=request.COOKIE)
+    #     except:
+    #         logger.exception('Add new lead to crm fail')
+    #         # TODO: Cronjob to add lead?
+    #         crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+    #         is_fake = True
+    #         subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+    #         content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
+    #                         'Contact developer to get infomation.'
+    #         to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io', 'tomia@elsanow.io')
+    #         pf.send_email_async(subject_email, content_email, from_email, to_emails)
+    #
+    #     # save lead to database
+    #     self.save_lead_db(is_fake, crm_id, name, phone, email, lead_source, membership,
+    #                       facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
+    #     return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+    #                        crm_type='LEAD')
 
-        gclid_field = request.POST.get('gclid_field', '')
-
-        utm_source = request.POST.get('source', self.utm_source_default)
-        utm_campaign = request.POST.get('campaign', '')
-        utm_content = request.POST.get('content', '')
-        utm_term = request.POST.get('term', '')
-
-        currency = request.POST.get('currency', 'vnd')
-        # TODO: self.get_amount
-        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code,
-                                                                  currency=currency)
-        # -----------------------------
-        new_param = {
-            'campaign_id': request.POST.get('campaign_id'),
-            'adset_id': request.POST.get('adset_id'),
-            'ads_id': request.POST.get('ad_id'),
-            'Amount': amount_order,
-            'Package_Name': order_description.upper(),
-        }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-                                                            email) else email
-        lead = self.check_phone_submit(phone, lead_source)
-        if lead:
-            crm_id = lead.CRMID
-            return HttpResponseRedirect(f'/payment/payment-lead/{crm_id}?prefix={discount_code}')
-        _ = self.validate_form(phone, name)
-        if not _['status']:
-            # TODO: come back with error message or create fake lead?
-            url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
-            message = _["message"]
-            if '?' in url:
-                url = url + f'&error={message}'
-            else:
-                url = url + f'?error={message}'
-            return HttpResponseRedirect(url)
-        is_fake = False
-        try:
-            query_dict = self.get_query_dict(request)
-            post_data = request.POST.dict()
-            order_info = {
-                'Lead_source': lead_source,
-                'Discount_Code': discount_code,
-                'Amount': amount_order,
-                'Package': membership,
-                'Package_Name': order_description.upper(),
-                'Currency': currency.upper(),
-            }
-            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=request.COOKIE)
-        except:
-            logger.exception('Add new lead to crm fail')
-            # TODO: Cronjob to add lead?
-            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-            is_fake = True
-            subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
-            content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
-                            'Contact developer to get infomation.'
-            to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io', 'tomia@elsanow.io')
-            pf.send_email_async(subject_email, content_email, from_email, to_emails)
-
-        # save lead to database
-        self.save_lead_db(is_fake, crm_id, name, phone, email, lead_source, membership,
-                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
-        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
-                           crm_type='LEAD')
+    def validate_membership(self, membership, **kwargs):
+        return membership in PACKAGES
 
     def handle_registration_form_v2(self, request):
+        """
+        Improve function handle_registration_form:
+        - Create Fake LEAD ID
+        - Run create CRM LEAD in another thread to reduce response time and avoid CRM ERROR affect
+        - Required: FE need to call API to exchange Fake LEAD ID with Real CRM ID (via redis cache)
+        - Required: Clear cache action
+        - 27/05/2022: allow multiple packages & membership dict
+        """
         # global EXCHANGE_CRM_MEM
-        email = request.POST.get('email', '')
-        membership = request.POST.get('membership', 'lifetime_membership')
-        if membership not in PACKAGES:
+        _email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        membership_dict_raw = request.POST.get('membership_dict')
+        membership_dict = None
+        if not membership and membership_dict_raw:
+            try:
+                membership_dict = json.loads(membership_dict_raw)
+                membership = MultiMembership.join_memberships(membership_dict)
+            except:
+                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+        membership = membership or 'lifetime_membership'
+        if not self.validate_membership(membership, membership_dict=membership_dict):
             logging.warning(f'membership {membership} is not correct')
-            # raise ValueError(f'membership {membership} is not correct')
             template = Template(f"Sorry, the membership code '{membership}' is not correct")
             return HttpResponse(template.render(RequestContext(request)))
+
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
-        facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
+        currency = request.POST.get('currency', 'vnd')
+        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                             _email) else _email
+        validating_result = self.validate_form(phone, name)
+        if not validating_result['status']:
+            url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
+            return HttpResponseRedirect(url)
 
+        request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        while request_id in EXCHANGE_CRM_MEM:
+            request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        # logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
+        self.crm_handler(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id)
+        return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
+                           crm_type='LEAD')
+
+    def invalid_data_redirect_url(self, request, membership, lead_source, discount_code, validating_result):
+        message = ','.join(validating_result["message"])
+        url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
+        if not request.POST.dict():  # losing the data -> need resubmit (eg. when user refresh)
+            return url
+        '''
+        choosing between HTTP_REFERER and quantity-payment
+        if HTTP_REFERER: add alert to all landing page to show the input error -> not feasible
+        if quantity-payment: make sure to include lead source and keep other query params
+        '''
+        _ = url.split('?')
+        if len(_) > 1:
+            query_string = _[-1]
+        else:
+            query_string = ''
+
+        query_string = query_string.split('&error=')[0]
+        param_map = {
+            'lead_source': lead_source,
+            'discount_code': discount_code,
+            'member_quantity': '{' + f'"{membership}":"1"' + '}',
+            'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit',
+                                                         'two_years_credit'] else ''
+        }
+        for key in param_map:
+            if query_string == '':
+                query_string = f'{key}={param_map[key]}'
+            elif key not in query_string:
+                query_string = f'{query_string}&{key}={param_map[key]}'
+        url = f'/payment/quantity-payment?{query_string}&error={message}'
+        return url
+
+    def crm_handler(self, request, name, _email, phone, membership, lead_source, discount_code, currency, request_id):
+        facebook_adset = request.POST.get('facebook_adset', '')
         gclid_field = request.POST.get('gclid_field', '')
-
-        utm_source = request.POST.get('source', self.utm_source_default)
+        utm_source = request.POST.get('source')
         utm_campaign = request.POST.get('campaign', '')
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
-
-        currency = request.POST.get('currency', 'vnd')
-        # TODO: self.get_amount
-        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code,
-                                                                  currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
         # -----------------------------
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
@@ -1446,45 +1538,9 @@ class BaseLead(BasePaymentView):
             'Package_Name': order_description.upper(),
             'Discount_Code_Selling_Price': discount_code,
         }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-                                                            email) else email
-        _ = self.validate_form(phone, name)
-        if not _['status']:
-            message = ','.join(_["message"])
-            url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
-            if not request.POST.dict():  # losing the data -> need resubmit (eg. when user refresh)
-                return HttpResponseRedirect(url)
-            '''
-            choosing between HTTP_REFERER and quantity-payment
-            if HTTP_REFERER: add alert to all landing page to show the input error -> not feasible
-            if quantity-payment: make sure to include lead source and keep other query params
-            '''
-            _ = url.split('?')
-            if len(_) > 1:
-                query_string = _[-1]
-            else:
-                query_string = ''
+        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                            _email) else _email
 
-            query_string = query_string.split('&error=')[0]
-            param_map = {
-                'lead_source': lead_source,
-                'discount_code': discount_code,
-                'member_quantity': '{' + f'"{membership}":"1"' + '}',
-                'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit',
-                                                             'two_years_credit'] else ''
-            }
-            for key in param_map:
-                if query_string == '':
-                    query_string = f'{key}={param_map[key]}'
-                elif key not in query_string:
-                    query_string = f'{query_string}&{key}={param_map[key]}'
-            url = f'/payment/quantity-payment?{query_string}&error={message}'
-            return HttpResponseRedirect(url)
-
-        request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        while request_id in EXCHANGE_CRM_MEM:
-            request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
         query_dict = self.get_query_dict(request)
         post_data = request.POST.dict()
         order_info = {
@@ -1492,6 +1548,8 @@ class BaseLead(BasePaymentView):
             'Discount_Code': discount_code,
             'Amount': amount_order,
             'Package': membership,
+            'quantity_package': membership,
+            'amount_dict': MultiMembership().get_amount_dict(membership, discount_code=discount_code, currency=currency),
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }
@@ -1499,12 +1557,9 @@ class BaseLead(BasePaymentView):
         cookie = request.COOKIES
         cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
         cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
-
-        self.save_lead(request_id, name, phone, email, lead_source, membership,
+        self.save_lead(request_id, name, phone, _email, lead_source, membership,
                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                        post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie, **new_param)
-        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, request_id,
-                           crm_type='LEAD')
 
     @pf.run_async_in_thread
     def save_lead_db(self, is_fake, crm_id, name, phone, email, lead_source, membership,
@@ -1586,7 +1641,7 @@ class BaseLead(BasePaymentView):
         lead_source = request.GET.get('lead_source', '')
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        order_description, amount = self.get_final_amount_and_description(membership, discount_code=discount_code, currency=currency)
         try:
             return payment_portal.generate_momo_url(record_id, membership, amount, order_description,
                                                     discount_code, email, phone, name, _type, lead_source=lead_source,
@@ -1598,7 +1653,7 @@ class BaseLead(BasePaymentView):
 
 # @log_cookie_all_view_function
 class BaseLeadView(MultiMembership, BaseLead):
-    get_api = 'momo_url'  # (default) lead view can update momo url when price change (discount)
+    get_api = 'momo_url'
 
     def get(self, request):
         if self.get_api == 'momo_url' and request.GET.get('record_id'):
@@ -1607,8 +1662,18 @@ class BaseLeadView(MultiMembership, BaseLead):
         else:
             return HttpResponseRedirect('/')
 
+    def validate_membership(self, membership, membership_dict=None):
+        memberships = membership_dict if membership_dict else self.break_memberships(membership)
+        for key in memberships:
+            if key not in PACKAGES or type(memberships[key]) is not int:
+                return False
+        return True
+
     def post(self, request):
-        return self.handle_registration_form(request)
+        return self.handle_registration_form_v2(request)
+
+    def get_first_discount_membership_info_dict(self, membership, discount_code='', currency=''):
+        return self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
 
 
 class ExchangeCrm(View):
