@@ -73,12 +73,12 @@ data:
         proxy_redirect     off;
         proxy_set_header   Host $host;
       }
-      location = /elsa-app {
+      location = /learn-english {
         proxy_pass         http://{{ .Values.nginx.s3_url }};
         proxy_redirect     off;
         proxy_set_header   Host $host;
       }
-      location ~ "^/([a-z]{2,2}/)(elsa-app)" {
+      location ~ "^/([a-z]{2,2}/)(learn-english)" {
         proxy_pass         http://{{ .Values.nginx.s3_url }};
         proxy_redirect     off;
         proxy_set_header   Host $host;
