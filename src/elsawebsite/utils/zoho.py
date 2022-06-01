@@ -187,7 +187,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Package": post_data.get("membership", membership),
         # "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
         "total_e3": total_e3,
-        "Package_Name": order_info.get("Package_Name", ""),
+        "Package_Name": order_info.get("Package_Name", "")[0:120],
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
 

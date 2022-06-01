@@ -1122,12 +1122,19 @@ class AjaxVat(BaseLeadView):
 # -> mapping to Tomia name: if .startwiths('1') ...
 class AjaxPayment(BaseLeadView):
     def post(self, request):
-        print("CALL AJAX")
         email = request.POST.get('email', '')
-        membership = request.POST.get('membership') or 'lifetime_membership'
-        # memberships = self.break_memberships(membership)
-        # membership = list(memberships.keys())[0]
-        # TODO: allow multi - Just comment 2 line above
+        membership = request.POST.get('membership')
+        membership_dict_raw = request.POST.get('membership_dict')
+        membership_dict = None
+        if not membership and membership_dict_raw:
+            try:
+                membership_dict = json.loads(membership_dict_raw)
+                membership = MultiMembership.join_memberships(membership_dict)
+            except:
+                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+        membership = membership or 'lifetime_membership'
+        if not self.validate_membership(membership, membership_dict=membership_dict):
+            return HttpResponse(json.dumps({'record_id': '', 'error': 'incorrect membership'}), content_type='application/json')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', '')
