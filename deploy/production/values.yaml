@@ -74,17 +74,38 @@ wordpress:
   php:
     configDir: /usr/local/etc/php/conf.d
 
+# redis:
+#   cluster:
+#     enabled: false
+#   usePassword: false
+#   master:
+#     persistence:
+#       size: 1Gi
+#     statefulset:
+#       updateStrategy: OnDelete
+#     nodeSelector:
+#       node.kubernetes.io/lifecycle: normal
+
 redis:
-  cluster:
+  enabled: true
+  architecture: standalone
+  auth:
     enabled: false
-  usePassword: false
   master:
     persistence:
       size: 1Gi
-    statefulset:
-      updateStrategy: OnDelete
+    updateStrategy:
+      type: RollingUpdate
     nodeSelector:
       node.kubernetes.io/lifecycle: normal
+  replica:
+    replicaCount: 0
+
+postgresql:
+  enabled: false
+
+mysql:
+  enabled: false
 
 cronjob:
   image:

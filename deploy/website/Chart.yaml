@@ -1,5 +1,18 @@
-apiVersion: v1
+apiVersion: v2
 appVersion: "1.0"
 description: A Helm chart for Kubernetes
 name: website
 version: 0.1.0
+dependencies:
+- condition: redis.enabled
+  name: redis
+  version: "15.7.6"
+  repository: "https://charts.bitnami.com/bitnami"
+- condition: postgresql.enabled
+  name: postgresql
+  version: "10.14.4"
+  repository: "https://charts.bitnami.com/bitnami"
+- condition: mysql.enabled
+  name: mysql
+  version: "8.8.35"
+  repository: "https://charts.bitnami.com/bitnami"  

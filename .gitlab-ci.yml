@@ -15,9 +15,10 @@ stages:
 
 .deploy_template: &deploy_template
   before_script:
-    - helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=10.7.11 redis
-    - if [ "$environment" == staging ]; then helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=8.10.14 postgresql &&
-      helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=6.14.4 mysql; fi
+    - helm dependency update deploy/$PROJECT
+  #   - helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=15.7.6 redis
+  #   - if [ "$environment" == staging ]; then helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=10.14.4 postgresql &&
+  #     helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=8.8.35 mysql; fi
   script:
     - deploy/scripts/setup_gpg.sh
     - helm secrets upgrade --install $PROJECT deploy/$PROJECT
