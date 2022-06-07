@@ -80,11 +80,12 @@ wordpress:
             - eu-west-1a
 
 postgresql:
+  enabled: true
   volumePermissions:
     enabled: true
   nameOverride: "postgresql"
   persistence:
-    size: 2Gi
+    size: 4Gi
   replication:
     enabled: false
   service:
@@ -98,7 +99,8 @@ postgresql:
       memory: 200Mi
   updateStrategy:
     type: OnDelete
-  master:
+  # master:
+  primary:
     affinity:
       nodeAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
@@ -109,15 +111,35 @@ postgresql:
               values: 
               - eu-west-1a
 
+# redis:
+#   cluster:
+#     enabled: false
+#   usePassword: false
+#   master:
+#     persistence:
+#       size: 1Gi
+#     statefulset:
+#       updateStrategy: OnDelete
+#     affinity:
+#       nodeAffinity:
+#         requiredDuringSchedulingIgnoredDuringExecution:
+#           nodeSelectorTerms:
+#           - matchExpressions:
+#             - key: failure-domain.beta.kubernetes.io/zone
+#               operator: In
+#               values: 
+#               - eu-west-1a
+
 redis:
-  cluster:
+  enabled: true
+  architecture: standalone
+  auth:
     enabled: false
-  usePassword: false
   master:
     persistence:
       size: 1Gi
-    statefulset:
-      updateStrategy: OnDelete
+    updateStrategy:
+      type: RollingUpdate
     affinity:
       nodeAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
@@ -127,22 +149,46 @@ redis:
               operator: In
               values: 
               - eu-west-1a
+  replica:
+    replicaCount: 0
 
+# mysql:
+#   root:
+#     password: Ep55veQKny
+#   db:
+#     user: wp_stag_user
+#     password: UW2yZw33FJ
+#     name: wp_stag_db
+#   replication:
+#     enabled: false
+#   master:
+#     updateStrategy:
+#       type: OnDelete
+#     persistence:
+#       size: 4Gi
+#     affinity:
+#       nodeAffinity:
+#         requiredDuringSchedulingIgnoredDuringExecution:
+#           nodeSelectorTerms:
+#           - matchExpressions:
+#             - key: failure-domain.beta.kubernetes.io/zone
+#               operator: In
+#               values: 
+#               - eu-west-1a
 
 mysql:
-  root:
-    password: Ep55veQKny
-  db:
-    user: wp_stag_user
+  nameOverride: mysql-master
+  enabled: true
+  architecture: standalone
+  auth:
+    rootPassword: Ep55veQKny
+    database: wp_stag_db    
+    username: wp_stag_user
     password: UW2yZw33FJ
-    name: wp_stag_db
-  replication:
-    enabled: false
-  master:
-    updateStrategy:
-      type: OnDelete
+  primary:
+    updateStrategy: RollingUpdate
     persistence:
-      size: 4Gi
+      size: 5Gi
     affinity:
       nodeAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:
