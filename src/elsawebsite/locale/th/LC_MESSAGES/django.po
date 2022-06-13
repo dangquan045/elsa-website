@@ -2480,7 +2480,7 @@ msgid "ELSA Pro"
 msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:438
-msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
+msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr ""
 
 #: templates/promo_campaigns/growth/growth_1.html:440

@@ -2591,7 +2591,7 @@ msgstr ""
 #: templates/promo_campaigns/growth/base.html:159
 #: templates/promo_campaigns/growth/welcome_base.html:157
 #: templates/promo_campaigns/welcome_email_lp.html:275
-msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
+msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr "As lições cobrem 44 sons do idioma inglês e vários tópicos"
 
 #: templates/promo_campaigns/growth/base.html:164
