@@ -215,7 +215,7 @@ msgstr "ELSA Gratis"
 msgid "ELSA Pro"
 msgstr "ELSA Pro"
 
-msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
+msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr "Las lecciones cubren 44 sonidos del idioma inglés y varios temas"
 
 msgid "Ad-Free to Stay Focuses on Your Learning"

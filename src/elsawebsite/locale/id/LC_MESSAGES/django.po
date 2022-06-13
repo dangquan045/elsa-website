@@ -278,7 +278,7 @@ msgstr "ELSA Gratis"
 msgid "ELSA Pro"
 msgstr "ELSA Pro"
 
-msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
+msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr "Pelajaran <span class=\"desktop-inline\">Membahas 44 Suara Bahasa Inggris dan Berbagai Topik.</span>"
 
 msgid "Detailed Analysis of Your Speaking Score"
