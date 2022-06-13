@@ -442,9 +442,9 @@ class DiscountAPI(BaseLeadView):
                     'new_price': new_price,
                     'message': is_valid if is_valid else message,
                 }
-            elif new_price <= sum_amount_external_vouchers:
-                # TODO: PhoneVerificationExternalVoucher
-                raise ValueError('Unhandled')
+            # TODO: PhoneVerificationExternalVoucher
+            # elif new_price <= sum_amount_external_vouchers:
+            #     raise ValueError('Unhandled')
             else:
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
