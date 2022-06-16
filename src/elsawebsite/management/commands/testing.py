@@ -38,6 +38,7 @@
 # from .tests.test_influencer_gsheet import Command
 # from .tests.test_clear_html_cache import Command
 # from .tests.test_affiliate_tracking import Command
-from .tests.test_momo import Command
+# from .tests.test_momo import Command
 # from .tests.test_gsheet_id import Command
 # from .tests.test_login_session import Command
+from .tests.test_voucher_amount import Command

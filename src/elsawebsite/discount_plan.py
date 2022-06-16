@@ -204,46 +204,59 @@ class DiscountSecond:
     """
     discount_code = ''
     unique_code = ''
+    available = True
+    calculating_code = None
+    discount_first = None
 
-    def __init__(self, price_reducing_second_code, used=False, method='', membership='', price='', prefix='', lead_source='', readonly=False):
-        # used: mark the unique code is used (for COD) or not
+    def __init__(self, price_reducing_second_code):
+        # Detect discount_code and unique_code
+        calculating_code = None
         _ = UniqueDiscountCode.split(price_reducing_second_code)
         if len(_) == 2:
             discount_code, unique_code = _
-            is_used, is_using = UniqueDiscountCode.is_used(unique_code)
         else:
             discount_code = price_reducing_second_code
-            self.code = DiscountCode.get(code=discount_code)
-            if self.code:  # code is first discount code
+            calculating_code = DiscountCode.get(code=discount_code)
+            self.calculating_code = calculating_code
+            self.code = calculating_code
+            if self.code:  # code is normal discount code
                 if self.code.is_unique():
+                    # not allow (is_unique=True) normal discount code being applied directly
+                    self.available = False
                     self.code = None
+                #   So now we knew user applied a normal discount code (not unique discount code)
+                self.discount_code = discount_code
                 return
-            else:   # code is second discount code
+            else:   # code is unique discount code
                 unique_code = price_reducing_second_code
-                _ = UniqueDiscountCode.get_dicount(unique_code)
-                if _:
-                    discount_code, is_used, is_using = _
-                else:
-                    return
 
-        if not used and (is_used or is_using):
+        # checking if the unique code existed
+        _ = UniqueDiscountCode.get_dicount(unique_code)
+        if _:
+            discount_code, is_unique_code_used, is_unique_code_using = _
+        else:  # not exist
+            return
+
+        #  So now we knew the code is unique code and it existed -> save
+        self.discount_code = discount_code
+        self.unique_code = unique_code
+        if calculating_code is None:
+            calculating_code = DiscountCode.get(code=discount_code)
+        self.calculating_code = calculating_code
+        self.code = calculating_code
+        if is_unique_code_used or is_unique_code_using:
+            self.available = False
             self.code = None
             return
-        else:
-            self.code = DiscountCode.get(code=discount_code)
-            if self.code:
-                if used:
-                    if readonly:
-                        return
-                    UniqueDiscountCode.mark_used(unique_code,
-                                                 discount_code=discount_code,
-                                                 method=method,
-                                                 membership=membership,
-                                                 price=price, prefix=prefix, lead_source=lead_source)
-                else:
-                    self.unique_code = unique_code
-                    # UniqueDiscountCode.start_using(unique_code)
-            return
+
+    def mark_unique_code_used(self, method='', membership='', price='', prefix='', lead_source=''):
+        if self.unique_code:
+            # TODO: mark used only if amount reduced
+            UniqueDiscountCode.mark_used(self.unique_code,
+                                         discount_code=self.discount_code,
+                                         method=method,
+                                         membership=membership,
+                                         price=price, prefix=prefix, lead_source=lead_source)
 
     def start_using_unique_code(self):
         if self.unique_code:
@@ -251,8 +264,7 @@ class DiscountSecond:
 
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)
-        print(currency, _discount_first['currency'], self.code.using_base_price())
-        if self.code.using_base_price():
+        if self.calculating_code.using_base_price():
             if currency == 'usd' and _discount_first['base_usd']:
                 price = _discount_first['base_usd']
                 _discount_price = _discount_first['usd']
@@ -267,9 +279,9 @@ class DiscountSecond:
                 price = _discount_first['discount_price']
                 _discount_price = _discount_first['discount_price']
         if _discount_first['currency'] != 'usd' and currency == 'usd':
-            reduce_price = self.code.apply_discount_percent_only(float(price), membership)[membership]
+            reduce_price = self.calculating_code.apply_discount_percent_only(float(price), membership)[membership]
         else:
-            reduce_price = self.code.apply_discount(float(price), membership)[membership]
+            reduce_price = self.calculating_code.apply_discount(float(price), membership)[membership]
         # Make sure reduce price is not large than discount price
         reduce_price = min(float(_discount_price), reduce_price)
         # print(price, reduce_price)

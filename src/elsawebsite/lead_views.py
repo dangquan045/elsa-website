@@ -765,7 +765,8 @@ class PaymentCOD(BaseView):
         try:
             # saving unique discount code
             cod_price_reducing_code = request.GET.get('cod_price_reducing_code', '')
-            _ = DiscountSecond(cod_price_reducing_code, used=True, method='cod')
+            _ = DiscountSecond(cod_price_reducing_code)
+            _.mark_unique_code_used(method='cod')
             # end saving unique discount code
         except:
             logger.exception('/payment GET saving unique discount code ')
