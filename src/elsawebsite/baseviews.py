@@ -363,10 +363,13 @@ class BasePaymentView(BaseView, s3.Converter):
             if not discount_code:
                 discount_code = 'TELVI'
             self.code_applied(price_reducing_code)
+            discount_second = DiscountSecond(price_reducing_code)
+            discount_second.mark_unique_code_used(membership=membership, method=method,
+                                                  price=amount, prefix=discount_code, lead_source=lead_source)
+
             voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
                                                  before_external_voucher_usd_amount, price_reducing_code=price_reducing_code,
-                                                 method=method.lower(), lead_source='')
-
+                                                 method=method.lower(), lead_source='', discount_second=discount_second)
             lang = 'vi' if customer_country == 'VN' else 'en'
             if len(list(voucher_dict.keys())) > 1:
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
@@ -779,7 +782,7 @@ class BasePaymentView(BaseView, s3.Converter):
 
     @staticmethod
     def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
-                         code=None, lead_source=''):
+                         discount_second=None, lead_source=''):
         prefix = discount_code
         if method == settings.STRIPE_METHOD:
             voucher_dict = {}
@@ -787,13 +790,6 @@ class BasePaymentView(BaseView, s3.Converter):
             voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
         prefix = gsheet.modify_prefix(prefix, method=method)
-        # if method.lower() == 'payoo':
-        #     prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
-        # elif method.lower() == 'momo':
-        #     prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
-        # elif method.lower() == 'paypal':
-        #     prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
-        #     prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         for item in buy1get1:
             if item['membership'] not in voucher_dict:
                 voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, prefix, 0))
@@ -803,11 +799,10 @@ class BasePaymentView(BaseView, s3.Converter):
                     _voucher_dict[item['membership']]
                 )
         # TODO: check buy_one_get_one for price_reducing_code
-        if not code:
-            code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
-                                  price=amt, prefix=discount_code, lead_source=lead_source).code
-        if code:
-            _membership_bogo = getattr(code, membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
+        if not discount_second:
+            discount_second = DiscountSecond(price_reducing_code)
+        if discount_second.available:
+            _membership_bogo = getattr(discount_second.calculating_code, membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
             if _membership_bogo:
                 logger.info(f'Apply buy {membership} get {_membership_bogo} for DiscountSecond {price_reducing_code}')
                 memberships_bogo = [x.strip() for x in _membership_bogo.split(',')]
@@ -1115,8 +1110,8 @@ class MultiMembership:
                                                                              discount_code=discount_code,
                                                                              currency=currency)
                 if price_reducing_code != '':
-                    discount_second = DiscountSecond(price_reducing_code, used=True, readonly=True)
-                    if discount_second.code:
+                    discount_second = DiscountSecond(price_reducing_code)
+                    if discount_second.calculating_code:
                         # Make sure discount applied on discount API before pass to the payment
                         amount_per_package = discount_second.price(discount_code, currency, name)
 
@@ -1201,26 +1196,24 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
     currency = 'usd'
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         method='paypal', price_reducing_code='', lead_source=''):
+                         method='paypal', price_reducing_code='', lead_source='', discount_second=None):
         voucher_list = {}
-        code = None
-        if price_reducing_code:
-            code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
-                                  price=amt, prefix=discount_code, lead_source=lead_source).code
+        if not discount_second and price_reducing_code:
+            discount_second = DiscountSecond(price_reducing_code)
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0
         for name in memberships:
             _, usd_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
-            if code:
-                usd_amount_order = round(code.apply_discount(usd_amount_order, name)[name])
+            if discount_second.calculating_code:
+                usd_amount_order = discount_second.price(discount_code, self.currency, name)
             total_amt += usd_amount_order * memberships[name]
             total_quantity += memberships[name]
             voucher_list.update(BasePaymentView.gen_voucher_list(name, memberships[name],
                                                                  discount_percent, discount_code,
                                                                  usd_amount_order, method=method,
                                                                  price_reducing_code=price_reducing_code,
-                                                                 code=code))
+                                                                 discount_second=discount_second))
             # print(name, voucher_list)
         try:
             if total_amt != float(amt):
@@ -1243,20 +1236,19 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
     currency = 'vnd'
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source=''):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None):
         voucher_list = {}
         code = None
-        if price_reducing_code:
-            code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
-                                  price=amt, prefix=discount_code, lead_source=lead_source).code
+        if not discount_second and price_reducing_code:
+            discount_second = DiscountSecond(price_reducing_code)
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0
         remaining_amt = amt
         for name in memberships:
             _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
-            if code:
-                vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
+            if discount_second.calculating_code:
+                vn_amount_order = discount_second.price(discount_code, self.currency, name)
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
@@ -1271,7 +1263,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
                                                                  _discount_percent, discount_code,
                                                                  usd_amount_order, method=method,
                                                                  price_reducing_code=price_reducing_code,
-                                                                 code=code))
+                                                                 discount_second=discount_second))
         try:
             if self.convert_to_usd(total_amt, 'vnd') > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'

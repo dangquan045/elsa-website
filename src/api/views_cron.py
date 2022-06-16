@@ -239,10 +239,9 @@ class PaypalCron(PayPal):
             # Using data from paypal since user can swap sessions
             membership = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
             if price_reducing_code:
-                usd_amount = self.convert_to_usd(amt, currency)
-                prefix = discount_code
-                discount_second = DiscountSecond(price_reducing_code, used=True, membership=membership,
-                                                 method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
+                # usd_amount = self.convert_to_usd(amt, currency)
+                # prefix = discount_code
+                discount_second = DiscountSecond(price_reducing_code)
                 if not discount_second.check_price(amt, discount_code, currency, membership):
                     row.issue = 'incorrect second discount'
                     row.save()

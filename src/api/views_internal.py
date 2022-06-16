@@ -79,10 +79,9 @@ class CheckMomo(View):
             return self.fail_case(request, reason)
         discount_code = discount_code.split(',')[0]
         if price_reducing_code:
-            usd_amount = self.convert_to_usd(amt, currency)
-            prefix = discount_code
-            discount_second = DiscountSecond(price_reducing_code, used=True, membership=membership,
-                                             method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
+            # usd_amount = self.convert_to_usd(amt, currency)
+            # prefix = discount_code
+            discount_second = DiscountSecond(price_reducing_code)
             if not discount_second.check_price(amt, discount_code, currency, membership):
                 reason = 'Price is not correct'
                 return self.fail_case(request, reason)
