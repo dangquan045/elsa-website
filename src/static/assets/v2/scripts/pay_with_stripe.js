@@ -15,7 +15,6 @@ var emailOnPay = '';
 var reCAPTCHA_v3_site_key = '6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh';
 var reCAPTCHA_response;
 
-
 function getReturnUrl() {
     var _package = $('#stripe-form input[name="item_name"]').val();
     if (_package === 'lifetime_membership') {
@@ -25,28 +24,34 @@ function getReturnUrl() {
     }
 }
 
-
 function getThankYouUrl(paymentId, order_id) {
     var _package = $('#stripe-form input[name="item_name"]').val();
     var amount = 0;
     var _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
+    var { utm_source, utm_campaign, utm_term } = getQueryString();
+    var campaign = ''
+    if (utm_source && utm_campaign && utm_term) {
+        campaign = `&utm_source=${utm_source}&utm_campaign=${utm_campaign}&utm_term=${utm_term}`
+    }
     var _url = ''
     if (_package === 'lifetime_membership') {
         amount = prices.discount_prices[_package];
-        _url = `${location.origin}/payment/thank-you/stripe?order_id=${order_id}&amount=${amount}&currency=${_currency}`
+        _url = `${location.origin}/payment/thank-you/stripe?order_id=${order_id}&amount=${amount}&currency=${_currency}${campaign}`;
     } else {
         var is_trial = prices.trial_period_days ? (!!prices.trial_period_days[_package]) : false;
-        if (is_trial) amount = prices.discount_prices[_package];
-        else
+        if (is_trial) {
+            amount = prices.discount_prices[_package];
+        } else {
             amount = prices.first_cycle_prices ? (prices.first_cycle_prices[_package] ? prices.first_cycle_prices[_package] : prices.discount_prices[_package]) : prices.discount_prices[_package];
-        _url = `${location.origin}/payment/thank-you/sub_stripe?is_trial=${is_trial}&amount=${amount}&currency=${_currency}`
+        }
+        _url = `${location.origin}/payment/thank-you/sub_stripe?is_trial=${is_trial}&amount=${amount}&currency=${_currency}${campaign}`
     }
-    if (paymentId)
+    if (paymentId) {
         return `${_url}&id=${paymentId}`;
-    else
+    } else {
         return _url;
+    }
 }
-
 
 // call after pay stripe
 function stripePaymentMethodHandler(result) {

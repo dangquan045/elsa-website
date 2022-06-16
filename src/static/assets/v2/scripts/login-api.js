@@ -198,14 +198,23 @@ function isUppercase(str) {
     return str == str.toLowerCase() && str != str.toUpperCase();
 }
 
-
 function isLowerCase(str) {
     return str == str.toLowerCase() && str != str.toUpperCase();
 }
 
+function getQueryString() {
+    const uRLSearchParams = new URLSearchParams(window.location.search);
+    const entries = uRLSearchParams.entries();
+    let queryObject = {};
+    for(const entry of entries) {
+        queryObject[entry[0]] = entry[1];
+    }
+    return queryObject;
+}
+
 var saveSessionInfo = function (sessionToken, userId, email, type) {
     window.session_token = sessionToken
-    var object = {
+    const object = {
         value: sessionToken,
         profile: {
             email: email,
@@ -215,6 +224,7 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
         timestamp: new Date().getTime(),
         lead_source: LEAD_SOURCE,
         discount_code: DISCOUNT_CODE,
+        query_string: getQueryString()
     }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
@@ -281,7 +291,6 @@ var getSessionEmailOrUserId = function () {
     return '';
 }
 
-
 var showLoginMessageModal = function (type, message) {
     if (type == "login") {
         $('#login-error').removeClass('hidden');
@@ -298,7 +307,6 @@ var showLoginMessageModal = function (type, message) {
             $("#signup-error").fadeOut(1500);
         }, 4000);
     }
-
 }
 
 var onSubmitLogin = function (token) {
@@ -449,7 +457,6 @@ $("document").ready(function () {
             grecaptcha.execute(widget1);
         }
     });
-
 
     $('#change2-login-btn').click(function (event) {
         event.preventDefault();
