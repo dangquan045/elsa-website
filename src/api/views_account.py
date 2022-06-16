@@ -112,13 +112,13 @@ class LoginView(View):
                     status=400
                 )
             body = {"email": email, "password": password}
-        print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
+        # print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(LOGIN_URL, headers=headers, json=body)
         except:
             print(f'Fail to request login server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        # print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 res = json.loads(response.text)
@@ -221,7 +221,7 @@ class SignUp(LoginView):
         except:
             logger.exception(f'Fail to request signup server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+        # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 201:
             # sign users in after they have successfully signed up
@@ -272,8 +272,10 @@ class ProfileView(View):
         self_proficiency = data['self_proficiency']
         learning_purpose = data['learning_purpose']
         learning_commitment = data['learning_commitment']
+        # finish_onboard = data['finish_onboard']
+        appsflyer = data['appsflyer']
         TOKEN = data['session_token']
-        
+
         headers = {
             "x-session-token": TOKEN,
         }
@@ -283,21 +285,27 @@ class ProfileView(View):
         else:
             SIGNUP_URL = settings.SIGNUP_URL
 
-        body = {"native_language": native_language, "self_proficiency": int(self_proficiency),
-                    "learning_purpose": learning_purpose, "learning_commitment": int(learning_commitment)}
-        print(body)
+        body = {
+            "native_language": native_language,
+            "self_proficiency": int(self_proficiency),
+            "learning_purpose": learning_purpose,
+            "learning_commitment": int(learning_commitment),
+            "finish_onboard": True,
+            "appsflyer_web_bundle_user_id": appsflyer
+        }
+
         try:
             response = requests.patch(SIGNUP_URL, headers=headers, json=body)
         except:
-            print(f'Fail to update profile server')
+            logger.warning(f'Fail to update profile server: {headers} {body}')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        
+
         if response.status_code == 202:
             return HttpResponse(json.dumps({'msg': 'The user account is being updated.'}), content_type='application/json', status=201)
         elif response.status_code == 401:
             return HttpResponse(json.dumps({'msg': 'A valid session_token required.'}), content_type='application/json', status=401)
         else:
             _error = ugettext('User update failed.')
-            print(SIGNUP_URL, headers,body)
+            logger.warning(f"User update failed: {headers} {body} {response.text}")
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
 

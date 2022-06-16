@@ -281,21 +281,21 @@
             </div>
             <div class="row download-text" style="display: inline-flex; align-items: center;">
                 <div class="col-4 divider"></div>
-                <div class="col-4 self-center">{% trans 'CLICK TO<br>DOWNLOAD' %}</div>
+                <div class="self-center col-4">{% trans 'CLICK TO<br>DOWNLOAD' %}</div>
                 <div class="col-4 divider"></div>
             </div>
             <div class="row">
                 <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
                     <div class="row" style="display: inline-flex;">
-                        <div class="col-md-6 self-center">
+                        <div class="self-center col-md-6">
                             <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886"
-                               style="padding-right: 14px;" target="_blank">
+                               style="padding-right: 14px;" target="_blank" onclick="goToDownload()">
                                 <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple" alt="apple">
                             </a>
                         </div>
-                        <div class="col-md-6 self-center">
+                        <div class="self-center col-md-6">
                             <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US"
-                               target="_blank">
+                               target="_blank" onclick="goToDownload()">
                                 <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google" alt="google">
                             </a>
                         </div>
@@ -548,6 +548,29 @@
                 shareASaleEvent(order_id, order_amount);
             }
         };
+
+        var getCampaignQueryString = function () {
+            // get from URL query string fist
+            var utm_source = getParameterByName('utm_source');
+            var utm_campaign = getParameterByName('utm_campaign');
+            var utm_term = getParameterByName('utm_term');
+            if (utm_source != '' && utm_campaign != '' && utm_term != '') {
+                return { utm_source, utm_campaign, utm_term };
+            }
+            // then get from localStorage
+            var object = JSON.parse(localStorage.getItem("query_string"));
+            if (object && object.query_string) {
+                return object.query_string;
+            }
+            return {};
+        };
+
+        var goToDownload = function () {
+            const { utm_source, utm_campaign, utm_term } = getCampaignQueryString();
+            if (utm_source && utm_campaign && utm_term) {
+                window.open(`https://elsaspeak.onelink.me/FgYJ?pid=${utm_source}&c=${utm_campaign}&af_adset=${utm_term}`, '_blank');
+            }
+        }
 
         // handle call api payment to check payment success/fail
         $("document").ready(function () {
