@@ -165,6 +165,11 @@
     }
     function buildMembership() {
         let memOrderString = '';
+        if (sumQuantity() == 1) {
+            for (let o in quantity) {
+                if (quantity[o] > 0) return o;
+            }
+        }
         for (let o in quantity) {
             // if (quantity[o] > 0) return o;  // only oneRerun paypal
             if(quantity.hasOwnProperty(o)) {
