@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from django.db import models
 from django.utils import timezone
-
+from django.db import transaction
 from elsawebsite.utils.branchio import CreateReferralLink
 from .models import ElsaModel
 
@@ -273,10 +273,11 @@ class CampaignK12EntryIDs(ElsaModel):
 
     @classmethod
     def filter_update(cls, deal_email, deal_name, camp_email_reg):
-        obj = cls.objects.filter(camp_email_reg__isnull=True).first()
-        obj.deal_email = deal_email
-        obj.deal_name = deal_name
-        obj.camp_email_reg = camp_email_reg
-        obj.save()
+        with transaction.atomic():
+            obj = cls.objects.select_for_update().filter(camp_email_reg__isnull=True).first()
+            obj.deal_email = deal_email
+            obj.deal_name = deal_name
+            obj.camp_email_reg = camp_email_reg
+            obj.save()
 
         return obj
