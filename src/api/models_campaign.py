@@ -263,5 +263,9 @@ class CampaignK12EntryIDs(ElsaModel):
     def get_or_create(cls, **kwargs):
         fields = ['deal_email', 'deal_name', 'camp_email_reg', 'order_entry', 'entry_id']
         kwargs['order_entry'], kwargs['entry_id'] = cls.gen_new_entry_id()
-        obj, created = cls._get_or_create(fields, **kwargs)
+        try:
+            obj, created = cls._get_or_create(fields, **kwargs)
+        except Exception:
+            kwargs['order_entry'], kwargs['entry_id'] = cls.gen_new_entry_id()
+            obj, created = cls._get_or_create(fields, **kwargs)
         return obj, created
