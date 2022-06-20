@@ -14,13 +14,14 @@ stages:
   - production
 
 .deploy_template: &deploy_template
-  before_script:
-    - helm dependency update deploy/$PROJECT
+  # before_script:
+  #   - helm dependency update deploy/$PROJECT
   #   - helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=15.7.6 redis
   #   - if [ "$environment" == staging ]; then helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=10.14.4 postgresql &&
   #     helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=8.8.35 mysql; fi
   script:
     - deploy/scripts/setup_gpg.sh
+    - helm dependency update deploy/$PROJECT
     - helm secrets upgrade --install $PROJECT deploy/$PROJECT
       --wait
       --namespace=$KUBE_NAMESPACE
@@ -61,7 +62,10 @@ staging:
   stage: staging
   variables:
     environment: staging
-  environment: staging
+    KUBE_CONTEXT: "elsacorp/gl-agent:stag-agent"
+  # environment: staging
+  before_script:
+    - kubectl config use-context $KUBE_CONTEXT 
   when: manual
 
 production:
