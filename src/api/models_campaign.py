@@ -241,7 +241,7 @@ class CampaignK12EntryIDs(ElsaModel):
     deal_name = models.CharField(max_length=100, null=True, blank=True)
     entry_id = models.CharField(max_length=100, unique=True)
     order_entry = models.IntegerField(default=0) 
-    camp_email_reg = models.ForeignKey(CampaignK12Registration, on_delete=models.CASCADE)
+    camp_email_reg = models.ForeignKey(CampaignK12Registration, on_delete=models.CASCADE, null=True)
 
     @classmethod
     def gen_new_entry_id(cls):
@@ -269,3 +269,14 @@ class CampaignK12EntryIDs(ElsaModel):
             kwargs['order_entry'], kwargs['entry_id'] = cls.gen_new_entry_id()
             obj, created = cls._get_or_create(fields, **kwargs)
         return obj, created
+
+
+    @classmethod
+    def filter_update(cls, deal_email, deal_name, camp_email_reg):
+        obj = cls.objects.filter(camp_email_reg__isnull=True).first().update(
+            deal_email=deal_email,
+            deal_name=deal_name,
+            camp_email_reg=camp_email_reg
+        )
+
+        return obj
