@@ -273,10 +273,10 @@ class CampaignK12EntryIDs(ElsaModel):
 
     @classmethod
     def filter_update(cls, deal_email, deal_name, camp_email_reg):
-        obj = cls.objects.filter(camp_email_reg__isnull=True).first().update(
-            deal_email=deal_email,
-            deal_name=deal_name,
-            camp_email_reg=camp_email_reg
-        )
+        obj = cls.objects.filter(camp_email_reg__isnull=True).first()
+        obj.deal_email = deal_email
+        obj.deal_name = deal_name
+        obj.camp_email_reg = camp_email_reg
+        obj.save()
 
         return obj
