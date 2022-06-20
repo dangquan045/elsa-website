@@ -240,14 +240,20 @@ class CampaignK12EntryIDs(ElsaModel):
     deal_email = models.CharField(max_length=100, null=True, blank=True)
     deal_name = models.CharField(max_length=100, null=True, blank=True)
     entry_id = models.CharField(max_length=100, unique=True)
+    order_entry = models.IntegerField(default=0) 
     camp_email_reg = models.ForeignKey(CampaignK12Registration, on_delete=models.CASCADE)
 
     @classmethod
     def gen_new_entry_id(cls):
-        entry_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=15))
-        while cls._get_one(entry_id=entry_id):
-            entry_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=15))
-        return entry_id
+        prefix_code = "K12REF"
+        last_entry = cls.objects.last()
+        if last_entry:
+            order_entry = last_entry.order_entry + 1
+            entry_id = f"{prefix_code}-{order_entry:06d}"
+        else:
+            order_entry = 1
+            entry_id = "K12REF-000001"
+        return order_entry, entry_id
 
     @classmethod
     def get_lottery_code_by_camp_email(cls, camp_email_id):
@@ -255,7 +261,7 @@ class CampaignK12EntryIDs(ElsaModel):
 
     @classmethod
     def get_or_create(cls, **kwargs):
-        fields = ['deal_email', 'deal_name', 'camp_email_reg', 'entry_id']
-        kwargs['entry_id'] = cls.gen_new_entry_id()
+        fields = ['deal_email', 'deal_name', 'camp_email_reg', 'order_entry', 'entry_id']
+        kwargs['order_entry'], kwargs['entry_id'] = cls.gen_new_entry_id()
         obj, created = cls._get_or_create(fields, **kwargs)
         return obj, created
