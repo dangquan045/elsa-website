@@ -1205,7 +1205,7 @@ class BasePaymentViewPP(MultiMembership, BasePaymentView):
         total_quantity = 0
         for name in memberships:
             _, usd_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
-            if discount_second.calculating_code:
+            if discount_second and discount_second.calculating_code:
                 usd_amount_order = discount_second.price(discount_code, self.currency, name)
             total_amt += usd_amount_order * memberships[name]
             total_quantity += memberships[name]
@@ -1247,7 +1247,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         remaining_amt = amt
         for name in memberships:
             _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
-            if discount_second.calculating_code:
+            if discount_second and discount_second.calculating_code:
                 vn_amount_order = discount_second.price(discount_code, self.currency, name)
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             if method == 'cod':
