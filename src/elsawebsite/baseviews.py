@@ -1171,23 +1171,33 @@ class MultiMembership:
         return packages
 
     def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='', method=''):
+        discount_payoo_momo = 0
+        memberships, dict_package_price_data = self.get_amount_second_discount_multi(membership, discount_second, discount_code=discount_code, currency=currency, method=method)
+        order_description, amount_order = self.get_total_info(memberships, dict_package_price_data, discount_payoo_momo=discount_payoo_momo)
+
+        return order_description, amount_order
+
+    def get_total_info(self, memberships, dict_package_price_data, discount_payoo_momo=0):
+        order_description = ' + '.join(
+            [f'{memberships[name]} x {dict_package_price_data[name][0]}' for name in memberships if memberships[name]])
+
+        amount_order = sum([dict_package_price_data[name][1] for name in memberships]) + discount_payoo_momo
+
+        return order_description, amount_order
+
+    def get_amount_second_discount_multi(self, membership, discount_second: DiscountSecond, discount_code='', currency='', method=''):
         memberships = self.break_memberships(membership)
         result = {}
-        discount_payoo_momo = 0
+        discount_first = DiscountFirst(discount_code, currency)
+        # discount_payoo_momo = 0
         for name in memberships:
-            discount_first = DiscountFirst(discount_code, currency)
             order_description = discount_first.get(name)['order_description']
             amount_order = discount_second.price(discount_code, currency, name) * memberships[name]
             result[name] = (order_description, amount_order)
             # if name in ('one_year_credit', 'lifetime_membership') and method in ('payoo', 'momo') and currency == 'vnd':
             #         discount_payoo_momo = -30000
 
-        order_description = ' + '.join(
-            [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-
-        amount_order = sum([result[name][1] for name in memberships]) + discount_payoo_momo
-
-        return order_description, amount_order
+        return memberships, result
 
 
 class BasePaymentViewPP(MultiMembership, BasePaymentView):
