@@ -147,8 +147,14 @@ class DiscountAPI(BaseLeadView):
 
     def update_crm(self, data):
         data['crm_amount'] = data['new_price']
+        _dict_tmp = data.get('dict_package_price_data', {})
+        data['amount_dict'] = {}
         if data['currency'].lower() != 'vnd':
             data['crm_amount'] = self.convert_usd_to_vnd(data['new_price'])
+            data['amount_dict'] = {name: self.convert_usd_to_vnd(_dict_tmp[name][1]) for name in _dict_tmp}
+        else:
+            data['amount_dict'] = {name: _dict_tmp[name][1] for name in _dict_tmp}
+
         if data['type'] == 'LEAD':
             self.update_crm_lead(data)
         else:
@@ -161,7 +167,8 @@ class DiscountAPI(BaseLeadView):
         zoho.update_crm_fields(data['crm_id'],  # WEB-813
                                {
                                    'Discount_Code': data['voucher'],
-                                   'Amount': int(data['crm_amount'])
+                                   'Amount': int(data['crm_amount']),
+                                   'amount_dict': data['amount_dict']
                                },
                                _type="DEAL")
 
@@ -182,7 +189,8 @@ class DiscountAPI(BaseLeadView):
                                    'Amount': int(data['crm_amount']),
                                    'Lead_Source': data['lead_source'],
                                    'Package': data['membership'],
-                                   'Discount_Code_Selling_Price': data['discount_code']
+                                   'Discount_Code_Selling_Price': data['discount_code'],
+                                   'amount_dict': data['amount_dict']
                                },
                                _type="LEAD")
 
@@ -419,10 +427,19 @@ class DiscountAPI(BaseLeadView):
             if discount_second:
                 can_apply = discount_second.code.can_apply(data['method'])  # if not -> go to exception
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
-                new_price = self.get_new_price(discount_second, data)
+                # new_price = self.get_new_price(discount_second, data)
+
+                memberships, dict_package_price_data = self.get_amount_second_discount_multi(data["membership"],
+                                                                            discount_second=discount_second,
+                                                                            discount_code=data['discount_code'],
+                                                                            currency=data['currency'],
+                                                                            method=data['method'],
+                                                                            )
+                _order_description, new_price = self.get_total_info(memberships, dict_package_price_data)
                 if is_valid and data['crm_id']:
                     # do not count external voucher reducing amount
                     data['new_price'] = new_price  # note: keep internal reducing only for later step
+                    data['dict_package_price_data'] = dict_package_price_data
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
                     data['voucher'] = ''  # avoid passing invalid data to post-payment process
@@ -549,6 +566,7 @@ class DiscountMultiAPI(DiscountAPI):
                                                                        currency=data['currency'],
                                                                        method=data['method'],
                                                                        )
+
         return new_price
 
 
