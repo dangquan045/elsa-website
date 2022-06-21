@@ -277,7 +277,8 @@ class BaseView(View):
                 if invite_id:
                     referral_data = CampaignK12Registration.get_by_invite_id(invite_id)
                     if referral_data:
-                        entry, _ = CampaignK12EntryIDs.get_or_create(deal_email=deal_email, deal_name=deal_name, camp_email_reg=referral_data)
+                        entry = CampaignK12EntryIDs.filter_update(deal_email, deal_name, referral_data)
+                        # entry, _ = CampaignK12EntryIDs.get_or_create(deal_email=deal_email, deal_name=deal_name, camp_email_reg=referral_data)
                         referral_data.referrals_count += 1
                         referral_data.save()
                         data_email = {
