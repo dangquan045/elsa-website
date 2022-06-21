@@ -151,9 +151,9 @@ class DiscountAPI(BaseLeadView):
         data['amount_dict'] = {}
         if data['currency'].lower() != 'vnd':
             data['crm_amount'] = self.convert_usd_to_vnd(data['new_price'])
-            data['amount_dict'] = {name: self.convert_usd_to_vnd(_dict_tmp[name][1]) for name in _dict_tmp}
+            data['amount_dict'] = {name: int(self.convert_usd_to_vnd(_dict_tmp[name][1])) for name in _dict_tmp}
         else:
-            data['amount_dict'] = {name: _dict_tmp[name][1] for name in _dict_tmp}
+            data['amount_dict'] = {name: int(round(_dict_tmp[name][1], -3)) for name in _dict_tmp}
 
         if data['type'] == 'LEAD':
             self.update_crm_lead(data)
