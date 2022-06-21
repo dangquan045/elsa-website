@@ -168,7 +168,8 @@ class DiscountAPI(BaseLeadView):
                                {
                                    'Discount_Code': data['voucher'],
                                    'Amount': int(data['crm_amount']),
-                                   'amount_dict': data['amount_dict']
+                                   'amount_dict': data['amount_dict'],
+                                   'quantity_package': data['membership']
                                },
                                _type="DEAL")
 
@@ -190,7 +191,8 @@ class DiscountAPI(BaseLeadView):
                                    'Lead_Source': data['lead_source'],
                                    'Package': data['membership'],
                                    'Discount_Code_Selling_Price': data['discount_code'],
-                                   'amount_dict': data['amount_dict']
+                                   'amount_dict': data['amount_dict'],
+                                   'quantity_package': data['membership'],
                                },
                                _type="LEAD")
 
