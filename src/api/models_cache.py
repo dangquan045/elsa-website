@@ -12,7 +12,7 @@ class HtmlCacheKeys(models.Model):
 
     @classmethod
     def get_keys(cls, path):
-        return cls.objects.filter(path=path).values()
+        return cls.objects.filter(path=path).values_list('key', flat=True)
 
     @classmethod
     def save_key(cls, path, key):
