@@ -158,7 +158,7 @@ class ConfigEdit(View):
             try:
                 s3.del_cache_key(key)
             except Exception as ee:
-                logger.exception('del cache keys')
+                logger.warning(f'del cache keys {ee}')
 
 
 class ConfigDuplicate(ConfigEdit):
