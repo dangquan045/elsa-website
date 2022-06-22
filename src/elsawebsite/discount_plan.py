@@ -205,6 +205,7 @@ class DiscountSecond:
     discount_code = ''
     unique_code = ''
     available = True
+    code = None
     calculating_code = None
     discount_first = None
 
@@ -235,6 +236,8 @@ class DiscountSecond:
         if _:
             discount_code, is_unique_code_used, is_unique_code_using = _
         else:  # not exist
+            self.available = False
+            self.code = None
             return
 
         #  So now we knew the code is unique code and it existed -> save
