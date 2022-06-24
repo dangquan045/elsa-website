@@ -508,12 +508,9 @@ def get_membership(crm_info: dict):
     LEAD: Field `Package` is mandatory
     DEAL: Field `Package_sold` is mandatory
     """
-    # LEAD
-    membership = crm_info.get('Package')
-    if not membership:
-        # DEAL
-        membership = package_sold_to_membership(crm_info.get('Package_sold'))
-    membership = membership or 'lifetime_membership'
+    membership = crm_info.get('package_payment') or crm_info.get('quantity_package') or \
+                 crm_info.get('Package') or package_sold_to_membership(crm_info.get('Package_sold')) or \
+                 'lifetime_membership'
     return membership
 
     # membership = crm_info.get('quantity_package')
