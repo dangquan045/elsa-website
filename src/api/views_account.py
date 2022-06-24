@@ -291,7 +291,8 @@ class ProfileView(View):
             "learning_purpose": learning_purpose,
             "learning_commitment": int(learning_commitment),
             "finish_onboard": True,
-            "appsflyer_web_bundle_user_id": appsflyer
+            "appsflyer_web_bundle_user_id": appsflyer,
+            "finish_onboard_on_web": True
         }
 
         try:
