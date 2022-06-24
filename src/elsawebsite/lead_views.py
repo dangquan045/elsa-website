@@ -1084,13 +1084,7 @@ class PaymentLead(BaseLeadView):
                 email = json_data.get('Email')
                 if not email:
                     return HttpResponseRedirect(redirect_url)
-                membership = json_data.get('quantity_package')
-                if not membership:
-                    membership = json_data.get('Package')
-                    if not membership:
-                        membership = zoho.get_membership(json_data)
-                        # membership = zoho.package_sold_to_membership(json_data.get('Package_sold'))
-                membership = membership or 'lifetime_membership'
+                membership = zoho.get_membership(json_data)
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 lead_source = json_data['Lead_Source'] or ''
