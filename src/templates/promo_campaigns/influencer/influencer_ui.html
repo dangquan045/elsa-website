@@ -163,7 +163,7 @@
             width: 11.25vw;
         }
 
-        .hero-section .content-container .content h1 {
+        .hero-section .content-container .content > h1 {
             font-size: 3.2em;
             line-height: 1.25em;
             font-weight: 700;
@@ -2044,7 +2044,14 @@
     </style>
 
     {% block with_image_css %}{% endblock %}
-
+<style>
+    .time-divider {
+        position: absolute;
+        top: 20%;
+        right: 0;
+        font-size: 3rem;
+    }
+</style>
 </head>
 
 <body>
@@ -2071,6 +2078,31 @@
                         {% endif %}
                     </p>
                 {% endif %}
+                <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;{%if not extra_info or not extra_info.countdown %}visibility: hidden;{%endif%}">
+                    {%if extra_info and extra_info.real_countdown %}
+                    <script>
+                        var real_countdown = "{{extra_info.real_countdown|safe}}";
+                    </script>
+                    <div class="day col-3">
+                        <h1 id="day">11</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans 'Days' %}</h4>
+
+                    </div>
+                    <div class="hour col-3">
+                        <h1 id="hour">11</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans 'Hours' %}</h4>
+
+                    </div>
+                    <div class="minutes col-3">
+                        <h1 id="minutes">39</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans 'Minutes' %}</h4>
+                    </div>
+                    <div class="seconds col-3">
+                        <h1 id="seconds">26</h1>
+                        <h4 class="time-caption">{% trans 'Seconds' %}</h4>
+                    </div>
+                    {%endif%}
+                </div>
                 <div class="pricing-boxes inf-flex inf-justify-center {% if number_of_plans == 4 %} inf-flex-wrap {% endif %}">
                     {% for membership in package_of_discount_code %}
                         {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
@@ -2633,7 +2665,78 @@
 </body>
 
 </html>
+<script type="text/javascript">
+    var x = setInterval(function() {
+        if (!window.real_countdown) {
+            if (document.body.contains(document.getElementById("hour"))) {
+                // Get todays date and time
+                var now = new Date();
 
+                var hours = 23 - now.getHours();
+                var minutes = 59 - now.getMinutes();
+                var seconds = 60 - now.getSeconds();
+                // Display the result in the element with id="demo"
+                if (hours.toString().length === 1) {
+                    hours = '0' + hours;
+                }
+                if (minutes.toString().length === 1) {
+                    minutes = '0' + minutes;
+                }
+                if (seconds.toString().length === 1) {
+                    seconds = '0' + seconds;
+                }
+                document.getElementById("hour").innerHTML = hours;
+                document.getElementById("minutes").innerHTML = minutes;
+                document.getElementById("seconds").innerHTML = seconds;
+            }
+        } else {
+            if (Date.parse(real_countdown) <= Date.now()) {
+                document.querySelector(".count-down").style.visibility = "hidden";
+            } else {
+                if (document.body.contains(document.getElementById("day"))) {
+                    // Get todays date and time
+                    const end = Date.parse(real_countdown);
+                    var now = new Date();
+                    // get total seconds between the times
+                    var delta = Math.abs(end - now) / 1000;
+
+                    // calculate (and subtract) whole days
+                    var days = Math.floor(delta / 86400);
+                    delta -= days * 86400;
+
+                    // calculate (and subtract) whole hours
+                    var hours = Math.floor(delta / 3600) % 24;
+                    delta -= hours * 3600;
+
+                    // calculate (and subtract) whole minutes
+                    var minutes = Math.floor(delta / 60) % 60;
+                    delta -= minutes * 60;
+
+                    // what's left is seconds
+                    var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+                    if (days.toString().length === 1) {
+                        days = '0' + days;
+                    }
+                    if (hours.toString().length === 1) {
+                        hours = '0' + hours;
+                    }
+                    if (minutes.toString().length === 1) {
+                        minutes = '0' + minutes;
+                    }
+                    if (seconds.toString().length === 1) {
+                        seconds = '0' + seconds;
+                    }
+                    document.getElementById("day").innerHTML = days;
+                    document.getElementById("hour").innerHTML = hours;
+                    document.getElementById("minutes").innerHTML = minutes;
+                    document.getElementById("seconds").innerHTML = seconds;
+                }
+            }
+            
+        }
+        
+    }, 1000);
+</script>
 <!--benefits slider-->
 <script>
 
