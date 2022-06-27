@@ -14,11 +14,8 @@ stages:
   - production
 
 .deploy_template: &deploy_template
-  # before_script:
-    # - helm dependency update deploy/$PROJECT
-  #   - helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=15.7.6 redis
-  #   - if [ "$environment" == staging ]; then helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=10.14.4 postgresql &&
-  #     helm pull --untar  --untardir=deploy/website/charts --repo=https://charts.bitnami.com/bitnami --version=8.8.35 mysql; fi
+  before_script:
+    - kubectl config use-context $KUBE_CONTEXT 
   script:
     - deploy/scripts/setup_gpg.sh
     - helm dependency update deploy/$PROJECT
@@ -63,9 +60,6 @@ staging:
   variables:
     environment: staging
     KUBE_CONTEXT: "elsacorp/gl-agent:stag-agent"
-  before_script:
-    - kubectl config use-context $KUBE_CONTEXT    
-  # environment: staging
   when: manual
 
 production:
@@ -73,7 +67,7 @@ production:
   stage: production
   variables:
     environment: production
-  environment: production
+    KUBE_CONTEXT: "elsacorp/gl-agent:asia-prod-agent"
   when: manual
   allow_failure: false
   only:
