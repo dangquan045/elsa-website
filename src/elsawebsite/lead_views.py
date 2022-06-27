@@ -835,7 +835,11 @@ class MomoUrlDiscount(DiscountMultiAPI):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        return JsonResponse({'pay_url': res['momo_url']})
+        if 'momo_url' in res:
+            return JsonResponse({'pay_url': res['momo_url']})
+        else:
+            logger.warning(f'can not gen payment param {res}')
+            raise ValueError(f'can not gen payment param {res}')
 
 
 @validate_membership_decorator
@@ -988,26 +992,21 @@ class ShopeeQRCode(DiscountMultiAPI):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        obj = res[self.payment_method]
+        if self.payment_method in res:
+            obj = res[self.payment_method]
+        else:
+            logger.warning(f'can not gen payment param {res}')
+            raise ValueError(f'can not gen payment param {res}')
         if 'actual_amount' in res:
             obj['amount'] = res['actual_amount']
         return JsonResponse(obj)
 
 
-class ShopeeCode(DiscountMultiAPI):
+class ShopeeCode(ShopeeQRCode):
     http_method_names = ['get']
     get_api = 'gen shopee params'
     payment_method = 'shopee-mobile'
     gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
-
-    def get(self, request):
-        data = self.get_data(request.GET, request)
-        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
-        res = self.handle(data)
-        obj = res[self.payment_method]
-        if 'actual_amount' in res:
-            obj['amount'] = res['actual_amount']
-        return JsonResponse(obj)
 
 
 class PayooQRCode(DiscountMultiAPI):
