@@ -163,7 +163,7 @@
             width: 11.25vw;
         }
 
-        .hero-section .content-container .content h1 {
+        .hero-section .content-container .content > h1 {
             font-size: 3.2em;
             line-height: 1.25em;
             font-weight: 700;
@@ -2044,7 +2044,6 @@
     </style>
 
     {% block with_image_css %}{% endblock %}
-
 </head>
 
 <body>
@@ -2071,6 +2070,7 @@
                         {% endif %}
                     </p>
                 {% endif %}
+                {% include "pieces/countdown_inf.html" %}
                 <div class="pricing-boxes inf-flex inf-justify-center {% if number_of_plans == 4 %} inf-flex-wrap {% endif %}">
                     {% for membership in package_of_discount_code %}
                         {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
@@ -2630,9 +2630,6 @@
 </footer>
 <!-- Payment  -->
 {% block payment %}{% endblock %}
-</body>
-
-</html>
 
 <!--benefits slider-->
 <script>
@@ -2712,3 +2709,7 @@
     }
 
 </script>
+
+</body>
+
+</html>
