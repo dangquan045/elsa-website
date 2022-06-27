@@ -8,7 +8,7 @@
     }
     /* TODO: make this independent yo bootstrap css */
 </style>
-<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;{%if not extra_info or not extra_info.countdown %}visibility: hidden;{%endif%}">
+<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;{%if not extra_info or not extra_info.countdown %}display: none;{%endif%}">
     {%if extra_info and extra_info.real_countdown %}
     <script>
         var real_countdown = "{{extra_info.real_countdown|safe}}";
