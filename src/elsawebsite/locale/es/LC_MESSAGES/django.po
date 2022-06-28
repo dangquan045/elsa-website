@@ -237,7 +237,7 @@ msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay
 msgstr "Tu tiempo es valioso. La experiencia sin anuncios de ELSA Pro te ayudará a mantenerte concentrado y a completar las lecciones más rápidamente."
 
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr "Únete a millones de personas que hablan inglés con más confianza con ELSA"
+msgstr "Únete a millones de personas que ya hablan inglés gracias a ELSA"
 
 msgid "On iOS and Google Play"
 msgstr "En iOS y Google Play"
@@ -314,13 +314,13 @@ msgid "Based on learners who use ELSA for 10 minutes a day for three months."
 msgstr "Basado en alumnos que utilizan ELSA durante 10 minutos al día durante tres meses."
 
 msgid "see an improvement in<br>pronunciation"
-msgstr "Notaron una mejoría<br> en su pronunciación."
+msgstr "Han mejorado su <br>pronunciación."
 
 msgid "express higher confidence<br>in speaking English"
-msgstr "Expresaron haber adquirido <br>más confianza hablando inglés."
+msgstr "Han ganado confianza<br>al hablar inglés."
 
 msgid "feel they speak<br>more clearly"
-msgstr "Informaron que hablaban <br> y se comunicaban con más claridad."
+msgstr "Hablan<br> con mayor claridad."
 
 msgid "Stars"
 msgstr "Estrellas"
@@ -335,7 +335,7 @@ msgid "Downloads"
 msgstr "de descargas"
 
 msgid "Start Learning"
-msgstr "Comienza a aprender"
+msgstr "Comenzar a aprender"
 
 msgid "Take advantage of the exclusive discount and kick start your learning right away!"
 msgstr "¡Aprovecha el descuento exclusivo y comienza a aprender de inmediato!"
@@ -347,7 +347,7 @@ msgid "Not ready to subscribe?"
 msgstr "¿No estás listo para suscribirte?"
 
 msgid "Try the app FREE for 7 days instead."
-msgstr "Pruebe la aplicación GRATIS durante 7 días."
+msgstr "Prueba la aplicación GRATIS durante 7 días."
 
 msgid "Full price applied after 7 days"
 msgstr "El precio total se aplica después de 7 días"
@@ -356,7 +356,7 @@ msgid "Start Free Trial"
 msgstr "Iniciar prueba gratuita"
 
 msgid "Try 7-day ELSA Pro for free"
-msgstr "Prueba gratis ELSA Pro durante 7 días"
+msgstr "Prueba gratuita de 7 días"
 
 msgid "Start your subscription"
 msgstr "Comienza tu suscripción"
@@ -756,3 +756,6 @@ msgstr "Podría decirse que ELSA es una aplicación que perfecciona lo que he es
 
 msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
 msgstr "Es la primera vez que uso una aplicación para aprender inglés en un smartphone y me ayuda mucho a practicar la pronunciación correcta del inglés, sobre todo en términos médicos, hay muchos términos muy variados, todos ellos los aprendo desde la palma de mi mano a un coste muy asequible."
+
+msgid "Anybody Can Speak English Confidently"
+msgstr "Cualquiera puede hablar inglés con confianza"

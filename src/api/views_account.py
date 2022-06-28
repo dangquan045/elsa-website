@@ -290,7 +290,7 @@ class ProfileView(View):
             "self_proficiency": int(self_proficiency),
             "learning_purpose": learning_purpose,
             "learning_commitment": int(learning_commitment),
-            "finish_onboard": True,
+            "finish_onboard": False,
             "appsflyer_web_bundle_user_id": appsflyer,
             "finish_onboard_on_web": True
         }
