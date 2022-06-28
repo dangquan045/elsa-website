@@ -907,6 +907,9 @@ msgstr "ELSAはあなたの学習進捗状況を記録しているので、ど�
 msgid "Anybody can speak English confidently"
 msgstr "誰でも自信を持って英語を話すことができます。"
 
+msgid "Anybody Can Speak English Confidently"
+msgstr "誰でも自信を持って英語を話すことができます"
+
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "英語を喋っている時に、自分の強い中国語のアクセントを消すことはできないと思っていました。そんな時にこのアプリに出会いました。自分では気づけない発音の問題点を指摘してくれます。おかげで私の話し方は大幅に改善されています。"
 
@@ -1009,7 +1012,7 @@ msgid "express higher confidence<br>in speaking English"
 msgstr "自信を持って<br>英語を話せる"
 
 msgid "feel they speak<br>more clearly"
-msgstr "以上が気軽<br/>に話せるように"
+msgstr "よりはっきり話せるように<br>なったと感じる"
 
 msgid "Stars"
 msgstr "スター"
