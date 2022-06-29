@@ -168,6 +168,9 @@ msgstr "Es la primera vez que utilizo una aplicación móvil que me ayuda a  pra
 msgid "Digital Media Specialist"
 msgstr "Especialista en Medios Digitales"
 
+msgid "Days"
+msgstr "Dias"
+
 msgid "Hours"
 msgstr "Horas"
 

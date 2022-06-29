@@ -192,7 +192,10 @@ msgid "Practice your pronunciation"
 msgstr "Melhoria de pronúncia"
 
 msgid "Days"
-msgstr "Dias"
+msgstr "Días"
+
+msgid "Minutes"
+msgstr "Minutos"
 
 msgid "Mins"
 msgstr "Minutos"
@@ -649,6 +652,9 @@ msgstr "horas"
 
 msgid "minute"
 msgstr "minutos"
+
+msgid "seconds"
+msgstr "segundos"
 
 msgid "second"
 msgstr "segundos"
