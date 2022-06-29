@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
-msgstr "Layanan tidak tersedia. Kami mohon maaf atas ketidaknyamanan ini. Silakan coba lagi nanti."
+msgstr "Layanan tidak tersedia! Mohon maaf atas ketidaknyamanan ini. Silakan mencoba lagi nanti."
 
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr "Kami tidak dapat menemukan akun Anda. Silakan coba lagi nanti."
@@ -167,7 +167,7 @@ msgid "Login"
 msgstr "Login"
 
 msgid "Login with facebook"
-msgstr "Masuk dengan Facebook"
+msgstr "Login dengan Facebook"
 
 msgid "Forgot your password?"
 msgstr "lupa kata sandi Anda?"
@@ -314,6 +314,9 @@ msgstr "ELSA melacak kemajuan Anda sehingga Anda dapat melihat seberapa jauh per
 msgid "Anybody can speak English confidently"
 msgstr "berbicara Bahasa Inggris dengan lancar dan percaya diri"
 
+msgid "Anybody Can Speak English Confidently"
+msgstr "berbicara Bahasa Inggris dengan lancar dan percaya diri"
+
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Bergabunglah dengan jutaan orang yang lebih percaya diri berbicara dalam bahasa Inggris bersama ELSA"
 
@@ -327,7 +330,7 @@ msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
 msgid "off"
-msgstr "disko"
+msgstr "diskon"
 
 msgid "SELECT"
 msgstr "PILIH"
@@ -349,7 +352,7 @@ msgstr "Alat Untuk Melacak Kemajuan dan Pencapaian Anda"
 
 #, python-format
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Lebih dari %(number)s pelajaran ditata menjadi 22 keterampilan kunci yang diperlukan untuk menguasai pengucapan bahasa Inggris, dan pelajaran-pelajaran baru senantiasa ditambahkan."
+msgstr "Lebih dari %(number)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
 
 msgid "Ad-Free Experience"
 msgstr "Pengalaman Tanpa Iklan"
@@ -364,10 +367,10 @@ msgid "Customized Learning Plans"
 msgstr "Rencana Pembelajaran Terkustomisasi"
 
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
-msgstr "Kami terus menilai ulang pengucapan bahasa Inggris Anda, memberikan rencana pembelajaran harian terkustomisasi untuk membantu Anda meningkatkan kemampuan dengan cepat."
+msgstr "Kami menguji pengucapan bahasa inggris Anda, menyediakan pembelajaran yang terkustomisasi untuk membantu Anda meningkatkan kemampuan lebih cepat."
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
-msgstr "ELSA melacak kemajuan Anda sehingga Anda dapat melihat seberapa jauh perkembangan Anda. Anda mungkin akan terkejut melihat seberapa cepat Anda berkembang."
+msgstr "ELSA melacak kemajuan dan perkembangan Anda. Anda akan terkejut betapa cepatnya Anda berkembang."
 
 msgid "ELSA by the Numbers"
 msgstr "ELSA dalam Angka"
@@ -382,7 +385,7 @@ msgid "see an improvement in<br>pronunciation"
 msgstr "melihat peningkatan dalam<br>pengucapan"
 
 msgid "express higher confidence<br>in speaking English"
-msgstr "menunjukkan kepercayaan diri lebih tinggi<br>dalam berbicara bahasa Inggris"
+msgstr "Lebih percaya diri <br>berbicara bahasa inggris"
 
 msgid "feel they speak<br>more clearly"
 msgstr "merasa mereka berbicara <br>lebih jelas"

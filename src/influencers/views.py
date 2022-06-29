@@ -111,7 +111,7 @@ class InfluencerView(BaseLandingView):
                 campaign_text = {}
 
             prices = self.get_prices(request)
-            if prices.get('currency') != 'vnd' and user_language == 'vi':
+            if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
                 user_language = 'en'
                 set_lang(request, lang=user_language)
 

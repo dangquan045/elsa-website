@@ -260,6 +260,9 @@ msgstr "ELSA acompanha seu progresso para que você possa ver o quão longe voc�
 msgid "Anybody can speak English confidently"
 msgstr "Qualquer pessoa pode falar inglês com segurança"
 
+msgid "Anybody Can Speak English Confidently"
+msgstr "Qualquer pessoa pode falar inglês com segurança"
+
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Nunca pensei que seria capaz de me livrar do meu forte sotaque chinês ... Então descobri este app. Isso me ajudou a identificar problemas com a minha pronúncia que eu não conhecia ... Já houve uma grande melhoria na minha fala."
 
