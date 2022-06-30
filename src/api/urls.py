@@ -68,6 +68,7 @@ urlpatterns = [
 	url(r"^free_phone_voucher", login_required(views_report.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
 	url(r"^fundiin-order", login_required(views_fundiin.FundiinOrderView.as_view()), name="fundiin-view"),
 	url(r"^free_phone$", views.PhoneVerification.as_view(), name="free_phone"),
+	url(r"^free-phone-external-voucher$", views.PhoneVerificationExternalVoucher.as_view(), name="free_phone_external_voucher"),
 	# campaign
 	url(r"^vip-waiting$", views_campaign.VipWaittingList.as_view(), name="vip-waiting"),
 	url(r"^vip-waiting-email$", views_campaign.VipWaittingEmail.as_view(), name="vip-waiting-email"),

@@ -208,6 +208,7 @@
     var _signature = '';
     var _order_description = '';
     var _membership = '';
+    var _external = false;
     // Get the modal
     var modal = document.getElementById("voucher-modal");
     var phoneModal = document.getElementById("phone-modal");
@@ -215,13 +216,14 @@
     var span = document.getElementsByClassName("close");
 
     // When the user clicks on the button, open the modal
-    var showPhoneModal = function(phone, discount_second, signature, membership, order_description) {
+    var showPhoneModal = function(phone, discount_second, signature, membership, order_description, external) {
         document.getElementById("your-phone").innerText = phone;
         _phone = phone;
         _campaign = discount_second;
         _signature = signature;
         _membership = membership;
         _order_description = order_description;
+        _external = external;
         phoneModal.style.display = "block";
     }
     var submitPhoneCode = function(myself) {
@@ -240,7 +242,11 @@
                 document.getElementById("phone-verify-error-mess").innerText = "Invalid data";
             }
         };
-        xhttp.open("GET", `/api/free_phone?phone=${_phone}&campaign=${_campaign}&signature=${_signature}&membership=${_membership}&discount_second=${_campaign}&sms_number=${sms_number}`, true);
+        var URL = `/api/free_phone?phone=${_phone}&campaign=${_campaign}&signature=${_signature}&membership=${_membership}&discount_second=${_campaign}&sms_number=${sms_number}`;
+        if (_external) {
+            URL = `/api/free-phone-external-voucher?phone=${_phone}&campaign=${DISCOUNT_CODE}&signature=${_signature}&membership=${_membership}&discount_second=${_campaign}&sms_number=${sms_number}`;
+        }
+        xhttp.open("GET", URL, true);
         xhttp.send();
     }
 

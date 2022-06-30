@@ -28,7 +28,7 @@ from django.views.decorators.http import require_GET
 
 from api.views_fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT, Subscription
-from api.views import PhoneVerification
+from api.views import PhoneVerification, PhoneVerificationExternalVoucher
 from discount.models import DiscountCodeRestriction, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.landing_views import LandingPageDiscount
@@ -80,6 +80,7 @@ def membership_validator(view, req):
                         return False
                 return True
         return False
+
     if not _membership_validate():
         return HttpResponse('wrong membership!', status=400)
 
@@ -432,11 +433,11 @@ class DiscountAPI(BaseLeadView):
                 # new_price = self.get_new_price(discount_second, data)
 
                 memberships, dict_package_price_data = self.get_amount_second_discount_multi(data["membership"],
-                                                                            discount_second=discount_second,
-                                                                            discount_code=data['discount_code'],
-                                                                            currency=data['currency'],
-                                                                            method=data['method'],
-                                                                            )
+                                                                                             discount_second=discount_second,
+                                                                                             discount_code=data['discount_code'],
+                                                                                             currency=data['currency'],
+                                                                                             method=data['method'],
+                                                                                             )
                 _order_description, new_price = self.get_total_info(memberships, dict_package_price_data)
                 if is_valid and data['crm_id']:
                     # do not count external voucher reducing amount
@@ -462,8 +463,24 @@ class DiscountAPI(BaseLeadView):
                     'message': is_valid if is_valid else message,
                 }
             elif new_price <= sum_amount_external_vouchers:
-                # TODO: PhoneVerificationExternalVoucher
-                raise ValueError('Unhandled')
+                obj = data
+                obj['price_reducing_code'] = data['voucher']
+                obj.pop('voucher', None)
+                signature = PhoneVerificationExternalVoucher.send_sms_code(**data)
+
+                return {
+                    'status_code': 'OK',
+                    'free_voucher': {
+                        'signature': signature,
+                        'phone': data['phone'],
+                        'membership': data['membership'],
+                        'external': True
+                    },
+                    'can_apply': can_apply,
+                    'is_valid': is_valid,
+                    'new_price': new_price,
+                    'message': is_valid if is_valid else message,
+                }
             else:
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
@@ -544,9 +561,9 @@ class DiscountMultiAPI(DiscountAPI):
         :return:
         """
         discount_first = self.get_first_discount_multiple_membership_info_dict(data['membership'],
-                                                      discount_code=data['discount_code'],
-                                                      currency=data['currency'])
-        print(discount_first)
+                                                                               discount_code=data['discount_code'],
+                                                                               currency=data['currency'])
+        print(f'discount_first={discount_first}')
         if data['currency'] == 'usd':
             amount_order = discount_first['usd']
         else:

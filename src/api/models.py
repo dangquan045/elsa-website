@@ -649,6 +649,13 @@ class FreeVoucherPhoneLimit(ElsaModel):
         fields = ['phone', 'campaign', 'membership', 'voucher']
         return cls._update_or_create(fields, **kwargs)
 
+    @classmethod
+    def get(cls, **kwargs):
+        try:
+            return cls.objects.get(**kwargs)
+        except cls.DoesNotExist:
+            return None
+
 
 class ChatbotLead(ElsaModel):
     unique_fields = ['messenger_user_id']
