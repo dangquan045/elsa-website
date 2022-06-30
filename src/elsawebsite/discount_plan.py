@@ -119,6 +119,17 @@ class DiscountFirst:
             logging.warning(f'Missing membership {membership} on {self.plan} | '
                             f'{self.input_discount_code} {self.discount_code}')
             raise ValueError(f'Missing price for {membership} {self.input_discount_code} {self.discount_code}')
+
+        if 'first_cycle_percent' in self.plan and membership in self.plan['first_cycle_percent']:
+            first_cycle_percent = self.plan['discount_percent'][membership]
+        else:
+            first_cycle_percent = 0
+
+        if 'first_cycle_prices' in self.plan and membership in self.plan['first_cycle_prices']:
+            first_cycle_price = self.plan['first_cycle_prices'][membership]
+        else:
+            first_cycle_price = 0
+
         # TODO: using default code for missing membership
         data = {
             'currency': self.plan['currency'],
@@ -127,6 +138,8 @@ class DiscountFirst:
             'base_price': self.plan['base_prices'][membership],
             'discount_percent': self.plan['discount_percent'][membership],
             'discount_price': self.plan['discount_prices'][membership],
+            'first_cycle_percent': first_cycle_percent,
+            'first_cycle_price': first_cycle_price,
             'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en']).get(membership, membership.replace('_', '')),
         }
         if 'usd' in self.plan:
