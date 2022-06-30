@@ -464,16 +464,18 @@ class BasePaymentView(BaseView, s3.Converter):
             vnd_amount = amount
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
-        discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+        discount_percent = self.get_stripe_discount_percent(discount_code, currency, amount, membership)
         _membership_amount = usd_amount
-        multi_membership = MultiMembership()
-        package_dict = multi_membership.get_package_dict(membership=membership,
-                                                         discount_code=discount_code,
-                                                         currency=currency,
-                                                         price_reducing_code=price_reducing_code,
-                                                         voucher_dict={
-                                                             membership: voucher_list
-                                                         })
+        package_dict = {
+            membership: {
+                'quantity': quantity,
+                'amount': amount,
+                'currency': currency,
+                'vouchers': voucher_list,
+                'usd': usd_amount,
+                'usd_ratio': ratio
+            }
+        }
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
@@ -482,7 +484,6 @@ class BasePaymentView(BaseView, s3.Converter):
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
                                    package_dict=package_dict, )
-
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country},
@@ -496,7 +497,6 @@ class BasePaymentView(BaseView, s3.Converter):
                                          'usd_ratio': ratio,
                                          },
                           campaign_info={})
-        # return {}
 
     def auto_redeem(self, crm_id, voucher_dict, order_id, membership):
         try:
@@ -598,6 +598,20 @@ class BasePaymentView(BaseView, s3.Converter):
         else:
             page_template = 'pages/payment/new-en.html'
         return page_template
+
+    @staticmethod
+    def get_stripe_discount_percent(discount_code, currency, amount, membership):
+        try:
+            price = DiscountFirst(discount_code, currency).get(membership)
+            if amount == price.get('first_cycle_price', 0):
+                return price.get('first_cycle_percent', 0)
+            elif amount == price.get('discount_price', 0):
+                return price.get('discount_percent', 0)
+            else:
+                return 0
+        except:
+            logger.exception('get_discount_info')
+            return 0
 
     @staticmethod
     def get_discount_percent(discount_code, currency, amt, membership):
@@ -1092,8 +1106,8 @@ class MultiMembership:
 
         for name in memberships:
             order_description, amount_per_package = self.get_base_amount_single(name,
-                                                                         discount_code=discount_code,
-                                                                         currency=currency)
+                                                                                discount_code=discount_code,
+                                                                                currency=currency)
             amount_dict[name] = amount_per_package
 
         return amount_dict
@@ -1108,8 +1122,8 @@ class MultiMembership:
             for name in memberships:
                 quantity = memberships[name]
                 order_description, amount_per_package = self.get_base_amount_single(name,
-                                                                             discount_code=discount_code,
-                                                                             currency=currency)
+                                                                                    discount_code=discount_code,
+                                                                                    currency=currency)
                 if price_reducing_code != '':
                     discount_second = DiscountSecond(price_reducing_code)
                     if discount_second.calculating_code:
@@ -1542,7 +1556,7 @@ class BaseLead(BasePaymentView):
             'Discount_Code_Selling_Price': discount_code,
         }
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-                                                            _email) else _email
+                                                             _email) else _email
 
         query_dict = self.get_query_dict(request)
         post_data = request.POST.dict()
