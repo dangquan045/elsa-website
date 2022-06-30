@@ -30,7 +30,7 @@ from api.models import (
 )
 from configuration.data import get_elsa_info
 from elsawebsite import utils
-from elsawebsite.baseviews import BasePaymentViewVN, BaseView
+from elsawebsite.baseviews import BasePaymentViewVN, BaseView, BasePaymentView
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment_views import NewPayPal
 from elsawebsite.utils import fpt, voucher_util, payment_portal
@@ -1287,7 +1287,92 @@ class PhoneVerification(BaseView):
 
 
 class PhoneVerificationExternalVoucher(PhoneVerification):
-    pass
+    @staticmethod
+    def send_sms_code(**kwargs):
+        phone = kwargs['phone']
+        discount_code = kwargs['discount_code']
+        membership = kwargs['membership']
+        # one number be sent sms only one time
+        sms_number = FreeVoucherPhoneLimit.get_sms_number(phone, discount_code, membership)
+        if not sms_number:
+            sms_number = random.randint(10000, 100000)
+            try:
+                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"ELSA verification number {sms_number}")
+            except:
+                logger.exception('send sms error')
+            FreeVoucherPhoneLimit.new(campaign=discount_code,
+                                      sms_number=sms_number,
+                                      **kwargs)
+        signature = payment_portal.PayPalTweak.sign(f"{discount_code}_{sms_number}_{phone}_{membership}")
+        return signature
+
+    def gen_vouchers(self, phone, discount_code, membership, discount_second=None):
+        row = FreeVoucherPhoneLimit.get(phone=phone, campaign=discount_code, membership=membership)
+        if row:
+            vouchers = []
+            if row.voucher:
+                vouchers = row.voucher.split(',')
+            # In one campaign: Limitation: 1 phone number can not get > 1 voucher
+            if not vouchers:
+                data = row.data
+                payment_info = {
+                    'data_order': {
+                        'check_external_vouchers': data.get('check_external_vouchers', [])
+                    }
+                }
+                crm_id = data.get('crm_id')
+                order_no = f'{crm_id}_sms_{row.sms_number}'
+
+                # ORDER OF ARGUMENTS ARE IMPORTANT
+                obj = {
+                    'order_no': order_no,
+                    'crm_id': crm_id,
+                    '_type': data.get('type'),
+                    'customer_name': data.get('name'),
+                    'customer_country': 'VN',
+                    'customer_email': data.get('email'),
+                    'phone': phone,
+                    'lead_source': data.get('lead_source'),
+                    'discount_code': discount_code,
+                    'price_reducing_code': discount_second,
+                    'membership': membership,
+                    'quantity': 1,
+                    'amount': float(data.get('price')),
+                    'currency': 'vnd',
+                    'device': data.get('device'),
+                    'method': 'sms',
+                    'payment_info': payment_info,
+                }
+                voucher_list = BasePaymentView().success_payment(**obj)
+                # ['TELVIHA2DSYRXHA3A (Khóa học nói tiếng Anh ELSA 1 năm)']
+
+                voucher = ','.join(voucher_list)
+                voucher = re.sub(r"\([^()]*\)", "", voucher)
+                FreeVoucherPhoneLimit.save_voucher(phone=phone,
+                                                   campaign=discount_code,
+                                                   membership=membership,
+                                                   voucher=voucher.strip())
+                vouchers.append(voucher)
+            return vouchers
+        return None
+
+    def get(self, request):
+        phone = request.GET.get('phone')
+        discount_code = request.GET.get('campaign')
+        sms_number = request.GET.get('sms_number')
+        signature = request.GET.get('signature')
+        discount_second = request.GET.get('discount_second')
+        membership = request.GET.get('membership')
+        print(request.GET.dict())
+        if sms_number and signature and discount_code and phone:
+            check_signature = payment_portal.PayPalTweak.sign(f"{discount_code}_{sms_number}_{phone}_{membership}")
+            print(check_signature)
+            if signature == check_signature:
+                vouchers = self.gen_vouchers(phone, discount_code, membership, discount_second=discount_second)
+                return HttpResponse(json.dumps({'vouchers': vouchers}), content_type='application/json', status=200)
+            else:
+                return HttpResponse(json.dumps({'error': 'Invalid data'}), content_type='application/json', status=400)
+        return HttpResponse(json.dumps({'error': 'Invalid data'}), content_type='application/json', status=400)
 
 
 class ContactSubmit(BaseLandingPageView):

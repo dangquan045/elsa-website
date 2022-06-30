@@ -115,7 +115,8 @@
                     // alert(data);
                     let total_amount_discount = payment.discount;
                     if ('free_voucher' in data) {
-                        showPhoneModal("{{phone}}", voucher, data['free_voucher'].signature, "{{membership}}", DISCOUNT_FIRST.order_description)
+                        var external = ('external' in data['free_voucher']);
+                        showPhoneModal("{{phone}}", voucher, data['free_voucher'].signature, "{{membership}}", DISCOUNT_FIRST.order_description, external)
                         // showModal(data['free_voucher_list'][0], DISCOUNT_FIRST.order_description);
                         return;
                     }
