@@ -120,6 +120,7 @@ INSTALLED_APPS = [
     "influencers.apps.InfluencersConfig",
     "growth.apps.GrowthConfig",
     "configuration.apps.ConfigurationConfig",
+    "combo.apps.ComboConfig",
     "corsheaders",
     "discount.apps.DiscountConfig",
     "payoo.apps.PayooConfig",
