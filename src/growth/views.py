@@ -203,7 +203,7 @@ class ConfigAdd(View):
 class ConfigTool(View):
     _models = PageConfig
     keys = ['url_id', 'active', 'effective', 'expire', 'created']
-    _template = 'vn/free_voucher.html'
+    _template = 'vn/list_items.html'
     edit_url = 'edit/'
     add_url = 'new/'
     dup_url = 'dup/'
