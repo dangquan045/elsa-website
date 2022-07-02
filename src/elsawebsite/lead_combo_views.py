@@ -100,7 +100,9 @@ class ComboAjaxPayment(ComboInject):
         }
         if combo:
             new_param['Combo'] = combo.combo_name
+            new_param['combo_id'] = combo.id
             order_info['Combo'] = combo.combo_name
+            order_info['combo_id'] = combo.id
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
                                                             email) else email
         validate_info = self.validate_form(phone, name)
