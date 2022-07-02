@@ -41,3 +41,21 @@ class Combo(models.Model):
 
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def _get_one(cls, **kwargs):
+        try:
+            return cls.objects.get(**kwargs)
+        except cls.DoesNotExist:
+            return None
+
+    @classmethod
+    def get_combo_by_id(cls, combo_id):
+        return cls._get_one(id=combo_id)
+
+    def get_total_info(self):
+        _ = self.data
+        order_description = ' and '.join(
+            [f'{_[name]["quantity"]} x {name}' for name in _ if _[name]])
+        amount_order = sum( [_[name]["quantity"] * _[name]["price"] for name in _ if _[name]])
+        return order_description, amount_order
