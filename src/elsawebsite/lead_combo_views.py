@@ -172,6 +172,9 @@ class ComboPayooForm(ComboInject):
         membership_dict = _['membership_dict']
         order_description = _['order_description']
         amount_order = _['amount_order']
+        combo_id = False
+        if combo:
+            combo_id = combo.id
         if not combo and not self.validate_membership(membership, membership_dict=membership_dict):
             return HttpResponse(json.dumps({'record_id': '', 'error': 'incorrect membership'}),
                                 content_type='application/json')
@@ -185,5 +188,5 @@ class ComboPayooForm(ComboInject):
                                                 email, record_id, discount_code, data_type=_type,
                                                 lead_source=lead_source,
                                                 domain=f'{parsed_url.scheme}://{parsed_url.netloc}',
-                                                combo=combo.id)
+                                                combo=combo_id)
                                        ), content_type='application/json')
