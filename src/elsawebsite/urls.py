@@ -41,6 +41,7 @@ urlpatterns = [
     url(r'^inf/', include('influencers.urls')),
     url(r'^amb/', include('influencers.url_ambassadors')),
     url(r'^ema/', include('growth.urls')),
+    url(r'^combo/', include('combo.urls')),
     url(r'^config/', include('configuration.urls')),
     url(r'^zohoelsa/', include('zohoelsa.urls')),
     url(r"^youglish$", views.Youglish.as_view(), name="youglish"),

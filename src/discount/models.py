@@ -78,6 +78,8 @@ class DiscountCode(models.Model):
     k12_book_4_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     k12_book_5_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     k12_book_6_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_7_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    k12_book_10_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     k12_book_1_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     k12_book_2_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
@@ -85,6 +87,8 @@ class DiscountCode(models.Model):
     k12_book_4_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     k12_book_5_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     k12_book_6_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_7_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    k12_book_10_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     # oxford_starter_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     # oxford_elementary_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
@@ -217,6 +221,8 @@ class DiscountCode(models.Model):
             "K12_BOOK_4": [self.k12_book_4_percent, self.k12_book_4_money],
             "K12_BOOK_5": [self.k12_book_5_percent, self.k12_book_5_money],
             "K12_BOOK_6": [self.k12_book_6_percent, self.k12_book_6_money],
+            "K12_BOOK_7": [self.k12_book_7_percent, self.k12_book_7_money],
+            "K12_BOOK_10": [self.k12_book_10_percent, self.k12_book_10_money],
         }
 
     def apply_discount(self, price, memberships):
