@@ -310,3 +310,29 @@ class ProfileView(View):
             logger.warning(f"User update failed: {headers} {body} {response.text}")
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
 
+
+class GetUserByEmail(View):
+    def get(self, request):
+        email = request.GET.get('email')
+        s = Session()
+        payload = {"email": [email], "ts": int(time.time())}
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            url = settings.STAGING_URL + '/i/api/2/customers'
+        else:
+            url = settings.PRODUCTION_URL + '/i/api/2/customers'
+        raw = Request(method="GET", url=url, params=payload)
+        cooked = s.prepare_request(raw)
+        url_parts = urlparse(cooked.url)
+        data = url_parts.query
+        cooked.headers["ELSA_SIGNATURE"] = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                                                    data.encode("UTF-8"), hashlib.sha256).hexdigest()
+        cooked.headers["ELSA_ACCESS"] = settings.VOUCHER_ELSA_ACCESS
+        rsp = s.send(cooked)
+        if rsp.status_code != 200:
+            logger.warning("Error when getting user information: %s", rsp.text)
+            return HttpResponse(json.dumps({'is_ELSA_user': False}), content_type='application/json', status=400)
+        # Extract the user info
+        customers = rsp.json().get("customers")
+        if not customers:
+            return HttpResponse(json.dumps({'is_ELSA_user': False}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'is_ELSA_user': True}), content_type='application/json', status=200)

@@ -91,5 +91,6 @@ urlpatterns = [
 	url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
 	url(r"^elsa-config$", views.ElsaGlobalConfig.as_view(), name="elsa-config"),
 	url(r"^campaign/k12$", views_campaign.registerCampaignK12.as_view(), name="campaign-registration"),
+	url(r"^get-user-by-email$", views_account.GetUserByEmail.as_view(), name="get-user-by-email"),
 ]
 
