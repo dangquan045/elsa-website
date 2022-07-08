@@ -249,8 +249,13 @@ class SignUp(LoginView):
             )
 
         elif response.status_code == 409:
-            # _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Account already exists. Please log in.'
             _error = ugettext('Email already exists. Please sign in.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 441:
+            _error = ugettext('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 442:
+            _error = ugettext('This email address is already linked to a Facebook account. Please login via Facebook.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif response.status_code == 422:
             _error = ugettext("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")

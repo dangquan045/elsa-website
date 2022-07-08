@@ -55,7 +55,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     server = request.POST.get('server')
     if not session_token:
         return render(request, template_login,
-                      {'error': ugettext_lazy('Losing session, please login again!'),
+                      {'error': ugettext_lazy('Session expired, please login again!'),
                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
     session_context = {"server": server, "session_token": session_token,
                        'captcha_invalid': ugettext_lazy('Invalid captcha'),
@@ -101,7 +101,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
             elif 'Invalid elsa auth credentials' in error:
                 return render(request, template_login,
-                              {'error': ugettext_lazy('Losing session, please login again!'),
+                              {'error': ugettext_lazy('Session expired, please login again!'),
                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
             else:
                 logger.warning('Redeem voucher: unexpected case')
@@ -377,8 +377,13 @@ class SignUp(LoginView):
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
         elif response.status_code == 409:
-            # _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
             _error = ugettext_lazy('Email already exists. Please sign in.')
+            return self.error_case(request, _error)
+        elif response.status_code == 441:
+            _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
+            return self.error_case(request, _error)
+        elif response.status_code == 442:
+            _error = ugettext_lazy('This email address is already linked to a Facebook account. Please login via Facebook.')
             return self.error_case(request, _error)
         elif response.status_code == 422:
             _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")

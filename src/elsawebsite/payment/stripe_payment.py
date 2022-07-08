@@ -157,7 +157,7 @@ class StripeSubNotify(BaseStripePayment):
                     'usd': 0,
                     'usd_ratio': 1
                 }
-
+        voucher_list = [f'{membership} stripe subscription'] + voucher_list
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method,
@@ -470,7 +470,7 @@ class StripeNotify(BaseStripePayment):
                                 'usd': 0,
                                 'usd_ratio': 1
                             }
-
+                    voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
                     self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                               membership, usd_amount, formatted_date=formatted_date, device=device,
                                               method=self._method, package_dict=package_dict, lead_source=lead_source)

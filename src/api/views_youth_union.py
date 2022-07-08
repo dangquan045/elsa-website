@@ -145,6 +145,12 @@ class YouthRegistrationApi(View):
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập.'
             raise ValueError(_error)
+        elif response.status_code == 441:
+            _error = 'Email liên kết với tài khoản Facebook này đã đăng ký. Vui lòng đăng nhập bằng email đó hoặc đăng ký bằng tài khoản Facebook khác.'
+            raise ValueError(_error)
+        elif response.status_code == 442:
+            _error = 'Email này liên kết với một tài khoản Facebook. Vui lòng đăng nhập với  Facebook.'
+            raise ValueError(_error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
             raise ValueError('Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
