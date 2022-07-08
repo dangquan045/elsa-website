@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 
 from api import views_fundiin
 from elsawebsite import payment_views, baseviews
+from elsawebsite.payment import stripe_payment
 from elsawebsite import lead_views
 from elsawebsite import landing_views
 
@@ -18,7 +19,6 @@ urlpatterns = [
     url(r"^get-payoo-form$", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-payoo-form-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-form-discount"),
     url(r"^get-payoo-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-discount"),
-    url(r"^get-stripe-sub_order$", lead_views.StripeSubOrder.as_view(), name="get-stripe-sub_order"),
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^get-shopee-qr-code", lead_views.ShopeeQRCode.as_view(), name="get-shopee-qr"),
     url(r"^get-shopee-code", lead_views.ShopeeCode.as_view(), name="get-shopee"),
@@ -38,12 +38,14 @@ urlpatterns = [
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
     # Stripe
-    url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
-    url(r"^thank-you/sub_stripe", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_get"),
-    url(r"^thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
-    url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
-    url(r"^stripe/checkout$", payment_views.StripeCheckout.as_view(), name="stripe_checkout"),
-    url(r"^stripe/check-lead-source", payment_views.AjaxCheckLeadByOrder.as_view(), name="stripe_check_lead_source"),
+    url(r"^get-stripe-sub_order$", stripe_payment.StripeSubOrder.as_view(), name="get-stripe-sub_order"),
+    url(r"^check-discount-stripe-onetime", stripe_payment.StripeOnetimeOrder.as_view(), name="check-discount-stripe"),
+    url(r"^notify_stripe_subscription$", stripe_payment.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
+    url(r"^thank-you/sub_stripe", stripe_payment.StripeSubNotify.as_view(), name="notify_stripe_sub_get"),
+    url(r"^thank-you/stripe", stripe_payment.StripeNotify.as_view(), name="return_stripe_get"),
+    url(r"^notify_stripe$", stripe_payment.StripeNotify.as_view(), name="notify_stripe_post"),
+    url(r"^stripe/checkout$", stripe_payment.StripeCheckout.as_view(), name="stripe_checkout"),
+    url(r"^stripe/check-lead-source", stripe_payment.AjaxCheckLeadByOrder.as_view(), name="stripe_check_lead_source"),
     # Fundiin
     url(r"^fundiin/update_tags$", views_fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
     url(r"^fundiin/update_payment$", views_fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
@@ -94,6 +96,5 @@ urlpatterns = [
     url(r"^check-discount-xendit$", lead_views.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
     url(r"^check-discount-qr$", lead_views.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
     url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
-    url(r"^check-discount-stripe-onetime", lead_views.DiscountAPIStripeOnetime.as_view(), name="check-discount-stripe"),
     url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
 ]

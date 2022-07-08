@@ -228,7 +228,8 @@ class ShopeeTweak(VNTweak):
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[]):
+                      data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[],
+                      combo=False):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
     partner_code = settings.MOMO_PARTNER_CODE
@@ -253,6 +254,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
                                              "amount": amount,
                                              "check_external_vouchers": check_external_vouchers,
                                              "actual_amount": _amount,
+                                             "combo": combo,
                                          }
                                          )
 
@@ -285,7 +287,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
 def generate_payoo_order(amount, order_description, membership, name, phone, email, crm_id,
                          discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
                          domain=settings.DOMAIN,
-                         check_external_vouchers=[]):
+                         check_external_vouchers=[], combo=False):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
     order_description = urllib.parse.quote(order_description)
@@ -311,6 +313,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                               "amount": amount,
                                               "check_external_vouchers": check_external_vouchers,
                                               "actual_amount": _amount,
+                                              "combo": combo,
                                           }
                                           )
 
@@ -365,7 +368,7 @@ def covert_time_delta(delta_minute='', delta_days=''):
 def generate_payoo_qr(amount, order_description, membership, name, phone, email, crm_id, discount_code,
                       price_reducing_code='', data_type='LEAD', lead_source='',
                       domain=settings.DOMAIN,
-                      check_external_vouchers=[]):
+                      check_external_vouchers=[], combo=False):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
     message_code = {
@@ -412,6 +415,7 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                                               "amount": amount,
                                               "check_external_vouchers": check_external_vouchers,
                                               "actual_amount": _amount,
+                                              "combo": combo,
                                           }
                                           )
 
@@ -493,18 +497,18 @@ def generate_redirect_shopee_signature(queystring, key):
 
 def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                       check_external_vouchers=[]):
+                       check_external_vouchers=[], combo=False):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='qr', check_external_vouchers=check_external_vouchers)
+                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo)
 
 
 def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                           check_external_vouchers=[]):
+                           check_external_vouchers=[], combo=False):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='mobile', check_external_vouchers=check_external_vouchers)
+                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo)
 
 
 def get_shopee_pay_status(order_no, amount, method="qr"):
@@ -538,7 +542,8 @@ def get_shopee_pay_status(order_no, amount, method="qr"):
 
 
 def generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source='', method='qr', check_external_vouchers=[]):
+                            data_type='LEAD', price_reducing_code='', lead_source='', method='qr',
+                            check_external_vouchers=[], combo=False):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     amount_order = max(int(_amount), 0) * 100
     message_code = {
@@ -577,6 +582,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
                                               "amount": amount,
                                               "check_external_vouchers": check_external_vouchers,
                                               "actual_amount": _amount,
+                                              "combo": combo,
                                           })
     mobile_params = {}
     if method == 'mobile':

@@ -1,0 +1,525 @@
+import base64
+import datetime
+import json
+import logging
+import time
+import uuid
+from urllib import parse
+
+from dateutil.relativedelta import relativedelta
+from django.conf import settings
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import render
+from django.template.loader import get_template
+from django.views import View
+
+from elsawebsite.discount_plan import DiscountFirst
+from elsawebsite.lead_views import validate_membership_decorator
+from elsawebsite.payment.base import BaseGlobalPayment
+
+from api.models import SuccessPayment
+from elsawebsite.utils import payment_portal, get_ip
+from elsawebsite.utils import email as email_sender
+from elsawebsite.utils.payment_portal import StripeSubTweak, StripeOnetimeTweak
+from elsawebsite.landing_views import BaseLandingView
+
+logger = logging.getLogger(__name__)
+
+
+class BaseStripePayment(BaseGlobalPayment):
+    email_template_folder = 'emails'
+    to_email = 'cs@elsanow.io'
+
+    def send_email_sub_stripe(self, name, to_email, template, subject, **kwargs):
+        try:
+            plaintext = get_template(f'{self.email_template_folder}/{template}.txt')
+            htmly = get_template(f'{self.email_template_folder}/{template}.html')
+
+            d = {
+                'name': name,
+                'customer_email': to_email,
+                **kwargs,
+            }
+
+            subject, from_email = subject, settings.EMAIL_HOST_USER
+            to_list = [parse.unquote(to_email), self.to_email]
+            text_content = plaintext.render(d)
+            html_content = htmly.render(d)
+            email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
+        except Exception as e:
+            logger.exception("Send Email failed")
+
+
+@validate_membership_decorator
+class StripeSubOrder(BaseStripePayment):
+    http_method_names = ['get']
+
+    def get(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', '')
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
+        session_token = request.GET.get('session_token', '')
+        pay_with_account = request.GET.get('pay_with_account', '')
+
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
+
+        user_token = ''
+        extra_info = {
+            'token': session_token,
+            'pay_with_account': pay_with_account,
+        }
+
+        if pay_with_account == 'true':
+            msg = f"{session_token} {int(time.time())}"
+            base64_bytes = base64.b64encode(msg.encode('ascii'))
+            user_token = base64_bytes.decode('ascii')
+
+        obj = {
+            'order_id': payment_portal.generate_stripe_sub_order(amount_order,
+                                                                 order_description,
+                                                                 membership,
+                                                                 name,
+                                                                 phone,
+                                                                 email,
+                                                                 record_id,
+                                                                 discount_code,
+                                                                 data_type=_type,
+                                                                 lead_source=lead_source,
+                                                                 extra_info=extra_info),
+            'user_token': user_token,
+        }
+        return HttpResponse(json.dumps(obj), content_type='application/json')
+
+
+# @log_api_method
+class StripeSubNotify(BaseStripePayment):
+    _default_currency = 'usd'
+    _tweak = StripeSubTweak
+    _method = settings.STRIPE_METHOD
+
+    @staticmethod
+    def get_stripe_discount_percent(discount_code, currency, amount, membership):
+        try:
+            price = DiscountFirst(discount_code, currency).get(membership)
+            if amount == price.get('first_cycle_price', 0):
+                return price.get('first_cycle_percent', 0)
+            elif amount == price.get('discount_price', 0):
+                return price.get('discount_percent', 0)
+            else:
+                return 0
+        except:
+            logger.exception('get_discount_info')
+            return 0
+
+    def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email,
+                                   phone, lead_source, discount_code, price_reducing_code, membership, quantity,
+                                   amount, currency, device, method, payment_info):
+        now = datetime.datetime.now()
+        formatted_date = now.strftime("%Y-%m-%d")
+        ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
+        if currency.lower() == 'vnd':
+            vnd_amount = amount
+        else:
+            vnd_amount = self.convert_usd_to_vnd(usd_amount)
+
+        voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
+        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+        discount_percent = self.get_stripe_discount_percent(discount_code, currency, amount, membership)
+        _membership_amount = usd_amount
+        package_dict = {
+            membership: {
+                'quantity': quantity,
+                'amount': amount,
+                'currency': currency,
+                'vouchers': [f'{membership} stripe subscription'],  # for subscription we dont need voucher
+                'usd': usd_amount,
+                'usd_ratio': ratio
+            }
+        }
+        for name in voucher_dict:
+            if name not in package_dict:
+                package_dict[name] = {
+                    'quantity': 1,
+                    'price': 0,
+                    'amount': 0,
+                    'currency': currency,
+                    'vouchers': voucher_dict[name],
+                    'usd': 0,
+                    'usd_ratio': 1
+                }
+        voucher_list = [f'{membership} stripe subscription'] + voucher_list
+        self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                         membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                         price_reducing_code=price_reducing_code, method=method,
+                                         lead_source=lead_source, package_dict=package_dict, )
+        self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                   price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
+                                   package_dict=package_dict, )
+
+        self.save_payment(crm_id, lead_source, method.lower(),
+                          user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                     'type': _type, 'country': customer_country},
+                          payment_info={'data': payment_info},
+                          discount_info={'voucher': voucher_list, 'membership': membership,
+                                         'amount': amount, 'currency': currency,
+                                         'discount_code': discount_code,
+                                         'price_reducing_code': price_reducing_code,
+                                         'vnd': vnd_amount,
+                                         'usd': usd_amount,
+                                         'usd_ratio': ratio,
+                                         },
+                          campaign_info={})
+
+    def get_order_no(self, _id, payment_info):
+        # unique id on dynamodb table
+        return self._tweak.build_order_no(_id)
+
+    def get(self, request):
+        page_template = 'pages/payment/thank-you-stripe.html'
+        is_trial = request.GET.get('is_trial', False) == 'true'
+        return render(request, page_template, {
+            'environ': settings.ENVIRON,
+            'is_trial': is_trial,
+            'method': 'stripe',
+            "amt": request.GET.get('amount', 0),
+            "currency": request.GET.get('currency', '').upper(),
+        })
+
+    def post(self, request):
+        body = json.loads(request.body.decode('utf-8'))
+        logger.info(f'[StripeSubNotify] {body}')
+        event = body.get('event', '')
+        data = body.get('data', {})
+        payment_request_id = data.get('order_id')
+        payment_info = {}
+        quantity = data.get('quantity') or 1
+        device = ''
+        method = self._method
+        phone = ''
+        amount = data.get('revenue') or data.get('amount')
+        currency = data.get('currency') or self._default_currency
+        status = data.get('status')
+        next_bill = data.get('next_bill')
+        start = data.get('start')
+        order_no = self.get_order_no(payment_request_id, payment_info)
+        payment_info = self._tweak.get_user_info(order_no)
+        if len(payment_info) > 1:
+            crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                payment_info
+            customer_email = c_email
+            customer_name = name
+            if event == 'TrialStarted':
+                subject = 'Your Free Trial to Elsa Pro starts now!'
+                template = 'sub-stripe-trial'
+                alternative_start_date = datetime.datetime.utcnow()
+                alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
+                if membership == 'one_year_credit':
+                    membership_name = 'annual'
+                elif membership == 'two_years_credit':
+                    membership_name = '2-year'
+                elif membership == 'six_months_credit':
+                    membership_name = '6-month'
+                elif membership == 'three_months_credit':
+                    membership_name = '3-month'
+                elif membership == 'one_month_credit':
+                    membership_name = '1-month'
+                else:
+                    membership_name = '1-day'
+
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,
+                                           **{'membership': membership, 'membership_name': membership_name,
+                                              'start_trial_date': alternative_start_date.strftime("%B %d, %Y"),
+                                              'end_trial_date': alternative_next_billing_date.strftime("%B %d, %Y")})
+            elif event == 'NewSubscription':
+                subject = 'ELSA Pro Purchase Confirmation'
+                template = 'sub-stripe-new'
+                alternative_start_date = datetime.datetime.utcnow()
+                if membership == 'one_year_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
+                elif membership == 'two_years_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
+                elif membership == 'six_months_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
+                elif membership == 'three_months_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
+                elif membership == 'one_month_credit':
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
+                else:
+                    alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
+
+                self.send_email_sub_stripe(customer_name, customer_email, template, subject,
+                                           **{'currency': currency,
+                                              'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
+                                              'start_date': alternative_start_date.strftime("%B %d, %Y")})
+
+            if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
+                if status == 'active':
+                    country = get_ip(request)
+                    self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, country,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    amount, currency.lower(),
+                                                    device, method, payment_info)
+
+        return HttpResponse(json.dumps(body), content_type='application/json')
+
+
+@validate_membership_decorator
+class StripeOnetimeOrder(BaseStripePayment):
+    default_currency = 'usd'
+
+    def post(self, request):
+        device = ''
+        voucher = ''
+        membership = request.POST.get('membership', '')
+        c_email = request.POST.get('email', '')
+        crm_id = request.POST.get('crm_id', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        discount_code = request.POST.get('discount_code', '')
+        currency = request.POST.get('currency', self.default_currency)
+        _type = request.POST.get('type', 'LEAD')
+        lead_source = request.POST.get('lead_source', '')
+        session_token = request.POST.get('session_token', '')
+        pay_with_account = request.POST.get('pay_with_account', '')
+        order_no = request.POST.get('order_no', '')
+
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
+
+        user_token = ''
+        extra_info = {
+            'token': session_token,
+            'pay_with_account': pay_with_account,
+        }
+
+        if pay_with_account == 'true':
+            msg = f"{session_token} {int(time.time())}"
+            base64_bytes = base64.b64encode(msg.encode('ascii'))
+            user_token = base64_bytes.decode('ascii')
+
+        json_data = {
+            'discount_code': discount_code,
+            'crm_id': crm_id,
+            'user_token': user_token
+        }
+
+        if order_no:
+            payment_info = payment_portal.StripeOnetimeTweak.get_user_info(order_no)
+            if payment_info:
+                json_data['order_no'] = order_no
+                return json_data
+
+        session = payment_portal.StripeOnetimeTweak.combine_info(membership,
+                                                                 phone,
+                                                                 c_email,
+                                                                 discount_code,
+                                                                 voucher,
+                                                                 _type,
+                                                                 name,
+                                                                 str(amount_order),
+                                                                 currency,
+                                                                 lead_source,
+                                                                 crm_id,
+                                                                 device)
+        json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(crm_id,
+                                                                                  session=session,
+                                                                                  data=extra_info)
+        return JsonResponse({
+                    'status_code': 'OK',
+                    'can_apply': True,
+                    'is_valid': True,
+                    'new_price': amount_order,
+                    'actual_amount': amount_order,
+                    'message': 'OK',
+                    **json_data
+                })
+
+
+# @log_api_method
+class StripeNotify(BaseStripePayment):
+    _tweak = StripeOnetimeTweak
+    _method = settings.STRIPE_METHOD
+
+    @staticmethod
+    def get_name(customer_country):
+        if customer_country == 'VN':
+            return 'quý khách hàng'
+        elif customer_country == 'JP':
+            return ''
+        elif customer_country == 'TH':
+            return ''
+        else:
+            return 'Sir/Madam'
+
+    def check_vouchers(self, order_no):
+        is_redeemed = False
+        voucher_list = []
+        voucher_created = False
+        auto_redeem_failed = False
+        crm_id = order_no.replace(self._method, '')
+        discount_info = {}
+        lead_source = ''
+        try:
+            if crm_id != '':
+                data = SuccessPayment.get(crm_id=crm_id)
+                if data is not None:
+                    is_redeemed = True
+                    voucher_created = True
+                    discount_info = data.discount_info
+                    voucher_list = discount_info.get('voucher')
+                    lead_source = data.lead_source
+        except Exception as e:
+            logger.exception(f'StripeNotify check_vouchers {str(e)}')
+            pass
+
+        return voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source
+
+    def get(self, request):
+        page_template = 'pages/payment/thank-you-stripe.html'
+        is_check_voucher = request.GET.get('is_check_voucher', '0')
+        order_no = request.GET.get('order_id', '')
+        is_trial = False  # one-time
+
+        voucher_created, voucher_list, is_redeemed, auto_redeem_failed, discount_info, lead_source = \
+            self.check_vouchers(order_no)
+
+        # ajax call
+        if is_check_voucher == '1':
+            return HttpResponse(json.dumps({
+                "voucher_created": voucher_created,
+                "voucher_list": voucher_list,
+                "auto_redeem_failed": auto_redeem_failed,
+                "is_redeemed": is_redeemed,
+                "lead_source": lead_source,
+                "order_id": order_no,
+            }), content_type='application/json')
+
+        return render(request, page_template, {
+            "is_onetime": True,
+            "voucher_created": voucher_created,
+            "voucher_list": voucher_list,
+            "auto_redeem_failed": auto_redeem_failed,
+            "is_redeemed": is_redeemed,
+            'environ': settings.ENVIRON,
+            "method": "stripe",
+            "is_trial": is_trial,
+            "amt": request.GET.get('amount', 0),
+            "currency": request.GET.get('currency', '').upper(),
+            "discount_info": discount_info,
+            "lead_source": lead_source,
+            "order_id": order_no,
+        })
+
+    def post(self, request):
+        body = json.loads(request.body.decode('utf-8'))
+        logger.info(f'[StripeNotify] {body}')
+
+        event = body.get('event', '')
+        if event == 'Succeeded':
+            data = body.get('data', {})
+            order_no = data.get('order_id', '')
+            try:
+                payment_info = self._tweak.get_user_info(order_no)
+                if payment_info:
+                    membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, \
+                    lead_source, crm_id, device = payment_info
+                    quantity = 1
+                    # get amount / currency from webhook
+                    amount = float(data.get('revenue') or data.get('amount'))
+                    currency = data.get('currency')
+                    discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
+                    ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
+                    voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+
+                    package_dict = {
+                        membership: {
+                            'quantity': quantity,
+                            'amount': amount,
+                            'currency': currency,
+                            'vouchers': [f'{membership} onetime stripe payment'],
+                            'usd': usd_amount,
+                            'usd_ratio': ratio
+                        }
+                    }
+                    for name in voucher_dict:
+                        if name not in package_dict:
+                            package_dict[name] = {
+                                'quantity': 1,
+                                'price': 0,
+                                'amount': 0,
+                                'currency': currency,
+                                'vouchers': voucher_dict[name],
+                                'usd': 0,
+                                'usd_ratio': 1
+                            }
+                    voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
+                    self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
+                                              membership, usd_amount, formatted_date=formatted_date, device=device,
+                                              method=self._method, package_dict=package_dict, lead_source=lead_source)
+                    self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
+                                        membership, usd_amount, formatted_date=formatted_date, device=device,
+                                        method=self._method, package_dict=package_dict, lead_source=lead_source)
+                    self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
+                                      user_info={'email': c_email},
+                                      payment_info={'data': payment_info},
+                                      discount_info={'voucher': voucher_list, 'membership': membership,
+                                                     'amount': usd_amount, 'currency': 'USD',
+                                                     'payment_amount': amount, 'payment_currency': currency,
+                                                     'discount_code': discount_code,
+                                                     'price_reducing_code': price_reducing_code},
+                                      campaign_info={})
+                    if len(list(voucher_dict.keys())) > 0:
+                        if name == '':
+                            name = self.get_name('')
+                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
+
+                    subject = 'Lifetime ELSA Pro Purchase Confirmation'
+                    template = 'onetime-stripe-en'
+                    self.send_email_sub_stripe(name, c_email, template, subject)
+            except Exception as e:
+                email_sender.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
+                logger.exception(f'StripeNotify {str(e)}')
+                pass
+
+        return HttpResponse(json.dumps(body), content_type='application/json')
+
+
+class StripeCheckout(BaseLandingView):
+    def get(self, request):
+        page_template = 'pages/payment/stripe/checkout.html'
+        return render(request, page_template, {
+                'environ': settings.ENVIRON,
+                'prices': self.get_prices(request),  # base on self.prefix
+            })
+
+
+class AjaxCheckLeadByOrder(View):
+    def get(self, request):
+        order_id = request.GET.get('order_id', '')
+        lead_source = ''
+        try:
+            data = SuccessPayment.get(crm_id=order_id)
+            if data is not None:
+                lead_source = data.lead_source
+        except Exception as e:
+            logger.exception(f'Get StripeNotify {str(e)}')
+            pass
+        return HttpResponse(json.dumps({'lead_source': lead_source}), content_type='application/json')

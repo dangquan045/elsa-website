@@ -26,12 +26,12 @@ Run with docker on local
 docker-compose build
 ```
 ##### Case 1: Using available database
-on docker-compose.yml open comment `network_mode: bridge`
+on docker-compose.yml open the comment `network_mode: bridge`
 on your .env file, set `DATABASES_HOST=host.docker.internal`
 ```bash
 docker-compose up
 ```
-##### Case 2: Using new database
+##### Case 2: Using your new local database -> need to run the first migration
 on your .env file, set `DATABASES_HOST=db`
 ####### migrations
 on docker-compose.yml open comment `entrypoint: python3 manage.py migrate`

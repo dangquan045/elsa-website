@@ -41,4 +41,5 @@
 # from .tests.test_momo import Command
 # from .tests.test_gsheet_id import Command
 # from .tests.test_login_session import Command
-from .tests.test_voucher_amount import Command
+# from .tests.test_voucher_amount import Command
+from .tests.test_combo_json import Command
