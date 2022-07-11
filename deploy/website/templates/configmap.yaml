@@ -90,6 +90,11 @@ data:
         proxy_set_header   Host $host;
       }
 
+      location = /braze-service-worker.js {
+        proxy_pass         http://{{ .Values.nginx.s3_url }}/braze-service-worker.js;
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
 
       # ---------------- WEBSITE ---------------------------
       # Influencer #
