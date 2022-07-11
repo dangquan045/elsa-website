@@ -6,28 +6,45 @@ import time
 import uuid
 from urllib import parse
 
-from dateutil.relativedelta import relativedelta
 from django.conf import settings
 from django.contrib.admin.utils import flatten
-from django.http import HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.http import HttpResponse
 from django.template.loader import get_template
 from django.views import View
 
-from elsawebsite.discount_plan import DiscountFirst, BUY1GET1, ORDER_DESCRIPTION
+from elsawebsite.discount_plan import DiscountFirst, BUY1GET1, ORDER_DESCRIPTION, PACKAGES
 from elsawebsite.exception import PostToGoogleSheetError
-from elsawebsite.lead_views import validate_membership_decorator
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.s3 import Converter
 from helper import profile as pf
 
 from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment
-from elsawebsite.utils import payment_portal, get_ip, gsheet, voucher_util
+from elsawebsite.utils import gsheet, voucher_util
 from elsawebsite.utils import email as email_sender
-from elsawebsite.utils.payment_portal import StripeSubTweak, StripeOnetimeTweak
-from elsawebsite.landing_views import BaseLandingView
 
 logger = logging.getLogger(__name__)
+
+
+def membership_validator(view, req):
+    def _membership_validate():
+        membership = None
+        if req.method == 'GET':
+            membership = req.GET.get('membership')
+        elif req.method == 'POST':
+            membership = req.POST.get('membership')
+        if membership is not None:
+            if membership not in PACKAGES:
+                logger.warning(f'400 wrong membership! {membership}')
+                return False
+            return True
+        return False
+
+    if not _membership_validate():
+        return HttpResponse('wrong membership!', status=400)
+
+
+validate_membership_decorator = pf.create_validation_decorator_for_class(membership_validator,
+                                                                         HttpResponse('Invalidated', status=400))
 
 
 class BasePayment(View, Converter):
@@ -164,8 +181,6 @@ class BasePayment(View, Converter):
         else:
             return data
 
-
-class BaseGlobalPayment(BasePayment):
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
@@ -185,3 +200,27 @@ class BaseGlobalPayment(BasePayment):
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet_global(self, *args, **kwargs):
         gsheet.post_to_gsheet_paypal(*args, **kwargs)
+
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the above function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    def post_to_rev_tracking_vietnam(self, *args, **kwargs):
+        gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
+
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the above function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
+    def post_to_gsheet_vietnam(self, *args, **kwargs):
+        gsheet.post_to_gsheet_payoo(*args, **kwargs)
+
+
+class BaseGlobalPayment(BasePayment):
+    pass
