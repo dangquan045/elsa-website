@@ -2,7 +2,7 @@ from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 
 from api import views_fundiin
-from elsawebsite import baseviews
+from elsawebsite import crm_views
 from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment
 from elsawebsite import lead_views
 from elsawebsite import landing_views
@@ -29,14 +29,8 @@ urlpatterns = [
     # Vietnam endpoints for payment process: check payment and send voucher
     url(r"^momo-fix$", login_required(vietnam_payment.MomoFix.as_view()), name="momo-fix"),
     url(r"^payoo-fix$", login_required(vietnam_payment.PayooFix.as_view()), name="payoo-fix"),
-    url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
-    url(r"^get-momo-url-discount$", lead_views.MomoUrlDiscount.as_view(), name="get-momo-url-discount"),
-    url(r"^get-payoo-form$", lead_views.PayooForm.as_view(), name="get-payoo-form"),
-    url(r"^get-payoo-form-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-form-discount"),
-    url(r"^get-payoo-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-discount"),
-    url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
-    url(r"^get-shopee-qr-code", lead_views.ShopeeQRCode.as_view(), name="get-shopee-qr"),
-    url(r"^get-shopee-code", lead_views.ShopeeCode.as_view(), name="get-shopee"),
+    url(r"^get-momo-url$", vietnam_payment.MomoUrl.as_view(), name="get-momo-url"),
+    url(r"^get-payoo-form$", vietnam_payment.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^new-payment/thank-you/momo", vietnam_payment.MomoReturn.as_view(), name="return_momo_get"),
     url(r"^new-payment/thank-you/payoo", vietnam_payment.PayooNotify.as_view(), name="payoo_get"),
     url(r"^new-payment/thank-you/fundiin", vietnam_payment.Fundiin.as_view(), name="fundiin_get"),
@@ -63,36 +57,35 @@ urlpatterns = [
     url(r"^elsa-csr", landing_views.CSR2.as_view(), name="elsa-csr"),
 
     # --------------------
-    # lead views
-    url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
-    url(r"^chatbot-payment$", lead_views.ChatbotPayment.as_view(), name="chatbot-momo"),
-    url(r"^chatbot-payment-payoo$", lead_views.ChatbotPaymentPayoo.as_view(), name="chatbot-payoo"),
-    url(r"^chatbot-payment-cod$", lead_views.ChatbotPaymentCOD.as_view(), name="chatbot-cod"),
-    url(r"^chatbot", lead_views.ChatBotView.as_view(), name="chatbot"),
-    url(r"^manychat", lead_views.ChatbotManyChat.as_view(), name="manychat"),
+    #     lead views     #
+    # --------------------
+    url(r"^payment$", crm_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
+    url(r"^chatbot", crm_views.ChatBotView.as_view(), name="chatbot"),
+    url(r"^manychat", crm_views.ChatbotManyChat.as_view(), name="manychat"),
 
     # ----- Landing-page's submit form action: check/save lead into crm & database and render payment page
-    url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
-    url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
-    url(r"^new-payment-vn-aff$", lead_views.NewPaymentVNAffiliate.as_view(), name="new-payment-vn-affiliate"),
-    url(r"^new-payment-subscription", lead_views.NewPaymentSubscription.as_view(), name="new-payment-subscription"),
+    url(r"^new-payment$", crm_views.NewPayment.as_view(), name="new-payment"),
+    url(r"^new-payment-sendo$", crm_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
+    url(r"^new-payment-vn-aff$", crm_views.NewPaymentVNAffiliate.as_view(), name="new-payment-vn-affiliate"),
+    url(r"^new-payment-subscription", crm_views.NewPaymentSubscription.as_view(), name="new-payment-subscription"),
+    url(r"^new-payment-discount$", crm_views.NewPaymentDiscount.as_view(), name="new-payment-discount"),
     # just no paypal and cod
-    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
+    url(r"^payment-noncod$", crm_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 
-    url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
-    url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),
+    url(r"^payment-lead/(.*)$", crm_views.PaymentLead.as_view(), name="payment-lead"),
+    url(r"^payment-deal/(.*)$", crm_views.PaymentDeal.as_view(), name="payment-deal"),
+    url(r"^exchange_crm_id$", crm_views.ExchangeCrm.as_view(), name="exchange_crm_id"),
 
     # ----- Ajax api to check and save lead into crm & database
-    url(r"^ajax-vat", lead_views.AjaxVat.as_view(), name="ajax-vat"),
-    url(r"^ajax-payment", lead_views.AjaxPayment.as_view(), name="ajax-payment"),
-    url(r"^ajax-global-lead", lead_views.AjaxGlobalLead.as_view(), name="ajax-global-lead"),
-    url(r"^ajax-id-lead", lead_views.AjaxIdLead.as_view(), name="ajax-id-lead"),
-    url(r"^ajax-check-lead", lead_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
-    url(r"^check-payment", lead_views.CheckPayment.as_view(), name="check-payment"),
-    url(r"^validate-payment", lead_views.ValidatePayment.as_view(), name="validate-payment"),
+    url(r"^ajax-vat", crm_views.AjaxVat.as_view(), name="ajax-vat"),
+    url(r"^ajax-payment", crm_views.AjaxPayment.as_view(), name="ajax-payment"),
+    url(r"^ajax-global-lead", crm_views.AjaxGlobalLead.as_view(), name="ajax-global-lead"),
+    url(r"^ajax-id-lead", crm_views.AjaxIdLead.as_view(), name="ajax-id-lead"),
+    url(r"^ajax-check-lead", crm_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
+    url(r"^check-payment", crm_views.CheckPayment.as_view(), name="check-payment"),
+    url(r"^validate-payment", crm_views.ValidatePayment.as_view(), name="validate-payment"),
 
     # ----- Api for discount
-    url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount"),
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount"),
     url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi"),
     url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
@@ -100,5 +93,13 @@ urlpatterns = [
     url(r"^check-discount-xendit$", lead_views.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
     url(r"^check-discount-qr$", lead_views.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
     url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
-    url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
+    url(r"^get-momo-url-discount$", lead_views.MomoUrlDiscount.as_view(), name="get-momo-url-discount"),
+    url(r"^get-payoo-form-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-form-discount"),
+    url(r"^get-payoo-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-discount"),
+    url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
+    url(r"^get-shopee-qr-code", lead_views.ShopeeQRCode.as_view(), name="get-shopee-qr"),
+    url(r"^get-shopee-code", lead_views.ShopeeCode.as_view(), name="get-shopee"),
+    url(r"^chatbot-payment$", lead_views.ChatbotPayment.as_view(), name="chatbot-momo"),
+    url(r"^chatbot-payment-payoo$", lead_views.ChatbotPaymentPayoo.as_view(), name="chatbot-payoo"),
+    url(r"^chatbot-payment-cod$", lead_views.ChatbotPaymentCOD.as_view(), name="chatbot-cod"),
 ]

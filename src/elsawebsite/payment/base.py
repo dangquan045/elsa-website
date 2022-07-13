@@ -1,5 +1,6 @@
 import datetime
 import logging
+import re
 import time
 from urllib import parse
 
@@ -49,6 +50,14 @@ validate_membership_decorator = pf.create_validation_decorator_for_class(members
 class BasePayment(View, Converter):
     email_template_folder = 'emails'
     to_email = 'cs@elsanow.io'
+
+    @staticmethod
+    def is_mobile(request):
+        mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+        if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):
+            return True
+        else:
+            return False
 
     @staticmethod
     def get_discount_percent(discount_code, currency, amt, membership):
