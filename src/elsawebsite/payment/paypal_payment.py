@@ -492,7 +492,7 @@ class PayPal(NewPayPal):
 
         logger.info(f'/paypal1 tx: {tx} data: {paypal_data}')
         try:
-            voucher_created = self.check_voucher_created(tx)
+            voucher_created = voucher_util.check_voucher_created(tx)
             if voucher_created:
                 # TODO: inform user to check their email instead of render result
                 logger.warning(f'Rerun paypal {request.GET.dict()}')
