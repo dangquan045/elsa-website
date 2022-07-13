@@ -15,7 +15,7 @@ from django.views import View
 
 from elsawebsite.discount_plan import DiscountFirst
 from elsawebsite.lead_views import validate_membership_decorator
-from elsawebsite.payment.base import BaseGlobalPayment
+from elsawebsite.payment.base import BasePayment
 
 from api.models import SuccessPayment
 from elsawebsite.utils import payment_portal, get_ip
@@ -26,7 +26,7 @@ from elsawebsite.landing_views import BaseLandingView
 logger = logging.getLogger(__name__)
 
 
-class BaseStripePayment(BaseGlobalPayment):
+class BaseStripePayment(BasePayment):
     email_template_folder = 'emails'
     to_email = 'cs@elsanow.io'
 

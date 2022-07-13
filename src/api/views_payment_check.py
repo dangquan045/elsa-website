@@ -6,7 +6,7 @@ from django.shortcuts import render, redirect
 from django.template import Template, RequestContext
 from django.views import View
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
-from elsawebsite.payment_views import NewPayPal
+from elsawebsite.payment.paypal_payment import NewPayPal
 from elsawebsite.utils import fpt, voucher_util, payment_portal
 from elsawebsite.utils.payment_check import check_momo_order
 from payoo.models import MomoOrder
@@ -143,11 +143,23 @@ class CheckPaypal(NewPayPal):
                                             lead_source, discount_code, price_reducing_code, membership, quantity,
                                             amt, currency,
                                             device, method, payment_info)
+
+        # auto redeem
+        # Now paypal use for global payment of lifetime membership only.
+        # User login/signup before purchasing -> auto redeem
+        is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
+        if is_auto_redeem and customer_country == 'VN':
+            page_template = 'vn/subscribes/thankyou.html'
+
+        self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
+                        is_auto_redeem=is_auto_redeem)
+
         # ------------------------------------------------------------------------------------
+        # Get utm_medium from LeadsGlobal
         data_lead_global = {}
         query_dict = {}
         try:
-            if lead_source == 'AFF':
+            if lead_source == 'AFF' or lead_source == 'AFFSHAREASALE':
                 try:
                     discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
                 except:

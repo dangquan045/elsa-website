@@ -2,8 +2,8 @@ from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 
 from api import views_fundiin
-from elsawebsite import payment_views, baseviews
-from elsawebsite.payment import stripe_payment, local_payment
+from elsawebsite import baseviews
+from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment
 from elsawebsite import lead_views
 from elsawebsite import landing_views
 
@@ -27,8 +27,8 @@ urlpatterns = [
     url(r"^stripe/check-lead-source", stripe_payment.AjaxCheckLeadByOrder.as_view(), name="stripe_check_lead_source"),
 
     # Vietnam endpoints for payment process: check payment and send voucher
-    url(r"^momo-fix$", login_required(payment_views.MomoFix.as_view()), name="momo-fix"),
-    url(r"^payoo-fix$", login_required(payment_views.PayooFix.as_view()), name="payoo-fix"),
+    url(r"^momo-fix$", login_required(vietnam_payment.MomoFix.as_view()), name="momo-fix"),
+    url(r"^payoo-fix$", login_required(vietnam_payment.PayooFix.as_view()), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-momo-url-discount$", lead_views.MomoUrlDiscount.as_view(), name="get-momo-url-discount"),
     url(r"^get-payoo-form$", lead_views.PayooForm.as_view(), name="get-payoo-form"),
@@ -37,18 +37,18 @@ urlpatterns = [
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^get-shopee-qr-code", lead_views.ShopeeQRCode.as_view(), name="get-shopee-qr"),
     url(r"^get-shopee-code", lead_views.ShopeeCode.as_view(), name="get-shopee"),
-    url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
-    url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
-    url(r"^new-payment/thank-you/fundiin", payment_views.Fundiin.as_view(), name="fundiin_get"),
-    url(r"^thank-you/shopee", payment_views.ShopeeNotify.as_view(), name="shopee_get"),
-    url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
-    url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
-    url(r"^notify_shopee$", payment_views.ShopeeNotify.as_view(), name="notify_shopee_post"),
+    url(r"^new-payment/thank-you/momo", vietnam_payment.MomoReturn.as_view(), name="return_momo_get"),
+    url(r"^new-payment/thank-you/payoo", vietnam_payment.PayooNotify.as_view(), name="payoo_get"),
+    url(r"^new-payment/thank-you/fundiin", vietnam_payment.Fundiin.as_view(), name="fundiin_get"),
+    url(r"^thank-you/shopee", vietnam_payment.ShopeeNotify.as_view(), name="shopee_get"),
+    url(r"^notify_payoo$", vietnam_payment.PayooNotify.as_view(), name="notify_payoo_post"),
+    url(r"^notify_momo$", vietnam_payment.MomoReturn.as_view(), name="notify_momo_post"),
+    url(r"^notify_shopee$", vietnam_payment.ShopeeNotify.as_view(), name="notify_shopee_post"),
 
     # paypal
-    url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
-    url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
-    url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
+    url(r"^notify_paypal$", paypal_payment.PaypalNotify.as_view(), name="notify_paypal_post"),
+    url(r"^paypal1$", paypal_payment.PayPal.as_view(), name="paypal1"),
+    url(r"^new-payment/thank-you/paypal", paypal_payment.PayPal.as_view(), name="paypal1"),
 
     # Fundiin
     url(r"^fundiin/update_tags$", views_fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),

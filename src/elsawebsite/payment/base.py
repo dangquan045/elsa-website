@@ -1,9 +1,6 @@
-import base64
 import datetime
-import json
 import logging
 import time
-import uuid
 from urllib import parse
 
 from django.conf import settings
@@ -12,13 +9,15 @@ from django.http import HttpResponse
 from django.template.loader import get_template
 from django.views import View
 
-from elsawebsite.discount_plan import DiscountFirst, BUY1GET1, ORDER_DESCRIPTION, PACKAGES
+from discount.models import DiscountCode
+from elsawebsite.account_views import handle_redeem
+from elsawebsite.discount_plan import DiscountFirst, BUY1GET1, ORDER_DESCRIPTION, PACKAGES, DiscountSecond
 from elsawebsite.exception import PostToGoogleSheetError
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.s3 import Converter
 from helper import profile as pf
 
-from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment
+from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment, Subscription
 from elsawebsite.utils import gsheet, voucher_util
 from elsawebsite.utils import email as email_sender
 
@@ -222,5 +221,194 @@ class BasePayment(View, Converter):
         gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
 
-class BaseGlobalPayment(BasePayment):
-    pass
+class BaseVoucherPayment(BasePayment):
+    _method = ''
+    voucher_dict = {}
+    voucher_dict_bogo = {}
+    voucher_dict_discount_bogo = {}
+    voucher_list = []
+
+    def get_fail_template(self, customer_country):
+        if customer_country == 'VN':
+            page_template = 'pages/paypal-vn.html'
+        elif customer_country == 'JP':
+            page_template = 'pages/paypal-jp.html'
+        elif customer_country == 'TH':
+            page_template = 'pages/paypal-th.html'
+        else:
+            page_template = 'pages/paypal.html'
+        return page_template
+
+    def get_template(self, customer_country):
+        if customer_country == 'VN':
+            page_template = 'pages/payment/new-vn.html'
+        elif customer_country == 'JP':
+            page_template = 'pages/payment/new-jp.html'
+        elif customer_country == 'TH':
+            page_template = 'pages/payment/new-th.html'
+        else:
+            page_template = 'pages/payment/new-en.html'
+        return page_template
+
+    def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                        method, payment_info, check_voucher_created=True):
+        voucher_created = False
+        if check_voucher_created:
+            try:
+                voucher_created = voucher_util.check_voucher_created(order_no)
+            except Exception as e:
+                logger.exception("check_voucher_created {}".format(order_no))
+
+        if not voucher_created:
+            ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
+            discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+            if price_reducing_code:
+                DiscountCode.count_apply(price_reducing_code)
+            discount_second = DiscountSecond(price_reducing_code)
+            discount_second.mark_unique_code_used(membership=membership, method=method,
+                                                  price=amount, prefix=discount_code, lead_source=lead_source)
+
+            self.voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
+                                                         usd_amount)
+            voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang='en')
+            self.voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
+            voucher_list_bogo = self.list_from_dict(self.voucher_dict_bogo, add_membership_info=True, lang='en')
+            _membership_amount = usd_amount
+            formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+            package_dict = {
+                membership: {
+                    'quantity': quantity,
+                    'amount': amount,
+                    'currency': currency,
+                    'vouchers': voucher_list,
+                    'usd': usd_amount,
+                    'usd_ratio': ratio
+                }
+            }
+            for name in self.voucher_dict_bogo:
+                if name not in package_dict:
+                    package_dict[name] = {
+                        'quantity': 1,
+                        'price': 0,
+                        'amount': 0,
+                        'currency': currency,
+                        'vouchers': self.voucher_dict_bogo[name],
+                        'usd': 0,
+                        'usd_ratio': 1
+                    }
+
+            self.voucher_list = voucher_list + voucher_list_bogo
+            voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, str(discount_code),
+                                          str(membership))
+
+            self.post_to_rev_tracking_global(order_no, discount_percent, self.voucher_list, customer_email,
+                                             discount_code,
+                                             membership, _membership_amount, formatted_date=formatted_date,
+                                             device=device,
+                                             price_reducing_code=price_reducing_code, method=method,
+                                             package_dict=package_dict,
+                                             lead_source=lead_source)
+            self.post_to_gsheet_global(order_no, discount_percent, self.voucher_list, customer_email, discount_code,
+                                       membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                       price_reducing_code=price_reducing_code, method=method,
+                                       package_dict=package_dict,
+                                       lead_source=lead_source)
+
+            self.save_payment(crm_id, lead_source, method.lower(),
+                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                         'type': _type, 'country': customer_country},
+                              payment_info=payment_info,
+                              discount_info={'voucher': self.voucher_list, 'membership': membership,
+                                             'amount': amount, 'currency': currency,
+                                             'discount_code': discount_code,
+                                             'price_reducing_code': price_reducing_code,
+                                             'usd': usd_amount,
+                                             'usd_ratio': ratio,
+                                             },
+                              campaign_info={})
+            return self.voucher_list
+
+        return voucher_util.get_voucher_list(order_no)
+
+    def auto_redeem(self, crm_id, voucher_dict, order_id, membership):
+        try:
+            data = None
+            if order_id is not None:
+                data = Subscription.get(order_id=order_id)
+                if data is None:
+                    # Vietnam subscription: Subscription record was created before the user is redirected to payment
+                    # page so there is no order_id
+                    data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+
+            if data is None:
+                email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem',
+                                             f"Can't find auto_redeem with [crm_id] {crm_id}, "
+                                             f" [membership] {membership}, [order_id] {order_id}")
+                # check if wrong membership
+                data = Subscription.get(crm_id=crm_id, is_success=False)
+                if data is not None:
+                    # clone the exists and continue
+                    logger.warning(f'find auto redeem [order_id] {order_id} [crm_id] {crm_id} '
+                                   f'with wrong [membership] {membership} [current_membership] {data.membership}')
+                    data = Subscription.clone(data)
+                    data.membership = membership
+
+            flag = False
+            if data is not None:
+                voucher_codes = voucher_dict[membership]
+                if len(voucher_codes) > 0:
+                    voucher_code = voucher_codes[0]
+                    json_data = data.data
+                    user_ip = json_data.get('user_ip')
+                    session_token = json_data.get('session_token')
+                    if len(user_ip) > 0 and len(session_token) > 0:
+                        response = handle_redeem(voucher_code,
+                                                 user_ip=json_data.get('user_ip'),
+                                                 session_token=json_data.get('session_token'))
+                        data.order_id = order_id
+                        if response is None:
+                            data.reason = 'Service is not available'
+                        elif 200 <= response.status_code < 300:
+                            json_data['session_token'] = ''
+                            data.is_success = True
+                            data.voucher_code = voucher_code
+                            data.reason = ''
+                            data.data = json_data
+                            flag = True
+                        else:
+                            logger.info(f'auto redeem failed [{response.status_code}] {response.text}')
+                            data.reason = f'text: {response.text} - status_code {response.status_code}'
+                    else:
+                        data.reason = 'No session_token or user_ip'
+                else:
+                    data.reason = 'No voucher_code'
+                data.save()
+                logger.info(f'apply auto redeem [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
+            return flag
+        except Exception as e:
+            email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
+            logger.exception(f'auto redeem [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
+            return False
+
+    def wait_for_auto_redeem(self, order_id):
+        count = 0
+        while True:
+            try:
+                is_success = self.check_auto_redeem_success(order_id)
+            except:
+                is_success = False
+            if is_success:
+                break
+            else:
+                count += 1
+                if count > 30:
+                    raise ValueError('Timeout')
+                time.sleep(1)
+
+    def check_auto_redeem_success(self, order_id):
+        data = Subscription.get(order_id=order_id)
+        if data is not None:
+            return data.is_success
+        else:
+            return False

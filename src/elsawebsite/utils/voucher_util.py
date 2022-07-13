@@ -166,7 +166,7 @@ def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discoun
             'Transaction_ID' : tx,
             'membership_type': membership,
             'discount_code': discount_code,
-            'voucher': ', '.join(voucher_list),
+            'voucher': ', '.join(voucher_list),  # include bogo voucher -> membership_type has no longer meaning
             'discount_percent': str(discount_percent),
             'customer_email': customer_email,
             'date': formatted_date
@@ -187,29 +187,22 @@ def get_voucher_list(tx):
         return response['Items'][0]['voucher'].split(', ')
 
 
-def get_voucher_dict(tx):
-    voucher_dict = {}
-    table = get_dynamodb_table()
-    response = table.query(
-        KeyConditionExpression=Key('Transaction_ID').eq(tx)
-    )
-    print(response['Items'], response['Count'])
-    for item in response['Items']:
-        key = item['membership_type']
-        if key in voucher_dict:
-            voucher_dict[key].extend(item['voucher'].split(', '))
-        else:
-            voucher_dict[key] = item['voucher'].split(', ')
-        # TODO: handle multi case: 1 x one_year_credit and 1 x oxford_starter
-        # _memberships = key.split(' and ')
-        # for _ in _memberships:
-        #     info = _.split(' x ')
-        #     number, name = info if len(info) > 1 else (1, info[0])
-        #     if name in voucher_dict:
-        #         voucher_dict[name].extend(item['voucher'].split(', '))
-        #     else:
-        #         voucher_dict[name] = item['voucher'].split(', ')
-    return voucher_dict
+# def get_voucher_dict(tx):
+#     # include bogo voucher -> membership_type has no longer meaning -> this fucntion only works for simplest cases
+#     # it also does not work for multiple memberships: e.g. 1 x one_year_credit and 1 x oxford_starter
+#     voucher_dict = {}
+#     table = get_dynamodb_table()
+#     response = table.query(
+#         KeyConditionExpression=Key('Transaction_ID').eq(tx)
+#     )
+#     print(response['Items'], response['Count'])
+#     for item in response['Items']:
+#         key = item['membership_type']
+#         if key in voucher_dict:
+#             voucher_dict[key].extend(item['voucher'].split(', '))
+#         else:
+#             voucher_dict[key] = item['voucher'].split(', ')
+#     return voucher_dict
 
 
 def get_session_token():

@@ -1,8 +1,5 @@
-import datetime
 import uuid
 
-from discount.models import DiscountCode
-from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.utils.payment_portal import MojoTweak, XenditTweak
 import json
 import logging
@@ -11,7 +8,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from elsawebsite.payment.base import BasePayment, validate_membership_decorator
+from elsawebsite.payment.base import BaseVoucherPayment, validate_membership_decorator
 from api.models import MojoPayment, XenditPayment
 from elsawebsite.utils import payment_portal, get_ip, voucher_util
 from elsawebsite.utils import email as email_sender
@@ -19,121 +16,7 @@ from elsawebsite.utils import email as email_sender
 logger = logging.getLogger(__name__)
 
 
-class BaseLocalPayment(BasePayment):
-    _method = ''
-
-    def get_fail_template(self, customer_country):
-        if customer_country == 'VN':
-            page_template = 'pages/paypal-vn.html'
-        elif customer_country == 'JP':
-            page_template = 'pages/paypal-jp.html'
-        elif customer_country == 'TH':
-            page_template = 'pages/paypal-th.html'
-        else:
-            page_template = 'pages/paypal.html'
-        return page_template
-
-    def get_template(self, customer_country):
-        if customer_country == 'VN':
-            page_template = 'pages/payment/new-vn.html'
-        elif customer_country == 'JP':
-            page_template = 'pages/payment/new-jp.html'
-        elif customer_country == 'TH':
-            page_template = 'pages/payment/new-th.html'
-        else:
-            page_template = 'pages/payment/new-en.html'
-        return page_template
-
-    @staticmethod
-    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
-                         discount_second=None, lead_source=''):
-        voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
-        return voucher_dict
-    
-    def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
-                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
-                        method, payment_info):
-        # TODO: use this function for paypal
-        try:
-            voucher_created = voucher_util.check_voucher_created(order_no)
-        except Exception as e:
-            logger.exception("check_voucher_created {}".format(order_no))
-            voucher_created = False
-
-        if not voucher_created:
-            ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
-            discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
-            if price_reducing_code:
-                DiscountCode.count_apply(price_reducing_code)
-            discount_second = DiscountSecond(price_reducing_code)
-            discount_second.mark_unique_code_used(membership=membership, method=method,
-                                                  price=amount, prefix=discount_code, lead_source=lead_source)
-
-            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                         usd_amount)
-            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-            voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
-            voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
-            _membership_amount = usd_amount
-            formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-            package_dict = {
-                membership: {
-                    'quantity': quantity,
-                    'amount': amount,
-                    'currency': currency,
-                    'vouchers': voucher_list,
-                    'usd': usd_amount,
-                    'usd_ratio': ratio
-                }
-            }
-            for name in voucher_dict_bogo:
-                if name not in package_dict:
-                    package_dict[name] = {
-                        'quantity': 1,
-                        'price': 0,
-                        'amount': 0,
-                        'currency': currency,
-                        'vouchers': voucher_dict_bogo[name],
-                        'usd': 0,
-                        'usd_ratio': 1
-                    }
-
-            voucher_list += voucher_list_bogo
-            voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-                                          str(membership))
-            self.send_email(customer_name, customer_email, voucher_list,
-                            discount_code, customer_country)
-            self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email,
-                                             discount_code,
-                                             membership, _membership_amount, formatted_date=formatted_date,
-                                             device=device,
-                                             price_reducing_code=price_reducing_code, method=method,
-                                             package_dict=package_dict,
-                                             lead_source=lead_source)
-            self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                       membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                       price_reducing_code=price_reducing_code, method=method,
-                                       package_dict=package_dict,
-                                       lead_source=lead_source)
-
-            self.save_payment(crm_id, lead_source, method.lower(),
-                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
-                                         'type': _type, 'country': customer_country},
-                              payment_info=payment_info,
-                              discount_info={'voucher': voucher_list, 'membership': membership,
-                                             'amount': amount, 'currency': currency,
-                                             'discount_code': discount_code,
-                                             'price_reducing_code': price_reducing_code,
-                                             'usd': usd_amount,
-                                             'usd_ratio': ratio,
-                                             },
-                              campaign_info={})
-            return voucher_list
-
-        return voucher_util.get_voucher_list(order_no)
-
-
-class MojoReturn(BaseLocalPayment):
+class MojoReturn(BaseVoucherPayment):
     _tweak = MojoTweak
     _method = settings.INSTAMOJO_METHOD
     _country_code = 'IN'
@@ -191,6 +74,7 @@ class MojoReturn(BaseLocalPayment):
                                                 quantity,
                                                 float(amount), currency.lower(),
                                                 device, method, payment_info)
+            self.send_email(customer_name, customer_email, voucher_list, discount_code, self._country_code)
             return voucher_list
         return []
 
@@ -323,6 +207,7 @@ class XenditNotify(MojoNotify):
                                                 quantity,
                                                 amount, currency.lower(),
                                                 device, method, payment_info)
+            self.send_email(customer_name, customer_email, voucher_list, discount_code, self._country_code)
             return voucher_list
         return []
 
@@ -414,7 +299,7 @@ class XenditNotify(MojoNotify):
 
 
 @validate_membership_decorator
-class MojoUrl(BasePayment):
+class MojoUrl(BaseVoucherPayment):
     http_method_names = ['get']
     get_api = 'gen mojo payment url'
     prefix_default = 'INFIN'
@@ -439,7 +324,7 @@ class MojoUrl(BasePayment):
 
 
 @validate_membership_decorator
-class XenditUrl(BasePayment):
+class XenditUrl(BaseVoucherPayment):
     http_method_names = ['get']
     get_api = 'gen xendit payment url'
     prefix_default = 'INFID'
