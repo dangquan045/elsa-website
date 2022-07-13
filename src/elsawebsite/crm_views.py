@@ -1,0 +1,1056 @@
+import datetime
+import json
+import logging
+import time
+from urllib import parse
+import uuid
+import re
+
+from django.template import Template, RequestContext
+from django.utils import timezone
+from django.utils.http import is_safe_url
+from django.views import View
+from django.shortcuts import render
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
+from django.conf import settings
+
+from api.models import ChatbotLead, OrderVAT, TrackingLeadSource
+from configuration.data import configuration
+from elsawebsite.discount_plan import DiscountSecond, PACKAGES
+from elsawebsite.landing_views import LandingPageDiscount
+from zohoelsa.models import Leads, LeadsGlobal, LeadsFake
+from .payment.vietnam_payment import BasePaymentMultiVN
+from .utils import zoho, gsheet
+from helper import profile as pf
+from elsawebsite.utils import get_ip
+from .utils.affiliate_tracking import Affiliate
+from elsawebsite.utils.zoho_helpers import email_validator, check_phone
+from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+from .utils.province import get_vn_provinces
+from .utils.website import get_time
+
+DEFAULT_PREFIX = 'TELVI'
+logger = logging.getLogger(__name__)
+
+
+class BaseLeadView(BasePaymentMultiVN):
+    post_template = 'vn/pay_now_payment.html'
+    add_payoo_param = True
+    lead_source_default = ''
+    prefix_default = 'TELVI'
+    allow_discount = True
+    allow_paypal = True
+    not_allow_cod = False
+    allow_payoo_qr = True
+    tracking_lead = True
+    check_discount_url = '/payment/check-discount-multi'
+
+    @pf.run_async_in_thread
+    def save_web_tracking_lead_source(self, crm_id, web_tracking_lead_source, **kwargs):
+        TrackingLeadSource.get_or_create(crm_id=crm_id, web_tracking_lead_source=web_tracking_lead_source, **kwargs)
+
+    def get_referrer(self, request):
+        url = request.META.get('HTTP_REFERER', '')
+        return url
+
+    def search_to_json(self, s):
+        try:
+            return dict(parse.parse_qsl(parse.urlsplit(s).query))
+        except:
+            return {}
+
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
+    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+               crm_type='LEAD',
+               ):
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
+        # or f"{lead_source}_{discount_code}" ? -> save too much (for example VN pages we don't need to track)
+        if web_tracking_lead_source:
+            # For pages we want to track (Referrals/Affiliates)
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
+        # else:
+        #     if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+        #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
+        discount_first = self.get_first_discount_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+        order_description = discount_first['order_description']
+        amount_order = discount_first['discount_price']
+        return render(request, self.post_template,
+                      {
+                          'environ': settings.ENVIRON,
+                          'check_discount_url': self.check_discount_url,
+                          'membership': membership,
+                          'order_description': order_description.replace(' and ', '</br>'),
+                          'name': name,
+                          'email': email,
+                          'type': crm_type,
+                          'phone': phone,
+                          'record_id': crm_id,
+                          'lead_source': lead_source,
+                          'web_tracking_lead_source': web_tracking_lead_source,
+                          'discount_code': discount_code,
+                          'is_mobile': self.is_mobile(request),
+                          'price': int(amount_order),
+                          **self.extra_params(request),
+                          'allow_discount': self.allow_discount,
+                          'allow_paypal': self.allow_paypal,
+                          'not_allow_cod': self.not_allow_cod,
+                          'allow_payoo_qr': self.allow_payoo_qr,
+                          'display_discount': {
+                                'OL': {
+                                    'can_apply': True,
+                                    'code': '',
+                                    'value': '',
+                                }
+                            },
+                          'tracking_lead': self.tracking_lead,
+                          'discount_first': discount_first,
+                          'vn_provinces': get_vn_provinces(),
+                          'configuration_global': configuration(),
+                          'time': get_time(),
+                          'currency': currency,
+                      })
+
+    @staticmethod
+    def check_phone_submit(phone, lead_source=''):
+        """
+        Check if this phone has submit today
+        """
+        check = Leads.objects.filter(phone=phone).last()
+        logger.info("Leads.objects.filter(phone=phone).last(): %s" % check)
+        if check and lead_source != 'AT':
+            now = timezone.now()
+            try:
+                time_check = now - check.created
+            except:
+                time_check = now.replace(tzinfo=None) - check.created
+            if time_check.total_seconds() / 60 < 840:
+                return check
+        return False
+
+    @staticmethod
+    def validate_form(phone, name):
+        # ------------ Validate Form ----------
+        message = []
+        validate_status = True
+        if len(name) == 0:
+            validate_status = False
+            message.append('empty_name')
+        elif len(name) > 80:
+            validate_status = False
+            message.append('max_name')
+        if not re.match(r"^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$", phone):
+            validate_status = False
+            message.append('wrong_phone_format')
+
+        return {'status': validate_status, 'message': message}
+
+    def handle_registration_form(self, request):
+        """
+        Improve function handle_registration_form:
+        - Create Fake LEAD ID
+        - Run create CRM LEAD in another thread to reduce response time and avoid CRM ERROR affect
+        - Required: FE need to call API to exchange Fake LEAD ID with Real CRM ID (via redis cache)
+        - Required: Clear cache action
+        - 27/05/2022: allow multiple packages & membership dict
+        """
+        # global EXCHANGE_CRM_MEM
+        _email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        membership_dict_raw = request.POST.get('membership_dict')
+        membership_dict = None
+        if not membership and membership_dict_raw:
+            try:
+                membership_dict = json.loads(membership_dict_raw)
+                membership = BasePaymentMultiVN.join_memberships(membership_dict)
+            except:
+                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+        membership = membership or 'lifetime_membership'
+        if not self.validate_membership(membership, membership_dict=membership_dict):
+            logging.warning(f'membership {membership} is not correct')
+            template = Template(f"Sorry, the membership code '{membership}' is not correct")
+            return HttpResponse(template.render(RequestContext(request)))
+
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', self.lead_source_default)
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+        currency = request.POST.get('currency', 'vnd')
+        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                             _email) else _email
+        validating_result = self.validate_form(phone, name)
+        if not validating_result['status']:
+            url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
+            return HttpResponseRedirect(url)
+
+        request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        while request_id in EXCHANGE_CRM_MEM:
+            request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        # logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
+        self.crm_handler(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id)
+        return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
+                           crm_type='LEAD')
+
+    def invalid_data_redirect_url(self, request, membership, lead_source, discount_code, validating_result):
+        message = ','.join(validating_result["message"])
+        url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
+        if not request.POST.dict():  # losing the data -> need resubmit (eg. when user refresh)
+            return url
+        '''
+        choosing between HTTP_REFERER and quantity-payment
+        if HTTP_REFERER: add alert to all landing page to show the input error -> not feasible
+        if quantity-payment: make sure to include lead source and keep other query params
+        '''
+        _ = url.split('?')
+        if len(_) > 1:
+            query_string = _[-1]
+        else:
+            query_string = ''
+
+        query_string = query_string.split('&error=')[0]
+        param_map = {
+            'lead_source': lead_source,
+            'discount_code': discount_code,
+            'member_quantity': '{' + f'"{membership}":"1"' + '}',
+            'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit',
+                                                         'two_years_credit'] else ''
+        }
+        for key in param_map:
+            if query_string == '':
+                query_string = f'{key}={param_map[key]}'
+            elif key not in query_string:
+                query_string = f'{query_string}&{key}={param_map[key]}'
+        url = f'/payment/quantity-payment?{query_string}&error={message}'
+        return url
+
+    def crm_handler(self, request, name, _email, phone, membership, lead_source, discount_code, currency, request_id):
+        facebook_adset = request.POST.get('facebook_adset', '')
+        gclid_field = request.POST.get('gclid_field', '')
+        utm_source = request.POST.get('source')
+        utm_campaign = request.POST.get('campaign', '')
+        utm_content = request.POST.get('content', '')
+        utm_term = request.POST.get('term', '')
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
+        # -----------------------------
+        new_param = {
+            'campaign_id': request.POST.get('campaign_id'),
+            'adset_id': request.POST.get('adset_id'),
+            'ads_id': request.POST.get('ad_id'),
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
+            'Discount_Code_Selling_Price': discount_code,
+        }
+        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                             _email) else _email
+
+        query_dict = self.get_query_dict(request)
+        post_data = request.POST.dict()
+        order_info = {
+            'Lead_source': lead_source,
+            'Discount_Code': discount_code,
+            'Amount': amount_order,
+            'Package': membership,
+            'quantity_package': membership,
+            'amount_dict': self.get_amount_dict(membership, discount_code=discount_code, currency=currency),
+            'Package_Name': order_description.upper(),
+            'Currency': currency.upper(),
+        }
+
+        cookie = request.COOKIES
+        cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
+        cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
+        self.save_lead(request_id, name, phone, _email, lead_source, membership,
+                       facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                       post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie, **new_param)
+
+    @staticmethod
+    def create_lead_database(name, phone, email, lead_source, membership,
+                             facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                             gclid_field='', **kwargs):
+        lead = Leads(
+            email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs), CRMID=kwargs.get('CRMID', '')
+        )
+        try:
+            logger.info(f"Sync lead to database {lead.id}")
+            lead.save()
+        except:
+            logger.error(f"Fail sync lead to database {lead.id}")
+
+        return lead
+
+    @staticmethod
+    def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,
+                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                         gclid_field='', extra_crmid='', **kwargs):
+        lead = LeadsFake(
+            crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, extra_col=json.dumps(kwargs)
+        )
+        try:
+            logger.info(f"Sync lead fake to database {lead.id}")
+            lead.save()
+        except Exception as e:
+            logger.error(f"Fail sync lead fake to database {str(e)}")
+
+        return lead
+
+    @pf.run_async_in_thread
+    def save_lead_db(self, is_fake, crm_id, name, phone, email, lead_source, membership,
+                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
+        if is_fake:
+            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+                                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                              gclid_field, 'NEW', **kwargs)
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                         **{'CRMID': crm_id, **kwargs})
+
+    @staticmethod
+    def create_lead_crm(*args, **kwargs):
+        return zoho.create_lead_crm(*args, **kwargs)
+
+    @staticmethod
+    def update_lead_package(lead, membership, order_info={}):
+        try:
+            if lead.membership != membership:
+                # zoho.update_crm_field_lead(lead.CRMID, 'Package', membership)
+                zoho.update_crm_fields(lead.CRMID, order_info, _type="LEAD")
+                lead.membership = membership
+                # TODO update when update module lead
+                lead.save()
+        except:
+            pass
+
+    @pf.logger_args
+    @pf.run_async_in_thread
+    def save_lead(self, request_id, name, phone, email, lead_source, membership,
+                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                  post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs):
+        is_fake = True
+        crm_id = request_id
+        saving_lead_option = Affiliate.saving_lead_option(lead_source)
+        if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
+            Affiliate.saving_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict, cookie)
+        if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
+            try:
+                lead = self.check_phone_submit(phone, lead_source)
+                if lead:
+                    crm_id = lead.CRMID
+                    self.save_exchange_info(request_id, crm_id)
+                    return
+            except:
+                pass
+            try:
+                crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
+                                              membership=membership, post_data=post_data, query_dict=query_dict,
+                                              order_info=order_info, cookie=cookie, **kwargs)
+                is_fake = False
+            except Exception as e:
+                logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
+                is_fake = True
+            self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
+            # save lead to database
+        if is_fake:
+            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+                                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                              gclid_field, 'NEW', **kwargs)
+            try:
+                subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+                content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
+                                'Contact developer to get infomation.'
+                to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io', 'tomia@elsanow.io')
+                pf.send_email_async(subject_email, content_email, from_email, to_emails)
+            except:
+                pass
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                         **{'CRMID': crm_id, **kwargs})
+
+    def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}):
+        # global EXCHANGE_CRM_MEM
+        EXCHANGE_CRM_MEM[request_id] = crm_id
+        web_tracking_lead_source = self.get_web_tracking_lead_source(request_id)
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict=query_dict,
+                                               cookie=cookie)
+
+    def extra_params(self, request):
+        return {}
+
+    def validate_membership(self, membership, membership_dict=None):
+        memberships = membership_dict if membership_dict else self.break_memberships(membership)
+        for key in memberships:
+            if key not in PACKAGES or type(memberships[key]) is not int:
+                return False
+        return True
+
+    def post(self, request):
+        return self.handle_registration_form(request)
+
+    def get_first_discount_membership_info_dict(self, membership, discount_code='', currency=''):
+        return self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+
+
+class ExchangeCrm(View):
+    def get(self, request):
+        request_id = request.GET.get('id')
+        n = 0
+        crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
+        while crm_id == 'working' and n < 10:
+            time.sleep(1)
+            crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
+            n += 1
+        if request_id in EXCHANGE_CRM_MEM:
+            del EXCHANGE_CRM_MEM[request_id]
+        return HttpResponse(crm_id, status=200)
+
+
+class NewPayment(BaseLeadView):
+    add_payoo_param = False
+    allow_paypal = False
+
+
+class NewPaymentSendo(NewPayment):
+    """
+        For boosting revenue
+    """
+    allow_paypal = False
+    not_allow_cod = True
+
+
+class NewPaymentSubscription(NewPayment):
+    not_allow_cod = True
+    allow_paypal = False
+
+
+class NewPaymentDiscount(NewPayment):
+    not_allow_cod = True
+    allow_paypal = False
+    tracking_lead = False
+
+
+class NewPaymentVNAffiliate(NewPayment):
+    """
+        Remove paypal: money does not go to VN account
+    """
+    lead_source_default = 'Affiliate'
+    prefix_default = 'INFVN'
+    allow_paypal = False
+    tracking_lead = False
+    not_allow_cod = settings.AFFILIATE_NOT_ALLOW_COD
+    if settings.ELSA_STAGE != 'production':
+        allow_paypal = True
+
+
+class PaymentNonCOD(NewPayment):
+    not_allow_cod = True
+    allow_paypal = False
+
+
+class PaymentCOD(BaseLeadView):
+    http_method_names = ['get']
+    get_api = 'save_cod_info'
+    get_template = 'vn/thank_pay_now_payment_GET.html'
+
+    @staticmethod
+    def update_lead_address_database(record_id, address):
+        try:
+            Leads.objects.filter(CRMID=record_id).update(address=address)
+        except Exception as e:
+            logger.exception(f"Failed saving lead (id {record_id})")
+
+    @staticmethod
+    def update_lead_address_crm(*args, **kwargs):
+        return zoho.update_lead_address(*args, **kwargs)
+
+    def update_lead_cod(self, request):
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        city = request.GET.get('city', '')
+        district = request.GET.get('district', '')
+        ward = request.GET.get('ward', '')
+        note = request.GET.get('note', '')
+        payment_method = request.GET.get('payment_method')
+
+        if record_id:
+            self.update_lead_address_database(record_id, street)
+            self.update_lead_address_crm(record_id, street, date, city, district, ward)
+            return payment_method
+        else:
+            logger.exception('cod no record id')
+            raise ValueError('no record id')
+
+    def get(self, request):
+        try:
+            # saving unique discount code
+            cod_price_reducing_code = request.GET.get('cod_price_reducing_code', '')
+            _ = DiscountSecond(cod_price_reducing_code)
+            _.mark_unique_code_used(method='cod')
+            # end saving unique discount code
+        except:
+            logger.exception('/payment GET saving unique discount code ')
+        try:
+            payment_method = self.update_lead_cod(request)
+            web_tracking_lead_source = request.GET.get('web_tracking_lead_source')
+            lead_id = request.GET.get('record_id')
+            lead_source = request.GET.get('lead_source')
+            Affiliate.postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=request.COOKIES)
+            json_data = {}
+            amt = request.GET.get('amt', 0)
+            # if not amt:
+            #     try:
+            #         lead_info = zoho.get_lead_by_lead_id(lead_id)
+            #         json_data = json.loads(lead_info)["data"][0]
+            #         amt = json_data.get('Amount', 0)
+            #     except:
+            #         pass
+            return render(request, self.get_template, {
+                "submitted_msg": "Done",
+                "payment_method": payment_method,
+                "method": "COD",
+                "amt": amt,
+                "currency": "VND"
+            })
+        except:
+            logger.exception('/payment GET save_cod_info ')
+            return HttpResponseRedirect('/')
+
+
+class PaymentDeal(BaseLeadView):
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment.html'
+    # paypal_ID = '2PJCQ3AV6RLFA'
+    allow_paypal = True
+    allow_discount = True
+
+    @staticmethod
+    def redirect_url(request):
+        redirect_url = request.META.get('HTTP_REFERER', '/')
+        if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
+            logger.warning(f'redirect url {redirect_url} is not safe')
+            redirect_url = '/'
+        return redirect_url
+
+
+    def get(self, request, deal_id):
+        discount_code = request.GET.get('prefix', 'TELVI').upper()
+        redirect_url = self.redirect_url(request)
+        if not deal_id:
+            return HttpResponseRedirect(redirect_url)
+
+        logger.info(f"User payment by Deal with deal_id: {deal_id}")
+        currency = 'vnd'
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+
+        if deal_info:
+            lead_source = deal_info['Lead_Source'] or ''
+            logger.info(f'User payment by Deal, deal info: {deal_info}')
+            name, email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+            if stage.lower() == 'closed won' or deal_info.get('Code'):
+                return HttpResponseRedirect(redirect_url)
+            if not email:
+                return HttpResponseRedirect(redirect_url)
+            discount_code = deal_info.get('Discount_Code_Selling_Price') or discount_code
+            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+                               crm_type='DEAL')
+        else:
+            logger.warning(f"Can't get deal by deal_id: {deal_id}")
+            return HttpResponseRedirect(redirect_url)
+
+
+class PaymentLead(BaseLeadView):
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment.html'
+    # paypal_ID = '2PJCQ3AV6RLFA'
+    allow_paypal = True
+    allow_discount = True
+
+    @staticmethod
+    def redirect_url(request):
+        redirect_url = request.META.get('HTTP_REFERER', '/')
+        if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
+            logger.warning(f'redirect url {redirect_url} is not safe')
+            redirect_url = '/'
+        return redirect_url
+
+    def get(self, request, lead_id):
+        discount_code = request.GET.get('prefix', 'TELVI').upper()
+        redirect_url = self.redirect_url(request)
+
+        if not lead_id:
+            return HttpResponseRedirect(redirect_url)
+
+        lead_info = zoho.get_lead_by_lead_id(lead_id)
+        logger.info("User payment by Lead with lead_id %s" % lead_id)
+        if lead_info:
+            logger.info("User payment by Lead, lead info: %s" % lead_info)
+            currency = 'vnd'
+            try:
+                json_data = json.loads(lead_info)["data"][0]
+                email = json_data.get('Email')
+                if not email:
+                    return HttpResponseRedirect(redirect_url)
+                membership = zoho.get_membership(json_data)
+                name = json_data['Full_Name']
+                phone = json_data['Phone']
+                lead_source = json_data['Lead_Source'] or ''
+                discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
+            except Exception:
+                logger.exception('PaymentLead')
+                return HttpResponseRedirect(redirect_url)
+            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id,
+                               crm_type='LEAD')
+        else:
+            logger.warning("can't get lead by id %s" % lead_id)
+            return HttpResponseRedirect(redirect_url)
+
+
+class PaymentLeadSpecial(PaymentLead):
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment.html'
+    discount_code = 'TLSALE'
+    allow_paypal = True
+    allow_discount = True
+
+    # def get_amount(self, membership, discount_code='', currency=''):
+    #     order_description, amount_order =
+
+    # def get_first_discount_plan(self, membership, discount_code='', currency=''):
+    #     _ = super(PaymentLeadSpecial, self).get_first_discount_plan(membership, discount_code='', currency='')
+    #     _.update(
+    #         {
+    #             'discount_percent': discount_percent,
+    #             'discount_price': discount_price,
+    #             'usd': usd,
+    #         }
+    #     )
+    #     return _
+
+
+class AjaxVat(BaseLeadView):
+    def post(self, request):
+        print("CALL AJAX VAT")
+        data = request.POST.dict()
+        try:
+            OrderVAT.update_or_create(**data)
+            return HttpResponse(json.dumps({}), content_type='application/json')
+        except:
+            logger.exception('Add new order vat fail')
+            return HttpResponse(json.dumps({}), content_type='application/json')
+
+
+class AjaxPayment(BaseLeadView):
+    def post(self, request):
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership')
+        membership_dict_raw = request.POST.get('membership_dict')
+        membership_dict = None
+        if not membership and membership_dict_raw:
+            try:
+                membership_dict = json.loads(membership_dict_raw)
+                membership = self.join_memberships(membership_dict)
+            except:
+                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+        membership = membership or 'lifetime_membership'
+        if not self.validate_membership(membership, membership_dict=membership_dict):
+            return HttpResponse(json.dumps({'record_id': '', 'error': 'incorrect membership'}), content_type='application/json')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', '')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
+        facebook_adset = request.POST.get('facebook_adset', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+
+        gclid_field = request.POST.get('gclid_field', '')
+
+        utm_source = request.POST.get('source', '')
+        utm_campaign = request.POST.get('campaign', '')
+        utm_content = request.POST.get('content', '')
+        utm_term = request.POST.get('term', '')
+
+        currency = request.POST.get('currency', 'vnd')
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
+                                                                                         discount_code=discount_code,
+                                                                                         currency=currency)
+        new_param = {
+            'campaign_id': request.POST.get('campaign_id'),
+            'adset_id': request.POST.get('adset_id'),
+            'ads_id': request.POST.get('ad_id'),
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
+        }
+        order_info = {
+            'Lead_source': lead_source,
+            'Discount_Code': discount_code,
+            'Amount': amount_order,
+            'Package': membership,
+            'quantity_package': membership,
+            'amount_dict': self.get_amount_dict(membership, discount_code=discount_code, currency=currency),
+            'Package_Name': order_description.upper(),
+            'Currency': currency.upper(),
+        }
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                            email) else email
+        validate_info = self.validate_form(phone, name)
+        if not validate_info['status']:
+            return JsonResponse({
+                'validate_status': validate_info['status'],
+                'message': validate_info['message']
+            })
+        logger.info(
+            "{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
+                                                                                                           membership,
+                                                                                                           utm_source,
+                                                                                                           facebook_adset,
+                                                                                                           discount_code,
+                                                                                                           utm_campaign))
+
+        lead = self.check_phone_submit(phone, lead_source)
+        if lead:
+            self.update_lead_package(lead, membership, order_info=order_info)
+            return HttpResponse(json.dumps({'record_id': lead.CRMID}), content_type='application/json')
+            # save lead to database
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                         gclid_field, **new_param)
+        try:
+            search = request.POST.get('search', self.get_referrer(request))
+            query_dict = self.search_to_json(search)
+            post_data = request.POST.dict()
+
+            cookie = request.COOKIES
+            cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
+            cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
+
+            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          cookie=cookie)
+            if web_tracking_lead_source:
+                self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                                   query_dict=self.get_query_dict(request),
+                                                   cookie=request.COOKIES)
+
+            lead.CRMID = crm_id
+            try:
+                lead.save()
+            except:
+                pass
+            return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
+        except:
+            logger.exception('Add new lead to crm fail')
+            return HttpResponse(json.dumps({'record_id': ''}), content_type='application/json')
+
+
+class AjaxCheckLead(View):
+    def get(self, request):
+        phone = request.GET.get('phone', '')
+        lead = Leads.objects.filter(phone=phone).count() > 0
+        issetsLead = False
+        if lead:
+            issetsLead = True
+        return HttpResponse(json.dumps({'status': issetsLead}), content_type='application/json')
+
+
+class CheckPayment(BaseLeadView):
+    """
+    API to check if a phone is already submitted and validate form
+    """
+
+    def get(self, request):
+        phone = request.GET.get('phone', '')
+        name = request.GET.get('name', '')
+        can_payment = True
+        # if self.check_phone_submit(phone):
+        #     can_payment = False
+        validate_info = self.validate_form(phone, name)
+
+        return JsonResponse({
+            'can_payment': can_payment,
+            'validate_status': validate_info['status'],
+            'message': validate_info['message']
+        })
+
+
+class ValidatePayment(BaseLeadView):
+    """
+    API to validation data payment
+    """
+
+    def get(self, request):
+        phone = request.GET.get('phone', '')
+        name = request.GET.get('name', '')
+
+        validate_info = self.validate_form(phone, name)
+
+        return JsonResponse({
+            'validate_status': validate_info['status'],
+            'message': validate_info['message']
+        })
+
+
+class AjaxGlobalLead(BaseLeadView, LandingPageDiscount):
+    # TODO: /aff stops working -> refactor?
+    def create_lead_global(self, crm_id, currency, country, lead_source, discount_code, membership,
+                           search, email, name, phone, gclid_field):
+        data = self.search_to_json(search)
+        leadGlobal = LeadsGlobal(
+            email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            country=country, discount_code=discount_code, search=search[:300],
+            gclid_field=gclid_field, data=data, crm_id=crm_id
+        )
+        try:
+            logger.info(f"Sync lead to database {leadGlobal.email}")
+            leadGlobal.save()
+        except Exception as e:
+            logger.error(f"Fail sync lead to database {str(e)}")
+
+        return leadGlobal
+
+    def post(self, request):
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+        gclid_field = request.POST.get('gclid_field', '')
+        search = request.POST.get('search', self.get_referrer(request))
+        currency = request.POST.get('currency', 'usd')
+        country = get_ip(request)
+        crm_id = request.POST.get('crm_id')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
+        lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email,
+                                       name, phone, gclid_field)
+        return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
+
+
+class AjaxIdLead(BaseLeadView):
+    def create_lead_id(self, crm_id, currency, country, lead_source, discount_code, membership,
+                       search, email, name, phone, gclid_field):
+        try:
+            now = datetime.datetime.now()
+            formatted_date = now.strftime("%Y-%m-%d")
+            gsheet.post_to_id_lead(crm_id, name, email, phone, membership, discount_code, lead_source, search,
+                                   formatted_date)
+        except Exception as e:
+            logger.error(f"Fail sync lead to database {str(e)}")
+
+    def post(self, request):
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+        gclid_field = request.POST.get('gclid_field', '')
+        search = request.POST.get('search', self.get_referrer(request))
+        currency = request.POST.get('currency', 'usd')
+        country = get_ip(request)
+        crm_id = request.POST.get('crm_id')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
+        self.create_lead_id(crm_id, currency, country, lead_source, discount_code, membership, search, email,
+                            name, phone, gclid_field)
+        return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
+
+
+class ChatBotView(BaseLeadView):
+    http_method_names = ['post']
+
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
+    def post(self, request):
+        try:
+            token_hook = request.headers.get('Token-Hook')
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            data = request.POST.dict()
+            # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
+            if not data:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                    # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")
+                except:
+                    logger.warning('/api/integration-chatbot :: No data found')
+                    return HttpResponse(json.dumps(
+                        {'msg': "missing data"}), content_type='application/json', status=400)
+            try:
+                """data require to have key 'messenger_user_id"""
+                # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
+                if not data['messenger_user_id']:
+                    raise KeyError('messenger_user_id')
+                messenger_user_id = data['messenger_user_id']
+
+                _phone = data.get('phone_number', '')
+                phone_number = check_phone(_phone)
+                email = data.get('email', '')
+                email = email_validator(email)
+                if not phone_number:
+                    return HttpResponse(json.dumps(
+                        {'msg': "Wrong phone number"}), content_type='application/json', status=400)
+
+                name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
+                package = data.get('package', 'lifetime_membership')
+                amount = data.get('amount', 1995000)
+                ad_id = data.get('ref', '')
+                source = data.get('source', '')
+                promotion = data.get('promotion', '')
+                plugin = data.get('plugin', '')
+                level = data.get('level', '')
+                street = data.get('street', '')
+                ward = data.get('ward', '')
+                district = data.get('district', '')
+                city = data.get('city', '')
+                note = data.get('note', '')
+
+                # Save new lead to CRM
+                crm_id = zoho.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email,
+                                                  package=package,
+                                                  amount=amount, ad_id=ad_id, source=source, promotion=promotion,
+                                                  plugin=plugin, level=level, messenger_user_id=messenger_user_id,
+                                                  street=street, ward=ward, district=district, city=city, note=note,
+                                                  chat_type='Chatfuel'
+                                                  )
+                # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
+                data['name'] = name
+                data['phone'] = phone_number
+                data['lead_id'] = crm_id
+                data['email'] = email
+                # logger.info(f"[INVESTIGATE]_5{__class__.__name__}:::: {data}")
+                # all data remain in data is saved to json column data
+                ChatbotLead.update_or_create_with_lead(**data)
+            except KeyError as e:
+                msg = f'Wrong/Missing key!!!!!!!! {e}'
+                logger.error(f"[INVESTIGATE]::: {msg} and data:: {data}")
+                return HttpResponse(json.dumps(
+                    {'msg': msg}), content_type='application/json', status=400)
+            except Exception as e:
+                logger.exception('/api/integration-chatbot')
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                    }), content_type='application/json', status=500)
+
+            return HttpResponse(
+                content=json.dumps(
+                    {'msg': 'Success',
+                     **data,
+                     }
+                ),
+                content_type='application/json',
+                status=200)
+        except Exception as e:
+            logger.exception('/api/integration-chatbot :: Server Error')
+            return HttpResponse(json.dumps(
+                {'msg': str(e)}), content_type='application/json', status=400)
+
+
+class ChatbotManyChat(BaseLeadView):
+    http_method_names = ['post']
+
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
+    def post(self, request):
+        try:
+            token_hook = request.headers.get('Token-Hook')
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/manychat :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            data = request.POST.dict()
+            if not data:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                except:
+                    logger.warning('/api/manychat :: No data found')
+                    return HttpResponse(json.dumps(
+                        {'msg': "missing data"}), content_type='application/json', status=400)
+
+            try:
+                """data require to have key 'messenger_user_id"""
+
+                if not data['messenger_user_id']:
+                    raise KeyError('messenger_user_id')
+                messenger_user_id = data['messenger_user_id']
+
+                _phone = data.get('phone_number', '')
+                phone_number = check_phone(_phone)
+                email = data.get('email', '')
+                email = email_validator(email)
+                if not phone_number:
+                    return HttpResponse(json.dumps(
+                        {'msg': "Wrong phone number"}), content_type='application/json', status=400)
+
+                name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
+                package = data.get('package', 'lifetime_membership')
+                amount = data.get('amount', 1995000)
+
+                crm_id = zoho.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email,
+                                                  package=package, amount=amount, ad_id='', source='', promotion='',
+                                                  plugin='', level='', messenger_user_id=messenger_user_id,
+                                                  street='', ward='', district='', city='', note='',
+                                                  chat_type='ManyChat'
+                                                  )
+
+                data['name'] = name
+                data['phone'] = phone_number
+                data['lead_id'] = crm_id
+                data['email'] = email
+
+                # all data remain in data is saved to json column data
+                ChatbotLead.update_or_create_with_lead(**data)
+            except KeyError as e:
+                msg = f'Wrong/Missing key!!!!!!!! {e}'
+                logger.error(f"[INVESTIGATE]::: {msg} and data:: {data}")
+                return HttpResponse(json.dumps(
+                    {'msg': msg}), content_type='application/json', status=400)
+            except Exception as e:
+                logger.exception('/api/integration-chatbot')
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                    }), content_type='application/json', status=500)
+
+            return HttpResponse(
+                content=json.dumps(
+                    {'msg': 'Success',
+                     **data,
+                     }
+                ),
+                content_type='application/json',
+                status=200)
+
+
+
+        except Exception as e:
+            logger.exception('/api/manychat :: Server Error')
+            return HttpResponse(json.dumps(
+                {'msg': str(e)}), content_type='application/json', status=400)

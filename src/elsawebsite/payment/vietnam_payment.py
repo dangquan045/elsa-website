@@ -6,7 +6,9 @@ import json
 import logging
 import re
 import urllib
+import uuid
 from urllib import parse
+from urllib.parse import urlparse
 
 import xmltodict
 from django.conf import settings
@@ -219,6 +221,36 @@ class MultiMembership(BaseVoucherPayment):
             #         discount_payoo_momo = -30000
 
         return memberships, result
+
+
+def membership_validator(view, req):
+    def _membership_validate():
+        if req.method == 'GET':
+            membership = req.GET.get('membership')
+            if membership is not None:
+                memberships = MultiMembership.break_memberships(membership)
+                for key in memberships:
+                    if key not in PACKAGES:
+                        logger.warning(f'400 wrong membership! {membership}')
+                        return False
+                return True
+        elif req.method == 'POST':
+            membership = req.POST.get('membership')
+            memberships = MultiMembership.break_memberships(membership)
+            if membership is not None:
+                for key in memberships:
+                    if key not in PACKAGES:
+                        logger.warning(f'400 wrong membership! {membership}')
+                        return False
+                return True
+        return False
+
+    if not _membership_validate():
+        return HttpResponse('wrong membership!', status=400)
+
+
+validate_membership_decorator = pf.create_validation_decorator_for_class(membership_validator,
+                                                                         HttpResponse('Invalidated', status=400))
 
 
 class BasePaymentViewVN(BaseVoucherPayment):
@@ -1438,3 +1470,65 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+@validate_membership_decorator
+class PayooForm(BasePaymentMultiVN):
+    http_method_names = ['get']
+    get_api = 'gen payoo params form'
+
+    def get(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', '')
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
+        parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
+        return HttpResponse(json.dumps(payment_portal.generate_payoo_params(amount_order,
+                                                                            order_description, membership, name, phone,
+                                                                            email, record_id, discount_code, data_type=_type,
+                                                                            lead_source=lead_source,
+                                                                            domain=f'{parsed_url.scheme}://{parsed_url.netloc}')
+                                       ), content_type='application/json')
+
+
+@validate_membership_decorator
+class MomoUrl(BasePaymentMultiVN):
+    """
+    GET: api to get momo_url
+    """
+    http_method_names = ['get']
+
+    def get_momo_pay_url(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', self.prefix_default)
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        order_description, amount = self.get_final_amount_and_description(membership, discount_code=discount_code, currency=currency)
+        try:
+            return payment_portal.generate_momo_url(record_id, membership, amount, order_description,
+                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                    )
+        except Exception as e:
+            logger.error('Exception call momo url {}'.format(e))
+            return 'https://elsaspeak.com'
+
+    def get(self, request):
+        pay_url = self.get_momo_pay_url(request)
+        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
