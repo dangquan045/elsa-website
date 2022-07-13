@@ -10,7 +10,7 @@ from django.db import models
 from django.http import HttpResponse
 from django.views import View
 
-from elsawebsite.baseviews import BasePaymentViewVN
+from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
 from elsawebsite.utils import email
 from .models import ElsaModel
 from .views_report import BaseListView
@@ -246,7 +246,7 @@ class FundiinOrderView(BaseListView):
     description = 'List of payment order via Fundiin'
 
 
-class FundiinPaymentView(BasePaymentViewVN):
+class FundiinPaymentView(BasePaymentMultiVN):
     def fudiin_success_payment(self, order):
         # Send voucher to user
         order_no = order.order_id

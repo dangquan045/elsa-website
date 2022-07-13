@@ -15,7 +15,7 @@ from django.views import View
 
 from elsawebsite.discount_plan import DiscountFirst
 from elsawebsite.lead_views import validate_membership_decorator
-from elsawebsite.payment.base import BaseGlobalPayment
+from elsawebsite.payment.base import BasePayment
 
 from api.models import SuccessPayment
 from elsawebsite.utils import payment_portal, get_ip
@@ -26,7 +26,7 @@ from elsawebsite.landing_views import BaseLandingView
 logger = logging.getLogger(__name__)
 
 
-class BaseStripePayment(BaseGlobalPayment):
+class BaseStripePayment(BasePayment):
     email_template_folder = 'emails'
     to_email = 'cs@elsanow.io'
 
@@ -123,7 +123,7 @@ class StripeSubNotify(BaseStripePayment):
 
     def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email,
                                    phone, lead_source, discount_code, price_reducing_code, membership, quantity,
-                                   amount, currency, device, method, payment_info):
+                                   amount, currency, device, method, payment_info, event):
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
         ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
@@ -132,8 +132,6 @@ class StripeSubNotify(BaseStripePayment):
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
-        voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
-        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         discount_percent = self.get_stripe_discount_percent(discount_code, currency, amount, membership)
         _membership_amount = usd_amount
         package_dict = {
@@ -146,18 +144,25 @@ class StripeSubNotify(BaseStripePayment):
                 'usd_ratio': ratio
             }
         }
-        for name in voucher_dict:
-            if name not in package_dict:
-                package_dict[name] = {
-                    'quantity': 1,
-                    'price': 0,
-                    'amount': 0,
-                    'currency': currency,
-                    'vouchers': voucher_dict[name],
-                    'usd': 0,
-                    'usd_ratio': 1
-                }
-        voucher_list = [f'{membership} stripe subscription'] + voucher_list
+        if event in ["1stPaymentAfterFreeTrial", "NewSubscription"]:
+            voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
+            voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
+            if len(list(voucher_dict_bogo.keys())) > 0:
+                self.send_email(customer_name, customer_email, voucher_list_bogo, discount_code, customer_country)
+                for name in voucher_dict_bogo:
+                    if name not in package_dict:
+                        package_dict[name] = {
+                            'quantity': 1,
+                            'price': 0,
+                            'amount': 0,
+                            'currency': currency,
+                            'vouchers': voucher_dict_bogo[name],
+                            'usd': 0,
+                            'usd_ratio': 1
+                        }
+            voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
+        else:
+            voucher_list = [f'{membership} stripe subscription']
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method,
@@ -271,7 +276,7 @@ class StripeSubNotify(BaseStripePayment):
                                                     lead_source, discount_code, price_reducing_code, membership,
                                                     quantity,
                                                     amount, currency.lower(),
-                                                    device, method, payment_info)
+                                                    device, method, payment_info, event)
 
         return HttpResponse(json.dumps(body), content_type='application/json')
 
@@ -448,6 +453,10 @@ class StripeNotify(BaseStripePayment):
                     voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+                    if len(list(voucher_dict.keys())) > 0:
+                        if name == '':
+                            name = self.get_name('')
+                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
 
                     package_dict = {
                         membership: {
@@ -486,10 +495,6 @@ class StripeNotify(BaseStripePayment):
                                                      'discount_code': discount_code,
                                                      'price_reducing_code': price_reducing_code},
                                       campaign_info={})
-                    if len(list(voucher_dict.keys())) > 0:
-                        if name == '':
-                            name = self.get_name('')
-                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
                     template = 'onetime-stripe-en'

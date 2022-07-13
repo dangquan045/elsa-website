@@ -717,8 +717,8 @@ class BasePaymentView(BaseView, s3.Converter):
     def get_voucher_list(self, tx):
         return voucher_util.get_voucher_list(tx)
 
-    def get_voucher_dict(self, tx):
-        return voucher_util.get_voucher_dict(tx)
+    # def get_voucher_dict(self, tx):
+    #     return voucher_util.get_voucher_dict(tx)
 
     def check_voucher_created(self, tx):
         return voucher_util.check_voucher_created(tx)
