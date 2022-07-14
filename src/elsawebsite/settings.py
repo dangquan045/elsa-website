@@ -583,4 +583,4 @@ GOTIT_API = os.getenv('GOTIT_API')
 BI_AUTH_KEY = os.getenv('BI_AUTH_KEY')
 
 # Hardcoded values
-YOLA_DISCOUNT_CODES = ['INFVI']
+YOLA_DISCOUNT_CODES = ['INFVN']
