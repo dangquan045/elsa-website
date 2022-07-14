@@ -78,6 +78,8 @@ class BaseLeadView(BasePaymentMultiVN):
         #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
         discount_first = self.get_first_discount_membership_info_dict(membership, discount_code=discount_code, currency=currency)
         order_description = discount_first['order_description']
+        if discount_code in settings.YOLA_DISCOUNT_CODES:
+            order_description += 'and 1 Mã kích hoạt YOLA'
         amount_order = discount_first['discount_price']
         return render(request, self.post_template,
                       {

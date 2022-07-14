@@ -1,0 +1,35 @@
+from django.db import models, transaction
+
+
+class ExternalCodeAbstract(models.Model):
+    code = models.CharField(max_length=200, unique=True)
+    code_type = models.CharField(max_length=200, null=True)
+    used = models.BooleanField(default=False)
+    referent_id = models.CharField(max_length=200, null=True)  # id of any transaction related to the row
+
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+    @classmethod
+    def get_next_one(cls, referent_id=None):
+        try:
+            with transaction.atomic():
+                next_one = cls.objects.select_for_update(skip_locked=True).filter(used=False).first()
+                if next_one:
+                    next_one.used = True
+                    if referent_id:
+                        next_one.referent_id = str(referent_id)[:200]
+                    next_one.save()
+                return next_one
+        except:
+            return None
+
+
+class YolaActivationCode(ExternalCodeAbstract):
+    class Meta:
+        indexes = [
+            models.Index(fields=['used'], name='yolaactivationcode_flag'),
+        ]
