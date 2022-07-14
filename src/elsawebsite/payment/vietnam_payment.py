@@ -19,6 +19,7 @@ from django.template.loader import get_template
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from discount.models import DiscountCode, GotitDiscountCode
+from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.payment.base import BaseVoucherPayment
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
@@ -346,8 +347,14 @@ class BasePaymentViewVN(BaseVoucherPayment):
         if discount_code in settings.YOLA_DISCOUNT_CODES:
             yola_obj = YolaActivationCode.get_next_one(referent_id=order_no)
             self.external_codes = {
-                'yola_codes': [yola_obj.code] if yola_obj else []
+                settings.YOLA_KEY_NAME: [yola_obj.code] if yola_obj else []
             }
+
+    def get_template_vn(self, discount_code, customer_country):
+        page_template = 'pages/payment/new-vn.html'
+        if discount_code in settings.YOLA_DISCOUNT_CODES:
+            page_template = 'emails/elsa-yola-combo-email/index.html'
+        return page_template
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
@@ -430,8 +437,14 @@ class BasePaymentViewVN(BaseVoucherPayment):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
                     for _membership, _voucher_list in self.external_codes.items():
-                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
-                                        phone, str(_membership), method)
+                        if _membership == settings.YOLA_KEY_NAME:
+                            try:
+                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
+                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                            except:
+                                pass
+                        # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                        #                 phone, str(_membership), method)  # confuse users
 
             multi_membership = MultiMembership()
             # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
