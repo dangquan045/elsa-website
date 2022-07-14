@@ -20,7 +20,7 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from django.http.response import HttpResponseRedirectBase, HttpResponseGone
 
-from elsawebsite import views, payment_views, utilities_views
+from elsawebsite import views, utilities_views
 from elsawebsite import landing_views
 from elsawebsite import promotion_views
 from django.utils.translation import ugettext_lazy as _
@@ -28,6 +28,9 @@ from django.conf.urls.static import static
 from django.conf import settings
 from django.views.generic.base import RedirectView
 from django.contrib.auth import views as auth_views
+
+from elsawebsite.payment import vietnam_payment
+
 logger = logging.getLogger('django.request')
 
 admin.site.site_header = 'Elsa Administrator'
@@ -60,8 +63,8 @@ urlpatterns = [
     url(r"^shareasale", landing_views.LandingPageShareASale.as_view(), name="shareasale"),
 
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
-    url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
-    url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
+    url(r"^notify_payoo$", vietnam_payment.PayooNotify.as_view(), name="notify_payoo_post"),
+    url(r"^notify_momo$", vietnam_payment.MomoReturn.as_view(), name="notify_momo_post"),
     # url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
 
     # =============================
