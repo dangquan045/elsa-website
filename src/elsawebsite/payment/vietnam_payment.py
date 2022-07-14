@@ -353,7 +353,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
         htmly_file = f'{self.email_template_folder}/voucher-vn.html'
         if discount_code in settings.YOLA_DISCOUNT_CODES:
-            htmly_file = '/emails/elsa-yola-combo-email/index.html'
+            htmly_file = 'emails/elsa-yola-combo-email/index.html'
         return plaintext_file, htmly_file
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,

@@ -1,13 +1,1 @@
-{% if membership == "one_year_credit" %}
-    Gói Elsa PRO 1 năm
-{% elif membership == "six_months_credit" %}
-    Gói Elsa PRO 6 tháng
-{% elif membership == "three_months_credit" %}
-    Gói Elsa PRO 3 tháng
-{% elif membership == "one_month_credit" %}
-    Gói Elsa PRO 1 tháng
-{% elif membership == "two_years_credit" %}
-    Gói Elsa PRO 2 năm
-{% else %}
-    {{order_description|default:'Gói học Không giới hạn'|safe}}
-{% endif %}
+{{order_description|default:'Gói học Không giới hạn'|safe}}
