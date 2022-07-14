@@ -131,18 +131,24 @@ class BasePayment(View, Converter):
             logger.exception('save_payment')
             raise
 
+    def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
+        if country == 'VN':
+            plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+        elif country == 'JP':
+            plaintext_file = f'{self.email_template_folder}/voucher-jp.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-jp.html'
+        else:
+            plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-en.html'
+        return plaintext_file, htmly_file
+
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
-            if country == 'VN':
-                plaintext = get_template(f'{self.email_template_folder}/voucher-vn.txt')
-                htmly = get_template(f'{self.email_template_folder}/voucher-vn.html')
-            elif country == 'JP':
-                plaintext = get_template(f'{self.email_template_folder}/voucher-jp.txt')
-                htmly = get_template(f'{self.email_template_folder}/voucher-jp.html')
-            else:
-                plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
-                htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
-
+            plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country,
+                                                                 **kwargs)
+            plaintext = get_template(plaintext_file)
+            htmly = get_template(htmly_file)
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
                  **kwargs}
 

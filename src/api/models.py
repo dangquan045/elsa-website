@@ -938,7 +938,7 @@ class CouponCodeFpt(models.Model):
     def get_coupon_instance(cls):
         try:
             with transaction.atomic():
-                coupon_instance = cls.objects.select_for_update().filter(flag=False).first()
+                coupon_instance = cls.objects.select_for_update(skip_locked=True).filter(flag=False).first()
                 if coupon_instance:
                     coupon_instance.flag = True
                     coupon_instance.save()

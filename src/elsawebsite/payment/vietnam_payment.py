@@ -17,8 +17,9 @@ from django.shortcuts import render, redirect
 from django.template.loader import get_template
 
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
+from api.models_yola import YolaActivationCode
 from discount.models import DiscountCode, GotitDiscountCode
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.payment.base import BaseVoucherPayment
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
@@ -254,11 +255,11 @@ validate_membership_decorator = pf.create_validation_decorator_for_class(members
 
 
 class BasePaymentViewVN(BaseVoucherPayment):
-    gsheet_client = None
     email_template_folder = 'emails/payment-new'
     to_email = 'cs@elsanow.io'
     method = 'payoo'
     currency = 'vnd'
+    external_codes = {}
 
     @staticmethod
     def bonus(price_reducing_code, membership=''):
@@ -341,6 +342,20 @@ class BasePaymentViewVN(BaseVoucherPayment):
                         self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'], bill_number=order_no,
                                                             total_bill=amount)
 
+    def retrieve_external_code(self, discount_code, lead_source, membership, order_no):
+        if discount_code in settings.YOLA_DISCOUNT_CODES:
+            yola_obj = YolaActivationCode.get_next_one(referent_id=order_no)
+            self.external_codes = {
+                'yola_codes': [yola_obj.code] if yola_obj else []
+            }
+
+    def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
+        plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
+        htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+        if discount_code in settings.YOLA_DISCOUNT_CODES:
+            htmly_file = 'emails/elsa-yola-combo-email/index.html'
+        return plaintext_file, htmly_file
+
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
                         method, payment_info, check_voucher_created=True):
@@ -398,25 +413,29 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
             voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
                                   str(membership))
-            now = datetime.datetime.now()
-            formatted_date = now.strftime("%Y-%m-%d")
-            month = now.strftime("%m")
-            _membership_amount = usd_amount
 
+            self.retrieve_external_code(discount_code, lead_source, membership, order_no)
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
                 self.auto_redeem(crm_id, voucher_dict, order_no, membership)
             else:
                 self.send_email(customer_name, customer_email, voucher_list,
                                 discount_code, customer_country,
-                                **self.bonus(price_reducing_code, membership=membership))
+                                **self.bonus(price_reducing_code, membership=membership),
+                                **self.external_codes,
+                                membership=membership,
+                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
                 if phone and customer_country == 'VN':
                     for _membership, _voucher_list in voucher_dict.items():
+                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                                        phone, str(_membership), method)
+                    for _membership, _voucher_list in self.external_codes.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
             multi_membership = MultiMembership()
             # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
+            # TODO: UPDATE
             package_dict = multi_membership.get_package_dict(membership=membership,
                                                              discount_code=discount_code,
                                                              currency=currency,
@@ -425,30 +444,31 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                                              external_vouchers=external_vouchers,
                                                              )
 
-            if method in settings.NON_VIETNAMESE_METHODS:
-                self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email,
-                                                 discount_code,
-                                                 membership, _membership_amount, formatted_date=formatted_date,
-                                                 device=device,
-                                                 price_reducing_code=price_reducing_code, method=method,
-                                                 package_dict=package_dict,
-                                                 lead_source=lead_source)
-                self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
-                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                           price_reducing_code=price_reducing_code, method=method,
-                                           package_dict=package_dict,
-                                           lead_source=lead_source)
-            else:
-                self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
-                                                  membership, _membership_amount, device, phone, method,
-                                                  formatted_date=formatted_date, month=month,
-                                                  price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                                  lead_source=lead_source, order_id=order_no)
-                self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                            str(membership), _membership_amount, device, phone, method,
-                                            formatted_date=formatted_date, month=month,
-                                            price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                            lead_source=lead_source, order_id=order_no)
+            for name in self.external_codes:
+                package_dict[name] = {
+                    'quantity': 1,
+                    'price': 0,
+                    'amount': 0,
+                    'currency': currency,
+                    'vouchers': self.external_codes[name],
+                    'usd': 0,
+                    'usd_ratio': 1
+                }
+
+            now = datetime.datetime.now()
+            formatted_date = now.strftime("%Y-%m-%d")
+            month = now.strftime("%m")
+            _membership_amount = usd_amount
+            self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
+                                              membership, _membership_amount, device, phone, method,
+                                              formatted_date=formatted_date, month=month,
+                                              price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                              lead_source=lead_source, order_id=order_no)
+            self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                                        str(membership), _membership_amount, device, phone, method,
+                                        formatted_date=formatted_date, month=month,
+                                        price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                        lead_source=lead_source, order_id=order_no)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
@@ -463,6 +483,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                              'usd_ratio': ratio,
                                              },
                               campaign_info={})
+
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
@@ -470,7 +491,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     # TODO: hook to K12, remove after event finish
                     if lead_source == 'LPK12-6710':
                         self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
-                    # TODO: update vnd_amount to before reduce by external vouchers
+                    # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list)
             return voucher_list
@@ -479,9 +500,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def generate_lottery_code(self, lead_id, deal_email, deal_name):
         # TODO: remove after event finish
-        lead_info = zoho.get_lead_by_lead_id(lead_id)
-        if lead_info:
-            try:
+        try:
+            lead_info = zoho.get_lead_by_lead_id(lead_id)
+            if lead_info:
                 json_data = json.loads(lead_info)["data"][0]
                 invite_id = json_data.get('invite_id')
                 if invite_id:
@@ -499,8 +520,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
                             "entry_id": entry.entry_id
                         }
                         self.send_email_entry(data_email)
-            except Exception:
-                logger.exception(f'no lead {lead_id} info')
+        except Exception:
+            logger.exception(f'generate_lottery_code for lead {lead_id}')
 
     @staticmethod
     def send_email_entry(data):
