@@ -339,14 +339,14 @@
 									</div>
 									<!--<div class="payment-info"></div>-->
 								</li>
-								<li data-type="paypal">
-									<div class="payment-type"  data-type="paypal">
-										<h4>Thanh toán qua Paypal</h4>
-										<p>Nhận mã ngay khi thanh toán thành công.</p>
-										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>
-									</div>
-									<div class="payment-info"></div>
-								</li>
+<!--								<li data-type="paypal">-->
+<!--									<div class="payment-type"  data-type="paypal">-->
+<!--										<h4>Thanh toán qua Paypal</h4>-->
+<!--										<p>Nhận mã ngay khi thanh toán thành công.</p>-->
+<!--										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>-->
+<!--									</div>-->
+<!--									<div class="payment-info"></div>-->
+<!--								</li>-->
 								<li id="method_qr_code">
 									<div class="payment-type" data-type="qr-code">
 										<h4>Thanh toán qua QR code</h4>
@@ -517,7 +517,7 @@
 		</div><!--End Container-->
 	</main>
 	{% include "pieces/loader.html" %}
-	{% include "vn/quantity_payment/paypal_form.html" %}
+<!--	include "vn/quantity_payment/paypal_form.html"-->
 	{% include "vn/quantity_payment/payoo_form.html" %}
 	{% include "vn/quantity_payment/momo_url.html" %}
 </body>
