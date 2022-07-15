@@ -350,10 +350,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 settings.YOLA_KEY_NAME: [yola_obj.code] if yola_obj else []
             }
 
-    def get_template_vn(self, discount_code, customer_country):
+    def get_template_vn(self, discount_code):
         page_template = 'pages/payment/new-vn.html'
         if discount_code in settings.YOLA_DISCOUNT_CODES:
-            page_template = 'emails/elsa-yola-combo-email/index.html'
+            page_template = settings.YOLA_TEMPLATE
         return page_template
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
@@ -418,10 +418,11 @@ class BasePaymentViewVN(BaseVoucherPayment):
             else:
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
 
-            voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-                                  str(membership))
-
             self.retrieve_external_code(discount_code, lead_source, membership, order_no)
+            for _membership, _list in self.external_codes.items():
+                voucher_list += [f'{code}|||{_membership}' for code in _list]
+            voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+                                          str(membership))
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
                 self.auto_redeem(crm_id, voucher_dict, order_no, membership)
@@ -511,6 +512,20 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
         return voucher_util.get_voucher_list(order_no)
 
+    def breakdown_voucher_list(self, voucher_list):
+        elsa_voucher_list, external_codes = [], {}
+        for item in voucher_list:
+            _ = item.split('|||')
+            if len(_) == 2:
+                code, name = _
+                if name in external_codes:
+                    external_codes[name].append(code)
+                else:
+                    external_codes[name] = [code]
+            else:
+                elsa_voucher_list.append(_)
+        return elsa_voucher_list, external_codes
+
     def generate_lottery_code(self, lead_id, deal_email, deal_name):
         # TODO: remove after event finish
         try:
@@ -548,6 +563,25 @@ class BasePaymentViewVN(BaseVoucherPayment):
             [parse.unquote(data['email'])], email_subject, text_content, html_content,
             tracking_category=('K12 entry lottery',)
         )
+
+    def render(self, request, order_id, discount_code, vnd_amount, crm_id, method):
+        page_template = 'pages/payment/new-vn.html'
+        voucher_list = voucher_util.get_voucher_list(order_id)
+        elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
+        if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
+            page_template = settings.YOLA_TEMPLATE
+        name = 'quý khách hàng'
+        customer_email = 'EMAIL'
+        return render(request, page_template,
+                      {
+                          "voucher_list": elsa_voucher_list, "customer_email": customer_email, 'name': name,
+                          "discount_code": discount_code, "is_auto_redeem": False,
+                          "amt": vnd_amount, "currency": "VND",
+                          "facebook_pixel": ["325175681738700"],
+                          "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
+                          "method": method,
+                          **external_codes
+                      })
 
 
 class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
@@ -688,19 +722,7 @@ class MomoReturn(BasePaymentMultiVN):
                 except:
                     logger.exception('wait_for_auto_redeem on momo thankyou api')
 
-            voucher_list = voucher_util.get_voucher_list(order_id)
-            # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
-            name = 'quý khách hàng'
-            customer_email = 'EMAIL'
-            return render(request, page_template,
-                          {
-                              "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                              "discount_code": discount_code, "is_auto_redeem": False,
-                              "amt": amount, "currency": "VND",
-                              "facebook_pixel": ["325175681738700"],
-                              "data_layer_id": crm_id, "data_layer_amount": amount,
-                              "method": "momo",
-                          })
+            return render(order_id, discount_code, amount, crm_id, self._method.lower())
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -849,11 +871,11 @@ class PayooNotify(BasePaymentMultiVN):
         string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
         payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
 
-        if checksum != payoo_checksum:
-            logger.warning('Thankyou payoo wrong checksum {checksum} compare with '
-                           '{payoo_checksum} generated from {string_check}')
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
+        # if checksum != payoo_checksum:
+        #     logger.warning('Thankyou payoo wrong checksum {checksum} compare with '
+        #                    '{payoo_checksum} generated from {string_check}')
+        #     return render(request, fail_template,
+        #                   {"error_message": "Your payment did not go through. Please try again"})
 
         if transaction_status == '1':
             _ = payment_portal.PayooTweak.break_info(session)
@@ -889,19 +911,7 @@ class PayooNotify(BasePaymentMultiVN):
                 except:
                     logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
-            voucher_list = voucher_util.get_voucher_list(order_no)
-            # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
-            name = 'quý khách hàng'
-            customer_email = 'EMAIL'
-            return render(request, page_template,
-                          {
-                              "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                              "discount_code": discount_code, "is_auto_redeem": False,
-                              "amt": total_amount, "currency": "VND",
-                              "facebook_pixel": ["325175681738700"],
-                              "data_layer_id": crm_id, "data_layer_amount": total_amount,
-                              "method": "payoo",
-                          })
+            return render(order_no, discount_code, total_amount, crm_id, self._method.lower())
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1141,19 +1151,7 @@ class ShopeeNotify(BasePaymentMultiVN):
             except:
                 logger.exception('wait_for_auto_redeem on momo thankyou api')
 
-        voucher_list = voucher_util.get_voucher_list(order_id)
-        # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
-        name = 'quý khách hàng'
-        customer_email = 'EMAIL'
-        return render(request, page_template,
-                      {
-                          "voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                          "discount_code": discount_code, "is_auto_redeem": False,
-                          "amt": amount, "currency": "VND",
-                          "facebook_pixel": ["325175681738700"],
-                          "data_layer_id": crm_id, "data_layer_amount": amount,
-                          "method": self._method,
-                      })
+        return render(order_id, discount_code, amount, crm_id, self._method.lower())
 
     def process(self, request, data):
         data_post = json.loads(data)
