@@ -523,7 +523,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 else:
                     external_codes[name] = [code]
             else:
-                elsa_voucher_list.append(_)
+                elsa_voucher_list.append(item)
         return elsa_voucher_list, external_codes
 
     def generate_lottery_code(self, lead_id, deal_email, deal_name):
