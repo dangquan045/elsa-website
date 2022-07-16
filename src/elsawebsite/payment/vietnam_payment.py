@@ -564,7 +564,31 @@ class BasePaymentViewVN(BaseVoucherPayment):
             tracking_category=('K12 entry lottery',)
         )
 
-    def render(self, request, order_id, discount_code, vnd_amount, crm_id, method):
+    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method):
+        try:
+            voucher_util.wait_for_voucher(order_id)
+        except:
+            logger.exception(f'wait_for_voucher on {method} thankyou api')
+            fail_template = 'pages/paypal-vn.html'
+            return render(request, fail_template,
+                          {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, "
+                                            "vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
+
+        if discount_code == 'SUBSCRIPT':
+            # wait for subsciption and show result if success, return voucher for manual redeem if false
+            try:
+                self.wait_for_auto_redeem(order_id)
+                subscribes_template = 'vn/subscribes/thankyou.html'
+                return render(request, subscribes_template,
+                              {
+                                  "amt": vnd_amount, "currency": "VND",
+                                  "facebook_pixel": ["325175681738700"],
+                                  "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
+                                  "method": method
+                              })
+            except:
+                logger.exception('wait_for_auto_redeem on payoo thankyou api')
+
         page_template = 'pages/payment/new-vn.html'
         voucher_list = voucher_util.get_voucher_list(order_id)
         elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
@@ -700,29 +724,7 @@ class MomoReturn(BasePaymentMultiVN):
                               {"error_message": "Your payment did not go through. Please try again"})
             name = extraData
             crm_id = payment_portal.MomoTweak.get_user_info(order_id)
-            try:
-                voucher_util.wait_for_voucher(order_id)
-            except:
-                logger.exception('wait_for_voucher on momo thankyou api')
-                return render(request, fail_template,
-                              {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
-
-            if discount_code == 'SUBSCRIPT':
-                # wait for subsciption and show result if success, return voucher (manual redeem) if false
-                try:
-                    self.wait_for_auto_redeem(order_id)
-                    page_template = 'vn/subscribes/thankyou.html'
-                    return render(request, page_template,
-                                  {
-                                      "amt": amount, "currency": "VND",
-                                      "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": amount,
-                                      "method": "momo"
-                                  })
-                except:
-                    logger.exception('wait_for_auto_redeem on momo thankyou api')
-
-            return render(order_id, discount_code, amount, crm_id, self._method.lower())
+            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower())
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -888,30 +890,8 @@ class PayooNotify(BasePaymentMultiVN):
                 logger.info(f'Old payoo payment {_}')
                 return render(request, fail_template,
                               {"error_message": "Your payment did not go through. Please try again"})
-            try:
-                voucher_util.wait_for_voucher(order_no)
-            except:
-                logger.exception('wait_for_voucher on payoo thankyou api')
-                return render(request, fail_template,
-                              {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, "
-                                                "vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
 
-            if discount_code == 'SUBSCRIPT':
-                # wait for subsciption and show result if success, return voucher for manual redeem if false
-                try:
-                    self.wait_for_auto_redeem(order_no)
-                    page_template = 'vn/subscribes/thankyou.html'
-                    return render(request, page_template,
-                                  {
-                                      "amt": total_amount, "currency": "VND",
-                                      "facebook_pixel": ["325175681738700"],
-                                      "data_layer_id": crm_id, "data_layer_amount": total_amount,
-                                      "method": "payoo"
-                                  })
-                except:
-                    logger.exception('wait_for_auto_redeem on payoo thankyou api')
-
-            return render(order_no, discount_code, total_amount, crm_id, self._method.lower())
+            return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower())
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1127,31 +1107,9 @@ class ShopeeNotify(BasePaymentMultiVN):
         if parse.unquote(signature) != check_signature:
             return render(request, fail_template,
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
-
-        try:
-            voucher_util.wait_for_voucher(order_id)
-        except:
-            logger.exception('wait_for_voucher on momo thankyou api')
-            return render(request, fail_template,
-                          {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
         crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
             self._tweak.get_user_info(order_id)
-        if discount_code == 'SUBSCRIPT':
-            # wait for subsciption and show result if success, return voucher (manual redeem) if false
-            try:
-                self.wait_for_auto_redeem(order_id)
-                page_template = 'vn/subscribes/thankyou.html'
-                return render(request, page_template,
-                              {
-                                  "amt": amount, "currency": "VND",
-                                  "facebook_pixel": ["325175681738700"],
-                                  "data_layer_id": crm_id, "data_layer_amount": amount,
-                                  "method": self._method
-                              })
-            except:
-                logger.exception('wait_for_auto_redeem on momo thankyou api')
-
-        return render(order_id, discount_code, amount, crm_id, self._method.lower())
+        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower())
 
     def process(self, request, data):
         data_post = json.loads(data)
@@ -1562,5 +1520,3 @@ class MomoUrl(BasePaymentMultiVN):
     def get(self, request):
         pay_url = self.get_momo_pay_url(request)
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
-
-
