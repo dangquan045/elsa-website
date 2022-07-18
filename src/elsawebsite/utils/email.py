@@ -202,7 +202,7 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
 
 
 def send_mail_v4(to_addrs: [], subject: str, text_body: str, html_body: str, tracking_category=(),
-                 bcc_to_admins=True, cc_to_b2bsupport=True, from_addr="support@elsaspeak.io", attachment=None):
+                 bcc_to_admins=True, cc_to_b2bsupport=True, cc_to_hr='', from_addr="support@elsaspeak.io", attachment=None):
     from sendgrid.helpers.mail import (
         Mail, From, To, Cc, Bcc, Subject, Content, Attachment, Personalization, MimeType,
         FileName, FileContent, FileType, Disposition, Category, TrackingSettings,
@@ -210,8 +210,10 @@ def send_mail_v4(to_addrs: [], subject: str, text_body: str, html_body: str, tra
     )
 
     CS_EMAIL = 'b2bsupport@elsanow.io'
+    HR_EMAIL = cc_to_hr
     if settings.ELSA_STAGE in ('development', 'staging'):
         CS_EMAIL = "staging-b2bsupport@elsanow.io"
+        HR_EMAIL = 'samah+98@elsanow.io'
 
     message = Mail()
     message.subject = Subject(subject)
@@ -226,8 +228,11 @@ def send_mail_v4(to_addrs: [], subject: str, text_body: str, html_body: str, tra
         if to_addr == CS_EMAIL:
             cc_to_b2bsupport = False
 
-        if cc_to_b2bsupport:
+        if cc_to_b2bsupport and  HR_EMAIL=='':
             personalization.add_cc(Cc(CS_EMAIL, "B2B SUPPORT"))
+
+        if HR_EMAIL:
+            personalization.add_cc(Cc(HR_EMAIL, "HR"))
 
         if bcc_to_admins:
             for _email in settings.ADMINS:
