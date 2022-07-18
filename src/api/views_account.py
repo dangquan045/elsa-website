@@ -177,7 +177,10 @@ class SignUp(LoginView):
 
     def post(self, request):
         data = json.loads(request.body.decode('utf-8'))
-        set_lang(request, self.lang)
+        if 'lang' in data:
+            set_lang(request, data['lang'])
+        else:
+            set_lang(request, self.lang)
         # form params
         username = data['username']
         email = data['email']
