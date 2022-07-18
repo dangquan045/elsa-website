@@ -1465,7 +1465,7 @@ class PayooFix(PaymentFix):
 @validate_membership_decorator
 class PayooForm(BasePaymentMultiVN):
     http_method_names = ['get']
-    get_api = 'gen payoo params form'
+    prefix_default = 'TELVI'
 
     def get(self, request):
         membership = request.GET.get('membership', '')
@@ -1473,7 +1473,7 @@ class PayooForm(BasePaymentMultiVN):
         record_id = request.GET.get('record_id', '')
         name = request.GET.get('name', '')
         phone = request.GET.get('phone', '')
-        discount_code = request.GET.get('discount_code', '')
+        discount_code = request.GET.get('discount_code', self.prefix_default)
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
@@ -1495,6 +1495,7 @@ class MomoUrl(BasePaymentMultiVN):
     GET: api to get momo_url
     """
     http_method_names = ['get']
+    prefix_default = 'TELVI'
 
     def get_momo_pay_url(self, request):
         membership = request.GET.get('membership', '')
