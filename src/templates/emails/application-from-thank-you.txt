@@ -1,0 +1,17 @@
+Dear {{ first_name }}  {{ last_name }},
+Thank you for taking the time to apply for the role of {{ role_name }}. We appreciate your interest in joining our team!
+
+
+Our recruitment team will review your application once submission closes for this position, and will be in touch if we feel that your qualifications are a good fit for this role.
+
+
+If you are not selected for this position, please keep checking our Career page for new opportunities that are added regularly as our team continues to grow.
+
+
+
+Kind regards,
+
+
+Talent Acquisition Team
+
+ELSA Corp
