@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 import xmltodict
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template.loader import get_template
 
@@ -1185,6 +1185,40 @@ class ShopeeNotify(BasePaymentMultiVN):
     def post(self, request):
         try:
             return self.process(request, request.body)
+        except:
+            logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
+
+
+class PaypalVietnamNotify(BasePaymentMultiVN):
+    _tweak = ShopeeTweak
+    _method = settings.PAYPAL_VIETNAM_METHOD
+    _country_code = 'VN'
+    _default_currency = 'USD'
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        return_url?amount=1000&client_id=11000193&reference_id=Test_returnURL_015&result_code=204 &signature=LZJKgra6apb8-wNJE7pDEVNbiVfq5uzhfk41YJJLr1E%3D
+        """
+        # country = get_ip(request)
+        page_template = self.get_template_vn('XXX')
+        return render(request, page_template,
+                      {
+                          "voucher_list": ["elsa_voucher_list"], "customer_email": "customer_email", 'name': "name",
+                          "discount_code": "discount_code", "is_auto_redeem": False,
+                          "amt": 1000, "currency": "VND",
+                          "facebook_pixel": ["325175681738700"],
+                          "data_layer_id": 'crm_id', "data_layer_amount": 1000,
+                          "method": self._method,
+                      })
+
+    def process(self, request, data):
+        pass
+
+    def post(self, request):
+        try:
+            logger.warning(f'Paypal VietNam Post :: {dict(request.META)} {dict(request.POST.dict())} {request.body}')
+            return JsonResponse('ok')
         except:
             logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 

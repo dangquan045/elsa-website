@@ -16,7 +16,7 @@ import xendit
 import time
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
-    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder
+    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder
 
 logger = logging.getLogger(__name__)
 
@@ -225,6 +225,45 @@ class PayooTweak(VNTweak):
 class ShopeeTweak(VNTweak):
     _model = ShopeeOrder
     _prefix = settings.SHOPEE_METHOD
+
+
+class PaypalVietnamTweak(VNTweak):
+    _model = PaypalVietnamOrder
+    _prefix = settings.PAYPAL_VIETNAM_METHOD
+
+
+def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discount_code, email, phone, name,
+                            data_type='LEAD', price_reducing_code='', lead_source='',
+                            check_external_vouchers=[], combo=False):
+    # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    session = PaypalVietnamTweak.combine_info(membership, name, phone, email,  data_type,
+                                              discount_code, price_reducing_code,
+                                              amount, currency, lead_source)
+    order_no = PaypalVietnamTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "combo": combo,
+                                         }
+                                         )
+    signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
+    return_url = f"{settings.DOMAIN}/payment/thank-you/paypal-vietnam"
+    notify_url = f"{settings.DOMAIN}/payment/notify_paypal_vietnam"
+    return {
+        'signature': signature,
+        'return_url': return_url,
+        'notify_url': notify_url,
+        'order_no': order_no
+    }
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
