@@ -1,0 +1,44 @@
+<p>{{environ}}</p>
+{% if environ == 'STG' or  environ == 'DEV'%}
+<form class="float-left pull-left" id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+    <input type="hidden" name="cmd" value="_xclick">
+    <input type="hidden" name="business" value="Q9VSRSDWANVEG">
+    <input type="hidden" name="amount" value="1">
+    <!-- <input type="hidden" name="lc" value="US"> -->
+    <input type="hidden" name="item_name" value="{{item_name}}">
+    <input type="hidden" name="item_number" value="{{item_number}}">
+    <input type="hidden" name="currency_code" value="{{currency_code}}">
+    <input type="hidden" name="custom" value="{{custom}}">
+    <input type="hidden" name="button_subtype" value="services">
+    <input type="hidden" name="no_note" value="0">
+    <input type="hidden" name="cn" value="Add special instructions to the seller:">
+    <input type="hidden" name="no_shipping" value="1">
+    <input type="hidden" name="rm" value="1">
+    <input type="hidden" name="return" value="{% if environ == 'STG' %} https://web-stag.elsanow.co/payment/thank-you/vietnam-paypal?order_no={{order_no}} {% else %}http://127.0.0.1:5000/payment/thank-you/vietnam-paypal?order_no={{order_no}}{% endif %}">
+    <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
+    <input type="hidden" name="notify_url" value="https://web-stag.elsanow.co/payment/notify_paypal_vietnam">
+    <input name="custom" value="" type="hidden">
+    <input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!">
+    <img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
+</form>
+{% else %}
+<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" style="text-align: center;">
+    <input type="hidden" name="cmd" value="_xclick">
+    <input type="hidden" name="business" value="Q9VSRSDWANVEG">
+    <!-- <input type="hidden" name="lc" value="US"> -->
+    <input type="hidden" name="amount" value="1">
+    <input type="hidden" name="item_name" value="{{item_name}}">
+    <input type="hidden" name="item_number" value="{{item_number}}">
+    <input type="hidden" name="currency_code" value="{{currency_code}}">
+    <input type="hidden" name="custom" value="{{custom}}">
+    <input type="hidden" name="button_subtype" value="services">
+    <input type="hidden" name="no_note" value="0">
+    <input type="hidden" name="cn" value="Add special instructions to the seller:">
+    <input type="hidden" name="no_shipping" value="1">
+    <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
+    <input type="hidden" name="return" value="payment/thank-you/vietnam-paypal?order_no={{order_no}}">
+    <input type="hidden" name="notify_url" value="https://elsaspeak.com/payment/notify_paypal_vietnam$">
+    <input class="btn" type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!">
+    <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+</form>
+{% endif %}

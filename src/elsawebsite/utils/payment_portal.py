@@ -179,6 +179,12 @@ class VNTweak(Tweak2):
         order_id = order_no.split(f"_{cls._prefix}_")[0]
         return order_id
 
+    @classmethod
+    def get_user_info(cls, order_no):
+        # TODO: use json data column
+        session = cls.get_order_session(order_no)
+        return cls.break_info(session)
+
 
 class MomoTweak(VNTweak):
     _model = MomoOrder
@@ -252,17 +258,22 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discoun
                                              "amount": amount,
                                              "check_external_vouchers": check_external_vouchers,
                                              "actual_amount": amount,
+                                             "currency": currency,
                                              "combo": combo,
+                                             "data_type": data_type,
                                          }
                                          )
     signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
-    return_url = f"{settings.DOMAIN}/payment/thank-you/paypal-vietnam"
+    return_url = f"{settings.DOMAIN}/payment/thank-you/paypal-vietnam?order_no={order_no}"
     notify_url = f"{settings.DOMAIN}/payment/notify_paypal_vietnam"
     return {
-        'signature': signature,
+        'custom': signature,
         'return_url': return_url,
         'notify_url': notify_url,
-        'order_no': order_no
+        'order_no': order_no,
+        'item_number': order_no,
+        'currency_code': currency.upper(),
+        'item_name': membership
     }
 
 
@@ -294,6 +305,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
                                              "check_external_vouchers": check_external_vouchers,
                                              "actual_amount": _amount,
                                              "combo": combo,
+                                             "data_type": data_type,
                                          }
                                          )
 
@@ -353,6 +365,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                               "check_external_vouchers": check_external_vouchers,
                                               "actual_amount": _amount,
                                               "combo": combo,
+                                              "data_type": data_type,
                                           }
                                           )
 
@@ -455,6 +468,7 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                                               "check_external_vouchers": check_external_vouchers,
                                               "actual_amount": _amount,
                                               "combo": combo,
+                                              "data_type": data_type,
                                           }
                                           )
 
@@ -622,6 +636,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
                                               "check_external_vouchers": check_external_vouchers,
                                               "actual_amount": _amount,
                                               "combo": combo,
+                                              "data_type": data_type,
                                           })
     mobile_params = {}
     if method == 'mobile':
