@@ -1233,6 +1233,15 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
                 "debug_msg": '`receiver` need to checked',
             }), content_type='application/json')
 
+        # signature = data_post.get('custom')
+        # if not self.is_signature_matched():
+        #     # TODO: save to check
+        #     logger.warning(f'paypal vietnam check signature: {data_post}')
+        #     return HttpResponse(json.dumps({
+        #         "errcode": 1,
+        #         "debug_msg": '`signature` need to checked',
+        #     }), content_type='application/json')
+
         order_no = data_post.get('item_number')
 
         try:
@@ -1254,6 +1263,15 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
                 'data': data_post,
                 'data_order': self._tweak.get_data(order_no),
             }
+            if currency.lower() != payment_info['data_order']['currency'].lower() \
+                    or amount < int(payment_info['data_order']['actual_amount']):
+                # TODO: save to check
+                logger.warning(f'paypal vietnam check money: {data_post}')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": '`money` need to checked',
+                }), content_type='application/json')
+
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
                 payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
                 payment_info['data_order']['phone'], payment_info['data_order']['email'], \
@@ -1320,6 +1338,10 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             return self.process(request, request.POST.dict())
         except:
             logger.exception(f'Paypal Vietnam Post :: {dict(request.POST.dict())} {request.body}')
+            return HttpResponse(json.dumps({
+                "errcode": 1,
+                "debug_msg": 'exception',
+            }), content_type='application/json')
 
 
 class PaymentFix(BasePaymentMultiVN):

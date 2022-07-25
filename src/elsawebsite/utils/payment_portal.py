@@ -264,7 +264,7 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discoun
                                          }
                                          )
     signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
-    return_url = f"{settings.DOMAIN}/payment/thank-you/paypal-vietnam?order_no={order_no}"
+    return_url = f"{settings.DOMAIN}/payment/thank-you/vietnam-paypal?order_no={order_no}"
     notify_url = f"{settings.DOMAIN}/payment/notify_paypal_vietnam"
     return {
         'custom': signature,
@@ -272,6 +272,7 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discoun
         'notify_url': notify_url,
         'order_no': order_no,
         'item_number': order_no,
+        'amount': amount,
         'currency_code': currency.upper(),
         'item_name': membership
     }
