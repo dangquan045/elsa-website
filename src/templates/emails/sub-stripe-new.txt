@@ -4,7 +4,7 @@ Congratulations on starting your journey to stronger English speaking skills wit
 
 You have successfully joined ELSA Pro and can now access our huge collection of lessons and more! Please click on the relevant button below to download the app and start learning. Your login account will be the same one that you used to sign up for ELSA.
 
-Your next billing date is {{next_bill_date}}. If you wish to stop your recurring payments, you can cancel your subscription anytime before {{next_bill_date}} to ensure you are not charged.
+Your next billing date is {{next_bill_date}}. If you wish to stop your recurring payments, you can cancel your subscription anytime before {{next_bill_date}} by contacting support@elsanow.io to ensure you are not charged.
 
 Happy learning!
 
