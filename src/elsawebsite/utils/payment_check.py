@@ -30,6 +30,11 @@ def check_momo_order(order_id, request_id):
 
 
 def check_payoo_order(order_id, purchase_date):
+    """
+    ResponseCode 0 : Success | 3 : Partner ID does not exist | 8 : Order number does not exist
+    OrderStatus 1: Suspended | 3: Cancelled | 0: Processing | 2: Shipping | 4: Finished
+    Noted: The transaction status that Partner can deliver goods/service to Consumer are: 0; 2; 4
+    """
     headers = {
         'APIUsername': settings.API_USERNAME_PAYOO,
         'APIPassword': settings.API_PASSWORD_PAYOO,

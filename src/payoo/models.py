@@ -74,3 +74,7 @@ class StripeOnetimeOrder(PaymentOrder):
 
 class ShopeeOrder(PaymentOrder):
     pass
+
+
+class PaypalVietnamOrder(PaymentOrder):
+    pass

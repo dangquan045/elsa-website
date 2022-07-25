@@ -53,9 +53,9 @@ REGION_NAME = os.getenv('REGION_NAME')
 TABLE_NAME = os.getenv('TABLE_NAME')
 
 ALLOWED_HOSTS = ["*"]
-ADMINS = [("quyen", "quyen@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
+ADMINS = [("quyen", "quyen@elsanow.io"), ('hung', 'hung.vu@elsanow.io'), ('webteam', 'webteam@elsanow.io')]
 ADMIN_MAILS = [_[1] for _ in ADMINS]
-MANAGERS = [('hung', 'hung.vu@elsanow.io')]
+MANAGERS = [('hung', 'hung.vu@elsanow.io'), ('webteam', 'webteam@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
 CAPTCHA_URL = os.getenv('CAPTCHA_URL')
 GOOGLE_RECAPTCHA_ENTERPRISE_SITE_KEY = os.getenv('GOOGLE_RECAPTCHA_ENTERPRISE_SITE_KEY', '6Leu7E8fAAAAALWspW5tcrjjkpWQsaMsH3T_PKGg')
@@ -570,7 +570,8 @@ if ELSA_STAGE == 'production':
         '42.117.210.219',  # ELSA ADMIN IP
     ]
 SHOPEE_METHOD = 'shopee'
-
+PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
+VIETNAM_PAYPAL_ID = 'Q9VSRSDWANVEG'
 NON_VIETNAMESE_METHODS = [PAYPAL_METHOD, INSTAMOJO_METHOD, XENDIT_METHOD, STRIPE_METHOD]
 AFFILIATE_NOT_ALLOW_COD = True
 
