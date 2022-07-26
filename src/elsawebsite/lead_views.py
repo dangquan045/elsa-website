@@ -655,7 +655,7 @@ class DiscountAPIPaypalVietnam(DiscountMultiAPI):
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
         # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-        return payment_portal.generate_vietnam_paypal_params(data['crm_id'], data['membership'], amt, order_description,
+        return payment_portal.generate_vietnam_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
                                                                  data['discount_code'], data['email'], data['phone'],
                                                                  data['name'],
                                                                  data['type'], price_reducing_code=data['voucher'],

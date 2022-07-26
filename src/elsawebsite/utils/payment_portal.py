@@ -237,6 +237,13 @@ class PaypalVietnamTweak(VNTweak):
     _model = PaypalVietnamOrder
     _prefix = settings.PAYPAL_VIETNAM_METHOD
 
+    @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
 
 def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discount_code, email, phone, name,
                             data_type='LEAD', price_reducing_code='', lead_source='',
