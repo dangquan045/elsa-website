@@ -15,6 +15,7 @@ from django.conf import settings
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template.loader import get_template
+from django.utils import timezone
 
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
@@ -261,6 +262,29 @@ class BasePaymentViewVN(BaseVoucherPayment):
     method = 'payoo'
     currency = 'vnd'
     external_codes = {}
+    multiple_support = False
+
+    def free_voucher(self, membership_param='three_months_credit', prefix='COVID', is_new=False):
+        """
+        2 days expire free voucher
+        :param membership_param:
+        :param prefix:
+        :param is_new: only_new_users
+        :return:
+        """
+        discount_code = prefix
+        quantity = 1
+        discount_percent = 100
+        amt = 0
+
+        d = timezone.now() + datetime.timedelta(days=2)
+        expire_at = d.strftime('%Y%m%d')
+        voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
+                                                     expire_at=expire_at, is_new=is_new, prevent_multiple_free=True)
+        return self.list_from_dict(voucher_dict, False)
+
+    def validate_membership(self, membership, **kwargs):
+        return membership in PACKAGES
 
     @staticmethod
     def bonus(price_reducing_code, membership=''):
@@ -276,7 +300,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         else:
             voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
-        prefix = gsheet.modify_prefix(prefix, method=method)
+        # prefix = gsheet.modify_prefix(prefix, method=method)
         for item in buy1get1:
             if item['membership'] not in voucher_dict:
                 voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, prefix, 0))
@@ -285,7 +309,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 voucher_dict[item['membership']].extend(
                     _voucher_dict[item['membership']]
                 )
-        # TODO: check buy_one_get_one for price_reducing_code
+
         if not discount_second:
             discount_second = DiscountSecond(price_reducing_code)
         if discount_second.available:
@@ -320,6 +344,53 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                 voucher_dict[_OXFORD_VOUCHER_KEY].extend(_voucher_dict[_OXFORD_MEMBERSHIP_TYPE])
 
         return voucher_dict
+
+    @staticmethod
+    def gen_voucher_bogo_for_second_discount(membership, quantity, discount_percent, discount_code, amt, method='',
+                                             price_reducing_code='',
+                                            discount_second=None, lead_source=''):
+        prefix = discount_code
+        voucher_dict = {}
+        if not discount_second:
+            discount_second = DiscountSecond(price_reducing_code)
+        if discount_second.available:
+            _membership_bogo = getattr(discount_second.calculating_code,
+                                       membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
+            if _membership_bogo:
+                logger.info(f'Apply buy {membership} get {_membership_bogo} for DiscountSecond {price_reducing_code}')
+                memberships_bogo = [x.strip() for x in _membership_bogo.split(',')]
+                for membership_bogo in memberships_bogo:
+                    if membership_bogo in PACKAGES:
+                        if membership_bogo not in voucher_dict:
+                            voucher_dict.update(voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0))
+                        else:
+                            _voucher_dict = voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0)
+                            voucher_dict[membership_bogo].extend(_voucher_dict[membership_bogo])
+                    else:
+                        re_check = re.match('^(TELVIOXFORD)|(BDOXFORD)', membership_bogo)
+                        if re_check:
+                            _num = re_check.end()
+                            _OXFORD_MEMBERSHIP_TYPE = 'lifetime_membership'
+                            _OXFORD_VOUCHER_KEY = 'Oxford'
+                            if len(membership_bogo) > _num and membership_bogo[_num] in OXFORD_BOOKS:
+                                _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
+                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num + 3] in OXFORD_BOOKS:
+                                _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
+
+                            _voucher_dict = voucher_util.gen_voucher_list(_OXFORD_MEMBERSHIP_TYPE, 1, 100,
+                                                                          membership_bogo, 0)
+                            if _OXFORD_VOUCHER_KEY not in voucher_dict:
+                                voucher_dict[_OXFORD_VOUCHER_KEY] = _voucher_dict[_OXFORD_MEMBERSHIP_TYPE]
+                            else:
+                                voucher_dict[_OXFORD_VOUCHER_KEY].extend(_voucher_dict[_OXFORD_MEMBERSHIP_TYPE])
+        return voucher_dict
+
+    def merge_2_voucher_dict(self, dict_1, dict_2):
+        for membership in dict_2:
+            if membership not in dict_1:
+                dict_1.update({membership: dict_2[membership]})
+            else:
+                dict_1[membership].extend(dict_2[membership])
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
                          discount_second=None, lead_source=''):
@@ -362,6 +433,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
         if discount_code in settings.YOLA_DISCOUNT_CODES:
             htmly_file = 'emails/elsa-yola-combo-email/index.html'
         return plaintext_file, htmly_file
+
+    def post_to_gsheet(self, *args, **kwargs):
+        self.post_to_rev_tracking_vietnam(*args, **kwargs)
+        self.post_to_gsheet_vietnam(*args, **kwargs)
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
@@ -407,57 +482,51 @@ class BasePaymentViewVN(BaseVoucherPayment):
             discount_second = DiscountSecond(price_reducing_code)
             discount_second.mark_unique_code_used(membership=membership, method=method,
                                                   price=amount, prefix=discount_code, lead_source=lead_source)
-
-            voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                 before_external_voucher_usd_amount,
-                                                 price_reducing_code=price_reducing_code,
-                                                 method=method.lower(), lead_source='', discount_second=discount_second)
             lang = 'vi' if customer_country == 'VN' else 'en'
-            if len(list(voucher_dict.keys())) > 1:
-                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
-            else:
-                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
+            self.voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
+                                                              before_external_voucher_usd_amount)
+            voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
+            # BOGO set on discount code
+            self.voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
+            voucher_list_bogo = self.list_from_dict(self.voucher_dict_bogo, add_membership_info=True, lang=lang)
 
+            # BOGO set on price_reducing_code
+            voucher_dict_bogo_2nd = self.gen_voucher_bogo_for_second_discount(membership, quantity, discount_percent,
+                                                                              discount_code,
+                                                                              before_external_voucher_usd_amount,
+                                                                              price_reducing_code=price_reducing_code,
+                                                                              method=method.lower(), lead_source='',
+                                                                              discount_second=discount_second)
+            voucher_list_bogo_2nd = self.list_from_dict(self.voucher_dict_bogo, add_membership_info=True, lang=lang)
+            self.merge_2_voucher_dict(self.voucher_dict_bogo, voucher_dict_bogo_2nd)  # go into the first dict
+
+            package_dict = {
+                membership: {
+                    'quantity': quantity,
+                    'amount': before_external_voucher_vnd_amount,
+                    'currency': currency,
+                    'vouchers': voucher_list,
+                    'usd': before_external_voucher_usd_amount,
+                    'usd_ratio': ratio
+                }
+            }
+            for name in self.voucher_dict_bogo:
+                if name not in package_dict:
+                    package_dict[name] = {
+                        'quantity': 1,
+                        'price': 0,
+                        'amount': 0,
+                        'currency': currency,
+                        'vouchers': self.voucher_dict_bogo[name],
+                        'usd': 0,
+                        'usd_ratio': 1
+                    }
+                else:
+                    package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
+
+            self.voucher_list = voucher_list + voucher_list_bogo + voucher_list_bogo_2nd
+            self.merge_2_voucher_dict(self.voucher_dict, self.voucher_dict_bogo)
             self.retrieve_external_code(discount_code, lead_source, membership, order_no)
-            for _membership, _list in self.external_codes.items():
-                voucher_list += [f'{code}|||{_membership}' for code in _list]
-            voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-                                          str(membership))
-            if discount_code == 'SUBSCRIPT':
-                # auto redeem
-                self.auto_redeem(crm_id, voucher_dict, order_no, membership)
-            else:
-                self.send_email(customer_name, customer_email, voucher_list,
-                                discount_code, customer_country,
-                                **self.bonus(price_reducing_code, membership=membership),
-                                **self.external_codes,
-                                membership=membership,
-                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
-                if phone and customer_country == 'VN':
-                    for _membership, _voucher_list in voucher_dict.items():
-                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
-                                        phone, str(_membership), method)
-                    for _membership, _voucher_list in self.external_codes.items():
-                        if _membership == settings.YOLA_KEY_NAME:
-                            try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
-                            except:
-                                pass
-                        # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
-                        #                 phone, str(_membership), method)  # confuse users
-
-            multi_membership = MultiMembership()
-            # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
-            # TODO: UPDATE
-            package_dict = multi_membership.get_package_dict(membership=membership,
-                                                             discount_code=discount_code,
-                                                             currency=currency,
-                                                             price_reducing_code=price_reducing_code,
-                                                             voucher_dict=voucher_dict,
-                                                             external_vouchers=external_vouchers,
-                                                             )
-
             for name in self.external_codes:
                 package_dict[name] = {
                     'quantity': 1,
@@ -468,47 +537,64 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     'usd': 0,
                     'usd_ratio': 1
                 }
+            for _membership, _list in self.external_codes.items():
+                self.voucher_list += [f'{code}|||{_membership}' for code in _list]
+
+            voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, discount_code,
+                                          membership)
+
+            if discount_code == 'SUBSCRIPT':
+                self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
+            else:
+                self.send_email(customer_name, customer_email, self.voucher_list,
+                                discount_code, customer_country,
+                                **self.bonus(price_reducing_code, membership=membership),
+                                **self.external_codes,
+                                membership=membership,
+                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
+                if phone and customer_country == 'VN':
+                    for _membership, _voucher_list in self.voucher_dict.items():
+                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                                        phone, str(_membership), method)
+                    for _membership, _voucher_list in self.external_codes.items():
+                        if _membership == settings.YOLA_KEY_NAME:
+                            try:
+                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
+                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                            except:
+                                pass
 
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
-            _membership_amount = usd_amount
-            self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
-                                              membership, _membership_amount, device, phone, method,
-                                              formatted_date=formatted_date, month=month,
-                                              price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                              lead_source=lead_source, order_id=order_no)
-            self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                        str(membership), _membership_amount, device, phone, method,
-                                        formatted_date=formatted_date, month=month,
-                                        price_reducing_code=price_reducing_code, package_dict=package_dict,
-                                        lead_source=lead_source, order_id=order_no)
+            self.post_to_gsheet(crm_id, discount_percent, self.voucher_list, customer_email, discount_code,
+                                membership, before_external_voucher_usd_amount, device, phone, method,
+                                formatted_date=formatted_date, month=month,
+                                price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                lead_source=lead_source, order_id=order_no)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': customer_country},
                               payment_info=payment_info,
-                              discount_info={'voucher': voucher_list, 'membership': membership,
-                                             'amount': amount, 'currency': currency,
+                              discount_info={'voucher': self.voucher_list, 'membership': membership,
+                                             'amount': before_external_voucher_amount, 'currency': currency,
                                              'discount_code': discount_code,
                                              'price_reducing_code': price_reducing_code,
-                                             'vnd': vnd_amount,
-                                             'usd': usd_amount,
+                                             'vnd': before_external_voucher_vnd_amount,
+                                             'usd': before_external_voucher_usd_amount,
                                              'usd_ratio': ratio,
                                              },
                               campaign_info={})
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
-                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
+                    zoho.update_payment_deal_on_zoho(crm_id, self.voucher_list, method)
                 else:
-                    # TODO: hook to K12, remove after event finish
-                    if lead_source == 'LPK12-6710':
-                        self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
                     # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
-                                              customer_name, voucher_list)
-            return voucher_list
+                                              customer_name, self.voucher_list)
+            return self.voucher_list
 
         return voucher_util.get_voucher_list(order_no)
 
@@ -609,6 +695,15 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
 
 class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
+    multiple_support = True
+
+    def validate_membership(self, membership, membership_dict=None):
+        memberships = membership_dict if membership_dict else self.break_memberships(membership)
+        for key in memberships:
+            if key not in PACKAGES or type(memberships[key]) is not int:
+                return False
+        return True
+
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
                          price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None):
         voucher_list = {}
@@ -647,6 +742,154 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         except:
             pass
         return voucher_list
+
+    def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                        method, payment_info, check_voucher_created=True):
+        voucher_created = False
+        if check_voucher_created:
+            try:
+                voucher_created = voucher_util.check_voucher_created(order_no)
+            except Exception as e:
+                logger.exception("check_voucher_created {}".format(order_no))
+
+        if not voucher_created:
+            ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
+            if currency.lower() == 'vnd':
+                vnd_amount = amount
+            else:
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+
+            external_vouchers = []
+            if currency.lower() == 'vnd' and vnd_amount:
+                external_vouchers = payment_info.get('data_order', {}).get('check_external_vouchers', [])
+
+            if len(external_vouchers) > 0:
+                self.mark_used_external_voucher(external_vouchers=external_vouchers, order_no=order_no,
+                                                amount=vnd_amount)
+                total_external_amount = sum([val['total_amount'] for val in external_vouchers])
+                # get amount before discount
+                before_external_voucher_vnd_amount = int(vnd_amount) + int(total_external_amount)
+                before_external_voucher_ratio, before_external_voucher_usd_amount = self.ratio_convert_to_usd(
+                    before_external_voucher_vnd_amount, currency)
+                before_external_voucher_amount = before_external_voucher_vnd_amount
+            else:
+                before_external_voucher_usd_amount = usd_amount
+                before_external_voucher_vnd_amount = vnd_amount
+                before_external_voucher_amount = amount
+
+            discount_percent = self.get_discount_percent(discount_code, currency, before_external_voucher_amount,
+                                                         membership)
+            if not discount_code:
+                discount_code = 'TELVI'
+            if price_reducing_code:
+                DiscountCode.count_apply(price_reducing_code)
+            discount_second = DiscountSecond(price_reducing_code)
+            discount_second.mark_unique_code_used(membership=membership, method=method,
+                                                  price=amount, prefix=discount_code, lead_source=lead_source)
+
+            voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
+                                                 before_external_voucher_usd_amount,
+                                                 price_reducing_code=price_reducing_code,
+                                                 method=method.lower(), lead_source='', discount_second=discount_second)
+            lang = 'vi' if customer_country == 'VN' else 'en'
+            if len(list(voucher_dict.keys())) > 1:
+                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
+            else:
+                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
+
+            self.retrieve_external_code(discount_code, lead_source, membership, order_no)
+            for _membership, _list in self.external_codes.items():
+                voucher_list += [f'{code}|||{_membership}' for code in _list]
+            # voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+            #                               str(membership))
+            if discount_code == 'SUBSCRIPT':
+                # auto redeem
+                self.auto_redeem(crm_id, voucher_dict, order_no, membership)
+            else:
+                self.send_email(customer_name, customer_email, voucher_list,
+                                discount_code, customer_country,
+                                **self.bonus(price_reducing_code, membership=membership),
+                                **self.external_codes,
+                                membership=membership,
+                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
+                if phone and customer_country == 'VN':
+                    for _membership, _voucher_list in voucher_dict.items():
+                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                                        phone, str(_membership), method)
+                    for _membership, _voucher_list in self.external_codes.items():
+                        if _membership == settings.YOLA_KEY_NAME:
+                            try:
+                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
+                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                            except:
+                                pass
+                        # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                        #                 phone, str(_membership), method)  # confuse users
+            multi_membership = MultiMembership()
+            # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
+            # TODO: UPDATE
+            package_dict = multi_membership.get_package_dict(membership=membership,
+                                                         discount_code=discount_code,
+                                                         currency=currency,
+                                                         price_reducing_code=price_reducing_code,
+                                                         voucher_dict=voucher_dict,
+                                                         external_vouchers=external_vouchers,
+                                                         )
+
+
+            for name in self.external_codes:
+                package_dict[name] = {
+                    'quantity': 1,
+                    'price': 0,
+                    'amount': 0,
+                    'currency': currency,
+                    'vouchers': self.external_codes[name],
+                    'usd': 0,
+                    'usd_ratio': 1
+                }
+
+            now = datetime.datetime.now()
+            formatted_date = now.strftime("%Y-%m-%d")
+            month = now.strftime("%m")
+            self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
+                                              membership, before_external_voucher_usd_amount, device, phone, method,
+                                              formatted_date=formatted_date, month=month,
+                                              price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                              lead_source=lead_source, order_id=order_no)
+            self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                                        str(membership), before_external_voucher_usd_amount, device, phone, method,
+                                        formatted_date=formatted_date, month=month,
+                                        price_reducing_code=price_reducing_code, package_dict=package_dict,
+                                        lead_source=lead_source, order_id=order_no)
+
+            self.save_payment(crm_id, lead_source, method.lower(),
+                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                         'type': _type, 'country': customer_country},
+                              payment_info=payment_info,
+                              discount_info={'voucher': voucher_list, 'membership': membership,
+                                             'amount': before_external_voucher_amount, 'currency': currency,
+                                             'discount_code': discount_code,
+                                             'price_reducing_code': price_reducing_code,
+                                             'vnd': before_external_voucher_vnd_amount,
+                                             'usd': before_external_voucher_usd_amount,
+                                             'usd_ratio': ratio,
+                                             },
+                              campaign_info={})
+
+            if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+                if _type == 'DEAL':
+                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
+                else:
+                    # TODO: hook to K12, remove after event finish
+                    if lead_source == 'LPK12-6710':
+                        self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
+                    # CRM: using vnd_amount before reduce by external vouchers
+                    zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
+                                              customer_name, voucher_list)
+            return voucher_list
+
+        return voucher_util.get_voucher_list(order_no)
 
 
 class Fundiin(BasePaymentMultiVN):
@@ -1210,12 +1453,12 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
     def process(self, request, data_post):
         # country = get_ip(request)
         agent = request.META.get("HTTP_USER_AGENT")
-        if settings.ELSA_STAGE == 'production' and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
-            logger.warning(f'Paypal Vietnam :: Agent need to check {agent} {data_post}')
-            return HttpResponse(json.dumps({
-                "errcode": 1,
-                "debug_msg": '`Agent` need to be checked',
-            }), content_type='application/json')
+        # if settings.ELSA_STAGE == 'production' and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
+        #     logger.warning(f'Paypal Vietnam :: Agent need to check {agent} {data_post}')
+        #     return HttpResponse(json.dumps({
+        #         "errcode": 1,
+        #         "debug_msg": '`Agent` need to be checked',
+        #     }), content_type='application/json')
 
         if data_post['payment_status'] != 'Completed':
             # TODO: save to check
@@ -1334,9 +1577,11 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
         # 'transaction_subject': '',
         # 'payment_gross': '1.00',
         # 'ipn_track_id': 'a61ef43fc4cd1'}
+        print(request.POST.dict())
         try:
-            return self.process(request, request.POST.dict())
+            return self.process(request, json.loads(request.body))
         except:
+            raise
             logger.exception(f'Paypal Vietnam Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({
                 "errcode": 1,

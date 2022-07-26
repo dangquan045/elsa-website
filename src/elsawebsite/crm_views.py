@@ -390,13 +390,6 @@ class BaseLeadView(BasePaymentMultiVN):
     def extra_params(self, request):
         return {}
 
-    def validate_membership(self, membership, membership_dict=None):
-        memberships = membership_dict if membership_dict else self.break_memberships(membership)
-        for key in memberships:
-            if key not in PACKAGES or type(memberships[key]) is not int:
-                return False
-        return True
-
     def post(self, request):
         return self.handle_registration_form(request)
 
