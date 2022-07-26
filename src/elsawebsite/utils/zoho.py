@@ -273,7 +273,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         return crm_id
 
     except Exception as e:
-        logger.error(e)
+        logger.exception(f'create crm lead fail {post_data}')
         raise e
 
 
