@@ -1453,12 +1453,12 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
     def process(self, request, data_post):
         # country = get_ip(request)
         agent = request.META.get("HTTP_USER_AGENT")
-        # if settings.ELSA_STAGE == 'production' and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
-        #     logger.warning(f'Paypal Vietnam :: Agent need to check {agent} {data_post}')
-        #     return HttpResponse(json.dumps({
-        #         "errcode": 1,
-        #         "debug_msg": '`Agent` need to be checked',
-        #     }), content_type='application/json')
+        if settings.ELSA_STAGE == 'production' and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
+            logger.warning(f'Paypal Vietnam :: Agent need to check {agent} {data_post}')
+            return HttpResponse(json.dumps({
+                "errcode": 1,
+                "debug_msg": '`Agent` need to be checked',
+            }), content_type='application/json')
 
         if data_post['payment_status'] != 'Completed':
             # TODO: save to check
@@ -1577,11 +1577,9 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
         # 'transaction_subject': '',
         # 'payment_gross': '1.00',
         # 'ipn_track_id': 'a61ef43fc4cd1'}
-        print(request.POST.dict())
         try:
-            return self.process(request, json.loads(request.body))
+            return self.process(request, request.POST.dict() or json.loads(request.body))
         except:
-            raise
             logger.exception(f'Paypal Vietnam Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
