@@ -31,7 +31,8 @@ from api.models import (
 from configuration.data import get_elsa_info
 from elsawebsite import utils
 from elsawebsite.baseviews import BasePaymentViewVN, BaseView, BasePaymentView
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
+from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
 from elsawebsite.payment_views import NewPayPal
 from elsawebsite.utils import fpt, voucher_util, payment_portal
 from elsawebsite.utils import (
@@ -80,7 +81,7 @@ class BaseLandingPageView(View):
         return True
 
 
-class SmsService(BasePaymentViewVN):
+class SmsService(BasePaymentMultiVN):
     def check_hash(
             self,
             hash_param,
@@ -98,8 +99,7 @@ class SmsService(BasePaymentViewVN):
         return False
 
     def check_membership(self, membership_param):
-        memberships = prices.keys()
-        if membership_param in memberships:
+        if membership_param in PACKAGES:
             return True
         return False
 
@@ -327,7 +327,7 @@ class FPTGetCode(ZohoCODStageChange):
                 # discount_code = 'TELVI'
                 name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
                 lead_source, amount, currency, _vl, lead_id, discount_code = zoho.extract_deal_info_for_tracking(deal_info)
-                cod_partner = 'GHTK' if deal_info['Delivery_Partners'] and deal_info['Delivery_Partners'].lower() == 'ghtk' else 'DHL'
+                cod_partner = deal_info['Delivery_Partners']
                 if not voucher_list:
                     voucher_list = _vl
                 if not voucher_list:

@@ -302,6 +302,7 @@ class BaseVoucherPayment(BasePayment):
                 }
             }
             for name in self.voucher_dict_bogo:
+                # TODO: if buy 1 and get the same membership? -> change package dict to rows (OR merge - DONE)
                 if name not in package_dict:
                     package_dict[name] = {
                         'quantity': 1,
@@ -312,6 +313,8 @@ class BaseVoucherPayment(BasePayment):
                         'usd': 0,
                         'usd_ratio': 1
                     }
+                else:
+                    package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
 
             self.voucher_list = voucher_list + voucher_list_bogo
             voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, str(discount_code),
