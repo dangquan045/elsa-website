@@ -348,7 +348,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
     @staticmethod
     def gen_voucher_bogo_for_second_discount(membership, quantity, discount_percent, discount_code, amt, method='',
                                              price_reducing_code='',
-                                            discount_second=None, lead_source=''):
+                                             discount_second=None, lead_source=''):
         prefix = discount_code
         voucher_dict = {}
         if not discount_second:
@@ -801,8 +801,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             self.retrieve_external_code(discount_code, lead_source, membership, order_no)
             for _membership, _list in self.external_codes.items():
                 voucher_list += [f'{code}|||{_membership}' for code in _list]
-            # voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
-            #                               str(membership))
+
+            voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+                                          str(membership))
+
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
                 self.auto_redeem(crm_id, voucher_dict, order_no, membership)
@@ -830,13 +832,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
             # TODO: UPDATE
             package_dict = multi_membership.get_package_dict(membership=membership,
-                                                         discount_code=discount_code,
-                                                         currency=currency,
-                                                         price_reducing_code=price_reducing_code,
-                                                         voucher_dict=voucher_dict,
-                                                         external_vouchers=external_vouchers,
-                                                         )
-
+                                                             discount_code=discount_code,
+                                                             currency=currency,
+                                                             price_reducing_code=price_reducing_code,
+                                                             voucher_dict=voucher_dict,
+                                                             external_vouchers=external_vouchers,
+                                                             )
 
             for name in self.external_codes:
                 package_dict[name] = {
@@ -1292,7 +1293,7 @@ class PayooNotify(BasePaymentMultiVN):
                                  data_type="LEAD", data=None, signature='', keyFields=''):
         payment_info = {
             'data': {'data': data or {}, 'keyFields': keyFields,
-                                 'signature': signature},
+                     'signature': signature},
             'data_order': self._tweak.get_data(order_no),
         }
         method = self._method
@@ -1323,7 +1324,7 @@ class ShopeeNotify(BasePaymentMultiVN):
         page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         result_code = request.GET.get('result_code', '')
-        amount = int(float(request.GET.get('amount', 0)))/100
+        amount = int(float(request.GET.get('amount', 0))) / 100
         order_id = request.GET.get('reference_id', '')
         transaction_sn = request.GET.get('transaction_sn', '')
         client_id = request.GET.get('client_id', '')
@@ -1383,7 +1384,6 @@ class ShopeeNotify(BasePaymentMultiVN):
                 "errcode": 2,
                 "debug_msg": 'Signature not match',
             }), content_type='application/json')
-
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -1518,8 +1518,8 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
                 payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
                 payment_info['data_order']['phone'], payment_info['data_order']['email'], \
-                payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'],\
-                payment_info['data_order']['data_type'], payment_info['data_order']['name'],\
+                payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
+                payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
                 payment_info['data_order']['lead_source']
             if not discount_code:
                 discount_code = 'TELVI'
@@ -1603,16 +1603,16 @@ class PaymentFix(BasePaymentMultiVN):
         if not voucher_list:
             if method == "MOMO":
                 voucher_list = MomoReturn().gen_voucher_for_new_case(order_id, crm_id, membership, 1,
-                                              discount_percent, discount_code,
-                                              total_amount, vnd_amount, price_reducing_code, lead_source,
-                                              customer_name, phone, customer_email,
-                                              data_type=_type)
+                                                                     discount_percent, discount_code,
+                                                                     total_amount, vnd_amount, price_reducing_code, lead_source,
+                                                                     customer_name, phone, customer_email,
+                                                                     data_type=_type)
             else:
                 voucher_list = PayooNotify().gen_voucher_for_new_case(order_id, crm_id, membership, 1,
-                                                       discount_percent, discount_code,
-                                         total_amount, vnd_amount, price_reducing_code, lead_source,
-                                         customer_name, phone, customer_email,
-                                         data_type=_type)
+                                                                      discount_percent, discount_code,
+                                                                      total_amount, vnd_amount, price_reducing_code, lead_source,
+                                                                      customer_name, phone, customer_email,
+                                                                      data_type=_type)
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
         return render(request, self.get_template('VN'),
@@ -1840,13 +1840,13 @@ class PayooFix(PaymentFix):
         order_id = data.get('order_id')
         # crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
         data = payment_portal.PayooTweak.get_data(order_id)
-            # {"name": "Paul Nhan Nguyen",
-            #     "combo": false,
-            #     "email": "daonhan@gmail.com",
-            #     "phone": "0909614929", "amount": 1499000.0,
-            #     "crm_id": "3360854000215893651",
-            #     "membership": "lifetime_membership",
-            #     "lead_source": "Pancake", "actual_amount": 1499000, "discount_code": "VNBOT", "price_reducing_code": "UP3M", "check_external_vouchers": []}
+        # {"name": "Paul Nhan Nguyen",
+        #     "combo": false,
+        #     "email": "daonhan@gmail.com",
+        #     "phone": "0909614929", "amount": 1499000.0,
+        #     "crm_id": "3360854000215893651",
+        #     "membership": "lifetime_membership",
+        #     "lead_source": "Pancake", "actual_amount": 1499000, "discount_code": "VNBOT", "price_reducing_code": "UP3M", "check_external_vouchers": []}
         if data:
             try:
                 # _ = payment_portal.PayooTweak.break_info(session)
