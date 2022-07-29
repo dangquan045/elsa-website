@@ -17,12 +17,15 @@ from django.shortcuts import render, redirect
 from django.template.loader import get_template
 from django.utils import timezone
 
+from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from discount.models import DiscountCode, GotitDiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.payment.base import BaseVoucherPayment
+from elsawebsite.utils.affiliate_tracking import Affiliate
+from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak
@@ -696,6 +699,113 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
 class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
     multiple_support = True
+
+    @pf.run_async_in_thread
+    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
+        logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
+                    f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
+        try:
+            lead_id = crm_id
+            if user_info.get('type') == 'DEAL':
+                lead_id = campaign_info.get('lead_id', '')
+                if not lead_id:
+                    lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
+                    campaign_info['lead_id'] = lead_id
+            web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
+            if not web_tracking_lead_source:
+                web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
+                campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
+            if web_tracking_lead_source.startswith('REFERRAL_'):
+                referral_id = web_tracking_lead_source[9:]
+                campaign_info['lead_source'] = 'REFERRAL'
+                campaign_info['referral_id'] = referral_id
+                try:
+                    referral_link = Referral.get_referral_link(referral_id)
+                    ReferralPayment.new(crm_id=crm_id, referral_id=referral_id,
+                                        email=user_info.get('email'), phone=user_info.get('phone'),
+                                        membership=discount_info.get('membership'),
+                                        amount=discount_info.get('amount'),
+                                        currency=discount_info.get('currency', 'USD'),
+                                        voucher=discount_info.get('voucher', [''])[0],
+                                        referral_link=referral_link,
+                                        )
+                except:
+                    logger.error('saving referral payment fail')
+            user_info['crm_id'] = crm_id
+            payment_info['method'] = method
+            if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
+                # one deal one payment
+                SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method,
+                                                user_info=user_info,
+                                                discount_info=discount_info, payment_info=payment_info,
+                                                campaign_info=campaign_info)
+            else:
+                SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+                                   discount_info=discount_info, payment_info=payment_info,
+                                   campaign_info=campaign_info)
+            # Send data to direct-sales server
+            send_data_to_dsm_server(crm_id=crm_id, lead_source=lead_source, method=method.lower(),
+                                    user_info=user_info, discount_info=discount_info)
+
+            # For VN only
+            membership = discount_info.get('membership', '')
+            discount_code = discount_info.get('discount_code', '')
+            price_reducing_code = discount_info.get('price_reducing_code', '')
+            # discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
+            price = float(discount_info.get('vnd', 0))
+            if not price:
+                price = self.convert_usd_to_vnd(discount_info.get('amount'))
+            # discount_price, list_price = discount_first.get_price_info(None, membership)
+
+            vat = OrderVAT.get(crm_id)
+            if vat is None:
+                vat = OrderVAT.get(lead_id)
+
+            if vat is not None and not vat.is_tracked:
+                try:
+                    payment_method = user_info.get('cod_partner') if method == 'cod' else method
+                    now = datetime.datetime.now()
+                    formatted_date = now.strftime("%Y-%m-%d")
+                    package_dict = self.get_package_dict(membership=membership,
+                                                         discount_code=discount_code,
+                                                         currency='vnd',
+                                                         price_reducing_code=price_reducing_code,
+                                                         convert_to_usd=False)
+                    # print(f'package_dict: {package_dict}')
+                    gsheet.post_to_tracking_vat(vat_address=vat.address,
+                                                vat_company=vat.company,
+                                                vat_email=vat.email,
+                                                vat_name=vat.name,
+                                                vat_number=vat.number,
+                                                payment_method=payment_method,
+                                                membership=membership,
+                                                base_price=price,
+                                                quantity=1,
+                                                total_price=price,
+                                                deal_date=formatted_date,
+                                                package_dict=package_dict
+                                                )
+                    vat.is_tracked = True
+                    vat.save()
+                except:
+                    logger.error('post_to_tracking_vat fail')
+
+            _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
+            payment_info = {
+                'membership': membership,
+                'price': price,
+                'discount': _discount,
+                'phone': user_info.get('phone'),
+                'name': user_info.get('name'),
+                'email': user_info.get('email'),
+            }
+            Affiliate.postback(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method.upper()
+                               , close='won')
+            logger.info(f'save_payment finish')
+        except Exception as eee:
+            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')
+            logger.exception('save_payment')
+            raise
 
     def validate_membership(self, membership, membership_dict=None):
         memberships = membership_dict if membership_dict else self.break_memberships(membership)
