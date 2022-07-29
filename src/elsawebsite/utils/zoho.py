@@ -244,7 +244,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Landing_Page": post_data.get("landing_page", ""),
         "affiliate_id": post_data.get("affiliate_id", ""),
         "invite_id": post_data.get("invite_id", ""),
-        "Old_Package": post_data.get("old_package", "")
+        "Old_Package": post_data.get("old_package", ""),
+        "Country": post_data.get("country", "")
     }
 
     crm_insert_data = {
@@ -273,7 +274,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         return crm_id
 
     except Exception as e:
-        logger.error(e)
+        logger.exception(f'create crm lead fail {post_data}')
         raise e
 
 

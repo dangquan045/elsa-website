@@ -38,7 +38,7 @@ urlpatterns = [
     url(r'^favicon.ico$', RedirectView.as_view(url='/assets/ico.ico/favicon.ico')),
     # url(r'^admin/', admin.site.urls),
     url(r'^i18n/', include('django.conf.urls.i18n')),
-    url(r"^dhl/", include('dhl.urls')),
+    # url(r"^dhl/", include('dhl.urls')),
     url(r"^discount/", include('discount.urls')),
     url(r"^api/", include('api.urls')),
     url(r'^inf/', include('influencers.urls')),
@@ -62,7 +62,7 @@ urlpatterns = [
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
     url(r"^shareasale", landing_views.LandingPageShareASale.as_view(), name="shareasale"),
 
-    url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
+    # url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
     url(r"^notify_payoo$", vietnam_payment.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^notify_momo$", vietnam_payment.MomoReturn.as_view(), name="notify_momo_post"),
     # url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),

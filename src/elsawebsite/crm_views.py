@@ -358,7 +358,7 @@ class BaseLeadView(BasePaymentMultiVN):
                                               order_info=order_info, cookie=cookie, **kwargs)
                 is_fake = False
             except Exception as e:
-                logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
+                logger.exception(f'create crm lead fail - request_id {request_id}')
                 is_fake = True
             self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
             # save lead to database
@@ -389,13 +389,6 @@ class BaseLeadView(BasePaymentMultiVN):
 
     def extra_params(self, request):
         return {}
-
-    def validate_membership(self, membership, membership_dict=None):
-        memberships = membership_dict if membership_dict else self.break_memberships(membership)
-        for key in memberships:
-            if key not in PACKAGES or type(memberships[key]) is not int:
-                return False
-        return True
 
     def post(self, request):
         return self.handle_registration_form(request)
@@ -751,7 +744,7 @@ class AjaxPayment(BaseLeadView):
                 pass
             return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
         except:
-            logger.exception('Add new lead to crm fail')
+            logger.exception('create crm lead fail')
             return HttpResponse(json.dumps({'record_id': ''}), content_type='application/json')
 
 

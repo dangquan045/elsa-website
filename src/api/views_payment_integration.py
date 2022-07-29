@@ -1,19 +1,12 @@
-import base64
 import hashlib
 import hmac
 import json
 import logging
-import time
-
-import requests
-from django.http import HttpResponse, JsonResponse
-from django.utils.decorators import method_decorator
-from django.views import View
+from django.http import HttpResponse
 
 from elsawebsite import settings
-from elsawebsite.baseviews import BasePaymentViewVN
+from elsawebsite.payment.vietnam_payment import BasePaymentViewVN
 from elsawebsite.utils.payment_check import check_momo_order
-from elsawebsite.utils.throttling import real_ip
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +17,7 @@ def signature(message, secret):
 
 
 class BotCakeMomo(BasePaymentViewVN):
+    # do not support multi package -> only inherit BasePaymentViewVN
     _country_code = 'VN'
     _method = 'botcake_momo'
     _default_currency = 'vnd'
@@ -52,32 +46,23 @@ class BotCakeMomo(BasePaymentViewVN):
             return HttpResponse('Permission denied!', status=400)
 
         order_no = f'botcake_momo_{order_id}'
-        try:
-            # TODO: security: using crm_id/order_id? - or get voucher from CRM?
-            # usig  order_id -> user can reuse momo id from elsa portal
-            # using crm_id -> user can reuse order_id and change crm_id
-            voucher_created = self.check_voucher_created(order_id)
-            # voucher_list = self.get_voucher_list(order_no)
-        except:
-            logger.exception("/botcake momo: check_voucher_created {}".format(order_no))
-            voucher_created = False
-            # voucher_list = False
+        quantity = 1
+        device = ''
+        method = self._method
+        currency = self._default_currency
+        payment_info = {
+            'data': request.POST.dict()
+        }
+        # No price_reducing_code  to recalculate packages price -> only support 1 package
+        if not self.validate_membership(membership):
+            logger.warning(f'Unsupported membership {request.POST.dict()}!')
+            return HttpResponse(f'Unsupported membership {membership}!', status=400)
+        voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                            customer_email, phone,
+                                            lead_source, discount_code, price_reducing_code, membership,
+                                            quantity,
+                                            vnd_amount, currency.lower(),
+                                            device, method, payment_info)
+        return HttpResponse(json.dumps({"status": 'success'}), status=200)
 
-        if not voucher_created:
-            quantity = 1
-            device = ''
-            method = self._method
-            currency = self._default_currency
-            payment_info = {
-                'data': request.POST.dict()
-            }
-            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                vnd_amount, currency.lower(),
-                                                device, method, payment_info)
-            return HttpResponse(json.dumps({"status": 'success'}), status=200)
-        else:
-            return HttpResponse(json.dumps({"status": 'created'}), status=201)
 

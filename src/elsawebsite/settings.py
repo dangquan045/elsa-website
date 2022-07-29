@@ -161,6 +161,7 @@ CORS_ORIGIN_WHITELIST = [
     "https://vn-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://phuhuynhcongnghe.com",
+    "https://elsaspeak.shop",
     # "http://localhost:8000",
     # "http://127.0.0.1:5500",
 ]

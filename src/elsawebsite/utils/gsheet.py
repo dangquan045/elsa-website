@@ -166,15 +166,16 @@ def open_sheet_by_key_v0(key, worksheet=0):
 
 def modify_prefix(discount_code, method):
     prefix = discount_code
-    if method.lower() == 'payoo':
-        prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
-    elif method.lower() == 'momo':
-        prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
-    elif method.lower() == 'fundiin':
-        prefix = f'{discount_code}FU' if discount_code != "" else 'TELVIFU'
-    elif method.lower() == 'paypal':
-        prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
-        prefix = prefix if prefix != 'APPVI' else 'APPVI01'
+    # It seems this is no longer needed
+    # if method.lower() == 'payoo':
+    #     prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
+    # elif method.lower() == 'momo':
+    #     prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+    # elif method.lower() == 'fundiin':
+    #     prefix = f'{discount_code}FU' if discount_code != "" else 'TELVIFU'
+    # elif method.lower() == 'paypal':
+    #     prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+    #     prefix = prefix if prefix != 'APPVI' else 'APPVI01'
     return prefix
 
 
