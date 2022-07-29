@@ -754,7 +754,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             # discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
             price = float(discount_info.get('vnd', 0))
             if not price:
-                price = self.convert_usd_to_vnd(discount_info.get('amount'))
+                price = self.convert_usd_to_vnd(discount_info.get('usd'))
             # discount_price, list_price = discount_first.get_price_info(None, membership)
 
             vat = OrderVAT.get(crm_id)
