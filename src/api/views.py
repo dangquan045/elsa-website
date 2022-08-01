@@ -1317,7 +1317,8 @@ class PhoneVerificationExternalVoucher(PhoneVerification):
                 data = row.data
                 payment_info = {
                     'data_order': {
-                        'check_external_vouchers': data.get('check_external_vouchers', [])
+                        'check_external_vouchers': data.get('check_external_vouchers', []),
+                        'combo': data.get('combo'),
                     }
                 }
                 crm_id = data.get('crm_id')

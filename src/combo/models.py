@@ -3,6 +3,8 @@ from django.contrib.postgres.fields import JSONField
 from django.conf import settings
 from django.utils import timezone
 
+from elsawebsite.utils.s3 import Converter
+
 
 def no_expired():
     if settings.USE_TZ:
@@ -33,6 +35,8 @@ class BasicProduct(models.Model):
 
 class Combo(models.Model):
     combo_name = models.CharField(max_length=250, unique=True)
+    combo_prefix = models.CharField(max_length=20, null=True, blank=True, default='TELVI')
+    combo_currency = models.CharField(max_length=20, null=True, blank=True, default='vnd')
     data = JSONField(null=True)
 
     active = models.IntegerField(default=1, null=True)
@@ -56,6 +60,38 @@ class Combo(models.Model):
     def get_total_info(self):
         _ = self.data
         order_description = ' and '.join(
-            [f'{_[name]["quantity"]} x {name}' for name in _ if _[name]])
-        amount_order = sum( [_[name]["quantity"] * _[name]["price"] for name in _ if _[name]])
+            [f'{_[name]["quantity"]} x {_[name].get("name") or name}' for name in _ if _[name]])
+        amount_order = sum([_[name]["quantity"] * _[name]["price"] for name in _ if _[name]])
         return order_description, amount_order
+
+    def get_multiple_membership(self):
+        _ = self.data
+        return ' and '.join(
+            [f'{_[name]["quantity"]} x {name}' for name in _ if _[name]])
+
+    def get_amount_dict(self):
+        _ = self.data
+        return {
+            name: _[name]["price"] for name in _ if _[name]
+        }
+
+    def get_discount_total(self):
+        _ = self.data
+        amount_order = sum([_[name]["quantity"] * _[name]["price"] for name in _ if _[name]])
+        base_amount_order = sum([_[name]["quantity"] * _[name]["price"] * 100 / (100 - float(_[name].get("discount_percent") or 0)) for name in _ if _[name]])
+        return base_amount_order, 100 - round(amount_order * 100 / base_amount_order)
+
+    def get_dict_info(self):
+        order_description, amount_order = self.get_total_info()
+        base_amount_order, discount_percent = self.get_discount_total()
+        return {
+            'currency': self.combo_currency,
+            'membership': self.get_multiple_membership(),
+            'order_description': order_description,
+            'base_price': base_amount_order,
+            'discount_percent': discount_percent,
+            'discount_price': amount_order,
+            'order_description_short': order_description,
+            'usd': Converter.convert_to_usd(amount_order, self.combo_currency),
+            'base_usd': Converter.convert_to_usd(base_amount_order, self.combo_currency),
+        }

@@ -84,12 +84,23 @@
                 </p>
                 <hr/>
                 <div class="row">
-                    <div class="col-xs-8">
-                        <p>{% include "vn/payment/section/membership_name.html" %}:</p>
-                    </div>
-                    <div class="col-xs-4">
-                        <p id="price"></p>
-                    </div>
+                    {% if combo %}
+                        {% for name, value in combo.items %}
+                        <div class="col-xs-8">
+                            <p>{{value.quantity}} x {{value.name}}:</p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>{{value.quantity}} x {{value.price}}VND</p>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-xs-8">
+                            <p>{% include "vn/payment/section/membership_name.html" %}:</p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p id="price"></p>
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="row">
                     <div class="col-xs-8">

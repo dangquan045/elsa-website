@@ -66,7 +66,6 @@
                               <option value="0">inactive</option>
                             </select>
                         </div>
-                        
                     </div>
                     <div class="form-row align-items-center">
                         <div class="form-group col-6">
@@ -96,8 +95,10 @@
                             <input class="form-control" name="quantity" type="number" value="{{value.quantity}}"/>
                             <label>Price: </label>
                             <input class="form-control" name="price" type="number" value="{{value.price}}"/>
+                            <label>Discount (%): </label>
+                            <input class="form-control" name="discount_percent" type="number" value="{{value.discount_percent|default:'0'}}"/>
                         </div>
-                    {% endfor %}
+                        {% endfor %}
                     </div>
                     
                     <buttton class="btn btn-primary" id="add">Add Product</buttton>
@@ -108,7 +109,31 @@
                                 <div class="input-group-prepend">
                                   <div class="input-group-text">Combo Name:</div>
                                 </div>
-                                <input  type="text"  class="form-control" id="combo_name" value={{rows.name}}>
+                                <input  type="text"  class="form-control" id="combo_name" value="{{rows.combo_name}}">
+                            </div>
+                        </div>    
+                    </div>
+                    <div class="form-row align-items-center">
+                        <div class="form-group col-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                  <div class="input-group-text">Currency:</div>
+                                </div>
+                                <select class="form-control" id="combo_currency" >
+                                    <option value="vnd" {% if rows.combo_currency == 'vnd' %} selected {% endif %}>vnd</option>
+                                    <option value="thb" {% if rows.combo_currency == 'thb' %} selected {% endif %}>thb</option>
+                                </select>
+                                <!-- <input  type="text"  class="form-control" id="combo_currency" value="{{rows.combo_currency|default:'vnd'}}"> -->
+                            </div>
+                        </div>    
+                    </div>
+                    <div class="form-row align-items-center">
+                        <div class="form-group col-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                  <div class="input-group-text">Prefix (for generating voucher):</div>
+                                </div>
+                                <input  type="text"  class="form-control" id="combo_prefix" value="{{rows.combo_prefix}}">
                             </div>
                         </div>    
                     </div>
@@ -126,7 +151,7 @@
         <select class="form-control" >
             <option value="" selected disabled hidden>Choose product</option>
             {% for p in basic_products %}
-                <option value="{{p.product_code}}">{{p.product_name}}</option>
+                <option value="{{p.product_code}}||{{p.product_type}}">{{p.product_name}}</option>
             {% endfor %}
         </select>
     </div>
@@ -146,6 +171,8 @@
              <input class="form-control" name="quantity" type="number" value="1"/>
              <label>Price (VND): </label>
              <input class="form-control" name="price" type="number" value="100000"/>
+             <label>Discount (%): </label>
+             <input class="form-control" name="discount_percent" type="number" value="0"/>
              <buttton class="btn btn-danger" onclick="remove(this)">Remove</buttton>
         </div>`;
         $(function () {
@@ -179,6 +206,8 @@
         var submit = document.getElementById('save');
         submit.addEventListener('click', function() {
             const combo_name = document.getElementById('combo_name').value;
+            const combo_prefix = document.getElementById('combo_prefix').value;
+            const combo_currency = document.getElementById('combo_currency').value;
             const active = parseInt(document.getElementById('active').value);
             const from_date = $('#value_from_date').val()
             const to_date = $('#value_to_date').val()
@@ -188,15 +217,24 @@
                 let select_element = nodes[i].firstElementChild;
                 let quantity_element = select_element.nextElementSibling.nextElementSibling;
                 let price_element = quantity_element.nextElementSibling.nextElementSibling;
-                if (select_element.value in info) {
-                    info[select_element.value] = {
+                let discount_element = discount_element.nextElementSibling.nextElementSibling;
+                let tmp = select_element.value.split('||');
+                let product = tmp[0]; product_type = tmp[1];
+                if (product in info) {
+                    info[product] = {
+                        'product_type': product_type,
                         'quantity': parseInt(quantity_element.value),
-                        'price': parseInt(price_element.value)
+                        'price': parseInt(price_element.value),
+                        'discount_percent': parseInt(discount_element.value),
+                        'name': select_element[select_element.selectedIndex].text
                     }
                 } else {
-                    info[select_element.value] = {
+                    info[product] = {
+                        'product_type': product_type,
                         'quantity': parseInt(quantity_element.value),
-                        'price': parseInt(price_element.value)
+                        'price': parseInt(price_element.value),
+                        'discount_percent': parseInt(discount_element.value),
+                        'name': select_element[select_element.selectedIndex].text
                     }
                 };
             }
@@ -204,6 +242,8 @@
                 '', // url
                 {
                     'combo_name': combo_name,
+                    'combo_prefix': combo_prefix,
+                    'combo_currency': combo_currency,
                     'active': active,
                     'effective': from_date,
                     'expire': to_date,

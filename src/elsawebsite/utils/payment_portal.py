@@ -245,9 +245,10 @@ class PaypalVietnamTweak(VNTweak):
         return signature
 
 
-def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discount_code, email, phone, name,
-                            data_type='LEAD', price_reducing_code='', lead_source='',
-                            check_external_vouchers=[], combo=False):
+def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
     session = PaypalVietnamTweak.combine_info(membership, name, phone, email,  data_type,
                                               discount_code, price_reducing_code,
@@ -268,6 +269,7 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discoun
                                              "currency": currency,
                                              "combo": combo,
                                              "data_type": data_type,
+                                             "order_description": order_description,
                                          }
                                          )
     signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
@@ -281,11 +283,11 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, discoun
         'item_number': order_no,
         'amount': amount,
         'currency_code': currency.upper(),
-        'item_name': membership
+        'item_name': order_description
     }
 
 
-def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+def generate_momo_url(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[],
                       combo=False):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
@@ -314,13 +316,14 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
                                              "actual_amount": _amount,
                                              "combo": combo,
                                              "data_type": data_type,
+                                             "order_description": order_description,
                                          }
                                          )
 
     request_type = "captureMoMoWallet"
     extra_data = name.strip()
     raw_signature = "partnerCode=" + str(partner_code) + "&accessKey=" + str(access_key) + "&requestId=" + str(request_id) + "&amount=" \
-                    + str(_amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
+                    + str(_amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_description) + "&returnUrl=" \
                     + str(return_url) + "&notifyUrl=" + str(notify_url) + "&extraData=" + str(extra_data)
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
@@ -330,7 +333,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
         'requestId': str(request_id),
         'amount': str(_amount),
         'orderId': str(order_id),
-        'orderInfo': str(order_info),
+        'orderInfo': str(order_description),
         'returnUrl': str(return_url),
         'notifyUrl': str(notify_url),
         'extraData': str(extra_data),
@@ -374,6 +377,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                               "actual_amount": _amount,
                                               "combo": combo,
                                               "data_type": data_type,
+                                              "order_description": order_description,
                                           }
                                           )
 
@@ -477,6 +481,7 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                                               "actual_amount": _amount,
                                               "combo": combo,
                                               "data_type": data_type,
+                                              "order_description": order_description,
                                           }
                                           )
 
@@ -602,7 +607,7 @@ def get_shopee_pay_status(order_no, amount, method="qr"):
         return {}
 
 
-def generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+def generate_shopee_payment(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                             data_type='LEAD', price_reducing_code='', lead_source='', method='qr',
                             check_external_vouchers=[], combo=False):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
@@ -645,6 +650,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
                                               "actual_amount": _amount,
                                               "combo": combo,
                                               "data_type": data_type,
+                                              "order_description": order_description,
                                           })
     mobile_params = {}
     if method == 'mobile':
@@ -664,7 +670,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_info, discount_cod
         "additional_info": json.dumps({
             "field1": method,
             "field2": email,
-            "field3": order_info
+            "field3": order_description
         }),
         **mobile_params,
     }
