@@ -1591,6 +1591,23 @@ class ApplicationForm(BaseLandingPageView):
             text_body=text_content, html_body=html_content, attachment=attachment
         )
 
+    @staticmethod
+    def send_email_to_applicant(payload, cc_to_hr):
+        plaintext = get_template('emails/application-form-thank-you.txt')
+        htmly = get_template(f'emails/application-form-thank-you.html')
+        receiver_email = payload.get('email', ''),
+        email_fill_dict = {
+            'first_name': payload.get('first_name', ''),
+            'last_name': payload.get('last_name', ''),
+            'role_name': payload.get('role_name', ''),
+        }
+        text_content = plaintext.render(email_fill_dict)
+        html_content = htmly.render(email_fill_dict)
+        email.send_mail_v4_async(
+            to_addrs=[receiver_email], subject='Thank You', cc_to_b2bsupport=False, cc_to_hr=cc_to_hr,
+            text_body=text_content, html_body=html_content
+        )
+
     def post(self, request):
         error = {}
         attachment = None
@@ -1634,12 +1651,13 @@ class ApplicationForm(BaseLandingPageView):
             return JsonResponse({'success': False, 'error': error})
 
         payload = json.loads(json.dumps(request.POST))
-        receiver_email = 'people@elsanow.io'
+        receiver_email = cc_to_hr = 'people@elsanow.io'
         if payload['country_iso2'].lower() == 'vn':
-            receiver_email = 'hrvn@elsanow.io'
+            receiver_email = cc_to_hr = 'hrvn@elsanow.io' 
         if settings.ELSA_STAGE in ('development', 'staging'):
-            receiver_email = 'quyen+2022@elsanow.io'
-        self.send_email(payload, receiver_email, attachment)
+            receiver_email = cc_to_hr = 'samah@elsanow.io'
+        self.send_email(payload, receiver_email, attachment)             
+        self.send_email_to_applicant(payload, cc_to_hr)
         return JsonResponse({'success': True})
 
 

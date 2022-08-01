@@ -150,7 +150,13 @@
             -webkit-box-pack: center;
             -ms-flex-pack: center;
             justify-content: center;
+            flex-wrap: wrap;
+        }
 
+        .hero-section .content-container .vimeo-video{
+            margin-bottom: 2em;
+            width: 45vw;
+            height: 25vw;
         }
 
         .hero-section .content-container .content {
@@ -378,6 +384,11 @@
                 -webkit-box-pack: start;
                 -ms-flex-pack: start;
                 justify-content: flex-start;
+            }
+
+            .hero-section .content-container .vimeo-video{
+                width: 90vw;
+                height: 50vw;
             }
 
             .hero-section .content-container .content {
@@ -2049,7 +2060,7 @@
 <body>
 <!-- Section Hero Banner  -->
 {% with number_of_plans=package_of_discount_code|length %}
-    <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 or number_of_plans == 2 %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
+    <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 and not extra_info.vimeo or number_of_plans == 2 and not extra_info.vimeo  %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
         <div class="content-container inf-flex">
             {% block with_image %}{% endblock %}
             <div class="content">
@@ -2131,6 +2142,14 @@
                     {% endfor %}
                 </div>
             </div>
+            {% if extra_info and extra_info.vimeo %}
+            <iframe class="vimeo-video" 
+                frameborder=“0"
+                allow=“autoplay;fullscreen;picture-in-picture” 
+                allowfullscreen
+                src="{{extra_info.vimeo}}">
+            </iframe>
+            {% endif %}
         </div>
     </section>
 {% endwith %}
