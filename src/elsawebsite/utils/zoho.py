@@ -38,7 +38,8 @@ PACAKGES = [
     "K12_BOOK_3",
     "K12_BOOK_6",
     "K12_BOOK_7",
-    "K12_BOOK_10"
+    "K12_BOOK_10",
+    "yola_code_1y",
 ]
 
 
@@ -165,7 +166,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
 
     QUANTITY_PACKAGE = {
-        "quantity_package": post_data.get("membership", membership),
+        "quantity_package": membership,
     }
 
     quantity_check = is_quantity(QUANTITY_PACKAGE["quantity_package"])
@@ -185,13 +186,13 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Last_Name": last_name,
         "Phone": post_data.get("phone", phone),
         "Email": email,
-        "Package": post_data.get("membership", membership),
-        # "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
+        "Package": membership,
         "total_e3": total_e3,
         "Package_Name": order_info.get("Package_Name", "")[0:120],
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
-
+        "combo": order_info.get("combo"),
+        "combo_name": order_info.get("combo_name"),
     }
     user_agent = cookie.get("user_agent", "")
     if len(user_agent) > 255:

@@ -29,6 +29,7 @@ from django.views.decorators.http import require_GET
 from api.views_fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification, PhoneVerificationExternalVoucher
+from combo.models import Combo
 from discount.models import DiscountCodeRestriction, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.landing_views import LandingPageDiscount
@@ -204,12 +205,23 @@ class DiscountAPI(BaseLeadView):
         :param data: Dictionary object (mutable)
         :return:
         """
-        discount_first = DiscountFirst(data['discount_code'], data['currency'])
-        price = discount_first.check_price(data['price'], data['membership'])
-        if price:
-            data['price'] = price
-            return discount_first.get(data['membership'])['order_description']
-        return False
+        if data['combo']:
+            combo = Combo.get_combo_by_id(data['combo'])
+            if combo:
+                order_description, amount_order = combo.get_total_info()
+                if amount_order:
+                    if not data['price'] or (data['price'] and data['price'] < amount_order):
+                        data['price'] = amount_order
+                    data['combo_obj'] = combo
+                    return order_description
+            return False
+        else:
+            discount_first = DiscountFirst(data['discount_code'], data['currency'])
+            price = discount_first.check_price(data['price'], data['membership'])
+            if price:
+                data['price'] = price
+                return discount_first.get(data['membership'])['order_description']
+            return False
 
     @staticmethod
     def bad_price_response():
@@ -258,7 +270,8 @@ class DiscountAPI(BaseLeadView):
                                                                     price_reducing_code=data['voucher'], data_type=data['type'],
                                                                     lead_source=data['lead_source'],
                                                                     check_external_vouchers=data['check_external_vouchers'],
-                                                                    domain=data.get('domain', settings.DOMAIN)
+                                                                    domain=data.get('domain', settings.DOMAIN),
+                                                                    combo=data.get('combo'),
                                                                     )
             if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
@@ -270,6 +283,7 @@ class DiscountAPI(BaseLeadView):
                                                                  lead_source=data['lead_source'],
                                                                  price_reducing_code=data['voucher'],
                                                                  check_external_vouchers=data['check_external_vouchers'],
+                                                                 combo=data.get('combo'),
                                                                  )
                 }
             if data['method'] == 'momo':
@@ -280,6 +294,7 @@ class DiscountAPI(BaseLeadView):
                                                                  data['type'], price_reducing_code=data['voucher'],
                                                                  lead_source=data['lead_source'],
                                                                  check_external_vouchers=data['check_external_vouchers'],
+                                                                 combo=data.get('combo'),
                                                                  )
                 }
             if data['method'] == 'shopee-qr':
@@ -290,6 +305,7 @@ class DiscountAPI(BaseLeadView):
                                                                       data['type'], price_reducing_code=data['voucher'],
                                                                       lead_source=data['lead_source'],
                                                                       check_external_vouchers=data['check_external_vouchers'],
+                                                                      combo=data.get('combo'),
                                                                       )
                 }
             if data['method'] == 'shopee-mobile':
@@ -300,6 +316,7 @@ class DiscountAPI(BaseLeadView):
                                                                           data['type'], price_reducing_code=data['voucher'],
                                                                           lead_source=data['lead_source'],
                                                                           check_external_vouchers=data['check_external_vouchers'],
+                                                                          combo=data.get('combo'),
                                                                           )
                 }
             self.mark_using_unique_internal_voucher(data['voucher'])
@@ -404,7 +421,8 @@ class DiscountAPI(BaseLeadView):
         sum_amount_external_vouchers = sum([obj['total_amount'] for obj in data['check_external_vouchers']])
 
         discount_second = None
-        if data['voucher']:
+        # TODO: allow second discount on combo (calculate reducing money on each product)
+        if data['voucher'] and not data['combo']:
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
             if not discount_second.code:
@@ -427,6 +445,7 @@ class DiscountAPI(BaseLeadView):
                 logger.exception('Check discount restriction')
         try:
             can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
+            # (can_apply, is_valid, message) is for checking discount_second only
             if discount_second:
                 can_apply = discount_second.code.can_apply(data['method'])  # if not -> go to exception
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
@@ -446,8 +465,9 @@ class DiscountAPI(BaseLeadView):
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
                     data['voucher'] = ''  # avoid passing invalid data to post-payment process
-            if new_price == 0:  # free voucher
+            if new_price == 0 and data['membership'] in PACKAGES:  # free voucher
                 # send sms data['phone']
+                # TODO: support combo and multiple membership
                 signature = PhoneVerification.send_code(data['phone'], data['voucher'], data['membership'])
 
                 return {
@@ -462,7 +482,8 @@ class DiscountAPI(BaseLeadView):
                     'new_price': new_price,
                     'message': is_valid if is_valid else message,
                 }
-            elif new_price <= sum_amount_external_vouchers:
+            elif new_price <= sum_amount_external_vouchers and data['membership'] in PACKAGES:
+                # TODO: support combo and multiple membership
                 obj = data
                 obj['price_reducing_code'] = data['voucher']
                 obj.pop('voucher', None)
@@ -531,6 +552,7 @@ class DiscountAPI(BaseLeadView):
             'device': get_device(request),
             'external_vouchers': [],
             'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
+            'combo': data_dict.get('combo', ''),
         }
         if data_dict.getlist('gotit_vouchers[]'):
             gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])
@@ -656,11 +678,13 @@ class DiscountAPIPaypalVietnam(DiscountMultiAPI):
         self.mark_using_unique_internal_voucher(data['voucher'])
         # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
         return payment_portal.generate_vietnam_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
-                                                                 data['discount_code'], data['email'], data['phone'],
-                                                                 data['name'],
-                                                                 data['type'], price_reducing_code=data['voucher'],
-                                                                 lead_source=data['lead_source'],
-                                                                 check_external_vouchers=data['check_external_vouchers']
+                                                             order_description,
+                                                             data['discount_code'], data['email'], data['phone'],
+                                                             data['name'],
+                                                             data['type'], price_reducing_code=data['voucher'],
+                                                             lead_source=data['lead_source'],
+                                                             check_external_vouchers=data['check_external_vouchers'],
+                                                             combo=data.get('combo'),
                                                              )
 
 
