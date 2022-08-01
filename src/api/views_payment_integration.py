@@ -55,7 +55,7 @@ class BotCakeMomo(BasePaymentViewVN):
         }
         # No price_reducing_code  to recalculate packages price -> only support 1 package
         if not self.validate_membership(membership):
-            if membership.start_withs('1 x '):
+            if membership.startswith('1 x '):
                 membership = membership[4:]
                 if not self.validate_membership(membership):
                     logger.warning(f'Unsupported membership {request.POST.dict()}!')
