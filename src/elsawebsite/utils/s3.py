@@ -100,6 +100,26 @@ class Converter:
         vnd_amount = round(float(amount) * float(ratio), -3)
         return vnd_amount
 
+    def get_cc_ration(self, c1, c2):
+        # return r: 1xc1 = rxc2 => r = c1/c2 = (USD/c2)/(USD/c1) = r2/r1
+        c1 = c1.upper()
+        c2 = c2.upper()
+        if c1 == 'RP':
+            c1 = 'IDR'
+        if c2 == 'RP':
+            c2 = 'IDR'
+        _currency_ratio = currency_ratio()
+        if (
+                f"{c1}{c2}" not in _currency_ratio.get('quotes', {})
+                and f"{c2}{c1}" not in _currency_ratio.get('quotes', {})
+        ):
+            logger.warning(f"Currency rate {c1}{c2} is not exist")
+            return self.get_usd_ratio(c2)/self.get_usd_ratio(c1)
+        if f"{c1}{c2}" in _currency_ratio.get('quotes', {}):
+            return float(_currency_ratio['quotes'][f"{c1}{c2}"])
+        if f"{c2}{c1}" in _currency_ratio.get('quotes', {}):
+            return 1/float(_currency_ratio['quotes'][f"{c2}{c1}"])
+
     def get_usd_ratio(self, currency='usd'):
         currency = currency.upper()
         if currency == 'RP':

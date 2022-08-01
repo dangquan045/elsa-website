@@ -152,8 +152,12 @@ class DiscountAPI(BaseLeadView):
         _dict_tmp = data.get('dict_package_price_data', {})
         data['amount_dict'] = {}
         if data['currency'].lower() != 'vnd':
-            data['crm_amount'] = self.convert_usd_to_vnd(data['new_price'])
-            data['amount_dict'] = {name: int(self.convert_usd_to_vnd(_dict_tmp[name][1])) for name in _dict_tmp}
+            if data['currency'].lower() == 'thb':
+                _ratio = 631.16
+            else:
+                _ratio = self.get_cc_ration(data['currency'], 'VND')
+            data['crm_amount'] = int(data['new_price'] * _ratio)
+            data['amount_dict'] = {name: int(_dict_tmp[name][1] * _ratio) for name in _dict_tmp}
         else:
             data['amount_dict'] = {name: int(round(_dict_tmp[name][1], -3)) for name in _dict_tmp}
 

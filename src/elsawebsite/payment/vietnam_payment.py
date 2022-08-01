@@ -1670,7 +1670,7 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
                 'data_order': self._tweak.get_data(order_no),
             }
             if currency.lower() != payment_info['data_order']['currency'].lower() \
-                    or amount < int(payment_info['data_order']['actual_amount']):
+                    or amount < int(float(payment_info['data_order']['actual_amount'])):
                 # TODO: save to check
                 logger.warning(f'paypal vietnam check money: {data_post}')
                 return HttpResponse(json.dumps({
