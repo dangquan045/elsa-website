@@ -55,8 +55,14 @@ class BotCakeMomo(BasePaymentViewVN):
         }
         # No price_reducing_code  to recalculate packages price -> only support 1 package
         if not self.validate_membership(membership):
-            logger.warning(f'Unsupported membership {request.POST.dict()}!')
-            return HttpResponse(f'Unsupported membership {membership}!', status=400)
+            if membership.start_withs('1 x '):
+                membership = membership[4:]
+                if not self.validate_membership(membership):
+                    logger.warning(f'Unsupported membership {request.POST.dict()}!')
+                    return HttpResponse(f'Unsupported membership {membership}!', status=400)
+            else:
+                logger.warning(f'Unsupported membership {request.POST.dict()}!')
+                return HttpResponse(f'Unsupported membership {membership}!', status=400)
         voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                             customer_email, phone,
                                             lead_source, discount_code, price_reducing_code, membership,
