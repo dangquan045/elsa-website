@@ -99,7 +99,7 @@ class MultiMembership(BaseVoucherPayment):
         base_usd = sum([result[name]["base_usd"] * memberships[name] for name in memberships])
         discount_percent = 100 - round(discount_price * 100 / base_price)
         return {
-            'currency': membership_discount_first['currency'],
+            'currency': membership_discount_first['currency'],  # or discount_first.currency
             'membership': membership,
             'order_description': order_description,
             'base_price': base_price,
@@ -115,6 +115,12 @@ class MultiMembership(BaseVoucherPayment):
         if currency == 'usd':
             return _['order_description'], _['usd']
         return _['order_description'], _['discount_price']
+
+    def get_first_discount_amount_and_description_and_currency(self, membership, discount_code='', currency=''):
+        _ = self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+        if currency == 'usd':
+            return _['order_description'], _['usd'], 'usd'
+        return _['order_description'], _['discount_price'], _['currency']
 
     def get_amount_dict(self, membership, discount_code, currency):
         memberships = self.break_memberships(membership)
