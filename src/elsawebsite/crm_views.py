@@ -261,7 +261,8 @@ class BaseLeadView(BasePaymentMultiVN):
 
     def crm_handler(self, request, name, _email, phone, membership, lead_source, discount_code, currency,
                     request_id=None,
-                    combo_obj=None):
+                    combo_obj=None,
+                    support_other_currencies=False):
         facebook_adset = request.POST.get('facebook_adset', '')
         gclid_field = request.POST.get('gclid_field', '')
         utm_source = request.POST.get('source')
@@ -273,11 +274,16 @@ class BaseLeadView(BasePaymentMultiVN):
         if combo_obj is not None:
             order_description, amount_order = combo_obj.get_total_info()
             amount_dict = combo_obj.get_amount_dict()
+            currency = combo_obj.combo_currency
         else:
-            order_description, amount_order = self.get_first_discount_amount_and_description(membership,
-                                                                                             discount_code=discount_code,
-                                                                                             currency=currency)
+            order_description, amount_order, _currency = \
+                self.get_first_discount_amount_and_description_and_currency(membership,
+                                                                            discount_code=discount_code,
+                                                                            currency=currency)
+            currency = _currency
             amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
+        if currency != 'vnd' and not support_other_currencies:
+            raise ValueError(f"Sorry, the currency '{currency}' is not supported")
         if currency != 'vnd':
             if currency == 'thb':
                 _ratio = 631.16
@@ -511,7 +517,7 @@ class AjaxPayment(BaseLeadView):
     # TODO: use self.crm_handler
     def post(self, request):
         combo = request.POST.get('combo', '')
-        currency = request.POST.get('currency', 'vnd')
+        currency = request.POST.get('currency', '')
         membership = request.POST.get('membership')
         membership_dict_raw = request.POST.get('membership_dict')
         membership_dict = None
@@ -556,10 +562,13 @@ class AjaxPayment(BaseLeadView):
         if combo_obj is not None:
             order_description, amount_order = combo_obj.get_total_info()
             amount_dict = combo_obj.get_amount_dict()
+            currency = combo_obj.combo_currency
         else:
-            order_description, amount_order = self.get_first_discount_amount_and_description(membership,
-                                                                                             discount_code=discount_code,
-                                                                                             currency=currency)
+            order_description, amount_order, _currency = \
+                self.get_first_discount_amount_and_description_and_currency(membership,
+                                                                            discount_code=discount_code,
+                                                                            currency=currency)
+            currency = _currency
             amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
         if currency != 'vnd':
             if currency == 'thb':
