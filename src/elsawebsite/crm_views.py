@@ -284,7 +284,8 @@ class BaseLeadView(BasePaymentMultiVN):
             else:
                 _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)
-            amount_dict = {name: int(amount_dict[name][1] * _ratio) for name in amount_dict}
+            _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
+            amount_dict = _tmp
         # -----------------------------
         # Step 2: CRM params: new_param, order_info, query_dict, post_data
         new_param = {
@@ -566,7 +567,8 @@ class AjaxPayment(BaseLeadView):
             else:
                 _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)
-            amount_dict = {name: int(amount_dict[name][1] * _ratio) for name in amount_dict}
+            _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
+            amount_dict = _tmp
         # -----------------------------
         # Step 2: CRM params: new_param, order_info, query_dict, post_data
         new_param = {
