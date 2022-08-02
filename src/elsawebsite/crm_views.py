@@ -75,7 +75,7 @@ class BaseLeadView(BasePaymentMultiVN):
                 'membership': combo_obj.get_multiple_membership(),
                 'order_description': order_description,
                 'discount_price': amount_order,
-                'combo': combo_obj.data,
+                'combo_id': combo_obj.id,
             }
         else:
             discount_first = self.get_first_discount_membership_info_dict(membership,

@@ -75,6 +75,7 @@
                 'method': method,
                 'gotit_vouchers': gotit_vouchers.split(",").map(item => item.trim()),
             }
+            if (DISCOUNT_FIRST.combo_id) send_data['combo'] = DISCOUNT_FIRST.combo_id;
             if (payment.method === 1) {
                 method = 'payoo';
             } else if (payment.method === 2) {
