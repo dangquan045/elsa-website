@@ -101,7 +101,7 @@ payment.orderInformation = {
     currency: 'vnd',
     price: payment.price,
 }
-
+if (DISCOUNT_FIRST.combo_id) payment.orderInformation['combo'] = DISCOUNT_FIRST.combo_id;
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
