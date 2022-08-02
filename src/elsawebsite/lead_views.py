@@ -556,7 +556,7 @@ class DiscountAPI(BaseLeadView):
             'device': get_device(request),
             'external_vouchers': [],
             'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
-            'combo': data_dict.get('combo', ''),
+            'combo': int(data_dict.get('combo', 0)),
         }
         if data_dict.getlist('gotit_vouchers[]'):
             gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])
