@@ -202,13 +202,7 @@ class DiscountAPI(BaseLeadView):
                                },
                                _type="LEAD")
 
-    @staticmethod
-    def check_first_price(data):
-        """
-        check price value in data, update it if it empty
-        :param data: Dictionary object (mutable)
-        :return:
-        """
+    def check_first_price_combo(self, data):
         if data['combo']:
             combo = Combo.get_combo_by_id(data['combo'])
             if combo:
@@ -218,14 +212,20 @@ class DiscountAPI(BaseLeadView):
                         data['price'] = amount_order
                     data['combo_obj'] = combo
                     return order_description
-            return False
-        else:
-            discount_first = DiscountFirst(data['discount_code'], data['currency'])
-            price = discount_first.check_price(data['price'], data['membership'])
-            if price:
-                data['price'] = price
-                return discount_first.get(data['membership'])['order_description']
-            return False
+        return False
+
+    def check_first_price(self, data):
+        """
+        check price value in data, update it if it empty
+        :param data: Dictionary object (mutable)
+        :return:
+        """
+        discount_first = DiscountFirst(data['discount_code'], data['currency'])
+        price = discount_first.check_price(data['price'], data['membership'])
+        if price:
+            data['price'] = price
+            return discount_first.get(data['membership'])['order_description']
+        return False
 
     @staticmethod
     def bad_price_response():
@@ -417,7 +417,10 @@ class DiscountAPI(BaseLeadView):
                         GotitDiscountCode.new(code=data['voucher'], user_id=email)
 
     def handle(self, data):
-        order_description = self.check_first_price(data)
+        if data['combo']:
+            order_description = self.check_first_price_combo(data)
+        else:
+            order_description = self.check_first_price(data)
         if not order_description:
             return self.bad_price_response()
         data['check_external_vouchers'] = self.check_external_vouchers(data['external_vouchers'])
@@ -538,7 +541,7 @@ class DiscountAPI(BaseLeadView):
             'discount_code': data_dict.get('discount_code', ''),
             'lead_source': data_dict.get('lead_source', ''),
             'membership': data_dict.get('membership') or 'lifetime_membership',
-            'price': data_dict.get('price'),
+            'price': int(float(data_dict.get('price', 0))),
             'name': data_dict.get('name', ''),
             'email': data_dict.get('email', ''),
             'phone': data_dict.get('phone', ''),
@@ -556,7 +559,7 @@ class DiscountAPI(BaseLeadView):
             'device': get_device(request),
             'external_vouchers': [],
             'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
-            'combo': data_dict.get('combo', ''),
+            'combo': int(data_dict.get('combo', 0)),
         }
         if data_dict.getlist('gotit_vouchers[]'):
             gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])

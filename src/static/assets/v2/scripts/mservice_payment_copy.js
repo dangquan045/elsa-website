@@ -101,7 +101,7 @@ payment.orderInformation = {
     currency: 'vnd',
     price: payment.price,
 }
-
+if (DISCOUNT_FIRST.combo_id) payment.orderInformation['combo'] = DISCOUNT_FIRST.combo_id;
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
@@ -353,6 +353,7 @@ payment.payWithQRCode = function () {
         showPayooQR();
     } else {
         payment.orderInformation['voucher'] = $('#discount-input').val();
+        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
         $.ajax({
             type: "GET",
             url: '/payment/get-qr-code',

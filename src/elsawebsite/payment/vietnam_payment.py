@@ -599,7 +599,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                              'usd': before_external_voucher_usd_amount,
                                              'usd_ratio': ratio,
                                              },
-                              campaign_info={})
+                              campaign_info={},
+                              package_dict=package_dict)
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
@@ -712,9 +713,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
     multiple_support = True
 
     @pf.run_async_in_thread
-    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
-        logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
-                    f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
+    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info,
+                     package_dict={}):
+        # logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
+        #             f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
         try:
             lead_id = crm_id
             if user_info.get('type') == 'DEAL':
@@ -777,11 +779,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     payment_method = user_info.get('cod_partner') if method == 'cod' else method
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
-                    package_dict = self.get_package_dict(membership=membership,
-                                                         discount_code=discount_code,
-                                                         currency='vnd',
-                                                         price_reducing_code=price_reducing_code,
-                                                         convert_to_usd=False)
+                    if not package_dict:
+                        package_dict = self.get_package_dict(membership=membership,
+                                                             discount_code=discount_code,
+                                                             currency='vnd',
+                                                             price_reducing_code=price_reducing_code,
+                                                             convert_to_usd=False)
                     # print(f'package_dict: {package_dict}')
                     gsheet.post_to_tracking_vat(vat_address=vat.address,
                                                 vat_company=vat.company,
@@ -801,11 +804,11 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 except:
                     logger.error('post_to_tracking_vat fail')
 
-            _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
+            # _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
             payment_info = {
                 'membership': membership,
                 'price': price,
-                'discount': _discount,
+                'discount': discount_info.get('discount_percent', 0),
                 'phone': user_info.get('phone'),
                 'name': user_info.get('name'),
                 'email': user_info.get('email'),
@@ -991,9 +994,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
 
             self.retrieve_external_code(discount_code, lead_source, membership, order_no)
+            dynamo_voucher_list = []
+            for v in voucher_list:
+                dynamo_voucher_list.append(v)
             for _membership, _list in self.external_codes.items():
-                voucher_list += [f'{code}|||{_membership}' for code in _list]
-            voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+                dynamo_voucher_list += [f'{code}|||{_membership}' for code in _list]
+                voucher_list += [f'{code} ({_membership.replace("_", "")})' for code in _list]
+            voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email, str(discount_code),
                                           str(membership))
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
@@ -1018,7 +1025,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 pass
                         # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                         #                 phone, str(_membership), method)  # confuse users
-
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
@@ -1044,8 +1050,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                              'vnd': before_external_voucher_vnd_amount,
                                              'usd': before_external_voucher_usd_amount,
                                              'usd_ratio': ratio,
+                                             'discount_percent': discount_percent,
                                              },
-                              campaign_info={})
+                              campaign_info={},
+                              package_dict=package_dict)
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':

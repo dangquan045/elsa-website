@@ -110,7 +110,8 @@ class BasePayment(View, Converter):
                 logger.error('saving referral payment fail')
 
     @pf.run_async_in_thread
-    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
+    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info,
+                     package_dict={}):
         try:
             self.handle_referral(crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info)
             user_info['crm_id'] = crm_id
@@ -344,7 +345,8 @@ class BaseVoucherPayment(BasePayment):
                                              'usd': usd_amount,
                                              'usd_ratio': ratio,
                                              },
-                              campaign_info={})
+                              campaign_info={},
+                              package_dict=package_dict)
             return self.voucher_list
 
         return voucher_util.get_voucher_list(order_no)

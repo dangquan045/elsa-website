@@ -1,0 +1,16 @@
+<form id="payment-form" action="https://web-stag.elsanow.co/payment/new-payment" method="POST">
+    <input type="text" placeholder="name *" class="form-control" id="name" name="name" required>
+    <input type="tel" placeholder="phone *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
+    <input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
+    <button type="submit">
+        REGISTER NOW
+    </button>
+    <input type="hidden" name="membership" value="" id="membership">
+    <input type="hidden" name="search"  id="elsa-search" value="">
+    <input type="hidden" name="lead_source" value="TestLS">
+    <input type="hidden" name="combo" value="1">
+    <input type="hidden" name="discount_code" value="">
+    <script>
+    document.getElementById("elsa-search").value = window.location.search;
+    </script>
+</form>
