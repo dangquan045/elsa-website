@@ -167,7 +167,7 @@ class BaseLeadView(BasePaymentMultiVN):
         - 27/05/2022: allow multiple packages & membership dict
         """
         # global EXCHANGE_CRM_MEM
-        combo = request.POST.get('combo', '')
+        combo = int(request.POST.get('combo', 0))
         currency = request.POST.get('currency', 'vnd')
         membership = request.POST.get('membership', '')
         membership_dict_raw = request.POST.get('membership_dict')
