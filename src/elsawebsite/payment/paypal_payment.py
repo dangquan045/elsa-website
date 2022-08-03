@@ -590,7 +590,8 @@ class PayPal(NewPayPal):
                           discount_info={'voucher': voucher_list, 'membership': membership, 'amount': usd_amount,
                                          'currency': 'USD',
                                          'discount_code': discount_code},
-                          campaign_info={})
+                          campaign_info={},
+                          package_dict=package_dict)
         # name = self.get_name(customer_country)
         # customer_email = 'EMAIL'
         return render(request, page_template,

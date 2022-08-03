@@ -88,7 +88,7 @@
                         <div class="form-group product">
                             <select class="form-control" >
                                 {% for p in basic_products %}
-                                    <option value="{{p.product_code}}" {% if p.product_code == key %} selected {% endif %}>{{p.product_name}}</option>
+                                    <option value="{{p.product_code}}||{{p.product_type}}" {% if p.product_code == key %} selected {% endif %}>{{p.product_name}}</option>
                                 {% endfor %}
                             </select>
                             <label>Quantity: </label>
@@ -97,6 +97,7 @@
                             <input class="form-control" name="price" type="number" value="{{value.price}}"/>
                             <label>Discount (%): </label>
                             <input class="form-control" name="discount_percent" type="number" value="{{value.discount_percent|default:'0'}}"/>
+                            <buttton class="btn btn-danger" onclick="remove(this)">Remove</buttton>
                         </div>
                         {% endfor %}
                     </div>

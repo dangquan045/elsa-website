@@ -184,7 +184,8 @@ class StripeSubNotify(BaseStripePayment):
                                          'usd': usd_amount,
                                          'usd_ratio': ratio,
                                          },
-                          campaign_info={})
+                          campaign_info={},
+                          package_dict=package_dict)
 
     def get_order_no(self, _id, payment_info):
         # unique id on dynamodb table
@@ -494,7 +495,8 @@ class StripeNotify(BaseStripePayment):
                                                      'payment_amount': amount, 'payment_currency': currency,
                                                      'discount_code': discount_code,
                                                      'price_reducing_code': price_reducing_code},
-                                      campaign_info={})
+                                      campaign_info={},
+                                      package_dict=package_dict)
 
                     subject = 'Lifetime ELSA Pro Purchase Confirmation'
                     template = 'onetime-stripe-en'
