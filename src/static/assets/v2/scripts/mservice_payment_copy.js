@@ -353,6 +353,7 @@ payment.payWithQRCode = function () {
         showPayooQR();
     } else {
         payment.orderInformation['voucher'] = $('#discount-input').val();
+        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
         $.ajax({
             type: "GET",
             url: '/payment/get-qr-code',
