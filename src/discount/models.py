@@ -8,7 +8,7 @@ from django.db import models, IntegrityError
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from .exception import *
-SPECIAL_CODES = ['ELSAVIN']  # TODO: bring this to database and load to redis
+SPECIAL_CODES = ['ELSAVIN', 'TCH']  # TODO: bring this to database and load to redis
 
 
 def validate_percent(value):
