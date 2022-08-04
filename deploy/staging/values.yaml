@@ -52,6 +52,7 @@ website:
     SHOPEE_MERCHANT_EXT_ID: Elsa_Speaker
     SHOPEE_STORE_EXT_ID: Elsa_Speaker
     GOTIT_API: https://pos-stg.gotit.vn
+    SODEXO_API: http://uat.portal.mobilegift.vn
     SPEECH_SCORE_AUDIO_URL: https://staging.elsanow.co/api/v2/score_audio_elsa
 
 wordpress:

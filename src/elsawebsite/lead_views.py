@@ -30,7 +30,7 @@ from api.views_fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT, Subscription
 from api.views import PhoneVerification, PhoneVerificationExternalVoucher
 from combo.models import Combo
-from discount.models import DiscountCodeRestriction, GotitDiscountCode
+from discount.models import DiscountCodeRestriction, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.landing_views import LandingPageDiscount
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -44,6 +44,7 @@ from elsawebsite.utils import ELSA_INFO, get_ip, get_device
 from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from .utils.gotit_api import GotItAPI
+from .utils.sodexo_api import SodexoAPI
 
 DEFAULT_PREFIX = 'TELVI'
 
@@ -361,9 +362,11 @@ class DiscountAPI(BaseLeadView):
     def get_new_price(self, discount_second, data):
         return discount_second.price(data['discount_code'], data['currency'], data['membership'])
 
-    def check_external_vouchers(self, vouchers):
+    def check_external_vouchers(self, vouchers, crm_id):
+        print(f'check_external_vouchers(vouchers={vouchers}, crm_id={crm_id})')
         """
         :param vouchers: [{ provider: 'gotit', vouchers: ['voucher1'], total_amount: 0 }]
+        :param crm_id
         :returns: check if voucher is using by an user -> if not, call provider API
         [{
             'provider': 'gotit',
@@ -406,15 +409,28 @@ class DiscountAPI(BaseLeadView):
                     "valid_vouchers_str": ",".join(valid_vouchers),
                     "total_amount": total_amount,
                 })
+            elif val['provider'] == 'sodexo':
+                checking_vouchers = []
+                for voucher in val['vouchers']:
+                    if len(voucher) > 0:
+                        used, using = SodexotDiscountCode.is_used(voucher)
+                        print(voucher, used, using)
+                        if not used and not using:
+                            checking_vouchers.append(voucher)
+                checked = SodexoAPI.check_vouchers(checking_vouchers, crm_id)
+                output.append(checked)
         return output
 
     def mark_using_external_vouchers(self, email, external_vouchers):
-        # TODO: mark vouchers as using in tables like GotitDiscountCode
         for val in external_vouchers:
             if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
                 for data in val['vouchers']:
                     if data['valid']:
                         GotitDiscountCode.new(code=data['voucher'], user_id=email)
+            elif val['provider'] == 'sodexo' and len(val['vouchers']) > 0:
+                for data in val['vouchers']:
+                    if data['valid']:
+                        SodexotDiscountCode.new(code=data['voucher'], user_id=email)
 
     def handle(self, data):
         if data['combo']:
@@ -423,7 +439,7 @@ class DiscountAPI(BaseLeadView):
             order_description = self.check_first_price(data)
         if not order_description:
             return self.bad_price_response()
-        data['check_external_vouchers'] = self.check_external_vouchers(data['external_vouchers'])
+        data['check_external_vouchers'] = self.check_external_vouchers(data['external_vouchers'], data['crm_id'])
         print(f'check_external_vouchers: {data["check_external_vouchers"]}')
         sum_amount_external_vouchers = sum([obj['total_amount'] for obj in data['check_external_vouchers']])
 
@@ -561,18 +577,19 @@ class DiscountAPI(BaseLeadView):
             'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
             'combo': int(data_dict.get('combo', 0)),
         }
-        if data_dict.getlist('gotit_vouchers[]'):
-            gotit_vouchers = data_dict.getlist('gotit_vouchers[]', [])
-            if len(gotit_vouchers) > 0 and len(gotit_vouchers[0]) > 0:
+        if data_dict.getlist('external_vouchers[]'):
+            external_vouchers = data_dict.getlist('external_vouchers[]', [])
+            if len(external_vouchers) > 0 and len(external_vouchers[0]) > 0:
                 data['external_vouchers'].append({
-                    'provider': 'gotit',
-                    'vouchers': gotit_vouchers,
+                    'provider': data_dict.get('external_provider', 'gotit'),
+                    'vouchers': external_vouchers,
                     'total_amount': 0,
                 })
         return data
 
     def post(self, request):
         data = self.get_data(request.POST, request)
+        print(f"data={data}")
         memberships = MultiMembership.break_memberships(data['membership'])
         for key in memberships:
             if key not in PACKAGES:

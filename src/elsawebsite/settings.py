@@ -584,6 +584,10 @@ GOTIT_PIN = os.getenv('GOTIT_PIN')
 GOTIT_API = os.getenv('GOTIT_API')
 BI_AUTH_KEY = os.getenv('BI_AUTH_KEY')
 
+SODEXO_API = os.getenv('SODEXO_API')
+SODEXO_AUTH_ID = os.getenv('SODEXO_AUTH_ID')
+SODEXO_AUTH_KEY = os.getenv('SODEXO_AUTH_KEY')
+
 # Hardcoded values
 YOLA_KEY_NAME = 'yola_codes'
 YOLA_DISCOUNT_CODES = ['VNPARTNER_YOLA']
