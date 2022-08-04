@@ -21,7 +21,7 @@ from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from combo.models import Combo, BasicProductType
-from discount.models import DiscountCode, GotitDiscountCode
+from discount.models import DiscountCode, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.payment.base import BaseVoucherPayment
@@ -30,6 +30,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak
+from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS
 from helper import profile as pf
 from elsawebsite.utils import fpt, gsheet, discount
@@ -417,16 +418,48 @@ class BasePaymentViewVN(BaseVoucherPayment):
         try:
             GotitDiscountCode.mark_used(code=voucher)
         except Exception as e:
-            logger.exception(f"GotitDiscountCode.mark_used {voucher}")
+            logger.exception(f"Got It discount code mark used {voucher}")
         gotit_mark_used_voucher(voucher=voucher, bill_number=bill_number, total_bill=total_bill)
 
+    @pf.run_async_in_thread
+    def handle_mark_used_sodexo_vouchers(self, vouchers_str, bill_number):
+        vouchers = vouchers_str.split(',')
+        try:
+            for voucher in vouchers:
+                SodexotDiscountCode.mark_used(code=voucher)
+        except Exception as e:
+            logger.exception(f"Sodexo discount code mark used {vouchers_str}")
+        sodexo_mark_used_vouchers(vouchers, bill_number)
+
     def mark_used_external_voucher(self, external_vouchers, order_no, amount):
+        """
+        [
+            {
+                "provider": "gotit",
+                "vouchers":
+                [
+                    {
+                        "valid": true,
+                        "amount": 20000,
+                        "voucher": "2500324065",
+                        "currency": "vnd"
+                    }
+                ],
+                "total_amount": 20000,
+                "valid_vouchers_str": "2500324065"
+            }
+        ]
+        """
         for val in external_vouchers:
             if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
                 for voucher in val['vouchers']:
                     if voucher['valid']:
-                        self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'], bill_number=order_no,
+                        self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'],
+                                                            bill_number=order_no,
                                                             total_bill=amount)
+            elif val['provider'] == 'sodexo' and len(val['vouchers']) > 0:
+                self.handle_mark_used_sodexo_vouchers(vouchers_str=val['valid_vouchers_str'],
+                                                      bill_number=order_no)
 
     def retrieve_external_code(self, discount_code, lead_source, membership, order_no):
         if discount_code in settings.YOLA_DISCOUNT_CODES:

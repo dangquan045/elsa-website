@@ -62,7 +62,7 @@ class DiscountCode(models.Model):
     oxford_advanced_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent],
                                                   default=0)
     oxford_all_books_percent = models.DecimalField(max_digits=5, decimal_places=2,
-                                                            validators=[validate_percent], default=0)
+                                                   validators=[validate_percent], default=0)
 
     oxford_starter_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     oxford_elementary_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
@@ -408,7 +408,7 @@ class UniqueDiscountCode(UniqueDiscountCodeAbstract):
     class Meta:
         indexes = [
             models.Index(fields=['used', 'using', 'last_modified'], name='unique_discount_code_idx'),
-            models.Index(fields=['method','used', 'using', 'last_modified'], name='udc_method_idx')
+            models.Index(fields=['method', 'used', 'using', 'last_modified'], name='udc_method_idx')
         ]
 
 
@@ -424,8 +424,7 @@ class DiscountCodeRestriction(models.Model):
             return None
 
 
-class GotitDiscountCodeAbstract(models.Model):
-
+class PartnerDiscountCodeAbstract(models.Model):
     code = models.CharField(max_length=20, unique=True)
     user_id = models.CharField(max_length=100)
 
@@ -464,7 +463,7 @@ class GotitDiscountCodeAbstract(models.Model):
         # When user apply a unique discount code -> used=False, using=True so that code can not be used
         # until we update using=False after 10 minutes
         _ = cls.objects.filter(used=False, using=True,
-                           last_modified__lt=timezone.now() - timedelta(minutes=10))  # .update(using=False)
+                               last_modified__lt=timezone.now() - timedelta(minutes=10))  # .update(using=False)
         _.delete()
 
     @classmethod
@@ -506,9 +505,17 @@ class GotitDiscountCodeAbstract(models.Model):
         return False
 
 
-class GotitDiscountCode(GotitDiscountCodeAbstract):
+class GotitDiscountCode(PartnerDiscountCodeAbstract):
     class Meta:
         indexes = [
             # for clean using code
             models.Index(fields=['used', 'using', 'last_modified'], name='gotit_discount_code_idx'),
+        ]
+
+
+class SodexotDiscountCode(PartnerDiscountCodeAbstract):
+    class Meta:
+        indexes = [
+            # for clean using code
+            models.Index(fields=['used', 'using', 'last_modified'], name='sodexo_discount_code_idx'),
         ]

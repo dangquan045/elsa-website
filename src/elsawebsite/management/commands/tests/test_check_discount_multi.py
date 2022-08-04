@@ -24,7 +24,8 @@ class Command(BaseCommand):
             'crm_id': '3360854000207335332',
             'name': 'Quyen Test',
             'method': 'payoo',
-            'gotit_vouchers[]': '5483113901',
+            'external_provider': 'gotit',
+            'external_vouchers[]': '5483113901',
         }
         request = HttpRequest()
         # request._body = json.dumps(data)

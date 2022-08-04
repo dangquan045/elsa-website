@@ -1,4 +1,4 @@
-function logError(msg, jsonContext=null) {
+function logError(msg, jsonContext = null) {
     if (typeof window.sentryLogMessage === 'function') {
         window.sentryLogMessage(msg, jsonContext)
     }
@@ -38,7 +38,7 @@ $(document).ready(function () {
             $('#paynow').prop('disabled', false);
             $('#btn_buy_now_mobile').prop('disabled', false);
         }
-        
+
     });
     payment.getPrice();
     $('#vat-checkbox').on('change', function () {
@@ -73,15 +73,18 @@ payment.obj_need = {};
 payment.checkShopeeQRInterval = null;
 payment.wait = 1000;
 payment.button = $('#paynow');
+
 function payLoading() {
     payment.button.button('loading');
 }
+
 function payStopLoading() {
     payment.button.button('reset');
 }
-$(document).bind("ajaxSend", function(){
+
+$(document).bind("ajaxSend", function () {
     payLoading();
-}).bind("ajaxComplete", function(){
+}).bind("ajaxComplete", function () {
     payStopLoading();
 });
 // TODO: throw error and push notification to admin if not payment.price
@@ -107,8 +110,7 @@ payment.payWithMomo = function () {
         location.href = payment.orderInformation.momo_url;
     } else {
         // add voucher to check discount
-        payment.orderInformation['voucher'] = $('#discount-input').val();
-        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
+        addVoucherToOrder();
         $.ajax({
             type: "GET",
             url: '/payment/get-momo-url-discount',
@@ -126,8 +128,7 @@ payment.payWithPayoo = function () {
         $('#frmPayByPayoo').submit();
     } else {
         // add voucher to check discount
-        payment.orderInformation['voucher'] = $('#discount-input').val();
-        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
+        addVoucherToOrder();
         $.ajax({
             type: "GET",
             url: '/payment/get-payoo-discount',
@@ -195,9 +196,9 @@ payment.getPrice = function () {
     var discount = 0;
 
     payment.pay_price = pay_price
-    pay_price = pay_price.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
-    discount = discount.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
-    price = price.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
+    pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    price = price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     $('#price').html(price);
     $('#total_pay').html(pay_price);
     $('#discount').html(discount);
@@ -205,15 +206,15 @@ payment.getPrice = function () {
         price = parseFloat(DISCOUNT_FIRST.usd)  // does not support VND
         pay_price = price;
         discount = 0;
-        pay_price = pay_price.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
-        discount = discount.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
-        price = price.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
+        pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
+        discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
+        price = price.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
         $('#price').html(price);
         $('#total_pay').html(pay_price);
         $('#discount').html(discount);
     }
     var fundiin_price = payment.price;
-    fundiin_price = (Math.floor((+fundiin_price)/3000)*1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
+    fundiin_price = (Math.floor((+fundiin_price) / 3000) * 1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
     $('#fundiin-price').text(fundiin_price);
 }
 
@@ -312,7 +313,7 @@ payment.validate = function (field) {
 
 payment.validateEmail = function (field) {
     var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
-	return ($('#' + field).val() == "") ? "" : (reg.test($('#' + field).val())) ? true : false;
+    return ($('#' + field).val() == "") ? "" : (reg.test($('#' + field).val())) ? true : false;
 }
 
 payment.showBank = function (bank) {
@@ -325,8 +326,15 @@ payment.showBank = function (bank) {
     }
 }
 
-var decodeBase64=function(f){var g={},b=65,d=0,a,c=0,h,e="",k=String.fromCharCode,l=f.length;for(a="";91>b;)a+=k(b++);a+=a.toLowerCase()+"0123456789+/";for(b=0;64>b;b++)g[a.charAt(b)]=b;for(a=0;a<l;a++)for(b=g[f.charAt(a)],d=(d<<6)+b,c+=6;8<=c;)((h=d>>>(c-=8)&255)||a<l-2)&&(e+=k(h));return e};
-payment.checkShopeeQR = function(order_no, amount) {
+var decodeBase64 = function (f) {
+    var g = {}, b = 65, d = 0, a, c = 0, h, e = "", k = String.fromCharCode, l = f.length;
+    for (a = ""; 91 > b;) a += k(b++);
+    a += a.toLowerCase() + "0123456789+/";
+    for (b = 0; 64 > b; b++) g[a.charAt(b)] = b;
+    for (a = 0; a < l; a++) for (b = g[f.charAt(a)], d = (d << 6) + b, c += 6; 8 <= c;) ((h = d >>> (c -= 8) & 255) || a < l - 2) && (e += k(h));
+    return e
+};
+payment.checkShopeeQR = function (order_no, amount) {
     $.ajax({
         type: "GET",
         url: '/api/shopee-payment-status',
@@ -380,7 +388,7 @@ function showPayooQR() {
         '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
 }
 
-payment.handleQRCode = function (result, show_qr=false) {
+payment.handleQRCode = function (result, show_qr = false) {
     if (result.is_error === false) {
         var alert_text = 'Vui lòng đợi trong giây lát...';
 
@@ -405,7 +413,7 @@ payment.handleQRCode = function (result, show_qr=false) {
                 icon: "error"
             });
         }
-        
+
         if (show_qr) {
             showPayooQR();
         }
@@ -472,8 +480,8 @@ payment.payWithShopeeQRCode = function () {
     } else {
         payment.wait = 1000;
         if (payment.checkShopeeQRInterval) clearInterval(payment.checkShopeeQRInterval);
-        payment.orderInformation['voucher'] = $('#discount-input').val();
-        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
+        // add voucher to check discount
+        addVoucherToOrder();
         $.ajax({
             type: "GET",
             url: '/payment/get-shopee-qr-code',
@@ -494,8 +502,8 @@ payment.payWithShopeeMobile = function () {
     if (payment.shopee && payment.shopee['redirect_url_http']) {
         window.open(payment.shopee['redirect_url_http']);
     } else {
-        payment.orderInformation['voucher'] = $('#discount-input').val();
-        payment.orderInformation['gotit_vouchers'] = $('#gotit-input').val().split(",").map(item => item.trim());
+        // add voucher to check discount
+        addVoucherToOrder();
         $.ajax({
             type: "GET",
             url: '/payment/get-shopee-code',
@@ -523,10 +531,10 @@ payment.handleShopeeCode = function (result) {
     }
 }
 
-payment.handleShopeeQRCode = function (result, show_qr=false) {
+payment.handleShopeeQRCode = function (result, show_qr = false) {
     if (result.is_error === false) {
         payment.shopeeQR = result.response
-        payment.shopeeQR.amount =  result.amount
+        payment.shopeeQR.amount = result.amount
         payment.shopeeQR.q = result.q
         if (show_qr) {
             showShopeeQR();
@@ -581,4 +589,11 @@ payment.payWithFundiin = function () {
             // TODO: Allow buy multiple time???
         }
     );
+}
+
+function addVoucherToOrder() {
+    // add voucher to check discount
+    payment.orderInformation['voucher'] = $('#discount-input').val();
+    payment.orderInformation['external_provider'] = $('#external-provider').val();
+    payment.orderInformation['external_vouchers'] = $('#external-input').val().split(",").map(item => item.trim());
 }

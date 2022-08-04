@@ -17,24 +17,25 @@ from django.utils import timezone
 from django.utils.http import is_safe_url
 from django.views import View
 
-from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
+from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from configuration.data import configuration
-from discount.models import DiscountCode, GotitDiscountCode
+from discount.models import DiscountCode, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.utils import email, fpt
 from elsawebsite.utils import s3
+from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
-from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from helper import profile as pf
 from zohoelsa.models import Leads, LeadsFake
 from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
-from .utils.gotit_api import GotItAPI, gotit_mark_used_voucher
-from .utils.voucher_util import OXFORD_BOOKS
 from .utils.affiliate_tracking import Affiliate
+from .utils.gotit_api import gotit_mark_used_voucher
+from .utils.sodexo_api import sodexo_mark_used_vouchers
+from .utils.voucher_util import OXFORD_BOOKS
 from .utils.website import get_time
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
@@ -317,15 +318,30 @@ class BasePaymentView(BaseView, s3.Converter):
         try:
             GotitDiscountCode.mark_used(code=voucher)
         except Exception as e:
-            logger.exception(f"GotitDiscountCode.mark_used {voucher}")
+            logger.exception(f"Got It discount code mark used {voucher}")
         gotit_mark_used_voucher(voucher=voucher, bill_number=bill_number, total_bill=total_bill)
+
+    @pf.run_async_in_thread
+    def handle_mark_used_sodexo_vouchers(self, vouchers_str, bill_number):
+        vouchers = vouchers_str.split(',')
+        try:
+            for voucher in vouchers:
+                SodexotDiscountCode.mark_used(code=voucher)
+        except Exception as e:
+            logger.exception(f"Sodexo discount code mark used {vouchers_str}")
+        sodexo_mark_used_vouchers(vouchers, bill_number)
 
     def mark_used_external_voucher(self, external_vouchers, order_no, amount):
         for val in external_vouchers:
             if val['provider'] == 'gotit' and len(val['vouchers']) > 0:
                 for voucher in val['vouchers']:
                     if voucher['valid']:
-                        self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'], bill_number=order_no, total_bill=amount)
+                        self.handle_mark_used_gotit_voucher(voucher=voucher['voucher'],
+                                                            bill_number=order_no,
+                                                            total_bill=amount)
+            elif val['provider'] == 'sodexo' and len(val['vouchers']) > 0:
+                self.handle_mark_used_sodexo_vouchers(vouchers_str=val['vouchers_str'],
+                                                      bill_number=order_no)
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,

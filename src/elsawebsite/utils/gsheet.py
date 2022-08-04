@@ -203,10 +203,16 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
                    amount, currency, usd_ratio, order_id]
             if 'external_vouchers' in package_dict[package]:
                 external_vouchers = package_dict[package]['external_vouchers']
+                provider = None
                 if 'gotit' in external_vouchers:
-                    row.append(str(external_vouchers['gotit']['vouchers']))
-                    row.append(external_vouchers['gotit']['amount'])
-                    row.append(amount - external_vouchers['gotit']['amount'])
+                    provider = 'gotit'
+                elif 'sodexo' in external_vouchers:
+                    provider = 'sodexo'
+                if provider is not None:
+                    vouchers_str = str(external_vouchers[provider]['vouchers'])
+                    row.append(f'[{provider}] {vouchers_str}')
+                    row.append(external_vouchers[provider]['amount'])
+                    row.append(amount - external_vouchers[provider]['amount'])
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:
@@ -240,10 +246,16 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
                    amount, currency, usd_ratio, order_id]
             if 'external_vouchers' in package_dict[package]:
                 external_vouchers = package_dict[package]['external_vouchers']
+                provider = None
                 if 'gotit' in external_vouchers:
-                    row.append(str(external_vouchers['gotit']['vouchers']))
-                    row.append(external_vouchers['gotit']['amount'])
-                    row.append(amount - external_vouchers['gotit']['amount'])
+                    provider = 'gotit'
+                elif 'sodexo' in external_vouchers:
+                    provider = 'sodexo'
+                if provider is not None:
+                    vouchers_str = str(external_vouchers[provider]['vouchers'])
+                    row.append(f'[{provider}] {vouchers_str}')
+                    row.append(external_vouchers[provider]['amount'])
+                    row.append(amount - external_vouchers[provider]['amount'])
             rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         # for voucher in voucher_list:

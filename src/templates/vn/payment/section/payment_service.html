@@ -22,7 +22,7 @@
         display: none;
     }
 </style>
-<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20220302.0.1"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20220728.0.1"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
@@ -57,7 +57,8 @@
             //     return;
             // };
             voucher = $('#discount-input').val();
-            const gotit_vouchers = $('#gotit-input').val();
+            const external_vouchers = $('#external-input').val();
+            const external_provider = $('#external-provider').val();
             let method = '';
             let url = "{{check_discount_url}}" || '/payment/check-discount-multi';
             let send_data = {
@@ -73,7 +74,8 @@
                 'name': "{{name}}",
                 'type': "{{type}}",
                 'method': method,
-                'gotit_vouchers': gotit_vouchers.split(",").map(item => item.trim()),
+                'external_provider': external_provider,
+                'external_vouchers': external_vouchers.split(",").map(item => item.trim()),
             }
             if (DISCOUNT_FIRST.combo_id) send_data['combo'] = DISCOUNT_FIRST.combo_id;
             if (payment.method === 1) {
@@ -85,25 +87,25 @@
                 send_data.currency = 'usd';
                 send_data.price = parseFloat(DISCOUNT_FIRST.usd);
                 url = '/payment/check-discount-paypal';
-                delete send_data.gotit_vouchers;
+                delete send_data.external_vouchers;
             } else if (payment.method === 4) {
                 method = 'bank';
-                delete send_data.gotit_vouchers;
+                delete send_data.external_vouchers;
             } else if (payment.method === 5) {
                 method = 'cod';
-                delete send_data.gotit_vouchers;
+                delete send_data.external_vouchers;
             } else if (payment.method == 6) {
                 method = 'qr-code';
             } else if (payment.method == 7) {
                 method = 'fundiin';
-                delete send_data.gotit_vouchers;
+                delete send_data.external_vouchers;
             } else if (payment.method == 8) {
                 method = 'shopee-qr';
             } else if (payment.method == 9) {
                 method = 'shopee-mobile';
             } else {
                 method = 'cod';
-                delete send_data.gotit_vouchers;
+                delete send_data.external_vouchers;
             }
             send_data.method = method;
             var that = this;
@@ -200,7 +202,7 @@
                         // -----------------------------
                     }
 
-                    if (gotit_vouchers.length > 0 && data['check_external_vouchers'].length > 0 && data['actual_amount']) {
+                    if (external_vouchers.length > 0 && data['check_external_vouchers'].length > 0 && data['actual_amount']) {
                         data['check_external_vouchers'].forEach(provider => {
                             console.log(provider)
                             if (provider['vouchers'].length > 0) {
