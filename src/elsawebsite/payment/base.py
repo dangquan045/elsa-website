@@ -136,6 +136,9 @@ class BasePayment(View, Converter):
         if country == 'VN':
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+        elif country == 'TH' or discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y'):
+            plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-th.html'
         elif country == 'JP':
             plaintext_file = f'{self.email_template_folder}/voucher-jp.txt'
             htmly_file = f'{self.email_template_folder}/voucher-jp.html'
