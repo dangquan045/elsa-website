@@ -176,7 +176,9 @@ class DiscountAPI(BaseLeadView):
                                    'Discount_Code': data['voucher'],
                                    'Amount': int(data['crm_amount']),
                                    'amount_dict': data['amount_dict'],
-                                   'quantity_package': data['membership']
+                                   'quantity_package': data['membership'],
+                                   'combo_id': data.get('combo', ''),
+                                   'combo_name': data.get('combo_name', ''),
                                },
                                _type="DEAL")
 
@@ -200,6 +202,8 @@ class DiscountAPI(BaseLeadView):
                                    'Discount_Code_Selling_Price': data['discount_code'],
                                    'amount_dict': data['amount_dict'],
                                    'quantity_package': data['membership'],
+                                   'combo_id': data.get('combo', ''),
+                                   'combo_name': data.get('combo_name', ''),
                                },
                                _type="LEAD")
 
@@ -212,6 +216,7 @@ class DiscountAPI(BaseLeadView):
                     if not data['price'] or (data['price'] and data['price'] < amount_order):
                         data['price'] = amount_order
                     data['combo_obj'] = combo
+                    data['combo_name'] = combo.combo_name
                     return order_description
         return False
 
