@@ -8,7 +8,8 @@ from django.db import models, IntegrityError
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from .exception import *
-SPECIAL_CODES = ['ELSAVIN', 'TCH', 'BELT']  # TODO: bring this to database and load to redis
+SPECIAL_CODES = ['ELSAVIN', 'BELT', 'BE1Y', 'TCH1Y', 'TCHLT']  # TODO: bring this to database and load to redis
+SPECIAL_PREFIX = 'E12A'
 
 
 def validate_percent(value):
@@ -365,15 +366,17 @@ class UniqueDiscountCodeAbstract(models.Model):
         codes = []
         # if cls.is_exist_discount_code(discount_code):
         for i in range(int(quantity)):
-            code_len = 8
+            code_len = 6
             unique_code = str(uuid.uuid4()).replace('-', '')[:code_len].lower()
             while unique_code in unique_codes or cls.is_exist(unique_code):
-                code_len += 1
+                # code_len += 1
                 unique_code = str(uuid.uuid4()).replace('-', '')[:code_len].lower()
             unique_codes.append(unique_code)
 
         for unique_code in unique_codes:
-            if discount_code in SPECIAL_CODES:
+            if discount_code.startswith(SPECIAL_PREFIX):
+                codes.append(f'{discount_code.upper()}{unique_code.upper()}')
+            elif discount_code in SPECIAL_CODES:
                 codes.append(f'{discount_code.upper()}{unique_code.upper()}')
             elif discount_code:
                 codes.append(f'{discount_code.upper()}-{unique_code.upper()}')
@@ -396,6 +399,10 @@ class UniqueDiscountCodeAbstract(models.Model):
         _ = price_reducing_second_code.split('-')
         if len(_) == 2:
             return _[0], _[1].lower()
+
+        if price_reducing_second_code.startswith(SPECIAL_PREFIX):
+            _ = (price_reducing_second_code[:8], price_reducing_second_code[8:].lower())
+            return _
 
         for code in SPECIAL_CODES:
             if price_reducing_second_code.startswith(code):
