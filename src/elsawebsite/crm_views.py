@@ -743,7 +743,6 @@ class PaymentDeal(BaseLeadView):
             redirect_url = '/'
         return redirect_url
 
-
     def get(self, request, deal_id):
         discount_code = request.GET.get('prefix', 'TELVI').upper()
         redirect_url = self.redirect_url(request)
@@ -763,8 +762,15 @@ class PaymentDeal(BaseLeadView):
             if not email:
                 return HttpResponseRedirect(redirect_url)
             discount_code = deal_info.get('Discount_Code_Selling_Price') or discount_code
+            combo_obj = None
+            combo = deal_info.get('combo_id')
+            if combo:
+                combo_obj = Combo.get_combo_by_id(combo)
+            if combo_obj:
+                membership = combo_obj.get_multiple_membership()
+                currency = combo_obj.combo_currency
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
-                               crm_type='DEAL')
+                               crm_type='DEAL', combo_obj=combo_obj)
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponseRedirect(redirect_url)
@@ -807,11 +813,18 @@ class PaymentLead(BaseLeadView):
                 phone = json_data['Phone']
                 lead_source = json_data['Lead_Source'] or ''
                 discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
+                combo_obj = None
+                combo = json_data.get('combo_id')
+                if combo:
+                    combo_obj = Combo.get_combo_by_id(combo)
+                if combo_obj:
+                    membership = combo_obj.get_multiple_membership()
+                    currency = combo_obj.combo_currency
             except Exception:
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id,
-                               crm_type='LEAD')
+                               crm_type='LEAD', combo_obj=combo_obj)
         else:
             logger.warning("can't get lead by id %s" % lead_id)
             return HttpResponseRedirect(redirect_url)
@@ -849,6 +862,7 @@ class AjaxVat(BaseLeadView):
         except:
             logger.exception('Add new order vat fail')
             return HttpResponse(json.dumps({}), content_type='application/json')
+
 
 class AjaxCheckLead(View):
     def get(self, request):
