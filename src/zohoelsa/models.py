@@ -2,10 +2,7 @@ import json
 from datetime import timedelta
 from django.utils import timezone
 from django.db import models
-import datetime
-
 from django.contrib.postgres.fields import JSONField
-# from social_django.fields import JSONField
 
 
 class Token(models.Model):
@@ -41,6 +38,7 @@ class Leads(models.Model):
 	discount_code = models.CharField(max_length=100, null=True)
 	created = models.DateTimeField(auto_now_add=True)
 	extra_col = models.CharField(max_length=300, null=True)
+	data = JSONField(null=True, blank=True)
 
 	class Meta:
 		indexes = [
@@ -64,7 +62,8 @@ class Leads(models.Model):
 		except:
 			return None
 
-##leads Fake when call CRM fail
+
+# leads Fake when call CRM fail
 class LeadsFake(models.Model):
 	membership = models.CharField(max_length=300)
 	name = models.CharField(max_length=30)
@@ -84,6 +83,7 @@ class LeadsFake(models.Model):
 	extra_col = models.CharField(max_length=300, null=True)
 	extra_crmid = models.TextField(null=True)
 	flag = models.BooleanField(default=False, null=True, blank=True)
+	data = JSONField(null=True, blank=True)
 
 	def __str__(self):
 		return self.email
@@ -92,7 +92,8 @@ class LeadsFake(models.Model):
 	def get_by_email(cls, email):
 		try:
 			_ = cls.objects.filter(email=email).latest('created')
-			extra = json.loads(_.extra_col)
+			# extra = json.loads(_.extra_col)
+			extra = _.data or json.loads(_.extra_col)
 			return {
 				'Phone': _.phone,
 				'Email': _.email,
@@ -108,7 +109,8 @@ class LeadsFake(models.Model):
 	def get(cls, crmid_fake):
 		try:
 			_ = cls.objects.filter(crmid_fake=crmid_fake).latest('created')
-			extra = json.loads(_.extra_col)
+			# extra = json.loads(_.extra_col)
+			extra = _.data or json.loads(_.extra_col)
 			return {
 				'Phone': _.phone,
 				'Email': _.email,
@@ -118,6 +120,7 @@ class LeadsFake(models.Model):
 			}
 		except:
 			return None
+
 
 class LeadsGlobal(models.Model):
 	crm_id = models.CharField(max_length=300, unique=True, null=True)

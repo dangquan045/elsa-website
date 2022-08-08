@@ -24,7 +24,9 @@ __all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_o
 def _save_unknown_record(record_id, data):
     try:
         lead = LeadsFake(
-            crmid_fake=record_id, extra_crmid=json.dumps(data)
+            crmid_fake=record_id,
+            data=data,
+            # extra_crmid=json.dumps(data)
         )
         logger.info(f"Sync lead fake to database {lead.id}")
         lead.save()
@@ -33,12 +35,36 @@ def _save_unknown_record(record_id, data):
         return False
 
 
+def _fake_handler(record_id, data):
+    try:
+        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
+        if lead_fake.extra_crmid == 'NEW':
+            lead_fake.extra_crmid = '{}'
+
+        payload_temp = lead_fake.data or json.loads(lead_fake.extra_crmid)
+        if payload_temp:
+            payload_temp.update({
+                int(time.time()): data
+            })
+        else:
+            payload_temp = {int(time.time()): data}
+        lead_fake.data = payload_temp
+        lead_fake.save()
+        logger.info(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name} update successfully')
+    except LeadsFake.DoesNotExist:
+        payload_temp = {int(time.time()): data}
+        _save_unknown_record(record_id, payload_temp)
+    except Exception as e:
+        logger.exception(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name}')
+        return False
+    return True
+
+
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     # record_id, payment_method, amount, deal_name, voucher_list
     """
     Close Won a lead
     """
-    payload = {}
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
     code = ', '.join(voucher_list)
@@ -61,28 +87,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             }
         ]
     }
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()): data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-        logger.info(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name} update successfully')
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(record_id, payload)
-    except Exception as e:
-        logger.exception(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name}')
-        return False
-    return True
+    return _fake_handler(record_id, data)
 
 
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
@@ -104,28 +109,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
             }
         ]
     }
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()) : data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(record_id, payload)
-    except Exception as e:
-        logger.exception(f'update_payment_deal_on_zoho with NONZOHO deal_id {record_id} voucher_list {voucher_list}')
-        return False
-
-    return True
+    return _fake_handler(record_id, data)
 
 
 def update_deal_on_zoho(record_id, voucher_list):
@@ -147,27 +131,7 @@ def update_deal_on_zoho(record_id, voucher_list):
             }
         ]
     }
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()) : data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(record_id, payload)
-    except Exception as e:
-        logger.exception(f'update_deal_on_zoho with NONZOHO deal_id {record_id} voucher_list {voucher_list}')
-        return False
-    return True
+    return _fake_handler(record_id, data)
 
 
 def get_contact_id_from_deal_zoho(record_id):
@@ -181,30 +145,7 @@ def get_contact_id_from_deal_zoho(record_id):
         "url": url
     }
     contact_id = ''
-
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()) : data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-        logger.info(f'get_contact_id_from_deal_zoho deal_id {record_id} save into db successfully')
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(record_id, payload)
-    except Exception as e:
-        logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
-        contact_id = False
-
-    return contact_id
+    return _fake_handler(record_id, data)
 
 
 def update_lead_street(record_id, street):
@@ -216,29 +157,7 @@ def update_lead_street(record_id, street):
         "data": [{"Street": street, }],
         "wf_trigger": "true"
     }
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()) : data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-        logger.info(f'update_lead_street deal_id {record_id} save into db successfully')
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(record_id, payload)
-    except Exception as e:
-        logger.exception(f'update_lead_street deal_id {record_id}')
-        return False
-
-    return True
+    return _fake_handler(record_id, data)
 
 
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
@@ -257,29 +176,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
         }],
         "wf_trigger": "true"
     }
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()) : data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-        logger.info(f'update_lead_address deal_id {record_id} save into db successfully')
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(record_id, payload)
-    except Exception as e:
-        logger.exception(f'update_lead_address deal_id {record_id}')
-        return False
-
-    return True
+    return _fake_handler(record_id, data)
 
 
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
@@ -297,29 +194,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             ],
             "wf_trigger": "true"
         }
-        try:
-            lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
-            if lead_fake.extra_crmid == 'NEW':
-                payload[int(time.time())] = data
-                lead_fake.extra_crmid = json.dumps(payload)
-            else:
-                payload_temp = json.loads(lead_fake.extra_crmid)
-                payload_temp.update({
-                    int(time.time()) : data
-                })
-
-                lead_fake.extra_crmid = json.dumps(payload_temp)
-
-            lead_fake.save()
-            logger.info(f'update_shipment_status deal_id {crm_id} save into db successfully')
-        except LeadsFake.DoesNotExist:
-            payload[int(time.time())] = data
-            _save_unknown_record(crm_id, payload)
-        except Exception as e:
-            logger.exception(f'update_shipment_status deal_id {crm_id}')
-            return False
-
-        return True
+        return _fake_handler(crm_id, data)
 
 
 def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
@@ -333,29 +208,7 @@ def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
         "wf_trigger": "true"
     }
 
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()): data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-        logger.info(f'update_crm_field deal_id {crm_id} save into db successfully')
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(crm_id, payload)
-    except Exception as e:
-        logger.exception(f'update_crm_field deal_id {crm_id}')
-        return False
-
-    return True
+    return _fake_handler(crm_id, data)
 
 
 def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
@@ -372,29 +225,7 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
         "wf_trigger": "true"
     }
 
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
-        if lead_fake.extra_crmid == 'NEW':
-            payload[int(time.time())] = data
-            lead_fake.extra_crmid = json.dumps(payload)
-        else:
-            payload_temp = json.loads(lead_fake.extra_crmid)
-            payload_temp.update({
-                int(time.time()): data
-            })
-
-            lead_fake.extra_crmid = json.dumps(payload_temp)
-
-        lead_fake.save()
-        logger.info(f'update_crm_field deal_id {crm_id} save into db successfully')
-    except LeadsFake.DoesNotExist:
-        payload[int(time.time())] = data
-        _save_unknown_record(crm_id, payload)
-    except Exception as e:
-        logger.exception(f'update_crm_field deal_id {crm_id}')
-        return False
-
-    return True
+    return _fake_handler(crm_id, data)
 
 
 def update_lead_payment_method(record_id, payment_method):

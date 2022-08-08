@@ -127,9 +127,9 @@ class BaseLeadView(BasePaymentMultiVN):
     def check_phone_submit(phone, lead_source=''):
         """
         Check if this phone has submit today
+        2022/08/08: https://elsacorp.atlassian.net/browse/WB-1563: new leadsource - new lead
         """
-        check = Leads.objects.filter(phone=phone).last()
-        logger.info("Leads.objects.filter(phone=phone).last(): %s" % check)
+        check = Leads.objects.filter(phone=phone, lead_source=lead_source).last()
         if check and lead_source != 'AT':
             now = timezone.now()
             try:
@@ -155,7 +155,7 @@ class BaseLeadView(BasePaymentMultiVN):
             validate_status = False
             message.append('wrong_phone_format')
 
-        return {'status': validate_status, 'message': message}
+        return {'validate_status': validate_status, 'message': message}
 
     def handle_registration_form(self, request):
         """
@@ -202,18 +202,24 @@ class BaseLeadView(BasePaymentMultiVN):
         discount_code = request.POST.get('discount_code', self.prefix_default)
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
                                                              _email) else _email
-        validating_result = self.validate_form(phone, name)
-        if not validating_result['status']:
-            url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
-            return HttpResponseRedirect(url)
+        # validating_result = self.validate_form(phone, name)
+        # if not validating_result['status']:
+        #     url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
+        #     return HttpResponseRedirect(url)
+        #
+        # if currency != 'vnd':
+        #     raise ValueError(f"Sorry, the currency '{currency}' is not supported")
 
         request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         while request_id in EXCHANGE_CRM_MEM:
             request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         # logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
-        self.crm_handler(request, name, _email, phone, membership, lead_source, discount_code, currency,
-                         request_id=request_id,
-                         combo_obj=combo_obj)
+        tmp = self.crm_handler(request, name, _email, phone, membership, lead_source, discount_code, currency,
+                               request_id=request_id,
+                               combo_obj=combo_obj)
+        if type(tmp) == dict and not tmp['validate_status']:
+            url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
+            return HttpResponseRedirect(url)
         self.web_tracking_handler(request, request_id)
         return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
                            crm_type='LEAD', combo_obj=combo_obj)
@@ -259,77 +265,77 @@ class BaseLeadView(BasePaymentMultiVN):
         url = f'/payment/quantity-payment?{query_string}&error={message}'
         return url
 
-    def crm_handler(self, request, name, _email, phone, membership, lead_source, discount_code, currency,
-                    request_id=None,
-                    combo_obj=None,
-                    support_other_currencies=False):
-        facebook_adset = request.POST.get('facebook_adset', '')
-        gclid_field = request.POST.get('gclid_field', '')
-        utm_source = request.POST.get('source')
-        utm_campaign = request.POST.get('campaign', '')
-        utm_content = request.POST.get('content', '')
-        utm_term = request.POST.get('term', '')
-        # -----------------------------
-        # Step 1: get amount dict (key: membership - value: price)
-        if combo_obj is not None:
-            order_description, amount_order = combo_obj.get_total_info()
-            amount_dict = combo_obj.get_amount_dict()
-            currency = combo_obj.combo_currency
-        else:
-            order_description, amount_order, _currency = \
-                self.get_first_discount_amount_and_description_and_currency(membership,
-                                                                            discount_code=discount_code,
-                                                                            currency=currency)
-            currency = _currency
-            amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
-        if currency != 'vnd' and not support_other_currencies:
-            raise ValueError(f"Sorry, the currency '{currency}' is not supported")
-        if currency != 'vnd':
-            if currency == 'thb':
-                _ratio = 631.16
-            else:
-                _ratio = self.get_cc_ration(currency, 'VND')
-            amount_order = int(amount_order * _ratio)
-            _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
-            amount_dict = _tmp
-        # -----------------------------
-        # Step 2: CRM params: new_param, order_info, query_dict, post_data
-        new_param = {
-            'campaign_id': request.POST.get('campaign_id'),
-            'adset_id': request.POST.get('adset_id'),
-            'ads_id': request.POST.get('ad_id'),
-            'Amount': amount_order,
-            'Package_Name': order_description.upper(),
-            'Discount_Code_Selling_Price': discount_code,
-        }
-        order_info = {
-            'Lead_source': lead_source,
-            'Discount_Code': discount_code,
-            'Amount': amount_order,
-            'Package': membership,
-            'quantity_package': membership,
-            'amount_dict': amount_dict,
-            'Package_Name': order_description.upper(),
-            'Currency': 'VND',
-        }
-        if combo_obj is not None:
-            order_info['combo'] = combo_obj.id
-            order_info['combo_name'] = combo_obj.combo_name
-        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-                                                             _email) else _email
-
-        query_dict = self.get_query_dict(request)
-        post_data = request.POST.dict()
-        cookie = request.COOKIES
-        cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
-        cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
-        # -----------------------------
-        # Step 3: save lead db and CRM
-        self.save_lead(request, name, phone, _email, lead_source, membership,
-                       facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                       post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
-                       request_id=request_id,
-                       **new_param)
+    # def crm_handler(self, request, name, _email, phone, membership, lead_source, discount_code, currency,
+    #                 request_id=None,
+    #                 combo_obj=None,
+    #                 support_other_currencies=False):
+    #     facebook_adset = request.POST.get('facebook_adset', '')
+    #     gclid_field = request.POST.get('gclid_field', '')
+    #     utm_source = request.POST.get('source')
+    #     utm_campaign = request.POST.get('campaign', '')
+    #     utm_content = request.POST.get('content', '')
+    #     utm_term = request.POST.get('term', '')
+    #     # -----------------------------
+    #     # Step 1: get amount dict (key: membership - value: price)
+    #     if combo_obj is not None:
+    #         order_description, amount_order = combo_obj.get_total_info()
+    #         amount_dict = combo_obj.get_amount_dict()
+    #         currency = combo_obj.combo_currency
+    #     else:
+    #         order_description, amount_order, _currency = \
+    #             self.get_first_discount_amount_and_description_and_currency(membership,
+    #                                                                         discount_code=discount_code,
+    #                                                                         currency=currency)
+    #         currency = _currency
+    #         amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
+    #     if currency != 'vnd' and not support_other_currencies:
+    #         raise ValueError(f"Sorry, the currency '{currency}' is not supported")
+    #     if currency != 'vnd':
+    #         if currency == 'thb':
+    #             _ratio = 631.16
+    #         else:
+    #             _ratio = self.get_cc_ration(currency, 'VND')
+    #         amount_order = int(amount_order * _ratio)
+    #         _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
+    #         amount_dict = _tmp
+    #     # -----------------------------
+    #     # Step 2: CRM params: new_param, order_info, query_dict, post_data
+    #     new_param = {
+    #         'campaign_id': request.POST.get('campaign_id'),
+    #         'adset_id': request.POST.get('adset_id'),
+    #         'ads_id': request.POST.get('ad_id'),
+    #         'Amount': amount_order,
+    #         'Package_Name': order_description.upper(),
+    #         'Discount_Code_Selling_Price': discount_code,
+    #     }
+    #     order_info = {
+    #         'Lead_source': lead_source,
+    #         'Discount_Code': discount_code,
+    #         'Amount': amount_order,
+    #         'Package': membership,
+    #         'quantity_package': membership,
+    #         'amount_dict': amount_dict,
+    #         'Package_Name': order_description.upper(),
+    #         'Currency': 'VND',
+    #     }
+    #     if combo_obj is not None:
+    #         order_info['combo'] = combo_obj.id
+    #         order_info['combo_name'] = combo_obj.combo_name
+    #     _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+    #                                                          _email) else _email
+    #
+    #     query_dict = self.get_query_dict(request)
+    #     post_data = request.POST.dict()
+    #     cookie = request.COOKIES
+    #     cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
+    #     cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
+    #     # -----------------------------
+    #     # Step 3: save lead db and CRM
+    #     self.save_lead(request, name, phone, _email, lead_source, membership,
+    #                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+    #                    post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
+    #                    request_id=request_id,
+    #                    **new_param)
 
     @staticmethod
     def create_lead_database(name, phone, email, lead_source, membership,
@@ -355,7 +361,7 @@ class BaseLeadView(BasePaymentMultiVN):
         lead = LeadsFake(
             crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, extra_col=json.dumps(kwargs)
+            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, data=kwargs
         )
         try:
             logger.info(f"Sync lead fake to database {lead.id}")
@@ -383,11 +389,15 @@ class BaseLeadView(BasePaymentMultiVN):
     @staticmethod
     def update_lead_package(lead, membership, order_info={}):
         try:
-            if lead.membership != membership:
-                # zoho.update_crm_field_lead(lead.CRMID, 'Package', membership)
+            # if lead.membership != membership:
+            if 1:
                 zoho.update_crm_fields(lead.CRMID, order_info, _type="LEAD")
                 lead.membership = membership
-                # TODO update when update module lead
+                data = lead.data
+                data.update({
+                   'order_info': order_info
+                })
+                lead.data = data
                 lead.save()
         except:
             pass
@@ -409,6 +419,7 @@ class BaseLeadView(BasePaymentMultiVN):
                 if lead:
                     crm_id = lead.CRMID
                     self.save_exchange_info(request_id, crm_id)
+                    self.update_lead_package(lead, membership, order_info=order_info)
                     return
             except:
                 pass
@@ -459,91 +470,10 @@ class BaseLeadView(BasePaymentMultiVN):
     def get_first_discount_membership_info_dict(self, membership, discount_code='', currency=''):
         return self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
 
-
-class ExchangeCrm(View):
-    def get(self, request):
-        request_id = request.GET.get('id')
-        n = 0
-        crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
-        while crm_id == 'working' and n < 10:
-            time.sleep(1)
-            crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
-            n += 1
-        if request_id in EXCHANGE_CRM_MEM:
-            del EXCHANGE_CRM_MEM[request_id]
-        return HttpResponse(crm_id, status=200)
-
-
-class AjaxPayment(BaseLeadView):
-    """
-    Create CRM lead
-    """
-
-    def validate_form_response(self, validate_info):
-        return JsonResponse({
-            'validate_status': validate_info['status'],
-            'message': validate_info['message']
-        })
-
-    def sucess_response(self, crm_id):
-        return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
-
-    def save_lead(self, request, name, phone, email, lead_source, membership,
-                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                  post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs):
-        lead = self.check_phone_submit(phone, lead_source)
-        if lead:
-            self.update_lead_package(lead, membership, order_info=order_info)
-            return HttpResponse(json.dumps({'record_id': lead.CRMID}), content_type='application/json')
-            # save lead to database
-        lead = self.create_lead_database(name, phone, email, lead_source, membership,
-                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                         gclid_field, **kwargs)
-        try:
-            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=cookie)
-            self.web_tracking_handler(request, crm_id)
-            lead.CRMID = crm_id
-            try:
-                lead.save()
-            except:
-                pass
-            return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
-        except:
-            logger.exception('create crm lead fail')
-            return HttpResponse(json.dumps({'record_id': ''}), content_type='application/json')
-
-    # TODO: use self.crm_handler
-    def post(self, request):
-        combo = request.POST.get('combo', '')
-        currency = request.POST.get('currency', '')
-        membership = request.POST.get('membership')
-        membership_dict_raw = request.POST.get('membership_dict')
-        membership_dict = None
-        if not membership and membership_dict_raw:
-            try:
-                membership_dict = json.loads(membership_dict_raw)
-                membership = self.join_memberships(membership_dict)
-            except:
-                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
-        membership = membership or 'lifetime_membership'
-        combo_obj = None
-        if combo:
-            combo_obj = Combo.get_combo_by_id(combo)
-        if combo_obj:
-            membership = combo_obj.get_multiple_membership()
-            currency = combo_obj.combo_currency
-
-        if combo_obj is None and not self.validate_membership(membership, membership_dict=membership_dict):
-            return HttpResponse(json.dumps({'record_id': '', 'error': 'incorrect membership'}),
-                                content_type='application/json')
-        email = request.POST.get('email', '')
-        name = request.POST.get('name', '')
-        phone = request.POST.get('phone', '')
-        lead_source = request.POST.get('lead_source', '')
-        discount_code = request.POST.get('discount_code', self.prefix_default)
-
+    def crm_handler(self, request, name, email, phone, membership, lead_source, discount_code, currency,
+                    request_id=None,
+                    combo_obj=None,
+                    support_other_currencies=False):
         facebook_adset = request.POST.get('facebook_adset', '')
         gclid_field = request.POST.get('gclid_field', '')
         utm_source = request.POST.get('source')
@@ -552,11 +482,12 @@ class AjaxPayment(BaseLeadView):
         utm_term = request.POST.get('term', '')
 
         validate_info = self.validate_form(phone, name)
-        if not validate_info['status']:
-            return JsonResponse({
-                'validate_status': validate_info['status'],
-                'message': validate_info['message']
-            })
+        if not validate_info['validate_status']:
+            return self.validate_form_response(validate_info)
+        if currency != 'vnd' and not support_other_currencies:
+            validate_info = {'validate_status': False, 'message': [f"Sorry, the currency '{currency}' is not supported"]}
+            return self.validate_form_response(validate_info)
+
         # -----------------------------
         # Step 1: get amount dict (key: membership - value: price)
         if combo_obj is not None:
@@ -611,10 +542,188 @@ class AjaxPayment(BaseLeadView):
         cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
         # -----------------------------
         # Step 3: save lead db and CRM
-
         return self.save_lead(request, name, phone, email, lead_source, membership,
-                       facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                       post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie, **new_param)
+                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                              post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
+                              request_id=request_id,
+                              **new_param)
+
+    def validate_form_response(self, validate_info):
+        return {
+            'validate_status': validate_info['validate_status'],
+            'message': validate_info['message'],
+        }
+
+    def crm_response(self, crm_id):
+        return {'record_id': crm_id}
+
+
+class ExchangeCrm(View):
+    def get(self, request):
+        request_id = request.GET.get('id')
+        n = 0
+        crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
+        while crm_id == 'working' and n < 10:
+            time.sleep(1)
+            crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
+            n += 1
+        if request_id in EXCHANGE_CRM_MEM:
+            del EXCHANGE_CRM_MEM[request_id]
+        return HttpResponse(crm_id, status=200)
+
+
+class AjaxPayment(BaseLeadView):
+    """
+    Create CRM lead
+    """
+
+    # def crm_handler(self, request, name, email, phone, membership, lead_source, discount_code, currency,
+    #                 request_id=None,
+    #                 combo_obj=None,
+    #                 support_other_currencies=False):
+    #     facebook_adset = request.POST.get('facebook_adset', '')
+    #     gclid_field = request.POST.get('gclid_field', '')
+    #     utm_source = request.POST.get('source')
+    #     utm_campaign = request.POST.get('campaign', '')
+    #     utm_content = request.POST.get('content', '')
+    #     utm_term = request.POST.get('term', '')
+    #
+    #     validate_info = self.validate_form(phone, name)
+    #     if not validate_info['status']:
+    #         return self.validate_form_response(validate_info)
+    #     if currency != 'vnd' and not support_other_currencies:
+    #         validate_info = {'status': False, 'message': f"Sorry, the currency '{currency}' is not supported"}
+    #         return self.validate_form_response(validate_info)
+    #
+    #     # -----------------------------
+    #     # Step 1: get amount dict (key: membership - value: price)
+    #     if combo_obj is not None:
+    #         order_description, amount_order = combo_obj.get_total_info()
+    #         amount_dict = combo_obj.get_amount_dict()
+    #         currency = combo_obj.combo_currency
+    #     else:
+    #         order_description, amount_order, _currency = \
+    #             self.get_first_discount_amount_and_description_and_currency(membership,
+    #                                                                         discount_code=discount_code,
+    #                                                                         currency=currency)
+    #         currency = _currency
+    #         amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
+    #     if currency != 'vnd':
+    #         if currency == 'thb':
+    #             _ratio = 631.16
+    #         else:
+    #             _ratio = self.get_cc_ration(currency, 'VND')
+    #         amount_order = int(amount_order * _ratio)
+    #         _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
+    #         amount_dict = _tmp
+    #     # -----------------------------
+    #     # Step 2: CRM params: new_param, order_info, query_dict, post_data
+    #     new_param = {
+    #         'campaign_id': request.POST.get('campaign_id'),
+    #         'adset_id': request.POST.get('adset_id'),
+    #         'ads_id': request.POST.get('ad_id'),
+    #         'Amount': amount_order,
+    #         'Package_Name': order_description.upper(),
+    #         'Discount_Code_Selling_Price': discount_code,
+    #     }
+    #     order_info = {
+    #         'Lead_source': lead_source,
+    #         'Discount_Code': discount_code,
+    #         'Amount': amount_order,
+    #         'Package': membership,
+    #         'quantity_package': membership,
+    #         'amount_dict': amount_dict,
+    #         'Package_Name': order_description.upper(),
+    #         'Currency': 'VND',
+    #     }
+    #     if combo_obj is not None:
+    #         order_info['combo'] = combo_obj.id
+    #         order_info['combo_name'] = combo_obj.combo_name
+    #     email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+    #                                                         email) else email
+    #     query_dict = self.get_query_dict(request)
+    #     post_data = request.POST.dict()
+    #
+    #     cookie = request.COOKIES
+    #     cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
+    #     cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
+    #     # -----------------------------
+    #     # Step 3: save lead db and CRM
+    #
+    #     return self.save_lead(request, name, phone, email, lead_source, membership,
+    #                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+    #                           post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
+    #                           request_id=request_id,
+    #                           **new_param)
+
+    def validate_form_response(self, validate_info):
+        return JsonResponse({
+            'validate_status': validate_info['status'],
+            'message': validate_info['message'],
+        })
+
+    def crm_response(self, crm_id):
+        return JsonResponse({'record_id': crm_id})
+
+    def save_lead(self, request, name, phone, email, lead_source, membership,
+                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                  post_data={}, query_dict={}, order_info={}, cookie={},  request_id=None,
+                  **kwargs):
+        lead = self.check_phone_submit(phone, lead_source)
+        if lead:
+            self.update_lead_package(lead, membership, order_info=order_info)
+            return self.crm_response(lead.CRMID)
+            # save lead to database
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                         gclid_field, **kwargs)
+        try:
+            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          cookie=cookie)
+            self.web_tracking_handler(request, crm_id)
+            lead.CRMID = crm_id
+            try:
+                lead.save()
+            except:
+                pass
+            return self.crm_response(crm_id)
+        except:
+            logger.exception('create crm lead fail')
+            return self.crm_response('')
+
+    # TODO: use self.crm_handler
+    def post(self, request):
+        combo = request.POST.get('combo', '')
+        currency = request.POST.get('currency', '')
+        membership = request.POST.get('membership')
+        membership_dict_raw = request.POST.get('membership_dict')
+        membership_dict = None
+        if not membership and membership_dict_raw:
+            try:
+                membership_dict = json.loads(membership_dict_raw)
+                membership = self.join_memberships(membership_dict)
+            except:
+                logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+        membership = membership or 'lifetime_membership'
+        combo_obj = None
+        if combo:
+            combo_obj = Combo.get_combo_by_id(combo)
+        if combo_obj:
+            membership = combo_obj.get_multiple_membership()
+            currency = combo_obj.combo_currency
+
+        if combo_obj is None and not self.validate_membership(membership, membership_dict=membership_dict):
+            return HttpResponse(json.dumps({'record_id': '', 'error': 'incorrect membership'}),
+                                content_type='application/json')
+        email = request.POST.get('email', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+
+        return self.crm_handler(request, name, email, phone, membership, lead_source, discount_code, currency,
+                                combo_obj=combo_obj, support_other_currencies=True)
 
 
 class NewPayment(BaseLeadView):
@@ -889,7 +998,7 @@ class CheckPayment(BaseLeadView):
 
         return JsonResponse({
             'can_payment': can_payment,
-            'validate_status': validate_info['status'],
+            'validate_status': validate_info['validate_status'],
             'message': validate_info['message']
         })
 
@@ -906,7 +1015,7 @@ class ValidatePayment(BaseLeadView):
         validate_info = self.validate_form(phone, name)
 
         return JsonResponse({
-            'validate_status': validate_info['status'],
+            'validate_status': validate_info['validate_status'],
             'message': validate_info['message']
         })
 
