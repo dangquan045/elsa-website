@@ -218,7 +218,7 @@ class BaseLeadView(BasePaymentMultiVN):
                                request_id=request_id,
                                combo_obj=combo_obj)
         if type(tmp) == dict and not tmp['validate_status']:
-            url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
+            url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, tmp)
             return HttpResponseRedirect(url)
         self.web_tracking_handler(request, request_id)
         return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
@@ -528,6 +528,7 @@ class BaseLeadView(BasePaymentMultiVN):
             'amount_dict': amount_dict,
             'Package_Name': order_description.upper(),
             'Currency': 'VND',
+            'package_payment': membership,
         }
         if combo_obj is not None:
             order_info['combo'] = combo_obj.id
