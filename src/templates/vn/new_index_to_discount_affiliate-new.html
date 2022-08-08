@@ -68,10 +68,11 @@
 	<link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
 	{% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
-
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
-
     {% include "vn/ad_channel_tracking/linkedin.html" %}
+    {% if lead_source and lead_source == 'AFFSHAREASALE' %}
+        <script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
+    {% endif %}
 	<style>
 		
 		@media (min-width: 1026px){
