@@ -179,6 +179,7 @@ class DiscountAPI(BaseLeadView):
                                    'quantity_package': data['membership'],
                                    'combo_id': data.get('combo', ''),
                                    'combo_name': data.get('combo_name', ''),
+                                   'package_payment': data['membership'],
                                },
                                _type="DEAL")
 
@@ -204,6 +205,7 @@ class DiscountAPI(BaseLeadView):
                                    'quantity_package': data['membership'],
                                    'combo_id': data.get('combo', ''),
                                    'combo_name': data.get('combo_name', ''),
+                                   'package_payment': data['membership'],
                                },
                                _type="LEAD")
 
@@ -1106,13 +1108,17 @@ class PayooQRCode(DiscountMultiAPI):
     http_method_names = ['get']
     get_api = 'gen payoo params qr'
     payment_method = 'qr-code'
+    payment_key = 'payoo_qr'
     gen_payment_params = True  # this api always gen url even if voucher ('Non-existed code') does not exist
 
     def get(self, request):
         data = self.get_data(request.GET, request)
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
-        return JsonResponse(res['payoo_qr'])
+        if self.payment_key not in res:
+            logger.warning(f'can not gen payment param {self.payment_method} {res}')
+            raise ValueError(f'can not gen payment param {res}')
+        return JsonResponse(res[self.payment_key])
 
 
 class DiscountPayooQRCode(PayooQRCode):
