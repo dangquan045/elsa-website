@@ -659,7 +659,7 @@ class AjaxPayment(BaseLeadView):
 
     def validate_form_response(self, validate_info):
         return JsonResponse({
-            'validate_status': validate_info['status'],
+            'validate_status': validate_info['validate_status'],
             'message': validate_info['message'],
         })
 
