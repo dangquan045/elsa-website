@@ -239,7 +239,7 @@ class DiscountAPI(BaseLeadView):
     def bad_price_response():
         logger.debug(f'Discount Post :: Bad price')
         return {
-            'status_code': 'OK',
+            'status': 'Bad Request',
             'is_valid': False,
             'message': 'Bad price'
         }
@@ -248,7 +248,7 @@ class DiscountAPI(BaseLeadView):
     def code_non_exist_response():
         logger.debug(f'Discount Post :: Non-existed code')
         return {
-            'status_code': 'OK',
+            'status': 'Bad Request',
             'is_valid': False,
             'message': 'Non-existed code'
         }
@@ -257,7 +257,7 @@ class DiscountAPI(BaseLeadView):
     def checked_response(reason):
         logger.debug(f'Discount Post :: {reason}')
         return {
-            'status_code': 'OK',
+            'status': 'Bad Request',
             'is_valid': False,
             'message': reason
         }
@@ -501,7 +501,7 @@ class DiscountAPI(BaseLeadView):
                 signature = PhoneVerification.send_code(data['phone'], data['voucher'], data['membership'])
 
                 return {
-                    'status_code': 'OK',
+                    'status': 'OK',
                     'free_voucher': {
                         'signature': signature,
                         'phone': data['phone'],
@@ -520,7 +520,7 @@ class DiscountAPI(BaseLeadView):
                 signature = PhoneVerificationExternalVoucher.send_sms_code(**data)
 
                 return {
-                    'status_code': 'OK',
+                    'status': 'OK',
                     'free_voucher': {
                         'signature': signature,
                         'phone': data['phone'],
@@ -535,7 +535,7 @@ class DiscountAPI(BaseLeadView):
             else:
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
-                    'status_code': 'OK',
+                    'status': 'OK',
                     'can_apply': can_apply,
                     'is_valid': is_valid,
                     'new_price': new_price,
@@ -551,7 +551,7 @@ class DiscountAPI(BaseLeadView):
                 self.update_crm(data)
             return {
                 'check_external_vouchers': data['check_external_vouchers'],
-                'status_code': 'OK',
+                'status': 'OK',
                 'is_valid': False,
                 'message': str(e),
                 **self.generate_payment_params(False, data['price'], order_description, data)
