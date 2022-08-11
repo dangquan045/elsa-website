@@ -21,7 +21,7 @@ class Token(models.Model):
 		return remain >= expiry
 
 
-class Leads(models.Model):
+class LeadsAbstract(models.Model):
 	membership = models.CharField(max_length=300)
 	name = models.CharField(max_length=30)
 	email = models.CharField(max_length=50)
@@ -41,10 +41,7 @@ class Leads(models.Model):
 	data = JSONField(null=True, blank=True)
 
 	class Meta:
-		indexes = [
-			models.Index(fields=['phone'], name='lead_phone_idx'),
-			models.Index(fields=['CRMID'], name='lead_crmid_idx'),
-		]
+		abstract = True
 
 	def __str__(self):
 		return self.email
@@ -63,8 +60,21 @@ class Leads(models.Model):
 			return None
 
 
+class Leads(LeadsAbstract):
+	class Meta:
+		indexes = [
+			models.Index(fields=['phone'], name='lead_phone_idx'),
+			models.Index(fields=['CRMID'], name='lead_crmid_idx'),
+		]
+
+
+class LeadsHistory(LeadsAbstract):
+	class Meta:
+		pass
+
+
 # leads Fake when call CRM fail
-class LeadsFake(models.Model):
+class LeadsFakeAbstract(models.Model):
 	membership = models.CharField(max_length=300)
 	name = models.CharField(max_length=30)
 	email = models.CharField(max_length=50)
@@ -84,6 +94,9 @@ class LeadsFake(models.Model):
 	extra_crmid = models.TextField(null=True)
 	flag = models.BooleanField(default=False, null=True, blank=True)
 	data = JSONField(null=True, blank=True)
+
+	class Meta:
+		abstract = True
 
 	def __str__(self):
 		return self.email
@@ -122,7 +135,21 @@ class LeadsFake(models.Model):
 			return None
 
 
-class LeadsGlobal(models.Model):
+class LeadsFake(LeadsFakeAbstract):
+	class Meta:
+		pass
+		# indexes = [
+		# 	models.Index(fields=['email'], name='lead_fake_email_idx'),
+		# 	models.Index(fields=['crmid_fake'], name='lead_crmid_fake_idx'),
+		# ]
+
+
+class LeadsFakeHistory(LeadsFakeAbstract):
+	class Meta:
+		pass
+
+
+class LeadsGlobalAbstract(models.Model):
 	crm_id = models.CharField(max_length=300, unique=True, null=True)
 	membership = models.CharField(max_length=300, null=True)
 	name = models.CharField(max_length=30, null=True)
@@ -143,5 +170,21 @@ class LeadsGlobal(models.Model):
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
 
+	class Meta:
+		abstract = True
+
 	def __str__(self):
 		return self.email
+
+
+class LeadsGlobal(LeadsGlobalAbstract):
+	class Meta:
+		pass
+		# indexes = [
+		# 	models.Index(fields=['crm_id'], name='lead_global_crm_id_idx'),
+		# ]
+
+
+class LeadsGlobalHistory(LeadsGlobalAbstract):
+	class Meta:
+		pass
