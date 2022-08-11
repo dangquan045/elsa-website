@@ -1735,7 +1735,8 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
                 discount_code = 'TELVI'
             customer_email = payer_email
             customer_name = name
-            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+            customer_country = data_post.get('residence_country', self._country_code)
+            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,

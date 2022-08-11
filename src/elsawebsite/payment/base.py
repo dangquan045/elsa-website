@@ -133,10 +133,13 @@ class BasePayment(View, Converter):
             raise
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
-        if country == 'VN':
+        if discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y'):
+            plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-th.html'
+        elif country == 'VN':
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = f'{self.email_template_folder}/voucher-vn.html'
-        elif country == 'TH' or discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y'):
+        elif country == 'TH':
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
         elif country == 'JP':
