@@ -199,3 +199,16 @@ mysql:
               operator: In
               values: 
               - eu-west-1a
+
+cronjob:
+  image:
+    repository: registry.gitlab.com/elsacorp/infrastructure/kube-helm/curl
+    tag: latest
+    secret: gitlab-registry
+  crons:
+    hubspot-lead:
+      schedule: "0 * * * *"
+      curl_arg: http://website/api/cron/hubspot-lead
+    hubspot-deal:
+      schedule: "0 */3 * * *"
+      curl_arg: http://website/api/cron/hubspot-deal
