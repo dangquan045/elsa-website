@@ -204,7 +204,7 @@ class StripeSubNotify(BaseStripePayment):
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
-        logger.info(f'[StripeSubNotify] {body}')
+        # logger.info(f'[StripeSubNotify] {body}')
         event = body.get('event', '')
         data = body.get('data', {})
         payment_request_id = data.get('order_id')
@@ -221,8 +221,16 @@ class StripeSubNotify(BaseStripePayment):
         order_no = self.get_order_no(payment_request_id, payment_info)
         payment_info = self._tweak.get_user_info(order_no)
         if len(payment_info) > 1:
-            crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                payment_info
+            try:
+                crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                    payment_info
+            except:
+                raise ValueError(f'Unpack payment info fail:'
+                                 f' crm_id, membership, phone, c_email, discount_code, price_reducing_code, '
+                                 f'data_type, name, lead_source = {payment_info} \n'
+                                 f'payment_request_id: {payment_request_id} \n'
+                                 f'order_no: {order_no} \n'
+                                 f'Data post: {body}')
             customer_email = c_email
             customer_name = name
             if event == 'TrialStarted':
