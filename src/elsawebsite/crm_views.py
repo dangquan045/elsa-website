@@ -344,7 +344,8 @@ class BaseLeadView(BasePaymentMultiVN):
         lead = Leads(
             email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs), CRMID=kwargs.get('CRMID', '')
+            utm_content=utm_content, utm_term=utm_term, data={**kwargs, 'gclid_field': gclid_field},
+            CRMID=kwargs.get('CRMID', '')
         )
         try:
             logger.info(f"Sync lead to database {lead.id}")
