@@ -138,3 +138,9 @@ cronjob:
     mojo:
       schedule: "*/5 * * * *"
       curl_arg: http://website/api/cron/mojo
+    hubspot-lead:
+      schedule: "0 * * * *"
+      curl_arg: http://website/api/cron/hubspot-lead
+    hubspot-deal:
+      schedule: "0 */3 * * *"
+      curl_arg: http://website/api/cron/hubspot-deal
