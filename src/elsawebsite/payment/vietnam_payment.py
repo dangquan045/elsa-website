@@ -475,10 +475,19 @@ class BasePaymentViewVN(BaseVoucherPayment):
         return page_template
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
-        plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
-        htmly_file = f'{self.email_template_folder}/voucher-vn.html'
         if discount_code in settings.YOLA_DISCOUNT_CODES:
+            plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = 'emails/elsa-yola-combo-email/index.html'
+        elif discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
+            plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-th.html'
+        elif country == 'TH':
+            plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-th.html'
+        else:
+            plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+
         return plaintext_file, htmly_file
 
     def post_to_gsheet(self, *args, **kwargs):
