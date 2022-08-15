@@ -329,7 +329,8 @@ class NewPayPal(BasePaymentViewPP):
                 zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYPAL')
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
-                zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, voucher_list)
+                zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, voucher_list,
+                                          price_reducing_code=price_reducing_code)
         # TODO: get utm_medium from LeadsGlobal
         data_lead_global = {}
         query_dict = {}

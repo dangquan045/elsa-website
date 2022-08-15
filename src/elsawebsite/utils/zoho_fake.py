@@ -60,7 +60,7 @@ def _fake_handler(record_id, data):
     return True
 
 
-def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
     # record_id, payment_method, amount, deal_name, voucher_list
     """
     Close Won a lead
