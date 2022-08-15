@@ -681,7 +681,7 @@ def update_lead_payment_method(record_id, payment_method):
 
 
 @fake_zoho
-def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
     """
     Close Won a lead
     """
@@ -690,19 +690,22 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
     lead_owner_id = get_lead_owner(record_id)
 
     code = ', '.join(voucher_list)
+    _data = {
+        "Payment_method": payment_method,
+        "Deal_Name": deal_name,
+        "Amount": int(amount),
+        "Code": str(code)[:125],
+        "voucher_code": str(code),
+    }
+    if 'price_reducing_code' in kwargs:
+        _data['Discount_Code'] = kwargs['price_reducing_code']
     data = {
         "data": [
             {
                 "overwrite": True,
                 "assign_to": lead_owner_id,
                 "notify_lead_owner": True,
-                "Deals": {
-                    "Payment_method": payment_method,
-                    "Deal_Name": deal_name,
-                    "Amount": int(amount),
-                    "Code": str(code)[:125],
-                    "voucher_code": str(code),
-                }
+                "Deals": _data
             }
         ]
     }

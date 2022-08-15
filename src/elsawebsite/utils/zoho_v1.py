@@ -557,7 +557,7 @@ def update_lead_payment_method(record_id, payment_method):
 
 
 @fake_zoho
-def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
     """
     Close Won a lead
     """

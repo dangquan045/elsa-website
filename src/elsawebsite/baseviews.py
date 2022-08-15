@@ -464,7 +464,8 @@ class BasePaymentView(BaseView, s3.Converter):
                         self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
                     # TODO: update vnd_amount to before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
-                                              customer_name, voucher_list)
+                                              customer_name, voucher_list,
+                                              price_reducing_code=price_reducing_code)
             return voucher_list
 
         return self.get_voucher_list(order_no)
