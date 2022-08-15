@@ -4,7 +4,7 @@ from ratelimit.decorators import ratelimit
 
 from api import views, views_assessment_test, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, \
-    views_proxy, views_payment_integration, views_payment_check
+    views_proxy, views_payment_integration, views_payment_check, views_crm
 from api.views_test import aff_test
 
 
@@ -94,4 +94,7 @@ urlpatterns = [
     url(r"^elsa-config$", views.ElsaGlobalConfig.as_view(), name="elsa-config"),
     url(r"^campaign/k12$", views_campaign.registerCampaignK12.as_view(), name="campaign-registration"),
     url(r"^get-user-by-email$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_account.GetUserByEmail.as_view()), name="get-user-by-email"),
+    url(r"^get-crm-info$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_crm.CrmInfo.as_view()),
+        name="get-crm-info"),
+
 ]
