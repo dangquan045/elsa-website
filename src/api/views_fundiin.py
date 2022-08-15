@@ -23,7 +23,10 @@ SHOP_ID = settings.FUNDIIN_SHOP_ID
 STATUS = {
     1: 'Fundiin đã tiếp nhận đơn hàng',
     2: 'Chờ thanh toán',
-    3: 'Thanh toán thành công'
+    3: 'Thanh toán thành công',
+    4: 'Chờ thanh toán tại quầy',
+    5: 'Chờ xác nhận TT',
+    6: 'Từ chối đơn hàng',
 }
 
 
