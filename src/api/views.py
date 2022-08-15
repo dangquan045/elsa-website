@@ -1338,10 +1338,10 @@ class PhoneVerificationExternalVoucher(PhoneVerification):
                     'price_reducing_code': discount_second,
                     'membership': membership,
                     'quantity': 1,
-                    'amount': float(data.get('price')),
+                    'amount': 0,
                     'currency': 'vnd',
                     'device': data.get('device'),
-                    'method': 'sms',
+                    'method': 'Discount 100%',
                     'payment_info': payment_info,
                 }
                 voucher_list = BasePaymentView().success_payment(**obj)
