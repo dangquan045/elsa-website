@@ -127,6 +127,17 @@ class GoogleVerify(View):
 class Logit(View):
     @staticmethod
     def slack_log(service, message, detail):
+        if service == 'https://vn.elsaspeak.com/' and message in (
+            "Failed to execute 'send' on 'WebSocket': Still in CONNECTING state.",
+            "Permission denied by system",
+            "Permission denied",
+            "Could not start audio source",
+            "Device in use",
+            "null is not an object (evaluating 'that.audioContext.createMediaStreamSource')",
+            "Recorder is not defined",
+            "The I/O read operation failed."
+        ):
+            return
         attachments = [{
             'title': 'Website client log',
             'color': 'danger',
