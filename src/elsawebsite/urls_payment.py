@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 
 from api import views_fundiin
 from elsawebsite import crm_views
-from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment
+from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment, voucher_discount_api
 from elsawebsite import lead_views
 from elsawebsite import landing_views
 
@@ -88,22 +88,22 @@ urlpatterns = [
     url(r"^validate-payment", crm_views.ValidatePayment.as_view(), name="validate-payment"),
 
     # ----- Api for discount
-    url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount"),
-    url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi"),
-    url(r"^check-discount-paypal-vietnam$", lead_views.DiscountAPIPaypalVietnam.as_view(),
+    url(r"^check-discount$", voucher_discount_api.DiscountAPI.as_view(), name="check-discount"),
+    url(r"^check-discount-multi$", voucher_discount_api.DiscountMultiAPI.as_view(), name="check-discount-multi"),
+    url(r"^check-discount-paypal-vietnam$", voucher_discount_api.DiscountAPIPaypalVietnam.as_view(),
         name="check-discount-paypal-vietnam"),
-    url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
-    url(r"^check-discount-mojo$", lead_views.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
-    url(r"^check-discount-xendit$", lead_views.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
-    url(r"^check-discount-qr$", lead_views.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
-    url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
-    url(r"^get-momo-url-discount$", lead_views.MomoUrlDiscount.as_view(), name="get-momo-url-discount"),
-    url(r"^get-payoo-form-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-form-discount"),
-    url(r"^get-payoo-discount", lead_views.PayooFormDiscount.as_view(), name="get-payoo-discount"),
-    url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
-    url(r"^get-shopee-qr-code", lead_views.ShopeeQRCode.as_view(), name="get-shopee-qr"),
-    url(r"^get-shopee-code", lead_views.ShopeeCode.as_view(), name="get-shopee"),
-    url(r"^chatbot-payment$", lead_views.ChatbotPayment.as_view(), name="chatbot-momo"),
-    url(r"^chatbot-payment-payoo$", lead_views.ChatbotPaymentPayoo.as_view(), name="chatbot-payoo"),
-    url(r"^chatbot-payment-cod$", lead_views.ChatbotPaymentCOD.as_view(), name="chatbot-cod"),
+    url(r"^check-discount-paypal$", voucher_discount_api.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
+    url(r"^check-discount-mojo$", voucher_discount_api.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
+    url(r"^check-discount-xendit$", voucher_discount_api.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
+    url(r"^check-discount-qr$", voucher_discount_api.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
+    url(r"^check-discount-fundiin$", voucher_discount_api.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
+    url(r"^get-momo-url-discount$", voucher_discount_api.MomoUrlDiscount.as_view(), name="get-momo-url-discount"),
+    url(r"^get-payoo-form-discount", voucher_discount_api.PayooFormDiscount.as_view(), name="get-payoo-form-discount"),
+    url(r"^get-payoo-discount", voucher_discount_api.PayooFormDiscount.as_view(), name="get-payoo-discount"),
+    url(r"^get-qr-code", voucher_discount_api.PayooQRCode.as_view(), name="get-payoo-qr"),
+    url(r"^get-shopee-qr-code", voucher_discount_api.ShopeeQRCode.as_view(), name="get-shopee-qr"),
+    url(r"^get-shopee-code", voucher_discount_api.ShopeeCode.as_view(), name="get-shopee"),
+    url(r"^chatbot-payment$", voucher_discount_api.ChatbotPayment.as_view(), name="chatbot-momo"),
+    url(r"^chatbot-payment-payoo$", voucher_discount_api.ChatbotPaymentPayoo.as_view(), name="chatbot-payoo"),
+    url(r"^chatbot-payment-cod$", voucher_discount_api.ChatbotPaymentCOD.as_view(), name="chatbot-cod"),
 ]
