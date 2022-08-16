@@ -22,31 +22,26 @@ from django.utils.decorators import method_decorator
 from ratelimit.decorators import ratelimit
 
 from api.models_cache import HtmlCacheKeys
-from api.config import prices
 from api.models import CodID, get_model, FreeVoucherPhoneLimit
 from api.models import (
     LCProvinceModel,
     LCDistrictModel, LCWardModel
 )
 from configuration.data import get_elsa_info
+from discount.models import DiscountCode
 from elsawebsite import utils
-from elsawebsite.baseviews import BasePaymentViewVN, BaseView, BasePaymentView
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
-from elsawebsite.payment_views import NewPayPal
 from elsawebsite.utils import fpt, voucher_util, payment_portal
 from elsawebsite.utils import (
     send_to_fpt_cod, Shipment,
     zoho, s3, email
 )
 from elsawebsite.utils.affiliate_tracking import Affiliate
-from elsawebsite.utils.payment_check import check_momo_order
 from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
-from payoo.models import MomoOrder
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
-from zohoelsa.models import LeadsGlobal
 from influencers.models import Partnership
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
@@ -1235,7 +1230,7 @@ class GetPriceByCode(View):
             }), content_type='application/json', status=200)
 
 
-class PhoneVerification(BaseView):
+class PhoneVerification(BasePaymentMultiVN):
     @staticmethod
     def send_code(phone, campaign, membership):
         sms_number = FreeVoucherPhoneLimit.get_sms_number(phone, campaign, membership)  # one number be sent sms only one time
@@ -1262,7 +1257,8 @@ class PhoneVerification(BaseView):
                                          is_new=False)
             FreeVoucherPhoneLimit.save_voucher(phone=phone, campaign=campaign, membership=membership,
                                                voucher=','.join(vouchers))
-            self.code_applied(discount_second)
+            if discount_second:
+                DiscountCode.count_apply(discount_second)
         return vouchers
 
     def get(self, request):
@@ -1344,7 +1340,7 @@ class PhoneVerificationExternalVoucher(PhoneVerification):
                     'method': 'Discount 100%',
                     'payment_info': payment_info,
                 }
-                voucher_list = BasePaymentView().success_payment(**obj)
+                voucher_list = self.success_payment(**obj)
                 # ['TELVIHA2DSYRXHA3A (Khóa học nói tiếng Anh ELSA 1 năm)']
 
                 voucher = ','.join(voucher_list)

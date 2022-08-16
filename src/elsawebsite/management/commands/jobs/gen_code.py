@@ -1,9 +1,4 @@
-import logging
-
-from django.core.management.base import BaseCommand, CommandError
-
-from elsawebsite.baseviews import BaseView, BasePaymentView
-from elsawebsite.utils import PayooTweak
+from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
