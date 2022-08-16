@@ -135,7 +135,7 @@ class Logit(View):
             "Device in use",
             "null is not an object (evaluating 'that.audioContext.createMediaStreamSource')",
             "Recorder is not defined",
-            "he I/O read operation failed."
+            "The I/O read operation failed."
         ):
             return
         attachments = [{
