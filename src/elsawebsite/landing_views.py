@@ -3,12 +3,10 @@ import logging
 
 from django.conf import settings
 from django.shortcuts import render
-from django.utils import translation
 from django.views import View
 
 from configuration.data import get_elsa_info, configuration
-from elsawebsite.baseviews import BaseView
-from elsawebsite.utils import ELSA_INFO, set_vi_language, set_lang
+from elsawebsite.utils import set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.payment_portal import get_payment_product
@@ -67,7 +65,7 @@ def _inject_payment_prices(discount_code, products):
     return products
 
 
-class BaseLandingView(BaseView):
+class BaseLandingView(View):
     get_template = ''
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
@@ -159,9 +157,13 @@ class BaseLandingView(BaseView):
                           **self.extra_param,
                           'prices': self.get_prices(request),
                           'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-                          'display_discount': self.display_discount(prefix=discount_code,
-                                                                    currency=currency,
-                                                                    lead_source=lead_source),
+                          'display_discount': {
+                              'OL': {
+                                  'can_apply': True,
+                                  'code': '',
+                                  'value': '',
+                              }
+                          },
                       })
 
 
@@ -213,7 +215,12 @@ class ShoppingCart(BaseLandingView):
     lead_source = 'QUANTITY'
     lang = 'vi'
     multiple = True
-    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit"]
+    memberships = ["lifetime_membership",
+                   "one_year_credit",
+                   "six_months_credit",
+                   "three_months_credit",
+                   "one_month_credit",
+                   ]
 
     def get_extra_param(self, request):
         return {
