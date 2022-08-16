@@ -9,12 +9,13 @@ import base64
 
 from api.models import LCProvinceModel, LCDistrictModel, LCWardModel, get_model
 from elsawebsite import utils
-from elsawebsite.baseviews import BasePaymentView
 from django.views import View
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.utils import translation
 from django.conf import settings
+
+from elsawebsite.payment.base import BaseVoucherPayment
 from elsawebsite.utils import email as Email, payment_portal
 from django.utils.translation import ugettext_lazy
 
@@ -282,7 +283,7 @@ class LandingCovid19AllView(LandingCovid19View):
         if voucher:  # this phone/email already get voucher and now they use that phone/email again on another submit
             info['vouchers'] = [voucher]
         else:
-            info['vouchers'] = BasePaymentView.free_voucher(prefix=self.prefix)
+            info['vouchers'] = BaseVoucherPayment().free_voucher(prefix=self.prefix)
             self.model.save_voucher_o(info['code'], info['vouchers'][0])
 
         return render(request, self.get_template(self.country.lower()),

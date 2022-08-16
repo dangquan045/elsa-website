@@ -8,6 +8,7 @@ from django.conf import settings
 from django.contrib.admin.utils import flatten
 from django.http import HttpResponse
 from django.template.loader import get_template
+from django.utils import timezone
 from django.views import View
 
 from discount.models import DiscountCode
@@ -246,6 +247,25 @@ class BaseVoucherPayment(BasePayment):
     voucher_dict_bogo = {}
     voucher_dict_discount_bogo = {}
     voucher_list = []
+
+    def free_voucher(self, membership_param='three_months_credit', prefix='COVID', is_new=False):
+        """
+        2 days expire free voucher
+        :param membership_param:
+        :param prefix:
+        :param is_new: only_new_users
+        :return:
+        """
+        discount_code = prefix
+        quantity = 1
+        discount_percent = 100
+        amt = 0
+
+        d = timezone.now() + datetime.timedelta(days=2)
+        expire_at = d.strftime('%Y%m%d')
+        voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
+                                                     expire_at=expire_at, is_new=is_new, prevent_multiple_free=True)
+        return self.list_from_dict(voucher_dict, False)
 
     def get_fail_template(self, customer_country):
         if customer_country == 'VN':
