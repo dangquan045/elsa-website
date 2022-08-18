@@ -502,9 +502,8 @@ class DiscountAPI(BaseLeadView):
 
     def post(self, request):
         data = self.get_data(request.POST, request)
-        print(f"data={data}")
-        memberships = self.break_memberships(data['membership'])
         if not data['combo']:
+            memberships = self.break_memberships(data['membership'])
             for key in memberships:
                 if key not in PACKAGES:
                     logger.warning(f'400 wrong membership! {data["membership"]}')
