@@ -981,7 +981,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 # combo do support second discount for now
                 # allow second discount on combo (calculate reducing money on each product)
                 # do not support bogo settings (but can be bogo by itself: one product price = 0)
-                discount_percent = 100 - round(amount * 100 / combo.get_base_amount())
+                discount_percent = 100 - round(float(amount) * 100 / combo.get_base_amount())
                 if price_reducing_code:
                     DiscountCode.count_apply(price_reducing_code)
                 discount_second = DiscountSecond(price_reducing_code)
@@ -1505,6 +1505,7 @@ class PayooNotify(BasePaymentMultiVN):
                 # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
         except:
             logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))  # Payoo will retry, slack will log
+            raise
             # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 
     def gen_voucher_for_new_case(self, order_no, crm_id, membership, quantity, discount_percent, discount_code,
