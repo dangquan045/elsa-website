@@ -278,6 +278,27 @@ class DiscountSecond:
         if self.unique_code:
             UniqueDiscountCode.start_using(self.unique_code)
 
+    def format_discount_price(self, reduce_price, currency, price):
+        if currency.lower() == 'usd':
+            decimal_len = 2
+            return round(reduce_price, decimal_len)
+        if '.' in str(price):
+            decimal_len = len(str(price).rsplit('.', 1)[-1])
+            return round(reduce_price, decimal_len)
+        if currency.lower() == 'vnd':
+            return round(reduce_price, -3)
+        return round(reduce_price)
+
+    def price_combo(self, currency, membership, price):
+        if self.calculating_code.using_base_price():
+            return price
+        else:
+            if currency == 'usd':
+                reduce_price = self.calculating_code.apply_discount_percent_only(float(price), membership)[membership]
+            else:
+                reduce_price = self.calculating_code.apply_discount(float(price), membership)[membership]
+        return self.format_discount_price(reduce_price, currency, price)
+
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)
         if self.calculating_code.using_base_price():
@@ -301,15 +322,7 @@ class DiscountSecond:
         # Make sure reduce price is not large than discount price
         reduce_price = min(float(_discount_price), reduce_price)
         # print(price, reduce_price)
-        if currency.lower() == 'usd':
-            decimal_len = 2
-            return round(reduce_price, decimal_len)
-        if '.' in str(price):
-            decimal_len = len(str(price).rsplit('.', 1)[-1])
-            return round(reduce_price, decimal_len)
-        if currency.lower() == 'vnd':
-            return round(reduce_price, -3)
-        return round(reduce_price)
+        return self.format_discount_price(reduce_price, currency, price)
 
     def check_price(self, amt, discount_code, currency, membership):
         new_price = self.price(discount_code, currency, membership)

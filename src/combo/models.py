@@ -3,6 +3,7 @@ from django.contrib.postgres.fields import JSONField
 from django.conf import settings
 from django.utils import timezone
 
+from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.utils.s3 import Converter
 
 
@@ -37,6 +38,7 @@ class Combo(models.Model):
     combo_name = models.CharField(max_length=250, unique=True)
     combo_prefix = models.CharField(max_length=20, null=True, blank=True, default='TELVI')
     combo_currency = models.CharField(max_length=20, null=True, blank=True, default='vnd')
+    allow_discount = models.IntegerField(default=0, null=True, blank=True)
     data = JSONField(null=True)
 
     active = models.IntegerField(default=1, null=True)
@@ -75,15 +77,40 @@ class Combo(models.Model):
             name: _[name]["price"] for name in _ if _[name]
         }
 
-    def get_discount_total(self):
+    def get_amount_second_discount_multi(self, discount_second: DiscountSecond):
+        _ = self.data
+        memberships = {
+            name: _[name]["quantity"] for name in _ if _[name]
+        }
+        result = {
+            name: (
+                _[name]["name"],
+                _[name]["quantity"] * discount_second.price_combo(
+                    self.combo_currency,
+                    name,
+                    _[name]["price"]
+                )
+            )
+            for name in _ if _[name]
+        }
+        return memberships, result
+
+    def get_base_amount(self):
+        _ = self.data
+        base_amount = sum(
+            [_[name]["quantity"] * _[name]["price"] * 100 / (100 - float(_[name].get("discount_percent") or 0)) for name
+             in _ if _[name]])
+        return base_amount
+
+    def get_combo_discount_total(self):
         _ = self.data
         amount_order = sum([_[name]["quantity"] * _[name]["price"] for name in _ if _[name]])
-        base_amount_order = sum([_[name]["quantity"] * _[name]["price"] * 100 / (100 - float(_[name].get("discount_percent") or 0)) for name in _ if _[name]])
-        return base_amount_order, 100 - round(amount_order * 100 / base_amount_order)
+        base_amount = self.get_base_amount()
+        return base_amount, 100 - round(amount_order * 100 / base_amount)
 
     def get_dict_info(self):
         order_description, amount_order = self.get_total_info()
-        base_amount_order, discount_percent = self.get_discount_total()
+        base_amount_order, discount_percent = self.get_combo_discount_total()
         return {
             'currency': self.combo_currency,
             'membership': self.get_multiple_membership(),

@@ -104,6 +104,11 @@ class DiscountAPI(BaseLeadView):
         if data['combo']:
             combo = Combo.get_combo_by_id(data['combo'])
             if combo:
+                if data['currency']:
+                    if combo.combo_currency.lower() != data['currency'].lower():
+                        return False
+                else:
+                    data['currency'] = combo.combo_currency
                 order_description, amount_order = combo.get_total_info()
                 if amount_order:
                     if not data['price'] or (data['price'] and data['price'] < amount_order):
@@ -342,8 +347,9 @@ class DiscountAPI(BaseLeadView):
         sum_amount_external_vouchers = sum([obj['total_amount'] for obj in data['check_external_vouchers']])
 
         discount_second = None
-        # TODO: allow second discount on combo (calculate reducing money on each product)
-        if data['voucher'] and not data['combo']:
+        # allow second discount on combo (calculate reducing money on each product)
+        # if data['voucher'] and not data['combo']:
+        if data['voucher'] and (not data['combo'] or data['combo_obj'].allow_discount):
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
             if not discount_second.code:
@@ -365,6 +371,7 @@ class DiscountAPI(BaseLeadView):
             except:
                 logger.exception('Check discount restriction')
         try:
+            # Step 1: check internal discount
             can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
             # (can_apply, is_valid, message) is for checking discount_second only
             if discount_second:
@@ -372,12 +379,18 @@ class DiscountAPI(BaseLeadView):
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 # new_price = self.get_new_price(discount_second, data)
 
-                memberships, dict_package_price_data = self.get_amount_second_discount_multi(data["membership"],
-                                                                                             discount_second=discount_second,
-                                                                                             discount_code=data['discount_code'],
-                                                                                             currency=data['currency'],
-                                                                                             method=data['method'],
-                                                                                             )
+                if not data['combo']:
+                    memberships, dict_package_price_data = self.get_amount_second_discount_multi(
+                        data["membership"],
+                        discount_second=discount_second,
+                        discount_code=data['discount_code'],
+                        currency=data['currency'],
+                        method=data['method'],
+                    )
+                else:
+                    memberships, dict_package_price_data = data['combo_obj'].get_amount_second_discount_multi(
+                        discount_second=discount_second
+                    )
                 _order_description, new_price = self.get_total_info(memberships, dict_package_price_data)
                 if is_valid and data['crm_id']:
                     # do not count external voucher reducing amount
@@ -386,6 +399,8 @@ class DiscountAPI(BaseLeadView):
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
                     data['voucher'] = ''  # avoid passing invalid data to post-payment process
+
+            # Step 2: handle new-price and external discount and generate payment params
             if new_price == 0 and data['membership'] in PACKAGES:  # free voucher
                 # send sms data['phone']
                 # TODO: support combo and multiple membership
@@ -487,12 +502,12 @@ class DiscountAPI(BaseLeadView):
 
     def post(self, request):
         data = self.get_data(request.POST, request)
-        print(f"data={data}")
-        memberships = self.break_memberships(data['membership'])
-        for key in memberships:
-            if key not in PACKAGES:
-                logger.warning(f'400 wrong membership! {data["membership"]}')
-                return HttpResponse('Invalidated', status=400)  # using word Invalidated to warn hacker, no need detail
+        if not data['combo']:
+            memberships = self.break_memberships(data['membership'])
+            for key in memberships:
+                if key not in PACKAGES:
+                    logger.warning(f'400 wrong membership! {data["membership"]}')
+                    return HttpResponse('Invalidated', status=400)  # using word Invalidated to warn hacker, no need detail
         return JsonResponse(self.handle(data))
 
 

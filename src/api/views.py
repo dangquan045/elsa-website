@@ -382,7 +382,10 @@ class WebhookZoho(FPTGetCode):
         # discuss 1 order or multiple order -> Working: 1 order
         deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         # membership = zoho.package_sold_to_membership(package_sold, allow_multiple_package=False)
-        membership = zoho.get_membership(deal_info)
+        try:
+            membership = zoho.get_membership(deal_info)
+        except Exception as e:
+            raise ValueError(f'get_membership error {e} {deal_info}')
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
