@@ -214,6 +214,16 @@ class MultiMembership(BaseVoucherPayment):
         return order_description, amount_order
 
     def get_total_info(self, memberships, dict_package_price_data, discount_payoo_momo=0):
+        """
+        :param memberships: {
+            membership: quantity,
+            ...
+        }
+        :param dict_package_price_data: {
+            membership: (order_description, amount_order),
+            ...
+        }
+        """
         order_description = ' + '.join(
             [f'{memberships[name]} x {dict_package_price_data[name][0]}' for name in memberships if memberships[name]])
 
@@ -942,9 +952,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                       price=amount, prefix=discount_code, lead_source=lead_source)
 
                 self.voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                 before_external_voucher_usd_amount,
-                                                 price_reducing_code=price_reducing_code,
-                                                 method=method.lower(), lead_source='', discount_second=discount_second)
+                                                          before_external_voucher_usd_amount,
+                                                          price_reducing_code=price_reducing_code,
+                                                          method=method.lower(), lead_source='',
+                                                          discount_second=discount_second)
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
                 multi_membership = MultiMembership()
                 # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
@@ -967,14 +978,24 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         'usd_ratio': 1
                     }
             else:
-                # combo do not support second discount for now
-                # TODO: allow second discount on combo (calculate reducing money on each product)
+                # combo do support second discount for now
+                # allow second discount on combo (calculate reducing money on each product)
                 # do not support bogo settings (but can be bogo by itself: one product price = 0)
-                discount_percent = 0
+                discount_percent = 100 - round(amount * 100 / combo.get_base_amount())
+                if price_reducing_code:
+                    DiscountCode.count_apply(price_reducing_code)
+                discount_second = DiscountSecond(price_reducing_code)
+                discount_second.mark_unique_code_used(membership=membership, method=method,
+                                                      price=amount, prefix=discount_code, lead_source=lead_source)
                 _ = combo.data
                 for product in _:
                     if _[product].get('product_type') == BasicProductType.ELSA_ACTIVATION_CODE:
-                        ratio, usd_amount_order = self.ratio_convert_to_usd(float(_[product]['price']),
+                        if discount_second.calculating_code:
+                            _amount = discount_second.price_combo(combo.combo_currency, product,
+                                                                  float(_[product]['price']))
+                        else:
+                            _amount = float(_[product]['price'])
+                        ratio, usd_amount_order = self.ratio_convert_to_usd(_amount,
                                                                             combo.combo_currency)
                         voucher_dict = voucher_util.gen_voucher_list(product, int(_[product]['quantity']),
                                                                      _[product]['discount_percent'],
@@ -984,7 +1005,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         package_dict[product] = {
                             'quantity': int(_[product]['quantity']),
                             'price': float(_[product]['price']),
-                            'amount': int(_[product]['quantity']) * float(_[product]['price']),
+                            'amount': int(_[product]['quantity']) * _amount,
                             'currency': currency,
                             'vouchers': voucher_dict[product],
                             'usd': int(_[product]['quantity']) * usd_amount_order,
