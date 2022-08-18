@@ -982,15 +982,17 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 # allow second discount on combo (calculate reducing money on each product)
                 # do not support bogo settings (but can be bogo by itself: one product price = 0)
                 discount_percent = 100 - round(float(amount) * 100 / combo.get_base_amount())
-                if price_reducing_code:
-                    DiscountCode.count_apply(price_reducing_code)
-                discount_second = DiscountSecond(price_reducing_code)
-                discount_second.mark_unique_code_used(membership=membership, method=method,
+                discount_second = None
+                if combo.allow_discount:
+                    if price_reducing_code:
+                        DiscountCode.count_apply(price_reducing_code)
+                    discount_second = DiscountSecond(price_reducing_code)
+                    discount_second.mark_unique_code_used(membership=membership, method=method,
                                                       price=amount, prefix=discount_code, lead_source=lead_source)
                 _ = combo.data
                 for product in _:
                     if _[product].get('product_type') == BasicProductType.ELSA_ACTIVATION_CODE:
-                        if discount_second.calculating_code:
+                        if discount_second and discount_second.calculating_code:
                             _amount = discount_second.price_combo(combo.combo_currency, product,
                                                                   float(_[product]['price']))
                         else:
