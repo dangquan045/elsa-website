@@ -62,8 +62,8 @@
                         </div>
                           <div class="form-group col-4">
                             <select type="number" class="form-control" id="active" value="{{rows.active}}">
-                              <option value="1">active</option>
-                              <option value="0">inactive</option>
+                              <option value="1" {% if rows.active == 1 %} selected {% endif %}>active</option>
+                              <option value="0" {% if rows.active == 0 %} selected {% endif %}>inactive</option>
                             </select>
                         </div>
                     </div>
@@ -138,7 +138,19 @@
                             </div>
                         </div>    
                     </div>
-                    
+                    <div class="form-row align-items-center">
+                        <div class="form-group col-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                  <div class="input-group-text">Allow 2nd discount:</div>
+                                </div>
+                                <select type="number" class="form-control" id="allow_discount" value="{{rows.allow_discount}}">
+                                    <option value="1" {% if rows.allow_discount == 1 %} selected {% endif %}>Yes</option>
+                                    <option value="0" {% if rows.allow_discount == 0 %} selected {% endif %}>No</option>
+                                </select>
+                            </div>
+                        </div>    
+                    </div>
                     <buttton class="btn btn-primary" id="save">Save</buttton>
                 </form>
             </div>
@@ -210,6 +222,7 @@
             const combo_prefix = document.getElementById('combo_prefix').value;
             const combo_currency = document.getElementById('combo_currency').value;
             const active = parseInt(document.getElementById('active').value);
+            const allow_discount = parseInt(document.getElementById('allow_discount').value);
             const from_date = $('#value_from_date').val()
             const to_date = $('#value_to_date').val()
             var info = {};
@@ -246,6 +259,7 @@
                     'combo_prefix': combo_prefix,
                     'combo_currency': combo_currency,
                     'active': active,
+                    'allow_discount': allow_discount,
                     'effective': from_date,
                     'expire': to_date,
                     'data': JSON.stringify(info)
