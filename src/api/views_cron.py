@@ -13,7 +13,8 @@ from django.views import View
 from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm
 from discount.models import UniqueDiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
-from elsawebsite.payment_views import PayPal, MojoReturn
+from elsawebsite.payment.local_payment import MojoReturn
+from elsawebsite.payment.paypal_payment import PayPal
 from elsawebsite.utils import email, s3, voucher_util, payment_portal
 from elsawebsite.utils.affiliate_tracking import AffiliateRerun
 from elsawebsite.utils.gsheet import GsheetWriter, post_to_tracking_hubspot

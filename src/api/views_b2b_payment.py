@@ -8,7 +8,7 @@ from django.shortcuts import render
 
 from api.models import ElsaModel
 from elsawebsite.discount_plan import DiscountFirst
-from elsawebsite.payment_views import NewPayPal
+from elsawebsite.payment.paypal_payment import NewPayPal
 from elsawebsite.utils import payment_portal, email
 
 logger = logging.getLogger(__name__)
@@ -122,8 +122,6 @@ class CheckPaypal(NewPayPal):
             return HttpResponse(f'Missing {e}', status=400)
         # Option field
         discount_code = request.POST.get('discount_code', 'B2B')
-        print(request.POST.get('memberships'))
-        print(request.POST.dict())
         memberships = json.loads(request.POST.get('memberships', '{}'))
         new_price, new_currency, error = self.check_price(discount_code, currency, price, memberships)
         if new_price:
