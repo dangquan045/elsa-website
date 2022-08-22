@@ -8,8 +8,8 @@ from ratelimit.decorators import ratelimit
 from api.models import Subscription
 from elsawebsite.utils.notification import backend_notification
 from elsawebsite.utils.throttling import real_ip
+from .crm_views import NewPaymentSubscription
 from .landing_views import BaseLandingView
-from .lead_views import NewPaymentSubscription
 from .utils import *
 
 logger = logging.getLogger(__name__)

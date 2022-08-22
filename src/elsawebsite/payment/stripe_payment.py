@@ -14,8 +14,7 @@ from django.template.loader import get_template
 from django.views import View
 
 from elsawebsite.discount_plan import DiscountFirst
-from elsawebsite.lead_views import validate_membership_decorator
-from elsawebsite.payment.base import BasePayment
+from elsawebsite.payment.base import BasePayment, validate_membership_decorator
 
 from api.models import SuccessPayment
 from elsawebsite.utils import payment_portal, get_ip

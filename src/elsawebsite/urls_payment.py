@@ -4,7 +4,6 @@ from django.contrib.auth.decorators import login_required
 from api import views_fundiin
 from elsawebsite import crm_views
 from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment, voucher_discount_api
-from elsawebsite import lead_views
 from elsawebsite import landing_views
 
 urlpatterns = [
