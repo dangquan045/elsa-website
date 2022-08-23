@@ -223,6 +223,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "user_agent": user_agent,
         "user_ip": cookie.get("user_ip", ""),
         "assess_status": query_dict.get("status", ""),
+        "blog_author": post_data.get("blog_author", ""),
     }
 
     CUSTOMER_INSIGHTS = {
