@@ -144,3 +144,6 @@ cronjob:
     hubspot-deal:
       schedule: "0 */3 * * *"
       curl_arg: http://website/api/cron/hubspot-deal
+    clear-crm-lead:
+      schedule: "0 0 * * 0"
+      curl_arg: http://website/api/cron/clear-crm-lead

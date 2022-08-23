@@ -1,7 +1,8 @@
 import json
 import logging
 import time as tm
-from datetime import datetime
+import traceback
+from datetime import datetime, timedelta
 
 import requests
 from django.conf import settings
@@ -9,6 +10,7 @@ from django.contrib.sessions.models import Session
 from django.http import HttpResponse
 from django.utils import timezone
 from django.views import View
+from django.db import connection, transaction
 
 from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm
 from discount.models import UniqueDiscountCode, GotitDiscountCode
@@ -544,3 +546,31 @@ class HubSpotDealCron(HubSpotCron):
             )
         except Influencer.DoesNotExist:
             logger.warning(f'Influencer does not exist')
+
+
+class ClearCRMLead(View):
+    @pf.run_async_in_thread
+    def handle(self):
+        try:
+            start_time = tm.time()
+            insert_query = """insert into zohoelsa_leadshistory (id, membership, name, email, phone, lead_source, address, "CRMID", deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, data)
+select id, membership, substring(name, 1, 30), email, substring(phone, 1, 11), substring(lead_source, 1, 30), substring(address, 1, 100), "CRMID", deal_id, substring(utm_source, 1, 100), substring(utm_campaign, 1, 100), substring(utm_term, 1, 100), substring(utm_content, 1, 100), substring(facebook_adset, 1, 100), discount_code, created, extra_col, data from zohoelsa_leads zl
+where zl.created <= %s"""
+            delete_query = """DELETE from zohoelsa_leads zl
+where zl.created <= %s"""
+            today = timezone.now()
+            previous_week = today - timedelta(days=7)
+            query_params = [previous_week.strftime('%Y-%m-%d')]
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(insert_query, query_params)
+                    cursor.execute(delete_query, query_params)
+            stop_time = tm.time()
+            last_run = stop_time - start_time
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'Timing: {last_run}s')
+        except:
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'exception: {traceback.format_exc()}')
+
+    def get(self, request):
+        self.handle()
+        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
