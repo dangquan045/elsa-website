@@ -1252,16 +1252,22 @@ class PhoneVerification(BasePaymentMultiVN):
         # 19 May 2021 (louis) campaign = unique-discount-code -> too long for a prefix
         # TODO: update for got it!!! (mark used external voucher)
         campaign = campaign.split('-')[0]
-        vouchers = FreeVoucherPhoneLimit.get_voucher(phone, campaign, membership)
-        # In one campaign: Limitation: 1 phone number can not get > 1 voucher
-        if not vouchers:
-            vouchers = self.free_voucher(membership_param=membership,
-                                         prefix=campaign,
-                                         is_new=False)
-            FreeVoucherPhoneLimit.save_voucher(phone=phone, campaign=campaign, membership=membership,
-                                               voucher=','.join(vouchers))
-            if discount_second:
-                DiscountCode.count_apply(discount_second)
+        row = FreeVoucherPhoneLimit.get(phone=phone, campaign=campaign, membership=membership)
+        vouchers = []
+        if row:
+            if row.voucher:
+                vouchers = row.voucher.split(',')
+            # In one campaign: Limitation: 1 phone number can not get > 1 voucher
+            if not vouchers:
+                vouchers = self.free_voucher(membership_param=membership,
+                                             prefix=campaign,
+                                             is_new=False)
+
+                row.voucher = ','.join(vouchers)
+                row.save()
+
+                if discount_second:
+                    DiscountCode.count_apply(discount_second)
         return vouchers
 
     def get(self, request):
@@ -1348,10 +1354,10 @@ class PhoneVerificationExternalVoucher(PhoneVerification):
 
                 voucher = ','.join(voucher_list)
                 voucher = re.sub(r"\([^()]*\)", "", voucher)
-                FreeVoucherPhoneLimit.save_voucher(phone=phone,
-                                                   campaign=discount_code,
-                                                   membership=membership,
-                                                   voucher=voucher.strip())
+
+                row.voucher = voucher.strip()
+                row.save()
+
                 vouchers.append(voucher)
             return vouchers
         return None
@@ -1652,10 +1658,10 @@ class ApplicationForm(BaseLandingPageView):
         payload = json.loads(json.dumps(request.POST))
         receiver_email = cc_to_hr = 'people@elsanow.io'
         if payload['country_iso2'].lower() == 'vn':
-            receiver_email = cc_to_hr = 'hrvn@elsanow.io' 
+            receiver_email = cc_to_hr = 'hrvn@elsanow.io'
         if settings.ELSA_STAGE in ('development', 'staging'):
             receiver_email = cc_to_hr = 'samah@elsanow.io'
-        self.send_email(payload, receiver_email, attachment)             
+        self.send_email(payload, receiver_email, attachment)
         self.send_email_to_applicant(payload, cc_to_hr)
         return JsonResponse({'success': True})
 
