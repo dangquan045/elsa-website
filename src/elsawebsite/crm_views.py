@@ -817,6 +817,7 @@ class PaymentCOD(BaseLeadView):
             payment_method = self.update_lead_cod(request)
             lead_id = request.GET.get('record_id')
             lead_source = request.GET.get('lead_source')
+            country = request.GET.get('cod_country', '')
             Affiliate.postback_new(lead_source, request.GET.get('web_tracking_lead_source'),
                                    lead_id, cookie=request.COOKIES)
             amt = request.GET.get('amt', 0)
@@ -832,6 +833,7 @@ class PaymentCOD(BaseLeadView):
                 "payment_method": payment_method,
                 "method": "COD",
                 "amt": amt,
+                "country": country,
                 "currency": "VND"
             })
         except:
