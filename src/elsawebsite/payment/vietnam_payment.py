@@ -918,7 +918,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             external_vouchers = []
             data_order = payment_info.get('data_order', {})
-            if currency.lower() == 'vnd' and vnd_amount:
+            if currency.lower() == 'vnd':
                 external_vouchers = data_order.get('check_external_vouchers', [])
 
             if len(external_vouchers) > 0:
