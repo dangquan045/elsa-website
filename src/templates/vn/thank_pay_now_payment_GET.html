@@ -64,10 +64,10 @@
 				<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
 		</a>
 </header>
-{% if submitted_msg %}
-    {% include "vn/payment/section/congratulation.html" %}
+{% if country == 'Thailand' %}
+    {% include "vn/payment/section/congratulation_th.html" %}
 {% else %}
-
+    {% include "vn/payment/section/congratulation.html" %}
 {% endif %}
 
 </body>
