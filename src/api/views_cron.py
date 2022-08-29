@@ -574,3 +574,31 @@ where zl.created <= %s"""
     def get(self, request):
         self.handle()
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
+
+
+class ClearCRMLeadFake(View):
+    @pf.run_async_in_thread
+    def handle(self):
+        try:
+            start_time = tm.time()
+            insert_query = """insert into zohoelsa_leadsfakehistory (id, membership, name, email, phone, lead_source, address, crmid_fake, deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, extra_crmid, flag, data)
+select id, membership, substring(name, 1, 30), email, substring(phone, 1, 11), lead_source, address, crmid_fake, deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, extra_crmid, flag, data from zohoelsa_leadsfake zl
+where zl.created <= %s"""
+            delete_query = """DELETE from zohoelsa_leadsfake zl
+where zl.created <= %s"""
+            today = timezone.now()
+            previous_week = today - timedelta(days=30)
+            query_params = [previous_week.strftime('%Y-%m-%d')]
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(insert_query, query_params)
+                    cursor.execute(delete_query, query_params)
+            stop_time = tm.time()
+            last_run = stop_time - start_time
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'Timing: {last_run}s')
+        except:
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'exception: {traceback.format_exc()}')
+
+    def get(self, request):
+        self.handle()
+        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)

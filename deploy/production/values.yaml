@@ -139,11 +139,14 @@ cronjob:
       schedule: "*/5 * * * *"
       curl_arg: http://website/api/cron/mojo
     hubspot-lead:
-      schedule: "0 * * * *"
+      schedule: "1 * * * *"
       curl_arg: http://website/api/cron/hubspot-lead
     hubspot-deal:
-      schedule: "0 */3 * * *"
+      schedule: "2 */3 * * *"
       curl_arg: http://website/api/cron/hubspot-deal
     clear-crm-lead:
-      schedule: "0 0 * * 0"
+      schedule: "3 0 * * 0"
       curl_arg: http://website/api/cron/clear-crm-lead
+    clear-crm-lead-fake:
+      schedule: "4 1 1 * *"
+      curl_arg: http://website/api/cron/clear-crm-lead-fake
