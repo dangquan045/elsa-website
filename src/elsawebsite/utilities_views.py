@@ -136,7 +136,8 @@ class Logit(View):
             "null is not an object (evaluating 'that.audioContext.createMediaStreamSource')",
             "Recorder is not defined",
             "The I/O read operation failed.",
-            "The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission."
+            "The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.",
+            "The object is in an invalid state.",
         ):
             return
         attachments = [{
