@@ -1330,7 +1330,7 @@ class PayooNotify(BasePaymentMultiVN):
                           {"error_message": "Your payment did not go through. Please try again"})
 
         crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
-        session = request.GET.get('session', session)
+        # session = request.GET.get('session', '').strip().replace(' ', '+') or session
         transaction_status = request.GET.get('status', '')
         checksum = request.GET.get('checksum', '')
         total_amount = request.GET.get('totalAmount', '')
