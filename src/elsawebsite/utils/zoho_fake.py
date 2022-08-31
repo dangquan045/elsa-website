@@ -21,41 +21,55 @@ __all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_o
         ]
 
 
-def _save_unknown_record(record_id, data):
+def _save_unknown_record(record_id, crm_data, data={}):
     try:
-        lead = LeadsFake(
-            crmid_fake=record_id,
-            data=data,
-            # extra_crmid=json.dumps(data)
-        )
-        logger.info(f"Sync lead fake to database {lead.id}")
+        if not data:
+            lead = LeadsFake(
+                crmid_fake=record_id,
+                data=crm_data,
+                # extra_crmid=json.dumps(data)
+            )
+        else:
+            lead = LeadsFake(
+                crmid_fake=record_id,
+                data=crm_data,
+                email=data.get('email', ''),
+                name=data.get('name', ''),
+                phone=data.get('phone', ''),
+                membership=data.get('membership', ''),
+                lead_source=data.get('lead_source', ''),
+                utm_source=data.get('utm_source', ''),
+                facebook_adset=data.get('facebook_adset', ''),
+                utm_campaign=data.get('utm_campaign', ''),
+                utm_content=data.get('utm_content', ''),
+                utm_term=data.get('utm_term', ''),
+                extra_crmid='UPDATE',
+            )
         lead.save()
     except Exception as e:
         logger.error(f"Fail sync lead fake to database {str(e)}")
         return False
 
 
-def _fake_handler(record_id, data):
+def _fake_handler(record_id, crm_data, more_data={}):
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        if lead_fake.extra_crmid == 'NEW':
-            lead_fake.extra_crmid = '{}'
-
-        payload_temp = lead_fake.data or json.loads(lead_fake.extra_crmid)
+        payload_temp = lead_fake.data
         if payload_temp:
             payload_temp.update({
-                int(time.time()): data
+                int(time.time()): crm_data
             })
         else:
-            payload_temp = {int(time.time()): data}
+            payload_temp = {int(time.time()): crm_data}
         lead_fake.data = payload_temp
         lead_fake.save()
-        logger.info(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name} update successfully')
     except LeadsFake.DoesNotExist:
-        payload_temp = {int(time.time()): data}
-        _save_unknown_record(record_id, payload_temp)
+        if more_data:
+            payload_temp = {int(time.time()): crm_data}
+            _save_unknown_record(record_id, payload_temp, data=more_data)
+        #  else: do not save record without name/phone/...
     except Exception as e:
-        logger.exception(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name}')
+        logger.exception(f'convert_lead_to_deal with NONZOHO lead_id {record_id}')
         return False
     return True
 
@@ -197,21 +211,22 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
         return _fake_handler(crm_id, data)
 
 
-def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
+def update_crm_fields(crm_id, field_value, _type="LEAD", data={}):
     payload = {}
-    data = {
+    crm_data = {
         "data": [
             {
                 **field_value
             }
         ],
-        "wf_trigger": "true"
+        "wf_trigger": "true",
+        "trigger": "update_crm_fields"
     }
 
-    return _fake_handler(crm_id, data)
+    return _fake_handler(crm_id, crm_data, more_data=data)
 
 
-def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
+def update_crm_field(crm_id, field, value, _type="LEAD", data={}):
     '''
     param: crm_id, field, value, _type="LEAD", zoho_access_token=''
     '''
