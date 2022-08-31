@@ -72,7 +72,8 @@ class DiscountAPI(BaseLeadView):
                                    'combo_name': data.get('combo_name', ''),
                                    'package_payment': data['membership'],
                                },
-                               _type="DEAL")
+                               _type="DEAL",
+                               data=data)
 
     @staticmethod
     def update_crm_lead(data):
@@ -98,7 +99,8 @@ class DiscountAPI(BaseLeadView):
                                    'combo_name': data.get('combo_name', ''),
                                    'package_payment': data['membership'],
                                },
-                               _type="LEAD")
+                               _type="LEAD",
+                               data=data)
 
     def check_first_price_combo(self, data):
         if data['combo']:

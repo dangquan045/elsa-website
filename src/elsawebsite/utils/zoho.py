@@ -613,7 +613,7 @@ def update_crm_field(record_id, field, value, _type="LEAD"):
 
 
 @fake_zoho
-def update_crm_fields(record_id, field_value, _type="LEAD"):
+def update_crm_fields(record_id, field_value, _type="LEAD", data={}):
     quantity_package = field_value.get('quantity_package', '')
     amount_dict = field_value.get('amount_dict', {})
     quantity_check = is_quantity(quantity_package)

@@ -362,7 +362,7 @@ class BaseLeadView(BasePaymentMultiVN):
         lead = LeadsFake(
             crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, data=kwargs
+            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, data={int(time.time()): kwargs}
         )
         try:
             logger.info(f"Sync lead fake to database {lead.id}")
@@ -694,7 +694,6 @@ class AjaxPayment(BaseLeadView):
             logger.exception('create crm lead fail')
             return self.crm_response('')
 
-    # TODO: use self.crm_handler
     def post(self, request):
         combo = request.POST.get('combo', '')
         currency = request.POST.get('currency', '')
