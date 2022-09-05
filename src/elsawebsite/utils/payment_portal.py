@@ -136,7 +136,9 @@ class Tweak2(Tweak):
             _order = cls._model.get(order_no)
             return _order.session
         except:
-            return ''
+            # return ''
+            logger.exception(f'No record found for order no {order_no} in {cls._model.__name__}')
+            raise
 
     @classmethod
     def get_data(cls, order_no):
