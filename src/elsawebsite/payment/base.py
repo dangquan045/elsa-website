@@ -53,6 +53,10 @@ class BasePayment(View, Converter):
     to_email = 'cs@elsanow.io'
 
     @staticmethod
+    def get_web_tracking_data(crm_id):
+        return TrackingLeadSource.get_tracking_data(crm_id)
+
+    @staticmethod
     def is_mobile(request):
         mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
         if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):

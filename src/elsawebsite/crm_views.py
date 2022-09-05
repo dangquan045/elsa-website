@@ -40,7 +40,7 @@ class BaseLeadView(BasePaymentMultiVN):
     lead_source_default = ''
     prefix_default = 'TELVI'
     allow_discount = True
-    allow_paypal = True
+    allow_paypal = False
     not_allow_cod = False
     allow_payoo_qr = True
     tracking_lead = True
@@ -760,8 +760,8 @@ class NewPaymentVNAffiliate(NewPayment):
     allow_paypal = False
     tracking_lead = False
     not_allow_cod = settings.AFFILIATE_NOT_ALLOW_COD
-    if settings.ELSA_STAGE != 'production':
-        allow_paypal = True
+    # if settings.ELSA_STAGE != 'production':
+    #     allow_paypal = True
 
 
 class PaymentNonCOD(NewPayment):
@@ -844,7 +844,7 @@ class PaymentDeal(BaseLeadView):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment.html'
     # paypal_ID = '2PJCQ3AV6RLFA'
-    allow_paypal = True
+    allow_paypal = False
     allow_discount = True
 
     @staticmethod
@@ -892,7 +892,7 @@ class PaymentLead(BaseLeadView):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment.html'
     # paypal_ID = '2PJCQ3AV6RLFA'
-    allow_paypal = True
+    allow_paypal = False
     allow_discount = True
 
     @staticmethod
@@ -946,7 +946,7 @@ class PaymentLeadSpecial(PaymentLead):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment.html'
     discount_code = 'TLSALE'
-    allow_paypal = True
+    allow_paypal = False
     allow_discount = True
 
     # def get_amount(self, membership, discount_code='', currency=''):
