@@ -771,7 +771,7 @@ input[type=radio] {
     }
 
     .buttonred {
-        width: 200px;
+        width: auto;
         height: 50px;
         line-height: 1.5
     }
