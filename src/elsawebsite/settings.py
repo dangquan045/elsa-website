@@ -125,7 +125,8 @@ INSTALLED_APPS = [
     "discount.apps.DiscountConfig",
     "payoo.apps.PayooConfig",
     'social_django',
-    "django.contrib.humanize"
+    "django.contrib.humanize",
+    "speech_analyzer.apps.SAConfig",
 ]
 
 # MIDDLEWARE_CLASSES = [
