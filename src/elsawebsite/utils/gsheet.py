@@ -519,12 +519,12 @@ def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_addre
 @_retry
 def post_to_tracking_hubspot(gsheet_id, worksheet=0, type_of_contact=None, firstname=None, lastname=None, email=None,
                              phone=None, company=None, expected_number_of_learners=None, message=None, submitted_at=None,
-                             deal_name=None, hs_forecast_amount=None, create_date=None):
+                             deal_name=None, hs_forecast_amount=None, create_date=None, deal_stage=None, close_date=None):
     tracking_sheet = open_sheet_by_key(gsheet_id, worksheet)
     if worksheet == 0:
         row = [type_of_contact, firstname, lastname, email, phone, company, expected_number_of_learners, message, submitted_at]
     else:
-        row = [email, deal_name, hs_forecast_amount, create_date]
+        row = [email, deal_name, hs_forecast_amount, create_date, deal_stage, close_date]
     tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 

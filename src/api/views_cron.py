@@ -405,7 +405,7 @@ class HubSpotLeadCron(HubSpotCron):
     @pf.run_async_in_thread
     def write_lead_to_sheet(self):
         try:
-            qs = HubSpotForm.objects.filter(is_write=False, page_url__icontains=self.influencer_id)
+            qs = HubSpotForm.objects.filter(is_write=False, page_url__icontains='canhbuom')
             data = qs.order_by('submitted_at')[:5]
             total = qs.count()
             # print('write hubspot lead to sheet', len(data), total)
@@ -465,7 +465,7 @@ class HubSpotDealCron(HubSpotCron):
             else:
                 current = HubSpotJob.new(action_args=action_args, action_flag=self.action_flag, action_time=last_run_time)
 
-            qs = HubSpotForm.objects.filter(is_deal=False, page_url__icontains=self.influencer_id).exclude(contact_id=0)
+            qs = HubSpotForm.objects.filter(is_deal=False, page_url__icontains='canhbuom').exclude(contact_id=0)
             data = qs.order_by('submitted_at')[action_args['offset']:action_args['offset'] + action_args['limit']]
             total = qs.count()
             # print('import deal from hubspot', len(data), total, action_args, action_args['offset'], action_args['offset'] + action_args['limit'])
@@ -526,6 +526,9 @@ class HubSpotDealCron(HubSpotCron):
                         create_date = int(properties['createdate']['value'])
                         obj['createdate'] = datetime.utcfromtimestamp(create_date / 1000).strftime("%Y-%m-%d")
                         obj['email'] = _email
+                        obj['dealstage'] = properties['dealstage']['value']
+                        close_date = int(properties['closedate']['value'])
+                        obj['closedate'] = datetime.datetime.utcfromtimestamp(close_date / 1000).strftime("%Y-%m-%d")
                         self.write_deal_to_sheet(obj)
 
                 HubSpotForm.convert_to_deal(_email, deals)
@@ -547,6 +550,8 @@ class HubSpotDealCron(HubSpotCron):
                 deal_name=obj.get('dealname'),
                 hs_forecast_amount=obj.get('hs_forecast_amount'),
                 create_date=obj.get('createdate'),
+                deal_stage=obj.get('dealstage'),
+                close_date=obj.get('closedate'),
             )
         except Influencer.DoesNotExist:
             logger.warning(f'Influencer does not exist')
