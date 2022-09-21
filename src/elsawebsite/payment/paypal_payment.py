@@ -9,7 +9,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from api.models import PaypalPending, PaypalPayment, Subscription, TrackingLeadSource
+from api.models import PaypalPending, PaypalPayment, Subscription, TrackingLeadSource, PaypalUnverified
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, PACKAGES
 from elsawebsite.payment.base import BaseVoucherPayment
@@ -63,23 +63,36 @@ class NewPayPal(BaseVoucherPayment):
             return 'Sir/Madam'
 
     def get_paypal_data(self, tx):
-        url = settings.PAYPAL_URL
-        identity_token = settings.PAYPAL_IDENTITY_TOKEN
+        _text = ''
+        _status = ''
+        try:
+            url = settings.PAYPAL_URL
+            identity_token = settings.PAYPAL_IDENTITY_TOKEN
 
-        body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
-        paypal_response = requests.post(url, body)
+            body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
+            paypal_response = requests.post(url, body)
 
-        fields = paypal_response.text.split('\n')
-        response_status = fields[0]
-        transaction_fields = dict()
-        for field in fields[1:(len(fields) - 1)]:
-            details = field.split('=')
-            try:
-                transaction_fields[details[0]] = details[1]
-            except IndexError:
-                raise IndexError(f"details: {details}")
+            _text = paypal_response.text
+            _status = paypal_response.status_code
+            fields = paypal_response.text.split('\n')
+            response_status = fields[0]
+            transaction_fields = dict()
+            for field in fields[1:(len(fields) - 1)]:
+                details = field.split('=')
+                try:
+                    transaction_fields[details[0]] = details[1]
+                except IndexError:
+                    raise IndexError(f"details: {details}")
 
-        return response_status, transaction_fields
+            return response_status, transaction_fields
+        except:
+            logger.exception(f'get_paypal_data {tx}: {_status} {_text}')
+            raise ValueError(f'get_paypal_data {tx}: {_status} {_text}')
+
+    @pf.run_async_in_thread
+    def saving_unverified_payment(self, tx, url, paypal_data):
+        customer_email = paypal_data.get('payer_email').replace('%40', '@')
+        PaypalUnverified.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
 
     @pf.run_async_in_thread
     def saving_pending_payment(self, tx, url, paypal_data):
@@ -470,7 +483,12 @@ class PayPal(NewPayPal):
         if not tx:
             return self.fail_case(request)
 
-        response_status, paypal_data = self.get_paypal_data(tx)
+        try:
+            response_status, paypal_data = self.get_paypal_data(tx)
+        except:
+            self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), request.GET.dict())
+            return self.fail_case(request)
+
         status = request.GET.get('st')
         # if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
         if paypal_data.get('payment_status') == 'Pending':
@@ -602,10 +620,31 @@ class PayPal(NewPayPal):
 
 @log_api_method
 class PaypalNotify(NewPayPal):
+    def check_post_data(self, data):
+        fields = ['txn_id', 'payment_status', 'receiver_id', 'mc_gross', 'payer_email', 'item_number', 'custom']
+        for field in fields:
+            if field not in data:
+                return False
+        return True
+
     def post(self, request):
+        # https://developer.paypal.com/api/nvp-soap/ipn/IPNImplementation/
+        # if not return 200 -> paypal call it again
         data = request.POST.dict()
         tx = data.get('txn_id')
-        response_status, paypal_data = self.get_paypal_data(tx)
+        # if self.check_post_data(data):
+        try:
+            # Verify it is from paypal (can not rely on signature since it is showed on client)
+            # https://developer.paypal.com/api/nvp-soap/ipn/IPNIntro/#id08CKFJ00JYK:
+            # Before you can trust the contents of the message, you must first verify that the message came from PayPal.
+            # To verify the message, you must send back the contents in the exact order they were received and precede
+            # it with the command _notify-validate
+            response_status, paypal_data = self.get_paypal_data(tx)
+        except:
+            # self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), data)
+            # return HttpResponse('[accepted]')
+            raise  # so payal call this hook again, no need to saving_unverified_payment
+
         if paypal_data.get('payment_status') == 'Pending':
             self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
 

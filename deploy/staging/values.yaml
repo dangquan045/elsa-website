@@ -54,6 +54,7 @@ website:
     GOTIT_API: https://pos-stg.gotit.vn
     SODEXO_API: http://uat.portal.mobilegift.vn
     SPEECH_SCORE_AUDIO_URL: https://staging.elsanow.co/api/v2/score_audio_elsa
+    PAYPAL_URL: https://ipnpb.sandbox.paypal.com/cgi-bin/webscr
 
 wordpress:
   image:
