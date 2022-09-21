@@ -499,10 +499,24 @@ class ReferralPayment(ElsaModel):
 
 
 class PaypalPending(ElsaModel):
-    unique_fields = ['url']
+    unique_fields = ['tx']
+    url = models.CharField(max_length=500, null=True)
+    email = models.CharField(max_length=160, null=True)
+    tx = models.CharField(max_length=160, unique=True, default='1')
+
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['url', 'email', 'tx']
+        return cls._get_or_create(fields, **kwargs)
+
+
+class PaypalUnverified(ElsaModel):
+    unique_fields = ['tx']
     url = models.CharField(max_length=500, unique=True)
     email = models.CharField(max_length=160, null=True)
-    tx = models.CharField(max_length=160, null=True)
+    tx = models.CharField(max_length=160, unique=True)
+    check = models.BooleanField(default=False)
+    real = models.BooleanField(default=False)
 
     @classmethod
     def get_or_create(cls, **kwargs):
