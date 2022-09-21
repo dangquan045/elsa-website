@@ -5,6 +5,8 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template import Template, RequestContext
 from django.views import View
+
+from api.models import TrackingLeadSource
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment.paypal_payment import NewPayPal
 from elsawebsite.utils import fpt, voucher_util, payment_portal
@@ -177,7 +179,7 @@ class CheckPaypal(NewPayPal):
                     pass
             else:
                 try:
-                    tracking_data = self.get_web_tracking_data(crm_id)
+                    tracking_data = TrackingLeadSource.get_tracking_data(crm_id)
                     logger.info(f'query_dict {tracking_data} {crm_id}')
                     if tracking_data and tracking_data.get('query_dict'):
                         query_dict = tracking_data.get('query_dict')
@@ -205,9 +207,12 @@ class CheckPaypal(NewPayPal):
 
 
 class CheckMomo(View):
-    id_form = '<h3>Input New Paypal Transaction ID</h3>' \
+    id_form = '<h3>Input Momo Order ID OR CRM ID</h3>' \
               '<form method="GET">' \
-              '<input type="text" name="transaction_id">' \
+              '<label for="order_id">Order ID</label><br>' \
+              '<input type="text" name="order_id">' \
+              '<label for="crm_id">CRM ID</label><br>' \
+              '<input type="text" name="crm_id">' \
               '<input type="submit" name="submit">' \
               '</form>'
     post_form = '' \
@@ -236,40 +241,42 @@ class CheckMomo(View):
         return data
 
     def get(self, request):
-        transaction_id = request.GET.get('transaction_id')
-        if not transaction_id:
-            template = Template(self.id_form)
+        order_id = request.GET.get('order_id')
+        crm_id = request.GET.get('crm_id')
+        if order_id:
+            data = check_momo_order(order_id)
+            template = Template(f'{self.id_form}'
+                                f'<hr>'
+                                f'<pre><code>{data}</code></pre>'
+                                f'{self.post_form.format(order_id=order_id)}'
+                                )
             return HttpResponse(template.render(RequestContext(request)))
         else:
-            tx = transaction_id
-            try:
-                voucher = voucher_util.get_voucher_list(tx)
-                if voucher:
-                    template = Template(f'<h3>{tx}: Voucher Generated: {voucher}</h3>'
-                                        f'{self.id_form}')
-                    return HttpResponse(template.render(RequestContext(request)))
-            except:
-                pass
-            paypal_data = self.get_paypal_data(tx)
-            api = 'https://elsaspeak.com/payment/paypal1'
-            cc = paypal_data.get('mc_currency')
-            try:
-                amt = paypal_data["mc_gross"]
-                item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
-                item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
-                if paypal_data.get("custom"):
-                    link = f'{api}?amt={amt}&cc={cc}&cm={paypal_data["custom"]}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
-                else:
-                    link = f'{api}?amt={amt}&cc={cc}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
-                return redirect(link)
-            except Exception as e:
+            if not crm_id:
+                template = Template(self.id_form)
+                return HttpResponse(template.render(RequestContext(request)))
+            else:
+                data = self.get_momo_data(crm_id)
+                tx = crm_id
+                try:
+                    voucher = voucher_util.get_voucher_list(tx)
+                    if voucher:
+                        template = Template(f'<h3>{tx}: Voucher Generated: {voucher}</h3>'
+                                            f'{self.id_form}')
+                        return HttpResponse(template.render(RequestContext(request)))
+                except:
+                    pass
                 template = Template(f'{self.id_form}'
                                     f'<hr>'
-                                    f'<h3 style="color: red;">{tx}: Sorry, we can not find the data for this transaction</h3>'
-                                    f'<p><b>If her payment was successful</b> please input more information to rerun the case:</p>'
-                                    f'{self.post_form.format(transaction_id=transaction_id)}'
+                                    f'<pre><code>{data}</code></pre>'
+                                    f'{self.post_form.format(order_id=order_id)}'
                                     )
                 return HttpResponse(template.render(RequestContext(request)))
+        template = Template(f'{self.id_form}'
+                            f'<hr>'
+                            f'<h3 style="color: red;">Sorry, we can not find the data for this transaction</h3>'
+                            )
+        return HttpResponse(template.render(RequestContext(request)))
 
     def post(self, request):
         try:
@@ -346,7 +353,7 @@ class CheckMomo(View):
                     pass
             else:
                 try:
-                    tracking_data = self.get_web_tracking_data(crm_id)
+                    tracking_data = TrackingLeadSource.get_tracking_data(crm_id)
                     logger.info(f'query_dict {tracking_data} {crm_id}')
                     if tracking_data and tracking_data.get('query_dict'):
                         query_dict = tracking_data.get('query_dict')

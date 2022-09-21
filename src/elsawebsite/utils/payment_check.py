@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import uuid
 
 import requests
 from django.conf import settings
@@ -8,7 +9,9 @@ from django.conf import settings
 from elsawebsite.utils import payment_portal
 
 
-def check_momo_order(order_id, request_id):
+def check_momo_order(order_id, request_id=None):
+    if request_id is None:
+        request_id = str(uuid.uuid4())
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
