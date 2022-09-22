@@ -105,6 +105,17 @@ class InfluencerView(BaseLandingView):
                     # check if real_countdown expired today =>> apply after_countdown_discount_code
                     if is_expired and after_countdown_discount_code != '':
                         self.prefix = after_countdown_discount_code
+
+                real_countdown_start = influencer.extra_info.get('real_cd_start', '')
+                real_countdown_end = influencer.extra_info.get('real_cd_end', '')
+                discount_code_after_real_cd = influencer.extra_info.get('discount_code_after_real_cd', '')
+                if real_countdown and real_countdown_start != '' and real_countdown_end != '':
+                    datetime_real_countdown_end = parse(real_countdown_end.replace("GMT", ''))
+                    datetime_utc_now = datetime.utcnow().replace(tzinfo=pytz.utc)
+                    is_expired = datetime_real_countdown_end < datetime_utc_now
+                    if is_expired and discount_code_after_real_cd != '':
+                        self.prefix = discount_code_after_real_cd
+                
             else:
                 memberships = self.memberships
                 partner_logo = ''
