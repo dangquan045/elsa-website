@@ -120,7 +120,8 @@ class BaseLeadView(BasePaymentMultiVN):
                           'configuration_global': configuration(),
                           'time': get_time(),
                           'currency': currency,
-                          'combo': combo_obj.data if combo_obj is not None else False
+                          'combo': combo_obj.data if combo_obj is not None else False,
+                          'client_config': json.loads(request.POST.get('config', '{}'))
                       })
 
     @staticmethod
