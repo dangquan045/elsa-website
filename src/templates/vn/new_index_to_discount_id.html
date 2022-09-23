@@ -474,12 +474,12 @@
 											<div class="col-md-6 col-sm-6 col-xs-6"
 											{% if forloop.counter > 2 %}  style="margin-top: 10px;" {% else %} style="margin-top: -30px;" {% endif%}>
 												<div class="pricing-info" >
-													{% if member == "lifetime_membership" %}
+													{% if member == "lifetime_membership" and prices.discount_percent.lifetime_membership > 0 %}
 													<p style="font-size: 14px; padding-top: 20px; color: #F69A2F; font-weight: bold;">
 														{% trans "Super saving" %}
 													</p>
 													{% endif %}
-													<p style="font-size: 20px;{% if member != 'lifetime_membership' %}  padding-top: 50px; {% endif%}">
+													<p style="font-size: 20px;{% if member != 'lifetime_membership' or member == 'lifetime_membership' and prices.discount_percent.lifetime_membership == 0 %}  padding-top: 50px; {% endif%}">
 														{% if member == "lifetime_membership" %}
 															{% trans "ELSA PRO: Lifetime membership" %}
 														{% elif  member == "one_year_credit" %}
@@ -1323,7 +1323,7 @@
 		var x = setInterval(function() {
 			if(Date.parse(real_countdown_end) <= Date.now() && hide_countdown_after_real_countdown=='True') {
 				$('#countdown').hide()
-				$('#countdown').parent().hide()
+				$('#countdown').parent().html('<h3><strong> ' + '{% trans "HURRY UP!" %}' + '</strong></h3>')
 			}
 			else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now()) {
 				var today = moment();
@@ -1376,7 +1376,7 @@
 				$('#countdown').html(html)
 			}
 		}, 1000);
-	</script>
+	</script>	
 		<style>
 				.giam80 {
 						margin-top: 20px;
