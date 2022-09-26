@@ -1056,7 +1056,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 **self.bonus(price_reducing_code, membership=membership),
                                 **self.external_codes,
                                 membership=membership,
-                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
+                                package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership))
                 if phone and customer_country == 'VN':
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
