@@ -1,77 +1,66 @@
 image:
-  name: registry.gitlab.com/elsacorp/infrastructure/kube-helm/master/ci:1.18.2-3.2.4
+  name: registry.gitlab.com/elsacorp/infrastructure/kube-helm/master/ci:latest
 
 variables:
-  KUBE_NAMESPACE: website
-  DOCKERFILE: Dockerfile
-  DOCKERFILE_WP: Dockerfile_wordpress
   PROJECT: website
+  PROJECT_PATH: argocd-apps/services/web/website
 
 stages:
-  - helm_lint
+  - test
   - build
-  - staging
-  - production
+  - patch
 
-.deploy_template: &deploy_template
-  before_script:
-    - kubectl config use-context $KUBE_CONTEXT 
-  script:
-    - deploy/scripts/setup_gpg.sh
-    - helm dependency update deploy/$PROJECT
-    - helm secrets upgrade --install $PROJECT deploy/$PROJECT
-      --wait
-      --namespace=$KUBE_NAMESPACE
-      --set-string website.image.tag=$CI_COMMIT_SHORT_SHA
-      --set wordpress.image.repository=$CI_REGISTRY_IMAGE/wordpress
-      --set-string wordpress.image.tag=$CI_COMMIT_SHORT_SHA
-      -f deploy/$environment/values.yaml
-      -f deploy/$environment/secrets.yaml
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - project: "elsacorp/infrastructure/ci-templates"
+    file:
+      - hidden-jobs.yaml
 
-helm_lint:
-  stage: helm_lint
-  script:
-    - helm lint 
-      --strict
-      --debug
-      -f deploy/staging/values.yaml
-      -f deploy/staging/secrets.yaml
-      deploy/$PROJECT
+build-image-website:
+  extends: .build-image
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "staging"
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-build:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
+build-image-wordpress:
+  extends: .build-image
   variables:
-    DOCKER_TLS_CERTDIR: ""
-  script:
-    #Build website image
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE .
-    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
-    #Build wp image
-    - docker build -t $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE_WP .
-    - docker push $CI_REGISTRY_IMAGE/wordpress:$CI_COMMIT_SHORT_SHA
+    IMAGE_SUFFIX: "/wordpress"
+    DOCKER_FILE: "Dockerfile_wordpress"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "staging"
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-staging:
-  <<: *deploy_template
-  stage: staging
+image-updater:
+  extends: .prepare
+  stage: patch
   variables:
-    environment: staging
-    KUBE_CONTEXT: "elsacorp/gl-agent:stag-agent"
-  when: manual
-
-production:
-  <<: *deploy_template
-  stage: production
-  variables:
-    environment: production
     KUBE_CONTEXT: "elsacorp/gl-agent:asia-prod-agent"
-  when: manual
-  allow_failure: false
-  only:
-    - master
-    - /^[0-9]+\.[0-9]+(?:\.[0-9])?/
-    - /^hotfix\/.*$/
-    - /^release\/.*$/
+  script:
+    - git clone $ARGOCD_REPO
+    - cd $PROJECT_PATH
+    - kubectl apply -f application-prod.yaml && kubectl apply -f application-stag.yaml
+    - |
+      if [[ -z "$CI_COMMIT_TAG" ]]
+      then
+        yq eval ".website.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.stag.yaml
+        yq eval ".wordpress.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.stag.yaml
+      else
+        yq eval ".variables.VERSION = \"$CI_COMMIT_TAG\"" -i deploy/values.prod.yaml
+
+        yq eval ".website.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.prod.yaml
+        yq eval ".wordpress.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.prod.yaml
+
+        yq eval ".website.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.stag.yaml
+        yq eval ".wordpress.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.stag.yaml
+      fi
+    - git commit -s --allow-empty -am "$PROJECT-${CI_COMMIT_BRANCH:-$CI_COMMIT_TAG}-$CI_COMMIT_SHORT_SHA"
+    - git push
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "staging"
+    - if: $CI_COMMIT_TAG
