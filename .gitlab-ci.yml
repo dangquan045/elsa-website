@@ -6,12 +6,10 @@ variables:
   PROJECT_PATH: argocd-apps/services/web/website
 
 stages:
-  - test
   - build
   - patch
 
 include:
-  - template: Security/SAST.gitlab-ci.yml
   - project: "elsacorp/infrastructure/ci-templates"
     file:
       - hidden-jobs.yaml
