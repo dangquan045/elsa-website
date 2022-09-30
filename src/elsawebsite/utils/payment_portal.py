@@ -6,6 +6,7 @@ import logging
 import urllib.parse
 import datetime
 import uuid
+import jwt
 
 from django.conf import settings
 from django.utils import timezone
@@ -16,7 +17,7 @@ import xendit
 import time
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
-    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder
+    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder
 
 logger = logging.getLogger(__name__)
 
@@ -245,6 +246,72 @@ class PaypalVietnamTweak(VNTweak):
         h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
         signature = h.hexdigest()
         return signature
+
+
+class My2P2CVietnamTweak(VNTweak):
+    _model = My2P2CVietnamOrder
+    _prefix = settings.MY2P2_VIETNAM_METHOD
+
+
+def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False):
+    # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    session = My2P2CVietnamTweak.combine_info(membership, name, phone, email,  data_type,
+                                              discount_code, price_reducing_code,
+                                              amount, currency, lead_source)
+    order_no = My2P2CVietnamTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                         }
+                                         )
+    header_data = {
+      "alg": "HS256",
+      "typ": "JWT"
+    }
+
+    payload_data = {
+        'frontendReturnUrl': f"{settings.DOMAIN}/payment/thank-you/2c2p-vn",
+        'backendReturnUrl': f"{settings.DOMAIN}/payment/notify_2c2p_vietnam$",
+        "merchantID": settings.MY2P2C_VIETNAM_MERCHANT_ID,
+        "invoiceNo": order_no,
+        "description": order_description,
+        "amount": amount,
+        "currencyCode": currency.upper(),
+        "paymentChannel": ["WEBPAY", "CC", "DPAY", "QR", "COUNTER", "IMBANK"]  # Specify which payment option
+    }
+    # jwt_payload = jwt_encode(settings.MY2P2C_VIETNAM_SECRET, header_data, payload_data)
+    jwt_payload = jwt.encode(payload_data, settings.MY2P2C_VIETNAM_SECRET, algorithm="HS256", headers=header_data)
+    response = requests.post(settings.MY2P2C_ENDPOINT, json={'payload': jwt_payload})
+    try:
+        res = response.json()
+        payload = jwt.decode(res['payload'], settings.MY2P2C_VIETNAM_SECRET, algorithms=["HS256"])
+    except:
+        logger.exception(f'2C2P response {response.text}')
+        raise
+    return {
+        **payload,
+        'status': 'OK' if payload.get('respCode') == '0000' else 'Fail',
+        'order_no': order_no,
+        'amount': amount,
+        'currency_code': currency.upper(),
+        'item_name': order_description
+    }
 
 
 def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -995,3 +1062,27 @@ def get_payment_product(code):
     if status_code == 404:
         logger.exception(f"Discount Code {code} not found on Payment server")
     return {'status_code': status_code, 'content': response.content}
+
+
+def base64url_encode(input: bytes):
+    return base64.urlsafe_b64encode(input).decode('utf-8').replace('=', '')
+
+
+def jwt_encode(api_sec, header, payload):
+    segments = []
+
+    json_header = json.dumps(header, separators=(",", ":")).encode()
+    json_payload = json.dumps(payload, separators=(",", ":")).encode()
+
+    segments.append(base64url_encode(json_header))
+    segments.append(base64url_encode(json_payload))
+
+    signing_input = ".".join(segments).encode()
+    key = api_sec.encode()
+    signature = hmac.new(key, signing_input, hashlib.sha256).digest()
+
+    segments.append(base64url_encode(signature))
+
+    encoded_string = ".".join(segments)
+
+    return encoded_string

@@ -78,3 +78,7 @@ class ShopeeOrder(PaymentOrder):
 
 class PaypalVietnamOrder(PaymentOrder):
     pass
+
+
+class My2P2CVietnamOrder(PaymentOrder):
+    pass
