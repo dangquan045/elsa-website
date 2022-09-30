@@ -1655,7 +1655,58 @@ class ShopeeNotify(BasePaymentMultiVN):
             logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 
 
-class My2C2PNotify(BasePaymentMultiVN):
+class My2C2PReturn(BasePaymentMultiVN):
+    _tweak = My2P2CVietnamTweak
+    _method = settings.MY2P2_VIETNAM_METHOD
+    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _default_discount_code = 'THTEL'
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
+    # BE payment response
+    # {
+    #     "merchantID": "JT04",
+    #     "invoiceNo": "280520075921",
+    #     "cardNo": "411111XXXXXX1111",
+    #     "amount": "230.87",
+    #     "currencyCode": "THB",
+    #     "tranRef": "2868821",
+    #     "referenceNo": "2785703",
+    #     "approvalCode": "531484",
+    #     "eci": "05",
+    #     "transactionDateTime": "20200528080508",
+    #     "respCode": "0000",
+    #     "respDesc": "Success"
+    # }
+    # FE payment response
+    # {
+    #     "invoiceNo": "280520075921",
+    #     "channelCode": "CC",
+    #     "respCode": "2000",
+    #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
+    # }
+
+    def post(self, request):
+        order_id = request.POST.get(self._order_no_key)
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower())
+        else:
+            country = get_ip(request)
+            fail_template = self.get_fail_template(country)
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+
+class My2C2PNotify(My2C2PReturn):
     _tweak = My2P2CVietnamTweak
     _method = settings.MY2P2_VIETNAM_METHOD
     _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID

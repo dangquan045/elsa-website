@@ -287,7 +287,7 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
 
     payload_data = {
         'frontendReturnUrl': f"{settings.DOMAIN}/payment/thank-you/2c2p-vn",
-        'backendReturnUrl': f"{settings.DOMAIN}/payment/notify_2c2p_vietnam$",
+        'backendReturnUrl': f"{settings.DOMAIN}/payment/notify_2c2p_vietnam",
         "merchantID": settings.MY2P2C_VIETNAM_MERCHANT_ID,
         "invoiceNo": order_no,
         "description": order_description,
