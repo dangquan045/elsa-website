@@ -307,10 +307,10 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
     return {
         **payload,
         'status': 'OK' if payload.get('respCode') == '0000' else 'Fail',
-        'order_no': order_no,
-        'amount': amount,
-        'currency_code': currency.upper(),
-        'item_name': order_description
+        # 'order_no': order_no,
+        # 'amount': amount,
+        # 'currency_code': currency.upper(),
+        # 'item_name': order_description
     }
 
 

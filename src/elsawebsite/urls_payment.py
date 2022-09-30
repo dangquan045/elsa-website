@@ -93,6 +93,8 @@ urlpatterns = [
     url(r"^check-discount-multi$", voucher_discount_api.DiscountMultiAPI.as_view(), name="check-discount-multi"),
     url(r"^check-discount-paypal-vietnam$", voucher_discount_api.DiscountAPIPaypalVietnam.as_view(),
         name="check-discount-paypal-vietnam"),
+    url(r"^check-discount-2c2p-vietnam$", voucher_discount_api.DiscountAPI2C2PVietnam.as_view(),
+        name="check-discount-2c2p-vietnam"),
     url(r"^check-discount-paypal$", voucher_discount_api.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
     url(r"^check-discount-mojo$", voucher_discount_api.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
     url(r"^check-discount-xendit$", voucher_discount_api.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
