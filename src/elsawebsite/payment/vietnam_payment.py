@@ -28,7 +28,7 @@ from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
-    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak
+    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2P2CVietnamTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS
 from helper import profile as pf
@@ -1655,14 +1655,46 @@ class ShopeeNotify(BasePaymentMultiVN):
             logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 
 
-class PaypalVietnamNotify(BasePaymentMultiVN):
-    _tweak = PaypalVietnamTweak
-    _method = settings.PAYPAL_VIETNAM_METHOD
-    _country_code = 'VN'
-    _default_currency = 'USD'
+class My2C2PReturn(BasePaymentMultiVN):
+    _tweak = My2P2CVietnamTweak
+    _method = settings.MY2P2_VIETNAM_METHOD
+    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _default_discount_code = 'THTEL'
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
+    # BE payment response
+    # {
+    #     "merchantID": "JT04",
+    #     "invoiceNo": "280520075921",
+    #     "cardNo": "411111XXXXXX1111",
+    #     "amount": "230.87",
+    #     "currencyCode": "THB",
+    #     "tranRef": "2868821",
+    #     "referenceNo": "2785703",
+    #     "approvalCode": "531484",
+    #     "eci": "05",
+    #     "transactionDateTime": "20200528080508",
+    #     "respCode": "0000",
+    #     "respDesc": "Success"
+    # }
+    # FE payment response
+    # {
+    #     "invoiceNo": "280520075921",
+    #     "channelCode": "CC",
+    #     "respCode": "2000",
+    #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
+    # }
 
-    def get(self, request):
-        order_id = request.GET.get('item_number') or request.GET.get('order_no')
+    def post(self, request):
+        order_id = request.POST.get(self._order_no_key)
         if order_id:
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
@@ -1673,30 +1705,93 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
+
+class My2C2PNotify(My2C2PReturn):
+    _tweak = My2P2CVietnamTweak
+    _method = settings.MY2P2_VIETNAM_METHOD
+    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _default_discount_code = 'THTEL'
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
+    # BE payment response
+    # {
+    #     "merchantID": "JT04",
+    #     "invoiceNo": "280520075921",
+    #     "cardNo": "411111XXXXXX1111",
+    #     "amount": "230.87",
+    #     "currencyCode": "THB",
+    #     "tranRef": "2868821",
+    #     "referenceNo": "2785703",
+    #     "approvalCode": "531484",
+    #     "eci": "05",
+    #     "transactionDateTime": "20200528080508",
+    #     "respCode": "0000",
+    #     "respDesc": "Success"
+    # }
+    # FE payment response
+    # {
+    #     "invoiceNo": "280520075921",
+    #     "channelCode": "CC",
+    #     "respCode": "2000",
+    #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
+    # }
+
+    def get(self, request):
+        order_id = request.GET.get(self._order_no_key)
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower())
+        else:
+            country = get_ip(request)
+            fail_template = self.get_fail_template(country)
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+    def verify_data(self, data_post):
+        # TODO: write verify function
+        return True
+
     def process(self, request, data_post):
         # country = get_ip(request)
-        agent = request.META.get("HTTP_USER_AGENT")
-        if settings.ELSA_STAGE == 'production' and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
-            logger.warning(f'Paypal Vietnam :: Agent need to check {agent} {data_post}')
+        if not self.verify_data(data_post):
+            logger.warning(f'{self._method} :: verify data {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
-                "debug_msg": '`Agent` need to be checked',
+                "debug_msg": 'data need to be checked',
             }), content_type='application/json')
 
-        if data_post['payment_status'] != 'Completed':
+        if self._agent:
+            agent = request.META.get("HTTP_USER_AGENT")
+            if settings.ELSA_STAGE == 'production' and agent != self._agent:
+                logger.warning(f'{self._method} :: Agent need to check {agent} {data_post}')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": '`Agent` need to be checked',
+                }), content_type='application/json')
+
+        if data_post[self._status_key] not in self._expected_status:
             # TODO: save to check
-            logger.warning(f'paypal vietnam check status: {data_post}')
+            logger.warning(f'{self._method} check {self._status_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
-                "debug_msg": '`status` need to be checked',
+                "debug_msg": f'`{self._status_key}` need to be checked',
             }), content_type='application/json')
 
-        if data_post['receiver_id'] != settings.VIETNAM_PAYPAL_ID:
+        if data_post[self._merchant_key] != self._merchant:
             # TODO: save to check
-            logger.warning(f'paypal vietnam check receiver: {data_post}')
+            logger.warning(f'{self._method} check {self._merchant_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
-                "debug_msg": '`receiver` need to checked',
+                "debug_msg": f'`{self._merchant_key}` need to checked',
             }), content_type='application/json')
 
         # signature = data_post.get('custom')
@@ -1708,7 +1803,7 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
         #         "debug_msg": '`signature` need to checked',
         #     }), content_type='application/json')
 
-        order_no = data_post.get('item_number')
+        order_no = data_post[self._order_no_key]
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -1720,10 +1815,8 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             quantity = 1
             device = ''
             method = self._method
-            currency = data_post.get('mc_currency')
-            amount = float(data_post.get('mc_gross'))
-            # crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            #     self._tweak.get_user_info(order_no)
+            currency = data_post.get(self._currency_key)
+            amount = float(data_post.get(self._amount_key))
 
             payment_info = {
                 'data': data_post,
@@ -1745,10 +1838,13 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
                 payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
                 payment_info['data_order']['lead_source']
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = self._default_discount_code
             customer_email = payer_email
             customer_name = name
-            customer_country = data_post.get('residence_country', self._country_code)
+            if self._country_key:
+                customer_country = data_post.get(self._country_key, self._country_code)
+            else:
+                customer_country = self._country_code
             voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
@@ -1767,48 +1863,66 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             }), content_type='application/json')
 
     def post(self, request):
-        # {'mc_gross': '1.00',
-        # 'protection_eligibility': 'Ineligible',
-        # 'payer_id': 'TNYDJNJDWJPPG',
-        # 'payment_date': '02:04:13 Jul 22, 2022 PDT',
-        # 'payment_status': 'Completed',
-        # 'charset': 'windows-1252',
-        # 'first_name': 'Hung',
-        # 'mc_fee': '0.34',
-        # 'notify_version': '3.9',
-        # 'custom': '',
-        # 'payer_status': 'unverified',
-        # 'business': 'phongnda@gmail.com',
-        # 'quantity': '1',
-        # 'verify_sign': 'AGzpFr-n8jCcY9xFEW0XLY6pF8xUAE5ev4tHNYRM-f.O54otsdB81LL9',
-        # 'payer_email': 'hung.vu@elsanow.io',
-        # 'txn_id': '9WH07075R46693611',
-        # 'payment_type': 'instant',
-        # 'last_name': 'Vu',
-        # 'receiver_email': 'phongnda@gmail.com',
-        # 'payment_fee': '0.34',
-        # 'shipping_discount': '0.00',
-        # 'receiver_id': 'Q9VSRSDWANVEG',
-        # 'insurance_amount': '0.00',
-        # 'txn_type': 'web_accept',
-        # 'item_name': 'test-elsa',
-        # 'discount': '0.00',
-        # 'mc_currency': 'USD',
-        # 'item_number': 'test-elsa-1',
-        # 'residence_country': 'VN',
-        # 'receipt_id': '4964-0877-1023-8190',
-        # 'shipping_method': 'Default',
-        # 'transaction_subject': '',
-        # 'payment_gross': '1.00',
-        # 'ipn_track_id': 'a61ef43fc4cd1'}
         try:
             return self.process(request, request.POST.dict() or json.loads(request.body))
         except:
-            logger.exception(f'Paypal Vietnam Post :: {dict(request.POST.dict())} {request.body}')
+            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
                 "debug_msg": 'exception',
             }), content_type='application/json')
+
+
+class PaypalVietnamNotify(My2C2PNotify):
+    _tweak = PaypalVietnamTweak
+    _method = settings.PAYPAL_VIETNAM_METHOD
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = 'PayPal IPN ( https://www.paypal.com/ipn )'
+    _merchant = settings.VIETNAM_PAYPAL_ID
+    _default_discount_code = 'THTEL'
+    _currency_key = 'mc_currency'
+    _amount_key = 'mc_gross'
+    _order_no_key = 'item_number'
+    _merchant_key = 'receiver_id'
+    _country_key = 'residence_country'
+    _status_key = 'payment_status'
+    _expected_status = ["Completed"]
+
+    # {'mc_gross': '1.00',
+    # 'protection_eligibility': 'Ineligible',
+    # 'payer_id': 'TNYDJNJDWJPPG',
+    # 'payment_date': '02:04:13 Jul 22, 2022 PDT',
+    # 'payment_status': 'Completed',
+    # 'charset': 'windows-1252',
+    # 'first_name': 'Hung',
+    # 'mc_fee': '0.34',
+    # 'notify_version': '3.9',
+    # 'custom': '',
+    # 'payer_status': 'unverified',
+    # 'business': 'phongnda@gmail.com',
+    # 'quantity': '1',
+    # 'verify_sign': 'AGzpFr-n8jCcY9xFEW0XLY6pF8xUAE5ev4tHNYRM-f.O54otsdB81LL9',
+    # 'payer_email': 'hung.vu@elsanow.io',
+    # 'txn_id': '9WH07075R46693611',
+    # 'payment_type': 'instant',
+    # 'last_name': 'Vu',
+    # 'receiver_email': 'phongnda@gmail.com',
+    # 'payment_fee': '0.34',
+    # 'shipping_discount': '0.00',
+    # 'receiver_id': 'Q9VSRSDWANVEG',
+    # 'insurance_amount': '0.00',
+    # 'txn_type': 'web_accept',
+    # 'item_name': 'test-elsa',
+    # 'discount': '0.00',
+    # 'mc_currency': 'USD',
+    # 'item_number': 'test-elsa-1',
+    # 'residence_country': 'VN',
+    # 'receipt_id': '4964-0877-1023-8190',
+    # 'shipping_method': 'Default',
+    # 'transaction_subject': '',
+    # 'payment_gross': '1.00',
+    # 'ipn_track_id': 'a61ef43fc4cd1'}
 
 
 class PaymentFix(BasePaymentMultiVN):

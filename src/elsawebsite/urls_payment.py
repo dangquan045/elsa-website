@@ -35,10 +35,12 @@ urlpatterns = [
     url(r"^new-payment/thank-you/fundiin", vietnam_payment.Fundiin.as_view(), name="fundiin_get"),
     url(r"^thank-you/shopee", vietnam_payment.ShopeeNotify.as_view(), name="shopee_get"),
     url(r"^thank-you/vietnam-paypal", vietnam_payment.PaypalVietnamNotify.as_view(), name="paypal-vietnam"),
+    url(r"^thank-you/2c2p-vn", vietnam_payment.My2C2PReturn.as_view(), name="2c2p-vietnam"),
     url(r"^notify_payoo$", vietnam_payment.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^notify_momo$", vietnam_payment.MomoReturn.as_view(), name="notify_momo_post"),
     url(r"^notify_shopee$", vietnam_payment.ShopeeNotify.as_view(), name="notify_shopee_post"),
     url(r"^notify_paypal_vietnam$", vietnam_payment.PaypalVietnamNotify.as_view(), name="notify_paypal_post"),
+    url(r"^notify_2c2p_vietnam$", vietnam_payment.My2C2PNotify.as_view(), name="notify_2c2p_post"),
 
     # paypal
     url(r"^notify_paypal$", paypal_payment.PaypalNotify.as_view(), name="notify_paypal_post"),
@@ -91,6 +93,8 @@ urlpatterns = [
     url(r"^check-discount-multi$", voucher_discount_api.DiscountMultiAPI.as_view(), name="check-discount-multi"),
     url(r"^check-discount-paypal-vietnam$", voucher_discount_api.DiscountAPIPaypalVietnam.as_view(),
         name="check-discount-paypal-vietnam"),
+    url(r"^check-discount-2c2p-vietnam$", voucher_discount_api.DiscountAPI2C2PVietnam.as_view(),
+        name="check-discount-2c2p-vietnam"),
     url(r"^check-discount-paypal$", voucher_discount_api.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
     url(r"^check-discount-mojo$", voucher_discount_api.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
     url(r"^check-discount-xendit$", voucher_discount_api.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
