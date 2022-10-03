@@ -160,12 +160,16 @@ class StripeSubNotify(BaseStripePayment):
                             'usd_ratio': 1
                         }
             voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
+        elif event == 'Refunded':
+            package_dict[membership]['amount'] = -amount
+            package_dict[membership]['usd'] = -usd_amount
+            package_dict[membership]['vouchers'] = [f'{membership} stripe refunded']
         else:
             voucher_list = [f'{membership} stripe subscription']
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method,
-                                         lead_source=lead_source, package_dict=package_dict, )
+                                         lead_source=lead_source, package_dict=package_dict, worksheet=2)
         self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
@@ -276,7 +280,7 @@ class StripeSubNotify(BaseStripePayment):
                                               'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
                                               'start_date': alternative_start_date.strftime("%B %d, %Y")})
 
-            if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal"]:
+            if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal", "Refunded"]:
                 if status == 'active':
                     country = get_ip(request)
                     self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, country,
@@ -354,14 +358,14 @@ class StripeOnetimeOrder(BaseStripePayment):
                                                                                   session=session,
                                                                                   data=extra_info)
         return JsonResponse({
-                    'status_code': 'OK',
-                    'can_apply': True,
-                    'is_valid': True,
-                    'new_price': amount_order,
-                    'actual_amount': amount_order,
-                    'message': 'OK',
-                    **json_data
-                })
+            'status_code': 'OK',
+            'can_apply': True,
+            'is_valid': True,
+            'new_price': amount_order,
+            'actual_amount': amount_order,
+            'message': 'OK',
+            **json_data
+        })
 
 
 # @log_api_method
@@ -489,11 +493,11 @@ class StripeNotify(BaseStripePayment):
                             }
                     voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
                     self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                              membership, usd_amount, formatted_date=formatted_date, device=device,
-                                              method=self._method, package_dict=package_dict, lead_source=lead_source)
+                                                     membership, usd_amount, formatted_date=formatted_date, device=device,
+                                                     method=self._method, package_dict=package_dict, lead_source=lead_source, worksheet=2)
                     self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
-                                        membership, usd_amount, formatted_date=formatted_date, device=device,
-                                        method=self._method, package_dict=package_dict, lead_source=lead_source)
+                                               membership, usd_amount, formatted_date=formatted_date, device=device,
+                                               method=self._method, package_dict=package_dict, lead_source=lead_source)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                       user_info={'email': c_email},
                                       payment_info={'data': payment_info},
@@ -520,9 +524,9 @@ class StripeCheckout(BaseLandingView):
     def get(self, request):
         page_template = 'pages/payment/stripe/checkout.html'
         return render(request, page_template, {
-                'environ': settings.ENVIRON,
-                'prices': self.get_prices(request),  # base on self.prefix
-            })
+            'environ': settings.ENVIRON,
+            'prices': self.get_prices(request),  # base on self.prefix
+        })
 
 
 class AjaxCheckLeadByOrder(View):
