@@ -303,7 +303,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                                package_dict=None, lead_source=''):
+                                package_dict=None, lead_source='', worksheet=0):
     if package_dict is None:
         package_dict = {}
     if discount_code.startswith('LP18'):
@@ -313,7 +313,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
         _ = formatted_date.split("-")
         if len(_) > 2:
             month = _[1]
-    rev_tracking_sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=0)
+    rev_tracking_sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=worksheet)
     gross_revenue = amt
     if device == '!iPhone':
         device = 'Android'
