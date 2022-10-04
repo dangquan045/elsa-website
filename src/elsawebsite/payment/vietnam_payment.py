@@ -10,6 +10,7 @@ import uuid
 from urllib import parse
 from urllib.parse import urlparse
 
+import jwt
 import xmltodict
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
@@ -1536,6 +1537,8 @@ class ShopeeNotify(BasePaymentMultiVN):
     _method = settings.SHOPEE_METHOD
     _country_code = 'VN'
     _default_currency = 'VND'
+    _check_ip = True
+    _check_signature = True
 
     def get(self, request):
         """
@@ -1585,28 +1588,30 @@ class ShopeeNotify(BasePaymentMultiVN):
         logger.debug("device: ", device)
 
         # country = get_ip(request)
-        ip = request.META.get("HTTP_CF_CONNECTING_IP")
-        if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
-            logger.warning(f'Shopee Post :: IP not in range')
-            return HttpResponse(json.dumps({
-                "errcode": 1,
-                "debug_msg": 'IP not in range',
-            }), content_type='application/json')
+        if self._check_ip:
+            ip = request.META.get("HTTP_CF_CONNECTING_IP")
+            if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
+                logger.warning(f'Shopee Post :: IP not in range')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": 'IP not in range',
+                }), content_type='application/json')
         order_no = data_post.get('reference_id')
         client_id = request.META.get("HTTP_X_AIRPAY_CLIENTID")
         signature = request.META.get("HTTP_X_AIRPAY_REQ_H")
         key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
             else settings.SHOPEE_SECRET_KEY_APP
 
-        check_signature = generate_shopee_signature_check(data, key)
+        if self._check_signature:
+            check_signature = generate_shopee_signature_check(data, key)
 
-        if signature != check_signature:
-            logger.warning(
-                f'Shopee Post :: signature {signature} != check_signature {check_signature}')
-            return HttpResponse(json.dumps({
-                "errcode": 2,
-                "debug_msg": 'Signature not match',
-            }), content_type='application/json')
+            if signature != check_signature:
+                logger.warning(
+                    f'Shopee Post :: signature {signature} != check_signature {check_signature}')
+                return HttpResponse(json.dumps({
+                    "errcode": 2,
+                    "debug_msg": 'Signature not match',
+                }), content_type='application/json')
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -1694,8 +1699,10 @@ class My2C2PReturn(BasePaymentMultiVN):
     # }
 
     def post(self, request):
-        order_id = request.POST.get(self._order_no_key)
-        if order_id:
+        res = json.loads(base64.b64decode(request.POST.get('paymentResponse')))
+        order_id = res.get(self._order_no_key)
+        status = res.get('respCode')
+        if order_id and status == '2000':
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower())
@@ -1743,18 +1750,6 @@ class My2C2PNotify(My2C2PReturn):
     #     "respCode": "2000",
     #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
     # }
-
-    def get(self, request):
-        order_id = request.GET.get(self._order_no_key)
-        if order_id:
-            data = self._tweak.get_data(order_id)
-            return self._render(request, order_id, data['discount_code'],
-                                data['actual_amount'], data['crm_id'], self._method.lower())
-        else:
-            country = get_ip(request)
-            fail_template = self.get_fail_template(country)
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
 
     def verify_data(self, data_post):
         # TODO: write verify function
@@ -1864,7 +1859,8 @@ class My2C2PNotify(My2C2PReturn):
 
     def post(self, request):
         try:
-            return self.process(request, request.POST.dict() or json.loads(request.body))
+            res = json.loads(request.body)
+            return self.process(request,  jwt.decode(res['payload'], settings.MY2P2C_VIETNAM_SECRET, algorithms=["HS256"]))
         except:
             logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({
@@ -1889,6 +1885,27 @@ class PaypalVietnamNotify(My2C2PNotify):
     _status_key = 'payment_status'
     _expected_status = ["Completed"]
 
+    def get(self, request):
+        order_id = request.GET.get(self._order_no_key)
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower())
+        else:
+            country = get_ip(request)
+            fail_template = self.get_fail_template(country)
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+    def post(self, request):
+        try:
+            return self.process(request, request.POST.dict() or json.loads(request.body))
+        except:
+            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
+            return HttpResponse(json.dumps({
+                "errcode": 1,
+                "debug_msg": 'exception',
+            }), content_type='application/json')
     # {'mc_gross': '1.00',
     # 'protection_eligibility': 'Ineligible',
     # 'payer_id': 'TNYDJNJDWJPPG',
@@ -2223,6 +2240,24 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+class ShopeeFix(ShopeeNotify):
+    _check_ip = False
+    _check_signature = False
+
+    def post(self, request):
+        API_KEY = request.GET.get('api_key')
+        if API_KEY == settings.API_KEY:
+            try:
+                return self.process(request, request.body)
+            except:
+                logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
+
+    def get(self, request):
+        API_KEY = request.GET.get('api_key')
+        if API_KEY == settings.API_KEY:
+            return self.process(request, json.dumps(request.GET.dict()))
 
 
 @validate_membership_decorator

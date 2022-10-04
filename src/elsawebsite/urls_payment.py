@@ -28,6 +28,7 @@ urlpatterns = [
     # Vietnam endpoints for payment process: check payment and send voucher
     url(r"^momo-fix$", login_required(vietnam_payment.MomoFix.as_view()), name="momo-fix"),
     url(r"^payoo-fix$", login_required(vietnam_payment.PayooFix.as_view()), name="payoo-fix"),
+    url(r"^shopee-fix$", login_required(vietnam_payment.ShopeeFix.as_view()), name="shopee-fix"),
     url(r"^get-momo-url$", vietnam_payment.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-payoo-form$", vietnam_payment.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^new-payment/thank-you/momo", vietnam_payment.MomoReturn.as_view(), name="return_momo_get"),
