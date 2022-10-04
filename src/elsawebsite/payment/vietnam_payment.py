@@ -1537,6 +1537,8 @@ class ShopeeNotify(BasePaymentMultiVN):
     _method = settings.SHOPEE_METHOD
     _country_code = 'VN'
     _default_currency = 'VND'
+    _check_ip = True
+    _check_signature = True
 
     def get(self, request):
         """
@@ -1586,28 +1588,30 @@ class ShopeeNotify(BasePaymentMultiVN):
         logger.debug("device: ", device)
 
         # country = get_ip(request)
-        ip = request.META.get("HTTP_CF_CONNECTING_IP")
-        if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
-            logger.warning(f'Shopee Post :: IP not in range')
-            return HttpResponse(json.dumps({
-                "errcode": 1,
-                "debug_msg": 'IP not in range',
-            }), content_type='application/json')
+        if self._check_ip:
+            ip = request.META.get("HTTP_CF_CONNECTING_IP")
+            if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
+                logger.warning(f'Shopee Post :: IP not in range')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": 'IP not in range',
+                }), content_type='application/json')
         order_no = data_post.get('reference_id')
         client_id = request.META.get("HTTP_X_AIRPAY_CLIENTID")
         signature = request.META.get("HTTP_X_AIRPAY_REQ_H")
         key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
             else settings.SHOPEE_SECRET_KEY_APP
 
-        check_signature = generate_shopee_signature_check(data, key)
+        if self._check_signature:
+            check_signature = generate_shopee_signature_check(data, key)
 
-        if signature != check_signature:
-            logger.warning(
-                f'Shopee Post :: signature {signature} != check_signature {check_signature}')
-            return HttpResponse(json.dumps({
-                "errcode": 2,
-                "debug_msg": 'Signature not match',
-            }), content_type='application/json')
+            if signature != check_signature:
+                logger.warning(
+                    f'Shopee Post :: signature {signature} != check_signature {check_signature}')
+                return HttpResponse(json.dumps({
+                    "errcode": 2,
+                    "debug_msg": 'Signature not match',
+                }), content_type='application/json')
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -2236,6 +2240,24 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+class ShopeeFix(ShopeeNotify):
+    _check_ip = False
+    _check_signature = False
+
+    def post(self, request):
+        API_KEY = request.GET.get('api_key')
+        if API_KEY == settings.API_KEY:
+            try:
+                return self.process(request, request.body)
+            except:
+                logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
+
+    def get(self, request):
+        API_KEY = request.GET.get('api_key')
+        if API_KEY == settings.API_KEY:
+            return self.process(request, json.dumps(request.GET.dict()))
 
 
 @validate_membership_decorator
