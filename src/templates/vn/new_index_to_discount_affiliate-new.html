@@ -145,8 +145,12 @@
 								<img alt src="{{partner_logo}}" class="logo">
 								{% endif %}
 							</a>
-							<h2 class="slogann">{% trans "Anyone can" %}</h2>
-							<h2 class="slogan">{% trans "speak English" %}</h2>
+							{% if extra_info and extra_info.slogan %}
+                                <h2>{{ extra_info.slogan }}</h2>
+                            {% else %}
+								<h2 class="slogann">{% trans "Anyone can" %}</h2>
+								<h2 class="slogan">{% trans "speak English" %}</h2>
+							{% endif %}
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								{% trans "REGISTER NOW" %}
 							</a>
