@@ -121,7 +121,10 @@ class BaseLeadView(BasePaymentMultiVN):
                           'time': get_time(),
                           'currency': currency,
                           'combo': combo_obj.data if combo_obj is not None else False,
-                          'client_config': json.loads(request.POST.get('config', '{}'))
+                          'client_config': json.loads(request.POST.get('config', '{}')),
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          }
                       })
 
     @staticmethod
@@ -836,7 +839,10 @@ class PaymentCOD(BaseLeadView):
                 "method": "COD",
                 "amt": amt,
                 "country": country,
-                "currency": "VND"
+                "currency": "VND",
+                "lead_source_config": {
+                    "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                }
             })
         except:
             logger.exception('/payment GET save_cod_info ')

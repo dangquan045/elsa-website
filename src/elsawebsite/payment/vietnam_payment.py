@@ -738,7 +738,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "facebook_pixel": ["325175681738700"],
                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                           "method": method,
-                          **external_codes
+                          **external_codes,
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          }
                       })
 
 
