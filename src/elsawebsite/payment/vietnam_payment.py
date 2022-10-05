@@ -721,7 +721,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                   "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                                   "method": method,
                                   "email": c_email,
-                                  "phone": c_phone
+                                  "phone": c_phone,
+                                  "lead_source_config": {
+                                      "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                                  },
                               })
             except:
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
