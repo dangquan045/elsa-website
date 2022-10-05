@@ -172,15 +172,15 @@ class StripeOnetimeTweak(Tweak2):
 
 class VNTweak(Tweak2):
     @classmethod
-    def build_order_no(cls, order_id):
+    def build_order_no(cls, user_id):
         # Vietnam payment 1 crm id <-> many order no
-        order_no = f"{order_id}_{cls._prefix}_{str(uuid.uuid4())[:4]}"
+        order_no = f"{user_id}_{cls._prefix}_{str(uuid.uuid4())[:4]}"
         return order_no
 
     @classmethod
-    def get_order_id(cls, order_no):
-        order_id = order_no.split(f"_{cls._prefix}_")[0]
-        return order_id
+    def get_user_id(cls, order_no):
+        user_id = order_no.split(f"_{cls._prefix}_")[0]
+        return user_id
 
     @classmethod
     def get_user_info(cls, order_no):
@@ -188,6 +188,28 @@ class VNTweak(Tweak2):
         session = cls.get_order_session(order_no)
         return cls.break_info(session)
 
+    @classmethod
+    def get_user_info_v2(cls, order_no):
+        data = cls.get_data(order_no)
+        if data:
+            name = data.get('name', '')
+            crm_id = data.get('crm_id', '')
+            membership = data.get('membership', '')
+            discount_code = data.get('discount_code', '')
+            price_reducing_code = data.get('price_reducing_code', '')
+            c_email = data.get('email', '')
+            phone = data.get('phone', '')
+            lead_source = data.get('lead_source', '')
+            _type = data.get('data_type', '')
+            return crm_id, membership, phone, c_email, discount_code, price_reducing_code, _type, name, lead_source
+        else:
+            return cls.get_user_info(order_no)
+
+    @classmethod
+    def get_crm_id_and_session(cls, order_no):
+        session = cls.get_order_session(order_no)
+        crm_id = cls.get_user_id(order_no)
+        return crm_id, session
 
 class MomoTweak(VNTweak):
     _model = MomoOrder
@@ -203,12 +225,6 @@ class MomoTweak(VNTweak):
         _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
         return _.split('__')
 
-    @classmethod
-    def get_user_info(cls, order_no):
-        session = cls.get_order_session(order_no)
-        crm_id = cls.get_order_id(order_no)
-        return crm_id, session
-
 
 class PayooTweak(VNTweak):
     _model = PayooOrder2
@@ -223,12 +239,6 @@ class PayooTweak(VNTweak):
     def break_info(combine):
         _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
         return _.split('__')
-
-    @classmethod
-    def get_user_info(cls, order_no):
-        session = cls.get_order_session(order_no)
-        crm_id = cls.get_order_id(order_no)
-        return crm_id, session
 
 
 class ShopeeTweak(VNTweak):
@@ -258,9 +268,9 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-    session = My2P2CVietnamTweak.combine_info(membership, name, phone, email,  data_type,
+    session = My2P2CVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
                                               discount_code, price_reducing_code,
-                                              amount, currency, lead_source)
+                                              lead_source)
     order_no = My2P2CVietnamTweak.create_order_no(crm_id, session=session,
                                          data={
                                              "crm_id": crm_id,
@@ -319,9 +329,9 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-    session = PaypalVietnamTweak.combine_info(membership, name, phone, email,  data_type,
+    session = PaypalVietnamTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                               discount_code, price_reducing_code,
-                                              amount, currency, lead_source)
+                                              lead_source)
     order_no = PaypalVietnamTweak.create_order_no(crm_id, session=session,
                                          data={
                                              "crm_id": crm_id,
@@ -368,7 +378,8 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
     notify_url = f"{settings.DOMAIN}/notify_momo"
 
-    request_id = MomoTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
+    request_id = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
+                                        name,
                                         lead_source)
     order_id = MomoTweak.create_order_no(crm_id, session=request_id,
                                          data={
@@ -428,7 +439,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
     next_day = today + datetime.timedelta(days=2)
     order_ship_date = today.strftime('%d/%m/%Y')
     validity_time = next_day.strftime('%Y%m%d%H%M%S')
-    session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
+    session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
 
     order_no = PayooTweak.create_order_no(crm_id, session,
@@ -533,7 +544,7 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
     payment_expire = covert_time_delta(30, 0).strftime('%Y%m%d%H%M%S')
     from_ship_date = covert_time_delta(0, 0).strftime('%d/%m/%Y')
 
-    session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
+    session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
     order_no = PayooTweak.create_order_no(crm_id, session,
                                           data={

@@ -4,4 +4,10 @@
       ttq.load("{{lead_source_config.titok_pixel|default:'C9UUI5BC77UDNJM2SIKG'}}"); // https://elsacorp.atlassian.net/browse/WB-1736
       ttq.page();
     }(window, document, 'ttq');
-    </script>
+    {% if email and phone %}
+        ttq.identify({
+            email: '{{email}}',
+            phone_number: '{{phone}}',
+        })
+    {% endif %}
+</script>
