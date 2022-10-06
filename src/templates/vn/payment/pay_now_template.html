@@ -14,6 +14,13 @@
 {% endblock %}
 <!-- End Facebook Pixel Code -->
 
+{% block tiktok_pixel_code %}
+    {% if lead_source_config and lead_source_config.titok_pixel %}
+        {% include "vn/ad_channel_tracking/tiktok_pixel.html" %}
+    {% endif %}
+{% endblock %}
+
+
 {% block linkedin_code %}
     {% if tracking_lead %}
         {% include "vn/ad_channel_tracking/linkedin.html" %}

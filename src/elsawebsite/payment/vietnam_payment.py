@@ -698,7 +698,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             tracking_category=('K12 entry lottery',)
         )
 
-    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method):
+    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone=''):
         try:
             voucher_util.wait_for_voucher(order_id)
         except:
@@ -712,13 +712,19 @@ class BasePaymentViewVN(BaseVoucherPayment):
             # wait for subsciption and show result if success, return voucher for manual redeem if false
             try:
                 self.wait_for_auto_redeem(order_id)
-                subscribes_template = 'vn/subscribes/thankyou.html'
+                # subscribes_template = 'vn/subscribes/thankyou.html'
+                subscribes_template = 'pages/payment/subscribe_vn.html'
                 return render(request, subscribes_template,
                               {
                                   "amt": vnd_amount, "currency": "VND",
                                   "facebook_pixel": ["325175681738700"],
                                   "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
-                                  "method": method
+                                  "method": method,
+                                  "email": c_email,
+                                  "phone": c_phone,
+                                  "lead_source_config": {
+                                      "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                                  },
                               })
             except:
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
@@ -738,7 +744,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "facebook_pixel": ["325175681738700"],
                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                           "method": method,
-                          **external_codes
+                          **external_codes,
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          },
+                          "email": c_email,
+                          "phone": c_phone
                       })
 
 
@@ -1190,8 +1201,12 @@ class MomoReturn(BasePaymentMultiVN):
                 return render(request, fail_template,
                               {"error_message": "Your payment did not go through. Please try again"})
             name = extraData
-            crm_id = payment_portal.MomoTweak.get_user_info(order_id)
-            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower())
+            # crm_id, session = self._tweak.get_crm_id_and_session(order_id)
+            # crm_id = payment_portal.MomoTweak.get_user_id(order_id)
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info_v2(order_id)
+            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+                                c_email=payer_email, c_phone=phone)
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1243,9 +1258,11 @@ class MomoReturn(BasePaymentMultiVN):
                 logger.exception("/notify_momo: check_voucher_created {}".format(order_no))
                 voucher_list = False
             vnd_amount = amount
-            crm_id, session = self._tweak.get_user_info(order_no)
-            membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                self._tweak.break_info(session)
+            # crm_id, session = self._tweak.get_crm_id_and_session(order_no)
+            # membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            #     self._tweak.break_info(session)
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info_v2(order_no)
             if not voucher_list:
                 quantity = 1
                 device = ''
@@ -1329,16 +1346,15 @@ class PayooNotify(BasePaymentMultiVN):
             logger.warning('Thankyou payoo is missing order_no')
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
-
-        crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
-        # session = request.GET.get('session', '').strip().replace(' ', '+') or session
         transaction_status = request.GET.get('status', '')
-        checksum = request.GET.get('checksum', '')
         total_amount = request.GET.get('totalAmount', '')
 
-        payoo_key = settings.PAYOO_KEY
-        string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
-        payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
+        # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
+        # session = request.GET.get('session', '').strip().replace(' ', '+') or session
+        # checksum = request.GET.get('checksum', '')
+        # payoo_key = settings.PAYOO_KEY
+        # string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
+        # payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
 
         # if checksum != payoo_checksum:
         #     logger.warning('Thankyou payoo wrong checksum {checksum} compare with '
@@ -1347,18 +1363,20 @@ class PayooNotify(BasePaymentMultiVN):
         #                   {"error_message": "Your payment did not go through. Please try again"})
 
         if transaction_status == '1':
-            _ = payment_portal.PayooTweak.break_info(session)
-            try:
-                membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
-                lead_source = _[7]
-                if lead_source == 'CB_Direct':
-                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
-            except (ValueError, IndexError):
-                logger.info(f'Old payoo payment {_}')
-                return render(request, fail_template,
-                              {"error_message": "Your payment did not go through. Please try again"})
-
-            return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower())
+            # _ = payment_portal.PayooTweak.break_info(session)
+            # try:
+            #     membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
+            #     lead_source = _[7]
+            #     if lead_source == 'CB_Direct':
+            #         return redirect('https://m.me/elsaspeakvn?ref=thank-you')
+            # except (ValueError, IndexError):
+            #     logger.info(f'Old payoo payment {_}')
+            #     return render(request, fail_template,
+            #                   {"error_message": "Your payment did not go through. Please try again"})
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info_v2(order_no)
+            return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
+                                c_email=payer_email, c_phone=phone)
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1423,7 +1441,7 @@ class PayooNotify(BasePaymentMultiVN):
                     PaymentNotification = data['PaymentNotification']['shops']['shop']
 
                     order_no = PaymentNotification['order_no']
-                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['order_cash_amount']
                     # session = PaymentNotification.get('session', session)
@@ -1432,7 +1450,7 @@ class PayooNotify(BasePaymentMultiVN):
                     PaymentNotification = data['PaymentNotification']
 
                     order_no = PaymentNotification['OrderNo']
-                    # crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['OrderCashAmount']
                     customer_name = ''
@@ -1483,9 +1501,11 @@ class PayooNotify(BasePaymentMultiVN):
                     method = self._method
                     currency = self._default_currency
                     vnd_amount = total_amount
-                    crm_id, session = self._tweak.get_user_info(order_no)
-                    membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                        self._tweak.break_info(session)
+                    # crm_id, session = self._tweak.get_crm_id_and_session(order_no)
+                    # membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                    #     self._tweak.break_info(session)
+                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                        self._tweak.get_user_info_v2(order_no)
                     if not discount_code:
                         discount_code = 'TELVI'
                     customer_email = payer_email
@@ -1578,8 +1598,9 @@ class ShopeeNotify(BasePaymentMultiVN):
             return render(request, fail_template,
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
         crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            self._tweak.get_user_info(order_id)
-        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower())
+            self._tweak.get_user_info_v2(order_id)
+        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+                            c_email=payer_email, c_phone=phone)
 
     def process(self, request, data):
         data_post = json.loads(data)
@@ -1627,7 +1648,7 @@ class ShopeeNotify(BasePaymentMultiVN):
             vnd_amount = int(data_post.get('amount')) / 100
             # amount = self.convert_to_usd(vnd_amount, 'vnd')
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                self._tweak.get_user_info(order_no)
+                self._tweak.get_user_info_v2(order_no)
             if not discount_code:
                 discount_code = 'TELVI'
             customer_email = payer_email
@@ -1705,7 +1726,8 @@ class My2C2PReturn(BasePaymentMultiVN):
         if order_id and status == '2000':
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
-                                data['actual_amount'], data['crm_id'], self._method.lower())
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'])
         else:
             country = get_ip(request)
             fail_template = self.get_fail_template(country)
@@ -1890,7 +1912,8 @@ class PaypalVietnamNotify(My2C2PNotify):
         if order_id:
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
-                                data['actual_amount'], data['crm_id'], self._method.lower())
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'])
         else:
             country = get_ip(request)
             fail_template = self.get_fail_template(country)
@@ -2064,7 +2087,7 @@ class MomoFix(PaymentFix):
             # request_id = request.GET.get('request_id', '')
             if order_id:
                 return self.base_momo_request_id(request, order_id)
-            # crm_id = payment_portal.MomoTweak.get_user_info(order_id)
+            # crm_id = payment_portal.MomoTweak.get_user_id(order_id)
             # return self.base_zoho(request, order_id, crm_id, method='MOMO')
 
     def manual(self, request):
@@ -2072,7 +2095,7 @@ class MomoFix(PaymentFix):
         _type = 'LEAD'
         count_discount_code_applied = True
         order_id = data.get('order_id')
-        crm_id = payment_portal.MomoTweak.get_user_info(order_id)
+        crm_id = payment_portal.MomoTweak.get_user_id(order_id)
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -2154,7 +2177,7 @@ class PayooFix(PaymentFix):
         count_discount_code_applied = True
         data = request.GET
         order_id = data.get('order_id')
-        crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
+        crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_id)
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -2193,7 +2216,7 @@ class PayooFix(PaymentFix):
         count_discount_code_applied = True
         data = request.GET.dict()
         order_id = data.get('order_id')
-        # crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
+        # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_id)
         data = payment_portal.PayooTweak.get_data(order_id)
         # {"name": "Paul Nhan Nguyen",
         #     "combo": false,

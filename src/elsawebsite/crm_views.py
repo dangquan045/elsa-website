@@ -121,7 +121,10 @@ class BaseLeadView(BasePaymentMultiVN):
                           'time': get_time(),
                           'currency': currency,
                           'combo': combo_obj.data if combo_obj is not None else False,
-                          'client_config': json.loads(request.POST.get('config', '{}'))
+                          'client_config': json.loads(request.POST.get('config', '{}')),
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          }
                       })
 
     @staticmethod
@@ -823,7 +826,9 @@ class PaymentCOD(BaseLeadView):
             Affiliate.postback_new(lead_source, request.GET.get('web_tracking_lead_source'),
                                    lead_id, cookie=request.COOKIES)
             amt = request.GET.get('amt', 0)
-            # if not amt:
+            email = request.GET.get('email', '')
+            phone = request.GET.get('phone', '')
+            # if not amt and not email and not phone:
             #     try:
             #         lead_info = zoho.get_lead_by_lead_id(lead_id)
             #         json_data = json.loads(lead_info)["data"][0]
@@ -836,7 +841,12 @@ class PaymentCOD(BaseLeadView):
                 "method": "COD",
                 "amt": amt,
                 "country": country,
-                "currency": "VND"
+                "currency": "VND",
+                "lead_source_config": {
+                    "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                },
+                "email": email,
+                "phone": phone
             })
         except:
             logger.exception('/payment GET save_cod_info ')

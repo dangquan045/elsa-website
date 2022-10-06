@@ -238,6 +238,13 @@ payment.SaveVAT = function () {
 }
 
 payment.Order = function () {
+    if (window.ttq) {
+        ttq.track('InitiateCheckout', {
+            value: payment.orderInformation['voucher_apply_price'] || payment.pay_price,
+            currency: 'VND'
+        }) 
+    }
+    
     if ($('#vat-checkbox').prop("checked")) {
         if (!payment.validate('vat-number')) {
             alert('Vui lòng điền Mã số thuế');
