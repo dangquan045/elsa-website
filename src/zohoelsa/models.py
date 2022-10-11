@@ -59,6 +59,19 @@ class LeadsAbstract(models.Model):
 		except:
 			return None
 
+	@classmethod
+	def get_by_phone(cls, phone):
+		try:
+			_ = cls.objects.filter(phone=phone).latest('created')
+			return {
+				'Phone': _.phone,
+				'Email': _.email,
+				'Full_Name': _.name,
+				'CRMID': _.CRMID
+			}
+		except:
+			return None
+
 
 class Leads(LeadsAbstract):
 	class Meta:
