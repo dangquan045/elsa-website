@@ -481,6 +481,15 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
         return plaintext_file, htmly_file
 
+    def get_template(self, country, discount_code=None):
+        if discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
+            page_template = 'pages/payment/new-th.html'
+        elif country == 'TH':
+            page_template = 'pages/payment/new-th.html'
+        else:
+            page_template = 'pages/payment/new-vn.html'
+        return page_template
+
     def post_to_gsheet(self, *args, **kwargs):
         self.post_to_rev_tracking_vietnam(*args, **kwargs)
         self.post_to_gsheet_vietnam(*args, **kwargs)
@@ -698,7 +707,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
             tracking_category=('K12 entry lottery',)
         )
 
-    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone=''):
+    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
+                country='VN'):
+        if c_phone and country == 'VN':
+            c_phone = utils.SMS.format_vn_phone(c_phone)
         try:
             voucher_util.wait_for_voucher(order_id)
         except:
@@ -729,7 +741,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             except:
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
-        page_template = 'pages/payment/new-vn.html'
+        page_template = self.get_template(discount_code, country)
         voucher_list = voucher_util.get_voucher_list(order_id)
         elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
         if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
@@ -1727,9 +1739,10 @@ class My2C2PReturn(BasePaymentMultiVN):
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'])
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
         else:
-            country = get_ip(request)
+            # country = get_ip(request)
+            country = self._country_code
             fail_template = self.get_fail_template(country)
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1913,9 +1926,10 @@ class PaypalVietnamNotify(My2C2PNotify):
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'])
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
         else:
-            country = get_ip(request)
+            # country = get_ip(request)
+            country = self._country_code
             fail_template = self.get_fail_template(country)
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
