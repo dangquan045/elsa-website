@@ -161,7 +161,19 @@ class DiscountAPI(BaseLeadView):
         }
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
-        print(f'generate_payment_params {data}')
+        try:
+            crm_id = data["crm_id"]
+            if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
+                if data['phone']:
+                    crm_id = Leads.get_by_phone(data['phone'])
+                elif data['email']:
+                    crm_id = Leads.get_by_email(data['email'])
+            if not crm_id or crm_id == 'false':
+                crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        except:
+            logger.exception('discount api check crm id')
+            # TODO: monitor log
+
         if 'check_external_vouchers' not in data:
             data['check_external_vouchers'] = []
         payoo_params = {}
