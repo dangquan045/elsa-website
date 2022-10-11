@@ -201,7 +201,7 @@
     function get_payment_products() {
         const env = "{{ environ|default:"PROD" }}";
         const sl_api_url = env === 'PROD'
-            ? 'https://d3lfv6wudr2x2c.cloudfront.net/production/products/products.json'
+            ? 'https://d3lfv6wudr2x2c.cloudfront.net/stable/products/products.json'
             : 'https://d3lfv6wudr2x2c.cloudfront.net/staging/products/products.json';
         $.get(sl_api_url)
             .done(function (res) {
