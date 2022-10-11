@@ -1325,7 +1325,7 @@
 				$('#countdown').hide()
 				$('#countdown').parent().html('<h3><strong> ' + '{% trans "HURRY UP!" %}' + '</strong></h3>')
 			}
-			else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now()) {
+			else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now() || !real_countdown) {
 				var today = moment();
 				var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
 				$('#countdown').countdown(tomorrow, function(event) {
