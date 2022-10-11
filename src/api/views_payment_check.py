@@ -151,7 +151,8 @@ class CheckPaypal(NewPayPal):
         # User login/signup before purchasing -> auto redeem
         is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
         if is_auto_redeem and customer_country == 'VN':
-            page_template = 'vn/subscribes/thankyou.html'
+            # page_template = 'vn/subscribes/thankyou.html'
+            page_template = 'pages/payment/subscribe_vn.html'
 
         self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
                         is_auto_redeem=is_auto_redeem)

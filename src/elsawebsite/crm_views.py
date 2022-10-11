@@ -120,7 +120,11 @@ class BaseLeadView(BasePaymentMultiVN):
                           'configuration_global': configuration(),
                           'time': get_time(),
                           'currency': currency,
-                          'combo': combo_obj.data if combo_obj is not None else False
+                          'combo': combo_obj.data if combo_obj is not None else False,
+                          'client_config': json.loads(request.POST.get('config', '{}')),
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          }
                       })
 
     @staticmethod
@@ -372,16 +376,16 @@ class BaseLeadView(BasePaymentMultiVN):
 
         return lead
 
-    @pf.run_async_in_thread
-    def save_lead_db(self, is_fake, crm_id, name, phone, email, lead_source, membership,
-                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
-        if is_fake:
-            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
-                                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                              gclid_field, 'NEW', **kwargs)
-        lead = self.create_lead_database(name, phone, email, lead_source, membership,
-                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                                         **{'CRMID': crm_id, **kwargs})
+    # @pf.run_async_in_thread
+    # def save_lead_db(self, is_fake, crm_id, name, phone, email, lead_source, membership,
+    #                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
+    #     if is_fake:
+    #         lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+    #                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+    #                                           gclid_field, 'NEW', **kwargs)
+    #     lead = self.create_lead_database(name, phone, email, lead_source, membership,
+    #                                      facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+    #                                      **{'CRMID': crm_id, **kwargs})
 
     @staticmethod
     def create_lead_crm(*args, **kwargs):
@@ -448,7 +452,8 @@ class BaseLeadView(BasePaymentMultiVN):
                 pass
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                                         **{'CRMID': crm_id, **kwargs})
+                                         **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,
+                                            'order_info': order_info})
 
     def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}):
         # global EXCHANGE_CRM_MEM
@@ -678,7 +683,8 @@ class AjaxPayment(BaseLeadView):
             # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                         gclid_field, **kwargs)
+                                         gclid_field, **{**kwargs, 'post_data': post_data, 'query_dict': query_dict,
+                                            'order_info': order_info})
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
@@ -820,7 +826,9 @@ class PaymentCOD(BaseLeadView):
             Affiliate.postback_new(lead_source, request.GET.get('web_tracking_lead_source'),
                                    lead_id, cookie=request.COOKIES)
             amt = request.GET.get('amt', 0)
-            # if not amt:
+            email = request.GET.get('email', '')
+            phone = request.GET.get('phone', '')
+            # if not amt and not email and not phone:
             #     try:
             #         lead_info = zoho.get_lead_by_lead_id(lead_id)
             #         json_data = json.loads(lead_info)["data"][0]
@@ -833,7 +841,12 @@ class PaymentCOD(BaseLeadView):
                 "method": "COD",
                 "amt": amt,
                 "country": country,
-                "currency": "VND"
+                "currency": "VND",
+                "lead_source_config": {
+                    "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                },
+                "email": email,
+                "phone": phone
             })
         except:
             logger.exception('/payment GET save_cod_info ')

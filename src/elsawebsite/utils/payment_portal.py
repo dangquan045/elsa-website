@@ -6,6 +6,7 @@ import logging
 import urllib.parse
 import datetime
 import uuid
+import jwt
 
 from django.conf import settings
 from django.utils import timezone
@@ -16,7 +17,7 @@ import xendit
 import time
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
-    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder
+    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder
 
 logger = logging.getLogger(__name__)
 
@@ -171,15 +172,15 @@ class StripeOnetimeTweak(Tweak2):
 
 class VNTweak(Tweak2):
     @classmethod
-    def build_order_no(cls, order_id):
+    def build_order_no(cls, user_id):
         # Vietnam payment 1 crm id <-> many order no
-        order_no = f"{order_id}_{cls._prefix}_{str(uuid.uuid4())[:4]}"
+        order_no = f"{user_id}_{cls._prefix}_{str(uuid.uuid4())[:4]}"
         return order_no
 
     @classmethod
-    def get_order_id(cls, order_no):
-        order_id = order_no.split(f"_{cls._prefix}_")[0]
-        return order_id
+    def get_user_id(cls, order_no):
+        user_id = order_no.split(f"_{cls._prefix}_")[0]
+        return user_id
 
     @classmethod
     def get_user_info(cls, order_no):
@@ -187,6 +188,28 @@ class VNTweak(Tweak2):
         session = cls.get_order_session(order_no)
         return cls.break_info(session)
 
+    @classmethod
+    def get_user_info_v2(cls, order_no):
+        data = cls.get_data(order_no)
+        if data:
+            name = data.get('name', '')
+            crm_id = data.get('crm_id', '')
+            membership = data.get('membership', '')
+            discount_code = data.get('discount_code', '')
+            price_reducing_code = data.get('price_reducing_code', '')
+            c_email = data.get('email', '')
+            phone = data.get('phone', '')
+            lead_source = data.get('lead_source', '')
+            _type = data.get('data_type', '')
+            return crm_id, membership, phone, c_email, discount_code, price_reducing_code, _type, name, lead_source
+        else:
+            return cls.get_user_info(order_no)
+
+    @classmethod
+    def get_crm_id_and_session(cls, order_no):
+        session = cls.get_order_session(order_no)
+        crm_id = cls.get_user_id(order_no)
+        return crm_id, session
 
 class MomoTweak(VNTweak):
     _model = MomoOrder
@@ -202,12 +225,6 @@ class MomoTweak(VNTweak):
         _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
         return _.split('__')
 
-    @classmethod
-    def get_user_info(cls, order_no):
-        session = cls.get_order_session(order_no)
-        crm_id = cls.get_order_id(order_no)
-        return crm_id, session
-
 
 class PayooTweak(VNTweak):
     _model = PayooOrder2
@@ -222,12 +239,6 @@ class PayooTweak(VNTweak):
     def break_info(combine):
         _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
         return _.split('__')
-
-    @classmethod
-    def get_user_info(cls, order_no):
-        session = cls.get_order_session(order_no)
-        crm_id = cls.get_order_id(order_no)
-        return crm_id, session
 
 
 class ShopeeTweak(VNTweak):
@@ -247,14 +258,80 @@ class PaypalVietnamTweak(VNTweak):
         return signature
 
 
+class My2P2CVietnamTweak(VNTweak):
+    _model = My2P2CVietnamOrder
+    _prefix = settings.MY2P2_VIETNAM_METHOD
+
+
+def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False):
+    # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    session = My2P2CVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
+                                              discount_code, price_reducing_code,
+                                              lead_source)
+    order_no = My2P2CVietnamTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                         }
+                                         )
+    header_data = {
+      "alg": "HS256",
+      "typ": "JWT"
+    }
+
+    payload_data = {
+        'frontendReturnUrl': f"{settings.DOMAIN}/payment/thank-you/2c2p-vn",
+        'backendReturnUrl': f"{settings.DOMAIN}/payment/notify_2c2p_vietnam",
+        "merchantID": settings.MY2P2C_VIETNAM_MERCHANT_ID,
+        "invoiceNo": order_no,
+        "description": order_description,
+        "amount": amount,
+        "currencyCode": currency.upper(),
+        "paymentChannel": ["WEBPAY", "CC", "DPAY", "QR", "COUNTER", "IMBANK"]  # Specify which payment option
+    }
+    # jwt_payload = jwt_encode(settings.MY2P2C_VIETNAM_SECRET, header_data, payload_data)
+    jwt_payload = jwt.encode(payload_data, settings.MY2P2C_VIETNAM_SECRET, algorithm="HS256", headers=header_data)
+    response = requests.post(settings.MY2P2C_ENDPOINT, json={'payload': jwt_payload})
+    try:
+        res = response.json()
+        payload = jwt.decode(res['payload'], settings.MY2P2C_VIETNAM_SECRET, algorithms=["HS256"])
+    except:
+        logger.exception(f'2C2P response {response.text}')
+        raise
+    return {
+        **payload,
+        'status': 'OK' if payload.get('respCode') == '0000' else 'Fail',
+        # 'order_no': order_no,
+        # 'amount': amount,
+        # 'currency_code': currency.upper(),
+        # 'item_name': order_description
+    }
+
+
 def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-    session = PaypalVietnamTweak.combine_info(membership, name, phone, email,  data_type,
+    session = PaypalVietnamTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                               discount_code, price_reducing_code,
-                                              amount, currency, lead_source)
+                                              lead_source)
     order_no = PaypalVietnamTweak.create_order_no(crm_id, session=session,
                                          data={
                                              "crm_id": crm_id,
@@ -301,7 +378,8 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
     notify_url = f"{settings.DOMAIN}/notify_momo"
 
-    request_id = MomoTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
+    request_id = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
+                                        name,
                                         lead_source)
     order_id = MomoTweak.create_order_no(crm_id, session=request_id,
                                          data={
@@ -361,7 +439,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
     next_day = today + datetime.timedelta(days=2)
     order_ship_date = today.strftime('%d/%m/%Y')
     validity_time = next_day.strftime('%Y%m%d%H%M%S')
-    session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
+    session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
 
     order_no = PayooTweak.create_order_no(crm_id, session,
@@ -466,7 +544,7 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
     payment_expire = covert_time_delta(30, 0).strftime('%Y%m%d%H%M%S')
     from_ship_date = covert_time_delta(0, 0).strftime('%d/%m/%Y')
 
-    session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
+    session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
     order_no = PayooTweak.create_order_no(crm_id, session,
                                           data={
@@ -995,3 +1073,27 @@ def get_payment_product(code):
     if status_code == 404:
         logger.exception(f"Discount Code {code} not found on Payment server")
     return {'status_code': status_code, 'content': response.content}
+
+
+def base64url_encode(input: bytes):
+    return base64.urlsafe_b64encode(input).decode('utf-8').replace('=', '')
+
+
+def jwt_encode(api_sec, header, payload):
+    segments = []
+
+    json_header = json.dumps(header, separators=(",", ":")).encode()
+    json_payload = json.dumps(payload, separators=(",", ":")).encode()
+
+    segments.append(base64url_encode(json_header))
+    segments.append(base64url_encode(json_payload))
+
+    signing_input = ".".join(segments).encode()
+    key = api_sec.encode()
+    signature = hmac.new(key, signing_input, hashlib.sha256).digest()
+
+    segments.append(base64url_encode(signature))
+
+    encoded_string = ".".join(segments)
+
+    return encoded_string

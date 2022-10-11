@@ -10,6 +10,7 @@ import uuid
 from urllib import parse
 from urllib.parse import urlparse
 
+import jwt
 import xmltodict
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
@@ -28,7 +29,7 @@ from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
-    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak
+    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2P2CVietnamTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS
 from helper import profile as pf
@@ -697,7 +698,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             tracking_category=('K12 entry lottery',)
         )
 
-    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method):
+    def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone=''):
         try:
             voucher_util.wait_for_voucher(order_id)
         except:
@@ -711,13 +712,19 @@ class BasePaymentViewVN(BaseVoucherPayment):
             # wait for subsciption and show result if success, return voucher for manual redeem if false
             try:
                 self.wait_for_auto_redeem(order_id)
-                subscribes_template = 'vn/subscribes/thankyou.html'
+                # subscribes_template = 'vn/subscribes/thankyou.html'
+                subscribes_template = 'pages/payment/subscribe_vn.html'
                 return render(request, subscribes_template,
                               {
                                   "amt": vnd_amount, "currency": "VND",
                                   "facebook_pixel": ["325175681738700"],
                                   "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
-                                  "method": method
+                                  "method": method,
+                                  "email": c_email,
+                                  "phone": c_phone,
+                                  "lead_source_config": {
+                                      "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                                  },
                               })
             except:
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
@@ -737,7 +744,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "facebook_pixel": ["325175681738700"],
                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                           "method": method,
-                          **external_codes
+                          **external_codes,
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          },
+                          "email": c_email,
+                          "phone": c_phone
                       })
 
 
@@ -1056,7 +1068,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 **self.bonus(price_reducing_code, membership=membership),
                                 **self.external_codes,
                                 membership=membership,
-                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
+                                package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership))
                 if phone and customer_country == 'VN':
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
@@ -1189,8 +1201,12 @@ class MomoReturn(BasePaymentMultiVN):
                 return render(request, fail_template,
                               {"error_message": "Your payment did not go through. Please try again"})
             name = extraData
-            crm_id = payment_portal.MomoTweak.get_user_info(order_id)
-            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower())
+            # crm_id, session = self._tweak.get_crm_id_and_session(order_id)
+            # crm_id = payment_portal.MomoTweak.get_user_id(order_id)
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info_v2(order_id)
+            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+                                c_email=payer_email, c_phone=phone)
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1242,9 +1258,11 @@ class MomoReturn(BasePaymentMultiVN):
                 logger.exception("/notify_momo: check_voucher_created {}".format(order_no))
                 voucher_list = False
             vnd_amount = amount
-            crm_id, session = self._tweak.get_user_info(order_no)
-            membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                self._tweak.break_info(session)
+            # crm_id, session = self._tweak.get_crm_id_and_session(order_no)
+            # membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            #     self._tweak.break_info(session)
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info_v2(order_no)
             if not voucher_list:
                 quantity = 1
                 device = ''
@@ -1328,16 +1346,15 @@ class PayooNotify(BasePaymentMultiVN):
             logger.warning('Thankyou payoo is missing order_no')
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
-
-        crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
-        # session = request.GET.get('session', '').strip().replace(' ', '+') or session
         transaction_status = request.GET.get('status', '')
-        checksum = request.GET.get('checksum', '')
         total_amount = request.GET.get('totalAmount', '')
 
-        payoo_key = settings.PAYOO_KEY
-        string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
-        payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
+        # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
+        # session = request.GET.get('session', '').strip().replace(' ', '+') or session
+        # checksum = request.GET.get('checksum', '')
+        # payoo_key = settings.PAYOO_KEY
+        # string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
+        # payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
 
         # if checksum != payoo_checksum:
         #     logger.warning('Thankyou payoo wrong checksum {checksum} compare with '
@@ -1346,18 +1363,20 @@ class PayooNotify(BasePaymentMultiVN):
         #                   {"error_message": "Your payment did not go through. Please try again"})
 
         if transaction_status == '1':
-            _ = payment_portal.PayooTweak.break_info(session)
-            try:
-                membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
-                lead_source = _[7]
-                if lead_source == 'CB_Direct':
-                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
-            except (ValueError, IndexError):
-                logger.info(f'Old payoo payment {_}')
-                return render(request, fail_template,
-                              {"error_message": "Your payment did not go through. Please try again"})
-
-            return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower())
+            # _ = payment_portal.PayooTweak.break_info(session)
+            # try:
+            #     membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
+            #     lead_source = _[7]
+            #     if lead_source == 'CB_Direct':
+            #         return redirect('https://m.me/elsaspeakvn?ref=thank-you')
+            # except (ValueError, IndexError):
+            #     logger.info(f'Old payoo payment {_}')
+            #     return render(request, fail_template,
+            #                   {"error_message": "Your payment did not go through. Please try again"})
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info_v2(order_no)
+            return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
+                                c_email=payer_email, c_phone=phone)
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -1422,7 +1441,7 @@ class PayooNotify(BasePaymentMultiVN):
                     PaymentNotification = data['PaymentNotification']['shops']['shop']
 
                     order_no = PaymentNotification['order_no']
-                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['order_cash_amount']
                     # session = PaymentNotification.get('session', session)
@@ -1431,7 +1450,7 @@ class PayooNotify(BasePaymentMultiVN):
                     PaymentNotification = data['PaymentNotification']
 
                     order_no = PaymentNotification['OrderNo']
-                    # crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['OrderCashAmount']
                     customer_name = ''
@@ -1482,9 +1501,11 @@ class PayooNotify(BasePaymentMultiVN):
                     method = self._method
                     currency = self._default_currency
                     vnd_amount = total_amount
-                    crm_id, session = self._tweak.get_user_info(order_no)
-                    membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                        self._tweak.break_info(session)
+                    # crm_id, session = self._tweak.get_crm_id_and_session(order_no)
+                    # membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                    #     self._tweak.break_info(session)
+                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                        self._tweak.get_user_info_v2(order_no)
                     if not discount_code:
                         discount_code = 'TELVI'
                     customer_email = payer_email
@@ -1536,6 +1557,8 @@ class ShopeeNotify(BasePaymentMultiVN):
     _method = settings.SHOPEE_METHOD
     _country_code = 'VN'
     _default_currency = 'VND'
+    _check_ip = True
+    _check_signature = True
 
     def get(self, request):
         """
@@ -1575,8 +1598,9 @@ class ShopeeNotify(BasePaymentMultiVN):
             return render(request, fail_template,
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
         crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            self._tweak.get_user_info(order_id)
-        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower())
+            self._tweak.get_user_info_v2(order_id)
+        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+                            c_email=payer_email, c_phone=phone)
 
     def process(self, request, data):
         data_post = json.loads(data)
@@ -1585,28 +1609,30 @@ class ShopeeNotify(BasePaymentMultiVN):
         logger.debug("device: ", device)
 
         # country = get_ip(request)
-        ip = request.META.get("HTTP_CF_CONNECTING_IP")
-        if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
-            logger.warning(f'Shopee Post :: IP not in range')
-            return HttpResponse(json.dumps({
-                "errcode": 1,
-                "debug_msg": 'IP not in range',
-            }), content_type='application/json')
+        if self._check_ip:
+            ip = request.META.get("HTTP_CF_CONNECTING_IP")
+            if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
+                logger.warning(f'Shopee Post :: IP not in range')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": 'IP not in range',
+                }), content_type='application/json')
         order_no = data_post.get('reference_id')
         client_id = request.META.get("HTTP_X_AIRPAY_CLIENTID")
         signature = request.META.get("HTTP_X_AIRPAY_REQ_H")
         key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
             else settings.SHOPEE_SECRET_KEY_APP
 
-        check_signature = generate_shopee_signature_check(data, key)
+        if self._check_signature:
+            check_signature = generate_shopee_signature_check(data, key)
 
-        if signature != check_signature:
-            logger.warning(
-                f'Shopee Post :: signature {signature} != check_signature {check_signature}')
-            return HttpResponse(json.dumps({
-                "errcode": 2,
-                "debug_msg": 'Signature not match',
-            }), content_type='application/json')
+            if signature != check_signature:
+                logger.warning(
+                    f'Shopee Post :: signature {signature} != check_signature {check_signature}')
+                return HttpResponse(json.dumps({
+                    "errcode": 2,
+                    "debug_msg": 'Signature not match',
+                }), content_type='application/json')
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -1622,7 +1648,7 @@ class ShopeeNotify(BasePaymentMultiVN):
             vnd_amount = int(data_post.get('amount')) / 100
             # amount = self.convert_to_usd(vnd_amount, 'vnd')
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                self._tweak.get_user_info(order_no)
+                self._tweak.get_user_info_v2(order_no)
             if not discount_code:
                 discount_code = 'TELVI'
             customer_email = payer_email
@@ -1655,48 +1681,134 @@ class ShopeeNotify(BasePaymentMultiVN):
             logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 
 
-class PaypalVietnamNotify(BasePaymentMultiVN):
-    _tweak = PaypalVietnamTweak
-    _method = settings.PAYPAL_VIETNAM_METHOD
-    _country_code = 'VN'
-    _default_currency = 'USD'
+class My2C2PReturn(BasePaymentMultiVN):
+    _tweak = My2P2CVietnamTweak
+    _method = settings.MY2P2_VIETNAM_METHOD
+    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _default_discount_code = 'THTEL'
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
+    # BE payment response
+    # {
+    #     "merchantID": "JT04",
+    #     "invoiceNo": "280520075921",
+    #     "cardNo": "411111XXXXXX1111",
+    #     "amount": "230.87",
+    #     "currencyCode": "THB",
+    #     "tranRef": "2868821",
+    #     "referenceNo": "2785703",
+    #     "approvalCode": "531484",
+    #     "eci": "05",
+    #     "transactionDateTime": "20200528080508",
+    #     "respCode": "0000",
+    #     "respDesc": "Success"
+    # }
+    # FE payment response
+    # {
+    #     "invoiceNo": "280520075921",
+    #     "channelCode": "CC",
+    #     "respCode": "2000",
+    #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
+    # }
 
-    def get(self, request):
-        order_id = request.GET.get('item_number') or request.GET.get('order_no')
-        if order_id:
+    def post(self, request):
+        res = json.loads(base64.b64decode(request.POST.get('paymentResponse')))
+        order_id = res.get(self._order_no_key)
+        status = res.get('respCode')
+        if order_id and status == '2000':
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
-                                data['actual_amount'], data['crm_id'], self._method.lower())
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'])
         else:
             country = get_ip(request)
             fail_template = self.get_fail_template(country)
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
+
+class My2C2PNotify(My2C2PReturn):
+    _tweak = My2P2CVietnamTweak
+    _method = settings.MY2P2_VIETNAM_METHOD
+    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _default_discount_code = 'THTEL'
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
+    # BE payment response
+    # {
+    #     "merchantID": "JT04",
+    #     "invoiceNo": "280520075921",
+    #     "cardNo": "411111XXXXXX1111",
+    #     "amount": "230.87",
+    #     "currencyCode": "THB",
+    #     "tranRef": "2868821",
+    #     "referenceNo": "2785703",
+    #     "approvalCode": "531484",
+    #     "eci": "05",
+    #     "transactionDateTime": "20200528080508",
+    #     "respCode": "0000",
+    #     "respDesc": "Success"
+    # }
+    # FE payment response
+    # {
+    #     "invoiceNo": "280520075921",
+    #     "channelCode": "CC",
+    #     "respCode": "2000",
+    #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
+    # }
+
+    def verify_data(self, data_post):
+        # TODO: write verify function
+        return True
+
     def process(self, request, data_post):
         # country = get_ip(request)
-        agent = request.META.get("HTTP_USER_AGENT")
-        if settings.ELSA_STAGE == 'production' and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
-            logger.warning(f'Paypal Vietnam :: Agent need to check {agent} {data_post}')
+        if not self.verify_data(data_post):
+            logger.warning(f'{self._method} :: verify data {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
-                "debug_msg": '`Agent` need to be checked',
+                "debug_msg": 'data need to be checked',
             }), content_type='application/json')
 
-        if data_post['payment_status'] != 'Completed':
+        if self._agent:
+            agent = request.META.get("HTTP_USER_AGENT")
+            if settings.ELSA_STAGE == 'production' and agent != self._agent:
+                logger.warning(f'{self._method} :: Agent need to check {agent} {data_post}')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": '`Agent` need to be checked',
+                }), content_type='application/json')
+
+        if data_post[self._status_key] not in self._expected_status:
             # TODO: save to check
-            logger.warning(f'paypal vietnam check status: {data_post}')
+            logger.warning(f'{self._method} check {self._status_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
-                "debug_msg": '`status` need to be checked',
+                "debug_msg": f'`{self._status_key}` need to be checked',
             }), content_type='application/json')
 
-        if data_post['receiver_id'] != settings.VIETNAM_PAYPAL_ID:
+        if data_post[self._merchant_key] != self._merchant:
             # TODO: save to check
-            logger.warning(f'paypal vietnam check receiver: {data_post}')
+            logger.warning(f'{self._method} check {self._merchant_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
-                "debug_msg": '`receiver` need to checked',
+                "debug_msg": f'`{self._merchant_key}` need to checked',
             }), content_type='application/json')
 
         # signature = data_post.get('custom')
@@ -1708,7 +1820,7 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
         #         "debug_msg": '`signature` need to checked',
         #     }), content_type='application/json')
 
-        order_no = data_post.get('item_number')
+        order_no = data_post[self._order_no_key]
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -1720,10 +1832,8 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             quantity = 1
             device = ''
             method = self._method
-            currency = data_post.get('mc_currency')
-            amount = float(data_post.get('mc_gross'))
-            # crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            #     self._tweak.get_user_info(order_no)
+            currency = data_post.get(self._currency_key)
+            amount = float(data_post.get(self._amount_key))
 
             payment_info = {
                 'data': data_post,
@@ -1745,10 +1855,13 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
                 payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
                 payment_info['data_order']['lead_source']
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = self._default_discount_code
             customer_email = payer_email
             customer_name = name
-            customer_country = data_post.get('residence_country', self._country_code)
+            if self._country_key:
+                customer_country = data_post.get(self._country_key, self._country_code)
+            else:
+                customer_country = self._country_code
             voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
@@ -1767,48 +1880,89 @@ class PaypalVietnamNotify(BasePaymentMultiVN):
             }), content_type='application/json')
 
     def post(self, request):
-        # {'mc_gross': '1.00',
-        # 'protection_eligibility': 'Ineligible',
-        # 'payer_id': 'TNYDJNJDWJPPG',
-        # 'payment_date': '02:04:13 Jul 22, 2022 PDT',
-        # 'payment_status': 'Completed',
-        # 'charset': 'windows-1252',
-        # 'first_name': 'Hung',
-        # 'mc_fee': '0.34',
-        # 'notify_version': '3.9',
-        # 'custom': '',
-        # 'payer_status': 'unverified',
-        # 'business': 'phongnda@gmail.com',
-        # 'quantity': '1',
-        # 'verify_sign': 'AGzpFr-n8jCcY9xFEW0XLY6pF8xUAE5ev4tHNYRM-f.O54otsdB81LL9',
-        # 'payer_email': 'hung.vu@elsanow.io',
-        # 'txn_id': '9WH07075R46693611',
-        # 'payment_type': 'instant',
-        # 'last_name': 'Vu',
-        # 'receiver_email': 'phongnda@gmail.com',
-        # 'payment_fee': '0.34',
-        # 'shipping_discount': '0.00',
-        # 'receiver_id': 'Q9VSRSDWANVEG',
-        # 'insurance_amount': '0.00',
-        # 'txn_type': 'web_accept',
-        # 'item_name': 'test-elsa',
-        # 'discount': '0.00',
-        # 'mc_currency': 'USD',
-        # 'item_number': 'test-elsa-1',
-        # 'residence_country': 'VN',
-        # 'receipt_id': '4964-0877-1023-8190',
-        # 'shipping_method': 'Default',
-        # 'transaction_subject': '',
-        # 'payment_gross': '1.00',
-        # 'ipn_track_id': 'a61ef43fc4cd1'}
         try:
-            return self.process(request, request.POST.dict() or json.loads(request.body))
+            res = json.loads(request.body)
+            return self.process(request,  jwt.decode(res['payload'], settings.MY2P2C_VIETNAM_SECRET, algorithms=["HS256"]))
         except:
-            logger.exception(f'Paypal Vietnam Post :: {dict(request.POST.dict())} {request.body}')
+            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
                 "debug_msg": 'exception',
             }), content_type='application/json')
+
+
+class PaypalVietnamNotify(My2C2PNotify):
+    _tweak = PaypalVietnamTweak
+    _method = settings.PAYPAL_VIETNAM_METHOD
+    _country_code = 'TH'
+    _default_currency = 'THB'
+    _agent = 'PayPal IPN ( https://www.paypal.com/ipn )'
+    _merchant = settings.VIETNAM_PAYPAL_ID
+    _default_discount_code = 'THTEL'
+    _currency_key = 'mc_currency'
+    _amount_key = 'mc_gross'
+    _order_no_key = 'item_number'
+    _merchant_key = 'receiver_id'
+    _country_key = 'residence_country'
+    _status_key = 'payment_status'
+    _expected_status = ["Completed"]
+
+    def get(self, request):
+        order_id = request.GET.get(self._order_no_key)
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'])
+        else:
+            country = get_ip(request)
+            fail_template = self.get_fail_template(country)
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+
+    def post(self, request):
+        try:
+            return self.process(request, request.POST.dict() or json.loads(request.body))
+        except:
+            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
+            return HttpResponse(json.dumps({
+                "errcode": 1,
+                "debug_msg": 'exception',
+            }), content_type='application/json')
+    # {'mc_gross': '1.00',
+    # 'protection_eligibility': 'Ineligible',
+    # 'payer_id': 'TNYDJNJDWJPPG',
+    # 'payment_date': '02:04:13 Jul 22, 2022 PDT',
+    # 'payment_status': 'Completed',
+    # 'charset': 'windows-1252',
+    # 'first_name': 'Hung',
+    # 'mc_fee': '0.34',
+    # 'notify_version': '3.9',
+    # 'custom': '',
+    # 'payer_status': 'unverified',
+    # 'business': 'phongnda@gmail.com',
+    # 'quantity': '1',
+    # 'verify_sign': 'AGzpFr-n8jCcY9xFEW0XLY6pF8xUAE5ev4tHNYRM-f.O54otsdB81LL9',
+    # 'payer_email': 'hung.vu@elsanow.io',
+    # 'txn_id': '9WH07075R46693611',
+    # 'payment_type': 'instant',
+    # 'last_name': 'Vu',
+    # 'receiver_email': 'phongnda@gmail.com',
+    # 'payment_fee': '0.34',
+    # 'shipping_discount': '0.00',
+    # 'receiver_id': 'Q9VSRSDWANVEG',
+    # 'insurance_amount': '0.00',
+    # 'txn_type': 'web_accept',
+    # 'item_name': 'test-elsa',
+    # 'discount': '0.00',
+    # 'mc_currency': 'USD',
+    # 'item_number': 'test-elsa-1',
+    # 'residence_country': 'VN',
+    # 'receipt_id': '4964-0877-1023-8190',
+    # 'shipping_method': 'Default',
+    # 'transaction_subject': '',
+    # 'payment_gross': '1.00',
+    # 'ipn_track_id': 'a61ef43fc4cd1'}
 
 
 class PaymentFix(BasePaymentMultiVN):
@@ -1933,7 +2087,7 @@ class MomoFix(PaymentFix):
             # request_id = request.GET.get('request_id', '')
             if order_id:
                 return self.base_momo_request_id(request, order_id)
-            # crm_id = payment_portal.MomoTweak.get_user_info(order_id)
+            # crm_id = payment_portal.MomoTweak.get_user_id(order_id)
             # return self.base_zoho(request, order_id, crm_id, method='MOMO')
 
     def manual(self, request):
@@ -1941,7 +2095,7 @@ class MomoFix(PaymentFix):
         _type = 'LEAD'
         count_discount_code_applied = True
         order_id = data.get('order_id')
-        crm_id = payment_portal.MomoTweak.get_user_info(order_id)
+        crm_id = payment_portal.MomoTweak.get_user_id(order_id)
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -2023,7 +2177,7 @@ class PayooFix(PaymentFix):
         count_discount_code_applied = True
         data = request.GET
         order_id = data.get('order_id')
-        crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
+        crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_id)
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -2062,7 +2216,7 @@ class PayooFix(PaymentFix):
         count_discount_code_applied = True
         data = request.GET.dict()
         order_id = data.get('order_id')
-        # crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
+        # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_id)
         data = payment_portal.PayooTweak.get_data(order_id)
         # {"name": "Paul Nhan Nguyen",
         #     "combo": false,
@@ -2109,6 +2263,24 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+class ShopeeFix(ShopeeNotify):
+    _check_ip = False
+    _check_signature = False
+
+    def post(self, request):
+        API_KEY = request.GET.get('api_key')
+        if API_KEY == settings.API_KEY:
+            try:
+                return self.process(request, request.body)
+            except:
+                logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
+
+    def get(self, request):
+        API_KEY = request.GET.get('api_key')
+        if API_KEY == settings.API_KEY:
+            return self.process(request, json.dumps(request.GET.dict()))
 
 
 @validate_membership_decorator
