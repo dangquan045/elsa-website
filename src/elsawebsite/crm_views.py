@@ -20,6 +20,7 @@ from configuration.data import configuration
 from elsawebsite.discount_plan import DiscountSecond, PACKAGES
 from elsawebsite.landing_views import LandingPageDiscount
 from zohoelsa.models import Leads, LeadsGlobal, LeadsFake
+from . import utils
 from .payment.vietnam_payment import BasePaymentMultiVN
 from .utils import zoho, gsheet
 from helper import profile as pf
@@ -822,12 +823,14 @@ class PaymentCOD(BaseLeadView):
             payment_method = self.update_lead_cod(request)
             lead_id = request.GET.get('record_id')
             lead_source = request.GET.get('lead_source')
-            country = request.GET.get('cod_country', '')
+            country = request.GET.get('cod_country', 'VN')
             Affiliate.postback_new(lead_source, request.GET.get('web_tracking_lead_source'),
                                    lead_id, cookie=request.COOKIES)
             amt = request.GET.get('amt', 0)
             email = request.GET.get('email', '')
             phone = request.GET.get('phone', '')
+            if phone and country == 'VN':
+                phone = utils.SMS.format_vn_phone(phone)
             # if not amt and not email and not phone:
             #     try:
             #         lead_info = zoho.get_lead_by_lead_id(lead_id)
