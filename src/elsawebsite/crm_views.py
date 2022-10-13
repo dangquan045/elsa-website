@@ -97,6 +97,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'email': email,
                           'type': crm_type,
                           'phone': phone,
+                          'format_phone': utils.SMS.format_vn_phone(phone),
                           'record_id': crm_id,
                           'lead_source': lead_source,
                           'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
@@ -523,6 +524,8 @@ class BaseLeadView(BasePaymentMultiVN):
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
             'Amount': amount_order,
+            'Package': membership,
+            'quantity_package': membership,
             'Package_Name': order_description.upper(),
             'Discount_Code_Selling_Price': discount_code,
         }
