@@ -5,9 +5,16 @@
       ttq.page();
     }(window, document, 'ttq');
     {% if email and phone %}
+        {% if format_phone %}
+        ttq.identify({
+            email: '{{email}}',
+            phone_number: '{{format_phone}}',
+        })
+        {% elif phone %}
         ttq.identify({
             email: '{{email}}',
             phone_number: '{{phone}}',
         })
+        {% endif %}
     {% endif %}
 </script>
