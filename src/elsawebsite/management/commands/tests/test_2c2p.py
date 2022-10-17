@@ -18,7 +18,7 @@ class Test(unittest.TestCase):
             "alg": "HS256"
         }
         payload = {
-            "merchantID": settings.MY2P2C_VIETNAM_MERCHANT_ID,
+            "merchantID": settings.MY2C2P_VIETNAM_MERCHANT_ID,
             "invoiceNo": "1523953661",
             "description": "item 1",
             "amount": 1000.00,
@@ -35,8 +35,8 @@ class Test(unittest.TestCase):
         encoded_jwt = jwt.encode(payload, secret, algorithm="HS256", headers=header)
         print(encoded_jwt.split('.')[0])
         self.assertEqual(encoded_jwt, test_output)
-        jwt_payload = jwt_encode(settings.MY2P2C_VIETNAM_SECRET, header, payload)
-        response = requests.post(settings.MY2P2C_ENDPOINT, json={'payload': jwt_payload})
+        jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header, payload)
+        response = requests.post(settings.MY2C2P_ENDPOINT, json={'payload': jwt_payload})
         print(response.text)
 
 

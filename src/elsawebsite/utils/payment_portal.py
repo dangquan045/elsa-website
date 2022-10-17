@@ -15,9 +15,10 @@ import requests
 from instamojo_wrapper import Instamojo
 import xendit
 import time
+from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
-    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder
+    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder
 
 logger = logging.getLogger(__name__)
 
@@ -170,7 +171,25 @@ class StripeOnetimeTweak(Tweak2):
     _prefix = settings.STRIPE_METHOD
 
 
+@pf.run_async_in_thread
+def vietnam_order(**kwargs):
+    try:
+        VietnamOrder.update_or_create(**kwargs)
+    except:
+        pass
+
+
 class VNTweak(Tweak2):
+
+    @classmethod
+    def create_order_no(cls, order_id, session='', data=None):
+        # Need to be unique on dynamo table
+        order_no = cls.build_order_no(order_id)
+        cls._model.update_or_create(order_no=order_no, session=session, data=data)
+        # TODO: migrate/backup to 1 database
+        vietnam_order(order_no=order_no, session=session, data=data)
+        return order_no
+
     @classmethod
     def build_order_no(cls, user_id):
         # Vietnam payment 1 crm id <-> many order no
@@ -210,6 +229,7 @@ class VNTweak(Tweak2):
         session = cls.get_order_session(order_no)
         crm_id = cls.get_user_id(order_no)
         return crm_id, session
+
 
 class MomoTweak(VNTweak):
     _model = MomoOrder
@@ -258,9 +278,9 @@ class PaypalVietnamTweak(VNTweak):
         return signature
 
 
-class My2P2CVietnamTweak(VNTweak):
+class My2C2PVietnamTweak(VNTweak):
     _model = My2P2CVietnamOrder
-    _prefix = settings.MY2P2_VIETNAM_METHOD
+    _prefix = settings.MY2C2P_VIETNAM_METHOD
 
 
 def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_description,
@@ -268,10 +288,10 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-    session = My2P2CVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
+    session = My2C2PVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
-    order_no = My2P2CVietnamTweak.create_order_no(crm_id, session=session,
+    order_no = My2C2PVietnamTweak.create_order_no(crm_id, session=session,
                                          data={
                                              "crm_id": crm_id,
                                              "membership": membership,
@@ -288,8 +308,8 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
                                              "combo": combo,
                                              "data_type": data_type,
                                              "order_description": order_description,
-                                         }
-                                         )
+                                             "method": settings.MY2C2P_VIETNAM_METHOD,
+                                         })
     header_data = {
       "alg": "HS256",
       "typ": "JWT"
@@ -298,19 +318,19 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
     payload_data = {
         'frontendReturnUrl': f"{settings.DOMAIN}/payment/thank-you/2c2p-vn",
         'backendReturnUrl': f"{settings.DOMAIN}/payment/notify_2c2p_vietnam",
-        "merchantID": settings.MY2P2C_VIETNAM_MERCHANT_ID,
+        "merchantID": settings.MY2C2P_VIETNAM_MERCHANT_ID,
         "invoiceNo": order_no,
         "description": order_description,
         "amount": amount,
         "currencyCode": currency.upper(),
         "paymentChannel": ["WEBPAY", "CC", "DPAY", "QR", "COUNTER", "IMBANK"]  # Specify which payment option
     }
-    # jwt_payload = jwt_encode(settings.MY2P2C_VIETNAM_SECRET, header_data, payload_data)
-    jwt_payload = jwt.encode(payload_data, settings.MY2P2C_VIETNAM_SECRET, algorithm="HS256", headers=header_data)
-    response = requests.post(settings.MY2P2C_ENDPOINT, json={'payload': jwt_payload})
+    # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)
+    jwt_payload = jwt.encode(payload_data, settings.MY2C2P_VIETNAM_SECRET, algorithm="HS256", headers=header_data)
+    response = requests.post(settings.MY2C2P_ENDPOINT, json={'payload': jwt_payload})
     try:
         res = response.json()
-        payload = jwt.decode(res['payload'], settings.MY2P2C_VIETNAM_SECRET, algorithms=["HS256"])
+        payload = jwt.decode(res['payload'], settings.MY2C2P_VIETNAM_SECRET, algorithms=["HS256"])
     except:
         logger.exception(f'2C2P response {response.text}')
         raise
@@ -349,6 +369,7 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
                                              "combo": combo,
                                              "data_type": data_type,
                                              "order_description": order_description,
+                                             "method": settings.PAYPAL_VIETNAM_METHOD,
                                          }
                                          )
     signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
@@ -397,6 +418,7 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
                                              "combo": combo,
                                              "data_type": data_type,
                                              "order_description": order_description,
+                                             "method": settings.MOMO_METHOD,
                                          }
                                          )
 
@@ -458,8 +480,8 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                               "combo": combo,
                                               "data_type": data_type,
                                               "order_description": order_description,
-                                          }
-                                          )
+                                              "method": settings.PAYOO_METHOD,
+                                          })
 
     customer_info = '<customer>' \
                     '<name>' + str(name) + '</name>' \
@@ -562,8 +584,8 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                                               "combo": combo,
                                               "data_type": data_type,
                                               "order_description": order_description,
-                                          }
-                                          )
+                                              "method": settings.PAYOO_METHOD,
+                                          })
 
     request_data = {
         "ShopID": settings.PAYOO_SHOP_ID,
@@ -731,6 +753,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
                                               "combo": combo,
                                               "data_type": data_type,
                                               "order_description": order_description,
+                                              "method": settings.SHOPEE_METHOD,
                                           })
     mobile_params = {}
     if method == 'mobile':

@@ -72,6 +72,24 @@ class LeadsAbstract(models.Model):
 		except:
 			return None
 
+	@classmethod
+	def get(cls, crmid):
+		try:
+			_ = cls.objects.filter(CRMID=crmid).latest('created')
+			# extra = json.loads(_.extra_col)
+			extra = _.data or json.loads(_.extra_col)
+			return {
+				'Phone': _.phone,
+				'Email': _.email,
+				'Full_Name': _.name,
+				'data': _.data,
+				'Discount_Code_Selling_Price': extra.get('Discount_Code_Selling_Price'),
+				'Amount': extra.get('Amount'),
+				'Package': extra.get('Package'),
+				'quantity_package': extra.get('quantity_package')
+			}
+		except:
+			return None
 
 class Leads(LeadsAbstract):
 	class Meta:
@@ -87,6 +105,7 @@ class LeadsHistory(LeadsAbstract):
 
 
 # leads Fake when call CRM fail
+# TODO: using it to save all submitted data even if call CRM successful
 class LeadsFakeAbstract(models.Model):
 	membership = models.CharField(max_length=300)
 	name = models.CharField(max_length=30)
@@ -141,8 +160,11 @@ class LeadsFakeAbstract(models.Model):
 				'Phone': _.phone,
 				'Email': _.email,
 				'Full_Name': _.name,
+				'data': _.data,
 				'Discount_Code_Selling_Price': extra.get('Discount_Code_Selling_Price'),
-				'Amount': extra.get('Amount')
+				'Amount': extra.get('Amount'),
+				'Package': extra.get('Package'),
+				'quantity_package': extra.get('quantity_package')
 			}
 		except:
 			return None

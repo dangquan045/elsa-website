@@ -55,7 +55,7 @@ website:
     SODEXO_API: http://uat.portal.mobilegift.vn
     SPEECH_SCORE_AUDIO_URL: https://staging.elsanow.co/api/v2/score_audio_elsa
     PAYPAL_URL: https://ipnpb.sandbox.paypal.com/cgi-bin/webscr
-    MY2P2C_ENDPOINT: https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken
+    MY2C2P_ENDPOINT: https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken
 
 wordpress:
   image:

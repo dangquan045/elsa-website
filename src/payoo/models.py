@@ -82,3 +82,7 @@ class PaypalVietnamOrder(PaymentOrder):
 
 class My2P2CVietnamOrder(PaymentOrder):
     pass
+
+
+class VietnamOrder(PaymentOrder):
+    pass
