@@ -29,7 +29,7 @@ from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
-    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2P2CVietnamTweak
+    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS
 from helper import profile as pf
@@ -1694,9 +1694,9 @@ class ShopeeNotify(BasePaymentMultiVN):
 
 
 class My2C2PReturn(BasePaymentMultiVN):
-    _tweak = My2P2CVietnamTweak
-    _method = settings.MY2P2_VIETNAM_METHOD
-    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _tweak = My2C2PVietnamTweak
+    _method = settings.MY2C2P_VIETNAM_METHOD
+    _merchant = settings.MY2C2P_VIETNAM_MERCHANT_ID
     _default_discount_code = 'THTEL'
     _country_code = 'TH'
     _default_currency = 'THB'
@@ -1749,9 +1749,9 @@ class My2C2PReturn(BasePaymentMultiVN):
 
 
 class My2C2PNotify(My2C2PReturn):
-    _tweak = My2P2CVietnamTweak
-    _method = settings.MY2P2_VIETNAM_METHOD
-    _merchant = settings.MY2P2C_VIETNAM_MERCHANT_ID
+    _tweak = My2C2PVietnamTweak
+    _method = settings.MY2C2P_VIETNAM_METHOD
+    _merchant = settings.MY2C2P_VIETNAM_MERCHANT_ID
     _default_discount_code = 'THTEL'
     _country_code = 'TH'
     _default_currency = 'THB'
@@ -1895,7 +1895,7 @@ class My2C2PNotify(My2C2PReturn):
     def post(self, request):
         try:
             res = json.loads(request.body)
-            return self.process(request,  jwt.decode(res['payload'], settings.MY2P2C_VIETNAM_SECRET, algorithms=["HS256"]))
+            return self.process(request,  jwt.decode(res['payload'], settings.MY2C2P_VIETNAM_SECRET, algorithms=["HS256"]))
         except:
             logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({

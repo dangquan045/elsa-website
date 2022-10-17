@@ -87,6 +87,14 @@ class BaseLeadView(BasePaymentMultiVN):
                 # order_description += ' and Mã kích hoạt YOLA 1 năm'
                 order_description = f'Combo {order_description} & YOLA Lexis 1 năm'
             amount_order = discount_first['discount_price']
+        try:
+            format_phone = utils.SMS.format_vn_phone(phone)
+        except:
+            logger.exception(f'format_vn_phone {phone}')
+            return HttpResponse(f"Số điện thoại {phone} của bạn chưa đúng định dạng. "
+                                f"Vui lòng đăng ký lại thông tin hoặc liên hệ "
+                                f"EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a>"
+                                f" hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
         return render(request, self.post_template,
                       {
                           'environ': settings.ENVIRON,
@@ -97,7 +105,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'email': email,
                           'type': crm_type,
                           'phone': phone,
-                          'format_phone': utils.SMS.format_vn_phone(phone),
+                          'format_phone': format_phone,
                           'record_id': crm_id,
                           'lead_source': lead_source,
                           'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
