@@ -486,7 +486,7 @@ class DiscountAPI(BaseLeadView):
             'discount_code': data_dict.get('discount_code', ''),
             'lead_source': data_dict.get('lead_source', ''),
             'membership': data_dict.get('membership') or 'lifetime_membership',
-            'price': int(float(data_dict.get('price', 0))),
+            'price': float(data_dict.get('price', 0)),
             'name': data_dict.get('name', ''),
             'email': data_dict.get('email', ''),
             'phone': data_dict.get('phone', ''),
