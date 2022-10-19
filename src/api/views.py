@@ -1216,20 +1216,17 @@ class GetPrice(View):
 
 
 class GetRatio(View):
-    _get_template = """
-    <h1>Currency Ratio</h1>
-    <pre>{{data|safe}}</pre>
-    <form action="POST">
-    <button>Download CSV</button>
-    </form>
-    """
+    _get_template = 'internal/show_raw_data.html'
 
     def get(self, request):
         try:
             from elsawebsite.utils.s3 import currency_ratio
             _currency_ratio = currency_ratio().get('quotes', {})
-            return render(request, self._get_template, context={'data': _currency_ratio})
-            # return HttpResponse(json.dumps(_currency_ratio.get('quotes', {})), content_type='application/json', status=200)
+            return render(request, self._get_template, context={
+                'title': 'Currency Ratios',
+                'data': json.dumps(_currency_ratio, indent=4, separators=('\n', ': '))
+            })
+            # return HttpResponse(json.dumps(_currency_ratio), content_type='application/json', status=200)
         except Exception as e:
             return HttpResponse(json.dumps({
                 'download': f"{str(e)}",
@@ -1240,13 +1237,13 @@ class GetRatio(View):
         from elsawebsite.utils.s3 import currency_ratio
         _currency_ratio = currency_ratio().get('quotes', {})
         output = []
+        _time = datetime.now().strftime('%Y-%m-%d %Hh')
         response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = f'attachment; filename=currency-ratio-{_time}.csv'
         writer = csv.writer(response)
-        writer.writerow(['SYMBOL', 'VALUE', 'TIME'])
+        writer.writerow(['SYMBOL', 'VALUE'])
         for cc in _currency_ratio:
-            output.append([cc,
-                           _currency_ratio[cc],
-                           datetime.now().isoformat()])
+            output.append([cc, _currency_ratio[cc]])
         writer.writerows(output)
         return response
 
