@@ -50,6 +50,7 @@ urlpatterns = [
     url(r"^cron/clear-crm-lead-fake$", views_cron.ClearCRMLeadFake.as_view(), name="clear-crm-lead-fake"),
     url(r"^download-price$", views.DownloadFilePrice.as_view(), name="download-price"),
     url(r"^check-price$", login_required(views.GetPrice.as_view()), name="check-price"),
+    url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),
     url(r"^turn-captcha", login_required(views.TurnCaptchaOnOff.as_view()), name="turn-catpcha"),
     url(r"^clear-cache", login_required(views.ClearCache.as_view()), name="clear-cache"),
     url(r"^get-price-by-code$", views.GetPriceByCode.as_view(), name="get-price-by-code"),

@@ -1,4 +1,5 @@
 import base64
+import csv
 import hashlib
 import hmac
 import json
@@ -1208,6 +1209,50 @@ class GetPrice(View):
             return HttpResponse(json.dumps({
                 'data': price(),
             }), content_type='application/json', status=200)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'download': f"{str(e)}",
+            }), content_type='application/json', status=500)
+
+
+class GetRatio(View):
+    _get_template = """
+    <h1>Currency Ratio</h1>
+    <pre>{{data|safe}}</pre>
+    <form action="POST">
+    <button>Download CSV</button>
+    </form>
+    """
+
+    def get(self, request):
+        try:
+            from elsawebsite.utils.s3 import currency_ratio
+            _currency_ratio = currency_ratio().get('quotes', {})
+            return render(request, self._get_template, context={'data': _currency_ratio})
+            # return HttpResponse(json.dumps(_currency_ratio.get('quotes', {})), content_type='application/json', status=200)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'download': f"{str(e)}",
+            }), content_type='application/json', status=500)
+
+    @staticmethod
+    def _export_csv():
+        from elsawebsite.utils.s3 import currency_ratio
+        _currency_ratio = currency_ratio().get('quotes', {})
+        output = []
+        response = HttpResponse(content_type='text/csv')
+        writer = csv.writer(response)
+        writer.writerow(['SYMBOL', 'VALUE', 'TIME'])
+        for cc in _currency_ratio:
+            output.append([cc,
+                           _currency_ratio[cc],
+                           datetime.now().isoformat()])
+        writer.writerows(output)
+        return response
+
+    def post(self, request):
+        try:
+            return self._export_csv()
         except Exception as e:
             return HttpResponse(json.dumps({
                 'download': f"{str(e)}",
