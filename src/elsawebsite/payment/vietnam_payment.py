@@ -481,8 +481,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
         return plaintext_file, htmly_file
 
-    def get_template(self, country, discount_code=None):
-        if discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
+    def get_template(self, country, discount_code=None, method=None):
+        if method in (settings.MY2C2P_VIETNAM_METHOD, settings.PAYPAL_VIETNAM_METHOD):
+            page_template = 'pages/payment/new-th.html'
+        elif discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
@@ -741,7 +743,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             except:
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
-        page_template = self.get_template(discount_code, country)
+        page_template = self.get_template(country, discount_code, method)
         voucher_list = voucher_util.get_voucher_list(order_id)
         elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
         if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
@@ -1171,7 +1173,7 @@ class MomoReturn(BasePaymentMultiVN):
         :return:
         """
         country = get_ip(request)
-        page_template = self.get_template(country)
+        # page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         partnerCode = request.GET.get('partnerCode', '')
         accessKey = request.GET.get('accessKey', '')
@@ -1350,7 +1352,7 @@ class PayooNotify(BasePaymentMultiVN):
         :return:
         """
         country = get_ip(request)
-        page_template = self.get_template(country)
+        # page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
 
         order_no = request.GET.get('order_no', '')
@@ -1579,7 +1581,7 @@ class ShopeeNotify(BasePaymentMultiVN):
         """
         # country = get_ip(request)
         country = self._country_code
-        page_template = self.get_template(country)
+        # page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         result_code = request.GET.get('result_code', '')
         amount = int(float(request.GET.get('amount', 0))) / 100
