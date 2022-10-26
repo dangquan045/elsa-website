@@ -67,8 +67,8 @@ class Command(BaseCommand):
         # self.test_crm_get_client_info()
         # self.test_get_()
         # print(zoho.get_deal_from_deal_zoho('3360854000084868557'))
-        # print(zoho.get_lead_by_lead_id('3360854000193423502'))
-        print(zoho.get_lead_owner('3360854000134158159'))
+        print(zoho.get_lead_by_lead_id('3360854000193423502'))
+        # print(zoho.get_lead_owner('3360854000134158159'))
         # print(zoho.convert_lead_to_deal('3360854000091920665',payment_method='test', amount=0, deal_name='HUng test',
         #                                 voucher_list=['']))
         # data = zoho.get_amount_from_deal('3360854000144414443')

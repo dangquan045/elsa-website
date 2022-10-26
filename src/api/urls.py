@@ -99,5 +99,6 @@ urlpatterns = [
     url(r"^get-user-by-email$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_account.GetUserByEmail.as_view()), name="get-user-by-email"),
     url(r"^get-crm-info$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_crm.CrmInfo.as_view()),
         name="get-crm-info"),
+    url(r"^crm-reason-v2-change$", views_crm.WebhookZohoCrmReasonV2Change.as_view(), name="crm-reason-v2-change"),
 
 ]

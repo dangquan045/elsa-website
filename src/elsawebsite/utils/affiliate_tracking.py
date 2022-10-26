@@ -1,3 +1,6 @@
+"""
+Document: https://elsacorp.atlassian.net/wiki/spaces/ENG/pages/2654928899/Affiliate+Integration
+"""
 import json
 import os
 import logging
@@ -13,11 +16,12 @@ from requests.packages.urllib3.util.ssl_ import create_urllib3_context
 from django.conf import settings
 from django.utils import timezone
 from api.models import AffiliateTracking, TrackingLeadSource
+from api.models_affiliate import AccessTradeCPQLModel
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.utils import zoho, email
 from helper.profile import create_retry_decorator
 from helper import profile as pf
-from zohoelsa.models import LeadsFake
+from zohoelsa.models import LeadsFake, Leads
 
 logger = logging.getLogger(__name__)
 
@@ -72,10 +76,13 @@ def cond(e, times):
 _retry = create_retry_decorator(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler)
 
 
-def _get_click_id(record_id, cookie, query_key='click_id', cookie_key='click_id'):
+def _get_click_id(record_id, cookie=None, query_dict=None, query_key='click_id', cookie_key='click_id'):
     click_id = ''
-    if cookie:
-        click_id = cookie.get(cookie_key, '')
+    if query_dict:
+        click_id = query_dict.get(query_key)
+    if not click_id and cookie:
+        click_id = cookie.get(cookie_key)
+
     if not click_id:
         _ = TrackingLeadSource.get_tracking(record_id)
         if _ and _.data:
@@ -92,6 +99,8 @@ class AccessTradeAPI:
         'Content-Type': 'application/json'
     }
     url = 'https://api.accesstrade.vn/v1/postbacks/conversions'
+    url_create = url
+    url_update = url
     class_name = 'AccessTrade'
     lower_security = False
     domain = 'https://api.accesstrade.vn'
@@ -134,7 +143,7 @@ class AccessTradeAPI:
     @classmethod
     def create_order_api(cls, *args, **kwargs):
         body = cls._prepare_new_body(*args, **kwargs)
-        return cls._call_api(body, method=cls.create_method)
+        return cls._call_api(body, method=cls.create_method, url=cls.url_create)
 
     @classmethod
     def _prepare_close_body(cls, transaction_id, product_code='', close='won',
@@ -175,17 +184,19 @@ class AccessTradeAPI:
     @classmethod
     def close_order_api(cls, *args, **kwargs):
         body = cls._prepare_close_body(*args, **kwargs)
-        return cls._call_api(body, method=cls.close_method)
+        return cls._call_api(body, method=cls.close_method, url=cls.url_update)
 
     @classmethod
-    def _call_api(cls, body, method='get'):
+    def _call_api(cls, body, method='get', url=''):
+        if not url:
+            url = cls.url
         with requests.Session() as s:
             if cls.lower_security:
                 s.mount(cls.domain, DESAdapter())
             if method != 'get':
-                res = s.request(method, cls.url, json=body, headers=cls.headers)
+                res = s.request(method, url, json=body, headers=cls.headers)
             else:
-                res = s.get(cls.url, params=body, headers=cls.headers)
+                res = s.get(url, params=body, headers=cls.headers)
             logger.info(f'{cls.class_name} api method {method} url {res.url} body {body} {res.status_code} {res.text} ')
             if res.status_code != 200:
                 email.send_mail_async(settings.ADMIN_MAILS, cls.class_name,
@@ -195,8 +206,9 @@ class AccessTradeAPI:
             return res
 
     @classmethod
-    def get_clickid(cls, record_id, cookie=None):
-        return _get_click_id(record_id, cookie, query_key=cls.query_key, cookie_key=cls.cookie_key)
+    def get_clickid(cls, record_id, cookie=None, query_dict=None):
+        return _get_click_id(record_id, cookie=cookie, query_dict=query_dict,
+                             query_key=cls.query_key, cookie_key=cls.cookie_key)
 
 
 class AccessTrade(AccessTradeAPI):
@@ -208,18 +220,19 @@ class AccessTrade(AccessTradeAPI):
 
     @classmethod
     def order(cls, record_id, web_tracking_lead_source, payment_info, method='COD', close='won', cookie=None):
+        # Create order and close it (using when payment finish)
+        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+            return
         package = payment_info.get('membership')
         try:
             transaction_id = record_id
             # if method != 'COD':
-            #     transaction_id = f'{transaction_id}_{round(time.time())}'
+            #     transaction_id = f'{transaction_id}_{round(time.time())}'  # one lead can buy multiple time
 
             price = payment_info.get('price')
             discount = payment_info.get('discount')
             phone = payment_info.get('phone')
             click_id = cls.get_clickid(record_id, cookie=cookie)
-            # _ = TrackingLeadSource.get_tracking(record_id)
-            # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
             if cls.create_new_order:
                 res = cls.create_order_api(transaction_id, package, click_id, price, discount,
                                      name=payment_info.get('name'), phone=phone, c_email=payment_info.get('email'))
@@ -237,64 +250,95 @@ class AccessTrade(AccessTradeAPI):
             raise
 
     @classmethod
-    def new_order(cls, record_id, web_tracking_lead_source, cookie={}, method='COD'):
-        if not cls.create_new_order:
-            return
+    def get_lead_data(cls, record_id):
         if not record_id.startswith(settings.NON_ZOHO_PREFIX):
-            lead_info = zoho.get_lead_by_lead_id(record_id)
-            if lead_info:
-                try:
-                    json_data = json.loads(lead_info)["data"][0]
-                    package = zoho.get_membership(json_data)
-                    if not package:
-                        package = 'lifetime_membership'
-                    phone = json_data['Phone']
-                    c_email = json_data['Email']
-                    name = json_data['Full_Name']
-                    second_discount_code = json_data.get('Discount_Code')
-                    discount_code = json_data['Discount_Code_Selling_Price']
-                    price = json_data['Amount']
-                except Exception:
-                    logger.exception('adpia_create_order')
-                    raise
-            else:
-                raise AffiliateException(f'no lead info {record_id}')
+            json_data = Leads.get(record_id)
+            if not json_data:
+                lead_info = zoho.get_lead_by_lead_id(record_id)
+                if lead_info:
+                    try:
+                        json_data = json.loads(lead_info)["data"][0]
+                    except Exception:
+                        logger.exception('get_lead_data')
+                        raise
+                else:
+                    raise AffiliateException(f'no lead info {record_id}')
         else:
             json_data = LeadsFake.get(record_id)
+        try:
             package = zoho.get_membership(json_data)
             if not package:
                 package = 'lifetime_membership'
             phone = json_data['Phone']
             c_email = json_data['Email']
             name = json_data['Full_Name']
-            second_discount_code = ''
             discount_code = json_data['Discount_Code_Selling_Price']
             price = json_data['Amount']
-        # discount_first = DiscountFirst(discount_code, 'vnd')
-        # discount = discount_first.re_calulate_discount(price, package)
-        if not second_discount_code or second_discount_code == 'None':
-            discount = 0
+            return {
+                'email': c_email,
+                'phone': phone,
+                'name': name,
+                'membership': package,
+                'discount_code': discount_code,
+                'amount': price,
+            }
+        except Exception:
+            logger.exception('new_order')
+            raise
+
+    @classmethod
+    def new_order(cls, record_id, web_tracking_lead_source='', cookie={}, method='COD', order_info={}):
+        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+            return
+        # Create new order
+        # order_info: create new order only when payoo/momo/... order created -> but that happen multiple time and
+        # the third-party script records the order after payment page load (before payoo/momo ... order created)
+        if not cls.create_new_order:
+            return
+        if order_info:
+            json_data = order_info
         else:
-            discount_code = discount_code or 'INFVN'
-            discount_first = DiscountFirst(discount_code, 'vnd')
-            discount_price, list_price = discount_first.get_price_info(None, package)
-            discount = round((discount_price - price) / discount_price)
+            json_data = cls.get_lead_data(record_id)
+        package = json_data['membership']
+        phone = json_data['phone']
+        c_email = json_data['email']
+        name = json_data['name']
+        discount_code = json_data['price_reducing_code']
+        if 'actual_amount' in json_data:
+            price = json_data['actual_amount']
+        else:
+            price = json_data['amount']
+        # discount_first = DiscountFirst(discount_code, 'vnd')
+        # discount_price, list_price = discount_first.get_price_info(None, package)
+        # discount = round((discount_price - price) / discount_price)
+        discount = 0
+
         click_id = cls.get_clickid(record_id, cookie=cookie)
-        # _ = TrackingLeadSource.get_tracking(record_id)
-        # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
         return cls.create_order_api(record_id, package, click_id, price, discount,
                                     name=name, phone=phone, c_email=c_email)
 
     @classmethod
-    def close_lost_order(cls, lead_id, web_tracking_lead_source, membership='', price=0, reason="", cookie=None):
+    def get_created_time(cls, lead_id):
+        _ = TrackingLeadSource.get_tracking(lead_id)
+        transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
+        return transaction_time
+
+    @classmethod
+    def close_lost_order(cls, lead_id, web_tracking_lead_source='', membership='', price=0, reason="", cookie=None):
         if not cls.close_lost:
             return
         transaction_id = lead_id
         click_id = cls.get_clickid(lead_id, cookie=cookie)
-        # _ = TrackingLeadSource.get_tracking(lead_id)
-        # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
         return cls.close_order_api(transaction_id, product_code=membership, close='lost',
                                    click_id=click_id, reason=reason, price=price)
+
+    @classmethod
+    def close_lost_order_cod(cls, lead_id, web_tracking_lead_source='', membership='', price=0, reason="", cookie=None):
+        # For COD
+        if settings.AFFILIATE_NOT_ALLOW_COD:
+            return
+        return cls.close_lost_order(lead_id, web_tracking_lead_source=web_tracking_lead_source, membership=membership,
+                                    price=price, reason=reason, cookie=cookie)
 
 
 class Adpia(AccessTrade):
@@ -306,6 +350,8 @@ class Adpia(AccessTrade):
          'Content-Type': 'application/json'
     }
     url = 'https://api.adpia.vn/merchant/postback/elsa'
+    url_create = url
+    url_update = url
     class_name = 'Adpia'
     lower_security = True
     domain = 'https://api.adpia.vn'
@@ -317,7 +363,7 @@ class Adpia(AccessTrade):
     create_new_order = True
     close_won = True
     close_lost = True
-    get_lead = False
+    get_lead = False    # not send lead info to Affiliate after form submit
     elsa_crm = True
 
     @classmethod
@@ -363,6 +409,8 @@ class Adpia(AccessTrade):
 class Dinos(AccessTrade):
     headers = None
     url = 'https://api.dinos.vn/api/v1/post_back_campaign_redirect'
+    url_create = url
+    url_update = url
     class_name = 'Dinos'
     lower_security = False
     domain = 'https://api.dinos.vn'
@@ -374,7 +422,7 @@ class Dinos(AccessTrade):
     create_new_order = False
     close_won = True
     close_lost = False
-    get_lead = False
+    get_lead = False    # not send lead info to Affiliate after form submit
     elsa_crm = True
 
     @classmethod
@@ -425,6 +473,8 @@ class Dinos(AccessTrade):
 class Rentracks(AccessTrade):
     headers = None
     url = 'https://track.rentracksw.com/secure/es_extra.html'
+    url_create = url
+    url_update = url
     class_name = 'Rentracks'
     lower_security = False
     domain = 'https://track.rentracksw.com'
@@ -436,7 +486,7 @@ class Rentracks(AccessTrade):
     create_new_order = False  # order created when saving lead (using create order api to saving lead)
     close_won = True
     close_lost = True
-    get_lead = True
+    get_lead = True  # send lead info to Affiliate after form submit
     elsa_crm = False
 
     @classmethod
@@ -504,6 +554,166 @@ class Rentracks(AccessTrade):
         return body
 
 
+class AccessTradeCPQL(AccessTrade):
+    # https://interspacevn.atlassian.net/wiki/spaces/AI/pages/884375553/AMP+-+API+T+I+LI+U+T+CH+H+P
+    headers = {
+        'X-At-User': settings.ACCESSTRADE_CPQL_USER,
+        'X-At-User-Type': 'advertiser',
+        'X-At-User-Access-Token': settings.ACCESSTRADE_CPQL_KEY,
+        'Content-Type': 'application/json'
+    }
+    class_name = 'AccessTradeCPQL'
+    lower_security = False
+    domain = settings.ACCESSTRADE_CPQL_API_DOMAIN
+    url = f'{domain}/api/v1/conversion'
+    # url_create = f'{domain}/api/v1/create-conversion' # with product detail
+    url_create = url  # no product detail
+    url_update = f'{domain}/api/v1/update-conversion-status'
+    create_method = 'post'
+    close_method = 'post'
+    query_key = 'click_id'  # query param appear on landing page url, eg. ?click_id=
+    cookie_key = '_click_id'  # cookie key that affiliate script use to save click_id
+    create_new_order = False
+    close_won = True
+    close_lost = False  # do not close lost on CRM hook update
+    get_lead = True  # send lead info to Affiliate after form submit
+    elsa_crm = True
+
+    @classmethod
+    def get_lead_data(cls, lead_id):
+        return {}  # no detail info need for now
+
+    @classmethod
+    def new_order(cls, record_id, web_tracking_lead_source='', cookie=None, query_dict=None, method='COD', order_info={}):
+        # Create new order
+        if not cls.create_new_order:
+            return
+        if order_info:
+            json_data = order_info
+        else:
+            json_data = cls.get_lead_data(record_id)
+        click_id = cls.get_clickid(record_id, cookie=cookie, query_dict=query_dict)
+        res = cls.create_order_api(record_id, click_id)
+        res_data = res.json()
+        conversion_id = res_data.get("data", {}).get("conversion_id")
+        if not conversion_id:
+            logger.warning(f'Call AccessTrade CPQL API {record_id} {res_data}')
+            return None
+        # Save conversion to update later
+        cls._save_conversion(record_id, conversion_id,
+                             data={
+                                 'response': res_data,
+                                 'record': json_data
+                             })
+        return res
+
+    @classmethod
+    def _prepare_new_body(cls, transaction_id, click_id,
+                          package='', price='', discount='', name='', phone='', c_email='',
+                          transaction_time=''):
+        _tmp = timezone.now() + timedelta(hours=7)
+        transaction_time = _tmp.strftime("%Y-%m-%dT%H:%M:%S")
+        return {
+            "order_id": transaction_id,  # -- Mã đơn hàng
+            'action_time': _tmp.timestamp(),
+            "action_date_time": transaction_time,
+            # "total_sale_amount": {
+            #     "amount": price,
+            #     "currency": "VND"
+            # },
+            # "total_discount": {
+            #     "amount": price * discount,
+            #     "currency": "VND"
+            # },
+            "clickid": click_id,
+            "campaign_id": settings.ACCESSTRADE_CPQL_CAMPAIGN_ID,
+            # "customer": name,
+            # "product_code": package,
+            "currency": "VND",
+        }
+
+    @classmethod
+    def _save_conversion(cls, transaction_id, conversion_id=None, data={}):
+        return AccessTradeCPQLModel.new({
+            'crm_lead_id': transaction_id,
+            'accesstrade_conversion_id': conversion_id,
+            'data': data
+        })
+
+    @classmethod
+    def _get_conversion_id(cls, lead_id):
+        one = AccessTradeCPQLModel.get_one_by_crm_lead_id(lead_id)
+        if one:
+            return one.accesstrade_conversion_id
+        else:
+            return None
+
+    @classmethod
+    def close_order(cls, lead_id, close='lost', conversion_id=''):
+        if not cls.close_lost:
+            return
+        if not conversion_id:
+            conversion_id = cls._get_conversion_id(lead_id)
+        if not conversion_id:
+            try:
+                res = cls.new_order(lead_id)
+                res_data = res.json()
+                conversion_id = res_data.get("data", {}).get("conversion_id")
+            except:
+                logger.exception('accesstrade CQPL create order')
+                return
+        res = cls.close_order_api(conversion_id, close=close)
+        if res.status_code == 200:
+            # Mark record as processed qualify-checking (after update the third-party successful)
+            AccessTradeCPQLModel.mark_item_close(lead_id)
+        else:
+            logger.warning(f'call accesstrade CQPL api {conversion_id} status {res.status_code} {res.text}')
+        return res
+
+    @classmethod
+    def _prepare_close_body(cls, conversion_id, product_code='', close='lost',
+                            click_id='', reason='', price=0,
+                            name='',
+                            phone='',
+                            c_email=''
+                            ):
+        if close == 'won':
+            body = {
+                "conversion_id": conversion_id,  # -- Không phải Mã đơn hàng
+                # "order_value": price,
+                "status": "approved",
+                "reason": reason,
+                # "product_code": product_code,
+            }
+        else:
+            body = {
+                "conversion_id": conversion_id,  # -- Không phải Mã đơn hàng
+                # "order_value": price,
+                "status": "rejected",
+                "reason": reason or "cancelled by customer",
+                # "product_code": product_code,
+            }
+        return body
+
+    @classmethod
+    def order(cls, record_id, web_tracking_lead_source, payment_info, method='COD', close='won', cookie=None):
+        # Consider paid user as qualified lead
+        one = AccessTradeCPQLModel.get_one_by_crm_lead_id(record_id)
+        if one and one.close:
+            return
+        return cls.close_order(record_id, close=close)
+
+    @classmethod
+    def save_lead(cls, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+        order_info.update({
+            'name': name,
+            'phone': phone,
+            'email': email,
+        })
+        return cls.new_order(cls, request_id,  cookie=cookie, query_dict=query_dict,
+                             method='COD', order_info=order_info)
+
+
 class AffTest(Rentracks):
     url = '/api/aff-test'
     class_name = 'AffTest'
@@ -524,6 +734,7 @@ def get_class(lead_source):
         'Affiliate_dinos': Dinos,
         'Affiliate_Rentracks': Rentracks,
         'Affiliate_TESTING': AffTest,
+        'VNCO_ACCESSTRADE': AccessTradeCPQL,
     }
     return _.get(lead_source)
 
@@ -532,6 +743,10 @@ class AffiliateRerun:
     @staticmethod
     def _order(*args, **kwargs):
         return _order(*args, **kwargs)
+
+    @staticmethod
+    def _order_close_lost(*args, **kwargs):
+        return _order_close_lost(*args, **kwargs)
 
     @staticmethod
     def _order_cod_close_lost(*args, **kwargs):
@@ -557,6 +772,13 @@ def _order(lead_source, *args, **kwargs):
 def _order_cod_close_lost(lead_source, *args, **kwargs):
     _ = get_class(lead_source)
     if _:
+        return _.close_lost_order_cod(*args, **kwargs)
+
+
+@_retry
+def _order_close_lost(lead_source, *args, **kwargs):
+    _ = get_class(lead_source)
+    if _:
         return _.close_lost_order(*args, **kwargs)
 
 
@@ -580,7 +802,7 @@ class AffiliateNonAsync:
         c = get_class(lead_source)
         if c:
             return {
-                'send_lead_to_aff': c.get_lead,
+                'send_lead_to_aff': c.get_lead,  # send lead info to Affiliate after form submit
                 'send_lead_to_elsa_crm': c.elsa_crm
             }
         else:
@@ -592,24 +814,25 @@ class AffiliateNonAsync:
 
     @staticmethod
     def postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=None, method="COD"):
-        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
-            return
         return _create_order(lead_source, lead_id, web_tracking_lead_source, method=method, cookie=cookie)
 
     @staticmethod
-    def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
-        if settings.AFFILIATE_NOT_ALLOW_COD:
-            return
+    def cod_postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
+        # For COD
         return _order_cod_close_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
                                      price=price, reason=reason, cookie=cookie,)
 
     @staticmethod
-    def postback(lead_source, web_tracking_lead_source, lead_id, payment_info, method='COD', close='won', cookie=None):
+    def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="",
+                          cookie=None):
+        return _order_close_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
+                                     price=price, reason=reason, cookie=cookie, )
+
+    @staticmethod
+    def postback(lead_source, web_tracking_lead_source, lead_id, payment_info={}, method='COD', close='won', cookie=None):
         """
         create an order and close it (default won)
         """
-        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
-            return
         return _order(lead_source, lead_id, web_tracking_lead_source, payment_info, method=method, close=close,
                       cookie=cookie)
 
@@ -620,7 +843,7 @@ class Affiliate:
         c = get_class(lead_source)
         if c:
             return {
-                'send_lead_to_aff': c.get_lead,
+                'send_lead_to_aff': c.get_lead,  # send lead info to Affiliate after form submit
                 'send_lead_to_elsa_crm': c.elsa_crm
             }
         else:
@@ -637,8 +860,8 @@ class Affiliate:
         return AffiliateNonAsync.postback_new(*args, **kwargs)
 
     @staticmethod
-    def postback_lost(*args, **kwargs):
-        return AffiliateNonAsync.postback_lost(*args, **kwargs)
+    def cod_postback_lost(*args, **kwargs):
+        return AffiliateNonAsync.cod_postback_lost(*args, **kwargs)
 
     @staticmethod
     def postback(*args, **kwargs):

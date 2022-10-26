@@ -1,5 +1,7 @@
 {% if lead_source == 'Affiliate_ACCESSTRADE' %}
 	{% include "vn/payment/section/AT_integration_script.html" %}
+{% elif lead_source == 'VNCO_ACCESSTRADE' %}
+	{% include "vn/payment/section/AT_CPQL_integration_script.html" %}
 {% elif lead_source == 'Affiliate_ADPIA' %}
 	{% include "vn/payment/section/ADPIA_integration_script.html" %}
 {% else %}

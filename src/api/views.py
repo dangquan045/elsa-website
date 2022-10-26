@@ -166,7 +166,7 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            Affiliate.postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
+            Affiliate.cod_postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
                                     price=amount, reason="")
 
     def post(self, request):
@@ -354,10 +354,9 @@ class FPTGetCode(ZohoCODStageChange):
 class WebhookZoho(FPTGetCode):
 
     def post(self, request):
-        logger.info('WebhookZoho')
-        # 28/02/2020: Hung Vu
-        # Stop using this webhook since sms order will be created after creating shipment order
-        # But some order is not created on /giaohang but on thirdparty web -> reverted
+        """
+        Hook on Deal Stage change (Won/Lost)
+        """
         token_hook = request.POST.get('Token-Hook', '')
         amount = request.POST.get('amount', '')
         deal_id = request.POST.get('deal_id', '')
