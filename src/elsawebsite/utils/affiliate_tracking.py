@@ -250,7 +250,7 @@ class AccessTrade(AccessTradeAPI):
             raise
 
     @classmethod
-    def get_lead_data(cls, record_id):
+    def _get_lead_data(cls, record_id):
         if not record_id.startswith(settings.NON_ZOHO_PREFIX):
             json_data = Leads.get(record_id)
             if not json_data:
@@ -298,7 +298,7 @@ class AccessTrade(AccessTradeAPI):
         if order_info:
             json_data = order_info
         else:
-            json_data = cls.get_lead_data(record_id)
+            json_data = cls._get_lead_data(record_id)
         package = json_data['membership']
         phone = json_data['phone']
         c_email = json_data['email']
@@ -333,8 +333,8 @@ class AccessTrade(AccessTradeAPI):
                                    click_id=click_id, reason=reason, price=price)
 
     @classmethod
-    def close_lost_order_cod(cls, lead_id, web_tracking_lead_source='', membership='', price=0, reason="", cookie=None):
-        # For COD
+    def close_lost_order_crm(cls, lead_id, web_tracking_lead_source='', membership='', price=0, reason="", cookie=None):
+        # For CRM hook `stage` updated
         if settings.AFFILIATE_NOT_ALLOW_COD:
             return
         return cls.close_lost_order(lead_id, web_tracking_lead_source=web_tracking_lead_source, membership=membership,
@@ -580,34 +580,6 @@ class AccessTradeCPQL(AccessTrade):
     elsa_crm = True
 
     @classmethod
-    def get_lead_data(cls, lead_id):
-        return {}  # no detail info need for now
-
-    @classmethod
-    def new_order(cls, record_id, web_tracking_lead_source='', cookie=None, query_dict=None, method='COD', order_info={}):
-        # Create new order
-        if not cls.create_new_order:
-            return
-        if order_info:
-            json_data = order_info
-        else:
-            json_data = cls.get_lead_data(record_id)
-        click_id = cls.get_clickid(record_id, cookie=cookie, query_dict=query_dict)
-        res = cls.create_order_api(record_id, click_id)
-        res_data = res.json()
-        conversion_id = res_data.get("data", {}).get("conversion_id")
-        if not conversion_id:
-            logger.warning(f'Call AccessTrade CPQL API {record_id} {res_data}')
-            return None
-        # Save conversion to update later
-        cls._save_conversion(record_id, conversion_id,
-                             data={
-                                 'response': res_data,
-                                 'record': json_data
-                             })
-        return res
-
-    @classmethod
     def _prepare_new_body(cls, transaction_id, click_id,
                           package='', price='', discount='', name='', phone='', c_email='',
                           transaction_time=''):
@@ -649,28 +621,6 @@ class AccessTradeCPQL(AccessTrade):
             return None
 
     @classmethod
-    def close_order(cls, lead_id, close='lost', conversion_id=''):
-        if not cls.close_lost:
-            return
-        if not conversion_id:
-            conversion_id = cls._get_conversion_id(lead_id)
-        if not conversion_id:
-            try:
-                res = cls.new_order(lead_id)
-                res_data = res.json()
-                conversion_id = res_data.get("data", {}).get("conversion_id")
-            except:
-                logger.exception('accesstrade CQPL create order')
-                return
-        res = cls.close_order_api(conversion_id, close=close)
-        if res.status_code == 200:
-            # Mark record as processed qualify-checking (after update the third-party successful)
-            AccessTradeCPQLModel.mark_item_close(lead_id)
-        else:
-            logger.warning(f'call accesstrade CQPL api {conversion_id} status {res.status_code} {res.text}')
-        return res
-
-    @classmethod
     def _prepare_close_body(cls, conversion_id, product_code='', close='lost',
                             click_id='', reason='', price=0,
                             name='',
@@ -696,12 +646,61 @@ class AccessTradeCPQL(AccessTrade):
         return body
 
     @classmethod
+    def _get_lead_data(cls, lead_id):
+        return {}  # no detail info need for now
+
+    @classmethod
+    def new_order(cls, record_id, web_tracking_lead_source='', cookie=None, query_dict=None, method='COD', order_info={}):
+        # Create new order
+        if not cls.create_new_order:
+            return
+        if order_info:
+            json_data = order_info
+        else:
+            json_data = cls._get_lead_data(record_id)
+        click_id = cls.get_clickid(record_id, cookie=cookie, query_dict=query_dict)
+        res = cls.create_order_api(record_id, click_id)
+        res_data = res.json()
+        conversion_id = res_data.get("data", {}).get("conversion_id")
+        if not conversion_id:
+            logger.warning(f'Call AccessTrade CPQL API {record_id} {res_data}')
+            return None
+        # Save conversion to update later
+        cls._save_conversion(record_id, conversion_id,
+                             data={
+                                 'response': res_data,
+                                 'record': json_data
+                             })
+        return res
+
+    @classmethod
+    def close_order(cls, lead_id, close='lost', conversion_id=''):
+        if not conversion_id:
+            conversion_id = cls._get_conversion_id(lead_id)
+        if not conversion_id:
+            try:
+                res = cls.new_order(lead_id)
+                res_data = res.json()
+                conversion_id = res_data.get("data", {}).get("conversion_id")
+            except:
+                logger.exception('accesstrade CQPL create order')
+                return
+        res = cls.close_order_api(conversion_id, close=close)
+        if res.status_code == 200:
+            # Mark record as processed qualify-checking (after update the third-party successful)
+            AccessTradeCPQLModel.mark_item_close(lead_id)
+        else:
+            logger.warning(f'call accesstrade CQPL api {conversion_id} status {res.status_code} {res.text}')
+        return res
+
+    @classmethod
     def order(cls, record_id, web_tracking_lead_source, payment_info, method='COD', close='won', cookie=None):
-        # Consider paid user as qualified lead
+        # postback from successful payment
+        # Consider paid user as unqualified lead (CPQL) -> close lost
         one = AccessTradeCPQLModel.get_one_by_crm_lead_id(record_id)
         if one and one.close:
             return
-        return cls.close_order(record_id, close=close)
+        return cls.close_order(record_id, close='lost')
 
     @classmethod
     def save_lead(cls, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
@@ -739,6 +738,13 @@ def get_class(lead_source):
     return _.get(lead_source)
 
 
+def get_class_cpql(lead_source):
+    _ = {
+        'VNCO_ACCESSTRADE': AccessTradeCPQL,
+    }
+    return _.get(lead_source)
+
+
 class AffiliateRerun:
     @staticmethod
     def _order(*args, **kwargs):
@@ -750,7 +756,7 @@ class AffiliateRerun:
 
     @staticmethod
     def _order_cod_close_lost(*args, **kwargs):
-        return _order_cod_close_lost(*args, **kwargs)
+        return _crm_postback_lost(*args, **kwargs)
 
     @staticmethod
     def _create_order(*args, **kwargs):
@@ -769,10 +775,10 @@ def _order(lead_source, *args, **kwargs):
 
 
 @_retry
-def _order_cod_close_lost(lead_source, *args, **kwargs):
+def _crm_postback_lost(lead_source, *args, **kwargs):
     _ = get_class(lead_source)
     if _:
-        return _.close_lost_order_cod(*args, **kwargs)
+        return _.close_lost_order_crm(*args, **kwargs)
 
 
 @_retry
@@ -810,28 +816,30 @@ class AffiliateNonAsync:
 
     @staticmethod
     def saving_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+        # For landing page form submit (to payment page)
         return _save_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict=query_dict, cookie=cookie)
 
     @staticmethod
     def postback_new(lead_source, web_tracking_lead_source, lead_id, cookie=None, method="COD"):
+        # New COD order
         return _create_order(lead_source, lead_id, web_tracking_lead_source, method=method, cookie=cookie)
 
     @staticmethod
-    def cod_postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
-        # For COD
-        return _order_cod_close_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
+    def crm_postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="", cookie=None):
+        # For CRM hook `stage` updated
+        return _crm_postback_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
                                      price=price, reason=reason, cookie=cookie,)
 
-    @staticmethod
-    def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="",
-                          cookie=None):
-        return _order_close_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
-                                     price=price, reason=reason, cookie=cookie, )
+    # @staticmethod
+    # def postback_lost(lead_source, web_tracking_lead_source, lead_id, membership='', price=0, reason="",
+    #                       cookie=None):
+    #     return _order_close_lost(lead_source, lead_id, web_tracking_lead_source, membership=membership,
+    #                                  price=price, reason=reason, cookie=cookie, )
 
     @staticmethod
     def postback(lead_source, web_tracking_lead_source, lead_id, payment_info={}, method='COD', close='won', cookie=None):
         """
-        create an order and close it (default won)
+        postback from online payment success
         """
         return _order(lead_source, lead_id, web_tracking_lead_source, payment_info, method=method, close=close,
                       cookie=cookie)
@@ -851,7 +859,6 @@ class Affiliate:
 
     @staticmethod
     def saving_lead(*args, **kwargs):
-        print('-------- saving lead ------')
         return AffiliateNonAsync.saving_lead(*args, **kwargs)
 
     @staticmethod
@@ -860,8 +867,8 @@ class Affiliate:
         return AffiliateNonAsync.postback_new(*args, **kwargs)
 
     @staticmethod
-    def cod_postback_lost(*args, **kwargs):
-        return AffiliateNonAsync.cod_postback_lost(*args, **kwargs)
+    def crm_postback_lost(*args, **kwargs):
+        return AffiliateNonAsync.crm_postback_lost(*args, **kwargs)
 
     @staticmethod
     def postback(*args, **kwargs):

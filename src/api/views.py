@@ -166,7 +166,7 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            Affiliate.cod_postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
+            Affiliate.crm_postback_lost(lead_source, web_tracking_lead_source, lead_id, membership=membership,
                                     price=amount, reason="")
 
     def post(self, request):

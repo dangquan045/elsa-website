@@ -5,7 +5,7 @@ from django.conf import settings
 from django.http import JsonResponse, HttpResponse
 from django.views import View
 from elsawebsite.utils import zoho
-from elsawebsite.utils.affiliate_tracking import Affiliate
+from elsawebsite.utils.affiliate_tracking import get_class_cpql
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,13 @@ class WebhookZohoCrmReasonV2Change(View):
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
         if crm_reason_v2.startswith('E2'):
-            Affiliate.postback(lead_source, '', lead_id)
+            _ = get_class_cpql(lead_source)
+            _.close_order(lead_id, close='won')
+            return HttpResponse(json.dumps(
+                {'message': "saved"}), content_type='application/json', status=200)
+        if crm_reason_v2.startswith('C3'):
+            _ = get_class_cpql(lead_source)
+            _.close_order(lead_id, close='lost')
             return HttpResponse(json.dumps(
                 {'message': "saved"}), content_type='application/json', status=200)
         return HttpResponse(json.dumps(
