@@ -115,6 +115,7 @@ cronjob:
     tag: latest
     secret: gitlab-registry
   crons:
+#    minute-hour-daymonth-month-dayweek
     unique-discount-code:
       schedule: "*/10 * * * *"
       curl_arg: http://website/api/cron/cron-unique-discount-code
@@ -151,3 +152,6 @@ cronjob:
     clear-crm-lead-fake:
       schedule: "4 1 1 * *"
       curl_arg: http://website/api/cron/clear-crm-lead-fake
+    check-cpql-lead:
+      schedule: "*/7 * * * *"
+      curl_arg: http://website/api/cron/cpql

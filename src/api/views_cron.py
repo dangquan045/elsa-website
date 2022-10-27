@@ -618,7 +618,10 @@ class AccessTradeCPQLCron(View):
 
     @staticmethod
     def is_qualified(reason):
-        return True
+        # https://elsacorp.atlassian.net/browse/WB-1743
+        if reason.startswith('E2'):
+            return True
+        return False
 
     @pf.run_async_in_thread
     def handle(self):
