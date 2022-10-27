@@ -47,7 +47,7 @@ class WebhookZohoCrmReasonV2Change(View):
         token_hook = request.POST.get('Token-Hook', '')
         lead_id = request.POST.get('lead_id', '')
         lead_source = request.POST.get('lead_source', '')
-        crm_reason_v2 = request.POST.get('stage', '')
+        crm_reason_v2 = request.POST.get('crm_reason_v2', '')
 
         if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
             return HttpResponse(json.dumps(
