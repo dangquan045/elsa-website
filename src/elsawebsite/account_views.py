@@ -83,8 +83,18 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         return render(request, template_redeem, session_context)
     logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - header: {headers} - reponse: {response.text} {response.status_code}')
     if 200 <= response.status_code < 300:
-        # if response.status_code == 202:
-        return render(request, 'pages/results.html', {
+        try:
+            product_type = json.loads(response.text)['product_type']
+        except:
+            product_type = 'ELSA_SPEAK'
+
+        if product_type == 'ELSA_SPEAK+SPEECH_ANALYZER':
+            country = 'US'
+            template = 'pages/redeem-result-bogosa.html'
+        else:
+            template = 'pages/results.html'
+
+        return render(request, template, {
             'country': country,
             'voucher': voucher,
         })

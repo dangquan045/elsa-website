@@ -169,6 +169,27 @@ class BasePayment(View, Converter):
         except:
             logger.exception("Send Email failed")
 
+    def send_email_bogosa(self, name, to_email, voucher_list, discount_code, country, **kwargs):
+        try:
+            plaintext_file = f'{self.email_template_folder}/bogo-sa/voucher-en.txt'
+            htmly_file = f'{self.email_template_folder}/bogo-sa/voucher-en.html'
+            plaintext = get_template(plaintext_file)
+            htmly = get_template(htmly_file)
+            d = {
+                'name': name,
+                'voucher_list': voucher_list,
+                'discount_code': discount_code,
+                'customer_email': to_email,
+                **kwargs
+            }
+            subject, from_email = 'Welcome to ELSA Pro and Elsa Speech Analyzer', settings.EMAIL_HOST_USER
+            to_list = [parse.unquote(to_email), self.to_email]
+            text_content = plaintext.render(d)
+            html_content = htmly.render(d)
+            email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
+        except:
+            logger.exception("Send Email BOGOSA failed")
+
     @staticmethod
     def gen_voucher_bogo(membership, quantity, discount_code, method=''):
         prefix = discount_code
@@ -182,6 +203,13 @@ class BasePayment(View, Converter):
                 voucher_dict[item['membership']].extend(
                     _voucher_dict[item['membership']]
                 )
+
+        return voucher_dict
+
+    @staticmethod
+    def gen_voucher_bogosa(membership, quantity, discount_code):
+        voucher_dict = {}
+        voucher_dict.update(voucher_util.gen_voucher_list(membership, quantity, 100, discount_code, 0, product_type='ELSA_SPEAK+SPEECH_ANALYZER'))
 
         return voucher_dict
 
@@ -313,7 +341,7 @@ class BaseVoucherPayment(BasePayment):
                                                   price=amount, prefix=discount_code, lead_source=lead_source)
 
             self.voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                         usd_amount)
+                                                              usd_amount)
             voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang='en')
             self.voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
             voucher_list_bogo = self.list_from_dict(self.voucher_dict_bogo, add_membership_info=True, lang='en')

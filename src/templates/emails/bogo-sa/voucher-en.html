@@ -1,0 +1,66 @@
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta charset="UTF-8">
+        <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+        <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+        <meta name="author" content="ELSA Corporation">
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Welcome to ELSA Pro and ELSA Speech Analyzer</title>
+        <!-- CSS -->
+        <link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+        <!-- Compiled and minified CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
+	</head>
+    <body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;">
+		<div style="padding: 20px; margin: 0px; width: 100% !important; height: 100vh !important;">
+			<img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+
+				<p>Dear {{name}} </p>
+
+				<p>Thanks a lot for your subscription to ELSA Pro and ELSA Speech Analyzer membership</p>
+
+				<p style="color: blue;"><b>Your account has been upgrade successfully to ELSA Pro and ELSA Speech Analyzer membership.</b> Please try to log out and log back into your account to complete the upgrade process.</p>
+
+				<p>Go to your profile and check your ELSA Pro status. It should show Account: 365 Days Remaining (for one-year membership) or ELSA Pro Lifetime Member.</p>
+
+				<p>Note: If you have subscribed to a different subscription or to free trial of ELSA Pro from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewals. For more details on how to cancel the subscriptions, click <a href="https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid" target="_blank">here</a> for Android and <a target="_blank" href="https://support.apple.com/en-vn/HT202039">here</a> for Apple.</p>
+
+                <p>Explore more about Speech Analyzer <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">here</a> - the AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback.</p>
+
+				<p>Below is your gift code:</p>
+
+				<div class="container" style="text-align: center;">
+                    <ul style="padding: 0 !important;">
+                        {% for voucher in voucher_list %}
+                            <li><h5 ><strong style="color: red;">{{ voucher }}</strong></h5></li>
+                        {% endfor %}
+                    </ul>
+				</div>
+
+				<p>To redeem the code:</p>
+
+				<p>
+				- Go to <a href="https://elsaspeak.com/redeem">https://elsaspeak.com/redeem</a><br>
+				- Log in using your correct ELSA account <br>
+				- Insert your code into the text box and click "Redeem"<br>
+				- You will see a confirmation page once your code has been successfully redeemed <br>
+				- If your profile does not display that status, try re-logging in and restoring your purchase <br>
+				- See more detail here https://youtu.be/FKdSGneXikU <br>
+				</p>
+
+				<p>Once again, thank you for becoming a VIP member of ELSA. We are happy to become a part of your English learning journey. If you have any questions, please feel free to contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> at any time.</p>
+
+				<p>ELSA team</p>
+
+		</div>
+
+		<!-- Compiled and minified JavaScript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+
+	</body>
+
+</html>
