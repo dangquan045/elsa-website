@@ -69,6 +69,15 @@
             margin: auto;
         }
 
+        .sa-intro-text {
+            padding: 20px;
+            font-size: 18px;
+            line-height: 156%;
+            text-align: center;
+            max-width: 606px;
+            margin: auto;
+        }
+
         .center-sub-text {
             font-size: 18px;
             line-height: 24px;
@@ -274,9 +283,14 @@
         <div class="container">
             <div class="row voucher">
                 <div class="loadersmall" style="display: none;"></div>
-                <div class="voucher-redeem" style="display: none;">{% trans 'You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now.' %}
+                <div class="voucher-redeem" style="display: none;">
+                    {% trans 'You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now.' %}
                 </div>
-                <div class="voucher-redeem-bogo" style="display: none;">{% trans 'You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now.' %}
+                <div class="voucher-redeem-bogo" style="display: none;">
+                    {% trans 'You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now.' %}
+                </div>
+                <div class="voucher-redeem-bogosa" style="display: none;">
+                    {% trans 'You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now.' %}
                 </div>
             </div>
             <div class="row download-text" style="display: inline-flex; align-items: center;">
@@ -298,6 +312,27 @@
                                target="_blank" onclick="goToDownload()">
                                 <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google" alt="google">
                             </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="access-sa-section" style="display: none;">
+                <div class="row voucher sa-intro-text">
+                    {% trans 'Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback.' %}
+                </div>
+                <div class="row download-text" style="display: inline-flex; align-items: center;">
+                    <div class="col-4 divider"></div>
+                    <div class="self-center col-4">{% trans 'CLICK TO<br>ACCESS' %}</div>
+                    <div class="col-4 divider"></div>
+                </div>
+                <div class="row">
+                    <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                        <div class="row" style="display: inline-flex;">
+                            <div class="self-center col-md-6">
+                                <a href="https://speechanalyzer.elsaspeak.com/">
+                                    <img src="https://d1t11jpd823i7r.cloudfront.net/logo/sa-logo.png" id="speechanalyzer" alt="speechanalyzer" height="56">
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -428,15 +463,18 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkLeadSourceByOrder(data.order_id, amt);
                             $('.success').show();
-                            $('.voucher-redeem').show();
-                        }
-                        if (data.status == 'inactive' || data.status == 'failed') {
+                            if (data.description.includes('bogosa')) {
+                                $('.voucher-redeem-bogosa').show();
+                                $('#access-sa-section').show();
+                            } else {
+                                $('.voucher-redeem').show();
+                            }
+                        } else if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
                             if (data.detail) {
                                 $('.inactive').append(data.detail).show();
                             }
-                        }
-                        if (data.status == 'pending') {
+                        } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
 
