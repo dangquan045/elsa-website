@@ -427,7 +427,8 @@ class BaseLeadView(BasePaymentMultiVN):
         crm_id = request_id
         saving_lead_option = Affiliate.saving_lead_option(lead_source)
         if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
-            Affiliate.saving_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict, cookie)
+            Affiliate.new_lead_postback(lead_source, request_id, name, phone, email, membership, order_info, query_dict,
+                                        cookie)
         if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
             try:
                 lead = self.check_phone_submit(phone, lead_source)
@@ -835,8 +836,9 @@ class PaymentCOD(BaseLeadView):
             lead_id = request.GET.get('record_id')
             lead_source = request.GET.get('lead_source')
             country = request.GET.get('cod_country', 'VN')
-            Affiliate.postback_new(lead_source, request.GET.get('web_tracking_lead_source'),
-                                   lead_id, cookie=request.COOKIES)
+            Affiliate.new_order_postback(lead_source, lead_id,
+                                         web_tracking_lead_source=request.GET.get('web_tracking_lead_source'),
+                                         cookie=request.COOKIES)
             amt = request.GET.get('amt', 0)
             email = request.GET.get('email', '')
             phone = request.GET.get('phone', '')
