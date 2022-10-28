@@ -181,5 +181,5 @@ class InfluencerView(BaseLandingView):
             return HttpResponseNotFound('<h1>Page not found</h1>')
         except Exception as e:
             logging.info(f'Influencer Exception {e}')
-            # logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
+            logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')
