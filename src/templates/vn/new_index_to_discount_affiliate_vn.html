@@ -1281,7 +1281,68 @@
     </div>
 </body>
 <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script type="text/javascript">
+    let real_countdown = "{{extra_info.real_countdown|safe}}";
+    let real_countdown_start = "{{extra_info.real_cd_start|safe}}";
+    let real_countdown_end = "{{extra_info.real_cd_end|safe}}";
+    let hide_countdown_after_real_countdown = "{{extra_info.hide_countdown_after_real_countdown|safe}}";
+    let x = setInterval(function() {
+        if(Date.parse(real_countdown_end) <= Date.now() && hide_countdown_after_real_countdown=='True') {
+            $('#countdown').hide()
+            $('#countdown').parent().html('<h3><strong> ' + '{% trans "HURRY UP!" %}' + '</strong></h3>')
+        }
+        else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now() || !real_countdown) {
+            let today = moment();
+            let tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+            $('#countdown').countdown(tomorrow, function (event) {
+                let html = '<div class="label-time"><div class="text">ngày</div><span>%D</span></div><span class="sep">:</span>' +
+                    '<div class="label-time"><div class="text">giờ</div><span>%H</span></div><span class="sep">:</span>' +
+                    '<div class="label-time"><div class="text">phút</div><span>%M</span></div><span class="sep">:</span>' +
+                    '<div class="label-time"><div class="text">giây</div><span>%S</span></div>';
+                $(this).html(event.strftime(html));
+            });
+        } else {
+            // Get todays date and time
+            const end = Date.parse(real_countdown_end);
+            const start = Date.parse(real_countdown_start);
+            let now = new Date();
+            // get total seconds between the times
+            let delta = Math.abs(end - now) / 1000;
 
+            // calculate (and subtract) whole days
+            let days = Math.floor(delta / 86400);
+            delta -= days * 86400;
+
+            // calculate (and subtract) whole hours
+            let hours = Math.floor(delta / 3600) % 24;
+            delta -= hours * 3600;
+
+            // calculate (and subtract) whole minutes
+            let minutes = Math.floor(delta / 60) % 60;
+            delta -= minutes * 60;
+
+            // what's left is seconds
+            let seconds = parseInt(delta % 60);  // in theory the modulus is not required
+            if (days.toString().length === 1) {
+                days = '0' + days;
+            }
+            if (hours.toString().length === 1) {
+                hours = '0' + hours;
+            }
+            if (minutes.toString().length === 1) {
+                minutes = '0' + minutes;
+            }
+            if (seconds.toString().length === 1) {
+                seconds = '0' + seconds;
+            }
+            let html = '<div class="label-time"><div class="text">ngày</div><span>'+days+'</span></div><span class="sep">:</span>' +
+                    '<div class="label-time"><div class="text">giờ</div><span>'+hours+'</span></div><span class="sep">:</span>' +
+                    '<div class="label-time"><div class="text">phút</div><span>'+minutes+'</span></div><span class="sep">:</span>' +
+                    '<div class="label-time"><div class="text">giây</div><span>'+seconds+'</span></div>';
+            $('#countdown').html(html)
+        }
+    }, 1000);
+</script>
 <!-- Initialize Swiper -->
 <script>
     var swiper = new Swiper('.swiper-container', {

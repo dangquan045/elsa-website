@@ -20,7 +20,7 @@ let $win = $(window),
 $(document).ready(function() {
 	spr.lazyImages();
 	spr.navButton();
-	spr.countdown();
+	// spr.countdown();
 	spr.formValidation();
 	spr.selectPackage();
 	spr.lazyCount();
@@ -134,17 +134,17 @@ let spr = {
 	    	
 	    }
 	},
-	countdown: function(){
-		let today = moment();
-	    let tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
-	    $('#countdown').countdown(tomorrow, function (event) {
-	        let html = '<div class="label-time"><div class="text">ngày</div><span>%D</span></div><span class="sep">:</span>' +
-	            '<div class="label-time"><div class="text">giờ</div><span>%H</span></div><span class="sep">:</span>' +
-	            '<div class="label-time"><div class="text">phút</div><span>%M</span></div><span class="sep">:</span>' +
-	            '<div class="label-time"><div class="text">giây</div><span>%S</span></div>';
-	        $(this).html(event.strftime(html));
-	    });
-	},
+	// countdown: function(){
+	// 	let today = moment();
+	//     let tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+	//     $('#countdown').countdown(tomorrow, function (event) {
+	//         let html = '<div class="label-time"><div class="text">ngày</div><span>%D</span></div><span class="sep">:</span>' +
+	//             '<div class="label-time"><div class="text">giờ</div><span>%H</span></div><span class="sep">:</span>' +
+	//             '<div class="label-time"><div class="text">phút</div><span>%M</span></div><span class="sep">:</span>' +
+	//             '<div class="label-time"><div class="text">giây</div><span>%S</span></div>';
+	//         $(this).html(event.strftime(html));
+	//     });
+	// },
 	peopleHeight: function(){
 		let t=0; // the height of the highest element (after the function runs)
 		let t_elem;  // the highest element (after the function runs)

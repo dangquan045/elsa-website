@@ -26,11 +26,11 @@
         <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
     {% else %}
         <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
         <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     {% endif %}
+    <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
@@ -185,26 +185,28 @@
                     {% endif %}
                 {% endif %}
             </h2>
-            {% if country != 'VN' %}
                 <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                     {% trans "Hurry! Offer expires in" %}:
                 </div>
                 <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
-                    <div class="hour col-4 col-lg-4">
+                    <div class="hour col-3 col-lg-3">
+                        <h1 class="time-digit" id="days">0</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans "Days"%}</h4>
+                    </div>
+                    <div class="hour col-3 col-lg-3">
                         <h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">{% trans "Hours" %}</h4>
 
                     </div>
-                    <div class="minutes col-4 col-lg-4">
+                    <div class="minutes col-3 col-lg-3">
                         <h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">{% trans "Minutes" %}</h4>
                     </div>
-                    <div class="seconds col-4 col-lg-4">
+                    <div class="seconds col-3 col-lg-3">
                         <h1 class="time-digit" id="seconds">0</h1>
                         <h4 class="time-caption">{% trans "Seconds" %}</h4>
                     </div>
                 </div>
-            {% endif %}
             <!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                             Extensive discount for you
                     </div> -->
@@ -686,10 +688,78 @@
     <script src="{% static "assets/v2/scripts/payment.js" %}?v=20211225"></script>
     <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
 {% else %}
-    <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+      <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
     {% include "promo_campaigns/section/stripe_section.html" %}
 {% endif %}
+<script type="text/javascript">
+    var real_countdown = "{{extra_info.real_countdown|safe}}";
+    var real_countdown_start = "{{extra_info.real_cd_start|safe}}";
+    var real_countdown_end = "{{extra_info.real_cd_end|safe}}";
+    var hide_countdown_after_real_countdown = "{{extra_info.hide_countdown_after_real_countdown|safe}}";
+    var x = setInterval(function() {
+        if(Date.parse(real_countdown_end) <= Date.now() && hide_countdown_after_real_countdown=='True') {
+            $('.count-down').hide()
+            $('.subtitle').html('{% trans "HURRY UP!" %}')
+        }
+        else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now() || !real_countdown) {
+            var now = new Date();
+            var hours = 23 - now.getHours();
+            var minutes = 59 - now.getMinutes();
+            var seconds = 60 - now.getSeconds();
+            // Display the result in the element with id="demo"
+            if(hours.toString().length === 1){
+                hours = '0'+hours;
+            }
+            if(minutes.toString().length === 1){
+                minutes = '0'+minutes;
+            }
+            if(seconds.toString().length === 1){
+                seconds = '0'+seconds;
+            }
+            $("#hour").html(hours);
+            $("#minutes").html(minutes);
+            $("#seconds").html(seconds);
+        } else {
+            // Get todays date and time
+            const end = Date.parse(real_countdown_end);
+            const start = Date.parse(real_countdown_start);
+            var now = new Date();
+            // get total seconds between the times
+            var delta = Math.abs(end - now) / 1000;
 
+            // calculate (and subtract) whole days
+            var days = Math.floor(delta / 86400);
+            delta -= days * 86400;
+
+            // calculate (and subtract) whole hours
+            var hours = Math.floor(delta / 3600) % 24;
+            delta -= hours * 3600;
+
+            // calculate (and subtract) whole minutes
+            var minutes = Math.floor(delta / 60) % 60;
+            delta -= minutes * 60;
+
+            // what's left is seconds
+            var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+            if (days.toString().length === 1) {
+                days = '0' + days;
+            }
+            if (hours.toString().length === 1) {
+                hours = '0' + hours;
+            }
+            if (minutes.toString().length === 1) {
+                minutes = '0' + minutes;
+            }
+            if (seconds.toString().length === 1) {
+                seconds = '0' + seconds;
+            }
+            $("#days").html(days);
+            $("#hour").html(hours);
+            $("#minutes").html(minutes);
+            $("#seconds").html(seconds);
+        }
+    }, 1000);
+</script>
 <script>
     $('.btn-cta').click(function () {
         var buttonText = jQuery(this).text();
