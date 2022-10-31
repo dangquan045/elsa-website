@@ -140,6 +140,12 @@
 				display: none;
 			}
 		}
+		.countdown {
+			justify-content: center;
+			display: flex;
+			text-align: center;
+			margin-bottom: 2rem;
+		}
 	</style>
 </head>
 <body>
@@ -172,6 +178,7 @@
 				<div style="width: 1180px; margin: auto;">
 					<p style="font-size: 28px;font-weight: bold;width: 752px; margin:auto; text-align: center; margin-bottom: 42px;">Dành cho thí sinh đã đăng ký thi IELTS và du học cùng IDP
 						từ 01.03.2021</p>
+					<div class="countdown"></div>
 					<div style="position: relative;display: inline;">
 						<img src="https://elsaspeak.com/wp-content/themes/elsatheme/images/idp/6-months-desktop.png" alt="">
 						<button onclick="newSelectMembership(this, 'six_months_credit')" type="button" class="buttonred mobile-button " style="font-size: 20px;background: linear-gradient(176.33deg, #0DAB39 37.88%, #126E29 111.19%);
@@ -220,6 +227,7 @@
 				<div style="max-width: 360px; margin: auto;">
 					<p style="font-size: 21px;font-weight: bold;width: 282px; margin:auto; margin-bottom: 32px;">Dành cho thí sinh đã đăng ký thi IELTS và du học cùng IDP
 						từ 01.03.2021</p>
+					<div class="countdown"></div>
 					<div style="margin-bottom: 32px;position: relative;">
 						<img src="https://elsaspeak.com/wp-content/themes/elsatheme/images/idp/Goi%206%20thang.png" alt="">
 						<button onclick="newSelectMembership(this, 'six_months_credit')" type="button" class="buttonred mobile-button " style="font-size: 20px;background: linear-gradient(176.33deg, #0DAB39 37.88%, #126E29 111.19%);
@@ -814,20 +822,71 @@
 	
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
-    <!-- <script src="{% static "assets/js/moment.min.js" %}" ></script> -->
-	<!-- <script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script> -->
+    <script src="{% static "assets/js/moment.min.js" %}" ></script> 
+	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script> 
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
 	<script type="text/javascript">
-		//  var today = moment();
-		//  var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
-		// 	$('#countdown').countdown(tomorrow, function(event) {
-		// 				var html = '<div class="label-time">%D <div class="text"> ' + '{% trans "day" %}' + '</div></div>' +
-		// 						'<div class="label-time">%H <div class="text">' + '{% trans "hour" %}' + '</div></div>' +
-		// 						'<div class="label-time">%M <div class="text">' + '{% trans "minute" %}' + '</div></div>' +
-		// 						'<div class="label-time">%S <div class="text">' + '{% trans "second" %}' + '</div></div>';
-		// 				$(this).html(event.strftime(html));
-		// 	});
+		var fake_countdown = "{{extra_info.fake_countdown|safe}}";
+		var real_countdown = "{{extra_info.real_countdown|safe}}";
+		var real_countdown_start = "{{extra_info.real_cd_start|safe}}";
+		var real_countdown_end = "{{extra_info.real_cd_end|safe}}";
+		var hide_countdown_after_real_countdown = "{{extra_info.hide_countdown_after_real_countdown|safe}}";
+		var x = setInterval(function() {
+			if((Date.parse(real_countdown_end) <= Date.now() && hide_countdown_after_real_countdown=='True') || fake_countdown=='False' || (!fake_countdown && !real_countdown)) {
+				$('.countdown').hide()
+			}
+			else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now() || !real_countdown || fake_countdown=='True') {
+				var today = moment();
+				var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+				$('.countdown').countdown(tomorrow, function(event) {
+					var html = '<div class="label-time">%D <div class="text"> ' + '{% trans "day" %}' + '</div></div>' +
+							'<div class="label-time">%H <div class="text">' + '{% trans "hour" %}' + '</div></div>' +
+							'<div class="label-time">%M <div class="text">' + '{% trans "minute" %}' + '</div></div>' +
+							'<div class="label-time">%S <div class="text">' + '{% trans "second" %}' + '</div></div>';
+					$(this).html(event.strftime(html));
+				});
+			} else {
+				// Get todays date and time
+				const end = Date.parse(real_countdown_end);
+				const start = Date.parse(real_countdown_start);
+				var now = new Date();
+				// get total seconds between the times
+				var delta = Math.abs(end - now) / 1000;
+
+				// calculate (and subtract) whole days
+				var days = Math.floor(delta / 86400);
+				delta -= days * 86400;
+
+				// calculate (and subtract) whole hours
+				var hours = Math.floor(delta / 3600) % 24;
+				delta -= hours * 3600;
+
+				// calculate (and subtract) whole minutes
+				var minutes = Math.floor(delta / 60) % 60;
+				delta -= minutes * 60;
+
+				// what's left is seconds
+				var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+				if (days.toString().length === 1) {
+					days = '0' + days;
+				}
+				if (hours.toString().length === 1) {
+					hours = '0' + hours;
+				}
+				if (minutes.toString().length === 1) {
+					minutes = '0' + minutes;
+				}
+				if (seconds.toString().length === 1) {
+					seconds = '0' + seconds;
+				}
+				var html = '<div class="label-time">'+days+'<div class="text"> ' + '{% trans "day" %}' + '</div></div>' +
+						'<div class="label-time">'+hours+'<div class="text">' + '{% trans "hour" %}' + '</div></div>' +
+						'<div class="label-time">'+minutes+'<div class="text">' + '{% trans "minute" %}' + '</div></div>' +
+						'<div class="label-time">'+seconds+'<div class="text">' + '{% trans "second" %}' + '</div></div>';
+				$('.countdown').html(html)
+			}
+		}, 1000);
 	</script>
 	<style>
 			.giam80 {

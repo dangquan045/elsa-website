@@ -116,6 +116,10 @@
             background-position: center top;
             background-size: 100% auto!important;
         }
+        .section-pricing .subtitle {
+            color: #121133;
+            font-size: 1.5rem;
+        }
         .section-pricing:before {
             background: none!important;
         }
@@ -155,6 +159,48 @@
         .elsa-modal .modal-body {
             padding: 5vw 8vw;
         }
+        .time-caption {
+	        color: #20af57!important;
+        }
+        .time-divider {
+            position: absolute;
+            top: 20%;
+            right: 0;
+            font-size: 3rem;
+        }
+        /* .time-digit {
+            font-weight: bold;
+            font-size: 4rem !important;
+        } */
+        .time-caption {
+            margin: -5%;
+            font-size: 1.5rem;
+        }
+        .elsa-sale-badge {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        .elsa-sale-badge-left {
+            left: 0 !important;
+            transform: translate(-30%, -45%) !important;
+        }
+        @media (max-width: 450px) {
+            .count-down {
+                width: 100% !important;
+                padding-bottom: 20px;
+            }
+        }
+        .elsa-sale-badge-left {
+            left: 0 !important;
+            transform: translate(-10%, -45%) !important;
+        }
+
+        .time-divider {
+            position: absolute;
+            top: -20%;
+            right: 0;
+            font-size: 3rem;
+        }
     </style>
 
 </head>
@@ -172,6 +218,29 @@
 
     <section class="elsa-section section-pricing">
         <div class="container">
+            <div class="elsa-banner text-center">
+                <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+                    {% trans "Hurry! Offer expires in"%}:
+                </div>
+                <div class="row no-gutters count-down" style="width: 50%; margin: 1rem auto; color: #121331;">
+                    <div class="hour col-3 col-lg-3">
+                        <h1 class="time-digit" id="days">0</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans "Days"%}</h4>
+                    </div>
+                    <div class="hour col-3 col-lg-3">
+                        <h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans "Hours"%}</h4>
+                    </div>
+                    <div class="minutes col-3 col-lg-3">
+                        <h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">{% trans "Minutes"%}</h4>
+                    </div>
+                    <div class="seconds col-3 col-lg-3">
+                        <h1 class="time-digit" id="seconds">0</h1>
+                        <h4 class="time-caption">{% trans "Seconds"%}</h4>
+                    </div>
+                </div>
+            </div>
             <div class="elsa-pricing text-center">
                 <div class="row no-gutters">
                     <div class="col-10 offset-1 col-sm-8 offset-sm-2 col-md-6 offset-md-3 package_lifetime_membership">
@@ -527,6 +596,76 @@
     <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
     {% include "promo_campaigns/section/stripe_section.html" %}
 {% endif %}
+    <script type="text/javascript">
+        var fake_countdown = "{{extra_info.fake_countdown|safe}}";
+        var real_countdown = "{{extra_info.real_countdown|safe}}";
+        var real_countdown_start = "{{extra_info.real_cd_start|safe}}";
+        var real_countdown_end = "{{extra_info.real_cd_end|safe}}";
+        var hide_countdown_after_real_countdown = "{{extra_info.hide_countdown_after_real_countdown|safe}}";
+        var x = setInterval(function() {
+            if(Date.parse(real_countdown_end) <= Date.now() && hide_countdown_after_real_countdown=='True' || fake_countdown=='False' || (!fake_countdown && !real_countdown)) {
+                $('.count-down').hide()
+                $('.subtitle').html('')
+            }
+            else if (Date.parse(real_countdown_end) <= Date.now() || real_countdown=='False' || Date.parse(real_countdown_start) >= Date.now() || !real_countdown || fake_countdown=='True') {
+                var now = new Date();
+                var hours = 23 - now.getHours();
+                var minutes = 59 - now.getMinutes();
+                var seconds = 60 - now.getSeconds();
+                // Display the result in the element with id="demo"
+                if(hours.toString().length === 1){
+                    hours = '0'+hours;
+                }
+                if(minutes.toString().length === 1){
+                    minutes = '0'+minutes;
+                }
+                if(seconds.toString().length === 1){
+                    seconds = '0'+seconds;
+                }
+                $("#hour").html(hours);
+                $("#minutes").html(minutes);
+                $("#seconds").html(seconds);
+            } else {
+                // Get todays date and time
+                const end = Date.parse(real_countdown_end);
+                const start = Date.parse(real_countdown_start);
+                var now = new Date();
+                // get total seconds between the times
+                var delta = Math.abs(end - now) / 1000;
+
+                // calculate (and subtract) whole days
+                var days = Math.floor(delta / 86400);
+                delta -= days * 86400;
+
+                // calculate (and subtract) whole hours
+                var hours = Math.floor(delta / 3600) % 24;
+                delta -= hours * 3600;
+
+                // calculate (and subtract) whole minutes
+                var minutes = Math.floor(delta / 60) % 60;
+                delta -= minutes * 60;
+
+                // what's left is seconds
+                var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+                if (days.toString().length === 1) {
+                    days = '0' + days;
+                }
+                if (hours.toString().length === 1) {
+                    hours = '0' + hours;
+                }
+                if (minutes.toString().length === 1) {
+                    minutes = '0' + minutes;
+                }
+                if (seconds.toString().length === 1) {
+                    seconds = '0' + seconds;
+                }
+                $("#days").html(days);
+                $("#hour").html(hours);
+                $("#minutes").html(minutes);
+                $("#seconds").html(seconds);
+            }
+        }, 1000);
+    </script>
     <script>
         $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();
