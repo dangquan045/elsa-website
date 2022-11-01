@@ -417,7 +417,7 @@ class BaseLeadView(BasePaymentMultiVN):
             pass
 
     @pf.logger_args
-    # @pf.run_async_in_thread
+    @pf.run_async_in_thread
     def save_lead(self, request, name, phone, email, lead_source, membership,
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                   post_data={}, query_dict={}, order_info={}, cookie={}, request_id=None,
@@ -426,8 +426,8 @@ class BaseLeadView(BasePaymentMultiVN):
         crm_id = request_id
         saving_lead_option = Affiliate.saving_lead_option(lead_source)
         if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
-            print(Affiliate.new_lead_postback(lead_source, request_id, name, phone, email, membership, order_info, query_dict,
-                                        cookie))
+            Affiliate.new_lead_postback(lead_source, request_id, name, phone, email, membership, order_info, query_dict,
+                                        cookie)
         if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
             try:
                 lead = self.check_phone_submit(phone, lead_source)

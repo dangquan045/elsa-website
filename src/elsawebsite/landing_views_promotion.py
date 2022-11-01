@@ -596,7 +596,7 @@ class MainPro(ElsaProView):
     prefix_map = {
         'VN': 'PROSUBEN',
         'US': 'PROSUBEN',
-        'JP': 'PROSUBEN',  # TODO: create PROSUBJA as a copy of WEBJAPRO
+        'JP': 'PROSUBJA',
         'IN': 'PROSUBEN',
         'ID': 'PROSUBEN'
     }
