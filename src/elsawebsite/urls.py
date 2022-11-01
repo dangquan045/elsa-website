@@ -20,9 +20,9 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from django.http.response import HttpResponseRedirectBase, HttpResponseGone
 
-from elsawebsite import views, utilities_views
+from elsawebsite import views, utilities_views, landing_views_vn, landing_views_aff
 from elsawebsite import landing_views
-from elsawebsite import promotion_views
+from elsawebsite import landing_views_promotion
 from django.utils.translation import ugettext_lazy as _
 from django.conf.urls.static import static
 from django.conf import settings
@@ -57,11 +57,10 @@ urlpatterns = [
     url(r'^subscribes/', include('elsawebsite.urls_subscribes')),
     url(r'^covid19', include('elsawebsite.urls_covid19')),
     url(r'^auth/', include('social_django.urls', namespace='social')),
-    # url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
-    url(r"^student", landing_views.LandingPageStudent.as_view(), name="student"),
+
+
     url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
-    url(r"^shareasale", landing_views.LandingPageShareASale.as_view(), name="shareasale"),
 
     # url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
     url(r"^notify_payoo$", vietnam_payment.PayooNotify.as_view(), name="notify_payoo_post"),
@@ -83,19 +82,22 @@ urlpatterns = [
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
     # LANDING PAGE --------------------------------------------------------------------------------------
-    # url(r"^lp5-bame", landing_views.FamilyPromotion.as_view(), name="lp5-bame"),
-    # url(r"^hoctienganhvoiai$", landing_views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
-    # url(r"^noitienganhvoiai$", landing_views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
-    url(r"^vn$", landing_views.ElsaVN.as_view(), name="vn"),
-    url(r"^vn-special$", landing_views.ElsaVNSPECIAL.as_view(), name="vn-special"),
-    url(r"^bd$", landing_views.ElsaBDLandng.as_view(), name="bd"),
-    # url(r"^vn-at$", landing_views.ElsaVNAT.as_view(), name="vn-at"),
-    url(r"^chuantienganh$", landing_views.LearningEnglish.as_view(), name="chuantienganh"),
-    # url(r"^nhatnghetinh$", landing_views.NhatNgheTinh.as_view(), name="nhatnghetinh"),
+    # url(r"^lp5-bame", landing_views_vn.FamilyPromotion.as_view(), name="lp5-bame"),
+    # url(r"^hoctienganhvoiai$", landing_views_vn.LearnWithAI.as_view(), name="hoctienganhvoiai"),
+    # url(r"^noitienganhvoiai$", landing_views_vn.SpeakWithAI.as_view(), name="noitienganhvoiai"),
+    url(r"^vn$", landing_views_vn.ElsaVN.as_view(), name="vn"),
+    url(r"^vn-special$", landing_views_vn.ElsaVNSPECIAL.as_view(), name="vn-special"),
+    url(r"^bd$", landing_views_vn.ElsaBDLandng.as_view(), name="bd"),
+    # url(r"^vn-at$", landing_views_vn.ElsaVNAT.as_view(), name="vn-at"),
+    url(r"^chuantienganh$", landing_views_vn.LearningEnglish.as_view(), name="chuantienganh"),
+    # url(r"^nhatnghetinh$", landing_views_vn.NhatNgheTinh.as_view(), name="nhatnghetinh"),
     # -----
-    # url(r"^op$", landing_views.Adgo.as_view(), name="op"),
-    # url(r"^op1$", landing_views.OnlinePayment.as_view(), name="onlinepayment1"),
-    # url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+    # url(r"^op$", landing_views_vn.Adgo.as_view(), name="op"),
+    # url(r"^op1$", landing_views_vn.OnlinePayment.as_view(), name="onlinepayment1"),
+    # url(r"^vn-google$", landing_views_vn.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+    # -------
+    url(r"^student", landing_views_aff.LandingPageStudent.as_view(), name="student"),
+    url(r"^shareasale", landing_views_aff.LandingPageShareASale.as_view(), name="shareasale"),
 ]
 
 
@@ -149,16 +151,16 @@ urlpatterns += i18n_patterns(
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
     url(_(r"^products/"), views.Products.as_view(), name="product"),
     # ----------------------------------------------------------------------------------------
-    url("^promembership/", promotion_views.Promembership.as_view(), name="promembership"),  # a link on home page
-    url(r"^elsa-pro$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
-    url(r"^product$", promotion_views.MainPro.as_view(), name="product"),
+    url("^promembership/", landing_views_promotion.Promembership.as_view(), name="promembership"),  # a link on home page
+    url(r"^elsa-pro$", landing_views_promotion.ElsaProView.as_view(), name="elsa-pro"),
+    url(r"^product$", landing_views_promotion.MainPro.as_view(), name="product"),
     # url(r"^elsa-pro/(?P<referral_id>.*)/$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
-    url(r"^new-package$", landing_views.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
+    url(r"^new-package$", landing_views_vn.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
     # ----------------------------------------------------------------------------------------
 
-    url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
-    url(r"^inf/$", landing_views.LandingPageDiscount.as_view(), name="inf"),
-    url(r"^base/inf$", landing_views.LandingPageBaseInf.as_view(), name="base_inf"),
+    url(r"^inf$", landing_views_aff.LandingPageInf.as_view(), name="inf"),
+    url(r"^inf/$", landing_views_aff.LandingPageInf.as_view(), name="inf"),
+    url(r"^base/inf$", landing_views_aff.LandingPageBaseInf.as_view(), name="base_inf"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
     url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

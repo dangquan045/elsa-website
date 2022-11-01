@@ -5,7 +5,7 @@ from django.http import HttpResponseNotFound
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
-from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip
+from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG
 from influencers.models import Influencer
 import logging
 from datetime import datetime
@@ -35,6 +35,18 @@ class InfluencerView(BaseLandingView):
         'AR': 'es',
         'ES': 'es',
         'PT': 'pt'
+    }
+    COUNTRY_LANGUAGE_MAP = {
+        'VN': 'vi',
+        'JP': 'ja',
+        'IN': 'hi',
+        'TH': 'th',
+        'US': 'en',
+        'ES': 'es',
+        'ID': 'id',
+        'AR': 'es',
+        'BR': 'br',
+        'PT': 'pt',
     }
     payment_url = VN_AFFILIATE_PAYMENT
 
@@ -168,7 +180,7 @@ class InfluencerView(BaseLandingView):
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 # ----
-                'currency': self.currencies.get(request.LANGUAGE_CODE, self.currency),
+                'currency': self.currency,
                 'memberships': memberships,
                 'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
                 'payment_url': self.payment_url,

@@ -43,7 +43,7 @@ class About(View):
 
 class Contact(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         if (request.LANGUAGE_CODE == 'vi') and 'vi' in request.path:
             return render(request, 'pages/v2/contact.html')
 
@@ -211,13 +211,13 @@ class TermsViView(MarkdownView):
 
 class Home(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/v2/index.html', {'elsa_info': get_elsa_info()})
 
 
 class HomeRedirect(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         if request.LANGUAGE_CODE == 'vi':
             return redirect('/vi')
         if request.LANGUAGE_CODE == 'en':
@@ -228,13 +228,13 @@ class HomeRedirect(View):
 
 class Page404View(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/v2/404.html')
 
 
 class Products(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/v2/product.html', {'elsa_info': get_elsa_info()})
 
 
@@ -250,7 +250,7 @@ class AboutUs(View):
 
 class InviteFriend(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/invite-friend.html', {'elsa_info': get_elsa_info()})
 
 
@@ -260,7 +260,7 @@ class RefundGuide(MarkdownView):
 
 class Faqs(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         if(request.LANGUAGE_CODE == 'vi'):
             template = 'pages/v2/faq_vi.html'
         elif(request.LANGUAGE_CODE == 'ja'):
@@ -272,32 +272,32 @@ class Faqs(View):
 
 class Aboutv2(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/v2/about.html')
 
 
 class Contactv2(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/v2/contact.html')
 
 
 class Careersv2(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         request.session['link'] = "TEST"
         return render(request, 'pages/v2/careers.html')
 
 
 class Careersv3(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         return render(request, 'pages/v3/careers.html')
 
 
 class LandingPageB2BView(View):
     def get(self, request):
-        set_vi_language(request)
+        set_session_language(request)
         title = ''
         if (request.LANGUAGE_CODE == 'vi'):
             title = "ELSA 3-trong-1 - Giải pháp đào tạo tiếng Anh cho doanh nghiệp"

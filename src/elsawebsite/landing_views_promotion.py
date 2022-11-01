@@ -329,17 +329,19 @@ class ElsaProView(BaseLandingView):
             self.country = country
         if self.specified_country:
             self.country = self.specified_country
-        print(self.country)
         return self._get(request)
+
+    def _set_template(self, country, language):
+        if country == 'JP':
+            self.template = 'pages/weblio_new_paypal-new.html'
 
     def _get(self, request):
         self.web_tracking_lead_source = request.GET.get('lead_source', self.web_tracking_lead_source)
         self.prefix = self.prefix_map.get(self.country, self.prefix)
-        return self.render(request, self.country)
+        return self.render(request)
 
-    def render(self, request, country):
-        if country == 'JP':
-            self.template = 'pages/weblio_new_paypal-new.html'
+    def render(self, request):
+        self._set_template(self.country, translation.get_language())
         return render(request, self.template, {
             'pixel_id': self.pixel_id,
             'extra_promotion': self.extra_promotion,
@@ -350,14 +352,14 @@ class ElsaProView(BaseLandingView):
             'web_tracking_lead_source': self.web_tracking_lead_source,
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
-            'country': country,
+            'country': self.country,
             'device': 'iPhone',
             'elsa_info': get_elsa_info(),
             'prices': self.get_prices(request),  # base on self.prefix
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'environ': settings.ENVIRON,
             'branch_io_key': settings.BRANCH_IO_KEY,
-            'hide_lifetime': None if not self.hide_lifetime_membership else hide_lifetime(country)
+            'hide_lifetime': None if not self.hide_lifetime_membership else hide_lifetime(self.country),
         })
 
 
@@ -594,12 +596,17 @@ class MainPro(ElsaProView):
     prefix_map = {
         'VN': 'PROSUBEN',
         'US': 'PROSUBEN',
-        'JP': 'PROSUBJA',  # TODO: create PROSUBJA as a copy of WEBJAPRO
+        'JP': 'PROSUBEN',  # TODO: create PROSUBJA as a copy of WEBJAPRO
         'IN': 'PROSUBEN',
         'ID': 'PROSUBEN'
     }
-    specified_language = 'en'
+    # specified_language = 'en'
     template = 'promo_campaigns/main/pro_sub.html'
+
+    def _set_template(self, country, language):
+        # if country == 'JP':
+        #     self.template = 'pages/weblio_new_paypal-new.html'
+        pass
 
 
 class WelcomeEmail(ElsaProView):
