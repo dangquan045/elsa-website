@@ -5,7 +5,8 @@ from django.http import HttpResponseNotFound
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
-from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG
+from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG, \
+    COUNTRY_LANGUAGE_MAP
 from influencers.models import Influencer
 import logging
 from datetime import datetime
@@ -23,31 +24,7 @@ class InfluencerView(BaseLandingView):
         'EN': 'promo_campaigns/english_template_newprice.html',  # Global
         'ID': 'promo_campaigns/indonesia_template.html'  # Indoneisa
     }
-    lang_by_country = {
-        'VN': 'vi',
-        'JP': 'ja',
-        'IN': 'hi',  # India
-        # 'EN': 'en',  # Global
-        'US': 'en',
-        'ID': 'id',  # Indoneisa
-        'TH': 'th',
-        'BR': 'br',
-        'AR': 'es',
-        'ES': 'es',
-        'PT': 'pt'
-    }
-    COUNTRY_LANGUAGE_MAP = {
-        'VN': 'vi',
-        'JP': 'ja',
-        'IN': 'hi',
-        'TH': 'th',
-        'US': 'en',
-        'ES': 'es',
-        'ID': 'id',
-        'AR': 'es',
-        'BR': 'br',
-        'PT': 'pt',
-    }
+    lang_by_country = COUNTRY_LANGUAGE_MAP
     payment_url = VN_AFFILIATE_PAYMENT
 
     def get_language_code(self, request, country):
