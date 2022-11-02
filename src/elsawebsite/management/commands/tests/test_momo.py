@@ -16,7 +16,7 @@ class Test(unittest.TestCase):
         # print(check_momo_order('3360854000191441011_momo_9f0b', 'b25lX3llYXJfY3JlZGl0X18wNzgyMjc1MjAxX19sZXRyYW50b3V5ZW4xMTJAZ21haWwuY29tX19WTlRFTF9fTUVJQ0hBTl9fTEVBRF9fCEzDqiBUcuG6p24gVOG7kSBVecOqbl9fTFAyNA=='))
         # print(json.loads(check_payoo_order('3360854000199584568_payoo_5004', '20220523')[1]['ResponseData']))
         # self.assertEqual('dummy', 'dummy')
-        print(check_momo_order('CUXO8RWZQ'))
+        print(check_momo_order('3360854000238435031_momo_58df'))
 
 
 class Command(BaseCommand):

@@ -11,6 +11,7 @@ from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.payment_portal import get_payment_product
 from elsawebsite.utils import s3
+from elsawebsite.utils.website import CURRENCY_BY_LANG, get_country
 
 logger = logging.getLogger(__name__)
 
@@ -66,28 +67,16 @@ def _inject_payment_prices(discount_code, products):
 
 
 class BaseLandingView(View):
-    get_template = ''
+    # Base View that's using language to determine (currency, prefix)
+    get_template = VN_AFFILIATE_PAYMENT
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
     prefix = DEFAULT_PREFIX
     currency = 'usd'
     lang = ''  # no specific language
-    currencies = {
-        'vi': 'vnd',
-        'en': 'usd',
-        'ja': 'jpy',
-        'id': 'Rp',
-        'en-us': 'usd',
-        'en-ca': 'cad',
-        'es': 'usd',
-        'br': 'brl',
-        'th': 'thb',
-    }
-    prefixes = {}
     url = ''
     extra_param = {}
     memberships = []
-    memberships_lang = {}
 
     def get_extra_param(self, request):
         return {}
@@ -116,28 +105,38 @@ class BaseLandingView(View):
         discount_code = request.GET.get('discount_code')
         if discount_code:
             return discount_code
-        return self.prefixes.get(request.LANGUAGE_CODE, self.prefix)
+        return self.prefix
+
+    def _get_default_currency(self, request):
+        # return CURRENCY_BY_LANG.get(request.LANGUAGE_CODE, self.currency)
+        return self.currency
 
     def get_prices(self, request):
-        currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         discount_code = self.get_discount_code(request)
-        discount_first = DiscountFirst(discount_code, currency)
+        discount_first = DiscountFirst.get_instance(discount_code)
+        if not discount_first:
+            currency = self._get_default_currency(request)
+            discount_code = DiscountFirst.get_default_discount_code(currency)
+            discount_first = DiscountFirst.get_instance(discount_code)
+        # pick currency of the discount code
+        self.currency = discount_first.currency
         return _inject_payment_prices(discount_code, discount_first.plan)
 
     def get_lead_source(self, request, *args, **kwargs):
-        return request.GET.get('lead_source', self.lead_source)  # if settings.ENVIRON == 'PROD' else 'DEV-TEST'
+        return request.GET.get('lead_source', self.lead_source)
 
     def _get_template(self, request):
         return self.get_template
 
     def _get_memberships(self, request):
-        return self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
+        return self.memberships
 
     def get(self, request, *args, **kwargs):
         set_lang(request, self.lang)
         discount_code = self.get_discount_code(request)
         lead_source = self.get_lead_source(request, *args, **kwargs)
-        currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
+        prices = self.get_prices(request)
+        currency = self.currency
         memberships = self._get_memberships(request)
         return render(request,
                       self._get_template(request),
@@ -155,7 +154,7 @@ class BaseLandingView(View):
                           'elsa_info': get_elsa_info(),
                           'configuration_global': configuration(),
                           **self.extra_param,
-                          'prices': self.get_prices(request),
+                          'prices': prices,
                           'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                           'display_discount': {
                               'OL': {
@@ -167,331 +166,74 @@ class BaseLandingView(View):
                       })
 
 
-class QuantityPayment(BaseLandingView):
-    get_template = 'vn/quantity_payment/option-1.html'
-    lead_source = 'QUANTITY'
-    lang = 'vi'
-    multiple = True
-    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit",
-                   "one_month_credit",
-                   # "oxford_elementary",
-                   ]
-
-    def get_extra_param(self, request):
-        member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
-        membership = request.GET.get('membership', '')
-        order = request.GET.get('order', '')
-        if membership:
-            list_membership = membership.split(',')
-            first_package = {
-                list_membership[0]: 1
-            }
-            member_quantity = json.dumps(first_package)
-        if order:
-            member_quantity = order
-        is_extra_member = request.GET.get('is_extra_member', 0)
-        member_quantity_json = json.loads(member_quantity)
-        return {'member_quantity': member_quantity_json,
-                'check_discount_url': '/payment/check-discount-multi',
-                'is_extra_member': is_extra_member,
-                'vn_provinces': get_vn_provinces(),
-                'multiple': self.multiple,
-                }
-
-
-class QuantityPaymentAllPackages(QuantityPayment):
-    def get_extra_param(self, request):
-        _ = super().get_extra_param(request)
-        _.update({
-            'is_extra_member': 1,
-            'list_membership': ','.join(self.memberships)
-        })
-
-        return _
-
-
-class ShoppingCart(BaseLandingView):
-    get_template = 'vn/quantity_payment/multiple.html'
-    lead_source = 'QUANTITY'
-    lang = 'vi'
-    multiple = True
-    memberships = ["lifetime_membership",
-                   "one_year_credit",
-                   "six_months_credit",
-                   "three_months_credit",
-                   "one_month_credit",
-                   ]
-
-    def get_extra_param(self, request):
-        return {
-            'vn_provinces': get_vn_provinces(),
-            'multiple': self.multiple,
-        }
-
-
-class CSR(ShoppingCart):
-    lead_source = 'MKT_Campaign_CSR'
-    multiple = False
-    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit"]
-
-
-class CSR2(ShoppingCart):
-    lead_source = 'MKT_Campaign_CSR'
-    multiple = False
-    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit",
-                   "one_month_credit"]
-
-
-class ElsaVN(BaseLandingView):
-    get_template = 'vn/new_index.html'
-    lead_source = "LP1"
-    url = '/vn'
-    lang = 'vi'
-
-
-class NhatNgheTinh(ElsaVN):
-    payment_url = VN_AFFILIATE_PAYMENT
-    lead_source = "thaygiaoThuong"
-    url = '/NhatNgheTinh'
-
-
-# class ElsaVNCOD(BaseLandingView):
-#     template = 'vn/new_index_cod.html'
-#     lead_source = "Promo-BlackFri"
-#     prefix = 'VNFRIDAY'
-#     url = '/vn-blackfriday'
-#     # payment_url = '/new-payment-cod-blackfriday'
-
-
-class LandingPageDiscount(BaseLandingView):
-    get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "Affiliate"
-    payment_url = VN_AFFILIATE_PAYMENT
-    prefix = 'INFEN'
+class LandingPageByLanguage(BaseLandingView):
+    # Base View that's using language to determine (currency, prefix)
     prefixes = {
-        'vi': 'INFVN',
-        'en': 'INFEN',
-        'ja': 'INFJA',
-        'id': 'INFID',
-        'hi': 'INFIN',
-        'es': 'INFES',
-        'br': 'INFBR',
-        'en-us': 'INFUS',
+        'vi': DEFAULT_PREFIX,
+        'en': DEFAULT_PREFIX,
+        'ja': DEFAULT_PREFIX,
+        'id': DEFAULT_PREFIX,
+        'hi': DEFAULT_PREFIX,
+        'es': DEFAULT_PREFIX,
+        'br': DEFAULT_PREFIX,
+        'en-us': DEFAULT_PREFIX,
     }
     memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
     memberships_lang = {
         'vi': memberships,
-        'en': ("lifetime_membership", "one_year_credit", "three_months_credit"),
-        'ja': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
-        'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'es': ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit"),
-        'br': ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit"),
-        'en-us': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'en': memberships,
+        'ja': memberships,
+        'id': memberships,
+        'hi': memberships,
+        'es': memberships,
+        'br': memberships,
+        'en-us': memberships,
     }
     url = '/inf'
     extra_param = {
         "show_lang": False
     }
 
-    def get_extra_param(self, request):
-        if request.LANGUAGE_CODE.lower() == 'es':
-            return {
-                'extra_info': {
-                    'hide_discount_button': True
-                }
-            }
-        return {}
+    currency = 'usd'
+    lang = ''  # specific language to set
+    currencies = CURRENCY_BY_LANG
 
-    def _get_template(self, request):
-        if request.LANGUAGE_CODE.lower() == 'br':
-            return 'vn/new_index_to_discount_br-new.html'
-        if request.LANGUAGE_CODE.lower() == 'hi':
-            return 'vn/new_index_to_discount_in.html'
-        if request.LANGUAGE_CODE.lower() == 'id':
-            return 'vn/new_index_to_discount_id.html'
-        if request.LANGUAGE_CODE.lower() == 'vi':
-            return 'vn/new_index_to_discount_affiliate_vn.html'
-        return self.get_template
+    def get_discount_code(self, request):
+        discount_code = request.GET.get('discount_code')
+        if discount_code:
+            return discount_code
+        return self.prefixes.get(request.LANGUAGE_CODE, self.prefix)
+
+    def _get_memberships(self, request):
+        return self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
 
 
-class LandingPageStudent(LandingPageDiscount):
-    lead_source = "Student"
-    prefix = 'STUDENTEN'
+class LandingPageByCountry(BaseLandingView):
+    # Base View that's using country to determine (currency, prefix)
     prefixes = {
-        'vi': 'STUDENTVN',
-        'en': 'STUDENTEN',
-        'ja': 'STUDENTJA',
-        'id': 'STUDENTID',
-        'hi': 'STUDENTIN'
+        'VN': DEFAULT_PREFIX,
+        'US': DEFAULT_PREFIX,
     }
-    url = '/student'
-    extra_param = {
-        "show_lang": False,
-        # "show_discount": "STUDENT",
-        # "show_discount_percent": "15",
+    memberships = ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit")
+    memberships_country = {
+        'VN': memberships,
+        'US': memberships,
     }
-
-
-class LandingPageBaseInf(LandingPageDiscount):
-    get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "Affiliate"
-    payment_url = VN_AFFILIATE_PAYMENT
-    prefix = 'INFENBA'
-    prefixes = {
-        'vi': 'INFVNBA',
-        'en': 'INFENBA',
-        'ja': 'INFJABA',
-        'id': 'INFIDBA',
-        'hi': 'INFINBA',
-        'es': 'INFESBA',
-        'br': 'INFBRBA',
-        'en-us': 'INFUSBA',
-    }
-    memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
-    memberships_lang = {
-        'vi': memberships,
-        'en': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'ja': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
-        'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'es': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'br': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'en-us': ("one_year_credit", "three_months_credit", "one_month_credit"),
-    }
-    url = '/base/inf'
+    url = '/inf'
     extra_param = {
         "show_lang": False
     }
 
+    currency = 'usd'
+    lang = ''  # specific language to set
 
-# class LandingPageAffiliate(LandingPageDiscount):
-#     get_template = 'vn/new_index_to_discount-new.html'
-#     lead_source = "AFF"
-#     prefix = 'AFFEN'
-#     prefixes = {
-#         'vi': 'AFFVN',
-#         'en': 'AFFEN',
-#         'ja': 'AFFJA',
-#         'id': 'AFFID',
-#         'es': 'AFFES',
-#         'br': 'AFFBR',
-#     }
-#     url = '/aff'
-#
-#     def _get_template(self, request):
-#         return self.get_template
+    def _get_memberships(self, request):
+        country = request.GET.get('_country_', get_country(request))
+        return self.memberships_country.get(country, self.memberships)
 
-
-class ElsaVNAT(BaseLandingView):
-    get_template = 'vn/vn_at.html'
-    lead_source = "AT"
-    url = '/vn-at'
-    lang = 'vi'
-
-
-class ElsaVNSPECIAL(BaseLandingView):
-    get_template = 'vn/vn_alternate_options.html'
-    lead_source = 'LP2'
-    url = '/vn-special'
-    lang = 'vi'
-    memberships = ("one_year_credit", "six_months_credit", "three_months_credit")
-    memberships_lang = {
-        'vi': memberships,
-    }
-
-
-class ElsaVNSPECIALTWOYEAR(BaseLandingView):
-    get_template = 'vn/vn_alternate_options.html'
-    lead_source = 'LP18'
-    url = '/2y-package'
-    lang = 'vi'
-    memberships = ("two_years_credit", "one_year_credit")
-    memberships_lang = {
-        'vi': memberships,
-    }
-
-
-class ElsaVNSPECIALNEWPRICE(BaseLandingView):
-    get_template = 'vn/vn_alternate_options.html'
-    prefix = 'VNSNP'
-    lead_source = 'LP17'
-    url = '/new-package'
-    lang = 'vi'
-    memberships = ("lifetime_membership", "one_year_credit")
-    memberships_lang = {
-        'vi': memberships,
-    }
-
-
-class ElsaBDLandng(BaseLandingView):
-    get_template = 'vn/vn_bd.html'
-    lead_source = 'LPBD'
-    url = '/bd'
-    prefix = 'BD'
-    lang = 'vi'
-
-
-class ElsaVNSPECIALGOOGLE(BaseLandingView):
-    get_template = 'vn/vn_alternate_options_google.html'
-    lead_source = 'LP02-google'
-    url = '/vn-google'
-    prefix = 'TELVIGOOGLE'
-    lang = 'vi'
-    # payment_url = '/new-payment-google'
-
-
-class Adgo(BaseLandingView):
-    get_template = 'vn/agency/adgo.html'
-    lead_source = "OP"
-    url = '/op'
-    payment_url = NON_COD_PAYMENT
-    lang = 'vi'
-
-
-class OnlinePayment(BaseLandingView):
-    get_template = 'vn/online_payment.html'
-    lead_source = "OP1"
-    url = '/op1'
-    payment_url = NON_COD_PAYMENT
-    lang = 'vi'
-
-
-class FamilyPromotion(BaseLandingView):
-    get_template = 'vn/family_promotion.html'
-    lead_source = "lp5-bame"
-    url = '/lp5-bame'
-    lang = 'vi'
-
-
-class LearnWithAI(BaseLandingView):
-    get_template = 'vn/learn_with_ai.html'
-    lead_source = "LP08"
-    url = '/hoctienganhvoiai'
-    lang = 'vi'
-
-
-class SpeakWithAI(BaseLandingView):
-    get_template = 'vn/speak_with_ai.html'
-    lead_source = "LP10"
-    url = '/noitienganhvoiai'
-    lang = 'vi'
-
-
-class LearningEnglish(BaseLandingView):
-    get_template = 'vn/lp12_chuantienganh.html'
-    lead_source = "LP12"
-    url = '/chuantienganh'
-    lang = 'vi'
-
-
-class LandingPageShareASale(BaseLandingView):
-    get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "AFFSHAREASALE"
-    prefix = 'INFSHARE'
-    memberships = ("lifetime_membership", "one_year_credit", "one_month_credit", "three_months_credit")
-    url = '/shareasale'
-    extra_param = {
-        "show_lang": False
-    }
-    lang = 'en'
+    def get_discount_code(self, request):
+        discount_code = request.GET.get('discount_code')
+        if discount_code:
+            return discount_code
+        country = request.GET.get('_country_', get_country(request))
+        return self.prefixes.get(country, self.prefix)

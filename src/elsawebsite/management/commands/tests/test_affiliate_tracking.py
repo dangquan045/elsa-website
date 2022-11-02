@@ -159,7 +159,7 @@ class Test(unittest.TestCase):
             record_id = 'lead_id'
             for method in methods:
                 for lead_source in self._:
-                    res = Affiliate.postback_lost(lead_source, '', record_id,
+                    res = Affiliate.cod_postback_lost(lead_source, '', record_id,
                                                   membership=lead_data['data'][0]["Package"], price=0, reason="",
                                                   cookie=self.cookie)
                     if not self.classes[lead_source].close_lost:

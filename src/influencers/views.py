@@ -5,7 +5,8 @@ from django.http import HttpResponseNotFound
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
-from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip
+from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG, \
+    COUNTRY_LANGUAGE_MAP
 from influencers.models import Influencer
 import logging
 from datetime import datetime
@@ -23,19 +24,7 @@ class InfluencerView(BaseLandingView):
         'EN': 'promo_campaigns/english_template_newprice.html',  # Global
         'ID': 'promo_campaigns/indonesia_template.html'  # Indoneisa
     }
-    lang_by_country = {
-        'VN': 'vi',
-        'JP': 'ja',
-        'IN': 'hi',  # India
-        # 'EN': 'en',  # Global
-        'US': 'en',
-        'ID': 'id',  # Indoneisa
-        'TH': 'th',
-        'BR': 'br',
-        'AR': 'es',
-        'ES': 'es',
-        'PT': 'pt'
-    }
+    lang_by_country = COUNTRY_LANGUAGE_MAP
     payment_url = VN_AFFILIATE_PAYMENT
 
     def get_language_code(self, request, country):
@@ -168,7 +157,7 @@ class InfluencerView(BaseLandingView):
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 # ----
-                'currency': self.currencies.get(request.LANGUAGE_CODE, self.currency),
+                'currency': self.currency,
                 'memberships': memberships,
                 'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
                 'payment_url': self.payment_url,
@@ -181,5 +170,5 @@ class InfluencerView(BaseLandingView):
             return HttpResponseNotFound('<h1>Page not found</h1>')
         except Exception as e:
             logging.info(f'Influencer Exception {e}')
-            # logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
+            logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')

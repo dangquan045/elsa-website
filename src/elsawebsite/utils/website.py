@@ -15,9 +15,9 @@ from elsawebsite.utils.throttling import real_ip
 reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger(__name__)
 
-__all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
+__all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_session_language', 'facebook_ids', 'get_device', 'set_lang',
            'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime',
-           'set_language_on_ip', 'get_country']
+           'set_language_on_ip', 'get_country', 'CURRENCY_BY_LANG']
 
 
 # TODO: Bring this info to database, so we only need to update database to update website
@@ -29,7 +29,17 @@ ELSA_INFO = {
     'rating_point': '4.5',
     'number_of_rating_users': '71k',
 }
-
+CURRENCY_BY_LANG = {
+    'vi': 'vnd',
+    'en': 'usd',
+    'ja': 'jpy',
+    'id': 'Rp',
+    'en-us': 'usd',
+    'en-ca': 'cad',
+    'es': 'usd',
+    'br': 'brl',
+    'th': 'thb',
+}
 COUNTRY_LANGUAGE_MAP = {
     'VN': 'vi',
     'JP': 'ja',
@@ -160,7 +170,7 @@ def get_ip_sum(request):
 
 def set_lang(request, lang=''):
     if not lang:
-        set_vi_language(request)
+        set_session_language(request)
         request.LANGUAGE_CODE = request.session[translation.LANGUAGE_SESSION_KEY]
     else:
         translation.activate(lang)
@@ -168,7 +178,7 @@ def set_lang(request, lang=''):
         request.LANGUAGE_CODE = lang
 
 
-def set_vi_language(request):
+def set_session_language(request):
     pattern = LocalePrefixPattern()
     is_set_session_lang = False
     try:

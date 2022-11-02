@@ -2,7 +2,7 @@ from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 
 from api import views_fundiin
-from elsawebsite import crm_views
+from elsawebsite import crm_views, landing_views_vn
 from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment, voucher_discount_api
 from elsawebsite import landing_views
 
@@ -54,11 +54,11 @@ urlpatterns = [
     url(r"^fundiin/order_detail", views_fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
-    url(r"^quantity-all", landing_views.QuantityPaymentAllPackages.as_view(), name="quantity-payment-all"),
-    url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
-    url(r"^shopping_cart", landing_views.ShoppingCart.as_view(), name="shopping_cart"),
-    url(r"^csr", landing_views.CSR.as_view(), name="csr"),
-    url(r"^elsa-csr", landing_views.CSR2.as_view(), name="elsa-csr"),
+    url(r"^quantity-all", landing_views_vn.QuantityPaymentAllPackages.as_view(), name="quantity-payment-all"),
+    url(r"^quantity-payment", landing_views_vn.QuantityPayment.as_view(), name="quantity-payment"),
+    url(r"^shopping_cart", landing_views_vn.ShoppingCart.as_view(), name="shopping_cart"),
+    url(r"^csr", landing_views_vn.CSR.as_view(), name="csr"),
+    url(r"^elsa-csr", landing_views_vn.CSR2.as_view(), name="elsa-csr"),
 
     # --------------------
     #     lead views     #

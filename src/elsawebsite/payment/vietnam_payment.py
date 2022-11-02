@@ -871,8 +871,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 'name': user_info.get('name'),
                 'email': user_info.get('email'),
             }
-            Affiliate.postback(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method.upper()
-                               , close='won')
+            Affiliate.success_payment_postback(lead_source, lead_id, web_tracking_lead_source=web_tracking_lead_source,
+                                               payment_info=payment_info, method=method.upper(), close='won')
             logger.info(f'save_payment finish')
         except Exception as eee:
             email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')

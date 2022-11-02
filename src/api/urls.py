@@ -48,6 +48,7 @@ urlpatterns = [
     url(r"^cron/hubspot-deal$", views_cron.HubSpotDealCron.as_view(), name="hubspot-deal"),
     url(r"^cron/clear-crm-lead$", views_cron.ClearCRMLead.as_view(), name="clear-crm-lead"),
     url(r"^cron/clear-crm-lead-fake$", views_cron.ClearCRMLeadFake.as_view(), name="clear-crm-lead-fake"),
+    url(r"^cron/cpql$", views_cron.AccessTradeCPQLCron.as_view(), name="accesstrade-cpql"),
     url(r"^download-price$", views.DownloadFilePrice.as_view(), name="download-price"),
     url(r"^check-price$", login_required(views.GetPrice.as_view()), name="check-price"),
     url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),
@@ -99,5 +100,6 @@ urlpatterns = [
     url(r"^get-user-by-email$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_account.GetUserByEmail.as_view()), name="get-user-by-email"),
     url(r"^get-crm-info$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_crm.CrmInfo.as_view()),
         name="get-crm-info"),
+    url(r"^crm-reason-v2-change$", views_crm.WebhookZohoCrmReasonV2Change.as_view(), name="crm-reason-v2-change"),
 
 ]

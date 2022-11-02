@@ -13,12 +13,13 @@ from django.views import View
 from django.db import connection, transaction
 
 from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm
+from api.models_affiliate import AccessTradeCPQLModel
 from discount.models import UniqueDiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.payment.local_payment import MojoReturn
 from elsawebsite.payment.paypal_payment import PayPal
-from elsawebsite.utils import email, s3, voucher_util, payment_portal
-from elsawebsite.utils.affiliate_tracking import AffiliateRerun
+from elsawebsite.utils import email, s3, voucher_util, payment_portal, zoho
+from elsawebsite.utils.affiliate_tracking import AffiliateRerun, AccessTradeCPQL
 from elsawebsite.utils.gsheet import GsheetWriter, post_to_tracking_hubspot
 from helper import profile as pf
 from influencers.models import Influencer
@@ -607,6 +608,54 @@ where zl.created <= %s"""
             email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'Timing: {last_run}s')
         except:
             email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'exception: {traceback.format_exc()}')
+
+    def get(self, request):
+        self.handle()
+        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
+
+
+class AccessTradeCPQLCron(View):
+
+    @staticmethod
+    def is_qualified(reason):
+        # https://elsacorp.atlassian.net/browse/WB-1743
+        if reason.startswith('E2'):
+            return True
+        return False
+
+    @pf.run_async_in_thread
+    def handle(self):
+        rows = AccessTradeCPQLModel.get_cron_check_records()
+        if len(rows) < 1:
+            return
+        for row in rows:
+            crm_id = row.crm_lead_id
+            if row.qualified == 0:
+                try:
+                    lead_info = zoho.get_lead_by_lead_id(crm_id)
+                    json_data = json.loads(lead_info)["data"][0]
+                    row.qualified = 1 if self.is_qualified(json_data.get('CRM_Reason_V2')) else 0
+                    row.re_checked = row.re_checked + 1
+                    row.save()
+                except Exception as e:
+                    logger.exception(f'get_lead_by_lead_id {crm_id}')
+                    row.re_checked = row.re_checked + 1
+                    row.update_history.update({
+                        'get_crm_data': str(e)
+                    })
+                    row.save()
+                    continue
+
+            close = 'won' if row.qualified == 1 else 'lost'
+            try:
+                AccessTradeCPQL.close_order(row.crm_lead_id, close=close, conversion_id=row.accesstrade_conversion_id)
+            except Exception as e:
+                logger.exception('AccessTradeCPQLCron')
+                row.update_history.update({
+                    'close_order': str(e)
+                })
+                row.save()
+                raise ValueError(f'AccessTradeCPQLCron {row.transaction_id}: {e}')
 
     def get(self, request):
         self.handle()

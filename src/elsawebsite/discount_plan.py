@@ -92,20 +92,30 @@ class DiscountFirst:
     """
     The real price offer to user
     """
-    def __init__(self, discount_code, currency):
+    def __init__(self, discount_code, currency=None):
         self.input_discount_code = discount_code
         s3.price()
-        if discount_code not in plans.ALL_DISCOUNT_PLAN:
-            logging.warning(f'ALL_DISCOUNT_PLAN: Missing discount code {discount_code}')
-            # TODO: detect country
-            if currency not in plans.DEFAULT_DISCOUNT_PLAN:
-                logging.warning(f'DEFAULT_DISCOUNT_PLAN: Missing default currency {currency}')
-                currency = 'usd'
-            discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
         self.discount_code = discount_code
-        # self.currency = currency
+        if discount_code not in plans.ALL_DISCOUNT_PLAN:
+            logging.warning(f'ALL_DISCOUNT_PLAN: Missing discount_code {discount_code}')
+            discount_code = self.get_default_discount_code(currency)
         self.plan = plans.ALL_DISCOUNT_PLAN[discount_code]
+        # self.currency = currency
         self.currency = self.plan['currency']
+
+    @staticmethod
+    def get_default_discount_code(currency):
+        if currency not in plans.DEFAULT_DISCOUNT_PLAN:
+            logging.warning(f'DEFAULT_DISCOUNT_PLAN: Missing default currency {currency}')
+            currency = 'usd'
+        discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
+        return discount_code
+
+    @classmethod
+    def get_instance(cls, discount_code):
+        if discount_code not in plans.ALL_DISCOUNT_PLAN:
+            return None
+        return cls(discount_code)
 
     def get(self, membership):
         lang = self.plan['lang']
