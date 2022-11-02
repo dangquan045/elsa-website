@@ -604,8 +604,9 @@ class MainPro(ElsaProView):
     template = 'promo_campaigns/main/pro_sub.html'
 
     def _set_template(self, country, language):
-        # if country == 'JP':
-        #     self.template = 'pages/weblio_new_paypal-new.html'
+        if country == 'JP':
+            # Still missing translation
+            self.template = 'pages/weblio_new_paypal-new.html'
         pass
 
 
