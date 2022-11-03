@@ -46,7 +46,6 @@ class DESAdapter(HTTPAdapter):
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
-    raise
     logger.warning('Affiliate tracking exception, saving the case to database')
     try:
         crm_id = args[0]
@@ -195,7 +194,6 @@ class AccessTradeAPI:
             if cls.lower_security:
                 s.mount(cls.domain, DESAdapter())
             if method != 'get':
-                print(method, url, body, cls.headers)
                 res = s.request(method, url, json=body, headers=cls.headers)
             else:
                 res = s.get(url, params=body, headers=cls.headers)
@@ -908,7 +906,6 @@ class Affiliate:
 
     @staticmethod
     def new_lead_postback(*args, **kwargs):
-        print('new_lead_postback')
         return AffiliateNonAsync.new_lead_postback(*args, **kwargs)
 
     @staticmethod
