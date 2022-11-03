@@ -41,8 +41,11 @@ class AccessTradeCPQLModelAbstract(models.Model):
         return cls.objects.filter(close=0, re_checked__lt=2, created__lt=timezone.now() - timedelta(weeks=2))[:5]
 
     @classmethod
-    def mark_item_close(cls, crm_lead_id):
-        cls.objects.filter(crm_lead_id=crm_lead_id).update(close=1)
+    def mark_item_close(cls, crm_lead_id, qualified=None):
+        if qualified:
+            cls.objects.filter(crm_lead_id=crm_lead_id).update(close=1, qualified=qualified)
+        else:
+            cls.objects.filter(crm_lead_id=crm_lead_id).update(close=1)
 
     @classmethod
     def new(cls, data):

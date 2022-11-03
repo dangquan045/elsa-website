@@ -425,9 +425,7 @@ class BaseLeadView(BasePaymentMultiVN):
         is_fake = True
         crm_id = request_id
         saving_lead_option = Affiliate.saving_lead_option(lead_source)
-        if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
-            Affiliate.new_lead_postback(lead_source, request_id, name, phone, email, membership, order_info, query_dict,
-                                        cookie)
+
         if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
             try:
                 lead = self.check_phone_submit(phone, lead_source)
@@ -460,6 +458,9 @@ class BaseLeadView(BasePaymentMultiVN):
                 pf.send_email_async(subject_email, content_email, from_email, to_emails)
             except:
                 pass
+        if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
+            Affiliate.new_lead_postback(lead_source, crm_id, name, phone, email, membership, order_info, query_dict,
+                                        cookie)
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                          **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,

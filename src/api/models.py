@@ -525,6 +525,8 @@ class PaypalUnverified(ElsaModel):
 
 
 class TrackingLeadSource(ElsaModel):
+    # To save lead info (query params, cookie) if the landing page submit  `web_tracking_lead_source` value
+    # TODO: moving history + cleaning to speed up query
     unique_fields = ['crm_id']
     crm_id = models.CharField(max_length=160, unique=True)
     web_tracking_lead_source = models.TextField()

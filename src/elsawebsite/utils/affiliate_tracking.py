@@ -197,7 +197,7 @@ class AccessTradeAPI:
                 res = s.request(method, url, json=body, headers=cls.headers)
             else:
                 res = s.get(url, params=body, headers=cls.headers)
-            logger.info(f'{cls.class_name} api method {method} url {res.url} body {body} {res.status_code} {res.text} ')
+            print(f'{cls.class_name} api method {method} url {res.url} body {body} {res.status_code} {res.text} ')
             if res.status_code != 200:
                 email.send_mail_async(settings.ADMIN_MAILS, cls.class_name,
                                       f'{cls.class_name} api method {method} url {res.url}'
@@ -483,7 +483,7 @@ class Rentracks(AccessTrade):
     query_key = 'rtsp'  # query param appear on landing page url, eg. ?rtsp=
     cookie_key = 'RTSP_CLICKID'  # cookie key that affiliate script use to save click_id
 
-    create_new_order = False  # order created when saving lead (using create order api to saving lead)
+    create_new_order = False
     close_won = True
     close_lost = True
     get_lead = True  # send lead info to Affiliate after form submit
@@ -564,16 +564,17 @@ class AccessTradeCPQL(AccessTrade):
     }
     class_name = 'AccessTradeCPQL'
     lower_security = False
-    domain = settings.ACCESSTRADE_CPQL_API_DOMAIN
-    url = f'{domain}/api/v1/conversion'
+    domain = ''
+    url = settings.ACCESSTRADE_CPQL_API_CREATE
     # url_create = f'{domain}/api/v1/create-conversion' # with product detail
     url_create = url  # no product detail
-    url_update = f'{domain}/api/v1/update-conversion-status'
+    # url_update = f'{domain}/api/v1/update-conversion-status'
+    url_update = settings.ACCESSTRADE_CPQL_API_UPDATE
     create_method = 'post'
-    close_method = 'post'
+    close_method = 'put'
     query_key = 'click_id'  # query param appear on landing page url, eg. ?click_id=
     cookie_key = '_click_id'  # cookie key that affiliate script use to save click_id
-    create_new_order = False
+    create_new_order = True
     close_won = True
     close_lost = False  # do not close lost on CRM hook update
     get_lead = True  # send lead info to Affiliate after form submit
@@ -597,7 +598,7 @@ class AccessTradeCPQL(AccessTrade):
             #     "amount": price * discount,
             #     "currency": "VND"
             # },
-            "clickid": click_id,
+            "click_id": click_id,
             "campaign_id": settings.ACCESSTRADE_CPQL_CAMPAIGN_ID,
             # "customer": name,
             # "product_code": package,
@@ -632,7 +633,7 @@ class AccessTradeCPQL(AccessTrade):
                 "conversion_id": conversion_id,  # -- Không phải Mã đơn hàng
                 # "order_value": price,
                 "status": "approved",
-                "reason": reason,
+                "reason": reason or 'unknown',
                 # "product_code": product_code,
             }
         else:
@@ -659,9 +660,12 @@ class AccessTradeCPQL(AccessTrade):
         else:
             json_data = cls._get_lead_data(record_id)
         click_id = cls._get_clickid(record_id, cookie=cookie, query_dict=query_dict)
+        if not click_id:
+            logger.warning(f'Call AccessTrade CPQL API {record_id} click_id {click_id}')
+            return None
         res = cls.create_order_api(record_id, click_id)
         res_data = res.json()
-        conversion_id = res_data.get("data", {}).get("conversion_id")
+        conversion_id = res_data.get("data", {}).get('conversion', {}).get("conversion_id")
         if not conversion_id:
             logger.warning(f'Call AccessTrade CPQL API {record_id} {res_data}')
             return None
@@ -674,21 +678,44 @@ class AccessTradeCPQL(AccessTrade):
         return res
 
     @classmethod
-    def close_order(cls, lead_id, close='lost', conversion_id=''):
+    def close_order(cls, lead_id, close='lost', conversion_id=None, create_new_order=True, reason=None):
         if not conversion_id:
-            conversion_id = cls._get_conversion_id(lead_id)
+            # conversion_id = cls._get_conversion_id(lead_id)
+            one = AccessTradeCPQLModel.get_one_by_crm_lead_id(lead_id)
+            if one and one.close:
+                # Can not update the updated conversion
+                return
+            if one:
+                conversion_id = one.accesstrade_conversion_id
+            else:
+                logger.warning(f'AccessTrade CPQL: Close unexisted order lead_id {lead_id} reason {reason} '
+                               f'create_new_order {create_new_order}')
+                if not create_new_order:
+                    return
+
         if not conversion_id:
             try:
                 res = cls.new_order(lead_id)
+                # here we are creating a new_order without passing  cookie + query param ->
+                # to get click_id -> need to use web_tracking_lead_source
+                # if no web_tracking_lead_source -> can not get click_id -> can not create a new_order
+                # this is the rare case that there is no order created.
+                # TODO: If it happens, check the reason and set web_tracking_lead_source if needed
+                if res is None:
+                    return
                 res_data = res.json()
                 conversion_id = res_data.get("data", {}).get("conversion_id")
             except:
                 logger.exception('accesstrade CQPL create order')
                 return
-        res = cls.close_order_api(conversion_id, close=close)
+        res = cls.close_order_api(conversion_id, close=close, reason=reason)
         if res.status_code == 200:
-            # Mark record as processed qualify-checking (after update the third-party successful)
-            AccessTradeCPQLModel.mark_item_close(lead_id)
+            if res.json()['status'] == 'success':  # or != 'error'
+                # Mark record as processed qualify-checking (after update the third-party successful)
+                qualified = 1 if close == 'won' else 0
+                AccessTradeCPQLModel.mark_item_close(lead_id, qualified=qualified)
+            else:
+                logger.warning(f'call accesstrade CQPL api {conversion_id} status {res.status_code} {res.text}')
         else:
             logger.warning(f'call accesstrade CQPL api {conversion_id} status {res.status_code} {res.text}')
         return res
@@ -711,19 +738,21 @@ class AccessTradeCPQL(AccessTrade):
     def success_payment_order(cls, record_id, web_tracking_lead_source='', payment_info={}, method='COD', close='won', cookie=None):
         # postback from successful payment
         # Consider paid user as unqualified lead (CPQL) -> close lost
-        one = AccessTradeCPQLModel.get_one_by_crm_lead_id(record_id)
-        if one and one.close:
-            return
-        return cls.close_order(record_id, close='lost')
+        # one = AccessTradeCPQLModel.get_one_by_crm_lead_id(record_id)  # duplicated check
+        # if one and one.close:
+        #     return
+        return cls.close_order(record_id, close='lost', create_new_order=False, reason='paid immediate')
 
     @classmethod
-    def save_lead(cls, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+    def save_lead(cls, lead_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+        if lead_id.startswith(settings.NON_ZOHO_PREFIX):
+            return None
         order_info.update({
             'name': name,
             'phone': phone,
             'email': email,
         })
-        return cls.new_order(cls, request_id,  cookie=cookie, query_dict=query_dict,
+        return cls.new_order(lead_id,  cookie=cookie, query_dict=query_dict,
                              method='COD', order_info=order_info)
 
 
