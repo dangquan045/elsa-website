@@ -58,14 +58,14 @@ class WebhookZohoCrmReasonV2Change(View):
                 {'message': "ignored"}), content_type='application/json', status=200)
         if crm_reason_v2.startswith('E2'):
             _ = get_class_cpql(lead_source)
-            _.close_order(lead_id, close='won')
+            res = _.close_order(lead_id, close='won', reason=crm_reason_v2)
             return HttpResponse(json.dumps(
-                {'message': "saved"}), content_type='application/json', status=200)
+                {'message': "processed"}), content_type='application/json', status=200)
         if crm_reason_v2.startswith('C3'):
             _ = get_class_cpql(lead_source)
-            _.close_order(lead_id, close='lost')
+            _.close_order(lead_id, close='lost', reason=crm_reason_v2)
             return HttpResponse(json.dumps(
-                {'message': "saved"}), content_type='application/json', status=200)
+                {'message': "processed"}), content_type='application/json', status=200)
         return HttpResponse(json.dumps(
             {'message': "ignored"}), content_type='application/json', status=200)
 
