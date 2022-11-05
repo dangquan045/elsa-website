@@ -34,7 +34,7 @@ msgid "This email address is already linked to a Facebook account. Please login 
 msgstr "Email này liên kết với một tài khoản Facebook. Vui lòng đăng nhập với  Facebook."
 
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
-msgstr "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm itd nhất một chữ viết hoa, một chữ số hoặc một ký tự đặc biệt @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm ít nhất một chữ viết hoa, một chữ số hoặc một ký tự đặc biệt @!&#34;#$&#37;&'()*+,-./:;<=>?"
 
 msgid "Please try again without special characters in your password."
 msgstr "Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn"
