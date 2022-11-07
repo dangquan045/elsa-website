@@ -1918,7 +1918,8 @@ class PaypalVietnamNotify(My2C2PNotify):
     _amount_key = 'mc_gross'
     _order_no_key = 'item_number'
     _merchant_key = 'receiver_id'
-    _country_key = 'residence_country'
+    # _country_key = 'residence_country'
+    _country_key = ''  # using default _country_code
     _status_key = 'payment_status'
     _expected_status = ["Completed"]
 
