@@ -65,7 +65,7 @@ class BaseLeadView(BasePaymentMultiVN):
         return self.search_to_json(search)
 
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
-               crm_type='LEAD', combo_obj=None,
+               crm_type='LEAD', combo_obj=None, global_configuration=None
                ):
         if combo_obj is not None:
             # discount_first = combo_obj.get_dict_info()
@@ -126,7 +126,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'tracking_lead': self.tracking_lead,
                           'discount_first': discount_first,
                           'vn_provinces': get_vn_provinces(),
-                          'configuration_global': configuration(),
+                          'configuration_global': global_configuration or configuration(),
                           'time': get_time(),
                           'currency': currency,
                           'combo': combo_obj.data if combo_obj is not None else False,
@@ -227,15 +227,18 @@ class BaseLeadView(BasePaymentMultiVN):
         while request_id in EXCHANGE_CRM_MEM:
             request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         # logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
+        global_configuration = configuration()
         tmp = self.crm_handler(request, name, _email, phone, membership, lead_source, discount_code, currency,
                                request_id=request_id,
-                               combo_obj=combo_obj)
+                               combo_obj=combo_obj,
+                               global_configuration=global_configuration)
         if type(tmp) == dict and not tmp['validate_status']:
             url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, tmp)
             return HttpResponseRedirect(url)
         self.web_tracking_handler(request, request_id)
         return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
-                           crm_type='LEAD', combo_obj=combo_obj)
+                           crm_type='LEAD', combo_obj=combo_obj,
+                           global_configuration=global_configuration)
 
     def web_tracking_handler(self, request, request_id):
         wtls = request.POST.get('web_tracking_lead_source', '')
@@ -490,7 +493,8 @@ class BaseLeadView(BasePaymentMultiVN):
     def crm_handler(self, request, name, email, phone, membership, lead_source, discount_code, currency,
                     request_id=None,
                     combo_obj=None,
-                    support_other_currencies=False):
+                    support_other_currencies=False,
+                    global_configuration=None):
         facebook_adset = request.POST.get('facebook_adset', '')
         gclid_field = request.POST.get('gclid_field', '')
         utm_source = request.POST.get('source')
@@ -519,8 +523,9 @@ class BaseLeadView(BasePaymentMultiVN):
             currency = _currency
             amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
         if currency != 'vnd':
+            global_configuration = global_configuration or configuration()
             if currency == 'thb':
-                _ratio = 631.16
+                _ratio = global_configuration.get('THBVND') or 655
             else:
                 _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)

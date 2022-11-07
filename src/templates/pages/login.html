@@ -87,7 +87,7 @@
                     processResponse(response, type);
                 } else {
                     console.log('User cancelled login or did not fully authorize.');
-                    window.location.reload();
+                    window.location.reload();  // if not reload -> facebook button is inactive until some scripts finish running
                 }
             },
             {

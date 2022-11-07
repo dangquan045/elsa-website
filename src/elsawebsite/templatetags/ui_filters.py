@@ -1,7 +1,9 @@
 import logging
+import os
 from decimal import Decimal
 
 from django import template
+from django.conf import settings
 from django.template.defaultfilters import stringfilter
 from django.utils.safestring import mark_safe
 
@@ -269,3 +271,6 @@ def locale_format_price(price, currency_code):
 def listsort(x):
     return {k: v for k, v in sorted(x.items(), key=lambda item: item[1], reverse=True)}
 
+@register.filter()
+def env(key):
+    return os.environ.get(key, None) or getattr(settings, key, None)
