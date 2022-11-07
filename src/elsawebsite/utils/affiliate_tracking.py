@@ -713,7 +713,12 @@ class AccessTradeCPQL(AccessTrade):
             if res.json()['status'] == 'success':  # or != 'error'
                 # Mark record as processed qualify-checking (after update the third-party successful)
                 qualified = 1 if close == 'won' else 0
-                AccessTradeCPQLModel.mark_item_close(lead_id, qualified=qualified)
+                AccessTradeCPQLModel.mark_item_close(lead_id, qualified=qualified,
+                                                     history_info={
+                                                        'close': close,
+                                                        'reason': reason,
+                                                        'create_new_order': create_new_order
+                                                     })
             else:
                 logger.warning(f'call accesstrade CQPL api {conversion_id} status {res.status_code} {res.text}')
         else:
