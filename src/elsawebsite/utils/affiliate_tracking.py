@@ -571,7 +571,7 @@ class AccessTradeCPQL(AccessTrade):
     # url_update = f'{domain}/api/v1/update-conversion-status'
     url_update = settings.ACCESSTRADE_CPQL_API_UPDATE
     create_method = 'post'
-    close_method = 'put'
+    close_method = 'post'
     query_key = 'click_id'  # query param appear on landing page url, eg. ?click_id=
     cookie_key = '_click_id'  # cookie key that affiliate script use to save click_id
     create_new_order = True
