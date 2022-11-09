@@ -15,11 +15,15 @@ def cache_key(name):
 
 
 CONFIGURATION_GLOBAL_KEY = cache_key('global')
+CONFIGURATION_DEV = cache_key('dev')
+_CACHE_LAST_TIME = datetime.now().strftime('%Y%m%d-%H:%M:%S')
 CONFIGURATION_CACHE_LAST_TIME = {
-    CONFIGURATION_GLOBAL_KEY: datetime.now().strftime('%Y%m%d-%H:%M:%S')
+    CONFIGURATION_GLOBAL_KEY: _CACHE_LAST_TIME,
+    CONFIGURATION_DEV: _CACHE_LAST_TIME
 }
 CONFIGURATION_DATA = {
-    CONFIGURATION_GLOBAL_KEY: {}
+    CONFIGURATION_GLOBAL_KEY: {},
+    CONFIGURATION_DEV: {}
 }
 
 
@@ -66,6 +70,21 @@ try:
             try:
                 data = Configuration.objects.get(id=1)
                 update_configuration(data.info)
+            except:
+                pass
+except:  # avoid error in ci
+    raise
+
+try:
+    if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
+        try:
+            configuration(key=CONFIGURATION_DEV)
+        except:
+            pass
+        if not CONFIGURATION_DATA[CONFIGURATION_DEV]:
+            try:
+                data = Configuration.objects.get(id=2)
+                update_configuration(data.info, key=CONFIGURATION_DEV)
             except:
                 pass
 except:  # avoid error in ci

@@ -1,0 +1,19 @@
+{% load ui_filters %}
+<script>
+    {% autoescape off %}
+		const clog_url = "{{ 'clog_url'|dev_config }}";
+	{% endautoescape %}
+    function clog(level, message) {
+        if (clog_url) {
+            $.ajax({
+                type: 'POST',
+                url: clog_url,
+                data: {'level': level, 'message': message},
+            }).done(function(data) {
+                console.log(data);
+            }).fail(function(jqXHR, textStatus) {
+                console.log(jqXHR, textStatus);
+            });
+        }
+    }
+</script>

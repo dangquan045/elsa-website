@@ -7,6 +7,8 @@ from django.conf import settings
 from django.template.defaultfilters import stringfilter
 from django.utils.safestring import mark_safe
 
+from configuration.data import configuration, CONFIGURATION_DEV
+
 register = template.Library()
 logger = logging.getLogger(__name__)
 
@@ -271,6 +273,12 @@ def locale_format_price(price, currency_code):
 def listsort(x):
     return {k: v for k, v in sorted(x.items(), key=lambda item: item[1], reverse=True)}
 
+
 @register.filter()
 def env(key):
     return os.environ.get(key, None) or getattr(settings, key, None)
+
+
+@register.filter()
+def dev_config(key):
+    return configuration(key=CONFIGURATION_DEV).get(key, '')

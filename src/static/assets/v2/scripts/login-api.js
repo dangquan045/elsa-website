@@ -3,6 +3,19 @@ var widget2;
 var widget3;
 var widget4;
 var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
+function slog(level, message) {
+    if (!window.clog) return;
+    window.clog(level, message);
+    $.ajax({
+        type: 'POST',
+        url: '/internal/logit',
+        data: {'level': level, 'message': message},
+    }).done(function(data) {
+        console.log(data);
+    }).fail(function(jqXHR, textStatus) {
+        console.log(jqXHR, textStatus);
+    });
+}
 
 var onloadCallback = function () {
     var element1 = document.getElementById('RecaptchaField1');
@@ -23,11 +36,18 @@ var onloadCallback = function () {
     }
     var element3 = document.getElementById('RecaptchaField3');
     if (element3 != null) {
-        widget3 = grecaptcha.render('RecaptchaField3', {
-            'sitekey': sitekey,
-            'size': "invisible",
-            'callback': fbSubmitloginForm
-        });
+        try {
+            widget3 = grecaptcha.render('RecaptchaField3', {
+                'sitekey': sitekey,
+                'size': "invisible",
+                'callback': fbSubmitloginForm
+            });
+        } catch (err) {
+            slog('error', err.message);
+        }
+        
+    } else {
+        slog('error', 'RecaptchaField3 is null');
     }
     var element4 = document.getElementById('RecaptchaField4');
     if (element4 != null) {
@@ -89,6 +109,7 @@ function checkLoginState(type) {
             processResponse(response, type);
         } else {
             console.log('User cancelled login or did not fully authorize.');
+            slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
         }
     }, {
         scope: 'email'
@@ -110,7 +131,9 @@ function processResponse(response, type) {
 
     document.getElementById('fb_login_token').value = response.authResponse.accessToken;
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
-
+    if (!response.authResponse.accessToken) {
+        slog('error', 'response.authResponse.accessToken: ' + response.authResponse.accessToken)
+    }
     if (type === "login") {
         grecaptcha.execute(widget3);
         // fbSubmitloginForm(response.authResponse.accessToken);
@@ -146,15 +169,19 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
         url: url,
         data: data,
         success: function (response) {
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-                'event': event,
-                'label': label
-            });
-            amplitudeEvent(email, event, label)
-            setLoadingStatus(false);
-            saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
-            afterLoginCallback();
+            try {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': event,
+                    'label': label
+                });
+                amplitudeEvent(email, event, label)
+                setLoadingStatus(false);
+                saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
+                afterLoginCallback();
+            } catch (err) {
+                slog('error', err.message);
+            } 
         },
         contentType: 'application/json',
         error: function (jqXHR, textStatus, errorMessage) {
@@ -163,6 +190,8 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             grecaptcha.reset(widget2);
             if (jqXHR.responseJSON && jqXHR.responseJSON.msg) {
                 showLoginMessageModal(type, jqXHR.responseJSON.msg)
+            } else {
+                slog('error', 'textStatus: ' + textStatus + 'errorMessage: ' + errorMessage);
             }
         }
     });
