@@ -6,15 +6,6 @@ var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
 function slog(level, message) {
     if (!window.clog) return;
     window.clog(level, message);
-    $.ajax({
-        type: 'POST',
-        url: '/internal/logit',
-        data: {'level': level, 'message': message},
-    }).done(function(data) {
-        console.log(data);
-    }).fail(function(jqXHR, textStatus) {
-        console.log(jqXHR, textStatus);
-    });
 }
 
 var onloadCallback = function () {
