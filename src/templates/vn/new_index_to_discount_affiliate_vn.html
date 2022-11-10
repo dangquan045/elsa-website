@@ -57,15 +57,17 @@
     {% include "vn/ad_channel_tracking/linkedin.html" %}   
 	
 	<script>
-      window.onload = function (){ 
-        Array.prototype.map.call(document.getElementsByClassName('form-elsa'), function(form) {
-          var input = document.createElement("input");
-          input.type = "hidden";
-          input.name = "search";
-          input.value = location.search;
-           form.appendChild(input)
-        })
-      }
+        var _action = "{{payment_url|default:'/payment/new-payment'}}"
+        window.onload = function (){ 
+            Array.prototype.map.call(document.getElementsByClassName('form-elsa'), function(form) {
+                var input = document.createElement("input");
+                input.type = "hidden";
+                input.name = "search";
+                input.value = location.search;
+                form.appendChild(input);
+                form.action = `${_action}${window.location.search}`;
+            })
+        }
     </script>
 </head>
 
