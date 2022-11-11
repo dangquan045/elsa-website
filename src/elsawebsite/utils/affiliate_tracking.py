@@ -584,12 +584,12 @@ class AccessTradeCPQL(AccessTrade):
     def _prepare_new_body(cls, transaction_id, click_id,
                           package='', price='', discount='', name='', phone='', c_email='',
                           transaction_time=''):
-        _tmp = timezone.now() + timedelta(hours=7)
-        transaction_time = _tmp.strftime("%Y-%m-%dT%H:%M:%S")
+        # _tmp = timezone.now() + timedelta(hours=7)
+        # transaction_time = _tmp.strftime("%Y-%m-%dT%H:%M:%S")
         return {
             "order_id": transaction_id,  # -- Mã đơn hàng
-            'action_time': _tmp.timestamp(),
-            "action_date_time": transaction_time,
+            'action_time': timezone.now().timestamp() * 1000,
+            # "action_date_time": transaction_time,
             # "total_sale_amount": {
             #     "amount": price,
             #     "currency": "VND"
