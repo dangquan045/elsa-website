@@ -28,15 +28,22 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184997" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184997"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=10112022" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=10112022"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
     <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
+    {% if info.show_sa_benefit %}
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112022" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112022"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    {% endif %}
+
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
-    <link defer rel="stylesheet" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
     <link rel="stylesheet" media="print" onload="this.onload=null;this.removeAttribute('media');" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
     <!-- no-JS fallback -->
     <noscript>
@@ -114,7 +121,6 @@
   </style>
   {% block CustomStyle %}{% endblock %}
 </head>
-<body class="">
 <body>
     <div class="header-bg">
       <h1 style="color:{{info.title_text_color}}" >
@@ -124,9 +130,9 @@
     <section id="body-section" class="text-center">
       <div class="body-section">
       {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
-        <h2 id="countdown-text">
+        <div id="countdown-text">
           {{ content.countdown_title|safe }}
-        </h2>
+        </div>
         <div id="countdown">
           <ul>
             <li><span id="days">00</span></li>
@@ -144,8 +150,86 @@
       {% endif %}
       {% block PricingBoxes %}{% endblock %}
       </div>
-  </section>
-
+    </section>
+    {% if info.show_sa_benefit %}
+    <section id="body-section-sa" class="metrics-section">
+        <div class="metrics-section-container">
+            <div class="metrics-header">
+                <h1 class="metrics-header__title">
+                    {% trans "Speech Analyzer Benefits" %}
+                </h1>
+                <h2 class="metrics-header__subtitle">
+                    {% trans "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls" %}
+                </h2>
+            </div>
+            <div class="metrics-content">
+                <div class="metrics-content__tabs-wrapper">
+                    <div id="metrics-tabs" class="metrics-content__tabs">
+                        <div>
+                            <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric('pronunciation')">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-pronunciation.svg" alt="Pronunciation">
+                                {% trans "Pronunciation" %}
+                            </a>
+                        </div>
+                        <div>
+                            <a id="metric-intonation" class="metric-tab metrics-content__tab-intonation" onclick="changeSelectedMetric('intonation')">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-intonation.svg" alt="Intonation">
+                                {% trans "Intonation" %}
+                            </a>
+                        </div>
+                        <div>
+                            <a id="metric-fluency" class="metric-tab metrics-content__tab-fluency" onclick="changeSelectedMetric('fluency')">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-fluency.svg" alt="Fluency">
+                                {% trans "Fluency" %}
+                            </a>
+                        </div>
+                        <div>
+                            <a id="metric-grammar" class="metric-tab metrics-content__tab-grammar" onclick="changeSelectedMetric('grammar')">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-grammar.svg" alt="Grammar">
+                                {% trans "Grammar" %}
+                            </a>
+                        </div>
+                        <div>
+                            <a id="metric-vocabulary" class="metric-tab metrics-content__tab-vocabulary" onclick="changeSelectedMetric('vocabulary')">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-vocabulary.svg" alt="Vocabulary">
+                                {% trans "Vocabulary" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="metrics-content__tabs-content hidden sm:block metrics-content__tabs-content--desktop">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-pronunciation.webp" alt="Pronunciation" class="metric-tab-img active" id="metric-pronunciation-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-intonation.webp" alt="Intonation" class="metric-tab-img" id="metric-intonation-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-fluency.webp" alt="Fluency" class="metric-tab-img" id="metric-fluency-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-grammar.webp" alt="Grammar" class="metric-tab-img" id="metric-grammar-img">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-vocabulary.webp" alt="Vocabulary" class="metric-tab-img" id="metric-vocabulary-img">
+                </div>
+                <div class="metrics-content__tabs-content block sm:hidden">
+                    <div class="swiper how-it-work-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-pronunciation-mobile.png" alt="Pronunciation" class="w-full">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-intonation-mobile.png" alt="Intonation" class="w-full">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-fluency-mobile.png" alt="Fluency" class="w-full">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-grammar-mobile.png" alt="Grammar" class="w-full">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-vocabulary-mobile.png" alt="Vocabulary" class="w-full">
+                            </div>
+                        </div>
+                        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% else %}
     <section id="body-section-1" class="text-center">
       <h1>{% trans "Why ELSA Pro?" %}</h1>
       <div class="row m-0">
@@ -183,6 +267,7 @@
         </table>
       </div>
     </section>
+    {% endif %}
     <section id="body-section-2" class="text-center">
       <h1>{% trans "ELSA Pro Benefits" %}</h1>
       <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
@@ -420,65 +505,77 @@
       </div>
       </div>
     </section>
-    <section id="body-section-4" class="text-center">
-        <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
-        <div class="row text-center text-white join m-0">
-            <div class="col-lg-3 col-md-3 join-box">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" style="aspect-ratio: auto 152 / 24;" width="152" alt="5 stars" />
-                <p class="join-box-text">{% trans "4.6 Stars" %}</p>
-                <p class="join-box-sub-text">{% trans "Average rating" %}</p>
-            </div>
-            <div class="col-lg-3 col-md-3 join-box">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Trophy" />
-                <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
-                <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
-            </div>
-            <div class="col-lg-3 col-md-3 join-box">
-                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Download" />
-                <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
-                <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
-            </div>
-        </div>
-        <div class="row justify-content-center m-0">
-            <div class="col-lg-6 col-md-12">
-                <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" style="aspect-ratio: auto 205 / 69;" alt="AppStore"  class="appstore" alt=""/>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" style="aspect-ratio: auto 205 / 69;" alt="PlayStore"  class="googleplay" alt=""/>
-                </a>
-            </div>
-        </div>
-    </section>
 
-<input type="hidden" name="paypal_code" value="{{ paypal_code }}">
-<input type="hidden" name="discount_code" value="{{ discount_code }}">
-<input type="hidden" name="online_code" value="{{ discount_code }}">
-<input type="hidden" name="lead_source" value="{{ lead_source }}">
-<input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
-<input type="hidden" name="utm_source" value="{{ utm_source }}">
-<!-- Footer -->
-    <footer class="footer">
-        <div class="footer-bg">
-            <div class="row m-0">
-                <div class="col-lg-2 col-md-2 col-sm-12 footer-text-center">
-                    <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" width="143" height="80" alt="logo"/>
-                    </a>
+    <footer>
+        <div class="wrap-footer">
+            <div class="wrap-footer__top">
+                <div class="wrap-footer__top-inner">
+                    <div class="wrap-footer__top-inner-content">
+                        <p>{% trans "Join millions speaking English more confidently with ELSA" %}</p>
+                        <ul class="list-none">
+                            <li>*{% trans "On iOS and Google Play" %}</li>
+                        </ul>
+                    </div>
+                    <div class="wrap-footer__top-inner-straight-line"></div>
+                    <div class="wrap-footer__top-inner-evaluate">
+                        <div class="wrap-footer__top-inner-evaluate-item">
+                            <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/rating-start.svg" alt="ELSA" />
+                            <p class="wrap-footer__top-inner-evaluate-item-title">
+                                4.7 {% trans "Stars" %}
+                            </p>
+                            <p class="wrap-footer__top-inner-evaluate-item-description">
+                                {% trans "Average Rating" %} *
+                            </p>
+                        </div>
+                        <div class="wrap-footer__top-inner-evaluate-item">
+                            <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/champion-cup.svg" alt="ELSA" />
+                            <p class="wrap-footer__top-inner-evaluate-item-title">
+                                710K+ {% trans "Ratings" %}
+                            </p>
+                            <p class="wrap-footer__top-inner-evaluate-item-description">
+                                {% trans "From Satisfied" %} *
+                            </p>
+                        </div>
+                        <div class="wrap-footer__top-inner-evaluate-item">
+                            <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/community.svg" alt="ELSA" />
+                            <p class="wrap-footer__top-inner-evaluate-item-title">
+                                40M+ {% trans "Downloads" %}
+                            </p>
+                            <p class="wrap-footer__top-inner-evaluate-item-description">
+                                {% trans "By Global Learners" %} *
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-lg-5 col-md-6 col-sm-12 footer-text-center">
-                    <p>{% trans "The best way to improve your English speaking skills" %}</p>
-                </div>
-                <div class="col-lg-5 col-md-4 col-sm-12 footer-text-center">
-                    <p class="footer-float pl-0">{% trans "Copyright ©2021 ELSA, All rights reserved" %}</p>
+            </div>
+            <div class="wrap-footer__bottom">
+                <div class="wrap-footer__bottom-inner">
+                    <div class="wrap-footer__bottom-inner-logo">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt=""/>
+                        <p>{% trans "The best way to improve your English speaking skills" %}</p>
+                    </div>
+                    <div class="wrap-footer__bottom-inner-copyright">
+                        <p>
+                            {% now 'Y' as year %}
+                            {% blocktrans %}
+                            Copyright ©{{ year }} ELSA, All rights reserved
+                            {% endblocktrans %}
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </footer>
+    <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
+    <input type="hidden" name="discount_code" value="{{ discount_code }}">
+    <input type="hidden" name="online_code" value="{{ discount_code }}">
+    <input type="hidden" name="lead_source" value="{{ lead_source }}">
+    <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
+    <input type="hidden" name="utm_source" value="{{ utm_source }}">
 
 {% include "pieces/loader.html" %}
 
-<script>
+<script type="text/javascript">
     const True = true;
     const False = false;
     {% autoescape off %}
@@ -499,7 +596,7 @@
 <script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
-<script>
+<script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function () {
         $(document).ready(function () {
             $('.name').change(function () {
@@ -563,6 +660,7 @@
         })
     });
 </script>
+
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function () {
         $(document).ready(function () {
@@ -639,7 +737,63 @@
         }
     });
 </script>
+{% if info.show_sa_benefit %}
+<script type="text/javascript">
+    const metricTabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
+    let selectedMetricIndex = 0;
+    let selectedMetric = 'pronunciation';
+    let swiper;
 
+    function changeSelectedMetric(value) {
+        selectedMetricIndex = metricTabs.findIndex(item => item === value) || 0;
+        selectedMetric = value;
+        swiper.slideTo(selectedMetricIndex);
+        $(".metric-tab").removeClass("active");
+        $(`#metric-${selectedMetric}`).addClass("active");
+        changeSelectedMetricImg(value);
+    }
+
+    function changeSelectedMetricImg(value) {
+        $(".metric-tab-img").removeClass("active");
+        $(`#metric-${value}-img`).addClass("active");
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        swiper = new Swiper('.how-it-work-swiper', {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2000,
+                disableOnInteraction: false,
+            },
+        })
+
+        swiper.on('slideChange', () => {
+            const realIndex = metricTabs[swiper.realIndex];
+            changeSelectedMetric(realIndex);
+            const bounding = document.getElementById("metrics-tabs").getBoundingClientRect()
+
+            if (
+                window.innerWidth < 640 &&
+                bounding.top >= 0 &&
+                bounding.bottom <= window.innerHeight
+            ) {
+                // in viewport
+                document.getElementById(`metric-${realIndex}`).scrollIntoView({ block: 'nearest', inline: 'start' })
+            }
+        })
+
+        $("a.metric-tab")
+            .mouseenter(function () {
+                const selected = $(this).attr('id').split('-')[1];
+                changeSelectedMetricImg(selected);
+            })
+            .mouseleave(function () {
+                changeSelectedMetricImg(selectedMetric);
+            });
+    });
+</script>
+{% endif %}
 {% block Payment %}{% endblock %}
 </body>
 
