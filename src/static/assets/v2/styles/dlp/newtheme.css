@@ -74,6 +74,10 @@ body {
     backdrop-filter: blur(20px);
 }
 
+.header-bg {
+    flex-direction: column;
+}
+
 .header-bg img, .header-bg picture {
     width: 100%;
     z-index: 1;
@@ -84,10 +88,15 @@ body {
     line-height: 3.75rem;
     font-weight: 600;
     color: #fff;
-    position: absolute;
+    /*position: absolute;*/
     align-self: center;
     padding-top: 5rem;
     z-index: 2;
+}
+
+.header-bg h2 {
+    font-size: 2rem;
+    line-height: 3.75rem;
 }
 
 .desktop {
@@ -1053,6 +1062,11 @@ tr:first-child {
         line-height: 2.5rem;
         padding-top: 2rem;
     }
+
+    .header-bg h2 {
+        font-size: 1.5rem;
+        line-height: 2.5rem;
+    }
 }
 
 @media (max-width: 992px) {
@@ -1326,7 +1340,12 @@ tr:first-child {
 
     .header-bg h1 {
         font-size: 1.5rem;
-        padding: 1rem;
+        /*padding: 1rem;*/
+        line-height: 2.875rem;
+    }
+
+    .header-bg h2 {
+        font-size: 1.25rem;
         line-height: 2.875rem;
     }
 

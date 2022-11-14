@@ -28,8 +28,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=10112022" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=10112022"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=14112022" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=14112022"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"></noscript>
@@ -123,9 +123,12 @@
 </head>
 <body>
     <div class="header-bg">
-      <h1 style="color:{{info.title_text_color}}" >
-          <span id="uname"></span>{{ content.banner_title|safe }}
-      </h1>
+        <h1 style="color:{{ info.title_text_color }}">
+            <span id="uname"></span>{{ content.banner_title|safe }}
+        </h1>
+        {% if content.banner_subtitle %}
+            <h2 style="color:{{ info.title_text_color }}">{{ content.banner_subtitle|safe }}</h2>
+        {% endif %}
     </div>
     <section id="body-section" class="text-center">
       <div class="body-section">
@@ -289,10 +292,15 @@
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon.svg" width="34" height="34" alt="explore"  class="icon-inactive" />
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rec_icon_active.svg" width="34" height="34" alt="explore"  class="icon-active none"/>
               </div>
-              <div class="col-md-10">
-                <p class="title-item" >{% trans "Ad-Free" %}</p>
-                <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
-              </div>
+                <div class="col-md-10">
+                    {% if info.show_sa_benefit %}
+                        <p class="title-item">{% trans "Practice real-life English" %}</p>
+                        <p class="slider-text">{% trans "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!" %}</p>
+                    {% else %}
+                        <p class="title-item">{% trans "Ad-Free" %}</p>
+                        <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
+                    {% endif %}
+                </div>
             </div>
             <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
               <div class="icon">
@@ -403,11 +411,15 @@
                   <img class="d-block w-image slider-mob-img lazyload" style="aspect-ratio: auto 340 / 680;" alt="">
                 </picture>
               </div>
-              <div class="col-lg-7 col-md-12 ">
-                <p class="title-item">{% trans "Ad-Free" %}</p>
-                <p class="slider-text" >{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
-              </div>
-
+                <div class="col-lg-7 col-md-12 ">
+                    {% if info.show_sa_benefit %}
+                        <p class="title-item">{% trans "Practice real-life English" %}</p>
+                        <p class="slider-text">{% trans "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!" %}</p>
+                    {% else %}
+                        <p class="title-item">{% trans "Ad-Free" %}</p>
+                        <p class="slider-text">{% trans "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster." %}</p>
+                    {% endif %}
+                </div>
             </div>
           </div>
           <div class="carousel-item">
