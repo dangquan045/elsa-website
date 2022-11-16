@@ -266,7 +266,7 @@ msgstr "Qualquer pessoa pode falar inglês com segurança"
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Nunca pensei que seria capaz de me livrar do meu forte sotaque chinês ... Então descobri este app. Isso me ajudou a identificar problemas com a minha pronúncia que eu não conhecia ... Já houve uma grande melhoria na minha fala."
 
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
 msgstr "Eu amo esse app!! Me ajuda a falar inglês fluentemente e a corrigir meu sotaque forte. Posso ver minha melhora claramente após 3 meses de uso ... quando tento falar no Google Translate, acerto quase 85% das vezes, o que é muito mais do que antes."
 
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
@@ -777,3 +777,205 @@ msgstr "Elsa é indiscutivelmente o aplicativo que auxilia o venho ensinando os 
 
 msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
 msgstr "É a minha primeira vez utilizando um aplicativo de língua inglesa no meu celular e realmente está  ajudando a praticar a minha pronúncia, especialmente os termos médicos que possuem muitas variáveis e consigo aprendê-los por um preço justo, de onde eu estiver, na palma da minha mão."
+
+msgid "ELSA PRO pack for lifetime"
+msgstr "Pacote ELSA PRO para toda a vida"
+
+msgid "ELSA PRO pack for 2-years"
+msgstr "Pacote ELSA PRO por 2 anos"
+
+msgid "ELSA PRO pack for 1-year"
+msgstr "Pacote ELSA PRO por 1 ano"
+
+msgid "ELSA PRO pack for 6-months"
+msgstr "Pacote ELSA PRO por 6 meses"
+
+msgid "ELSA PRO pack for 3-months"
+msgstr "Pacote ELSA PRO por 3 meses"
+
+msgid "ELSA PRO pack for 1-month"
+msgstr "Pacote ELSA PRO por 1 mês"
+
+msgid "ELSA PRO pack for 1-day"
+msgstr "Pacote ELSA PRO para 1 dia"
+
+msgid "ELSA Pro - 1 Month"
+msgstr "ELSA Pro - 1 Mês"
+
+msgid "billed"
+msgstr "faturado"
+
+msgid "monthly"
+msgstr "mensal"
+
+msgid "ELSA Pro - 3 Months"
+msgstr "ELSA Pro - 3 Meses"
+
+msgid "quarterly"
+msgstr "trimestral"
+
+msgid "ELSA Pro - 6 Months"
+msgstr "ELSA Pro - 6 Meses"
+
+msgid "biannually"
+msgstr "bianualmente"
+
+msgid "ELSA Pro - 1 Year"
+msgstr "ELSA Pro - 1 Ano"
+
+msgid "annually"
+msgstr "anualmente"
+
+msgid "Start your free"
+msgstr "Comece seu teste gratuito de"
+
+msgid "days"
+msgstr "días"
+
+msgid "Your plan after"
+msgstr "Seu plano após"
+
+msgid "-day free trial"
+msgstr "-dia de avaliação gratuita"
+
+msgid "Learn English"
+msgstr "Aprenda Inglês"
+
+msgid "How to Pronounce"
+msgstr "Como Pronunciar"
+
+msgid "Experience ELSA"
+msgstr "Experimente o ELSA"
+
+msgid "English for Companies"
+msgstr "Inglês para Empresas"
+
+msgid "Plans"
+msgstr "Planos"
+
+msgid "Partner Login"
+msgstr "Login de Parceiro"
+
+msgid "English for Schools"
+msgstr "Inglês para Escolas"
+
+msgid "Free Gifts for Educators"
+msgstr "Presentes Gratuitos para Educadores"
+
+msgid "Blog"
+msgstr "Blogue"
+
+msgid "Start Free 7-Day Trial"
+msgstr "Comece a Avaliação Gratuita de 7 Dias"
+
+msgid "Compare"
+msgstr "Comparar"
+
+msgid "Covering 44 English Language Sounds and Various Topics."
+msgstr "Cobrindo 44 Sons de Língua Inglesa e Vários Tópicos."
+
+msgid "to Help You Stay Focused."
+msgstr "Para Ajudá-lo a Manter-se Concentrado."
+
+msgid "ELSA Pro Plans"
+msgstr "Planos ELSA Pro"
+
+msgid "1 month"
+msgstr "1 mês"
+
+msgid "month"
+msgstr "mês"
+
+msgid "Billed"
+msgstr "Faturado"
+
+msgid "Best Value"
+msgstr "Melhor Valor"
+
+msgid "1 year"
+msgstr "1 ano"
+
+msgid "3 months"
+msgstr "3 meses"
+
+msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Mais de %(elsa_info.number_of_lessons)s lições são organizadas nas 22 competências chave necessárias para dominar a pronúncia inglesa, com novas lições acrescentadas regularmente."
+
+msgid "Improve your pronunciation with ELSA Pro"
+msgstr "Melhore a sua pronúncia com o ELSA Pro"
+
+msgid "Sign up for our newsletter"
+msgstr "Inscreva-se em nossa newsletter"
+
+msgid "Please check your inbox for confirmation."
+msgstr "Por favor, verifique sua caixa de entrada para confirmação."
+
+msgid "This email address is not available.Choose a different address."
+msgstr "Este endereço de e-mail não está disponível. Escolha um endereço diferente."
+
+msgid "For Individuals"
+msgstr "Para Indivíduos"
+
+msgid "ELSA Pro Subscription"
+msgstr "Assinatura ELSA Pro"
+
+msgid "ELSA as a Gift"
+msgstr "ELSA como um Presente"
+
+msgid "For Organizations"
+msgstr "Para Organizações"
+
+msgid "ELSA API"
+msgstr "ELSA API"
+
+msgid "About Us"
+msgstr "Sobre Nós"
+
+msgid "Affiliates"
+msgstr "Afiliados"
+
+msgid "Customer Help"
+msgstr "Ajuda ao Cliente"
+
+msgid "Redeem Code"
+msgstr "Código de Resgate"
+
+#, fuzzy
+msgid "© 2021 ELSA. All Rights Reserved"
+msgstr ""
+
+msgid "Product"
+msgstr "Produto"
+
+msgid "Company"
+msgstr "Companhia"
+
+msgid "FAQs"
+msgstr "Perguntas Frequentes"
+
+msgid "Careers"
+msgstr "Carreiras"
+
+msgid "Privacy"
+msgstr "Privacidade"
+
+msgid "Contact Us"
+msgstr "Contate-nos"
+
+msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
+msgstr "O ELSA Pro é a forma mais rápida de melhorar sua pronúncia em inglês, completo com acesso total à aulas, planos personalizados de aprendizado que evoluem junto com você ao longo do tempo e muito mais."
+
+msgid "One of the few apps that I’ve ever bought. It’s really helpful, even the free version you can practice pronunciation with “Dictionary” or “Study Plans”. If you buy it, it tailors lessons for your needs."
+msgstr "Um dos poucos aplicativos que já comprei. Ele é realmente útil; mesmo na versão gratuita, você consegue praticar a pronúncia com as funções de \"Dicionário\" ou de \"Planos de Estudo\". Se você comprá-lo, ele personaliza a as aulas de acordo com as suas necessidades."
+
+msgid "The best app I’ve ever used. I really improved my English with it. Not only pronunciation, fluency, intonation, word stress and listening. But also vocabulary and grammar in an active learning way that makes me feel better and more confident when I speak."
+msgstr "O melhor aplicativo que já usei. Com ele, melhorei bastante o meu inglês não só quanto a pronúncia, fluência, entonação, sílabas tônicas e escuta, mas também em relação ao vocabulário e à gramática com um aprendizado ativo, que me faz sentir mais confortável e confiante ao falar."
+
+msgid "My English teacher recommended this app to me. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
+msgstr "Meu professor de inglês me recomendou este aplicativo. Eu tentei e realmente funciona! Minha pronúncia era muito ruim. Depois de usar o aplicativo, descobri que minha habilidade de falar melhora a cada dia. Obrigado time! "
+
+msgid "ELSA feels 5 years ahead of the competition. I’ve been using it for months and made lots of progress on both my ability to perceive some nuances of the American accent I couldn’t quite grasp before, and of course in producing the sounds more natively."
+msgstr "O ELSA parece estar 5 anos à frente da concorrência. Tenho usado ele há meses e já progredi bastante tanto em relação à minha habilidade de perceber algumas nuances do sotaque americano que eu não entendia quanto na produção de sons de forma mais nativa."
+
+msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
+msgstr "O aplicativo é simplesmente incrível. São várias ferramentas diferentes para ajudar você a aprender tudo sobre o idioma. Quase não acreditei quando vi a quantidade de aulas disponíveis. Ele tem um layout lindo, e a voz que ajuda você não soa robotizada."
