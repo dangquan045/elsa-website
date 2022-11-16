@@ -1146,14 +1146,8 @@ msgstr ""
 msgid "Select the ELSA PRO package"
 msgstr "Chọn gói học"
 
-msgid "ELSA PRO pack for lifetime"
-msgstr "Gói ELSA PRO không giới hạn"
-
 msgid "Saving"
 msgstr "Giảm"
-
-msgid "ELSA PRO pack for 1-year"
-msgstr "Gói ELSA PRO một năm"
 
 msgid "Pay with PayPal"
 msgstr "Thanh toán với Paypal"
@@ -1261,9 +1255,6 @@ msgstr "Nâng cao độ chính xác của bạn với ELSA PRO"
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr "Chú ý: Đối với chuyển khoản vào cuối tuần, vì các ngân hàng đóng cửa nên ELSA chỉ nhận được thanh toán vào thứ hai, vì vậy chúng tôi sẽ xử lý đơn hàng của bạn vào cuối ngày hôm đó."
 
-msgid "ELSA PRO pack for 1-month"
-msgstr "Gói ELSA PRO một tháng"
-
 msgid "Purchase 1-month pack"
 msgstr "MUA GÓI 1 THÁNG"
 
@@ -1362,7 +1353,7 @@ msgstr "Bất cứ ai cũng có thể giao tiếp tiếng Anh một cách tự t
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Tôi chưa bao giờ nghĩ rằng mình có thể loại bỏ được chất giọng nặng của mình khi nói tiếng Anh... Nhờ tìm ra ứng dụng này, tôi đã có thể xác định rõ các vấn đề cần khắc phục với phát âm tiếng Anh của mình mà trước đây tôi không nhận ra. Tôi đang bắt đầu nhận thấy được sự tiến bộ to lớn trong giao tiếp của mình. "
 
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
 msgstr "Tôi vô cùng yêu ứng dụng này! Nhờ có công cụ này, tôi đã có thể giao tiếp lưu loát và cải thiện chất giọng nặng của mình. Tôi có thể nhận thấy sự tiến bộ chỉ sau 3 tháng sử dụng.... khi tôi nói vào ứng dụng Google Dịch, kết quả cho thấy tôi nói đúng đến 85%, tốt hơn nhiều so với trước đây. "
 
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
@@ -1432,20 +1423,20 @@ msgid "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focus
 msgstr ""
 
 msgid "Progress Tracking"
-msgstr ""
+msgstr "Theo dõi Tiến độ"
 
 
 msgid "Tools to Track Your Progress and Achievements"
 msgstr "Theo dõi Kết quả và Tiến Độ Học."
 
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr ""
+msgstr "Trên %(elsa_info.number_of_lessons_format) bài học được sắp xếp trong 22 kỹ năng chính cần thiết để thành thạo phát âm tiếng Anh, với các bài học mới được cập nhật thường xuyên."
 
 msgid "Ad-Free Experience"
-msgstr ""
+msgstr "Trải nghiệm không có quảng cáo"
 
 msgid "Detailed Speech Analysis"
-msgstr ""
+msgstr "Phân tích giọng nói chi tiết"
 
 
 msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
@@ -1583,9 +1574,6 @@ msgstr "Đăng ký"
 
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Khoản thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước kì thanh toán tiếp theo. Khi nhấn vào 'Đăng kí', bạn đã đồng ý với <a target=\"_blank\" href=\"https://elsaspeak.com/terms\"> điều khoản dịch vụ </a> của chúng tôi và xác nhận cho phép khoản thanh toán định kì này. "
-
-msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
-msgstr ""
 
 msgid "You already had an account as <span id=\"uemail\"></span>. Do you want to continue with this?"
 msgstr "Bạn đã có tài khoản với địa chỉ email <span id=\"uemail\"></span>. Bạn có muốn tiếp tục đăng nhập với email này?"
@@ -2058,3 +2046,194 @@ msgstr "Thanh toán chỉ %(dprice)s vào các kỳ tiếp theo"
 
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Số tiền %(intro_price)s sẽ được trừ vào tài khoản của bạn hôm nay. Sau đó, khoản thanh toán định kì %(price)s sẽ được áp dụng tự động với các đợt thanh toán tiếp theo bắt đầu từ ngày <span class=\"date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào. Khi nhấn vào 'Đăng kí', bạn đã đồng ý với <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Điều khoản dịch vụ</a> của chúng tôi và xác nhận cho phép khoản thanh toán định kì này."
+
+msgid "ELSA PRO pack for lifetime"
+msgstr "Gói ELSA PRO trọn đời"
+
+msgid "ELSA PRO pack for 2-years"
+msgstr "Gói ELSA PRO trong 2 năm"
+
+msgid "ELSA PRO pack for 1-year"
+msgstr "Gói ELSA PRO trong 1 năm"
+
+msgid "ELSA PRO pack for 6-months"
+msgstr "Gói ELSA PRO trong 6 tháng"
+
+msgid "ELSA PRO pack for 3-months"
+msgstr "Gói ELSA PRO trong 3 tháng"
+
+msgid "ELSA PRO pack for 1-month"
+msgstr "Gói ELSA PRO trong 1 tháng"
+
+msgid "ELSA Pro - 1 Month"
+msgstr "ELSA Pro - 1 Tháng"
+
+msgid "billed"
+msgstr "thanh toán"
+
+msgid "monthly"
+msgstr "hàng tháng"
+
+msgid "ELSA Pro - 3 Months"
+msgstr "ELSA Pro - 3 Tháng"
+
+msgid "quarterly"
+msgstr "hàng quý"
+
+msgid "ELSA Pro - 6 Months"
+msgstr "ELSA Pro - 6 Tháng"
+
+msgid "biannually"
+msgstr "6 tháng một lần"
+
+msgid "ELSA Pro - 1 Year"
+msgstr "ELSA Pro - 1 Năm"
+
+msgid "annually"
+msgstr "hàng năm"
+
+msgid "Start your free"
+msgstr "Bắt đầu miễn phí của bạn"
+
+msgid "days"
+msgstr "ngày"
+
+msgid "Your plan after"
+msgstr "Kế hoạch học tập sau"
+
+msgid "-day free trial"
+msgstr " ngày dùng thử"
+
+msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
+msgstr "Vui lòng liên hệ với chúng tôi tại <a href=\"mailto:support@elsanow.io\">support@elsanow.io </a> để hủy đăng ký 24 giờ trước ngày dùng thử cuối cùng."
+
+msgid "Learn English"
+msgstr "Học tiếng Anh"
+
+msgid "How to Pronounce"
+msgstr "Cách phát âm"
+
+msgid "Experience ELSA"
+msgstr "Trải nghiệm ELSA"
+
+msgid "English for Companies"
+msgstr "Tiếng Anh dành cho Doanh nghiệp"
+
+msgid "Plans"
+msgstr "Các gói đăng ký"
+
+msgid "Partner Login"
+msgstr "Đăng nhập Đối tác"
+
+msgid "English for Schools"
+msgstr "Tiếng Anh cho Trường học"
+
+#, fuzzy
+msgid "Free Gifts for Educators"
+msgstr ""
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Start Free 7-Day Trial"
+msgstr "Bắt đầu 7 ngày dùng thử miễn phí"
+
+msgid "Compare"
+msgstr "Sự khác biệt"
+
+msgid "Covering 44 English Language Sounds and Various Topics."
+msgstr "Bao gồm 44 âm trong Tiếng Anh và chủ đề đa dạng."
+
+msgid "to Help You Stay Focused."
+msgstr "Giúp bạn tập trung."
+
+msgid "ELSA Pro Plans"
+msgstr "Các gói ELSA Pro"
+
+msgid "1 month"
+msgstr "1 tháng"
+
+msgid "month"
+msgstr "tháng"
+
+msgid "Billed"
+msgstr "Thanh toán"
+
+msgid "Best Value"
+msgstr "Giá Tốt Nhất"
+
+msgid "1 year"
+msgstr "1 năm"
+
+msgid "3 months"
+msgstr "3 tháng"
+
+msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Trên %(elsa_info.number_of_lessons_format) bài học được sắp xếp trong 22 kỹ năng chính cần thiết để thành thạo phát âm tiếng Anh, với các bài học mới được cập nhật thường xuyên."
+
+msgid "Improve your pronunciation with ELSA Pro"
+msgstr "Cải thiện kỹ năng phát âm của bạn với ELSA Pro"
+
+msgid "Sign up for our newsletter"
+msgstr "Đăng ký nhận bản tin của chúng tôi"
+
+msgid "Please check your inbox for confirmation."
+msgstr "Vui lòng kiểm tra hộp thư đến của bạn để xác nhận."
+
+msgid "This email address is not available.Choose a different address."
+msgstr "Địa chỉ email này không khả dụng. Vui lòng chọn một địa chỉ khác."
+
+#, fuzzy
+msgid "For Individuals"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Pro Subscription"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA as a Gift"
+msgstr ""
+
+#, fuzzy
+msgid "For Organizations"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA API"
+msgstr ""
+
+#, fuzzy
+msgid "About Us"
+msgstr ""
+
+msgid "Affiliates"
+msgstr ""
+
+msgid "Customer Help"
+msgstr ""
+
+msgid "Redeem Code"
+msgstr ""
+
+#, fuzzy
+msgid "© 2021 ELSA. All Rights Reserved"
+msgstr ""
+
+msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
+msgstr "ELSA Pro là cách nhanh nhất để cải thiện khả năng phát âm tiếng Anh, hoàn hảo với quyền truy cập vào tất cả các bài học, kế hoạch học tập tùy chỉnh phát triển theo thời gian - và hơn thế nữa."
+
+msgid "One of the few apps that I’ve ever bought. It’s really helpful, even the free version you can practice pronunciation with “Dictionary” or “Study Plans”. If you buy it, it tailors lessons for your needs."
+msgstr "Một trong số ít ứng dụng mà tôi đã từng mua. Nó thực sự hữu ích, ngay cả phiên bản miễn phí, bạn có thể luyện phát âm với “Từ điển” hoặc “Kế hoạch Học tập”. Nếu bạn mua nó, nó sẽ thiết kế các bài học phù hợp với nhu cầu của bạn."
+
+msgid "The best app I’ve ever used. I really improved my English with it. Not only pronunciation, fluency, intonation, word stress and listening. But also vocabulary and grammar in an active learning way that makes me feel better and more confident when I speak."
+msgstr "Ứng dụng tốt nhất mà tôi từng sử dụng. Tôi thực sự đã cải thiện tiếng Anh của mình với nó. Không chỉ phát âm, lưu loát, ngữ điệu, trọng âm từ và nghe. Mà cả từ vựng và ngữ pháp với phương pháp học tích cực giúp tôi cảm thấy tốt hơn và tự tin hơn khi giao tiếp."
+
+msgid "My English teacher recommended this app to me. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
+msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
+
+msgid "ELSA feels 5 years ahead of the competition. I’ve been using it for months and made lots of progress on both my ability to perceive some nuances of the American accent I couldn’t quite grasp before, and of course in producing the sounds more natively."
+msgstr "ELSA dương như đi trước đối thủ 5 năm. Tôi đã sử dụng nó trong nhiều tháng và đã đạt được rất nhiều tiến bộ về khả năng cảm nhận một số sắc thái của giọng Anh Mỹ mà tôi không thể nắm bắt được trước đây, và tất nhiên là trong cả việc phát âm tự nhiên hơn."
+
+msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
+msgstr "Ứng dụng này đơn giản là tuyệt vời. Nó có rất nhiều công cụ khác nhau để giúp bạn tìm hiểu mọi thứ về tiếng Anh. Tôi gần như không tin khi tôi thấy số lượng bài học trong đó. Nó có giao diện tuyệt đẹp và giọng nói giúp bạn không giống như một con robot."

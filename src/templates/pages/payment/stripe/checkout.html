@@ -191,7 +191,7 @@
                                     <p id="one_day_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
                                         {% blocktrans with price=prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency days=prices.trial_period_days.one_day_credit %}A recurring charge of {{ price }} will automatically apply at the end of your trial, starting on <span class="pro-date"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free {{ days }} Day Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
                                     </p>
-                                    <p>Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.</p>
+                                    <p>{% blocktrans trimmed %}Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.{% endblocktrans %}</p>
                                 </form>
                             </div>
                         </div>
@@ -253,10 +253,10 @@
         var ENVIRON = "{{environ|default:'PROD'}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var labelPackage = {
-            'one_month_credit': '<p class="package-info one_month_credit" data-package="one_month_credit"><span class="duration">ELSA Pro - 1 Month</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} monthly</span></p>',
-            'three_months_credit': '<p class="package-info three_months_credit" data-package="three_months_credit"><span class="duration">ELSA Pro - 3 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.three_months_credit|divisionByMonth:3 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} quarterly</span></p>',
-            'six_months_credit': '<p class="package-info six_months_credit" data-package="six_months_credit"><span class="duration">ELSA Pro - 6 Months</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.six_months_credit|divisionByMonth:6 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} biannually</span></p>',
-            'one_year_credit': '<p class="package-info one_year_credit" data-package="one_year_credit"><span class="duration">ELSA Pro - 1 Year</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_year_credit|divisionByMonth:12 |intcomma:False|currency:prices.currency }}/mo</b><br>billed {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} annually</span></p>'
+            'one_month_credit': '<p class="package-info one_month_credit" data-package="one_month_credit"><span class="duration">{% trans "ELSA Pro - 1 Month" %}</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/mo</b><br>{% trans "billed" %} {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }} {% trans "monthly" %}</span></p>',
+            'three_months_credit': '<p class="package-info three_months_credit" data-package="three_months_credit"><span class="duration">{% trans "ELSA Pro - 3 Months" %}</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.three_months_credit|divisionByMonth:3 |intcomma:False|currency:prices.currency }}/mo</b><br>{% trans "billed" %} {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }} {% trans "quarterly" %}</span></p>',
+            'six_months_credit': '<p class="package-info six_months_credit" data-package="six_months_credit"><span class="duration">{% trans "ELSA Pro - 6 Months" %}</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.six_months_credit|divisionByMonth:6 |intcomma:False|currency:prices.currency }}/mo</b><br>{% trans "billed" %} {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }} {% trans "biannually" %}</span></p>',
+            'one_year_credit': '<p class="package-info one_year_credit" data-package="one_year_credit"><span class="duration">{% trans "ELSA Pro - 1 Year" %}</span><span class="price mr-64"><b class="ppm">{{ prices.discount_prices.one_year_credit|divisionByMonth:12 |intcomma:False|currency:prices.currency }}/mo</b><br>{% trans "billed" %} {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }} {% trans "annually" %}</span></p>'
         }
 
         var initCheckout = function(){
@@ -281,8 +281,8 @@
             } else {
                 $("#email-form-group").show()
             }
-            $('#js-elsa-upgrade .modal-title').text("Start your free " + trial_days + " days");
-            $('#sub-title-label').text("Your plan after " + trial_days + "-day free trial");
+            $('#js-elsa-upgrade .modal-title').text("{%trans 'Start your free' %} " + trial_days + " {%trans 'days' %}");
+            $('#sub-title-label').text("{%trans 'Your plan after' %} " + trial_days + "{%trans '-day free trial' %}");
         }
 
         var getTypeUser = function () {
