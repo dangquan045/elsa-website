@@ -365,13 +365,17 @@ div#countdown-text {
 }
 
 table {
-    width: 1200px;
+    width: 979px;
     border: 1px solid #E6E6E6;
     border-radius: 1rem;
     display: inline-block;
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
     background-color: white;
+}
+
+#body-section-sa-bundle table {
+    width: 1200px !important;
 }
 
 td, th {
@@ -1260,6 +1264,7 @@ tr:first-child {
 
     #body-section-1 .row {
         width: 750px;
+        padding-top: 9rem;
     }
 
     #body-section-sa-bundle .row {
