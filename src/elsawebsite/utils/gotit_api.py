@@ -136,7 +136,7 @@ def gotit_mark_used_voucher(voucher, bill_number, total_bill):
         "bill_number": bill_number,
         # "total_bill": total_bill,
     }
-    if total_bill > 0:
+    if total_bill > 1000:
         payload["total_bill"] = total_bill
     err = None
     try:
