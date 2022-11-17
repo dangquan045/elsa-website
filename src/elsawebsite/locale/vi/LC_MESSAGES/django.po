@@ -2237,3 +2237,48 @@ msgstr "ELSA dương như đi trước đối thủ 5 năm. Tôi đã sử dụn
 
 msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
 msgstr "Ứng dụng này đơn giản là tuyệt vời. Nó có rất nhiều công cụ khác nhau để giúp bạn tìm hiểu mọi thứ về tiếng Anh. Tôi gần như không tin khi tôi thấy số lượng bài học trong đó. Nó có giao diện tuyệt đẹp và giọng nói giúp bạn không giống như một con robot."
+
+msgid "What is the ELSA Bundle?"
+msgstr ""
+
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr "Gói ELSA Bundle cung cấp cho bạn quyền truy cập vào hai sản phẩm tuyệt vời"
+
+msgid "Bundle"
+msgstr ""
+
+msgid "Record work meetings and receive immediate feedback"
+msgstr "Ghi lại các cuộc họp và nhận phản hồi ngay lập tức"
+
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr "Nhận phản hồi về Phát âm, Ngữ điệu, Sự lưu loát, Ngữ pháp, Từ vựng"
+
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr "Các đề xuất CEFR tự động để chuẩn bị cho IELTS, TOEIC và TOEFL"
+
+msgid "Speech Analyzer Benefits"
+msgstr "Lợi ích của Speech Analyzer"
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr "Nhận được phản hồi theo thời gian thực về lời nói của bạn trong các cuộc họp trực tuyến, bài thuyết trình, cuộc phỏng vấn hoặc cuộc gọi của khách hàng"
+
+msgid "Pronunciation"
+msgstr "Phát âm"
+
+msgid "Intonation"
+msgstr "Ngữ điệu"
+
+msgid "Fluency"
+msgstr "Sự trôi chảy"
+
+msgid "Grammar"
+msgstr "Ngữ pháp"
+
+msgid "Vocabulary"
+msgstr "Từ vựng"
+
+msgid "Practice real-life English"
+msgstr "Thực hành tiếng Anh thực tế"
+
+msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
+msgstr "Cho dù bạn đang học tiếng Anh để làm việc, học tập hay sử dụng hàng ngày, chúng tôi đều có thể giúp bạn. Nội dung bài học của chúng tôi luôn tập trung vào các cuộc trò chuyện và tình huống thực tế!"

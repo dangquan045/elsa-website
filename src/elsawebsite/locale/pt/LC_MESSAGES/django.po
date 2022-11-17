@@ -980,3 +980,51 @@ msgstr "O ELSA parece estar 5 anos à frente da concorrência. Tenho usado ele h
 
 msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
 msgstr "O aplicativo é simplesmente incrível. São várias ferramentas diferentes para ajudar você a aprender tudo sobre o idioma. Quase não acreditei quando vi a quantidade de aulas disponíveis. Ele tem um layout lindo, e a voz que ajuda você não soa robotizada."
+
+msgid "What is the ELSA Bundle?"
+msgstr ""
+
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr "O pacote ELSA Bundle oferece acesso a dois produtos incríveis"
+
+msgid "Free"
+msgstr ""
+
+msgid "Bundle"
+msgstr ""
+
+msgid "Record work meetings and receive immediate feedback"
+msgstr ""
+
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr ""
+
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr ""
+
+msgid "Speech Analyzer Benefits"
+msgstr "Benefícios do Speech Analyzer"
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr "Obtenha feedback em tempo real sobre a sua fala durante reuniões online, apresentações, entrevistas ou chamadas de clientes"
+
+msgid "Pronunciation"
+msgstr "Pronunciação"
+
+msgid "Intonation"
+msgstr "Entoação"
+
+msgid "Fluency"
+msgstr "Fluência"
+
+msgid "Grammar"
+msgstr "Gramática"
+
+msgid "Vocabulary"
+msgstr "Vocabulário"
+
+msgid "Practice real-life English"
+msgstr "Pratique inglês da vida real"
+
+msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
+msgstr "Quer esteja a aprender inglês para o trabalho, para os estudos ou para uma utilização diária, nós temos o que precisa. O nosso conteúdo foca-se sempre em conversas e cenários da vida real!"

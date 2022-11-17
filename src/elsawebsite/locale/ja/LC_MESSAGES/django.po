@@ -198,7 +198,7 @@ msgstr "HOME"
 msgid "Terms"
 msgstr "利用規約"
 
-msgid "Contact Us"
+msgid "Contact us"
 msgstr "お問い合わせ"
 
 msgid "Blogs"
@@ -1719,6 +1719,50 @@ msgstr "ELSAは、他社製品より5年進んでいるように感じます。�
 msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
 msgstr "このアプリはとにかくすごいです。対象言語に関するあらゆることを学ぶのに役立つさまざまなツールがたくさんあります。レッスンの数を見たときは、ほとんど信じられませんでした。レイアウトも豪華で、音声もロボットとは思えません。"
 
+msgid "What is the ELSA Bundle?"
+msgstr ""
+
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr "ELSA Bundle バンドルでは、2 つのすばらしい製品にアクセスできます"
+
+msgid "Bundle"
+msgstr ""
+
+msgid "Record work meetings and receive immediate feedback"
+msgstr "会議を記録し、すぐにフィードバックを受け取る"
+
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr "発音、イントネーション、流暢さ、文法、語彙に関するフィードバックを得る"
+
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr "IELTS、TOEIC、TOEFLに対応したCEFR推奨の自動提供教材"
+
+msgid "Speech Analyzer Benefits"
+msgstr ""
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr "オンライン会議、プレゼンテーション、面接、顧客との電話でのスピーチに対し、リアルタイムでフィードバックを受け取ることができます"
+
+msgid "Pronunciation"
+msgstr "発音"
+
+msgid "Intonation"
+msgstr "イントネーション"
+
+msgid "Fluency"
+msgstr "流暢さ"
+
+msgid "Grammar"
+msgstr "文法"
+
+msgid "Vocabulary"
+msgstr "単語"
+
+msgid "Practice real-life English"
+msgstr "実生活で使える英語を練習"
+
+msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
+msgstr "仕事、勉強、日常生活で使う英語を学ぶなら、私たちにお任せください。私たちの学習内容は、常に実際の会話やシチュエーションが中心になっています。"
 
 
 
