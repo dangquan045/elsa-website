@@ -62,45 +62,45 @@ class GotItAPI:
             logger.warning(f"Got It check voucher err {payload}")
         return data
 
-    @staticmethod
-    def mark_used_vouchers(vouchers, bill_number, total_bill):
-        payload = {
-            "pin": settings.GOTIT_PIN,
-            "code": vouchers,
-            "bill_number": bill_number,
-            "total_bill": total_bill,
-        }
-        data = {
-            "code": vouchers,
-            "amount": 0,
-        }
-        try:
-            response = requests.post(settings.GOTIT_API + "/usemultiple.json", json=payload)
-            logger.info(f"Got It use multiple voucher: {response.status_code} {response.text}")
-            if response.status_code == 200:
-                json = response.json()
-                if not json["success"]:
-                    """
-                    {
-                        "success": false,
-                        "message": "Used Before",
-                        "message_vi": "Voucher không hợp lệ. Đã sử dụng.",
-                        "code": "4522041126",
-                        "bill_number": "A001232345"
-                    }
-                    """
-                    logger.exception(f"Got It use multiple voucher not success: {response.text}")
-                    if "code" in json:
-                        vouchers.remove(json["code"])
-                        # TODO: update voucher table mark used
-                        return GotItAPI.mark_used_vouchers(vouchers, bill_number, total_bill)
-                elif "products" in json:
-                    data["code"] = json["code"]
-                    for product in json["products"]:
-                        data["amount"] += product["value"]
-        except:
-            logger.exception(f"Got It use multiple voucher err")
-        return data
+    # @staticmethod
+    # def mark_used_vouchers(vouchers, bill_number, total_bill):
+    #     payload = {
+    #         "pin": settings.GOTIT_PIN,
+    #         "code": vouchers,
+    #         "bill_number": bill_number,
+    #         "total_bill": total_bill,
+    #     }
+    #     data = {
+    #         "code": vouchers,
+    #         "amount": 0,
+    #     }
+    #     try:
+    #         response = requests.post(settings.GOTIT_API + "/usemultiple.json", json=payload)
+    #         logger.info(f"Got It use multiple voucher: {response.status_code} {response.text}")
+    #         if response.status_code == 200:
+    #             json = response.json()
+    #             if not json["success"]:
+    #                 """
+    #                 {
+    #                     "success": false,
+    #                     "message": "Used Before",
+    #                     "message_vi": "Voucher không hợp lệ. Đã sử dụng.",
+    #                     "code": "4522041126",
+    #                     "bill_number": "A001232345"
+    #                 }
+    #                 """
+    #                 logger.exception(f"Got It use multiple voucher not success: {response.text}")
+    #                 if "code" in json:
+    #                     vouchers.remove(json["code"])
+    #                     # TODO: update voucher table mark used
+    #                     return GotItAPI.mark_used_vouchers(vouchers, bill_number, total_bill)
+    #             elif "products" in json:
+    #                 data["code"] = json["code"]
+    #                 for product in json["products"]:
+    #                     data["amount"] += product["value"]
+    #     except:
+    #         logger.exception(f"Got It use multiple voucher err")
+    #     return data
 
     @staticmethod
     def gotit_mark_used_voucher(voucher, bill_number, total_bill):
@@ -134,9 +134,10 @@ def gotit_mark_used_voucher(voucher, bill_number, total_bill):
         "pin": settings.GOTIT_PIN,
         "code": voucher,
         "bill_number": bill_number,
-        "total_bill": total_bill,
+        # "total_bill": total_bill,
     }
-
+    if total_bill > 0:
+        payload["total_bill"] = total_bill
     err = None
     try:
         response = requests.post(settings.GOTIT_API + "/use.json", json=payload)
