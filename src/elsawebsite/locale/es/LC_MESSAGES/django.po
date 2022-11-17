@@ -981,3 +981,6 @@ msgstr "¿Por qué pedimos esta información?"
 #, python-format
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Un cargo recurrente de %(price)s comenzará el día <span class=\"pro-date\"></span>. Puedes cancelar en cualquier momento antes del siguiente pago recurrente. Clicando 'Comenzar prueba gratis de %(days)s días' acepta nuestros <a href=\"https://elsaspeak.com/terms\">Términos de Servicio</a> y autoriza un cargo recurrente."
+
+msgid "Start My Free 7 Day Trial"
+msgstr "Comenzar prueba gratis de 7 días"
