@@ -1,3 +1,4 @@
+import json
 import logging
 import requests
 from django.conf import settings
@@ -7,9 +8,10 @@ from django.template import Template, RequestContext
 from django.views import View
 
 from api.models import TrackingLeadSource
+from api.views_payment_integration import BotCakeMomo
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment.paypal_payment import NewPayPal
-from elsawebsite.utils import fpt, voucher_util, payment_portal
+from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho
 from elsawebsite.utils.payment_check import check_momo_order
 from payoo.models import MomoOrder
 from zohoelsa.models import LeadsGlobal
@@ -273,11 +275,6 @@ class CheckMomo(View):
                                     f'{self.post_form.format(order_id=order_id)}'
                                     )
                 return HttpResponse(template.render(RequestContext(request)))
-        template = Template(f'{self.id_form}'
-                            f'<hr>'
-                            f'<h3 style="color: red;">Sorry, we can not find the data for this transaction</h3>'
-                            )
-        return HttpResponse(template.render(RequestContext(request)))
 
     def post(self, request):
         try:
@@ -379,3 +376,111 @@ class CheckMomo(View):
                             f'{self.post_form.format(transaction_id=tx)}'
                             )
         return HttpResponse(template.render(RequestContext(request)))
+
+
+class RerunBotcakeMomo(View):
+    id_form = '<h3>Input Momo Order ID and CRM ID</h3>' \
+              '<form method="GET">' \
+              '<label for="order_id">Order ID</label>' \
+              '<input type="text" name="order_id"><br>' \
+              '<h2>Fill in lead id OR deal id<br>' \
+              '<label for="lead_id">LEAD ID</label>' \
+              '<input type="text" name="lead_id"><br>' \
+              '<label for="deal_id">DEAL ID</label>' \
+              '<input type="text" name="deal_id"><br>' \
+              '<input type="submit" name="submit">' \
+              '</form>'
+
+    def get(self, request):
+        order_id = request.GET.get('order_id')
+        deal_id = request.GET.get('deal_id')
+        lead_id = request.GET.get('lead_id')
+        if order_id and not deal_id and not lead_id:
+            _ = "WARNING: Missing CRM ID!<br>" \
+                "------------------------<br>"
+            template = Template(f'{_}{self.id_form}')
+            return HttpResponse(template.render(RequestContext(request)))
+        if not order_id:
+            template = Template(self.id_form)
+            return HttpResponse(template.render(RequestContext(request)))
+        return self.handle(request, order_id, deal_id, lead_id)
+
+    def handle(self, request, order_id,  deal_id, lead_id):
+        check = check_momo_order(order_id)
+        if not check or check[1]['resultCode'] != 0:
+            _ = "WARNING: Payment failed!<br>" \
+                "------------------------<br>"
+            template = Template(f'{_}{self.id_form}')
+            return HttpResponse(template.render(RequestContext(request)))
+        if settings.MOMO_PARTNER_CODE and check[1]['partnerCode'] != settings.MOMO_PARTNER_CODE:
+            _ = "WARNING: Receiver is not ELSA!<br>" \
+                "------------------------------<br>"
+            template = Template(f'{_}{self.id_form}')
+            return HttpResponse(template.render(RequestContext(request)))
+        if lead_id:
+            lead_info = zoho.get_lead_by_lead_id(lead_id)
+            if lead_info:
+                try:
+                    json_data = json.loads(lead_info)["data"][0]
+                    _ = {
+                        'name': json_data['Full_Name'],
+                        'phone': json_data['Phone'],
+                        'email': json_data.get('Email'),
+                        'crm_id': lead_id,
+                        'crm_type': 'LEAD',
+                        'order_id': order_id,
+                        'amount': check[1]['amount'],
+                        'discount_code': json_data.get('Discount_Code_Selling_Price', 'TELVI'),
+                        'price_reducing_code': '',
+                        'lead_source': json_data['Lead_Source'] or 'BOTCAKE',
+                        'membership': zoho.get_membership(json_data),
+                    }
+                    voucher_list = BotCakeMomo().handle(_)
+                    _ = f"RESULT: Voucher {voucher_list} was sent to user!<br>" \
+                        "------------------------------<br>"
+                    template = Template(f'{_}{self.id_form}')
+                    return HttpResponse(template.render(RequestContext(request)))
+                except Exception as e:
+                    _ = f"ERROR: {e}!<br>" \
+                        "------------------------------<br>"
+                    template = Template(f'{_}{self.id_form}')
+                    return HttpResponse(template.render(RequestContext(request)))
+            else:
+                _ = f"WARNING: Can not find lead {lead_id} from CRM!<br>" \
+                    "------------------------------<br>"
+                template = Template(f'{_}{self.id_form}')
+                return HttpResponse(template.render(RequestContext(request)))
+        if deal_id:
+            deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+            if deal_info:
+                logger.info(f'User payment by Deal, deal info: {deal_info}')
+                name, email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+                if stage.lower() == 'closed won' or deal_info.get('Code'):
+                    _ = f"WARNING: DEAL was closed already!<br>" \
+                        "------------------------------<br>"
+                    template = Template(f'{_}{self.id_form}')
+                    return HttpResponse(template.render(RequestContext(request)))
+
+                _ = {
+                    'name': name,
+                    'phone': phone,
+                    'email': email,
+                    'crm_id': deal_id,
+                    'crm_type': 'DEAL',
+                    'order_id': order_id,
+                    'amount': check[1]['amount'],
+                    'discount_code': deal_info.get('Discount_Code_Selling_Price', 'TELVI'),
+                    'price_reducing_code': '',
+                    'lead_source': deal_info['Lead_Source'] or 'BOTCAKE',
+                    'membership': membership,
+                }
+                voucher_list = BotCakeMomo().handle(_)
+                _ = f"RESULT: Voucher {voucher_list} was sent to user!<br>" \
+                    "------------------------------<br>"
+                template = Template(f'{_}{self.id_form}')
+                return HttpResponse(template.render(RequestContext(request)))
+            else:
+                _ = f"WARNING: Can not find deal {deal_id} from CRM!<br>" \
+                    "------------------------------<br>"
+                template = Template(f'{_}{self.id_form}')
+                return HttpResponse(template.render(RequestContext(request)))

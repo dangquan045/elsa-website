@@ -31,6 +31,7 @@ urlpatterns = [
     url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
     url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
     url(r"^check-paypal$", login_required(views_payment_check.CheckPaypal.as_view()), name="check-paypal"),
+    url(r"^rerun/botcake-momo$", login_required(views_payment_check.RerunBotcakeMomo.as_view()), name="check-botcache"),
     # url(r"^check-momo$", login_required(views.CheckMomo.as_view()), name="check-momo"),
     # url(r"^check-payoo$", login_required(views.CheckMomo.as_view()), name="check-payoo"),
     # url(r"^check-shopee$", login_required(views.CheckMomo.as_view()), name="check-shopee"),
