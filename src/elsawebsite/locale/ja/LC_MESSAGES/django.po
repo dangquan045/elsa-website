@@ -913,7 +913,8 @@ msgstr "誰でも自信を持って英語を話すことができます"
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "英語を喋っている時に、自分の強い中国語のアクセントを消すことはできないと思っていました。そんな時にこのアプリに出会いました。自分では気づけない発音の問題点を指摘してくれます。おかげで私の話し方は大幅に改善されています。"
 
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
+#, python-format
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85%% of the time, which is much more than before."
 msgstr "このアプリが大好きです。英語を流暢に話せるようになり、強い訛りを直すのに役立ちました。3ヶ月間使っただけで、自分の上達がはっきりとわかります。Google翻訳を使って話しても、85％の確率で正しく翻訳され、以前よりもスムーズに多くのことができるようになりました。"
 
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
@@ -1654,8 +1655,9 @@ msgstr "1年"
 msgid "3 months"
 msgstr "3ヶ月"
 
-msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "英語の発音を身につけるために必要な22の大切なスキルを網羅した%(elsa_info.number_of_lessons)s以上のレッスン。新しいレッスンも定期的に追加。"
+#, python-format
+msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "英語の発音を身につけるために必要な22の大切なスキルを網羅した%(number_format)s以上のレッスン。新しいレッスンも定期的に追加。"
 
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr "ELSA Proで発音を改善"
