@@ -67,10 +67,18 @@ OXFORD_PACKAGES_PREFIXES = {
 logger = logging.getLogger(__name__)
 
 
-def get_reserved_voucher(prefix, credit, price, quantity):
+def product_type_to_voucher_type(product_type):
+    voucher_type = product_type
+    if product_type == 'ELSA_SPEAK':
+        voucher_type = '1'
+    return voucher_type
+
+
+def get_reserved_voucher(prefix, credit, price, quantity, product_type='ELSA_SPEAK'):
     vouchers = []
     try:
-        rows = Voucher.get(prefix, credit, price)
+        voucher_type = product_type_to_voucher_type(product_type)
+        rows = Voucher.get(prefix, credit, price, voucher_type=voucher_type)
         available = rows.count()
         max_provide = min(available, int(quantity))
         if max_provide > 0:
@@ -90,13 +98,15 @@ def get_reserved_voucher(prefix, credit, price, quantity):
 def save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt, reserve_amount=20,
                           prevent_multiple_free=False, product_type='ELSA_SPEAK'):
     try:
-        rows_count = Voucher.get(discount_code, membership, amt).count()
+        voucher_type = product_type_to_voucher_type(product_type)
+        rows_count = Voucher.get(discount_code, membership, amt, voucher_type).count()
         # if amt == 0:
         #     reserve_amount = 50
         if rows_count < reserve_amount:
             code = get_voucher_new(membership, 1, discount_percent, discount_code, amt,
                                    prevent_multiple_free=prevent_multiple_free, product_type=product_type)
-            return Voucher.new('1', code[0], membership, discount_code, amt)  # auto duplicate
+
+            return Voucher.new(voucher_type, code[0], membership, discount_code, amt)  # auto duplicate
     except:
         logger.exception('save_reserved_voucher')
         return None
@@ -216,26 +226,25 @@ def get_session_token():
         return session_token
 
 
-def get_voucher(session_token, voucher_json):
-    if settings.ENVIRON == 'PROD':
-        voucher_url = settings.VOUCHER_CREATION_URL
-        token = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": token, "x-session-token": session_token}
-        body = voucher_json
-
-        try:
-            response = requests.post(voucher_url, headers=headers, json=body, verify=False)
-            obj = json.loads(response.text)
-            return obj["vouchers"]
-        except:
-            raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
-    else:
-        return []
+# def get_voucher(session_token, voucher_json):
+#     if settings.ENVIRON == 'PROD':
+#         voucher_url = settings.VOUCHER_CREATION_URL
+#         token = settings.PRODUCTION_TOKEN
+#         headers = {"x-access-token": token, "x-session-token": session_token}
+#         body = voucher_json
+#
+#         try:
+#             response = requests.post(voucher_url, headers=headers, json=body, verify=False)
+#             obj = json.loads(response.text)
+#             return obj["vouchers"]
+#         except:
+#             raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+#     else:
+#         return []
 
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
                     prevent_multiple_free=False, product_type='ELSA_SPEAK'):
-    # return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new))
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
@@ -281,12 +290,12 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 
-def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
-    voucher_json = get_voucher_json(
-        membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)
-    session_token = get_session_token()
-    voucher_list = get_voucher(session_token, voucher_json)
-    return {membership: voucher_list}
+# def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
+#     voucher_json = get_voucher_json(
+#         membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)
+#     session_token = get_session_token()
+#     voucher_list = get_voucher(session_token, voucher_json)
+#     return {membership: voucher_list}
 
 
 def prefix_convert(membership, discount_code):
@@ -299,12 +308,22 @@ def prefix_convert(membership, discount_code):
     return membership, discount_code
 
 
+def product_code_convert(membership, product_type):
+    PACKAGES_PRODUCT_MAPPINGS = {}
+    if product_type is None and membership in PACKAGES_PRODUCT_MAPPINGS:
+        product_type = PACKAGES_PRODUCT_MAPPINGS[membership]['product_type']
+        duration = PACKAGES_PRODUCT_MAPPINGS[membership]['duration']
+        return duration, product_type
+    return membership, product_type
+
+
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
-                     prevent_multiple_free=False, product_type='ELSA_SPEAK'):
+                     prevent_multiple_free=False, product_type=None):
     convert_membership, convert_discount_code = prefix_convert(membership, discount_code)
+    convert_membership, convert_product_type = product_code_convert(convert_membership, product_type)
     try:
         save_reserved_voucher(convert_membership, quantity, discount_percent, convert_discount_code, amt,
-                              prevent_multiple_free=prevent_multiple_free, product_type=product_type)  # duplicate voucher
+                              prevent_multiple_free=prevent_multiple_free, product_type=convert_product_type)
         # Note: keep membership as the return key
         return {
             membership: get_voucher_new(convert_membership,
@@ -315,7 +334,7 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
                                         expire_at=expire_at,
                                         is_new=is_new,
                                         prevent_multiple_free=prevent_multiple_free,
-                                        product_type=product_type)
+                                        product_type=convert_product_type)
         }
     except Exception as e:
         logger.warning('Voucher service unavailable, try to get reserved vouchers')

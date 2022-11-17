@@ -91,6 +91,8 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         if product_type == 'ELSA_SPEAK+SPEECH_ANALYZER':
             country = 'US'
             template = 'pages/redeem-result-bogosa.html'
+        elif product_type == 'SPEECH_ANALYZER':
+            template = 'pages/redeem-result-sa.html'
         else:
             template = 'pages/results.html'
 

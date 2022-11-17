@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - Redeem Your Voucher!</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+    <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+    <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->
+
+    <!-- Google Analytics -->
+    <style>
+        p {
+            font-size: 20px;
+        }
+
+        .screen {
+            width: 100%;
+            text-align: center;
+        }
+
+        .top-content .text {
+            padding: 20px;
+        }
+
+        .box_download {
+            display: inline-block;
+            padding: 15px 20px;
+        }
+
+        .box_download .ios, .box_download .android {
+            float: left;
+            width: 120px;
+            height: 120px;
+            margin: 5px;
+            background: #00AFD8;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .box_download .ios a, .box_download .android a {
+            margin: 0 10px;
+        }
+
+        .box_download p {
+            margin-bottom: 0;
+            font-size: 17px;
+            padding: 0 5px;
+        }
+
+        @media (max-width: 415px) {
+            .top-content .text h1 {
+                padding-bottom: 15px !important;
+            }
+
+            p {
+                font-size: 16px !important;
+                line-height: 15px !important;
+            }
+
+            .box_download p {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-64202623-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <!-- End Google Analytics -->
+
+    <script>
+        /**
+         * Function that tracks a click on an outbound link in Analytics
+         * This function takes a valid URL string as an argument, and uses that URL string
+         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+         * using 'navigator.sendBeacon' in browser that support it.
+         */
+        var trackOutboundLink = function (url) {
+            ga('send', 'event', 'outbound', 'click', url, {
+                'transport': 'beacon',
+                'hitCallback': function () {
+                    document.location = url;
+                }
+            });
+        }
+    </script>
+
+</head>
+
+<body style="background: white; color: black;">
+
+<!-- Top content -->
+<div class="top-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 text wow fadeInUp">
+                <div class="screen">
+                    <img src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="30%;">
+                    <div id="results-message" style="transform: translateY(-5%);">
+                        <h1 style="color: black;">
+                            <strong>
+                                {% if country == 'VN' %}
+                                    Chúc mừng!
+                                {% else %}
+                                    Congratulations!
+                                {% endif %}
+                            </strong>
+                        </h1>
+                        <p style="color: black;">
+                            {% if country == 'VN' %}
+                                Bạn đã kích hoạt mã thành công.
+                            {% else %}
+                                You have successfully redeemed your code.
+                            {% endif %}
+                        </p>
+                        <p><small style="color: black;">
+                            {% if country == 'VN' %}
+                            Speech Analyzer là một huấn luyện viên tiếng Anh sử dụng sức mạnh của AI để lắng nghe giọng của bạn và cung cấp những đánh giá chuyên sâu ngay lập tức.
+                            {% else %}
+                            Speech Analyzer is an AI-powered English fluency coach that listens to your speech and provides you with immediate feedback.
+                            {% endif %}
+                        </p>
+                        <div class="box_download" style="display: flex; flex-direction: column; align-items: center;">
+                            <div>
+                                <p style="color: black; margin-bottom: 7px">
+                                    <i class="fa fa-arrow-down"></i>
+                                    {% if country == 'VN' %}
+                                        Truy cập ELSA Speech Analyzer để sử dụng ngay!
+                                    {% else %}
+                                        CLICK TO ACCESS ELSA SPEECH ANALYZER WEB NOW
+                                    {% endif %}
+                                </p>
+                                <div class="speechanalyzer">
+                                    <a href="https://speechanalyzer.elsaspeak.com/">
+                                        <img src="https://d1t11jpd823i7r.cloudfront.net/logo/sa-logo.png" id="speechanalyzer" alt="speechanalyzer" height="56">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- end of top content -->
+
+<!-- Javascript -->
+<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+</body>
+
+</html>
