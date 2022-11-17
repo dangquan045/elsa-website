@@ -969,8 +969,9 @@ msgstr "La aplicación es simplemente increíble. Tiene muchas herramientas dife
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Nunca pensé que podría deshacerme de mi fuerte acento chino... Entonces descubrí esta aplicación. Me ayudó a identificar problemas con mi pronunciación que no conocía... Ya he tenido una gran mejora en mi habilidades orales."
 
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
-msgstr "¡¡Me encanta esta aplicación!! Me ayuda a hablar inglés con fluidez y a corregir mi fuerte acento. Puedo ver mi mejora claramente después de 3 meses de uso... Cuando trato de hablar en Google Translate, es correcto casi el 85 % del tiempo, que es mucho más que"
+#, python-format
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
+msgstr "¡¡Me encanta esta aplicación!! Me ayuda a hablar inglés con fluidez y a corregir mi fuerte acento. Puedo ver mi mejora claramente después de 3 meses de uso... Cuando trato de hablar en Google Translate, es correcto casi el %(percentage)s del tiempo, que es mucho más que"
 
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr "Esta aplicación es genial. Soy una persona que NUNCA escribe reseñas. Es así de buena... Interfaz increíblemente fácil para el uso diario y grandes descuentos. Compré la versión completa durante un año. Dios os bendiga, desarrolladores ❤️"
