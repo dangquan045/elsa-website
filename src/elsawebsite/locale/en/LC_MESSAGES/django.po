@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-16 17:21+0000\n"
+"POT-Creation-Date: 2022-11-17 03:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3514,13 +3514,13 @@ msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:367
 #, python-format
-msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:559
 #, python-format
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
-msgstr "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85%% of the time, which is much more than before."
+msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:577
 msgid "My English teacher recommended this app to me. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"

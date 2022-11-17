@@ -351,8 +351,8 @@ msgid "Tools to Track Your Progress and Achievements"
 msgstr "Alat Untuk Melacak Kemajuan dan Pencapaian Anda"
 
 #, python-format
-msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Lebih dari %(number)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
+msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Lebih dari %(number_format)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
 
 msgid "Ad-Free Experience"
 msgstr "Pengalaman Tanpa Iklan"
@@ -858,8 +858,9 @@ msgstr "1 tahun"
 msgid "3 months"
 msgstr "3 bulan"
 
-msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Lebih dari %(elsa_info.number_of_lessons)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
+#, python-format
+msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Lebih dari %(number)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
 
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr "Tingkatkan pengucapan Anda dengan ELSA Pro"
@@ -925,7 +926,7 @@ msgstr "Hubungi Kami"
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Saya tidak pernah menyangka dapat menghilangkan logat Tionghoa saya yang kental... Lalu saya menemukan aplikasi ini. Ini membantu saya mengenali masalah dengan pengejaan yang tidak saya sadari... Pengejaan saya kini jauh lebih baik."
 
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85%% of the time, which is much more than before."
 msgstr "Saya suka aplikasi ini! Membantu saya berbicara bahasa Inggris dengan fasih dan memperbaiki logat saya yang kental. Saya bisa merasakan perubahan dengan jelas setelah 3 bulan penggunaan... Saat saya coba berbicara di Google Translate, ucapannya nyaris 85% selalu benar, jauh lebih baik dibandingkan sebelumnya."
 
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"

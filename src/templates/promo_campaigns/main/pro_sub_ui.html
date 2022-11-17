@@ -364,7 +364,7 @@
                     </div>
                     <div class="col-md-10">
                         <p class="title-item title-active">{% trans 'Lessons' %}</p>
-                        <p class="slider-text" style="opacity:1;">{% blocktrans %}Over {{elsa_info.number_of_lessons_format}} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}</p>
+                        <p class="slider-text" style="opacity:1;">{% blocktrans with number_format=elsa_info.number_of_lessons_format %}Over {{number_format}} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}</p>
                     </div>
                 </div>
                 <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
@@ -473,7 +473,7 @@
                     </div>
                     <div class="col-lg-7 col-md-12 ">
                         <p class="title-item">{% trans 'Lessons' %}</p>
-                        <p class="slider-text">Over {{elsa_info.number_of_lessons_format}} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.</p>
+                        <p class="slider-text">{% blocktrans with number_format=elsa_info.number_of_lessons_format %}Over {{number_format}} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}</p>
                     </div>
                 </div>
             </div>
@@ -556,7 +556,7 @@
                             <div class="post-img">
                                 <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/double-quote.svg" class="double-quote"/>
                             </div>
-                            <p class="post-description">{% trans 'I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before.' %}</p>
+                            <p class="post-description">{% blocktrans %}I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before.{% endblocktrans %}</p>
                             <p class="post-name">Joy</p>
                         </div>
                     </div>
