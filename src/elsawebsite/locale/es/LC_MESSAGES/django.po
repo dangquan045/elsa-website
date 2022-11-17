@@ -884,8 +884,8 @@ msgstr "1 año"
 msgid "3 months"
 msgstr "3 meses"
 
-msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Más de %(elsa_info.number_of_lessons)s lecciones están organizadas en las 22 habilidades clave necesarias para dominar la pronunciación inglesa, con nuevas lecciones añadidas regularmente."
+msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Más de %(number_format)s lecciones están organizadas en las 22 habilidades clave necesarias para dominar la pronunciación inglesa, con nuevas lecciones añadidas regularmente."
 
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr "Mejora tu pronunciación con ELSA Pro"
