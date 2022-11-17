@@ -520,7 +520,7 @@ Redeem it before it expires in ...
                   <div class="post-img">
                     <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
                   </div>
-                  <p class="post-description">{% trans "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before." %}</p>
+                  <p class="post-description">{% blocktrans with percentage='85%' %}I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly {{percentage}} of the time, which is much more than before.{% endblocktrans %}</p>
                   <p class="post-name">Guany</p>
                 </div>
               </div>

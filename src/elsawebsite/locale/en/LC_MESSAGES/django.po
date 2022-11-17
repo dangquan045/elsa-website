@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-17 03:40+0000\n"
+"POT-Creation-Date: 2022-11-17 09:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,35 +31,35 @@ msgstr ""
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr "We can not find your account. Please try again later."
 
-#: api/views_account.py:102 elsawebsite/account_views.py:247
+#: api/views_account.py:102 elsawebsite/account_views.py:237
 #: elsawebsite/subscribes_views.py:77
 msgid "Fail to login with facebook, please try again!"
 msgstr "Fail to login with facebook, please try again."
 
-#: api/views_account.py:110 elsawebsite/account_views.py:251
+#: api/views_account.py:110 elsawebsite/account_views.py:241
 #: elsawebsite/subscribes_views.py:81
 msgid "Missing email or password"
 msgstr ""
 
-#: api/views_account.py:255 elsawebsite/account_views.py:390
+#: api/views_account.py:255 elsawebsite/account_views.py:380
 msgid "Email already exists. Please sign in."
 msgstr "This email already exists. Please sign in."
 
-#: api/views_account.py:258 elsawebsite/account_views.py:393
+#: api/views_account.py:258 elsawebsite/account_views.py:383
 msgid "The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account."
 msgstr ""
 
-#: api/views_account.py:261 elsawebsite/account_views.py:396
+#: api/views_account.py:261 elsawebsite/account_views.py:386
 msgid "This email address is already linked to a Facebook account. Please login via Facebook."
 msgstr ""
 
-#: api/views_account.py:264 elsawebsite/account_views.py:399
+#: api/views_account.py:264 elsawebsite/account_views.py:389
 #: templates/promo_campaigns/main/pro_stripe_checkout.html:18
 #: templates/promo_campaigns/section/stripe_section.html:18
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
 msgstr ""
 
-#: api/views_account.py:271 elsawebsite/account_views.py:406
+#: api/views_account.py:271 elsawebsite/account_views.py:396
 msgid "Please try again without special characters in your password."
 msgstr ""
 
@@ -67,23 +67,23 @@ msgstr ""
 msgid "User update failed."
 msgstr ""
 
-#: elsawebsite/account_views.py:58 elsawebsite/account_views.py:114
+#: elsawebsite/account_views.py:58 elsawebsite/account_views.py:104
 #, fuzzy
 #| msgid "Losing session, please login again!"
 msgid "Session expired, please login again!"
 msgstr "Session expired, please login again."
 
 #: elsawebsite/account_views.py:59 elsawebsite/account_views.py:61
-#: elsawebsite/account_views.py:111 elsawebsite/account_views.py:115
-#: elsawebsite/account_views.py:188 elsawebsite/account_views.py:200
-#: elsawebsite/account_views.py:204 elsawebsite/account_views.py:269
-#: elsawebsite/account_views.py:294 elsawebsite/account_views.py:379
-#: elsawebsite/account_views.py:424 elsawebsite/account_views.py:440
-#: elsawebsite/account_views.py:446 elsawebsite/account_views.py:451
-#: elsawebsite/account_views.py:462 elsawebsite/account_views.py:493
-#: elsawebsite/account_views.py:508 elsawebsite/account_views.py:525
-#: elsawebsite/account_views.py:599 elsawebsite/account_views.py:605
-#: elsawebsite/account_views.py:631 elsawebsite/account_views.py:654
+#: elsawebsite/account_views.py:101 elsawebsite/account_views.py:105
+#: elsawebsite/account_views.py:178 elsawebsite/account_views.py:190
+#: elsawebsite/account_views.py:194 elsawebsite/account_views.py:259
+#: elsawebsite/account_views.py:284 elsawebsite/account_views.py:369
+#: elsawebsite/account_views.py:414 elsawebsite/account_views.py:430
+#: elsawebsite/account_views.py:436 elsawebsite/account_views.py:441
+#: elsawebsite/account_views.py:452 elsawebsite/account_views.py:483
+#: elsawebsite/account_views.py:498 elsawebsite/account_views.py:515
+#: elsawebsite/account_views.py:589 elsawebsite/account_views.py:595
+#: elsawebsite/account_views.py:621 elsawebsite/account_views.py:644
 #: elsawebsite/subscribes_views.py:57 elsawebsite/subscribes_views.py:164
 msgid "Invalid captcha"
 msgstr ""
@@ -92,63 +92,63 @@ msgstr ""
 msgid "Missing voucher"
 msgstr ""
 
-#: elsawebsite/account_views.py:109
+#: elsawebsite/account_views.py:99
 msgid "Guest user are not allowed to perform this action, please login again!"
 msgstr "Guest users are not allowed to perform this action, please login again."
 
-#: elsawebsite/account_views.py:122
+#: elsawebsite/account_views.py:112
 msgid "Sorry, you already redeem a free voucher recently, you can not redeem more"
 msgstr "You already redeemed a voucher code recently. You can not redeem another one."
 
-#: elsawebsite/account_views.py:126
+#: elsawebsite/account_views.py:116
 #, python-format
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "Code %(voucher)s is invalid or expired."
 
-#: elsawebsite/account_views.py:133
+#: elsawebsite/account_views.py:123
 #, python-format
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 msgstr ""
 
-#: elsawebsite/account_views.py:137
+#: elsawebsite/account_views.py:127
 #, python-format
 msgid "Voucher %(voucher)s does not exist"
 msgstr "This voucher code %(voucher)s does not exist."
 
-#: elsawebsite/account_views.py:149
+#: elsawebsite/account_views.py:139
 msgid "Invalid Code"
 msgstr ""
 
-#: elsawebsite/account_views.py:286 elsawebsite/account_views.py:580
-#: elsawebsite/account_views.py:663
+#: elsawebsite/account_views.py:276 elsawebsite/account_views.py:570
+#: elsawebsite/account_views.py:653
 msgid "Invalid email/password"
 msgstr "Invalid email or password"
 
-#: elsawebsite/account_views.py:384 templates/pages/redeem.html:100
+#: elsawebsite/account_views.py:374 templates/pages/redeem.html:100
 msgid "Welcome to Elsa!"
 msgstr ""
 
-#: elsawebsite/account_views.py:423
+#: elsawebsite/account_views.py:413
 msgid "Missing email"
 msgstr ""
 
-#: elsawebsite/account_views.py:449
+#: elsawebsite/account_views.py:439
 msgid "Invalid Email Address"
 msgstr ""
 
-#: elsawebsite/account_views.py:543 elsawebsite/account_views.py:656
+#: elsawebsite/account_views.py:533 elsawebsite/account_views.py:646
 msgid "Only humans allowed!"
 msgstr ""
 
-#: elsawebsite/account_views.py:597
+#: elsawebsite/account_views.py:587
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
-#: elsawebsite/account_views.py:628
+#: elsawebsite/account_views.py:618
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr ""
 
-#: elsawebsite/account_views.py:637
+#: elsawebsite/account_views.py:627
 msgid "Your account was not deleted. Please try again."
 msgstr ""
 
@@ -228,35 +228,35 @@ msgstr ""
 msgid "American"
 msgstr ""
 
-#: elsawebsite/urls.py:141
+#: elsawebsite/urls.py:139
 msgid "^career/"
 msgstr ""
 
-#: elsawebsite/urls.py:142
+#: elsawebsite/urls.py:140
 msgid "^faq/"
 msgstr ""
 
-#: elsawebsite/urls.py:143
+#: elsawebsite/urls.py:141
 msgid "^introduce/"
 msgstr ""
 
-#: elsawebsite/urls.py:144
+#: elsawebsite/urls.py:142
 msgid "^contact"
 msgstr ""
 
-#: elsawebsite/urls.py:145
+#: elsawebsite/urls.py:143
 msgid "^contact/"
 msgstr ""
 
-#: elsawebsite/urls.py:150
+#: elsawebsite/urls.py:148
 msgid "^product-b2b/"
 msgstr ""
 
-#: elsawebsite/urls.py:151
+#: elsawebsite/urls.py:149
 msgid "^product-learn-english-elsa-speak/"
 msgstr ""
 
-#: elsawebsite/urls.py:152
+#: elsawebsite/urls.py:150
 msgid "^products/"
 msgstr ""
 
@@ -607,7 +607,7 @@ msgstr ""
 
 #: templates/pages/base.html:307 templates/pages/base.html:596
 #: templates/pages/v2/404.html:85
-#: templates/promo_campaigns/main/pro_sub_ui.html:703
+#: templates/promo_campaigns/main/pro_sub_ui.html:705
 msgid "Company"
 msgstr ""
 
@@ -621,7 +621,7 @@ msgstr ""
 #: templates/pages/base.html:355 templates/pages/base.html:577
 #: templates/pages/lang/app_menu.html:29 templates/pages/v2/404.html:71
 #: templates/pages/v2/404.html:73 templates/pages/v2/404.html:75
-#: templates/promo_campaigns/main/pro_sub_ui.html:714
+#: templates/promo_campaigns/main/pro_sub_ui.html:716
 msgid "FAQs"
 msgstr ""
 
@@ -629,7 +629,7 @@ msgstr ""
 #: templates/pages/base.html:359 templates/pages/base.html:597
 #: templates/pages/v2/404.html:99 templates/pages/v2/404.html:112
 #: templates/pages/v2/404.html:125
-#: templates/promo_campaigns/main/pro_sub_ui.html:705
+#: templates/promo_campaigns/main/pro_sub_ui.html:707
 msgid "Careers"
 msgstr ""
 
@@ -739,7 +739,7 @@ msgid "Blogs"
 msgstr ""
 
 #: templates/pages/base.html:607
-#: templates/promo_campaigns/main/pro_sub_ui.html:726
+#: templates/promo_campaigns/main/pro_sub_ui.html:728
 msgid "Privacy"
 msgstr ""
 
@@ -2139,7 +2139,7 @@ msgstr ""
 #: templates/promo_campaigns/influencer/influencer_ui.html:2363
 #: templates/promo_campaigns/main/pro_sub_ui.html:127
 #: templates/promo_campaigns/main/pro_sub_ui.html:366
-#: templates/promo_campaigns/main/pro_sub_ui.html:475
+#: templates/promo_campaigns/main/pro_sub_ui.html:476
 #: templates/promo_campaigns/welcome_email_lp.html:314
 #: templates/promo_campaigns/welcome_email_lp.html:420
 msgid "Lessons"
@@ -2908,8 +2908,8 @@ msgstr ""
 #: templates/promo_campaigns/growth/welcome_base.html:321
 #: templates/promo_campaigns/influencer/influencer_ui.html:2293
 #: templates/promo_campaigns/influencer/influencer_ui.html:2379
-#: templates/promo_campaigns/main/pro_sub_ui.html:377
-#: templates/promo_campaigns/main/pro_sub_ui.html:490
+#: templates/promo_campaigns/main/pro_sub_ui.html:378
+#: templates/promo_campaigns/main/pro_sub_ui.html:492
 #: templates/promo_campaigns/welcome_email_lp.html:325
 #: templates/promo_campaigns/welcome_email_lp.html:438
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
@@ -2968,7 +2968,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/base.html:536
 #: templates/promo_campaigns/growth/welcome_base.html:384
-#: templates/promo_campaigns/main/pro_sub_ui.html:550
+#: templates/promo_campaigns/main/pro_sub_ui.html:552
 #: templates/promo_campaigns/welcome_email_lp.html:514
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr ""
@@ -2981,7 +2981,7 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/base.html:554
 #: templates/promo_campaigns/growth/welcome_base.html:402
-#: templates/promo_campaigns/main/pro_sub_ui.html:568
+#: templates/promo_campaigns/main/pro_sub_ui.html:570
 #: templates/promo_campaigns/welcome_email_lp.html:532
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr ""
@@ -3130,8 +3130,8 @@ msgstr ""
 #: templates/promo_campaigns/influencer/influencer_ui.html:2318
 #: templates/promo_campaigns/influencer/influencer_ui.html:2411
 #: templates/promo_campaigns/main/pro_sub_ui.html:188
-#: templates/promo_campaigns/main/pro_sub_ui.html:406
-#: templates/promo_campaigns/main/pro_sub_ui.html:531
+#: templates/promo_campaigns/main/pro_sub_ui.html:407
+#: templates/promo_campaigns/main/pro_sub_ui.html:533
 msgid "Progress Tracking"
 msgstr ""
 
@@ -3151,29 +3151,29 @@ msgstr ""
 #: templates/promo_campaigns/influencer/influencer_ui.html:2291
 #: templates/promo_campaigns/influencer/influencer_ui.html:2378
 #: templates/promo_campaigns/main/pro_sub_ui.html:133
-#: templates/promo_campaigns/main/pro_sub_ui.html:376
-#: templates/promo_campaigns/main/pro_sub_ui.html:489
+#: templates/promo_campaigns/main/pro_sub_ui.html:377
+#: templates/promo_campaigns/main/pro_sub_ui.html:491
 msgid "Ad-Free Experience"
 msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2300
 #: templates/promo_campaigns/influencer/influencer_ui.html:2389
-#: templates/promo_campaigns/main/pro_sub_ui.html:386
-#: templates/promo_campaigns/main/pro_sub_ui.html:503
+#: templates/promo_campaigns/main/pro_sub_ui.html:387
+#: templates/promo_campaigns/main/pro_sub_ui.html:505
 msgid "Detailed Speech Analysis"
 msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2302
 #: templates/promo_campaigns/influencer/influencer_ui.html:2390
-#: templates/promo_campaigns/main/pro_sub_ui.html:387
-#: templates/promo_campaigns/main/pro_sub_ui.html:504
+#: templates/promo_campaigns/main/pro_sub_ui.html:388
+#: templates/promo_campaigns/main/pro_sub_ui.html:506
 msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
 msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2309
 #: templates/promo_campaigns/influencer/influencer_ui.html:2400
-#: templates/promo_campaigns/main/pro_sub_ui.html:396
-#: templates/promo_campaigns/main/pro_sub_ui.html:517
+#: templates/promo_campaigns/main/pro_sub_ui.html:397
+#: templates/promo_campaigns/main/pro_sub_ui.html:519
 #, fuzzy
 #| msgid "Daily Customized Coaching Program"
 msgid "Customized Learning Plans"
@@ -3181,15 +3181,15 @@ msgstr "Daily Customized Coaching Program."
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2311
 #: templates/promo_campaigns/influencer/influencer_ui.html:2401
-#: templates/promo_campaigns/main/pro_sub_ui.html:397
-#: templates/promo_campaigns/main/pro_sub_ui.html:518
+#: templates/promo_campaigns/main/pro_sub_ui.html:398
+#: templates/promo_campaigns/main/pro_sub_ui.html:520
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2320
 #: templates/promo_campaigns/influencer/influencer_ui.html:2412
-#: templates/promo_campaigns/main/pro_sub_ui.html:407
-#: templates/promo_campaigns/main/pro_sub_ui.html:532
+#: templates/promo_campaigns/main/pro_sub_ui.html:408
+#: templates/promo_campaigns/main/pro_sub_ui.html:534
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
 msgstr ""
 
@@ -3219,7 +3219,7 @@ msgid "feel they speak<br>more clearly"
 msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2484
-#: templates/promo_campaigns/main/pro_sub_ui.html:540
+#: templates/promo_campaigns/main/pro_sub_ui.html:542
 msgid "Anybody Can Speak English Confidently"
 msgstr ""
 
@@ -3365,7 +3365,7 @@ msgstr ""
 
 #: templates/promo_campaigns/main/nav.html:38
 #: templates/promo_campaigns/main/nav.html:41
-#: templates/promo_campaigns/main/pro_sub_ui.html:697
+#: templates/promo_campaigns/main/pro_sub_ui.html:699
 msgid "English for Companies"
 msgstr ""
 
@@ -3380,7 +3380,7 @@ msgstr ""
 
 #: templates/promo_campaigns/main/nav.html:52
 #: templates/promo_campaigns/main/nav.html:55
-#: templates/promo_campaigns/main/pro_sub_ui.html:696
+#: templates/promo_campaigns/main/pro_sub_ui.html:698
 msgid "English for Schools"
 msgstr ""
 
@@ -3389,7 +3389,7 @@ msgid "Free Gifts for Educators"
 msgstr ""
 
 #: templates/promo_campaigns/main/nav.html:66
-#: templates/promo_campaigns/main/pro_sub_ui.html:710
+#: templates/promo_campaigns/main/pro_sub_ui.html:712
 msgid "Blog"
 msgstr ""
 
@@ -3454,7 +3454,7 @@ msgstr ""
 #: templates/promo_campaigns/main/pro_sub_ui.html:301
 #: templates/promo_campaigns/main/pro_sub_ui.html:322
 #: templates/promo_campaigns/main/pro_sub_ui.html:343
-#: templates/promo_campaigns/main/pro_sub_ui.html:633
+#: templates/promo_campaigns/main/pro_sub_ui.html:635
 msgid "Start Free 7-Day Trial"
 msgstr ""
 
@@ -3514,91 +3514,93 @@ msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:367
 #, python-format
-msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgid ""
+"Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n"
+"                            skills needed to master English pronunciation, with new lessons added regularly."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:559
+#: templates/promo_campaigns/main/pro_sub_ui.html:561
 #, python-format
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85%% of the time, which is much more than before."
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:577
-msgid "My English teacher recommended this app to me. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
+#: templates/promo_campaigns/main/pro_sub_ui.html:579
+msgid "My English teacher recommended this app to me. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:586
+#: templates/promo_campaigns/main/pro_sub_ui.html:588
 msgid "ELSA feels 5 years ahead of the competition. I’ve been using it for months and made lots of progress on both my ability to perceive some nuances of the American accent I couldn’t quite grasp before, and of course in producing the sounds more natively."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:595
-msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
+#: templates/promo_campaigns/main/pro_sub_ui.html:597
+msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you doesn’t seem like a robot."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:604
-msgid "One of the few apps that I’ve ever bought. It’s really helpful, even the free version you can practice pronunciation with “Dictionary” or “Study Plans”. If you buy it, it tailors lessons for your needs."
+#: templates/promo_campaigns/main/pro_sub_ui.html:606
+msgid "One of the few apps that I’ve ever bought. It’s really helpful, even the free version you can practice pronunciation with “Dictionary” or “Study Plans.” If you buy it, it tailors lessons for your needs."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:613
+#: templates/promo_campaigns/main/pro_sub_ui.html:615
 msgid "The best app I’ve ever used. I really improved my English with it. Not only pronunciation, fluency, intonation, word stress and listening. But also vocabulary and grammar in an active learning way that makes me feel better and more confident when I speak."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:632
+#: templates/promo_campaigns/main/pro_sub_ui.html:634
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:649
+#: templates/promo_campaigns/main/pro_sub_ui.html:651
 msgid "Sign up for our newsletter"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:656
+#: templates/promo_campaigns/main/pro_sub_ui.html:658
 msgid "Please check your inbox for confirmation."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:657
+#: templates/promo_campaigns/main/pro_sub_ui.html:659
 msgid "This email address is not available.Choose a different address."
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:687
+#: templates/promo_campaigns/main/pro_sub_ui.html:689
 msgid "For Individuals"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:689
+#: templates/promo_campaigns/main/pro_sub_ui.html:691
 msgid "ELSA Pro Subscription"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:690
+#: templates/promo_campaigns/main/pro_sub_ui.html:692
 msgid "ELSA as a Gift"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:694
+#: templates/promo_campaigns/main/pro_sub_ui.html:696
 msgid "For Organizations"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:698
+#: templates/promo_campaigns/main/pro_sub_ui.html:700
 msgid "ELSA API"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:704
+#: templates/promo_campaigns/main/pro_sub_ui.html:706
 msgid "About Us"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:707
+#: templates/promo_campaigns/main/pro_sub_ui.html:709
 msgid "Affiliates"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:713
+#: templates/promo_campaigns/main/pro_sub_ui.html:715
 msgid "Customer Help"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:715
+#: templates/promo_campaigns/main/pro_sub_ui.html:717
 msgid "Contact Us"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:716
+#: templates/promo_campaigns/main/pro_sub_ui.html:718
 msgid "Redeem Code"
 msgstr ""
 
-#: templates/promo_campaigns/main/pro_sub_ui.html:725
+#: templates/promo_campaigns/main/pro_sub_ui.html:727
 msgid "© 2021 ELSA. All Rights Reserved"
 msgstr ""
 
