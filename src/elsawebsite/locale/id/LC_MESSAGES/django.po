@@ -959,3 +959,54 @@ msgstr "Tagihan berulang sebesar %(price)s akan diterapkan secara otomatis di ak
 
 msgid "Start My Free 7 Day Trial"
 msgstr "Mulai Uji Coba Gratis 7 Hari"
+
+msgid "What is the ELSA Bundle?"
+msgstr ""
+
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Bundle"
+msgstr ""
+
+msgid "Track Your Progress and Achievements"
+msgstr ""
+
+msgid "Record work meetings and receive immediate feedback"
+msgstr ""
+
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr ""
+
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr ""
+
+msgid "Speech Analyzer Benefits"
+msgstr ""
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr ""
+
+msgid "Pronunciation"
+msgstr ""
+
+msgid "Intonation"
+msgstr ""
+
+msgid "Fluency"
+msgstr ""
+
+msgid "Grammar"
+msgstr ""
+
+msgid "Vocabulary"
+msgstr ""
+
+msgid "Practice real-life English"
+msgstr ""
+
+msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
+msgstr ""

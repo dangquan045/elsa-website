@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-17 09:10+0000\n"
+"POT-Creation-Date: 2022-11-17 11:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2084,7 +2084,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas-new.html:233
 #: templates/promo_campaigns/elsa-pro-xmas.html:229
 #: templates/promo_campaigns/elsa-pro.html:346
-#: templates/promo_campaigns/growth/base.html:170
+#: templates/promo_campaigns/growth/sa_bogo.html:15
 msgid "Free"
 msgstr ""
 
@@ -2131,8 +2131,8 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro-xmas-new.html:259
 #: templates/promo_campaigns/elsa-pro-xmas.html:255
 #: templates/promo_campaigns/elsa-pro.html:372
-#: templates/promo_campaigns/growth/base.html:339
-#: templates/promo_campaigns/growth/base.html:453
+#: templates/promo_campaigns/growth/base.html:210
+#: templates/promo_campaigns/growth/base.html:324
 #: templates/promo_campaigns/growth/welcome_base.html:196
 #: templates/promo_campaigns/growth/welcome_base.html:305
 #: templates/promo_campaigns/influencer/influencer_ui.html:2280
@@ -2732,16 +2732,15 @@ msgstr ""
 msgid "Mins"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:159
-msgid "What is the ELSA Bundle?"
+#: templates/promo_campaigns/growth/base.html:161
+#: templates/promo_campaigns/growth/welcome_base.html:148
+#: templates/promo_campaigns/influencer/influencer_ui.html:2158
+#: templates/promo_campaigns/welcome_email_lp.html:266
+msgid "Why ELSA Pro?"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:160
-msgid "The ELSA Bundle gives you access to two amazing products"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:168
-#: templates/promo_campaigns/growth/base.html:294
+#: templates/promo_campaigns/growth/base.html:165
+#: templates/promo_campaigns/growth/sa_bogo.html:13
 #: templates/promo_campaigns/growth/welcome_base.html:152
 #: templates/promo_campaigns/influencer/influencer_ui.html:2163
 #: templates/promo_campaigns/main/pro_sub_ui.html:122
@@ -2749,20 +2748,37 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:169
-msgid "Bundle"
+#: templates/promo_campaigns/growth/base.html:166
+#: templates/promo_campaigns/growth/welcome_base.html:153
+#: templates/promo_campaigns/main/pro_sub_ui.html:123
+#: templates/promo_campaigns/welcome_email_lp.html:271
+msgid "ELSA Free"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:173
-#: templates/promo_campaigns/growth/base.html:299
+#: templates/promo_campaigns/growth/base.html:167
+#: templates/promo_campaigns/growth/welcome_base.html:154
+#: templates/promo_campaigns/main/pro_sub_ui.html:100
+#: templates/promo_campaigns/main/pro_sub_ui.html:124
+#: templates/promo_campaigns/welcome_email_lp.html:272
+msgid "ELSA Pro"
+msgstr ""
+
+#: templates/promo_campaigns/growth/base.html:170
+#: templates/promo_campaigns/growth/sa_bogo.html:18
 #: templates/promo_campaigns/growth/welcome_base.html:157
 msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:178
-#: templates/promo_campaigns/growth/base.html:309
-#: templates/promo_campaigns/growth/base.html:364
-#: templates/promo_campaigns/growth/base.html:487
+#: templates/promo_campaigns/growth/base.html:175
+#: templates/promo_campaigns/growth/welcome_base.html:162
+#: templates/promo_campaigns/welcome_email_lp.html:280
+msgid "Ad-Free to Stay Focuses on Your Learning"
+msgstr ""
+
+#: templates/promo_campaigns/growth/base.html:180
+#: templates/promo_campaigns/growth/base.html:235
+#: templates/promo_campaigns/growth/base.html:358
+#: templates/promo_campaigns/growth/sa_bogo.html:23
 #: templates/promo_campaigns/growth/welcome_base.html:167
 #: templates/promo_campaigns/growth/welcome_base.html:216
 #: templates/promo_campaigns/growth/welcome_base.html:335
@@ -2774,8 +2790,8 @@ msgstr ""
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr "Detailed Analysis of Your Speaking Score."
 
-#: templates/promo_campaigns/growth/base.html:183
-#: templates/promo_campaigns/growth/base.html:314
+#: templates/promo_campaigns/growth/base.html:185
+#: templates/promo_campaigns/growth/sa_bogo.html:28
 #: templates/promo_campaigns/growth/welcome_base.html:172
 #: templates/promo_campaigns/influencer/influencer_ui.html:2227
 #: templates/promo_campaigns/main/pro_sub_ui.html:169
@@ -2783,82 +2799,14 @@ msgstr "Detailed Analysis of Your Speaking Score."
 msgid "Daily Customized Coaching Program"
 msgstr "Daily Customized Coaching Program."
 
-#: templates/promo_campaigns/growth/base.html:188
-#: templates/promo_campaigns/growth/base.html:319
+#: templates/promo_campaigns/growth/base.html:190
+#: templates/promo_campaigns/growth/sa_bogo.html:33
 #: templates/promo_campaigns/growth/welcome_base.html:177
 #: templates/promo_campaigns/welcome_email_lp.html:295
 msgid "Track Your Progress and Achievements"
 msgstr "Track Your Progress and Achievements."
 
-#: templates/promo_campaigns/growth/base.html:193
-msgid "Record work meetings and receive immediate feedback"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:198
-msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:203
-msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:215
-msgid "Speech Analyzer Benefits"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:218
-msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:227
-msgid "Pronunciation"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:233
-msgid "Intonation"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:239
-msgid "Fluency"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:245
-msgid "Grammar"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:251
-msgid "Vocabulary"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:290
-#: templates/promo_campaigns/growth/welcome_base.html:148
-#: templates/promo_campaigns/influencer/influencer_ui.html:2158
-#: templates/promo_campaigns/welcome_email_lp.html:266
-msgid "Why ELSA Pro?"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:295
-#: templates/promo_campaigns/growth/welcome_base.html:153
-#: templates/promo_campaigns/main/pro_sub_ui.html:123
-#: templates/promo_campaigns/welcome_email_lp.html:271
-msgid "ELSA Free"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:296
-#: templates/promo_campaigns/growth/welcome_base.html:154
-#: templates/promo_campaigns/main/pro_sub_ui.html:100
-#: templates/promo_campaigns/main/pro_sub_ui.html:124
-#: templates/promo_campaigns/welcome_email_lp.html:272
-msgid "ELSA Pro"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:304
-#: templates/promo_campaigns/growth/welcome_base.html:162
-#: templates/promo_campaigns/welcome_email_lp.html:280
-msgid "Ad-Free to Stay Focuses on Your Learning"
-msgstr ""
-
-#: templates/promo_campaigns/growth/base.html:328
+#: templates/promo_campaigns/growth/base.html:199
 #: templates/promo_campaigns/growth/welcome_base.html:185
 #: templates/promo_campaigns/influencer/influencer_ui.html:2273
 #: templates/promo_campaigns/main/pro_sub_ui.html:355
@@ -2866,7 +2814,7 @@ msgstr ""
 msgid "ELSA Pro Benefits"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:329
+#: templates/promo_campaigns/growth/base.html:200
 #: templates/promo_campaigns/growth/welcome_base.html:186
 #: templates/promo_campaigns/influencer/influencer_ui.html:2274
 #: templates/promo_campaigns/main/pro_sub_ui.html:356
@@ -2874,8 +2822,8 @@ msgstr ""
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:340
-#: templates/promo_campaigns/growth/base.html:454
+#: templates/promo_campaigns/growth/base.html:211
+#: templates/promo_campaigns/growth/base.html:325
 #: templates/promo_campaigns/growth/welcome_base.html:197
 #: templates/promo_campaigns/growth/welcome_base.html:306
 #: templates/promo_campaigns/welcome_email_lp.html:315
@@ -2883,18 +2831,18 @@ msgstr ""
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:350
-#: templates/promo_campaigns/growth/base.html:469
+#: templates/promo_campaigns/growth/base.html:221
+#: templates/promo_campaigns/growth/base.html:340
 msgid "Practice real-life English"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:351
-#: templates/promo_campaigns/growth/base.html:470
+#: templates/promo_campaigns/growth/base.html:222
+#: templates/promo_campaigns/growth/base.html:341
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:353
-#: templates/promo_campaigns/growth/base.html:472
+#: templates/promo_campaigns/growth/base.html:224
+#: templates/promo_campaigns/growth/base.html:343
 #: templates/promo_campaigns/growth/welcome_base.html:206
 #: templates/promo_campaigns/growth/welcome_base.html:320
 #: templates/promo_campaigns/welcome_email_lp.html:324
@@ -2902,8 +2850,8 @@ msgstr ""
 msgid "Ad-Free"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:354
-#: templates/promo_campaigns/growth/base.html:473
+#: templates/promo_campaigns/growth/base.html:225
+#: templates/promo_campaigns/growth/base.html:344
 #: templates/promo_campaigns/growth/welcome_base.html:207
 #: templates/promo_campaigns/growth/welcome_base.html:321
 #: templates/promo_campaigns/influencer/influencer_ui.html:2293
@@ -2915,8 +2863,8 @@ msgstr ""
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:365
-#: templates/promo_campaigns/growth/base.html:488
+#: templates/promo_campaigns/growth/base.html:236
+#: templates/promo_campaigns/growth/base.html:359
 #: templates/promo_campaigns/growth/welcome_base.html:217
 #: templates/promo_campaigns/growth/welcome_base.html:336
 #: templates/promo_campaigns/welcome_email_lp.html:335
@@ -2924,8 +2872,8 @@ msgstr ""
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:374
-#: templates/promo_campaigns/growth/base.html:502
+#: templates/promo_campaigns/growth/base.html:245
+#: templates/promo_campaigns/growth/base.html:373
 #: templates/promo_campaigns/growth/welcome_base.html:226
 #: templates/promo_campaigns/growth/welcome_base.html:350
 #: templates/promo_campaigns/welcome_email_lp.html:344
@@ -2933,8 +2881,8 @@ msgstr ""
 msgid "Daily Customized Learning Plans"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:375
-#: templates/promo_campaigns/growth/base.html:503
+#: templates/promo_campaigns/growth/base.html:246
+#: templates/promo_campaigns/growth/base.html:374
 #: templates/promo_campaigns/growth/welcome_base.html:227
 #: templates/promo_campaigns/growth/welcome_base.html:351
 #: templates/promo_campaigns/welcome_email_lp.html:345
@@ -2942,8 +2890,8 @@ msgstr ""
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:384
-#: templates/promo_campaigns/growth/base.html:516
+#: templates/promo_campaigns/growth/base.html:255
+#: templates/promo_campaigns/growth/base.html:387
 #: templates/promo_campaigns/growth/welcome_base.html:236
 #: templates/promo_campaigns/growth/welcome_base.html:364
 #: templates/promo_campaigns/welcome_email_lp.html:354
@@ -2951,8 +2899,8 @@ msgstr ""
 msgid "Track Your Progress"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:385
-#: templates/promo_campaigns/growth/base.html:517
+#: templates/promo_campaigns/growth/base.html:256
+#: templates/promo_campaigns/growth/base.html:388
 #: templates/promo_campaigns/growth/welcome_base.html:237
 #: templates/promo_campaigns/growth/welcome_base.html:365
 #: templates/promo_campaigns/welcome_email_lp.html:355
@@ -2960,45 +2908,45 @@ msgstr ""
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:526
+#: templates/promo_campaigns/growth/base.html:397
 #: templates/promo_campaigns/growth/welcome_base.html:374
 #: templates/promo_campaigns/welcome_email_lp.html:504
 msgid "Anybody can speak English confidently"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:536
+#: templates/promo_campaigns/growth/base.html:407
 #: templates/promo_campaigns/growth/welcome_base.html:384
 #: templates/promo_campaigns/main/pro_sub_ui.html:552
 #: templates/promo_campaigns/welcome_email_lp.html:514
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:545
+#: templates/promo_campaigns/growth/base.html:416
 #: templates/promo_campaigns/growth/welcome_base.html:393
 #: templates/promo_campaigns/welcome_email_lp.html:523
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:554
+#: templates/promo_campaigns/growth/base.html:425
 #: templates/promo_campaigns/growth/welcome_base.html:402
 #: templates/promo_campaigns/main/pro_sub_ui.html:570
 #: templates/promo_campaigns/welcome_email_lp.html:532
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:563
+#: templates/promo_campaigns/growth/base.html:434
 #: templates/promo_campaigns/growth/welcome_base.html:411
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:579
+#: templates/promo_campaigns/growth/base.html:450
 #: templates/promo_campaigns/growth/welcome_base.html:422
 #: templates/promo_campaigns/influencer/influencer_ui.html:2443
 #: templates/promo_campaigns/welcome_email_lp.html:552
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:581
+#: templates/promo_campaigns/growth/base.html:452
 #: templates/promo_campaigns/growth/welcome_base.html:432
 #: templates/promo_campaigns/growth/welcome_base.html:437
 #: templates/promo_campaigns/influencer/influencer_ui.html:2466
@@ -3008,49 +2956,101 @@ msgstr ""
 msgid "On iOS and Google Play"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:589
+#: templates/promo_campaigns/growth/base.html:460
 #: templates/promo_campaigns/influencer/influencer_ui.html:2450
 #: templates/promo_campaigns/influencer/influencer_ui.html:2452
 msgid "Stars"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:592
+#: templates/promo_campaigns/growth/base.html:463
 #: templates/promo_campaigns/influencer/influencer_ui.html:2455
 msgid "Average Rating"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:598
+#: templates/promo_campaigns/growth/base.html:469
 #: templates/promo_campaigns/influencer/influencer_ui.html:2461
 #: templates/promo_campaigns/influencer/influencer_ui.html:2463
 msgid "Ratings"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:601
+#: templates/promo_campaigns/growth/base.html:472
 msgid "From Satisfied"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:607
+#: templates/promo_campaigns/growth/base.html:478
 #: templates/promo_campaigns/influencer/influencer_ui.html:2472
 #: templates/promo_campaigns/influencer/influencer_ui.html:2474
 msgid "Downloads"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:610
+#: templates/promo_campaigns/growth/base.html:481
 msgid "By Global Learners"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:620
+#: templates/promo_campaigns/growth/base.html:491
 #: templates/promo_campaigns/growth/welcome_base.html:468
 #: templates/promo_campaigns/welcome_email_lp.html:598
 msgid "The best way to improve your English speaking skills"
 msgstr ""
 
-#: templates/promo_campaigns/growth/base.html:625
+#: templates/promo_campaigns/growth/base.html:496
 #, python-format
 msgid ""
 "\n"
 "                            Copyright ©%(year)s ELSA, All rights reserved\n"
 "                            "
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:4
+msgid "What is the ELSA Bundle?"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:5
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:14
+msgid "Bundle"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:38
+msgid "Record work meetings and receive immediate feedback"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:43
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:48
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:60
+msgid "Speech Analyzer Benefits"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:63
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:72
+msgid "Pronunciation"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:78
+msgid "Intonation"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:84
+msgid "Fluency"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:90
+msgid "Grammar"
+msgstr ""
+
+#: templates/promo_campaigns/growth/sa_bogo.html:96
+msgid "Vocabulary"
 msgstr ""
 
 #: templates/promo_campaigns/growth/welcome_base.html:139

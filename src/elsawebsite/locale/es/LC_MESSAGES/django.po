@@ -985,3 +985,54 @@ msgstr "Un cargo recurrente de %(price)s comenzará el día <span class=\"pro-da
 
 msgid "Start My Free 7 Day Trial"
 msgstr "Comenzar prueba gratis de 7 días"
+
+msgid "What is the ELSA Bundle?"
+msgstr ""
+
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr "El paquete ELSA Bundle le da acceso a dos productos increíbles"
+
+msgid "Free"
+msgstr ""
+
+msgid "Bundle"
+msgstr ""
+
+msgid "Track Your Progress and Achievements"
+msgstr "Seguimiento de su progreso y logros"
+
+msgid "Record work meetings and receive immediate feedback"
+msgstr "Grabar reuniones y recibir comentarios inmediatos"
+
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr "Obtenga comentarios sobre pronunciación, entonación, fluidez, gramática, vocabulario"
+
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr "Recomendaciones automáticas del MCER para prepararse para IELTS, TOEIC y TOEFL"
+
+msgid "Speech Analyzer Benefits"
+msgstr "Beneficios del Speech Analyzer"
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr "Recibe comentarios a tiempo real sobre tu lenguaje durante reuniones en línea, presentaciones, entrevistas o llamadas de clientes"
+
+msgid "Pronunciation"
+msgstr "Pronunciación"
+
+msgid "Intonation"
+msgstr "Entonación"
+
+msgid "Fluency"
+msgstr "Fluidez"
+
+msgid "Grammar"
+msgstr "Gramática"
+
+msgid "Vocabulary"
+msgstr "Vocabulario"
+
+msgid "Practice real-life English"
+msgstr "Practica inglés de la vida real"
+
+msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
+msgstr "Ya sea que estés aprendiendo inglés para el trabajo, los estudios o el uso diario, lo tenemos cubierto. ¡Nuestro contenido siempre se enfoca en conversaciones y escenarios de la vida real!"
