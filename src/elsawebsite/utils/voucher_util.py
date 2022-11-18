@@ -12,6 +12,8 @@ from django.conf import settings
 from helper import profile as pf
 from api.models import Voucher
 from elsawebsite.utils.notification import backend_notification
+from elsawebsite.utils.s3 import price_data
+
 
 OXFORD_PACKAGES = [
     "oxford_starter",
@@ -65,6 +67,11 @@ OXFORD_PACKAGES_PREFIXES = {
 }
 
 logger = logging.getLogger(__name__)
+
+
+def get_product_type_mapping():
+    _ = price_data.get('PACKAGES_PRODUCT_MAPPINGS', [])
+    return {item['package']: item for item in _}
 
 
 def product_type_to_voucher_type(product_type):
@@ -309,10 +316,10 @@ def prefix_convert(membership, discount_code):
 
 
 def product_code_convert(membership, product_type):
-    PACKAGES_PRODUCT_MAPPINGS = {}
-    if product_type is None and membership in PACKAGES_PRODUCT_MAPPINGS:
-        product_type = PACKAGES_PRODUCT_MAPPINGS[membership]['product_type']
-        duration = PACKAGES_PRODUCT_MAPPINGS[membership]['duration']
+    packages_product_mappings = get_product_type_mapping()
+    if product_type is None and membership in packages_product_mappings:
+        product_type = packages_product_mappings[membership]['product_type'].upper()
+        duration = packages_product_mappings[membership]['duration']
         return duration, product_type
     return membership, product_type
 
