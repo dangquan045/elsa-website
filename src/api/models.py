@@ -61,7 +61,7 @@ class Gsheet(models.Model):
 
 
 class Voucher(models.Model):
-    voucher_type = models.CharField(max_length=2)
+    voucher_type = models.CharField(max_length=50)
     voucher = models.CharField(max_length=30)
     membership = models.CharField(max_length=30)
     prefix = models.CharField(max_length=20)
@@ -83,11 +83,12 @@ class Voucher(models.Model):
         ]
 
     @classmethod
-    def get(cls, prefix, membership, price):
+    def get(cls, prefix, membership, price, voucher_type):
         return cls.objects.filter(prefix=prefix, membership=membership,
                                   price__lte=price * 1.1,
                                   price__gte=price * 0.9,
-                                  flag=False)
+                                  flag=False,
+                                  voucher_type=voucher_type)
 
     @classmethod
     def new(cls, voucher_type, voucher, membership, prefix, price):
