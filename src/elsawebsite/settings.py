@@ -609,3 +609,4 @@ YOLA_TEMPLATE = 'pages/payment/vn-yola.html'
 
 # Lead source
 LEAD_SOURCE_ACCESSTRADE_CPQL = 'VNCO_ACCESSTRADE'
+CRM_THB_VND_RATIO = 655

@@ -14,6 +14,7 @@ from api.views_fundiin import CreateOrder
 from api.models import ChatbotLead, Subscription
 from api.views import PhoneVerification, PhoneVerificationExternalVoucher
 from combo.models import Combo
+from configuration.data import configuration
 from discount.models import DiscountCodeRestriction, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -45,7 +46,8 @@ class DiscountAPI(BaseLeadView):
         data['amount_dict'] = {}
         if data['currency'].lower() != 'vnd':
             if data['currency'].lower() == 'thb':
-                _ratio = 631.16
+                global_configuration = configuration()
+                _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
             else:
                 _ratio = self.get_cc_ration(data['currency'], 'VND')
             data['crm_amount'] = int(data['new_price'] * _ratio)
