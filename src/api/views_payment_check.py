@@ -396,8 +396,11 @@ class RerunBotcakeMomo(View):
         deal_id = request.GET.get('deal_id')
         lead_id = request.GET.get('lead_id')
         if order_id and not deal_id and not lead_id:
-            _ = "WARNING: Missing CRM ID!<br>" \
-                "------------------------<br>"
+            check = check_momo_order(order_id)
+            _ = f'Result: <br>' \
+                f'<pre><code>{check}</code></pre>'\
+                f'NOTE: If it is ok, you can input CRM ID to rerun the case<br>' \
+                '----------------------------------------------------------<br>'
             template = Template(f'{_}{self.id_form}')
             return HttpResponse(template.render(RequestContext(request)))
         if not order_id:
