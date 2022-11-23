@@ -381,8 +381,9 @@ class ReferralView(ElsaProView):
             old_user = obj.user_id
             if old_user != user_id:
                 logger.warning(f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
-                email.send_mail(['hung.vu@elsanow.io', 'khoa.tran@elsanow.io'], 'REFFERAL',
-                                f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
+                email.send_mail(settings.ADMIN_MAILS, 'REFFERAL',
+                                f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}',
+                                bcc_to_admins=False)
 
     def get_referral_id(self, encoded_string):
         try:
