@@ -881,7 +881,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                payment_info=payment_info, method=method.upper(), close='won')
             logger.info(f'save_payment finish')
         except Exception as eee:
-            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')
+            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}', bcc_to_admins=False)
             logger.exception('save_payment')
             raise
 
