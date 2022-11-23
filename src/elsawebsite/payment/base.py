@@ -492,4 +492,8 @@ class BaseVoucherPayment(BasePayment):
             return False
 
     def get_product_types(self, package_dict):
-        return [value.get('product_type', '') for key, value in package_dict]
+        try:
+            return [value.get('product_type', '') for key, value in package_dict.items()]
+        except:
+            logger.exception(f'get_product_types {package_dict}')
+            return []
