@@ -405,7 +405,7 @@ class ReferralView(ElsaProView):
                 set_lang(request, self.lang)
                 self.prefix = 'REFVI'
                 self.web_tracking_lead_source = f'REFERRAL_{referral_id}'
-                return self.render(request, self.country)
+                return self.render(request)
         # else
         return self._get(request)
 
@@ -420,7 +420,7 @@ class ReferralView(ElsaProView):
             set_lang(request, self.lang)
             self.prefix = 'REFVI'
             self.web_tracking_lead_source = f'REFERRAL_{user_id}'
-            return self.render(request, self.country)
+            return self.render(request)
         else:
             return self._get(request)
 
