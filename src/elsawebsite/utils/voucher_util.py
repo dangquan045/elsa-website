@@ -317,10 +317,13 @@ def prefix_convert(membership, discount_code):
 
 def product_code_convert(membership, product_type):
     packages_product_mappings = get_product_type_mapping()
-    if product_type is None and membership in packages_product_mappings:
-        product_type = packages_product_mappings[membership]['product_type'].upper()
-        duration = packages_product_mappings[membership]['duration']
-        return duration, product_type
+    if product_type is None:
+        if membership in packages_product_mappings:
+            product_type = packages_product_mappings[membership]['product_type'].upper()
+            duration = packages_product_mappings[membership]['duration']
+            return duration, product_type
+        else:
+            product_type = 'ELSA_SPEAK'
     return membership, product_type
 
 
