@@ -377,7 +377,7 @@ class BaseVoucherPayment(BasePayment):
 
             self.voucher_list = voucher_list + voucher_list_bogo
             voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, str(discount_code),
-                                          str(membership))
+                                          str(membership), package_dict=package_dict)
 
             self.post_to_rev_tracking_global(order_no, discount_percent, self.voucher_list, customer_email,
                                              discount_code,

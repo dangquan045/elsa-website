@@ -604,7 +604,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 self.voucher_list += [f'{code}|||{_membership}' for code in _list]
 
             voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, discount_code,
-                                          membership)
+                                          membership, package_dict=package_dict)
 
             if discount_code == 'SUBSCRIPT':
                 self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
@@ -1081,7 +1081,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 dynamo_voucher_list += [f'{code}|||{_membership}' for code in _list]
                 voucher_list += [f'{code} ({_membership.replace("_", "")})' for code in _list]
             voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email, str(discount_code),
-                                          str(membership))
+                                          str(membership), package_dict=package_dict)
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
                 self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
