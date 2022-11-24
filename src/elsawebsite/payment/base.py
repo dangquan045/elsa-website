@@ -17,7 +17,7 @@ from elsawebsite.discount_plan import DiscountFirst, BUY1GET1, ORDER_DESCRIPTION
 from elsawebsite.exception import PostToGoogleSheetError
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.s3 import Converter
-from elsawebsite.utils.voucher_util import product_code_convert
+from elsawebsite.utils.voucher_util import product_code_to_product_type
 from helper import profile as pf
 
 from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment, Subscription
@@ -356,7 +356,7 @@ class BaseVoucherPayment(BasePayment):
                     'vouchers': voucher_list,
                     'usd': usd_amount,
                     'usd_ratio': ratio,
-                    'product_type': product_code_convert(membership, None)
+                    'product_type': product_code_to_product_type(membership, None)
                 }
             }
             for name in self.voucher_dict_bogo:
@@ -370,7 +370,7 @@ class BaseVoucherPayment(BasePayment):
                         'vouchers': self.voucher_dict_bogo[name],
                         'usd': 0,
                         'usd_ratio': 1,
-                        'product_type': product_code_convert(name, None)
+                        'product_type': product_code_to_product_type(name, None)
                     }
                 else:
                     package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
