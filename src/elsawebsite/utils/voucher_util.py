@@ -341,6 +341,11 @@ def product_code_convert(membership, product_type):
     return membership, product_type
 
 
+def product_code_to_product_type(membership, product_type):
+    membership, product_type = product_code_convert(membership, product_type)
+    return product_type
+
+
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
                      prevent_multiple_free=False, product_type=None):
     convert_membership, convert_discount_code = prefix_convert(membership, discount_code)

@@ -31,7 +31,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
-from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_convert
+from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
 from helper import profile as pf
 from elsawebsite.utils import fpt, gsheet, discount
 from elsawebsite.utils import email as email_sender
@@ -163,7 +163,7 @@ class MultiMembership(BaseVoucherPayment):
                     'amount': amount_per_package * quantity,
                     'currency': currency,
                     'vouchers': vouchers,
-                    'product_type': product_code_convert(name, None)
+                    'product_type': product_code_to_product_type(name, None)
                 }
 
                 if convert_to_usd:
@@ -198,7 +198,7 @@ class MultiMembership(BaseVoucherPayment):
                             'vouchers': voucher_dict[name],
                             'usd': 0,
                             'usd_ratio': 1,
-                            'product_type': product_code_convert(name, None)
+                            'product_type': product_code_to_product_type(name, None)
                         }
 
             # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
@@ -568,7 +568,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     'vouchers': voucher_list,
                     'usd': before_external_voucher_usd_amount,
                     'usd_ratio': ratio,
-                    'product_type': product_code_convert(membership, None)
+                    'product_type': product_code_to_product_type(membership, None)
                 }
             }
             for name in self.voucher_dict_bogo:
@@ -581,7 +581,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                         'vouchers': self.voucher_dict_bogo[name],
                         'usd': 0,
                         'usd_ratio': 1,
-                        'product_type': product_code_convert(name, None)
+                        'product_type': product_code_to_product_type(name, None)
                     }
                 else:
                     package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
@@ -1045,7 +1045,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                             'vouchers': voucher_dict[product],
                             'usd': int(_[product]['quantity']) * usd_amount_order,
                             'usd_ratio': ratio,
-                            'product_type': product_code_convert(product, None)
+                            'product_type': product_code_to_product_type(product, None)
                         }
                     if _[product].get('product_type') == BasicProductType.YOLA_ACTIVATION_CODE:
                         ratio, usd_amount_order = self.ratio_convert_to_usd(float(_[product]['price']),
