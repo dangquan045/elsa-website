@@ -216,8 +216,8 @@ class DiscountCode(models.Model):
     def get_discount_mapping(self):
         return {
             'one_year_credit_sa': [self.one_year_sa_percent, self.one_year_sa_money],
-            'six_months_credit_sa': [self.six_months_sa_percent, self.six_months_sa_money],
-            'three_months_credit_sa': [self.three_month_sa_percent, self.three_month_sa_money],
+            'six_month_credit_sa': [self.six_months_sa_percent, self.six_months_sa_money],
+            'three_month_credit_sa': [self.three_month_sa_percent, self.three_month_sa_money],
             'one_month_credit_sa': [self.one_month_sa_percent, self.one_month_sa_money],
             'lifetime_membership_sa': [self.lifetime_sa_percent, self.lifetime_sa_money],
             'two_years_credit_sa': [self.two_years_sa_percent, self.two_years_sa_money],

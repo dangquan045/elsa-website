@@ -4,7 +4,7 @@ import hmac
 import json
 import logging
 import time
-
+from decimal import Decimal
 import boto3
 import requests
 from boto3.dynamodb.conditions import Key
@@ -187,7 +187,7 @@ def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discoun
     }
     if package_dict:
         item['package_dict'] = package_dict
-
+    item = json.loads(json.dumps(item), parse_float=Decimal)
     # for voucher in voucher_list:
     table.put_item(
         Item=item
