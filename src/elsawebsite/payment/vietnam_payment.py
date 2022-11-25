@@ -720,7 +720,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
         try:
-            voucher_util.wait_for_voucher(order_id)
+            voucher_info = voucher_util.wait_for_voucher_info(order_id)
         except:
             logger.exception(f'wait_for_voucher on {method} thankyou api')
             fail_template = 'pages/paypal-vn.html'
@@ -750,7 +750,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
         page_template = self.get_template(country, discount_code, method)
-        voucher_list = voucher_util.get_voucher_list(order_id)
+
+        voucher_list = voucher_info['voucher'].split(', ')
+        package_dict = voucher_info.get('package_dict', {})
+        product_types = self.get_product_types(package_dict)
         elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
         if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
             page_template = settings.YOLA_TEMPLATE
@@ -769,7 +772,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
                               "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
                           },
                           "email": c_email,
-                          "phone": c_phone
+                          "phone": c_phone,
+                          "product_types": product_types,
+                          "package_dict": package_dict,
                       })
 
 

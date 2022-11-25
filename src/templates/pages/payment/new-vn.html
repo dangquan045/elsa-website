@@ -220,8 +220,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="center-text">Chúc mừng {{name}}!</p>
     <p class="center-sub-text"><b>Bạn đã trở thành thành viên Pro của ELSA!</b></p>
     <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
-    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro hoặc <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
+    {% if product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
+    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro và <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
+    {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' %}
+    <p class="center-sub-text">Mã kích hoạt tài khoản <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
+    {% else %}
+    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro của bạn:</p>
+    {% endif }
+
     {% for voucher in voucher_list %}
+        <p>{{voucher|split_description}}</p>
         <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
         <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
         <script type="text/javascript">

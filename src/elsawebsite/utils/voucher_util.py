@@ -172,6 +172,22 @@ def wait_for_voucher(tx):
             time.sleep(1)
 
 
+def wait_for_voucher_info(tx):
+    count = 0
+    while True:
+        try:
+            voucher_info = get_voucher_info(tx)
+        except:
+            voucher_info = {}
+        if voucher_info:
+            return voucher_info
+        else:
+            count += 1
+            if count > 30:
+                raise ValueError('Timeout')
+            time.sleep(1)
+
+
 def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership, package_dict={}):
     table = get_dynamodb_table()
     now = datetime.datetime.now()
@@ -212,7 +228,6 @@ def get_voucher_info(tx):
     response = table.query(
         KeyConditionExpression=Key('Transaction_ID').eq(tx)
     )
-    print(response['Items'], response['Count'])
     for item in response['Items']:
         return item
     return {}
