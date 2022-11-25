@@ -229,7 +229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {% endif %}
 
     {% for voucher in voucher_list %}
-        <p>{{voucher|split_description}}</p>
+        
         <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
         <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
         <script type="text/javascript">
@@ -237,6 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 handle_copy('{{voucher|split_voucher}}');
             });
         </script>
+        <p>({{voucher|split_description}})</p>
     {% endfor %}
     <p class="center-sub-text">Copy mã và click vào <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> này để kích hoạt</p>
 </div>
