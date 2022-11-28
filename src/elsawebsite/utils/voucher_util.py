@@ -308,22 +308,25 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         'Elsa-Signature': signature
     }
     response_text = ''
+    status_code = ''
     try:
         response = requests.request("POST", url, headers=headers, json=payload)
+        status_code = response.status_code
+        response_text = response.text
         logger.info(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(url, response.status_code)
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
-        response_text = response.text
         response_json = response.json()
         if "vouchers" not in response_json:
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
         return response.json()["vouchers"]
     except:
-        logger.exception(f'get_voucher_new {url} {headers} {payload} {response_text}')
-        raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+        logger.exception(f'get_voucher_new {url} {headers} {payload} {status_code} {response_text}')
+        raise Exception(f'Create voucher [{status_code}] {response_text}. Please contact support@elsanow.io with info '
+                        f'{payload}')
 
 
 # def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
