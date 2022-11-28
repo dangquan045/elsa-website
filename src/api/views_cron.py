@@ -51,7 +51,7 @@ class GheetCron(View):
         rows = Gsheet.get_fail_cases()
         if len(rows) > 100:
             email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
-        for row in rows[:20]:
+        for row in rows[:3]:
             row.flag = True
             row.save()
             if row.function == 'special_sheets':
