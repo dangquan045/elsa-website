@@ -1,0 +1,50 @@
+
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<div class="row plans-list" id="plans-list">
+    <div class="col-md-10 col-sm-12 col-lg-10 col-12">
+      <div class="row">
+        {% for membership in package_of_discount_code %}
+        {% with content=extra_info.content|get_item:LANGUAGE_CODE %}
+            {% with name=extra_info.package_name|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
+                {% if price %}
+                    <div class="col-lg-6 col-md-6 col-sm-8">
+                        <div class="plan-box">
+                            <div class="row">
+                                <div class="col-lg-12  mt-16">
+                                    <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
+                                </div>
+                                {% if texts.box_title != "" %}
+                                <div class="col-lg-12">
+                                    <p class="plan-best">{{ texts.box_title }}</p>
+                                </div>
+                                {% endif %}
+                                <div class="col-lg-12">
+                                    <p class="plan-duration">{{ texts.discount_title|default:package }}</p>
+                                </div>
+                                <div class="col-lg-12 ">
+                                    <p class="plan-price-2"> {{ discount_prices|intcomma:False|currency:prices.currency }}</p>
+                                </div>
+                                <div class="col-lg-12 ">
+                                    <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                                </div>
+                                <div class="col-lg-12 ">
+                                    <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{{ texts.button_text|default:"Claim My Offer" }}</a>
+                                </div>
+                                <div class="col-lg-12 ">
+                                    {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
+                                        <p class="plan-info">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
+                                    {% endwith %}
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                {% endif %}     
+            {% endwith %}
+        {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+</div>
