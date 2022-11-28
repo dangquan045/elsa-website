@@ -4,7 +4,7 @@ import hmac
 import json
 import logging
 import time
-
+from decimal import Decimal
 import boto3
 import requests
 from boto3.dynamodb.conditions import Key
@@ -12,6 +12,8 @@ from django.conf import settings
 from helper import profile as pf
 from api.models import Voucher
 from elsawebsite.utils.notification import backend_notification
+from elsawebsite.utils.s3 import price_data
+
 
 OXFORD_PACKAGES = [
     "oxford_starter",
@@ -67,10 +69,23 @@ OXFORD_PACKAGES_PREFIXES = {
 logger = logging.getLogger(__name__)
 
 
-def get_reserved_voucher(prefix, credit, price, quantity):
+def get_product_type_mapping():
+    _ = price_data.get('PACKAGES_PRODUCT_MAPPINGS', [])
+    return {item['package']: item for item in _}
+
+
+def product_type_to_voucher_type(product_type):
+    voucher_type = product_type
+    if product_type == 'ELSA_SPEAK':
+        voucher_type = '1'
+    return voucher_type
+
+
+def get_reserved_voucher(prefix, credit, price, quantity, product_type='ELSA_SPEAK'):
     vouchers = []
     try:
-        rows = Voucher.get(prefix, credit, price)
+        voucher_type = product_type_to_voucher_type(product_type)
+        rows = Voucher.get(prefix, credit, price, voucher_type=voucher_type)
         available = rows.count()
         max_provide = min(available, int(quantity))
         if max_provide > 0:
@@ -90,13 +105,15 @@ def get_reserved_voucher(prefix, credit, price, quantity):
 def save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt, reserve_amount=20,
                           prevent_multiple_free=False, product_type='ELSA_SPEAK'):
     try:
-        rows_count = Voucher.get(discount_code, membership, amt).count()
+        voucher_type = product_type_to_voucher_type(product_type)
+        rows_count = Voucher.get(discount_code, membership, amt, voucher_type).count()
         # if amt == 0:
         #     reserve_amount = 50
         if rows_count < reserve_amount:
             code = get_voucher_new(membership, 1, discount_percent, discount_code, amt,
                                    prevent_multiple_free=prevent_multiple_free, product_type=product_type)
-            return Voucher.new('1', code[0], membership, discount_code, amt)  # auto duplicate
+
+            return Voucher.new(voucher_type, code[0], membership, discount_code, amt)  # auto duplicate
     except:
         logger.exception('save_reserved_voucher')
         return None
@@ -155,22 +172,41 @@ def wait_for_voucher(tx):
             time.sleep(1)
 
 
-def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+def wait_for_voucher_info(tx):
+    count = 0
+    while True:
+        try:
+            voucher_info = get_voucher_info(tx)
+        except:
+            voucher_info = {}
+        if voucher_info:
+            return voucher_info
+        else:
+            count += 1
+            if count > 30:
+                raise ValueError('Timeout')
+            time.sleep(1)
+
+
+def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership, package_dict={}):
     table = get_dynamodb_table()
     now = datetime.datetime.now()
     formatted_date = now.strftime("%Y-%m-%d %H:%M")
-
+    item = {
+        'Transaction_ID': tx,
+        'membership_type': membership,
+        'discount_code': discount_code,
+        'voucher': ', '.join(voucher_list),
+        'discount_percent': str(discount_percent),
+        'customer_email': customer_email,
+        'date': formatted_date
+    }
+    if package_dict:
+        item['package_dict'] = package_dict
+    item = json.loads(json.dumps(item), parse_float=Decimal)
     # for voucher in voucher_list:
     table.put_item(
-        Item={
-            'Transaction_ID': tx,
-            'membership_type': membership,
-            'discount_code': discount_code,
-            'voucher': ', '.join(voucher_list),  # include bogo voucher -> membership_type has no longer meaning
-            'discount_percent': str(discount_percent),
-            'customer_email': customer_email,
-            'date': formatted_date
-        }
+        Item=item
     )
 
 
@@ -185,6 +221,16 @@ def get_voucher_list(tx):
     # return voucher_list
     if len(response['Items']) > 0:
         return response['Items'][0]['voucher'].split(', ')
+
+
+def get_voucher_info(tx):
+    table = get_dynamodb_table()
+    response = table.query(
+        KeyConditionExpression=Key('Transaction_ID').eq(tx)
+    )
+    for item in response['Items']:
+        return item
+    return {}
 
 
 # def get_voucher_dict(tx):
@@ -216,26 +262,25 @@ def get_session_token():
         return session_token
 
 
-def get_voucher(session_token, voucher_json):
-    if settings.ENVIRON == 'PROD':
-        voucher_url = settings.VOUCHER_CREATION_URL
-        token = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": token, "x-session-token": session_token}
-        body = voucher_json
-
-        try:
-            response = requests.post(voucher_url, headers=headers, json=body, verify=False)
-            obj = json.loads(response.text)
-            return obj["vouchers"]
-        except:
-            raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
-    else:
-        return []
+# def get_voucher(session_token, voucher_json):
+#     if settings.ENVIRON == 'PROD':
+#         voucher_url = settings.VOUCHER_CREATION_URL
+#         token = settings.PRODUCTION_TOKEN
+#         headers = {"x-access-token": token, "x-session-token": session_token}
+#         body = voucher_json
+#
+#         try:
+#             response = requests.post(voucher_url, headers=headers, json=body, verify=False)
+#             obj = json.loads(response.text)
+#             return obj["vouchers"]
+#         except:
+#             raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+#     else:
+#         return []
 
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
                     prevent_multiple_free=False, product_type='ELSA_SPEAK'):
-    # return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new))
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
@@ -263,30 +308,33 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         'Elsa-Signature': signature
     }
     response_text = ''
+    status_code = ''
     try:
         response = requests.request("POST", url, headers=headers, json=payload)
+        status_code = response.status_code
+        response_text = response.text
         logger.info(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(url, response.status_code)
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
-        response_text = response.text
         response_json = response.json()
         if "vouchers" not in response_json:
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
         return response.json()["vouchers"]
     except:
-        logger.exception(f'get_voucher_new {url} {headers} {payload} {response_text}')
-        raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+        logger.exception(f'get_voucher_new {url} {headers} {payload} {status_code} {response_text}')
+        raise Exception(f'Create voucher [{status_code}] {response_text}. Please contact support@elsanow.io with info '
+                        f'{payload}')
 
 
-def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
-    voucher_json = get_voucher_json(
-        membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)
-    session_token = get_session_token()
-    voucher_list = get_voucher(session_token, voucher_json)
-    return {membership: voucher_list}
+# def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
+#     voucher_json = get_voucher_json(
+#         membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)
+#     session_token = get_session_token()
+#     voucher_list = get_voucher(session_token, voucher_json)
+#     return {membership: voucher_list}
 
 
 def prefix_convert(membership, discount_code):
@@ -299,12 +347,30 @@ def prefix_convert(membership, discount_code):
     return membership, discount_code
 
 
+def product_code_convert(membership, product_type):
+    packages_product_mappings = get_product_type_mapping()
+    if product_type is None:
+        if membership in packages_product_mappings:
+            product_type = packages_product_mappings[membership]['product_type'].upper()
+            duration = packages_product_mappings[membership]['duration']
+            return duration, product_type
+        else:
+            product_type = 'ELSA_SPEAK'
+    return membership, product_type
+
+
+def product_code_to_product_type(membership, product_type):
+    membership, product_type = product_code_convert(membership, product_type)
+    return product_type
+
+
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
-                     prevent_multiple_free=False, product_type='ELSA_SPEAK'):
+                     prevent_multiple_free=False, product_type=None):
     convert_membership, convert_discount_code = prefix_convert(membership, discount_code)
+    convert_membership, convert_product_type = product_code_convert(convert_membership, product_type)
     try:
         save_reserved_voucher(convert_membership, quantity, discount_percent, convert_discount_code, amt,
-                              prevent_multiple_free=prevent_multiple_free, product_type=product_type)  # duplicate voucher
+                              prevent_multiple_free=prevent_multiple_free, product_type=convert_product_type)
         # Note: keep membership as the return key
         return {
             membership: get_voucher_new(convert_membership,
@@ -315,7 +381,7 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
                                         expire_at=expire_at,
                                         is_new=is_new,
                                         prevent_multiple_free=prevent_multiple_free,
-                                        product_type=product_type)
+                                        product_type=convert_product_type)
         }
     except Exception as e:
         logger.warning('Voucher service unavailable, try to get reserved vouchers')

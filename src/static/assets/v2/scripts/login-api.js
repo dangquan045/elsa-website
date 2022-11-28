@@ -95,16 +95,32 @@ window.fbAsyncInit = function () {
 
 function checkLoginState(type) {
     // prompt user to login via facebook
-    FB.login(function (response) {
-        if (response.authResponse) {
-            processResponse(response, type);
+    FB.getLoginStatus(function (response) {
+        if (response.status !== 'connected') {
+            return FB.login(function (response) {
+                if (response.authResponse) {
+                    processResponse(response, type);
+                } else {
+                    console.log('User cancelled login or did not fully authorize.');
+                    slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+                }
+            }, {
+                scope: 'email'
+            });
         } else {
-            console.log('User cancelled login or did not fully authorize.');
-            slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+            processResponse(response, type);
         }
-    }, {
-        scope: 'email'
     });
+    // FB.login(function (response) {
+    //     if (response.authResponse) {
+    //         processResponse(response, type);
+    //     } else {
+    //         console.log('User cancelled login or did not fully authorize.');
+    //         slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+    //     }
+    // }, {
+    //     scope: 'email'
+    // });
 }
 
 // Load the SDK asynchronously

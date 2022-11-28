@@ -91,6 +91,20 @@ class DiscountCode(models.Model):
     k12_book_7_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     k12_book_10_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    one_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    three_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    six_months_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    one_year_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    lifetime_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    two_years_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+
+    one_month_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    three_month_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    six_months_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    one_year_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    lifetime_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    two_years_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
     # oxford_starter_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     # oxford_elementary_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
     # oxford_pre_intermediate_bogo = models.CharField(max_length=100, default=None, null=True, blank=True)
@@ -201,6 +215,13 @@ class DiscountCode(models.Model):
 
     def get_discount_mapping(self):
         return {
+            'one_year_credit_sa': [self.one_year_sa_percent, self.one_year_sa_money],
+            'six_months_credit_sa': [self.six_months_sa_percent, self.six_months_sa_money],
+            'three_months_credit_sa': [self.three_month_sa_percent, self.three_month_sa_money],
+            'one_month_credit_sa': [self.one_month_sa_percent, self.one_month_sa_money],
+            'lifetime_membership_sa': [self.lifetime_sa_percent, self.lifetime_sa_money],
+            'two_years_credit_sa': [self.two_years_sa_percent, self.two_years_sa_money],
+            # --------
             'one_year_credit': [self.one_year_percent, self.one_year_money],
             'six_months_credit': [self.six_months_percent, self.six_months_money],
             'three_months_credit': [self.three_month_percent, self.three_month_money],

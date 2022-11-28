@@ -50,8 +50,8 @@ class GheetCron(View):
         logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
         rows = Gsheet.get_fail_cases()
         if len(rows) > 100:
-            email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}')
-        for row in rows[:20]:
+            email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
+        for row in rows[:3]:
             row.flag = True
             row.save()
             if row.function == 'special_sheets':
@@ -75,7 +75,8 @@ class GheetCron(View):
             #     }), content_type='application/json', status=200)
             except Exception as ee:
                 # should only db error since all gsheet function is silent by decorator with exception handler
-                email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'table gsheet id: {row.id} exceptions: {ee}')
+                email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'table gsheet id: {row.id} exceptions: {ee}',
+                                bcc_to_admins=False)
                 logger.exception('Gsheet Cronjob')
                 pass
         return HttpResponse(json.dumps({
@@ -88,7 +89,7 @@ class AffiliateRerunFailCase(View):
     def get(self, request):
         rows = AffiliateTracking.get_fail_cases()
         if len(rows) > 100:
-            email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'number cases: {len(rows)}')
+            email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'number cases: {len(rows)}', bcc_to_admins=False)
         for row in rows[:20]:
             row.flag = True
             row.save()
@@ -98,7 +99,8 @@ class AffiliateRerunFailCase(View):
                 func(*json.loads(row.args), **json.loads(row.kwargs))
             except Exception as ee:
                 # should only db error since all gsheet function is silent by decorator with exception handler
-                email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'table Affiliate id: {row.id} exceptions: {ee}')
+                email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'table Affiliate id: {row.id} exceptions: {ee}'
+                                , bcc_to_admins=False)
                 logger.exception('AffiliateRerun')
                 pass
         return HttpResponse(json.dumps({
@@ -577,9 +579,10 @@ where zl.created <= %s"""
                     cursor.execute(delete_query, query_params)
             stop_time = tm.time()
             last_run = stop_time - start_time
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'Timing: {last_run}s')
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'Timing: {last_run}s', bcc_to_admins=False)
         except:
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'exception: {traceback.format_exc()}')
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'exception: {traceback.format_exc()}',
+                            bcc_to_admins=False)
 
     def get(self, request):
         self.handle()
@@ -605,9 +608,10 @@ where zl.created <= %s"""
                     cursor.execute(delete_query, query_params)
             stop_time = tm.time()
             last_run = stop_time - start_time
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'Timing: {last_run}s')
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'Timing: {last_run}s', bcc_to_admins=False)
         except:
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'exception: {traceback.format_exc()}')
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'exception: {traceback.format_exc()}',
+                            bcc_to_admins=False)
 
     def get(self, request):
         self.handle()

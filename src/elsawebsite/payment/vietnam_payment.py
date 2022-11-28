@@ -31,7 +31,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
-from elsawebsite.utils.voucher_util import OXFORD_BOOKS
+from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
 from helper import profile as pf
 from elsawebsite.utils import fpt, gsheet, discount
 from elsawebsite.utils import email as email_sender
@@ -163,6 +163,7 @@ class MultiMembership(BaseVoucherPayment):
                     'amount': amount_per_package * quantity,
                     'currency': currency,
                     'vouchers': vouchers,
+                    'product_type': product_code_to_product_type(name, None)
                 }
 
                 if convert_to_usd:
@@ -196,7 +197,8 @@ class MultiMembership(BaseVoucherPayment):
                             'currency': currency,
                             'vouchers': voucher_dict[name],
                             'usd': 0,
-                            'usd_ratio': 1
+                            'usd_ratio': 1,
+                            'product_type': product_code_to_product_type(name, None)
                         }
 
             # packages: {'one_year_credit': {'quantity': 2, 'price': 39.2, 'amount': 78.4, 'description': '2 x one_year_credit'},
@@ -316,9 +318,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     _voucher_dict[item['membership']]
                 )
 
-        if not discount_second:
+        if not discount_second and price_reducing_code:
             discount_second = DiscountSecond(price_reducing_code)
-        if discount_second.available:
+        if discount_second and discount_second.available:
             _membership_bogo = getattr(discount_second.calculating_code,
                                        membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
             if _membership_bogo:
@@ -357,9 +359,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                              discount_second=None, lead_source=''):
         prefix = discount_code
         voucher_dict = {}
-        if not discount_second:
+        if not discount_second and price_reducing_code:
             discount_second = DiscountSecond(price_reducing_code)
-        if discount_second.available:
+        if discount_second and discount_second.available:
             _membership_bogo = getattr(discount_second.calculating_code,
                                        membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
             if _membership_bogo:
@@ -555,7 +557,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                                                               price_reducing_code=price_reducing_code,
                                                                               method=method.lower(), lead_source='',
                                                                               discount_second=discount_second)
-            voucher_list_bogo_2nd = self.list_from_dict(self.voucher_dict_bogo, add_membership_info=True, lang=lang)
+            voucher_list_bogo_2nd = self.list_from_dict(voucher_dict_bogo_2nd, add_membership_info=True, lang=lang)
             self.merge_2_voucher_dict(self.voucher_dict_bogo, voucher_dict_bogo_2nd)  # go into the first dict
 
             package_dict = {
@@ -565,7 +567,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     'currency': currency,
                     'vouchers': voucher_list,
                     'usd': before_external_voucher_usd_amount,
-                    'usd_ratio': ratio
+                    'usd_ratio': ratio,
+                    'product_type': product_code_to_product_type(membership, None)
                 }
             }
             for name in self.voucher_dict_bogo:
@@ -577,7 +580,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
                         'currency': currency,
                         'vouchers': self.voucher_dict_bogo[name],
                         'usd': 0,
-                        'usd_ratio': 1
+                        'usd_ratio': 1,
+                        'product_type': product_code_to_product_type(name, None)
                     }
                 else:
                     package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
@@ -593,13 +597,14 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     'currency': currency,
                     'vouchers': self.external_codes[name],
                     'usd': 0,
-                    'usd_ratio': 1
+                    'usd_ratio': 1,
+                    'product_type': 'EXTERNAL_CODES'
                 }
             for _membership, _list in self.external_codes.items():
                 self.voucher_list += [f'{code}|||{_membership}' for code in _list]
 
             voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, discount_code,
-                                          membership)
+                                          membership, package_dict=package_dict)
 
             if discount_code == 'SUBSCRIPT':
                 self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
@@ -609,7 +614,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                 **self.bonus(price_reducing_code, membership=membership),
                                 **self.external_codes,
                                 membership=membership,
-                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership))
+                                package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership),
+                                product_types=self.get_product_types(package_dict))
                 if phone and customer_country == 'VN':
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
@@ -714,7 +720,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
         try:
-            voucher_util.wait_for_voucher(order_id)
+            voucher_info = voucher_util.wait_for_voucher_info(order_id)
         except:
             logger.exception(f'wait_for_voucher on {method} thankyou api')
             fail_template = 'pages/paypal-vn.html'
@@ -744,7 +750,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 logger.exception('wait_for_auto_redeem on payoo thankyou api')
 
         page_template = self.get_template(country, discount_code, method)
-        voucher_list = voucher_util.get_voucher_list(order_id)
+
+        voucher_list = voucher_info['voucher'].split(', ')
+        package_dict = voucher_info.get('package_dict', {})
+        product_types = self.get_product_types(package_dict)
         elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
         if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
             page_template = settings.YOLA_TEMPLATE
@@ -763,7 +772,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
                               "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
                           },
                           "email": c_email,
-                          "phone": c_phone
+                          "phone": c_phone,
+                          "product_types": product_types,
+                          "package_dict": package_dict,
                       })
 
 
@@ -875,7 +886,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                payment_info=payment_info, method=method.upper(), close='won')
             logger.info(f'save_payment finish')
         except Exception as eee:
-            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')
+            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}', bcc_to_admins=False)
             logger.exception('save_payment')
             raise
 
@@ -1001,7 +1012,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         'currency': currency,
                         'vouchers': self.external_codes[name],
                         'usd': 0,
-                        'usd_ratio': 1
+                        'usd_ratio': 1,
+                        'product_type': 'EXTERNAL_CODES'
                     }
             else:
                 # combo do support second discount for now
@@ -1037,7 +1049,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                             'currency': currency,
                             'vouchers': voucher_dict[product],
                             'usd': int(_[product]['quantity']) * usd_amount_order,
-                            'usd_ratio': ratio
+                            'usd_ratio': ratio,
+                            'product_type': product_code_to_product_type(product, None)
                         }
                     if _[product].get('product_type') == BasicProductType.YOLA_ACTIVATION_CODE:
                         ratio, usd_amount_order = self.ratio_convert_to_usd(float(_[product]['price']),
@@ -1055,7 +1068,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                             'currency': currency,
                             'vouchers': self.external_codes[settings.YOLA_KEY_NAME],
                             'usd': int(_[product]['quantity']) * usd_amount_order,
-                            'usd_ratio': ratio
+                            'usd_ratio': ratio,
+                            'product_type': 'EXTERNAL_CODES'
                         }
 
             lang = 'vi' if customer_country == 'VN' else 'en'
@@ -1072,7 +1086,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 dynamo_voucher_list += [f'{code}|||{_membership}' for code in _list]
                 voucher_list += [f'{code} ({_membership.replace("_", "")})' for code in _list]
             voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email, str(discount_code),
-                                          str(membership))
+                                          str(membership), package_dict=package_dict)
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
                 self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
@@ -1082,7 +1096,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 **self.bonus(price_reducing_code, membership=membership),
                                 **self.external_codes,
                                 membership=membership,
-                                package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership))
+                                package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
+                                product_types=self.get_product_types(package_dict))
                 if phone and customer_country == 'VN':
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,

@@ -17,6 +17,7 @@ from elsawebsite.discount_plan import DiscountFirst, BUY1GET1, ORDER_DESCRIPTION
 from elsawebsite.exception import PostToGoogleSheetError
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.s3 import Converter
+from elsawebsite.utils.voucher_util import product_code_to_product_type
 from helper import profile as pf
 
 from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment, Subscription
@@ -133,7 +134,7 @@ class BasePayment(View, Converter):
             #                    , close='won')
             logger.info(f'save_payment finish')
         except Exception as eee:
-            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')
+            email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}', bcc_to_admins=False)
             logger.exception('save_payment')
             raise
 
@@ -354,7 +355,8 @@ class BaseVoucherPayment(BasePayment):
                     'currency': currency,
                     'vouchers': voucher_list,
                     'usd': usd_amount,
-                    'usd_ratio': ratio
+                    'usd_ratio': ratio,
+                    'product_type': product_code_to_product_type(membership, None)
                 }
             }
             for name in self.voucher_dict_bogo:
@@ -367,14 +369,15 @@ class BaseVoucherPayment(BasePayment):
                         'currency': currency,
                         'vouchers': self.voucher_dict_bogo[name],
                         'usd': 0,
-                        'usd_ratio': 1
+                        'usd_ratio': 1,
+                        'product_type': product_code_to_product_type(name, None)
                     }
                 else:
                     package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
 
             self.voucher_list = voucher_list + voucher_list_bogo
             voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, str(discount_code),
-                                          str(membership))
+                                          str(membership), package_dict=package_dict)
 
             self.post_to_rev_tracking_global(order_no, discount_percent, self.voucher_list, customer_email,
                                              discount_code,
@@ -487,3 +490,10 @@ class BaseVoucherPayment(BasePayment):
             return data.is_success
         else:
             return False
+
+    def get_product_types(self, package_dict):
+        try:
+            return [value.get('product_type', '') for key, value in package_dict.items()]
+        except:
+            logger.exception(f'get_product_types {package_dict}')
+            return []
