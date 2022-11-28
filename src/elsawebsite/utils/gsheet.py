@@ -9,8 +9,9 @@ from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
 
 from api.models import Gsheet
+from configuration.data import configuration, CONFIGURATION_DEV
 from configuration.models import RevenueTrackingSheet
-from helper.profile import create_retry_decorator
+from helper.profile import create_retry_decorator, create_retry_decorator_v2
 from influencers.models import Influencer
 
 logger = logging.getLogger(__name__)
@@ -75,11 +76,22 @@ class GsheetWriter:
         return post_to_id_lead(*args, **kwargs)
 
 
+client_file = 'client_secret.json'
+client_file = configuration(key=CONFIGURATION_DEV).get('client_file', client_file)
+stop_gsheet = configuration(key=CONFIGURATION_DEV).get('stop_gsheet', '') == 'stop'
+stop_gsheet_affiliate = configuration(key=CONFIGURATION_DEV).get('stop_gsheet_affiliate', '') == 'stop'
+
+
+def check_stop():
+    if stop_gsheet:
+        raise ValueError('Intended Stop')
+
+
 def create_new_client():
     DIRNAME = os.path.dirname(os.path.dirname(__file__))
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
     creds = ServiceAccountCredentials.from_json_keyfile_name(
-        os.path.join(DIRNAME, 'client_secret.json'), scope)
+        os.path.join(DIRNAME, client_file), scope)
     return gspread.authorize(creds)
 
 
@@ -92,8 +104,11 @@ def last_exception_handler(func_name, except_str, *args, **kwargs):
                reason=except_str[:100])
 
 
+RETRY_TIMES = 1  # normal 3
+
+
 def cond(e, times):
-    if times >= 3:
+    if times >= RETRY_TIMES:
         return False
     if not isinstance(e, gspread.exceptions.APIError):
         return False
@@ -101,7 +116,8 @@ def cond(e, times):
     return True
 
 
-_retry = create_retry_decorator(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler)
+_retry = create_retry_decorator_v2(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler,
+                                   pre_run_func=stop_gsheet)
 
 
 # @create_retry_decorator(cond, waiting_time=2)
@@ -345,6 +361,8 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
 @_retry
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
                    method='paypal', price_reducing_code='', package_dict=None, lead_source=''):
+    if stop_gsheet_affiliate:
+        raise ValueError('Intended Stop')
     if package_dict is None:
         package_dict = {}
     month = str(datetime.datetime.now().month)
