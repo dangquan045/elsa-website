@@ -283,6 +283,33 @@ def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False, last_
     return rerun
 
 
+def create_retry_decorator_v2(condition_func, waiting_time=1, raise_ex=False, last_exception_handler=None,
+                              pre_run_func=None):
+    def rerun(func):
+        """
+        Rerun func if condition is met
+        """
+
+        @wraps(func)
+        def wrapper(*args, running_time=0, **kwargs):
+            running_time += 1
+            try:
+                if pre_run_func:
+                    pre_run_func()
+                return func(*args, **kwargs)
+            except Exception as e:
+                if condition_func(e, running_time):
+                    sleep(waiting_time)
+                    return wrapper(*args, running_time=running_time, **kwargs)
+                else:
+                    if last_exception_handler:
+                        return last_exception_handler(func.__name__, str(e), *args, **kwargs)
+                    if raise_ex:
+                        raise e
+        return wrapper
+    return rerun
+
+
 def logger_args(func):
     @wraps(func)
     def wrapper(*arg, **kwargs):
