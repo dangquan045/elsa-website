@@ -24,6 +24,11 @@
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
+
+    {% if extra_info.show_sa_benefit %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    {% endif %}
     {% block payment_css %}{% endblock %}
 
     <style type="text/css">
@@ -2055,6 +2060,10 @@
     </style>
 
     {% block with_image_css %}{% endblock %}
+    {% block bogosa_css %}{% endblock %}
+    {% if extra_info.show_elsa_bundle %}
+        {% block bogosa_bundle_css %}{% endblock %}
+    {% endif %}
 </head>
 
 <body>
@@ -2081,6 +2090,7 @@
                         {% endif %}
                     </p>
                 {% endif %}
+                {% if not extra_info.show_elsa_bundle %}
                 {% include "pieces/countdown_inf.html" %}
                 <div class="pricing-boxes inf-flex inf-justify-center {% if number_of_plans == 4 %} inf-flex-wrap {% endif %}">
                     {% for membership in package_of_discount_code %}
@@ -2141,6 +2151,7 @@
                         {% endwith %}
                     {% endfor %}
                 </div>
+                {% endif %}
             </div>
             {% if extra_info and extra_info.vimeo %}
             <iframe class="vimeo-video" 
@@ -2153,6 +2164,12 @@
         </div>
     </section>
 {% endwith %}
+{% if extra_info.show_elsa_bundle %}
+    {% block bogosa_bundle %}{% endblock %}
+{% endif %}
+{% if extra_info.show_elsa_bundle_benefit %}
+    {% block bogosa_bundle_benefits %}{% endblock %}
+{% else %}
 <!-- Section Why ELSA Pro  -->
 <section class="why-elsa-pro" id="why-elsa-pro">
      <h1>{% trans 'Why ELSA Pro?' %}</h1>
@@ -2267,7 +2284,10 @@
         </table>
     </div>
 </section>
-
+{% endif %}
+{% if extra_info.show_sa_benefit %}
+    {% block bogosa_benefits %}{% endblock %}
+{% endif %}
 <!-- Section ELSA Pro Benefits  -->
 <section class="elsa-pro-benefits" id="elsa-pro-benefits">
     <h1>{% trans 'ELSA Pro Benefits' %}</h1>
@@ -2649,7 +2669,12 @@
 </footer>
 <!-- Payment  -->
 {% block payment %}{% endblock %}
-
+{% if extra_info.show_elsa_bundle %}
+    {% block bogosa_bundle_script %}{% endblock %}
+{% endif %}
+{% if extra_info.show_sa_benefit %}
+    {% block sa_benefit_script %}{% endblock %}
+{% endif %}
 <!--benefits slider-->
 <script>
 

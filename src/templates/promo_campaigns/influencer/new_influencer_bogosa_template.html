@@ -1,0 +1,1054 @@
+{% extends "promo_campaigns/influencer/new_influencer_template.html" %}
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+{% load static %}
+{% load i18n %}
+
+{% block bogosa_css %}
+<style>
+    #body-section-sa-bundle {
+        font-size: 10px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
+        background-size: cover;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: 3.2em 0;
+    }
+
+    #body-section-sa-bundle table {
+        width: 120em !important;
+        border: 1px solid #E6E6E6;
+        border-radius: 1em;
+        display: inline-block;
+        padding-top: 1.6em;
+        padding-bottom: 1.6em;
+        background-color: white;
+    }
+
+    #body-section-sa-bundle tr:nth-child(odd) {
+        background-color: #EDF4FF;
+    }
+
+    #body-section-sa-bundle tr:first-child {
+        background-color: white;
+    }
+
+    #body-section-sa-bundle tr {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    #body-section-sa-bundle tr:last-child {
+        border-bottom: none;
+    }
+
+    #body-section-sa-bundle td, #body-section-sa-bundle th {
+        padding: 0.8em;
+        font-size: 2em;
+    }
+
+    #body-section-sa-bundle .row {
+        width: 99.5em
+        justify-content: space-evenly;
+    }
+
+    #body-section-sa-bundle .elsa-pro span {
+        background: linear-gradient(360deg, #01B14B 0%, #2AE38A 100%);
+        border-radius: 0.4em;
+        color: white;
+        padding: 0.2em 0.8em;
+    }
+
+    #body-section-sa-bundle .elsa-free span{
+        background: #C9C9C9;
+        border-radius: 0.4em;
+        color: white;
+        padding: 0.2em 0.8em;
+    }
+
+    #body-section-sa-bundle .table-inner-box-middle p { 
+        padding: 1.6em 0 !important;
+    }
+
+    #body-section-sa-bundle .table-inner-box-middle p {
+        border: 0.3em solid #27AE60;
+        border-top: none;
+        border-bottom: none;
+    }
+
+    #body-section-sa-bundle .table-inner-box-bottom p {
+        border: 0.3em solid #27AE60;
+        border-top: none;
+        padding: 1.6em 0;
+        border-radius: 0 0 0.8em 0.8em;
+    }
+
+    #body-section-sa-bundle table img {
+        width: 1em;
+        height: 1em;
+    }
+
+    #body-section-sa-bundle .elsa-pro {
+        border: 0.3em solid #27AE60;
+        border-bottom: none;
+        line-height: 1.5;
+        padding: 0.8em 1.6em;
+        border-radius: 0.8em 0.8em 0 0;
+        width: auto;
+    }
+
+    #body-section-sa-bundle .elsa-free {
+        line-height: 1.5;
+    }
+
+    #body-section-sa-bundle h1 {
+        font-weight: 700;
+        font-size: 4em;
+        width: 100%;
+    }
+
+    #body-section-sa-bundle h2 {
+        font-weight: 400;
+        font-size: 2em;
+    }
+
+    .sa-bundle-images {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+        align-self: center;
+        width: 100%;
+        margin: auto;
+        margin-top: 3.2em;
+        margin-bottom: 6.4em;
+    }
+
+    .sa-bundle-images .sa-bundle-img1 { 
+        margin-bottom: 6.4em;
+        width: 42.3em ;
+    }
+
+    .sa-bundle-images .sa-bundle-img2 { 
+        width: 55em ;
+    }
+
+    @media (max-width: 1440px) {
+        #body-section-sa-bundle {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 1400px) {
+        #body-section-sa-bundle {
+            font-size: 8.5px;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        #body-section-sa-bundle {
+            font-size: 7.5px;
+        }
+    }
+
+
+    @media (max-width: 840px) {
+        #body-section-sa-bundle {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        #body-section-sa-bundle {
+            font-size: 7px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        #body-section-sa-bundle {
+            font-size: 6px;
+        }
+
+        #body-section-sa-bundle {
+            background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .sa-bundle-images .sa-bundle-img1 { 
+            width: 23.8em;
+        }
+
+        .sa-bundle-images .sa-bundle-img2 { 
+            width: 30.9em;
+        }
+
+        #body-section-sa-bundle h1 {
+            font-size: 2.5em;
+        }
+
+        #body-section-sa-bundle h2 {
+            font-size: 1.3em;
+        }
+
+        #body-section-sa-bundle .row {
+            width: 100%;
+        }
+        #body-section-sa-bundle table {
+            width: 100% !important;
+            margin: 0 1.6em;
+        }
+
+        #body-section-sa-bundle td, #body-section-sa-bundle th {
+            padding: 0.8em;
+            font-size: 1.3em;
+        }
+
+        #body-section-sa-bundle .elsa-pro span {
+            padding: 0.2em 0.4em;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        #body-section-sa-bundle .elsa-pro {
+            padding: 0.4em 0.8em;
+            margin-right: 0;
+        }
+
+        #body-section-sa-bundle .table-inner-box-middle p, #body-section-sa-bundle .table-inner-box-bottom p {
+            margin-right: 0;
+        }
+
+        #body-section-sa-bundle {
+            font-size: 11.5px;
+        }
+    }
+
+    @media (max-width: 610px) {
+        #body-section-sa-bundle {
+            font-size: 11px;
+        } 
+
+        #body-section-sa-bundle .table-inner-box-middle p,#body-section-sa-bundle .table-inner-box-bottom p {
+            padding: 3em 0 !important;
+        }
+    }
+
+    @media (max-width: 500px) {
+        #body-section-sa-bundle {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 440px) {
+        #body-section-sa-bundle {
+            font-size: 10px;
+        }
+    }
+
+    @media (min-width: 1441px) {
+        #body-section-sa-bundle {
+            font-size: 0.6944444444vw !important;
+        }
+    }
+
+        /* Speech Analyzer Benefits */
+    .metrics-section {
+        font-size: 10px;
+        position: relative;
+        width: 100%;
+        background-image: url(https://d1t11jpd823i7r.cloudfront.net/dlp/metrics-bg-mobile.svg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        padding-bottom: 4em;
+    }
+
+    .metrics-section-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .metrics-section-container .metrics-header {
+        margin-top: 1.6em;
+        text-align: center;
+    }
+
+    .metrics-section-container .metrics-header__title {
+        margin-bottom: 0.25em;
+        font-size: 2.5em;
+        font-weight: 600;
+    }
+
+    .metrics-section-container .metrics-header__subtitle {
+        font-size: 1.35em;
+        padding: 0 1em;
+    }
+
+    .metrics-section-container .metrics-content {
+        /*max-width: 1196 px;*/
+        max-width: 89.6em;
+        width: 100%;
+    }
+
+    .metrics-section-container .metrics-content__tabs-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .metrics-section-container .metrics-content__tabs-content {
+        padding-left: 1em;
+        padding-right: 1em;
+        position: relative;
+    }
+
+    .metrics-section-container .metrics-content__tabs-content--desktop img {
+        display: none;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .metrics-section-container .metrics-content__tabs-content .active {
+        display: block;
+    }
+
+    .metrics-section-container .metrics-content__tabs {
+        margin: 2em 0 2em 0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        /*justify-content: flex-start;*/
+        /*gap: 24px;*/
+        justify-content: space-between;
+        padding: 0 0 0 1em;
+        text-align: center;
+    }
+
+    .metrics-section-container .metrics-content__tabs a {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 0px;
+        gap: 0.6em;
+        width: 11.5em;
+        height: 3.5em;
+        background: #fff;
+        border: 1px solid #e7ebee;
+        box-shadow: 0 0.25em 0.6em rgb(0 0 0 / 5%);
+        border-radius: 8em;
+        color: #1f1d44;
+        font-weight: 600;
+        position: relative;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+        font-size: 1.44em;
+        text-decoration: inherit;
+    }
+
+    .metrics-section-container .metrics-content__tabs a img {
+        width: 1.65em;
+        height: 1.65em;
+    }
+
+    .metrics-section-container .metrics-content__tab-pronunciation.active, .metrics-section-container .metrics-content__tab-pronunciation:hover {
+        border: 0.296em solid transparent;
+        background-image: linear-gradient(hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0)), linear-gradient(180deg, #6ee8ff, #3a87ff);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+        box-shadow: inset 2px 1000px 1px #fff;
+    }
+
+    .metrics-section-container .metrics-content__tab-intonation.active, .metrics-section-container .metrics-content__tab-intonation:hover {
+        border: 0.296em solid transparent;
+        background-image: linear-gradient(hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0)), linear-gradient(180deg, #ffb33a, #ff576a);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+        box-shadow: inset 2px 1000px 1px #fff;
+    }
+
+    .metrics-section-container .metrics-content__tab-fluency.active, .metrics-section-container .metrics-content__tab-fluency:hover {
+        border: 0.296em solid transparent;
+        background-image: linear-gradient(hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0)), linear-gradient(180deg, #fac84e, #f07c33);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+        box-shadow: inset 2px 1000px 1px #fff;
+    }
+
+    .metrics-section-container .metrics-content__tab-grammar.active, .metrics-section-container .metrics-content__tab-grammar:hover {
+        border: 0.296em solid transparent;
+        background-image: linear-gradient(hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0)), linear-gradient(180deg, #e558e7, #6773f8);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+        box-shadow: inset 2px 1000px 1px #fff;
+    }
+
+    .metrics-section-container .metrics-content__tab-vocabulary.active, .metrics-section-container .metrics-content__tab-vocabulary:hover {
+        border: 0.296em solid transparent;
+        background-image: linear-gradient(hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0)), linear-gradient(180deg, #ff926e, #fd4aa9);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+        box-shadow: inset 2px 1000px 1px #fff;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .w-full {
+        width: 100%;
+    }
+
+    @media (min-width: 1280px) {
+        .metrics-section-container .metrics-content__tabs {
+            /*justify-content: center;*/
+            padding-left: 0;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .metrics-section {
+            background-image: url(https://d1t11jpd823i7r.cloudfront.net/dlp/metrics-bg.svg);
+        }
+
+        .metrics-section-container .metrics-header {
+            margin-top: 5.4em;
+            padding-left: 0;
+            padding-right: 0;
+            margin-bottom: 4em;
+        }
+
+        .metrics-section-container .metrics-header__title {
+            font-size: 4em;
+        }
+
+        .metrics-section-container .metrics-header__subtitle {
+            font-size: 2em;
+        }
+
+        .metrics-section-container .metrics-content__tabs {
+            margin-bottom: 4em;
+        }
+
+        .metrics-section-container .metrics-content__tabs-content {
+            padding: 0;
+        }
+
+        /*.metrics-section-container .metrics-content__tabs a {
+            width: 220px;
+            height: 56px;
+        }*/
+    }
+
+    @media (min-width: 640px) {
+        .sm\:block {
+            display: block;
+        }
+
+        .sm\:hidden {
+            display: none;
+        }
+    }
+
+    @media (max-width: 1440px) {
+        .metrics-section {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 1400px) {
+        .metrics-section {
+            font-size: 8.5px;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .metrics-section {
+            font-size: 7.5px;
+        }
+    }
+
+    @media (max-width: 840px) {
+        .metrics-section {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .metrics-section {
+            font-size: 7px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .metrics-section {
+            font-size: 6px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .metrics-section {
+            font-size: 11.5px;
+        }
+    }
+    @media (max-width: 610px) {
+        .metrics-section {
+            font-size: 11px;
+        }  
+    }
+
+    @media (max-width: 500px) {
+        .metrics-section {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 440px) {
+        .metrics-section {
+            font-size: 10px;
+        }
+    }
+
+    @media (min-width: 1441px) {
+        .metrics-section {
+            font-size: 0.6944444444vw !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block bogosa_bundle_css %}
+<style>
+
+    #body-section {
+        background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg);
+        background-size: cover;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .body-section {
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-content: center;
+        align-items: center;
+        row-gap: 1rem;
+        width: 100%;
+        background: rgba(242, 247, 255, 0.7);
+        backdrop-filter: blur(20px);  
+        height: 65em;
+    }
+
+    #body-section .row {
+        justify-content: space-evenly;
+    }
+
+    .pt-3 {
+        padding-top: 4.8em !important;
+    }
+
+    .plans-list {
+        width: 100%;
+        margin-top: 4.4em !important;
+    }
+
+    .plan-box {
+        background: #FFFFFF;
+        border-radius: 2.4em;
+        box-shadow: 0px 0px 3em rgb(51 182 255 / 20%);
+        color: #121131;
+        padding: 0px 3.2em 3.2em 3.2em;
+        max-width: 38em;
+        margin: auto;
+    }
+
+    #countdown-text {
+        font-weight: 400;
+        font-size: 2.4em;
+        margin-top: 0.75em;
+    }
+
+    #countdown ul {
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    #countdown ul li {
+        display: inline-block;
+        font-size: 2.4em;
+        list-style-type: none;
+        margin: 0 0.5em;
+    }
+
+    #countdown ul li span {
+        display: block;
+        font-weight: 700;
+        font-size: 1.66em;
+    }
+
+    #countdown div {
+        display: flex;
+        justify-content: space-between;
+        font-size: 2.4em;
+        padding: 0 0.5em;
+    }
+
+    @media (max-width: 1440px) {
+        #body-section {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 1400px) {
+        #body-section {
+            font-size: 8.5px;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        #body-section {
+            font-size: 7.5px;
+        }
+    }
+
+
+    @media (max-width: 840px) {
+        #body-section {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        #body-section {
+            font-size: 7px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        #body-section {
+            font-size: 6px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        #body-section {
+            font-size: 11.5px;
+        }
+    }
+
+    @media (max-width: 610px) {
+        #body-section {
+            font-size: 11px;
+        }  
+    }
+
+    @media (max-width: 500px) {
+        #body-section {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 440px) {
+        #body-section {
+            font-size: 10px;
+        }
+
+        .body-section {
+            height: 70em;
+        }
+    }
+
+    @media (min-width: 1441px) {
+        #body-section {
+            font-size: 0.6944444444vw !important;
+        }
+    }
+
+    @media (max-width: 576px) {
+
+        #countdown div {
+            padding: 0 0.7rem;
+            font-size: 1.25rem;
+            line-height: 1.5rem;
+        }
+
+        #countdown-text {
+            font-size: 2em;
+            margin-top: 2.2em;
+            padding: 0 0.8em;
+        }
+
+        .plan-box {
+            margin: 0 2em;
+        }
+    }
+
+    @media (max-width: 768px) {
+        #countdown div {
+            padding: 0 0.77em;
+            font-size: 2em;
+        }
+    }
+
+    .mt-16 {
+        margin-top: -1.6em;
+    }
+
+    .plan-offer {
+        background: linear-gradient(260.46deg, #FF52E3 9.26%, #2980FF 133.45%);
+        border-radius: 0.8em;
+        color: white;
+        font-weight: 800;
+        padding: 0.5em 1em;
+        display: inline-block;
+        font-size: 1.2em;
+    }
+
+    .plan-best {
+        font-size: 1.44em;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #FF9500;
+        letter-spacing: 2px;
+        margin-bottom: 0.9em;
+    }
+
+    .plan-duration {
+        font-size: 2.4em;
+        font-weight: 700;
+        color: #33B6FF;
+        margin-bottom: 0.5em;
+    }
+
+    .plan-price-2 {
+        font-size: 4em;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    .plan-price-strike {
+        font-size: 2em;
+        font-weight: 400;
+        color: #8E8E93;
+        text-decoration: line-through;
+        margin-bottom: 0;
+        margin-top: 0.6em;
+    }
+
+    .plan-button-blue {
+        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+        border-radius: 20px;
+        padding: 0.6em 4.25em;
+        font-weight: 700;
+        font-size: 1.44em;
+        display: inline-block;
+        margin-top: 1.6em;
+        color: white !important;
+        text-transform: uppercase;
+    }
+
+    .plan-info {
+        font-size: 1.44em;
+        margin-top: 0.9em;
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}
+
+{% block bogosa_bundle %}
+<section id="body-section" class="text-center">
+    <div class="body-section">
+      {%if extra_info and extra_info.countdown and extra_info.real_countdown %}
+        <script>
+            var real_countdown = "{{extra_info.real_countdown|safe}}";
+        </script>
+        {% with content=extra_info.content|get_item:LANGUAGE_CODE %}
+        <h2 id="countdown-text">
+            {{ content.countdown_title|safe }}
+        </h2>
+        {% endwith %}
+        <div id="countdown">
+            <ul>
+            <li><span id="days">00</span></li>
+            <li><span>:</span></li>
+            <li><span id="hours">00</span></li>
+            <li><span>:</span></li>
+            <li><span id="minutes">00</span></li>
+            </ul>
+            <div>
+            <span>{% trans "Days" %}</span>
+            <span>{% trans "Hours" %}</span>
+            <span>{% trans "Mins" %}</span>
+            </div>
+        </div>
+    {% endif %}
+    {% include "promo_campaigns/influencer/pricing_boxes_bogosa.html" %}
+</div>
+</section>
+{% endblock %}
+
+{% block bogosa_bundle_benefits %}
+<section id="body-section-sa-bundle" class="text-center">
+    <h1>{% trans "What is the ELSA Bundle?" %}</h1>
+    <h2>{% trans "The ELSA Bundle gives you access to two amazing products" %}</h2>
+    <div class="sa-bundle-images">
+      <img class="sa-bundle-img1" src="https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk2.svg"/>
+      <img class="sa-bundle-img2" src="https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk1.svg"/>
+    </div>
+    <div class="row m-0">
+      <table>
+        <tr>
+          <th class="text-left pb-2 mb-12">{% trans "Features" %}</th>
+          <th class="p-0 green table-inner-box-top" width="20%"><p class="elsa-pro">ELSA</br><span>{% trans "Bundle" %}</span></p></th>
+          <th class="p-0" width="20%"><p class="elsa-free m-0">ELSA</br><span>{% trans "Free" %}</span></p></th>
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Lessons cover 44 English Language Sounds and Various Topics" %}</td>
+          <td class="table-inner-box-middle"><p>3000+</p></td>
+          <td>25</td>
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Detailed Analysis of Your Speaking Score" %}</td>
+          <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
+          <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="no"/></td>     
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Daily Customized Coaching Program" %}</td>
+          <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
+          <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Track Your Progress and Achievements" %}</td>
+          <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
+          <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Record work meetings and receive immediate feedback" %}</td>
+          <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
+          <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary" %}</td>
+          <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
+          <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+        </tr>
+        <tr>
+          <td class="text-left td">{% trans "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL" %}</td>
+          <td class="table-inner-box-bottom"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes"/></p></td>
+          <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no"/></td>
+        </tr>
+      </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block bogosa_benefits %}
+<section id="body-section-sa" class="metrics-section">
+    <div class="metrics-section-container">
+        <div class="metrics-header">
+            <h1 class="metrics-header__title">
+                {% trans "Speech Analyzer Benefits" %}
+            </h1>
+            <h2 class="metrics-header__subtitle">
+                {% trans "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls" %}
+            </h2>
+        </div>
+        <div class="metrics-content">
+            <div class="metrics-content__tabs-wrapper">
+                <div id="metrics-tabs" class="metrics-content__tabs">
+                    <div>
+                        <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric('pronunciation')">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-pronunciation.svg" alt="Pronunciation">
+                            {% trans "Pronunciation" %}
+                        </a>
+                    </div>
+                    <div>
+                        <a id="metric-intonation" class="metric-tab metrics-content__tab-intonation" onclick="changeSelectedMetric('intonation')">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-intonation.svg" alt="Intonation">
+                            {% trans "Intonation" %}
+                        </a>
+                    </div>
+                    <div>
+                        <a id="metric-fluency" class="metric-tab metrics-content__tab-fluency" onclick="changeSelectedMetric('fluency')">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-fluency.svg" alt="Fluency">
+                            {% trans "Fluency" %}
+                        </a>
+                    </div>
+                    <div>
+                        <a id="metric-grammar" class="metric-tab metrics-content__tab-grammar" onclick="changeSelectedMetric('grammar')">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-grammar.svg" alt="Grammar">
+                            {% trans "Grammar" %}
+                        </a>
+                    </div>
+                    <div>
+                        <a id="metric-vocabulary" class="metric-tab metrics-content__tab-vocabulary" onclick="changeSelectedMetric('vocabulary')">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-vocabulary.svg" alt="Vocabulary">
+                            {% trans "Vocabulary" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="metrics-content__tabs-content hidden sm:block metrics-content__tabs-content--desktop">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-pronunciation-{{LANGUAGE_CODE}}.png" alt="Pronunciation" class="metric-tab-img active" id="metric-pronunciation-img">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-intonation-{{LANGUAGE_CODE}}.png" alt="Intonation" class="metric-tab-img" id="metric-intonation-img">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-fluency-{{LANGUAGE_CODE}}.png" alt="Fluency" class="metric-tab-img" id="metric-fluency-img">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-grammar-{{LANGUAGE_CODE}}.png" alt="Grammar" class="metric-tab-img" id="metric-grammar-img">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-vocabulary-{{LANGUAGE_CODE}}.png" alt="Vocabulary" class="metric-tab-img" id="metric-vocabulary-img">
+            </div>
+            <div class="metrics-content__tabs-content block sm:hidden">
+                <div class="swiper how-it-work-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-pronunciation-mobile-{{LANGUAGE_CODE}}.png" alt="Pronunciation" class="w-full">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-intonation-mobile-{{LANGUAGE_CODE}}.png" alt="Intonation" class="w-full">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-fluency-mobile-{{LANGUAGE_CODE}}.png" alt="Fluency" class="w-full">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-grammar-mobile-{{LANGUAGE_CODE}}.png" alt="Grammar" class="w-full">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-vocabulary-mobile-{{LANGUAGE_CODE}}.png" alt="Vocabulary" class="w-full">
+                        </div>
+                    </div>
+                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block bogosa_bundle_script %}
+<script type="text/javascript">
+    var x = setInterval(function() {
+            if (Date.parse(real_countdown) <= Date.now()) {
+                document.querySelector(".count-down").style.visibility = "hidden";
+            } else {
+                if (document.body.contains(document.getElementById("days"))) {
+                    // Get todays date and time
+                    const end = Date.parse(real_countdown);
+                    var now = new Date();
+                    // get total seconds between the times
+                    var delta = Math.abs(end - now) / 1000;
+
+                    // calculate (and subtract) whole days
+                    var days = Math.floor(delta / 86400);
+                    delta -= days * 86400;
+
+                    // calculate (and subtract) whole hours
+                    var hours = Math.floor(delta / 3600) % 24;
+                    delta -= hours * 3600;
+
+                    // calculate (and subtract) whole minutes
+                    var minutes = Math.floor(delta / 60) % 60;
+                    delta -= minutes * 60;
+
+                    // what's left is seconds
+                    var seconds = parseInt(delta % 60);  // in theory the modulus is not required
+                    if (days.toString().length === 1) {
+                        days = '0' + days;
+                    }
+                    if (hours.toString().length === 1) {
+                        hours = '0' + hours;
+                    }
+                    if (minutes.toString().length === 1) {
+                        minutes = '0' + minutes;
+                    }
+                    if (seconds.toString().length === 1) {
+                        seconds = '0' + seconds;
+                    }
+                    document.getElementById("days").innerHTML = days;
+                    document.getElementById("hours").innerHTML = hours;
+                    document.getElementById("minutes").innerHTML = minutes;
+                    // document.getElementById("seconds").innerHTML = seconds;
+                }
+            }
+        
+    }, 1000);
+</script>
+{% endblock %}
+
+{% block sa_benefit_script %}
+<script type="text/javascript">
+    const metricTabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
+    let selectedMetricIndex = 0;
+    let selectedMetric = 'pronunciation';
+    let swiper;
+
+    function changeSelectedMetric(value) {
+        selectedMetricIndex = metricTabs.findIndex(item => item === value) || 0;
+        selectedMetric = value;
+        swiper.slideTo(selectedMetricIndex);
+        $(".metric-tab").removeClass("active");
+        $(`#metric-${selectedMetric}`).addClass("active");
+        changeSelectedMetricImg(value);
+    }
+
+    function changeSelectedMetricImg(value) {
+        $(".metric-tab-img").removeClass("active");
+        $(`#metric-${value}-img`).addClass("active");
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        swiper = new Swiper('.how-it-work-swiper', {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2000,
+                disableOnInteraction: false,
+            },
+        })
+
+        swiper.on('slideChange', () => {
+            const realIndex = metricTabs[swiper.realIndex];
+            changeSelectedMetric(realIndex);
+            const bounding = document.getElementById("metrics-tabs").getBoundingClientRect()
+
+            if (
+                window.innerWidth < 640 &&
+                bounding.top >= 0 &&
+                bounding.bottom <= window.innerHeight
+            ) {
+                // in viewport
+                document.getElementById(`metric-${realIndex}`).scrollIntoView({ block: 'nearest', inline: 'start' })
+            }
+        })
+
+        $("a.metric-tab")
+            .mouseenter(function () {
+                const selected = $(this).attr('id').split('-')[1];
+                changeSelectedMetricImg(selected);
+            })
+            .mouseleave(function () {
+                changeSelectedMetricImg(selectedMetric);
+            });
+    });
+</script>
+{% endblock %}
