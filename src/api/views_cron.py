@@ -14,6 +14,7 @@ from django.db import connection, transaction
 
 from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm
 from api.models_affiliate import AccessTradeCPQLModel
+from configuration.data import configuration, CONFIGURATION_DEV
 from discount.models import UniqueDiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.payment.local_payment import MojoReturn
@@ -47,10 +48,14 @@ class DownloadFileRatio(View):
 class GheetCron(View):
     # For gsheet error
     def get(self, request):
+        if configuration(key=CONFIGURATION_DEV).get('stop_gsheet_cron', '') == 'stop':
+            return HttpResponse(json.dumps({
+                'job': 'finish',
+            }), content_type='application/json', status=200)
         logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
         rows = Gsheet.get_fail_cases()
-        if len(rows) > 100:
-            email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
+        # if len(rows) > 100:
+        #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
         for row in rows[:3]:
             row.flag = True
             row.save()
