@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 import ast
 
@@ -9,10 +10,12 @@ from datetime import timedelta, datetime, time
 from django.conf import settings
 from django.views import View
 
-from api.models import get_model, FreeVoucherPhoneLimit
+from api.models import get_model, FreeVoucherPhoneLimit, Gsheet
 
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 import logging
+
+from elsawebsite.utils.gsheet import GsheetReport
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -341,3 +344,106 @@ class PhoneFreeVoucherView(BaseListView):
     title = 'Free Voucher'
     description = 'Free voucher - limited by phone'
 
+
+class GsheetFailCases(View):
+    _models = Gsheet
+    _template = 'vn/gsheet_cases.html'
+    title = 'Gsheet'
+    description = 'Gsheet fail cases'
+
+    def query(self):
+        return self._models.objects.filter(flag=False)
+
+    def process_paginator(self, rows, page, page_size):
+        paginator = Paginator(rows, page_size)
+
+        try:
+            data = paginator.page(page)
+        except PageNotAnInteger:
+            data = paginator.page(1)
+        except EmptyPage:
+            data = paginator.page(paginator.num_pages)
+
+        return data
+
+    def get_rows(self, request):
+        today = datetime.now().date()
+        previous = today - timedelta(1)
+
+        from_date = request.GET.get('from_date', None)
+        to_date = request.GET.get('to_date', None)
+        function = request.GET.get('function', None)
+        try:
+            if from_date:
+                from_date = datetime.strptime(from_date, '%Y-%m-%d')
+            else:
+                from_date = datetime.combine(previous, time())
+
+            if to_date:
+                to_date = datetime.strptime(to_date, '%Y-%m-%d')
+                to_date = to_date + timedelta(days=1)
+            else:
+                to_date = datetime.combine(today, time())
+        except:
+            from_date = datetime.combine(previous, time())
+            to_date = datetime.combine(today, time())
+
+        rows = self.query().filter(
+            function=function,
+            created__gte=from_date,
+            created__lte=to_date
+        ).order_by('created')
+        # print(function, from_date, to_date, rows.query)
+        if len(rows) == 0:
+            return []
+        processed_rows = []
+        for row in rows:
+            func = getattr(GsheetReport, row.function)
+            processed_rows.extend(func(*json.loads(row.args), **json.loads(row.kwargs)))
+
+        return processed_rows
+
+    def get(self, request):
+        context = {
+            'title': self.title,
+            'description': self.description,
+        }
+        rows = self.get_rows(request)
+        page = request.GET.get('page', 1)
+        page_size = request.GET.get('page_size', 15)
+        data = self.process_paginator(rows, page, page_size)
+        context['rows'] = data
+        return render(request, self._template, context)
+
+    def post(self, request):
+        context = {
+            'title': self.title,
+            'description': self.description,
+        }
+        query = request.POST.get('query', '')
+
+        if query != 'export csv':
+            rows = self.query()
+            rows = rows.filter(email=query)
+            processed_rows = []
+            for row in rows:
+                func = getattr(GsheetReport, row.function)
+                processed_rows.extend(func(*json.loads(row.args), **json.loads(row.kwargs)))
+            context['rows'] = self.process_paginator(processed_rows, 1, 15)
+            return render(request, self._template, context)
+        else:
+            processed_rows = self.get_rows(request)
+            return self._export_csv(processed_rows)
+
+    def _export_csv(self, rows, keys=[]):
+        output = []
+        response = HttpResponse(content_type='text/csv')
+        _time = datetime.now().strftime('%Y-%m-%d %Hh-%Mm-%Ss')
+        response['Content-Disposition'] = f'attachment; filename=gsheet-{_time}.csv'
+        writer = csv.writer(response)
+        if keys:
+            writer.writerow(keys)
+        for row in rows:
+            output.append(row)
+        writer.writerows(output)
+        return response
