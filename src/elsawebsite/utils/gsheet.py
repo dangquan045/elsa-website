@@ -228,7 +228,7 @@ def modify_prefix(discount_code, method):
 def _insert_rows(rows, sheet):
     # batch insert
     if len(rows) > 0:
-        sheet.insert_row(rows, row=2, value_input_option="USER_ENTERED")
+        sheet.insert_rows(rows, row=2, value_input_option="USER_ENTERED")
     # for row in rows:
     #     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
