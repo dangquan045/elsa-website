@@ -345,7 +345,7 @@ class PhoneFreeVoucherView(BaseListView):
     description = 'Free voucher - limited by phone'
 
 
-class GsheetFailCases(BaseListView):
+class GsheetFailCases(View):
     _models = Gsheet
     _template = 'vn/gsheet_cases.html'
     title = 'Gsheet'
@@ -370,8 +370,6 @@ class GsheetFailCases(BaseListView):
         today = datetime.now().date()
         previous = today - timedelta(1)
 
-        page = request.GET.get('page', 1)
-        page_size = request.GET.get('page_size', 15)
         from_date = request.GET.get('from_date', None)
         to_date = request.GET.get('to_date', None)
         function = request.GET.get('function', None)
@@ -402,8 +400,8 @@ class GsheetFailCases(BaseListView):
         for row in rows:
             func = getattr(GsheetReport, row.function)
             processed_rows.extend(func(*json.loads(row.args), **json.loads(row.kwargs)))
-        data = self.process_paginator(processed_rows, page, page_size)
-        return data
+
+        return processed_rows
 
     def get(self, request):
         context = {
@@ -411,7 +409,10 @@ class GsheetFailCases(BaseListView):
             'description': self.description,
         }
         rows = self.get_rows(request)
-        context['rows'] = rows
+        page = request.GET.get('page', 1)
+        page_size = request.GET.get('page_size', 15)
+        data = self.process_paginator(rows, page, page_size)
+        context['rows'] = data
         return render(request, self._template, context)
 
     def post(self, request):
@@ -421,25 +422,18 @@ class GsheetFailCases(BaseListView):
         }
         query = request.POST.get('query', '')
 
-        rows = self.query()
-
         if query != 'export csv':
-            if '@' in query:
-                rows = rows.filter(email=query)
+            rows = self.query()
+            rows = rows.filter(email=query)
             processed_rows = []
             for row in rows:
                 func = getattr(GsheetReport, row.function)
                 processed_rows.extend(func(*json.loads(row.args), **json.loads(row.kwargs)))
+            context['rows'] = self.process_paginator(processed_rows, 1, 15)
+            return render(request, self._template, context)
         else:
-            processed_rows = []
-            for row in rows:
-                func = getattr(GsheetReport, row.function)
-                processed_rows.extend(func(*json.loads(row.args), **json.loads(row.kwargs)))
+            processed_rows = self.get_rows(request)
             return self._export_csv(processed_rows)
-
-        context['rows'] = self.process_paginator(processed_rows, 1, 15)
-
-        return render(request, self._template, context)
 
     def _export_csv(self, rows, keys=[]):
         output = []
