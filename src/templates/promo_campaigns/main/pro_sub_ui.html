@@ -35,9 +35,9 @@
     <noscript>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     </noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184995" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539185002" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539184995">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=15391845002">
     </noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -233,9 +233,9 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="plan-box active-box one-year">
+                    <div class="plan-box active-box one-year" {% if LANGUAGE_CODE != 'en' %} style='height:380px' {% endif %}>
                         <div class="row">
-                            <div class="col-lg-12 ml-4n">
+                            <div class="col-lg-12  d-flex justify-center">
                                 <p class="plan-offer">{% trans 'Best Value' %}</p>
                             </div>
                             <div class="col-lg-12">
@@ -280,9 +280,9 @@
             </div>
             <div class="row mobile">
                 <div class="col-lg-4 col-md-12 col-sm-12 mb-4">
-                    <div class="plan-box active-box one-year">
+                    <div class="plan-box active-box one-year" {% if LANGUAGE_CODE != 'en' %} style='height:380px' {% endif %}>
                         <div class="row">
-                            <div class="col-lg-12 ml-4n">
+                            <div class="col-lg-12 d-flex justify-center">
                                 <p class="plan-offer">{% trans 'Best Value' %}</p>
                             </div>
                             <div class="col-lg-12">

@@ -198,7 +198,7 @@ msgstr "HOME"
 msgid "Terms"
 msgstr "利用規約"
 
-msgid "Contact us"
+msgid "Contact Us"
 msgstr "お問い合わせ"
 
 msgid "Blogs"

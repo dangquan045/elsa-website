@@ -1418,7 +1418,7 @@ msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sound
 msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
 
 msgid "Limited"
-msgstr ""
+msgstr "Giới hạn"
 
 msgid "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focused.</span>"
 msgstr ""
@@ -2183,38 +2183,33 @@ msgstr "Vui lòng kiểm tra hộp thư đến của bạn để xác nhận."
 msgid "This email address is not available.Choose a different address."
 msgstr "Địa chỉ email này không khả dụng. Vui lòng chọn một địa chỉ khác."
 
-#, fuzzy
 msgid "For Individuals"
-msgstr ""
+msgstr "Dành cho Cá nhân"
 
-#, fuzzy
 msgid "ELSA Pro Subscription"
-msgstr ""
+msgstr "Đăng ký ELSA Pro"
 
-#, fuzzy
 msgid "ELSA as a Gift"
-msgstr ""
+msgstr "Tặng quà với ELSA"
 
-#, fuzzy
 msgid "For Organizations"
-msgstr ""
+msgstr "Dành cho Tổ chức"
 
 #, fuzzy
 msgid "ELSA API"
 msgstr ""
 
-#, fuzzy
 msgid "About Us"
-msgstr ""
+msgstr "Về chúng tôi"
 
 msgid "Affiliates"
-msgstr ""
+msgstr "Affiliates"
 
 msgid "Customer Help"
-msgstr ""
+msgstr "Hỗ trợ Khách hàng"
 
 msgid "Redeem Code"
-msgstr ""
+msgstr "Kích hoạt Voucher"
 
 #, fuzzy
 msgid "© 2021 ELSA. All Rights Reserved"
