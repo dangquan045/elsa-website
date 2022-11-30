@@ -83,6 +83,14 @@
                 height: 1441px;
             }
         {% endif %}
+        
+        {% if LANGUAGE_CODE == 'id' or LANGUAGE_CODE == 'es' %}  
+            @media (min-width: 1800px) {
+                .post-slide .post-description {
+                    min-height: 290px; 
+                }
+            }
+        {% endif %}
     </style>
 
 </head>
