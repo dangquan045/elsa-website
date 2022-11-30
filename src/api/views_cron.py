@@ -49,7 +49,9 @@ class DownloadFileRatio(View):
 def rerun_gsheet_row(row):
     try:
         func = getattr(GsheetWriter, row.function)
-        func(*json.loads(row.args), rerun=True, **json.loads(row.kwargs))
+        _kwargs = json.loads(row.kwargs)
+        _kwargs['rerun'] = True
+        func(*json.loads(row.args), **_kwargs)
     except Exception as ee:
         logger.exception(f'Gsheet Cronjob: table gsheet id: {row.id}')
 
@@ -57,10 +59,15 @@ def rerun_gsheet_row(row):
 class GheetCronDebug(View):
     # For gsheet error
     def get(self, request):
-        logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
-        rows = Gsheet.get_fail_cases()
-        # if len(rows) > 100:
-        #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
+        _id = request.GET.get('id')
+        _email = request.GET.get('email')
+        if _id:
+            rows = Gsheet.get_by_id(_id)
+        elif _email:
+            rows = Gsheet.get_by_email(_email)
+        else:
+            rows = Gsheet.get_fail_cases()
+
         row_ids = []
         for row in rows[:2]:
             row_ids.append(row.id)
