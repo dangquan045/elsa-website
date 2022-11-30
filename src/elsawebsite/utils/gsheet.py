@@ -2,12 +2,14 @@ import datetime
 import json
 import logging
 import os
+from functools import wraps
 from urllib import parse
 import traceback
 import gspread
 from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
-
+import time as tm
+from helper import profile as pf
 from api.models import Gsheet
 from configuration.data import configuration, CONFIGURATION_DEV
 from configuration.models import RevenueTrackingSheet
@@ -126,15 +128,17 @@ def create_new_client():
 
 
 _client = create_new_client()
+_sheets = {}
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
-    logger.warning(f'Gheet writing exception, saving the case to database: {traceback.format_exc()}')
+    logger.exception('Gheet writing exception, saving the case to database')
+    # logger.warning(f'Gheet writing exception, saving the case to database: {traceback.format_exc()}')
     Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs),
                reason=except_str[:100])
 
 
-RETRY_TIMES = 1  # normal 3
+RETRY_TIMES = 2
 
 
 def cond(e, times):
@@ -143,11 +147,18 @@ def cond(e, times):
     if not isinstance(e, gspread.exceptions.APIError):
         return False
     logger.warning('Exception on gsheet, retrying')
+    global _client
+    _client.login()
     return True
 
 
+@pf.run_async_in_thread
+def save_to_db():
+    pass
+
+
 _retry = create_retry_decorator_v2(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler,
-                                   pre_run_func=stop_gsheet)
+                                   pre_run_func=check_stop)
 
 
 # @create_retry_decorator(cond, waiting_time=2)
@@ -157,10 +168,13 @@ def open_sheet(sheet, worksheet=0):
         _client = create_new_client()
     else:
         try:
-            return _client.open(sheet).get_worksheet(worksheet)
+            if not _sheets.get(f'{sheet}__{worksheet}'):
+                _sheets[f'{sheet}__{worksheet}'] = _client.open(sheet).get_worksheet(worksheet)
+            return _sheets[f'{sheet}__{worksheet}']
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open(sheet).get_worksheet(worksheet)
+    _sheets[f'{sheet}__{worksheet}'] = _client.open(sheet).get_worksheet(worksheet)
+    return _sheets[f'{sheet}__{worksheet}']
 
 
 # @create_retry_decorator(cond, waiting_time=2)
@@ -170,10 +184,13 @@ def open_sheet_by_key(key, worksheet=0):
         _client = create_new_client()
     else:
         try:
-            return _client.open_by_key(key).get_worksheet(worksheet)
+            if not _sheets.get(f'{key}__{worksheet}'):
+                _sheets[f'{key}__{worksheet}'] = _client.open_by_key(key).get_worksheet(worksheet)
+            return _sheets[f'{key}__{worksheet}']
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open_by_key(key).get_worksheet(worksheet)
+    _sheets[f'{key}__{worksheet}'] = _client.open_by_key(key).get_worksheet(worksheet)
+    return _sheets.get(f'{key}__{worksheet}')
 
 
 def open_sheet_by_url(url, worksheet=0):
@@ -182,10 +199,13 @@ def open_sheet_by_url(url, worksheet=0):
         _client = create_new_client()
     else:
         try:
-            return _client.open_by_url(url).get_worksheet(worksheet)
+            if not _sheets.get(f'{url}__{worksheet}'):
+                _sheets[f'{url}__{worksheet}'] = _client.open_by_url(url).get_worksheet(worksheet)
+            return _sheets[f'{url}__{worksheet}']
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open_by_url(url).get_worksheet(worksheet)
+    _sheets[f'{url}__{worksheet}'] = _client.open_by_url(url).get_worksheet(worksheet)
+    return _sheets.get(f'{url}__{worksheet}')
 
 
 def is_exist(value, url, worksheet=0):
