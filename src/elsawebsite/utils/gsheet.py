@@ -430,7 +430,7 @@ def post_to_gsheet_paypal(*args, rerun=False, **kwargs):
 
 def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                                package_dict=None, lead_source=''):
+                                package_dict=None, lead_source='', worksheet=0):
     rows = []
     if package_dict is None:
         package_dict = {}
