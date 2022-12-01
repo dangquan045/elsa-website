@@ -36,6 +36,7 @@ class DbGsheet(models.Model):
     sheet_name = models.CharField(max_length=200)
     row = JSONField(null=True, blank=True)
     email = models.CharField(max_length=100, null=True, blank=True)
+    flag = models.BooleanField(default=True, null=True, blank=True)
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
 
