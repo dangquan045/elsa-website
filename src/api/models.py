@@ -32,6 +32,24 @@ class Raffle(models.Model):
         return cls.objects.create(email=email)
 
 
+class DbGsheet(models.Model):
+    sheet_name = models.CharField(max_length=200)
+    row = JSONField(null=True, blank=True)
+    email = models.CharField(max_length=100, null=True, blank=True)
+    flag = models.BooleanField(default=True, null=True, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def new(cls, sheet_name, row, email):
+        return cls.objects.create(sheet_name=sheet_name, row=row, email=email[:100])
+
+    @classmethod
+    def news(cls, sheet_name, rows, email):
+        objs = [cls(sheet_name=sheet_name, row=row, email=email[:100]) for row in rows]
+        return cls.objects.bulk_create(objs)
+
+
 class Gsheet(models.Model):
     function = models.CharField(max_length=60)
     args = models.CharField(max_length=1000)
@@ -46,6 +64,14 @@ class Gsheet(models.Model):
 
     def __str__(self):
         return f'{self.function}(args={self.args}, kwargs={self.kwargs})'
+
+    @classmethod
+    def get_by_id(cls, id):
+        return cls.objects.filter(id=id, flag=False)
+
+    @classmethod
+    def get_by_email(cls, email):
+        return cls.objects.filter(id=email, flag=False)
 
     @classmethod
     def get_fail_cases(cls):

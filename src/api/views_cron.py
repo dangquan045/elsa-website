@@ -45,19 +45,34 @@ class DownloadFileRatio(View):
         }), content_type='application/json', status=200)
 
 
+@pf.run_async_in_thread
+def rerun_gsheet_row(row):
+    try:
+        func = getattr(GsheetWriter, row.function)
+        _kwargs = json.loads(row.kwargs)
+        _kwargs['rerun'] = True
+        func(*json.loads(row.args), **_kwargs)
+    except Exception as ee:
+        logger.exception(f'Gsheet Cronjob: table gsheet id: {row.id}')
+
+
 class GheetCronDebug(View):
     # For gsheet error
     def get(self, request):
-        logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
-        rows = Gsheet.get_fail_cases()
-        # if len(rows) > 100:
-        #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
+        _id = request.GET.get('id')
+        _email = request.GET.get('email')
+        if _id:
+            rows = Gsheet.get_by_id(_id)
+        elif _email:
+            rows = Gsheet.get_by_email(_email)
+        else:
+            rows = Gsheet.get_fail_cases()
+
         row_ids = []
-        for row in rows[:3]:
+        for row in rows[:2]:
             row_ids.append(row.id)
             row.flag = True
             row.save()
-
             if row.function == 'special_sheets':
                 if row.reason \
                         == "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}" \
@@ -67,22 +82,8 @@ class GheetCronDebug(View):
                     # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
                     #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')
                     continue
-            try:
-                tm.sleep(1)
-                func = getattr(GsheetWriter, row.function)
-                func(*json.loads(row.args), **json.loads(row.kwargs))
-            # except gspread.exceptions.APIError as e:
-            #     logger.exception('Gsheet Cronjob')
-            #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'gspread.exceptions.APIError: {e}')
-            #     return HttpResponse(json.dumps({
-            #         'error': str(e),
-            #     }), content_type='application/json', status=200)
-            except Exception as ee:
-                # should only db error since all gsheet function is silent by decorator with exception handler
-                email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'table gsheet id: {row.id} exceptions: {ee}',
-                                bcc_to_admins=False)
-                logger.exception('Gsheet Cronjob')
-                pass
+            tm.sleep(2)
+            rerun_gsheet_row(row)
         return HttpResponse(json.dumps({
             'job': 'finish',
             'rows': row_ids
@@ -100,7 +101,9 @@ class GheetCron(View):
         rows = Gsheet.get_fail_cases()
         # if len(rows) > 100:
         #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
+        row_ids = []
         for row in rows[:3]:
+            row_ids.append(row.id)
             row.flag = True
             row.save()
             if row.function == 'special_sheets':
@@ -112,24 +115,11 @@ class GheetCron(View):
                     # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
                     #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')
                     continue
-            try:
-                tm.sleep(1)
-                func = getattr(GsheetWriter, row.function)
-                func(*json.loads(row.args), **json.loads(row.kwargs))
-            # except gspread.exceptions.APIError as e:
-            #     logger.exception('Gsheet Cronjob')
-            #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'gspread.exceptions.APIError: {e}')
-            #     return HttpResponse(json.dumps({
-            #         'error': str(e),
-            #     }), content_type='application/json', status=200)
-            except Exception as ee:
-                # should only db error since all gsheet function is silent by decorator with exception handler
-                email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'table gsheet id: {row.id} exceptions: {ee}',
-                                bcc_to_admins=False)
-                logger.exception('Gsheet Cronjob')
-                pass
+            tm.sleep(2)
+            rerun_gsheet_row(row)
         return HttpResponse(json.dumps({
             'job': 'finish',
+            'rows': row_ids
         }), content_type='application/json', status=200)
 
 

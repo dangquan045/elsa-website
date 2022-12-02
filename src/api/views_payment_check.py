@@ -433,7 +433,7 @@ class RerunBotcakeMomo(View):
                         'crm_type': 'LEAD',
                         'order_id': order_id,
                         'amount': check[1]['amount'],
-                        'discount_code': json_data.get('Discount_Code_Selling_Price', 'TELVI'),
+                        'discount_code': json_data.get('Discount_Code_Selling_Price', 'VNBOT'),
                         'price_reducing_code': '',
                         'lead_source': json_data['Lead_Source'] or 'BOTCAKE',
                         'membership': zoho.get_membership(json_data),

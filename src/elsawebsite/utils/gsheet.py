@@ -2,13 +2,15 @@ import datetime
 import json
 import logging
 import os
+from functools import wraps
 from urllib import parse
 import traceback
 import gspread
 from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
-
-from api.models import Gsheet
+import time as tm
+from helper import profile as pf
+from api.models import Gsheet, DbGsheet
 from configuration.data import configuration, CONFIGURATION_DEV
 from configuration.models import RevenueTrackingSheet
 from helper.profile import create_retry_decorator, create_retry_decorator_v2
@@ -126,15 +128,17 @@ def create_new_client():
 
 
 _client = create_new_client()
+_sheets = {}
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
-    logger.warning(f'Gheet writing exception, saving the case to database: {traceback.format_exc()}')
+    logger.exception('Gheet writing exception, saving the case to database')
+    # logger.warning(f'Gheet writing exception, saving the case to database: {traceback.format_exc()}')
     Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs),
                reason=except_str[:100])
 
 
-RETRY_TIMES = 1  # normal 3
+RETRY_TIMES = 2
 
 
 def cond(e, times):
@@ -143,11 +147,13 @@ def cond(e, times):
     if not isinstance(e, gspread.exceptions.APIError):
         return False
     logger.warning('Exception on gsheet, retrying')
+    global _client
+    _client.login()
     return True
 
 
 _retry = create_retry_decorator_v2(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler,
-                                   pre_run_func=stop_gsheet)
+                                   pre_run_func=check_stop)
 
 
 # @create_retry_decorator(cond, waiting_time=2)
@@ -157,10 +163,13 @@ def open_sheet(sheet, worksheet=0):
         _client = create_new_client()
     else:
         try:
-            return _client.open(sheet).get_worksheet(worksheet)
+            if not _sheets.get(f'{sheet}__{worksheet}'):
+                _sheets[f'{sheet}__{worksheet}'] = _client.open(sheet).get_worksheet(worksheet)
+            return _sheets[f'{sheet}__{worksheet}']
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open(sheet).get_worksheet(worksheet)
+    _sheets[f'{sheet}__{worksheet}'] = _client.open(sheet).get_worksheet(worksheet)
+    return _sheets[f'{sheet}__{worksheet}']
 
 
 # @create_retry_decorator(cond, waiting_time=2)
@@ -170,10 +179,13 @@ def open_sheet_by_key(key, worksheet=0):
         _client = create_new_client()
     else:
         try:
-            return _client.open_by_key(key).get_worksheet(worksheet)
+            if not _sheets.get(f'{key}__{worksheet}'):
+                _sheets[f'{key}__{worksheet}'] = _client.open_by_key(key).get_worksheet(worksheet)
+            return _sheets[f'{key}__{worksheet}']
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open_by_key(key).get_worksheet(worksheet)
+    _sheets[f'{key}__{worksheet}'] = _client.open_by_key(key).get_worksheet(worksheet)
+    return _sheets.get(f'{key}__{worksheet}')
 
 
 def open_sheet_by_url(url, worksheet=0):
@@ -182,10 +194,13 @@ def open_sheet_by_url(url, worksheet=0):
         _client = create_new_client()
     else:
         try:
-            return _client.open_by_url(url).get_worksheet(worksheet)
+            if not _sheets.get(f'{url}__{worksheet}'):
+                _sheets[f'{url}__{worksheet}'] = _client.open_by_url(url).get_worksheet(worksheet)
+            return _sheets[f'{url}__{worksheet}']
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open_by_url(url).get_worksheet(worksheet)
+    _sheets[f'{url}__{worksheet}'] = _client.open_by_url(url).get_worksheet(worksheet)
+    return _sheets.get(f'{url}__{worksheet}')
 
 
 def is_exist(value, url, worksheet=0):
@@ -223,6 +238,14 @@ def modify_prefix(discount_code, method):
     #     prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
     #     prefix = prefix if prefix != 'APPVI' else 'APPVI01'
     return prefix
+
+
+@pf.run_async_in_thread
+def save_to_db(rows, sheet_name, email):
+    try:
+        DbGsheet.news(sheet_name, rows, email)
+    except:
+        logger.exception('gsheet save_to_db')
 
 
 def _insert_rows(rows, sheet):
@@ -283,9 +306,10 @@ def create_rows_post_to_gsheet_payoo(tx, discount_percent, voucher_list, custome
 
 
 @_retry
-def post_to_gsheet_payoo(*args, **kwargs):
+def post_to_gsheet_payoo(*args, rerun=False, **kwargs):
     rows = create_rows_post_to_gsheet_payoo(*args, **kwargs)
-
+    if not rerun:
+        save_to_db(rows, 'post_to_gsheet_payoo', args[3])
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
                               worksheet=get_automated_voucher_record_payoo_year_sheet())
     _insert_rows(rows, sheet)
@@ -343,16 +367,18 @@ def create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, c
 @_retry
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
                                device, phone, method, formatted_date='', month='', price_reducing_code='',
-                               package_dict=None, lead_source='', order_id=''):
+                               package_dict=None, lead_source='', order_id='', rerun=False):
     rows = create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email,
                                                   discount_code, membership, amt, device, phone, method,
                                                   formatted_date=formatted_date, month=month,
                                                   price_reducing_code=price_reducing_code, package_dict=package_dict,
                                                   lead_source=lead_source, order_id=order_id)
+    if not rerun:
+        save_to_db(rows, 'post_to_rev_tracking_payoo', customer_email)
     sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=1)
     _insert_rows(rows, sheet)
 
-    special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
+    special_sheets(tx, membership, voucher_list, customer_email, discount_code, amt, discount_percent,
                    formatted_date=formatted_date, method=method,
                    price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
@@ -392,8 +418,11 @@ def create_rows_post_to_gsheet_paypal(tx, discount_percent, voucher_list, custom
 
 
 @_retry
-def post_to_gsheet_paypal(*args, **kwargs):
+def post_to_gsheet_paypal(*args, rerun=False, **kwargs):
     rows = create_rows_post_to_gsheet_paypal(*args, **kwargs)
+    if not rerun:
+        customer_email = parse.unquote(args[3])
+        save_to_db(rows, 'post_to_gsheet_paypal', customer_email)
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
                        worksheet=get_automated_voucher_record_paypal_year_sheet())
     _insert_rows(rows, sheet)
@@ -401,7 +430,7 @@ def post_to_gsheet_paypal(*args, **kwargs):
 
 def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                                package_dict=None, lead_source=''):
+                                package_dict=None, lead_source='', worksheet=0):
     rows = []
     if package_dict is None:
         package_dict = {}
@@ -441,17 +470,18 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                                package_dict=None, lead_source='', worksheet=0):
-
+                                package_dict=None, lead_source='', worksheet=0, rerun=False):
+    customer_email = parse.unquote(customer_email)
     rows = create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list,
                                                    customer_email, discount_code, membership,
                                                    amt=amt, formatted_date=formatted_date, device=device,
                                                    price_reducing_code=price_reducing_code, method=method,
                                                    package_dict=package_dict, lead_source=lead_source)
-
+    if not rerun:
+        save_to_db(rows, 'post_to_rev_tracking_paypal', customer_email)
     sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=worksheet)
     _insert_rows(rows, sheet)
-    special_sheets(membership, voucher_list, customer_email, discount_code,
+    special_sheets(tx, membership, voucher_list, customer_email, discount_code,
                    amt, discount_percent, formatted_date=formatted_date, method=method,
                    price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
@@ -491,8 +521,8 @@ def create_rows_special_sheets(membership, voucher_list, customer_email, discoun
 
 
 @_retry
-def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
-                   method='paypal', price_reducing_code='', package_dict=None, lead_source=''):
+def special_sheets(tx, membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
+                   method='paypal', price_reducing_code='', package_dict=None, lead_source='', rerun=False):
     if stop_gsheet_affiliate:
         raise ValueError('Intended Stop')
     if package_dict is None:
@@ -509,6 +539,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                                                   discount_percent, formatted_date=formatted_date, method=method,
                                                   price_reducing_code=price_reducing_code, package_dict=package_dict,
                                                   lead_source=lead_source)
+        if not rerun:
+            save_to_db(rows, 'special_sheets', customer_email)
         _insert_rows(rows, _sheet_)
 
     def is_ambassador():
@@ -651,8 +683,11 @@ def create_rows_post_to_tracking_vat(deal_date, vat_number, vat_company, vat_nam
 
 
 @_retry
-def post_to_tracking_vat(*args, **kwargs):
+def post_to_tracking_vat(*args, rerun=False, **kwargs):
     rows = create_rows_post_to_tracking_vat(*args, **kwargs)
+    # if not rerun:
+    #     customer_email = args[10]
+    #     save_to_db(rows, 'post_to_tracking_vat', customer_email)
     sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
     _insert_rows(rows, sheet)
 
@@ -660,7 +695,8 @@ def post_to_tracking_vat(*args, **kwargs):
 @_retry
 def post_to_tracking_hubspot(gsheet_id, worksheet=0, type_of_contact=None, firstname=None, lastname=None, email=None,
                              phone=None, company=None, expected_number_of_learners=None, message=None, submitted_at=None,
-                             deal_name=None, hs_forecast_amount=None, create_date=None, deal_stage=None, close_date=None):
+                             deal_name=None, hs_forecast_amount=None, create_date=None, deal_stage=None, close_date=None
+                             , rerun=False):
     tracking_sheet = open_sheet_by_key(gsheet_id, worksheet)
     if worksheet == 0:
         row = [type_of_contact, firstname, lastname, email, phone, company, expected_number_of_learners, message, submitted_at]
@@ -670,7 +706,7 @@ def post_to_tracking_hubspot(gsheet_id, worksheet=0, type_of_contact=None, first
 
 
 @_retry
-def post_to_id_lead(*args):
+def post_to_id_lead(*args, rerun=False):
     tracking_sheet = open_sheet_by_key(settings.ID_LEAD_SHEET, worksheet=0)
     row = [*args]
     tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
