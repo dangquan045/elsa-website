@@ -86,10 +86,14 @@ class LeadsAbstract(models.Model):
 				'Discount_Code_Selling_Price': extra.get('Discount_Code_Selling_Price'),
 				'Amount': extra.get('Amount'),
 				'Package': extra.get('Package'),
-				'quantity_package': extra.get('quantity_package')
+				'quantity_package': extra.get('quantity_package'),
+				'user_ip': extra.get('user_ip', ''),
+				'query_dict': extra.get('query_dict', {}),
+				'cookie': extra.get('cookie', {}),
 			}
 		except:
-			return None
+			return {}
+
 
 class Leads(LeadsAbstract):
 	class Meta:
@@ -164,10 +168,13 @@ class LeadsFakeAbstract(models.Model):
 				'Discount_Code_Selling_Price': extra.get('Discount_Code_Selling_Price'),
 				'Amount': extra.get('Amount'),
 				'Package': extra.get('Package'),
-				'quantity_package': extra.get('quantity_package')
+				'quantity_package': extra.get('quantity_package'),
+				'user_ip': extra.get('user_ip', ''),
+				'query_dict': extra.get('query_dict', {}),
+				'cookie': extra.get('cookie', {}),
 			}
 		except:
-			return None
+			return {}
 
 
 class LeadsFake(LeadsFakeAbstract):

@@ -71,7 +71,12 @@ class MultiMembership(BaseVoucherPayment):
             [f'{memberships[name]} x {name}' for name in memberships if memberships[name]])
 
     def get_discount_percent(self, discount_code, currency, amt, membership):
-        return self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)['discount_percent']
+        _ = self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
+        try:
+            base_price = _['base_price']
+            return 100 - round(amt * 100 / base_price)
+        except:
+            return _['discount_percent']
 
     def get_first_discount_multiple_membership_info_dict(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
@@ -881,6 +886,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 'phone': user_info.get('phone'),
                 'name': user_info.get('name'),
                 'email': user_info.get('email'),
+                'package_dict': package_dict
             }
             Affiliate.success_payment_postback(lead_source, lead_id, web_tracking_lead_source=web_tracking_lead_source,
                                                payment_info=payment_info, method=method.upper(), close='won')

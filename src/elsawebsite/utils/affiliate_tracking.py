@@ -84,12 +84,19 @@ def _get_click_id(record_id, cookie=None, query_dict=None, query_key='click_id',
         click_id = cookie.get(cookie_key)
 
     if not click_id:
-        _ = TrackingLeadSource.get_tracking(record_id)
-        if _ and _.data:
-            data = _.data
-            click_id = data.get('query_dict', {}).get(query_key, '')
-            if not click_id:
-                click_id = data.get('cookie', {}).get(cookie_key, '')
+        if not record_id.startswith(settings.NON_ZOHO_PREFIX):
+            json_data = Leads.get(record_id)
+        else:
+            json_data = LeadsFake.get(record_id)
+        if json_data:
+            click_id = json_data.get('query_dict', {}).get(query_key, '')
+        if not click_id:
+            _ = TrackingLeadSource.get_tracking(record_id)
+            if _ and _.data:
+                data = _.data
+                click_id = data.get('query_dict', {}).get(query_key, '')
+                if not click_id:
+                    click_id = data.get('cookie', {}).get(cookie_key, '')
     return click_id
 
 
@@ -258,13 +265,14 @@ class AccessTrade(AccessTradeAPI):
     create_new_order = True
     close_won = True
     close_lost = True  # close lost on CRM hook update
-    get_lead = False  # do not send lead info to Affiliate after form submit
+    send_lead_to_aff = False  # do not send lead info to Affiliate after form submit
     elsa_crm = True   # send lead info to CRM after form submit
+    allow_cod = settings.AFFILIATE_NOT_ALLOW_COD
 
     @classmethod
     def success_payment_order(cls, record_id, web_tracking_lead_source='', payment_info={}, method='COD', close='won', cookie=None):
         # Create order and close it (using when payment finish)
-        if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
+        if method == "COD" and cls.allow_cod:
             return
         package = payment_info.get('membership')
         try:
@@ -363,7 +371,7 @@ class Adpia(AccessTrade):
     create_new_order = True
     close_won = True
     close_lost = True
-    get_lead = False    # not send lead info to Affiliate after form submit
+    send_lead_to_aff = False    # not send lead info to Affiliate after form submit
     elsa_crm = True
 
     @classmethod
@@ -422,7 +430,7 @@ class Dinos(AccessTrade):
     create_new_order = False
     close_won = True
     close_lost = False
-    get_lead = False    # not send lead info to Affiliate after form submit
+    send_lead_to_aff = False    # not send lead info to Affiliate after form submit
     elsa_crm = True
 
     @classmethod
@@ -486,11 +494,11 @@ class Rentracks(AccessTrade):
     create_new_order = False
     close_won = True
     close_lost = True
-    get_lead = True  # send lead info to Affiliate after form submit
+    send_lead_to_aff = True  # send lead info to Affiliate after form submit
     elsa_crm = False
 
     @classmethod
-    def save_lead(cls, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+    def save_lead(cls, request_id, name, phone, email, membership, order_info, query_dict=None, cookie=None, **kwargs):
         click_id = ''
         if query_dict:
             click_id = query_dict.get(cls.query_key)
@@ -577,7 +585,7 @@ class AccessTradeCPQL(AccessTrade):
     create_new_order = True
     close_won = True
     close_lost = False  # do not close lost on CRM hook update
-    get_lead = True  # send lead info to Affiliate after form submit
+    send_lead_to_aff = True  # send lead info to Affiliate after form submit
     elsa_crm = True
 
     @classmethod
@@ -749,7 +757,7 @@ class AccessTradeCPQL(AccessTrade):
         return cls.close_order(record_id, close='lost', create_new_order=False, reason='paid immediate')
 
     @classmethod
-    def save_lead(cls, lead_id, name, phone, email, membership, order_info, query_dict=None, cookie=None):
+    def save_lead(cls, lead_id, name, phone, email, membership, order_info, query_dict=None, cookie=None, **kwargs):
         if lead_id.startswith(settings.NON_ZOHO_PREFIX):
             return None
         order_info.update({
@@ -759,6 +767,128 @@ class AccessTradeCPQL(AccessTrade):
         })
         return cls.new_order(lead_id,  cookie=cookie, query_dict=query_dict,
                              method='COD', order_info=order_info)
+
+
+class Ecomobi(AccessTrade):
+    # https://docs.google.com/document/d/1p0IyI7Sg5DrIWoHRqUqI3n6eSCzwsTuTNQEe-65FHhc/edit
+    # https://docs.google.com/document/d/1PAity9ANajR2aDkRKo_gN9tZ-HO52u8LD27Bg1x0ckg/edit
+    headers = {}
+    class_name = 'Ecomobi'
+    lower_security = False
+    domain = ''
+    url = settings.ECOMOBI_API
+    url_create = url
+    url_update = url
+    create_method = 'post'
+    close_method = 'post'
+    query_key = 'traffic_id'  # query param appear on landing page url, eg. ?click_id=
+    cookie_key = 'eco_traffic_id'  # cookie key that affiliate script use to save click_id
+    create_new_order = False
+    close_won = True
+    close_lost = False  # do not close lost on CRM hook update
+    send_lead_to_aff = False  # send lead info to Affiliate after form submit
+    elsa_crm = True
+    allow_cod = False
+
+    @classmethod
+    def _prepare_close_body(cls, transaction_id, product_code='', close='won',
+                            click_id='', reason='', price=0, discount=0,
+                            name='',
+                            phone='',
+                            c_email='',
+                            payment_info={},
+                            user_ip=''
+                            ):
+        _tmp = timezone.now() + timedelta(hours=7)
+        transaction_time = _tmp.strftime("%Y-%m-%d %H:%M:%S")
+        package_dict = payment_info.get('package_dict')
+        if package_dict:
+            products = [
+                {
+                    "id": key,
+                    "sku": key,
+                    "name": key,
+                    "category_id": item['product_type'],
+                    "category_name": item['product_type'],
+                    "price": item['price'],
+                    "quantity": item['quantity'],
+                    "commission": item['amount'] * 0.2,
+                    "status_code": 1,
+                    "link": 'http://vn.elsaspeak.com/ecomobi',
+                    "note": '',
+                }
+                for key, item in package_dict.items()
+            ]
+        else:
+            products = [{
+                "id": product_code,
+                "sku": product_code,
+                "name": product_code,
+                "category_id": product_code,
+                "category_name": product_code,
+                "price": price,
+                "quantity": 1,
+                "commission": price * 0.2,
+                "status_code": 1,
+                "link": 'http://vn.elsaspeak.com/ecomobi',
+                "note": '',
+            }]
+        return {
+              "token": settings.ECOMOBI_TOKEN,
+              "offer_id" : settings.ECOMOBI_OFFER_ID,
+              "transaction_id": transaction_id,
+              "transaction_time" : transaction_time,
+              "session_ip": user_ip,
+              "traffic_id": click_id,
+              "discount":  discount,
+              "products":   products
+            }
+
+    @classmethod
+    def success_payment_order(cls, record_id, web_tracking_lead_source='', payment_info={}, method='COD', close='won',
+                              cookie=None):
+        # Create order and close it (using when payment finish)
+        if method == "COD" and cls.allow_cod:
+            return
+        package = payment_info.get('membership')
+        try:
+            transaction_id = record_id
+            price = payment_info.get('price')
+            discount = payment_info.get('discount')
+            phone = payment_info.get('phone')
+            click_id = ''
+            user_ip = ''
+            if not record_id.startswith(settings.NON_ZOHO_PREFIX):
+                json_data = Leads.get(record_id)
+            else:
+                json_data = LeadsFake.get(record_id)
+            if json_data:
+                user_ip = json_data.get('user_ip', '')
+                click_id = json_data.get('query_dict', {}).get(cls.query_key, '')
+                if not click_id:
+                    click_id = json_data.get('cookie', {}).get(cls.cookie_key, '')
+
+            if not click_id:
+                _ = TrackingLeadSource.get_tracking(record_id)
+                if _ and _.data:
+                    data = _.data
+                    user_ip = user_ip or data.get('user_ip', '')
+                    click_id = data.get('query_dict', {}).get(cls.query_key, '')
+                    if not click_id:
+                        click_id = data.get('cookie', {}).get(cls.cookie_key, '')
+
+            if close == 'won':
+                return cls.close_order_api(transaction_id, product_code=package, close=close,
+                                           click_id=click_id, reason='', price=price, discount=discount,
+                                           name=payment_info.get('name'),
+                                           phone=phone,
+                                           c_email=payment_info.get('email'),
+                                           payment_info=payment_info,
+                                           user_ip=user_ip)
+
+        except:
+            logger.exception('accesstrade_order')
+            raise
 
 
 class AffTest(Rentracks):
@@ -782,6 +912,7 @@ def get_class(lead_source):
         'Affiliate_Rentracks': Rentracks,
         'Affiliate_TESTING': AffTest,
         'VNCO_ACCESSTRADE': AccessTradeCPQL,
+        'VNCO_ECOMOBI': Ecomobi,
     }
     return _.get(lead_source)
 
@@ -856,7 +987,7 @@ class AffiliateNonAsync:
         c = get_class(lead_source)
         if c:
             return {
-                'send_lead_to_aff': c.get_lead,  # send lead info to Affiliate after form submit
+                'send_lead_to_aff': c.send_lead_to_aff,  # send lead info to Affiliate after form submit
                 'send_lead_to_elsa_crm': c.elsa_crm   # send lead info to CRM after form submit
             }
         else:
@@ -864,10 +995,10 @@ class AffiliateNonAsync:
 
     @staticmethod
     def new_lead_postback(lead_source, request_id, name, phone, email, membership, order_info, query_dict=None,
-                          cookie=None):
+                          cookie=None, **kwargs):
         # For landing page form submit (to payment page)
         return _save_lead(lead_source, request_id, name, phone, email, membership, order_info, query_dict=query_dict,
-                          cookie=cookie)
+                          cookie=cookie, **kwargs)
 
     @staticmethod
     def new_order_postback(lead_source, lead_id, web_tracking_lead_source='', cookie=None, method="COD"):
@@ -900,10 +1031,11 @@ class AffiliateNonAsync:
 class Affiliate:
     @staticmethod
     def saving_lead_option(lead_source):
+        # To check if send lead to CRM or to the partner
         c = get_class(lead_source)
         if c:
             return {
-                'send_lead_to_aff': c.get_lead,  # send lead info to Affiliate after form submit
+                'send_lead_to_aff': c.send_lead_to_aff,  # send lead info to Affiliate after form submit
                 'send_lead_to_elsa_crm': c.elsa_crm
             }
         else:
@@ -911,17 +1043,21 @@ class Affiliate:
 
     @staticmethod
     def new_lead_postback(*args, **kwargs):
+        # To be called on lead submissions (new lead created) if send_lead_to_aff = True (send_lead_to_aff=True)
         return AffiliateNonAsync.new_lead_postback(*args, **kwargs)
 
     @staticmethod
     @pf.run_async_in_thread
     def new_order_postback(*args, **kwargs):
+        # To be called on new order creations (for now: applying for COD order only)
         return AffiliateNonAsync.new_order_postback(*args, **kwargs)
 
     @staticmethod
     def crm_postback_lost(*args, **kwargs):
+        # To be called on order closing lost (COD)
         return AffiliateNonAsync.crm_postback_lost(*args, **kwargs)
 
     @staticmethod
     def success_payment_postback(*args, **kwargs):
+        # To be called on success payment (online payment (create and close at the sametime) + COD)
         return AffiliateNonAsync.success_payment_postback(*args, **kwargs)
