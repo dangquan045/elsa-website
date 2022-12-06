@@ -33,7 +33,7 @@ from discount.models import DiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
-from elsawebsite.utils import fpt, voucher_util, payment_portal
+from elsawebsite.utils import fpt, voucher_util, payment_portal, get_country
 from elsawebsite.utils import (
     send_to_fpt_cod, Shipment,
     zoho, s3, email
@@ -1710,3 +1710,8 @@ class ApplicationForm(BaseLandingPageView):
 class ElsaGlobalConfig(View):
     def get(self, request):
         return JsonResponse({'elsa_info': get_elsa_info()})
+
+
+class GetIP(View):
+    def get(self, request):
+        return JsonResponse({'ip': real_ip(request), 'country': get_country(request)})
