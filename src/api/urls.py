@@ -99,6 +99,7 @@ urlpatterns = [
     url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
     url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
     url(r"^elsa-config$", views.ElsaGlobalConfig.as_view(), name="elsa-config"),
+    url(r"^get-ip$", views.GetIP.as_view(), name="get-ip"),
     url(r"^campaign/k12$", views_campaign.registerCampaignK12.as_view(), name="campaign-registration"),
     url(r"^get-user-by-email$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_account.GetUserByEmail.as_view()), name="get-user-by-email"),
     url(r"^get-crm-info$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_crm.CrmInfo.as_view()),
