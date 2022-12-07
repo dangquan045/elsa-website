@@ -495,7 +495,7 @@ class PayPal(NewPayPal):
             # if settings.ENVIRON == 'PROD':
             #     email.send_mail_async(settings.ADMIN_MAILS,
             #                           'Pending Payment',
-            #                           f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}')
+            #                           f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}', bcc_to_admins=False)
             self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
 
         if not paypal_data or response_status != 'SUCCESS':
@@ -505,7 +505,7 @@ class PayPal(NewPayPal):
             return self.fail_case(request)
         if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
-                                  f'{paypal_data} {request.GET.dict()}')
+                                  f'{paypal_data} {request.GET.dict()}', bcc_to_admins=False)
             return self.fail_case(request)
 
         logger.info(f'/paypal1 tx: {tx} data: {paypal_data}')
@@ -535,7 +535,7 @@ class PayPal(NewPayPal):
         else:
             logger.error(f'Paypal data do not have item_number {paypal_data}')
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check item_number',
-                                  f'{paypal_data} {request.GET.dict()}')
+                                  f'{paypal_data} {request.GET.dict()}', bcc_to_admins=False)
 
         # OLD paypal method
         discount_code = item_number
@@ -654,7 +654,7 @@ class PaypalNotify(NewPayPal):
         if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
             logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
-                                  f'{paypal_data} {request.POST.dict()}')
+                                  f'{paypal_data} {request.POST.dict()}', bcc_to_admins=False)
             return HttpResponse('[accepted]')
 
         issue = None
@@ -662,7 +662,7 @@ class PaypalNotify(NewPayPal):
         if agent and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
             logger.warning(f'paypal case need to check agent: {agent} {data}')
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check agent',
-                                  f' {agent} {data}')
+                                  f' {agent} {data}', bcc_to_admins=False)
             issue = 'agent'
 
         if float(paypal_data['mc_gross']) <= 0:
@@ -697,7 +697,7 @@ class PaypalNotify(NewPayPal):
                     if not self.is_match(paypal_data, _amt, order_no, _membership, _currency, signature):
                         logger.warning(f'Paypal fail case not matched: {paypal_data}')
                         email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check matching',
-                                              f'{paypal_data}')
+                                              f'{paypal_data}', bcc_to_admins=False)
                         issue = 'matching'
 
                 except:

@@ -208,7 +208,7 @@ class AccessTradeAPI:
             if res.status_code != 200:
                 email.send_mail_async(settings.ADMIN_MAILS, cls.class_name,
                                       f'{cls.class_name} api method {method} url {res.url}'
-                                      f' body {body} {res.status_code} {res.text}')
+                                      f' body {body} {res.status_code} {res.text}', bcc_to_admins=False)
                 raise AffiliateException(f'status_code: {res.status_code}')
             return res
 

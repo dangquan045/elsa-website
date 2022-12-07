@@ -431,7 +431,7 @@ def call_adpia_api(body):
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
         email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
-                              f'adpia api {body} {res.text} {res.status_code}')
+                              f'adpia api {body} {res.text} {res.status_code}', bcc_to_admins=False)
         raise AffiliateException(f'status_code: {res.status_code}')
 
 
@@ -555,7 +555,7 @@ def call_dinos_api(body):
     logger.info(f'dinos api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
         email.send_mail_async(settings.ADMIN_MAILS, 'dinos',
-                              f'dinos api {body} {res.text} {res.status_code}')
+                              f'dinos api {body} {res.text} {res.status_code}', bcc_to_admins=False)
         raise AffiliateException(f'status_code: {res.status_code}')
 
 

@@ -126,7 +126,7 @@ class Test(unittest.TestCase):
             record_id = 'lead_id'
             for method in methods:
                 for lead_source in self._:
-                    res = Affiliate.postback_new(lead_source, 'web_tracking_lead_source', record_id, cookie=self.cookie,
+                    res = Affiliate.new_order_postback(lead_source, record_id, 'web_tracking_lead_source', cookie=self.cookie,
                                                  method=method)
                     if not self.classes[lead_source].create_new_order:
                         self.assertTrue(res is None)
@@ -159,7 +159,7 @@ class Test(unittest.TestCase):
             record_id = 'lead_id'
             for method in methods:
                 for lead_source in self._:
-                    res = Affiliate.cod_postback_lost(lead_source, '', record_id,
+                    res = Affiliate.crm_postback_lost(lead_source, '', record_id,
                                                   membership=lead_data['data'][0]["Package"], price=0, reason="",
                                                   cookie=self.cookie)
                     if not self.classes[lead_source].close_lost:
@@ -206,7 +206,7 @@ class Test(unittest.TestCase):
                     }
 
                     # close won
-                    res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
+                    res = Affiliate.success_payment_postback(lead_source, '', record_id, payment_info, method=method.upper(),
                                              cookie=self.cookie, close='won')
                     if method == "COD" and settings.AFFILIATE_NOT_ALLOW_COD:
                         self.assertTrue(res is None)
@@ -234,7 +234,7 @@ class Test(unittest.TestCase):
                     self.assertEqual(self.get_value(body, self.status[lead_source][0]), self.status[lead_source][1])
 
                     # not close
-                    res = Affiliate.postback(lead_source, '', record_id, payment_info, method=method.upper(),
+                    res = Affiliate.success_payment_postback(lead_source, '', record_id, payment_info, method=method.upper(),
                                              cookie=self.cookie, close=False)
                     if not self.classes[lead_source].create_new_order:
                         return
