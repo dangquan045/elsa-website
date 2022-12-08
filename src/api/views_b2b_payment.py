@@ -61,26 +61,26 @@ class CheckPaypal(NewPayPal):
             obj = PaypalB2BOrder.get(order_id)
             if not obj:
                 email.send_mail_async(settings.ADMIN_MAILS, 'b2b paypal case need to check order_id',
-                                      f'{transaction_id} {order_id}')
+                                      f'{transaction_id} {order_id}', bcc_to_admins=False)
                 return HttpResponse('Not Found!', status=400)
             if obj.transaction_id == transaction_id:
                 return HttpResponse('Processed', status=201)
             elif obj.transaction_id:
                 email.send_mail_async(settings.ADMIN_MAILS, 'b2b paypal case need to check transaction_id',
-                                      f'{transaction_id} {order_id}')
+                                      f'{transaction_id} {order_id}', bcc_to_admins=False)
                 return HttpResponse('Not Found!', status=400)
 
             response_status, paypal_data = self.get_paypal_data(tx)
             if paypal_data.get('payment_status') == 'Pending':
                 email.send_mail_async(settings.ADMIN_MAILS, 'b2b paypal case need to check payment_status',
-                                      f'{paypal_data} {order_id}')
+                                      f'{paypal_data} {order_id}', bcc_to_admins=False)
                 self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
                 obj.status = 'Pending'
                 obj.transaction_id = transaction_id
                 obj.save()
             if not paypal_data or response_status != 'SUCCESS':
                 email.send_mail_async(settings.ADMIN_MAILS, 'b2b paypal case need to check transaction_id',
-                                      f'{transaction_id} {order_id}')
+                                      f'{transaction_id} {order_id}', bcc_to_admins=False)
                 return HttpResponse('Not Found!', status=400)
 
             if not self.is_match(paypal_data, obj):

@@ -496,7 +496,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
         else:
-            page_template = 'pages/payment/new-vn.html'
+            page_template = 'emails/vn-speech-analyzer/email-voucher-vn.html'
         return page_template
 
     def post_to_gsheet(self, *args, **kwargs):
