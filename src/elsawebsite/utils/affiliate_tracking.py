@@ -867,6 +867,8 @@ class Ecomobi(AccessTrade):
                 click_id = json_data.get('query_dict', {}).get(cls.query_key, '')
                 if not click_id:
                     click_id = json_data.get('cookie', {}).get(cls.cookie_key, '')
+                if not user_ip:
+                    user_ip = json_data.get('cookie', {}).get('user_ip', '')
 
             if not click_id:
                 _ = TrackingLeadSource.get_tracking(record_id)
@@ -876,6 +878,8 @@ class Ecomobi(AccessTrade):
                     click_id = data.get('query_dict', {}).get(cls.query_key, '')
                     if not click_id:
                         click_id = data.get('cookie', {}).get(cls.cookie_key, '')
+                    if not user_ip:
+                        user_ip = json_data.get('cookie', {}).get('user_ip', '')
 
             if close == 'won':
                 return cls.close_order_api(transaction_id, product_code=package, close=close,
