@@ -17,9 +17,9 @@ from elsawebsite.utils import email
 
 logger = logging.getLogger(__name__)
 server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
-tiny_db_blacklist = TinyDB(
-            PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("email_blacklist.json"),
-            sort_keys=False, indent=4, separators=(',', ': ')).table("zoho_crm_email_blacklist")
+# tiny_db_blacklist = TinyDB(
+#             PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("email_blacklist.json"),
+#             sort_keys=False, indent=4, separators=(',', ': ')).table("zoho_crm_email_blacklist")
 
 
 def remove_email_vietnamese_accent(s):
@@ -140,8 +140,12 @@ def fetch_data_from_spreadsheet(work_sheet_name):
     return data
 
 
-@sched.scheduled_job(trigger='cron', day_of_week='mon-fri', hour=0)
+# @sched.scheduled_job(trigger='cron', day_of_week='mon-fri', hour=0)
 def save_maillist_to_db():
+    return  # Temporarily disable this job
+    tiny_db_blacklist = TinyDB(
+        PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("email_blacklist.json"),
+        sort_keys=False, indent=4, separators=(',', ': ')).table("zoho_crm_email_blacklist")
     try:
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.bind(("127.0.0.1", 47201))
@@ -164,9 +168,12 @@ def save_maillist_to_db():
 
 
 def is_disposable(e):
-    query = Query()
-    if tiny_db_blacklist.search(query.email == e.lower()):
-        return True
+    # tiny_db_blacklist = TinyDB(
+    #     PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("email_blacklist.json"),
+    #     sort_keys=False, indent=4, separators=(',', ': ')).table("zoho_crm_email_blacklist")
+    # query = Query()
+    # if tiny_db_blacklist.search(query.email == e.lower()):
+    #     return True
 
     return False
 

@@ -485,7 +485,8 @@ class DiscountAPI(BaseLeadView):
         parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
         data = {
             'voucher': data_dict.get('voucher', ''),
-            'discount_code': data_dict.get('discount_code', ''),
+            # TODO: raise error on staging if missing discount_code
+            'discount_code': data_dict.get('discount_code', self.prefix_default),
             'lead_source': data_dict.get('lead_source', ''),
             'membership': data_dict.get('membership') or 'lifetime_membership',
             'price': float(data_dict.get('price', 0)),
@@ -618,7 +619,8 @@ class DiscountAPIPaypal(DiscountMultiAPI):
 
 
 class DiscountAPIPaypalVietnam(DiscountMultiAPI):
-    default_currency = 'usd'
+    default_currency = 'thb'
+    prefix_default = 'THTEL'
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         amt = two_decimal_number(new_price)

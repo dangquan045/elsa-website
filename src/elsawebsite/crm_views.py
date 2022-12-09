@@ -28,6 +28,7 @@ from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from .utils.province import get_vn_provinces
+from .utils.throttling import real_ip
 from .utils.website import get_time
 
 DEFAULT_PREFIX = 'TELVI'
@@ -47,8 +48,12 @@ class BaseLeadView(BasePaymentMultiVN):
     check_discount_url = '/payment/check-discount-multi'
 
     @pf.run_async_in_thread
-    def save_web_tracking_lead_source(self, crm_id, wtls, **kwargs):
+    def save_web_tracking_lead_source_first_time(self, crm_id, wtls, **kwargs):
         TrackingLeadSource.get_or_create(crm_id=crm_id, web_tracking_lead_source=wtls, **kwargs)
+
+    @pf.run_async_in_thread
+    def save_web_tracking_lead_source(self, crm_id, wtls, **kwargs):
+        TrackingLeadSource.saving(crm_id=crm_id, web_tracking_lead_source=wtls, **kwargs)
 
     def get_referrer(self, request):
         url = request.META.get('HTTP_REFERER', '')
@@ -227,6 +232,7 @@ class BaseLeadView(BasePaymentMultiVN):
         while request_id in EXCHANGE_CRM_MEM:
             request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         # logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
+        self.web_tracking_handler(request, request_id)
         global_configuration = configuration()
         tmp = self.crm_handler(request, name, _email, phone, membership, lead_source, discount_code, currency,
                                request_id=request_id,
@@ -235,7 +241,7 @@ class BaseLeadView(BasePaymentMultiVN):
         if type(tmp) == dict and not tmp['validate_status']:
             url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, tmp)
             return HttpResponseRedirect(url)
-        self.web_tracking_handler(request, request_id)
+
         return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
                            crm_type='LEAD', combo_obj=combo_obj,
                            global_configuration=global_configuration)
@@ -245,9 +251,10 @@ class BaseLeadView(BasePaymentMultiVN):
         # or f"{lead_source}_{discount_code}" ? -> save too much (for example VN pages we don't need to track)
         if wtls:
             # For pages we want to track (Referrals/Affiliates)
-            self.save_web_tracking_lead_source(request_id, wtls,
-                                               query_dict=self.get_query_dict(request),
-                                               cookie=request.COOKIES)
+            self.save_web_tracking_lead_source_first_time(request_id, wtls,
+                                                          query_dict=self.get_query_dict(request),
+                                                          cookie=request.COOKIES,
+                                                          user_ip=real_ip(request))
 
     def invalid_data_redirect_url(self, request, membership, lead_source, discount_code, validating_result):
         message = ','.join(validating_result["message"])
@@ -378,7 +385,8 @@ class BaseLeadView(BasePaymentMultiVN):
         lead = LeadsFake(
             crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, data={int(time.time()): kwargs}
+            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid,
+            data={** kwargs, 'gclid_field': gclid_field}
         )
         try:
             logger.info(f"Sync lead fake to database {lead.id}")
@@ -427,6 +435,7 @@ class BaseLeadView(BasePaymentMultiVN):
                   **kwargs):
         is_fake = True
         crm_id = request_id
+        user_ip = real_ip(request)
         saving_lead_option = Affiliate.saving_lead_option(lead_source)
 
         if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
@@ -434,7 +443,9 @@ class BaseLeadView(BasePaymentMultiVN):
                 lead = self.check_phone_submit(phone, lead_source)
                 if lead:
                     crm_id = lead.CRMID
-                    self.save_exchange_info(request_id, crm_id)
+                    self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
+                                            wtls=request.POST.get('web_tracking_lead_source', ''),
+                                            user_ip=real_ip(request))
                     self.update_lead_package(lead, membership, order_info=order_info)
                     return
             except:
@@ -447,12 +458,16 @@ class BaseLeadView(BasePaymentMultiVN):
             except Exception as e:
                 logger.exception(f'create crm lead fail - request_id {request_id}')
                 is_fake = True
-            self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
+            self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
+                                    wtls=request.POST.get('web_tracking_lead_source', ''),
+                                    user_ip=real_ip(request))
             # save lead to database
         if is_fake:
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                                               facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                              gclid_field, 'NEW', **kwargs)
+                                              gclid_field, 'NEW', **{'CRMID': crm_id, **kwargs, 'post_data': post_data,
+                                                                     'query_dict': query_dict, 'cookie': cookie,
+                                                                     'order_info': order_info, 'user_ip': user_ip})
             try:
                 subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
                 content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
@@ -463,20 +478,23 @@ class BaseLeadView(BasePaymentMultiVN):
                 pass
         if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
             Affiliate.new_lead_postback(lead_source, crm_id, name, phone, email, membership, order_info, query_dict,
-                                        cookie)
+                                        cookie, user_ip=user_ip)
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                          **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,
-                                            'order_info': order_info})
+                                            'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
 
-    def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}):
+    def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}, wtls=None, user_ip=''):
         # global EXCHANGE_CRM_MEM
         EXCHANGE_CRM_MEM[request_id] = crm_id
-        wtls = self.get_web_tracking_lead_source(request_id)
+        # wtls = self.get_web_tracking_lead_source(request_id)
+        # get data query_dict, cookie from database
+        # _ = TrackingLeadSource.get_tracking(request_id)
         if wtls:
-            self.save_web_tracking_lead_source(crm_id, wtls,
-                                               query_dict=query_dict,
-                                               cookie=cookie)
+            self.save_web_tracking_lead_source_first_time(crm_id, wtls,
+                                                          query_dict=query_dict,
+                                                          cookie=cookie,
+                                                          user_ip=user_ip)
 
     def extra_params(self, request):
         return {}
@@ -694,6 +712,7 @@ class AjaxPayment(BaseLeadView):
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                   post_data={}, query_dict={}, order_info={}, cookie={},  request_id=None,
                   **kwargs):
+        user_ip = real_ip(request)
         lead = self.check_phone_submit(phone, lead_source)
         if lead:
             self.update_lead_package(lead, membership, order_info=order_info)
@@ -702,7 +721,7 @@ class AjaxPayment(BaseLeadView):
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
                                          gclid_field, **{**kwargs, 'post_data': post_data, 'query_dict': query_dict,
-                                            'order_info': order_info})
+                                         'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,

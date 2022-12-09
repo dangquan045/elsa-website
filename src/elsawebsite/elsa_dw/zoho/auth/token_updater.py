@@ -23,6 +23,7 @@ def zoho_token_updater():
         logging.info("Scheduler.zoho_token_updater is running every 30 minutes")
         TokenHandler().token_controller()
     except socket.error:
+        # To make sure scheduled_job only run in 1 process
         logging.info(f"Scheduler.zoho_token_updater already started, PID {os.getpid()} DO NOTHING")
     except (KeyboardInterrupt, SystemExit):
         logging.info("Stopping scheduler...")

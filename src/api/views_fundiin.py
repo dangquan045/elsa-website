@@ -141,7 +141,7 @@ class CreateOrder():
         except Exception as e:
             logger.exception(f'Fundiin booking api {body}')
             error = str(e)
-        email.send_mail_async(settings.ADMIN_MAILS, 'Fundiin booking api', error)
+        email.send_mail_async(settings.ADMIN_MAILS, 'Fundiin booking api', error, bcc_to_admins=False)
         return False, error
 
 
