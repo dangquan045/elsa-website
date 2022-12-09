@@ -484,7 +484,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
         else:
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
-            htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+            # htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+            htmly_file = 'emails/vn-speech-analyzer/email-voucher-vn.html'
 
         return plaintext_file, htmly_file
 
@@ -496,7 +497,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
         else:
-            page_template = 'emails/vn-speech-analyzer/email-voucher-vn.html'
+            page_template = 'pages/payment/new-vn.html'
         return page_template
 
     def post_to_gsheet(self, *args, **kwargs):
