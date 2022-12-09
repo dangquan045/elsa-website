@@ -580,6 +580,18 @@ class TrackingLeadSource(ElsaModel):
         return cls._get_or_create(fields, **kwargs)
 
     @classmethod
+    def saving(cls, **kwargs):
+        _ = cls._get_one(crm_id=kwargs['crm_id'])
+        if _:
+            data = _.data
+            data.update(kwargs)
+            _.data = data
+            _.save()
+            return _
+        else:
+            return cls.get_or_create(**kwargs)
+
+    @classmethod
     def update_or_create(cls, **kwargs):
         fields = ['crm_id', 'web_tracking_lead_source']
         return cls._update_or_create(fields, **kwargs)

@@ -45,7 +45,7 @@ class DownloadFileRatio(View):
         }), content_type='application/json', status=200)
 
 
-@pf.run_async_in_thread
+# @pf.run_async_in_thread
 def rerun_gsheet_row(row):
     try:
         func = getattr(GsheetWriter, row.function)
@@ -74,10 +74,12 @@ class GheetCronDebug(View):
             row.flag = True
             row.save()
             if row.function == 'special_sheets':
-                if row.reason \
-                        == "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}" \
+                if row.reason == \
+                        "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}" \
                         or row.reason \
-                        == "{'code': 400, 'message': 'Invalid requests[0].insertDimension: You are trying to edit a protected ce":
+                        == "{'code': 400, 'message': 'Invalid requests[0].insertDimension: You are trying to edit a protected ce"\
+                        or row.reason == "{'code': 404, 'message': 'Requested entity was not found.', 'status': 'NOT_FOUND'}"\
+                        or row.reason.startswith("{'code': 400, 'message': 'Invalid JSON payload received."):
                     # a lot of members create influencer page but did not share the rev sheet
                     # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
                     #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')
@@ -102,7 +104,7 @@ class GheetCron(View):
         # if len(rows) > 100:
         #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
         row_ids = []
-        for row in rows[:3]:
+        for row in rows[:2]:
             row_ids.append(row.id)
             row.flag = True
             row.save()
@@ -110,7 +112,9 @@ class GheetCron(View):
                 if row.reason \
                         == "{'code': 403, 'message': 'The caller does not have permission', 'status': 'PERMISSION_DENIED'}" \
                         or row.reason \
-                        == "{'code': 400, 'message': 'Invalid requests[0].insertDimension: You are trying to edit a protected ce":
+                        == "{'code': 400, 'message': 'Invalid requests[0].insertDimension: You are trying to edit a protected ce" \
+                        or row.reason == "{'code': 404, 'message': 'Requested entity was not found.', 'status': 'NOT_FOUND'}" \
+                        or row.reason.startswith("{'code': 400, 'message': 'Invalid JSON payload received."):
                     # a lot of members create influencer page but did not share the rev sheet
                     # email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun',
                     #                 f'ifluencer sheet PERMISSION_DENIED, table gsheet id: {row.id}')

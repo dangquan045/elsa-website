@@ -397,7 +397,7 @@ def adpia_create_order_api(transaction_id, package, click_id, price, discount, n
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
         email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
-                              f'adpia api {body} {res.text} {res.status_code}')
+                              f'adpia api {body} {res.text} {res.status_code}', bcc_to_admins=False)
         raise AffiliateException(f'status_code: {res.status_code}')
 
 
@@ -430,5 +430,5 @@ def adpia_close_order_api(transaction_id, price, close='won', reason='', product
     logger.info(f'adpia api {body} {res.text} {res.status_code}')
     if res.status_code != 200:
         email.send_mail_async(settings.ADMIN_MAILS, 'adpia',
-                              f'adpia api {body} {res.text} {res.status_code}')
+                              f'adpia api {body} {res.text} {res.status_code}', bcc_to_admins=False)
         raise AffiliateException(f'status_code: {res.status_code}')

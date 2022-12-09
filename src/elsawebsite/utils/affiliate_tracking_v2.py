@@ -237,7 +237,7 @@ class AccessTradeAPI:
             logger.info(f'{cls.class_name} api {body} {res.text} {res.status_code}')
             if res.status_code != 200:
                 email.send_mail_async(settings.ADMIN_MAILS, cls.class_name,
-                                      f'{cls.class_name} api {body} {res.text} {res.status_code}')
+                                      f'{cls.class_name} api {body} {res.text} {res.status_code}', bcc_to_admins=False)
                 raise AffiliateException(f'status_code: {res.status_code}')
 
     @classmethod
