@@ -589,8 +589,8 @@ ACCESSTRADE_CPQL_USER = os.getenv('ACCESSTRADE_CPQL_USER', 'adv_tichhop')
 ACCESSTRADE_CPQL_CAMPAIGN_ID = os.getenv('ACCESSTRADE_CPQL_CAMPAIGN_ID', '205')
 
 ECOMOBI_API = os.getenv('ECOMOBI_API', 'http://dev-cps.mtrackings.mobi/api/postback')
-ECOMOBI_TOKEN = os.getenv('ECOMOBI_TOKEN', 'b71db9eace44b26d4d9878bdae18dc65')
-ECOMOBI_OFFER_ID = os.getenv('ECOMOBI_OFFER_ID', 'ecomobi')
+ECOMOBI_TOKEN = os.getenv('ECOMOBI_TOKEN', 'd9e5ca7f9fa085a15b7322d4fbefdfd9')
+ECOMOBI_OFFER_ID = os.getenv('ECOMOBI_OFFER_ID', 'vn.elsaspeak.com')
 
 SPEECH_ACCESS = os.getenv('SPEECH_ACCESS')
 SPEECH_SECRET_KEY = os.getenv('SPEECH_SECRET_KEY')
