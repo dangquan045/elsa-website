@@ -204,7 +204,7 @@ class AccessTradeAPI:
                 res = s.request(method, url, json=body, headers=cls.headers)
             else:
                 res = s.get(url, params=body, headers=cls.headers)
-            print(f'{cls.class_name} api method {method} url {res.url} body {body} {res.status_code} {res.text} ')
+            logger.warning(f'{cls.class_name} api method {method} url {res.url} body {body} {res.status_code} {res.text} ')
             if res.status_code != 200:
                 email.send_mail_async(settings.ADMIN_MAILS, cls.class_name,
                                       f'{cls.class_name} api method {method} url {res.url}'
@@ -772,6 +772,7 @@ class AccessTradeCPQL(AccessTrade):
 class Ecomobi(AccessTrade):
     # https://docs.google.com/document/d/1p0IyI7Sg5DrIWoHRqUqI3n6eSCzwsTuTNQEe-65FHhc/edit
     # https://docs.google.com/document/d/1PAity9ANajR2aDkRKo_gN9tZ-HO52u8LD27Bg1x0ckg/edit
+    # http://dev-go.ecotrackings.com/?token=MMTTOwxzvaBybkwzXdCDv&url=https%3A%2F%2Fvn.elsaspeak.com%2Fecomobi%2F
     headers = {}
     class_name = 'Ecomobi'
     lower_security = False
