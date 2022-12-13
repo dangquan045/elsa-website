@@ -111,10 +111,23 @@
                             <button class='screen-btn g-recaptcha' data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onSubmit' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
                         </form>
                     </div>
-                    <!-- <div id="result-screen">
-                      <h3>Congratulations! You have successfully redeemed your voucher.</h3>
-                      <h5>Head to the <a href="">Elsa app</a> to start learning!</h5>
-                    </div> -->
+                    <div id="result-screen">
+                        {% if note %}
+                            <h3>{{ note }}</h3>
+                        {% else %}
+                            <h3>Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device</h3>
+                        {% endif %}
+                        <li style="display: flex; justify-content: space-evenly;">
+                            <a class="nav-link py-2 px-md-0 m-4" href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
+                                <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
+                            </a>
+                            <a class="nav-link py-2 px-md-0"
+                            href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                                <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
+                            </a>
+                        </li>
+                        <h5><a target="_blank" href="https://www.youtube.com/watch?v=y47q6wwvGwA">How to login to my account?</a></h5>
+                    </div> 
                 </div>
             </div>
         </div>
