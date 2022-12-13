@@ -326,6 +326,7 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
         "description": order_description,
         "amount": amount,
         "currencyCode": currency.upper(),
+        "locale": "th",
         "paymentChannel": ["WEBPAY", "CC", "DPAY", "QR", "COUNTER", "IMBANK"]  # Specify which payment option
     }
     # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)

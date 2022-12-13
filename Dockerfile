@@ -35,4 +35,4 @@ COPY src /var/www/elsa
 WORKDIR /var/www/elsa
 EXPOSE 8000
 
-CMD [ "sh", "-c", "gunicorn --name elsa-website --workers ${NO_WORKERS:-24} --worker-class gevent --bind 0.0.0.0:8000 --log-level info elsawebsite.wsgi:application" ]
+CMD [ "sh", "-c", "gunicorn --name elsa-website --workers ${NO_WORKERS:-24} --worker-class gevent --bind 0.0.0.0:8000 --timeout 60 --log-level info elsawebsite.wsgi:application" ]
