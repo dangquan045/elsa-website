@@ -126,6 +126,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
             # error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
             #     else f"Invalid Code or expired {voucher}"
             error = ugettext_lazy('Invalid Code or expired %(voucher)s') % {'voucher': voucher}
+            note = 'Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study.'
         elif 'already' in error:
             # if country == 'VN':
             #     error = f"Mã kích hoạt {voucher} đã được sử dụng. Nếu bạn cần hỗ trợ," \
@@ -138,9 +139,13 @@ def redeem(request, voucher, user_ip, session_token, country=''):
             #     error = f"Mã kích hoạt {voucher} không tồn tại."
             error = ugettext_lazy('Voucher %(voucher)s does not exist') % {'voucher': voucher}
         session_context['error'] = error
+        if note: 
+            session_context['note'] = note
         return render(request, template_redeem, session_context)
     elif 500 <= response.status_code < 600:  # 5xx
         backend_notification(VOUCHER_URL, response.status_code)
+        if note: 
+            session_context['note'] = note
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
     else:  # or response.status_code == 404
@@ -148,6 +153,8 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         #     session_context['error'] = 'Mã kích hoạt không chính xác'
         # else:
         #     session_context['error'] = 'Invalid Code'
+        if note: 
+            session_context['note'] = note
         session_context['error'] = ugettext_lazy('Invalid Code')
         return render(request, template_redeem, session_context)
 
