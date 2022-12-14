@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 class SMS:
     @staticmethod
     def format_vn_phone(phone):
-        _ = phone
+        _ = phone.replace(' ', '')
         while _[0] == '0':
             _ = _[1:]
         if len(_) <= 8:
