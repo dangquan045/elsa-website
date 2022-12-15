@@ -324,7 +324,8 @@ class BaseVoucherPayment(BasePayment):
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
-                        method, payment_info, check_voucher_created=True):
+                        method, payment_info, check_voucher_created=True, **kwargs):
+        language = kwargs.get('language', '')
         voucher_created = False
         if check_voucher_created:
             try:

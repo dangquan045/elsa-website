@@ -258,7 +258,7 @@ def _insert_rows(rows, sheet):
 
 def create_rows_post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
                          phone, method, formatted_date='', month='', price_reducing_code='',
-                         package_dict=None, lead_source='', order_id=''):
+                         package_dict=None, lead_source='', order_id='', **kwargs):
     rows = []
     if not order_id:
         order_id = tx
@@ -317,7 +317,7 @@ def post_to_gsheet_payoo(*args, rerun=False, **kwargs):
 
 def create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
                                device, phone, method, formatted_date='', month='', price_reducing_code='',
-                               package_dict=None, lead_source='', order_id=''):
+                               package_dict=None, lead_source='', order_id='', **kwargs):
     rows = []
     if not order_id:
         order_id = tx
@@ -367,7 +367,7 @@ def create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, c
 @_retry
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
                                device, phone, method, formatted_date='', month='', price_reducing_code='',
-                               package_dict=None, lead_source='', order_id='', rerun=False):
+                               package_dict=None, lead_source='', order_id='', rerun=False, **kwargs):
     rows = create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email,
                                                   discount_code, membership, amt, device, phone, method,
                                                   formatted_date=formatted_date, month=month,
@@ -385,7 +385,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 
 def create_rows_post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                           amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                          package_dict=None, lead_source=''):
+                          package_dict=None, lead_source='', **kwargs):
     rows = []
     if package_dict is None:
         package_dict = {}
@@ -430,7 +430,9 @@ def post_to_gsheet_paypal(*args, rerun=False, **kwargs):
 
 def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                                package_dict=None, lead_source='', worksheet=0):
+                                package_dict=None, lead_source='', **kwargs):
+    country = kwargs.get('country', '')
+    language = kwargs.get('language', '')
     rows = []
     if package_dict is None:
         package_dict = {}
@@ -456,13 +458,18 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
             currency = package_dict[package]['currency']
             usd_ratio = package_dict[package]['usd_ratio']
             row = [_membership, _voucher, customer_email, formatted_date, int(month),
-                   (discount_percent * .01), discount_code, _amt, _amt, device, price_reducing_code, method, lead_source,
-                   amount, currency, usd_ratio]
+                   (discount_percent * .01), discount_code, _amt, _amt, device,
+                   price_reducing_code, method, lead_source,
+                   amount, currency, usd_ratio,
+                   country, language]
             rows.append(row)
     else:
         voucher = ', '.join(voucher_list)
         row = [membership, voucher, customer_email, formatted_date, int(month),
-               (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code, method, lead_source]
+               (discount_percent * .01), discount_code, amt, gross_revenue, device,
+               price_reducing_code, method, lead_source,
+               '', '', '',
+               country, language]
         rows.append(row)
     return rows
 
@@ -470,24 +477,24 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
-                                package_dict=None, lead_source='', worksheet=0, rerun=False):
+                                package_dict=None, lead_source='', worksheet=0, rerun=False, **kwargs):
     customer_email = parse.unquote(customer_email)
     rows = create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list,
                                                    customer_email, discount_code, membership,
                                                    amt=amt, formatted_date=formatted_date, device=device,
                                                    price_reducing_code=price_reducing_code, method=method,
-                                                   package_dict=package_dict, lead_source=lead_source)
+                                                   package_dict=package_dict, lead_source=lead_source, **kwargs)
     if not rerun:
         save_to_db(rows, 'post_to_rev_tracking_paypal', customer_email)
     sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=worksheet)
     _insert_rows(rows, sheet)
     special_sheets(tx, membership, voucher_list, customer_email, discount_code,
                    amt, discount_percent, formatted_date=formatted_date, method=method,
-                   price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
+                   price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source, **kwargs)
 
 
 def create_rows_special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
-                   method='paypal', price_reducing_code='', package_dict=None, lead_source=''):
+                   method='paypal', price_reducing_code='', package_dict=None, lead_source='', **kwargs):
     rows = []
     if package_dict is None:
         package_dict = {}
@@ -522,7 +529,7 @@ def create_rows_special_sheets(membership, voucher_list, customer_email, discoun
 
 @_retry
 def special_sheets(tx, membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
-                   method='paypal', price_reducing_code='', package_dict=None, lead_source='', rerun=False):
+                   method='paypal', price_reducing_code='', package_dict=None, lead_source='', rerun=False, **kwargs):
     if stop_gsheet_affiliate:
         raise ValueError('Intended Stop')
     if package_dict is None:

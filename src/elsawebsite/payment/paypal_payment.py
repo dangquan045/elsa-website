@@ -175,7 +175,7 @@ class NewPayPal(BaseVoucherPayment):
             crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
             try:
                 _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency, lead_source = \
-                    payment_portal.PayooTweak.break_info(session)
+                    payment_portal.PayPalTweak.break_info(session)
             except:
                 logger.exception(f'bad session {session}')
                 raise ValueError(f'bad session {session}')
@@ -290,7 +290,8 @@ class NewPayPal(BaseVoucherPayment):
                                             quantity,
                                             float(amt), currency.lower(),
                                             device, PAYPAL_METHOD, payment_info,
-                                            check_voucher_created=False)
+                                            check_voucher_created=False,
+                                            language=request.LANGUAGE_CODE)
 
         # auto redeem
         # Now paypal use for global payment of lifetime membership only.
@@ -538,6 +539,7 @@ class PayPal(NewPayPal):
                                   f'{paypal_data} {request.GET.dict()}', bcc_to_admins=False)
 
         # OLD paypal method
+        logger.warning(f'OLD paypal method {request.GET.dict()}')
         discount_code = item_number
         if not discount_code:
             raise ValueError(f'Paypal old no campaign: {paypal_data} {request.GET.dict()}')
@@ -595,15 +597,17 @@ class PayPal(NewPayPal):
         self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
         package_dict = self.get_package_dict(membership, discount_code, currency, '', voucher_dict)
+        language = request.LANGUAGE_CODE
         self.post_to_rev_tracking_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                  package_dict=package_dict)
+                                  package_dict=package_dict, country=customer_country, language=language)
         self.post_to_gsheet_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
-                            package_dict=package_dict)
+                            package_dict=package_dict, country=customer_country, language=language)
         self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
         self.save_payment(f'HOSTED_PAYPAL_BUTTON_{tx}', '', 'hosted_paypal_button',
-                          user_info={'name': name, 'email': customer_email, 'country': customer_country},
+                          user_info={'name': name, 'email': customer_email, 'country': customer_country,
+                                     'language': language},
                           payment_info={'data': paypal_data},
                           discount_info={'voucher': voucher_list, 'membership': membership, 'amount': usd_amount,
                                          'currency': 'USD',
@@ -681,7 +685,7 @@ class PaypalNotify(NewPayPal):
                 crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
                 try:
                     _membership, phone, _email, discount_code, price_reducing_code, _type, _name, _amt, _currency, lead_source = \
-                        payment_portal.PayooTweak.break_info(session)
+                        payment_portal.PayPalTweak.break_info(session)
                     session_breakdown = {
                         'membership': _membership,
                         'phone': phone,
