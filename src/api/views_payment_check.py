@@ -99,6 +99,7 @@ class CheckPaypal(NewPayPal):
             tx = request.POST['transaction_id']
             item_number = request.POST['item_no']
             customer_email = request.POST['customer_email']
+            customer_language = request.POST.get('customer_language', '')
         except KeyError as e:
             return HttpResponse(f'Missing {e}', status=400)
         # Option field
@@ -146,7 +147,7 @@ class CheckPaypal(NewPayPal):
         voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
                                             lead_source, discount_code, price_reducing_code, membership, quantity,
                                             amt, currency,
-                                            device, method, payment_info)
+                                            device, method, payment_info, language=customer_language)
 
         # auto redeem
         # Now paypal use for global payment of lifetime membership only.
