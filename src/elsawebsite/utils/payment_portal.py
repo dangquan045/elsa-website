@@ -59,47 +59,6 @@ class Tweak:
         return order_no
 
 
-class PayPalTweak(Tweak):
-    paypal_sign = 'PAYPAL_'
-
-    @staticmethod
-    def sign(raw_sign):
-        secret_key = settings.SECRET_KEY
-        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
-        signature = h.hexdigest()
-        return signature
-
-    @staticmethod
-    def create_order_no(crm_id, session=''):
-        order_no = f'{PayPalTweak.paypal_sign}{crm_id}_paypal_{str(uuid.uuid4())[:4]}'
-        PaypalOrder.update_or_create(order_no=order_no, session=session)
-        return order_no
-
-    @staticmethod
-    def get_user_info(order_no):
-        _ = order_no.split('_paypal_')
-        paypal_crm_id = _[0]
-        if paypal_crm_id.startswith(PayPalTweak.paypal_sign):
-            crm_id = paypal_crm_id[len(PayPalTweak.paypal_sign):]
-        else:
-            crm_id = paypal_crm_id
-        session = PayPalTweak.get_order_session(order_no)
-        return crm_id, session
-
-    @staticmethod
-    def get_order_session(crm_id):
-        try:
-            _order = PaypalOrder.get(crm_id)
-            return _order.session
-        except:
-            try:
-                _order = PayooOrder.get(crm_id)
-                return _order.session
-            except:
-                pass
-            return ''
-
-
 class Tweak2(Tweak):
     _model = PaymentOrder
     _prefix = ''
@@ -149,6 +108,81 @@ class Tweak2(Tweak):
             return _order.data
         except:
             return None
+
+    @classmethod
+    def get_all_data(cls, order_no):
+        try:
+            _order = cls._model.get(order_no)
+            session = _order.session
+            return {
+                'order_info': cls.break_info(session),
+                'extra': _order.data,
+            }
+        except:
+            return None
+
+
+class PayPalTweak(Tweak2):
+    paypal_sign = 'PAYPAL_'
+    _model = PaypalOrder
+    _prefix = settings.PAYPAL_METHOD
+
+    @classmethod
+    def build_order_no(cls, order_id):
+        # Not for VN payment: there is no random part (1 order id <-> 1 order no)
+        order_no = f'{cls.paypal_sign}{order_id}_paypal_{str(uuid.uuid4())[:4]}'
+        return order_no
+
+    @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
+    @classmethod
+    def get_crm_id(cls, order_no):
+        _ = order_no.split('_paypal_')
+        paypal_crm_id = _[0]
+        if paypal_crm_id.startswith(cls.paypal_sign):
+            crm_id = paypal_crm_id[len(cls.paypal_sign):]
+        else:
+            crm_id = paypal_crm_id
+        return crm_id
+
+    @classmethod
+    def get_user_info(cls, order_no):
+        _ = order_no.split('_paypal_')
+        paypal_crm_id = _[0]
+        if paypal_crm_id.startswith(PayPalTweak.paypal_sign):
+            crm_id = paypal_crm_id[len(PayPalTweak.paypal_sign):]
+        else:
+            crm_id = paypal_crm_id
+        session = PayPalTweak.get_order_session(order_no)
+        return crm_id, session
+
+    @classmethod
+    def get_order_session(cls, order_no):
+        try:
+            _order = PaypalOrder.get(order_no)
+            return _order.session
+        except:
+            try:
+                _order = PayooOrder.get(order_no)
+                return _order.session
+            except:
+                pass
+            return ''
+
+    @staticmethod
+    def combine_info(*args):
+        _ = '__'.join(args)
+        return base64.b64encode(_.encode('utf-8')).decode("utf-8")
+
+    @staticmethod
+    def break_info(combine):
+        _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
+        return _.split('__')
 
 
 class MojoTweak(Tweak2):

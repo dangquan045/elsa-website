@@ -17,7 +17,7 @@ from elsawebsite.discount_plan import DiscountFirst
 from elsawebsite.payment.base import BasePayment, validate_membership_decorator
 
 from api.models import SuccessPayment
-from elsawebsite.utils import payment_portal, get_ip
+from elsawebsite.utils import payment_portal, get_ip, get_country
 from elsawebsite.utils import email as email_sender
 from elsawebsite.utils.payment_portal import StripeSubTweak, StripeOnetimeTweak
 from elsawebsite.landing_views import BaseLandingView
@@ -76,6 +76,8 @@ class StripeSubOrder(BaseStripePayment):
         extra_info = {
             'token': session_token,
             'pay_with_account': pay_with_account,
+            'country': get_country(request),
+            'language': request.LANGUAGE_CODE
         }
 
         if pay_with_account == 'true':
@@ -122,7 +124,7 @@ class StripeSubNotify(BaseStripePayment):
 
     def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email,
                                    phone, lead_source, discount_code, price_reducing_code, membership, quantity,
-                                   amount, currency, device, method, payment_info, event):
+                                   amount, currency, device, method, payment_info, event, language='', **kwargs):
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
         ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
@@ -176,15 +178,16 @@ class StripeSubNotify(BaseStripePayment):
         self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method,
-                                         lead_source=lead_source, package_dict=package_dict, worksheet=2)
+                                         lead_source=lead_source, package_dict=package_dict, worksheet=2,
+                                         country=customer_country, language=language, )
         self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
-                                   package_dict=package_dict, )
+                                   package_dict=package_dict, country=customer_country, language=language, )
 
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
-                                     'type': _type, 'country': customer_country},
+                                     'type': _type, 'country': customer_country, 'language':language},
                           payment_info={'data': payment_info},
                           discount_info={'voucher': voucher_list, 'membership': membership,
                                          'amount': amount, 'currency': currency,
@@ -229,7 +232,8 @@ class StripeSubNotify(BaseStripePayment):
         next_bill = data.get('next_bill')
         start = data.get('start')
         order_no = self.get_order_no(payment_request_id, payment_info)
-        payment_info = self._tweak.get_user_info(order_no)
+        all_data = self._tweak.get_all_data(order_no)
+        payment_info, extra = all_data['order_info'], all_data['extra']
         if len(payment_info) > 1:
             try:
                 crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
@@ -289,13 +293,14 @@ class StripeSubNotify(BaseStripePayment):
 
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal", "Refunded"]:
                 if status == 'active':
-                    country = get_ip(request)
+                    country = extra.get('country', '')
+                    language = extra.get('language', '')
                     self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, country,
                                                     customer_email, phone,
                                                     lead_source, discount_code, price_reducing_code, membership,
                                                     quantity,
                                                     amount, currency.lower(),
-                                                    device, method, payment_info, event)
+                                                    device, method, payment_info, event, language=language)
 
         return HttpResponse(json.dumps(body), content_type='application/json')
 
@@ -330,6 +335,8 @@ class StripeOnetimeOrder(BaseStripePayment):
         extra_info = {
             'token': session_token,
             'pay_with_account': pay_with_account,
+            'country': get_country(request),
+            'language': request.LANGUAGE_CODE
         }
 
         if pay_with_account == 'true':
@@ -459,7 +466,9 @@ class StripeNotify(BaseStripePayment):
             data = body.get('data', {})
             order_no = data.get('order_id', '')
             try:
-                payment_info = self._tweak.get_user_info(order_no)
+                # payment_info = self._tweak.get_user_info(order_no)
+                all_data = self._tweak.get_all_data(order_no)
+                payment_info, extra = all_data['order_info'], all_data['extra']
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, \
                     lead_source, crm_id, device = payment_info
@@ -499,14 +508,19 @@ class StripeNotify(BaseStripePayment):
                                 'usd_ratio': 1
                             }
                     voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
+                    country = extra.get('country', '')
+                    language = extra.get('language', '')
                     self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                                      membership, usd_amount, formatted_date=formatted_date, device=device,
-                                                     method=self._method, package_dict=package_dict, lead_source=lead_source, worksheet=2)
+                                                     method=self._method, package_dict=package_dict,
+                                                     lead_source=lead_source, worksheet=2,
+                                                     country=country, language=language,)
                     self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                                membership, usd_amount, formatted_date=formatted_date, device=device,
-                                               method=self._method, package_dict=package_dict, lead_source=lead_source)
+                                               method=self._method, package_dict=package_dict, lead_source=lead_source,
+                                               country=country, language=language,)
                     self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
-                                      user_info={'email': c_email},
+                                      user_info={'email': c_email, 'country': country, 'language': language},
                                       payment_info={'data': payment_info},
                                       discount_info={'voucher': voucher_list, 'membership': membership,
                                                      'amount': usd_amount, 'currency': 'USD',

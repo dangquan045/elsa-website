@@ -22,7 +22,7 @@ from elsawebsite.utils.throttling import real_ip
 from zohoelsa.models import Leads
 
 from elsawebsite.utils import zoho, payment_portal, gsheet
-from elsawebsite.utils import get_device
+from elsawebsite.utils import get_device, get_country
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.gotit_api import GotItAPI
 from elsawebsite.utils.sodexo_api import SodexoAPI
@@ -508,6 +508,8 @@ class DiscountAPI(BaseLeadView):
             'external_vouchers': [],
             'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
             'combo': int(data_dict.get('combo', 0)),
+            'country': get_country(request),
+            'language': request.LANGUAGE_CODE,
         }
         if data_dict.getlist('external_vouchers[]'):
             external_vouchers = data_dict.getlist('external_vouchers[]', [])
@@ -589,7 +591,23 @@ class DiscountAPIPaypal(DiscountMultiAPI):
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])
-        order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session)
+        extra = dict(crm_id=crm_id,
+                     email=data['email'],
+                     membership=data['membership'],
+                     name=data['name'],
+                     phone=data['phone'],
+                     session_token=data['session_token'],
+                     user_ip=data['user_ip'],
+                     discount_code=data['discount_code'],
+                     voucher=data['voucher'],
+                     type=data['type'],
+                     currency=data['currency'],
+                     lead_source=data['lead_source'],
+                     amount=str(amt),
+                     method='paypal',
+                     country=data.get('country', ''),
+                     language=data.get('language', ''))
+        order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session=session, data=extra)
         signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{data["membership"]}_{data["currency"]}')
         discount_code = data['discount_code']
         self.mark_using_unique_internal_voucher(data['voucher'])

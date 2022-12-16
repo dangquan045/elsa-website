@@ -279,10 +279,14 @@ class PaypalCron(PayPal):
         # ------------------------------------------------------------------------------------
         order_no = item_number.split('-ELSASPEAK-')[-1]
         if order_no:
-            crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
+            crm_id = payment_portal.PayPalTweak.get_crm_id(order_no)
+            all_data = self._tweak.get_all_data(order_no)
+            payment_info, extra = all_data['order_info'], all_data['extra']
+            language = extra.get('language')
+            # crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
             try:
                 _membership, phone, _email, discount_code, price_reducing_code, _type, name, _amt, _currency, lead_source = \
-                    payment_portal.PayooTweak.break_info(session)
+                    payment_info
                 amt = float(amt)
             except:
                 raise
@@ -311,14 +315,16 @@ class PaypalCron(PayPal):
             discount_code = item_number
             price_reducing_code = ''
             membership, currency = self.get_membership_currency(amt, discount_code)
+            language = ''
         payment_info = {
             'data': paypal_data
         }
+
         # ------------------------------------------------------------------------------------
         voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
                                             lead_source, discount_code, price_reducing_code, membership, quantity,
                                             amt, currency,
-                                            device, settings.PAYPAL_METHOD, payment_info)
+                                            device, settings.PAYPAL_METHOD, payment_info, language=language)
 
         row.voucher = ','.join(voucher_list)
         row.save()

@@ -20,6 +20,7 @@ class MojoReturn(BaseVoucherPayment):
     _tweak = MojoTweak
     _method = settings.INSTAMOJO_METHOD
     _country_code = 'IN'
+    _locale = 'hi'
     _default_currency = 'INR'
 
     # OPTIONS: handle voucher at GET or POST? Depend on which request come first. According to log dna:
@@ -73,7 +74,7 @@ class MojoReturn(BaseVoucherPayment):
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
                                                 float(amount), currency.lower(),
-                                                device, method, payment_info)
+                                                device, method, payment_info, language=self._locale)
             self.send_email(customer_name, customer_email, voucher_list, discount_code, self._country_code)
             return voucher_list
         return []
@@ -179,6 +180,7 @@ class XenditNotify(MojoNotify):
     _tweak = XenditTweak
     _method = settings.XENDIT_METHOD
     _country_code = 'ID'
+    _locale = 'id'
     _default_currency = 'IDR'
 
     def payment_info_checking(self, payment_info):
@@ -206,7 +208,7 @@ class XenditNotify(MojoNotify):
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
                                                 amount, currency.lower(),
-                                                device, method, payment_info)
+                                                device, method, payment_info, language=self._locale)
             self.send_email(customer_name, customer_email, voucher_list, discount_code, self._country_code)
             return voucher_list
         return []
