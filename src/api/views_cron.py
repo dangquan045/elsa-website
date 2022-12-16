@@ -315,7 +315,7 @@ class PaypalCron(PayPal):
             discount_code = item_number
             price_reducing_code = ''
             membership, currency = self.get_membership_currency(amt, discount_code)
-            language = 'unknown'
+            language = ''
         payment_info = {
             'data': paypal_data
         }
