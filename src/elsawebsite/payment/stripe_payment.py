@@ -166,7 +166,9 @@ class StripeSubNotify(BaseStripePayment):
                                 'vouchers': voucher_dict_bogo[name],
                                 'usd': 0,
                                 'usd_ratio': 1
-                        }
+                            }
+                        else:
+                            package_dict[name]['vouchers'] += voucher_dict_bogo[name]
                 voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
         elif event == 'Refunded':
             package_dict[membership]['amount'] = -amount
@@ -507,6 +509,8 @@ class StripeNotify(BaseStripePayment):
                                 'usd': 0,
                                 'usd_ratio': 1
                             }
+                        else:
+                            package_dict[name]['vouchers'] += voucher_dict[name]
                     voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
                     country = extra.get('country', '')
                     language = extra.get('language', '')

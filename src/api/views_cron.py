@@ -693,9 +693,14 @@ class AccessTradeCPQLCron(View):
                 except Exception as e:
                     logger.exception(f'get_lead_by_lead_id {crm_id}')
                     row.re_checked = row.re_checked + 1
-                    row.update_history.update({
-                        'get_crm_data': str(e)
-                    })
+                    if row.update_history is not None:
+                        row.update_history.update({
+                            'get_crm_data': str(e)
+                        })
+                    else:
+                        row.update_history = {
+                            'get_crm_data': str(e)
+                        }
                     row.save()
                     continue
 

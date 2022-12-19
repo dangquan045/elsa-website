@@ -20,7 +20,6 @@ build-image-website:
     - if: $CI_COMMIT_BRANCH == "master"
     - if: $CI_COMMIT_BRANCH == "staging"
     - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 image-updater:
   extends: .prepare
