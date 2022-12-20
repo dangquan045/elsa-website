@@ -324,7 +324,8 @@ class BaseVoucherPayment(BasePayment):
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
-                        method, payment_info, check_voucher_created=True):
+                        method, payment_info, check_voucher_created=True, **kwargs):
+        language = kwargs.get('language', '')
         voucher_created = False
         if check_voucher_created:
             try:
@@ -385,12 +386,12 @@ class BaseVoucherPayment(BasePayment):
                                              device=device,
                                              price_reducing_code=price_reducing_code, method=method,
                                              package_dict=package_dict,
-                                             lead_source=lead_source)
+                                             lead_source=lead_source, country=customer_country, language=language)
             self.post_to_gsheet_global(order_no, discount_percent, self.voucher_list, customer_email, discount_code,
                                        membership, _membership_amount, formatted_date=formatted_date, device=device,
                                        price_reducing_code=price_reducing_code, method=method,
                                        package_dict=package_dict,
-                                       lead_source=lead_source)
+                                       lead_source=lead_source, country=customer_country, language=language)
 
             self.save_payment(crm_id, lead_source, method.lower(),
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,

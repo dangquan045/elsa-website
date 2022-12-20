@@ -1315,7 +1315,7 @@ class MomoReturn(BasePaymentMultiVN):
                                                     lead_source, discount_code, price_reducing_code, membership,
                                                     quantity,
                                                     vnd_amount, currency.lower(),
-                                                    device, method, payment_info)
+                                                    device, method, payment_info, check_voucher_created=False)
                 name = 'quý khách hàng'
                 customer_email = 'EMAIL'
                 return render(request, page_template,
@@ -1349,7 +1349,7 @@ class MomoReturn(BasePaymentMultiVN):
                                             lead_source, discount_code, price_reducing_code, membership,
                                             quantity,
                                             vnd_amount, currency.lower(),
-                                            device, method, payment_info)
+                                            device, method, payment_info, check_voucher_created=False)
 
         return voucher_list
 
@@ -1555,7 +1555,7 @@ class PayooNotify(BasePaymentMultiVN):
                                                         lead_source, discount_code, price_reducing_code, membership,
                                                         quantity,
                                                         vnd_amount, currency.lower(),
-                                                        device, method, payment_info)
+                                                        device, method, payment_info, check_voucher_created=False)
 
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
@@ -1583,7 +1583,7 @@ class PayooNotify(BasePaymentMultiVN):
                                             lead_source, discount_code, price_reducing_code, membership,
                                             quantity,
                                             vnd_amount, currency.lower(),
-                                            device, method, payment_info)
+                                            device, method, payment_info, check_voucher_created=False)
 
         return voucher_list
 
@@ -1698,7 +1698,7 @@ class ShopeeNotify(BasePaymentMultiVN):
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
                                                 vnd_amount, currency.lower(),
-                                                device, method, payment_info)
+                                                device, method, payment_info, check_voucher_created=False)
 
             return HttpResponse(json.dumps({
                 "errcode": 0,
@@ -1904,7 +1904,7 @@ class My2C2PNotify(My2C2PReturn):
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
                                                 amount, currency.lower(),
-                                                device, method, payment_info)
+                                                device, method, payment_info, check_voucher_created=False)
 
             return HttpResponse(json.dumps({
                 "errcode": 0,

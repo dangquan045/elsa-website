@@ -121,14 +121,14 @@ def _get_ip(request):
 
 def get_country(request):
     try:
+        if request.META.get('HTTP_CF_IPCOUNTRY'):
+            return request.META.get('HTTP_CF_IPCOUNTRY')
         ip = _get_ip(request)
         if ip == '127.0.0.1':
             return 'VN'
         elif ip.startswith('172.31'):  # LBs or Heath checker
             return 'US'
         else:
-            if request.META.get('HTTP_CF_IPCOUNTRY'):
-                return request.META.get('HTTP_CF_IPCOUNTRY')
             try:
                 response = reader.country(ip)
                 return response['country_code']
@@ -141,14 +141,14 @@ def get_country(request):
 
 def get_ip(request):
     try:
+        if request.META.get('HTTP_CF_IPCOUNTRY'):
+            return request.META.get('HTTP_CF_IPCOUNTRY')
         ip = _get_ip(request)
         if ip == '127.0.0.1':
             return 'VN'
         elif ip.startswith('172.31'):  # LBs or Heath checker
             return 'US'
         else:
-            if request.META.get('HTTP_CF_IPCOUNTRY'):
-                return request.META.get('HTTP_CF_IPCOUNTRY')
             try:
                 response = reader.country(ip)
                 return response['country_code']
