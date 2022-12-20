@@ -137,6 +137,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
             # if country == 'VN':
             #     error = f"Mã kích hoạt {voucher} không tồn tại."
             error = ugettext_lazy('Voucher %(voucher)s does not exist') % {'voucher': voucher}
+        session_context['note'] = 'Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study.'
         session_context['error'] = error
         return render(request, template_redeem, session_context)
     elif 500 <= response.status_code < 600:  # 5xx
@@ -148,7 +149,6 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         #     session_context['error'] = 'Mã kích hoạt không chính xác'
         # else:
         #     session_context['error'] = 'Invalid Code'
-        session_context['note'] = 'Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study.'
         session_context['error'] = ugettext_lazy('Invalid Code')
         return render(request, template_redeem, session_context)
 
