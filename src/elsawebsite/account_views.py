@@ -118,7 +118,6 @@ def redeem(request, voucher, user_ip, session_token, country=''):
             else:
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
-        note = 'Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study.'
         if 'Not able to redeem multiple FREE vouchers' in error:
             # error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
             #     else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
@@ -149,8 +148,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         #     session_context['error'] = 'Mã kích hoạt không chính xác'
         # else:
         #     session_context['error'] = 'Invalid Code'
-        if note: 
-            session_context['note'] = note
+        session_context['note'] = 'Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study.'
         session_context['error'] = ugettext_lazy('Invalid Code')
         return render(request, template_redeem, session_context)
 
