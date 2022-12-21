@@ -225,7 +225,8 @@ class SignUp(LoginView):
             logger.exception(f'Fail to request signup server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
-        logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+        # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+        # https://elsacorp.atlassian.net/browse/PLAT-1094
         if response.status_code == 201:
             # sign users in after they have successfully signed up
             logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
@@ -260,15 +261,25 @@ class SignUp(LoginView):
         elif response.status_code == 442:
             _error = ugettext('This email address is already linked to a Facebook account. Please login via Facebook.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 443:
+            # TODO: add translation
+            _error = ugettext('This email address is already linked to a Google account. Please login via Google.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif response.status_code == 422:
             _error = ugettext("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 444:
+            _error = ugettext("This email address is already linked to a Apple account. Please login via Apple.")
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         else:  # or response.status_code == 404
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
-            _error = ugettext('Please try again without special characters in your password.')
+            try:
+                _error = response.json()['message']
+            except:
+                _error = ugettext('Please try again without special characters in your password.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
 
 
