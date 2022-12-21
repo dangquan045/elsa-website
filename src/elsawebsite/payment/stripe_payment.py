@@ -244,7 +244,7 @@ class StripeSubNotify(BaseStripePayment):
         start = data.get('start')
         order_no = self.get_order_no(payment_request_id, payment_info)
         all_data = self._tweak.get_all_data(order_no)
-        payment_info, extra = all_data['order_info'], all_data['extra']
+        payment_info, extra = all_data['order_info'], all_data['extra'] or {}
         if len(payment_info) > 1:
             try:
                 crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
@@ -479,7 +479,7 @@ class StripeNotify(BaseStripePayment):
             try:
                 # payment_info = self._tweak.get_user_info(order_no)
                 all_data = self._tweak.get_all_data(order_no)
-                payment_info, extra = all_data['order_info'], all_data['extra']
+                payment_info, extra = all_data['order_info'], all_data['extra'] or {}
                 if payment_info:
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, \
                     lead_source, crm_id, device = payment_info
