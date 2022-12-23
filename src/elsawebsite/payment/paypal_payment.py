@@ -47,6 +47,7 @@ log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
 
 
 class NewPayPal(BaseVoucherPayment):
+    _tweak = PayPalTweak
 
     def check_price(self, discount_code, currency, price, membership):
         discount_first = DiscountFirst(discount_code, currency)
