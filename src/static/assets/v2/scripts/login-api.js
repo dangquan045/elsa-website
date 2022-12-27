@@ -4,8 +4,13 @@ var widget3;
 var widget4;
 var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
 function slog(level, message) {
-    if (!window.clog) return;
-    window.clog(level, message);
+    try {
+        if (!window.clog) return;
+        window.clog(level, message);
+    } catch (error) {
+        // Do nothing
+    }
+    
 }
 
 var onloadCallback = function () {
@@ -93,24 +98,78 @@ window.fbAsyncInit = function () {
     });
 };
 
+window.isInstagram = function () {
+    try {
+        var ua = navigator.userAgent || navigator.vendor || window.opera;
+        return (ua.indexOf('Instagram') > -1) ? true : false;
+    } catch (error) {
+        // Do nothing
+    }
+    return false;
+}
+
+function manualFacebookLogin(type) {
+    let query_string_obj = getQueryString()
+    if (query_string_obj.access_token) {
+        response = {authResponse: {accessToken: query_string_obj.access_token}}
+        processResponse(response, type);
+    } else {
+        let app_id = '817185751731429';
+        let redirect_uri = window.location.href;  // facebook redirect uri must be set on Facebook app -> can not use this flow for now
+        window.location = `https://www.facebook.com/v15.0/dialog/oauth?client_id=${app_id}&redirect_uri=${redirect_uri}&response_type=token`;
+    }
+}
+var _try_insta = false;
 function checkLoginState(type) {
     // prompt user to login via facebook
-    FB.getLoginStatus(function (response) {
-        if (response.status !== 'connected') {
-            return FB.login(function (response) {
-                if (response.authResponse) {
-                    processResponse(response, type);
+    if (window.isInstagram()) {
+        // manualFacebookLogin(type)
+        try {
+            FB.getLoginStatus(function (response) {
+                if (response.status !== 'connected') {
+                    slog('critical', response.status + ' ' + JSON.stringify(response));
+                    return FB.login(function (response) {
+                        if (response.authResponse) {
+                            _try_insta = true;
+                            processResponse(response, type);
+                        } else {
+                            console.log('User cancelled login or did not fully authorize.');
+                            slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+                        }
+                    }, {
+                        scope: 'email'
+                    });
                 } else {
-                    console.log('User cancelled login or did not fully authorize.');
-                    slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+                    _try_insta = true;
+                    processResponse(response, type);
                 }
-            }, {
-                scope: 'email'
             });
-        } else {
-            processResponse(response, type);
+        } catch (error) {
+            slog('critical', error.message);
         }
-    });
+        if (!_try_insta) {
+            let message = "You are using Instagram's in-app browser that does not support Facebook signup/login. Please open this page on another browser (Chrome/Firefox/Safari/Edge ...).";
+            showLoginMessageModal(type, message);
+        } 
+    } else {
+        FB.getLoginStatus(function (response) {
+            if (response.status !== 'connected') {
+                return FB.login(function (response) {
+                    if (response.authResponse) {
+                        processResponse(response, type);
+                    } else {
+                        console.log('User cancelled login or did not fully authorize.');
+                        slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+                    }
+                }, {
+                    scope: 'email'
+                });
+            } else {
+                processResponse(response, type);
+            }
+        });
+    }
+    
     // FB.login(function (response) {
     //     if (response.authResponse) {
     //         processResponse(response, type);

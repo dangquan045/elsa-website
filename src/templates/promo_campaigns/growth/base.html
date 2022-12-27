@@ -154,8 +154,17 @@
       {% block PricingBoxes %}{% endblock %}
       </div>
     </section>
+    {% if content.campaign_explain %}
+      {% include "promo_campaigns/growth/campaign_explain.html" %}
+    {% endif %}
+
+    {% if info.show_sa_benefit and not content.campaign_explain %}
+      {% with is_bogo_sa='true' %}
+        {% include "promo_campaigns/growth/campaign_explain.html" %}
+      {% endwith %}
+    {% endif %}
     {% if info.show_sa_benefit %}
-      {% include "promo_campaigns/growth/sa_bogo.html" %}
+      {% include "promo_campaigns/growth/sa_benefit.html" %}
     {% else %}
     <section id="body-section-1" class="text-center">
       <h1>{% trans "Why ELSA Pro?" %}</h1>

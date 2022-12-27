@@ -160,6 +160,15 @@ class StripeSubNotify(BaseStripePayment):
                                                 email_text_template_file='emails/bogo/bogo1y-en.txt',
                                                 email_html_template_file='emails/bogo/bogo1y-en.html',
                                                 subject='Welcome to ELSA Pro - Share with a friend to double the learning!')
+            elif event == 'NewSubscription' and discount_code.lower().startswith('bogo1ysa'):
+                voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code)
+                voucher_list_bogo = self.list_from_dict(voucher_dict_bogo)
+                voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
+                self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
+                                                customer_country,
+                                                email_text_template_file='emails/bogo/bogo1y-en.txt',
+                                                email_html_template_file='emails/bogo/bogo1y-en.html',
+                                                subject='Welcome to ELSA Pro - Share with a friend to double the learning!')
             else:
                 voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
