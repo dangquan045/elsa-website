@@ -127,8 +127,9 @@ function checkLoginState(type) {
         try {
             FB.getLoginStatus(function (response) {
                 if (response.status !== 'connected') {
-                    slog('critical', response.status + ' ' + JSON.stringify(response));
+                    slog('critical', 'Check login status: ' + JSON.stringify(response));
                     return FB.login(function (response) {
+                        slog('critical', 'Login response: ' + JSON.stringify(response));
                         if (response.authResponse) {
                             _try_insta = true;
                             processResponse(response, type);

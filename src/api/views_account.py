@@ -59,8 +59,14 @@ class LoginView(View):
         try:
             data = json.loads(request.body.decode('utf-8'))
         except:
-            logger.exception(f"api/login {request.body}")
-            return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=405)
+            logger.exception(f'login api - request.body: {request.body}')
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_DATA",
+                "msg": "Invalid data. Please try to login again!"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+
         request_type = data['type']
         if not self.check_capcha(request):
             json_resp = {
@@ -176,7 +182,17 @@ class LoginView(View):
 class SignUp(LoginView):
 
     def post(self, request):
-        data = json.loads(request.body.decode('utf-8'))
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+        except:
+            logger.exception(f'signup api - request.body: {request.body}')
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_DATA",
+                "msg": "Invalid data. Please try to signup again!"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+
         if 'lang' in data:
             set_lang(request, data['lang'])
         else:
