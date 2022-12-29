@@ -572,7 +572,6 @@ if ELSA_STAGE == 'production':
         '203.162.56.17',
         '143.92.76.1',
         '143.92.76.2',
-        '118.68.50.181',  # ELSA ADMIN IP
     ]
 SHOPEE_METHOD = 'shopee'
 PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
