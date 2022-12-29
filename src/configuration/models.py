@@ -28,3 +28,19 @@ class RevenueTrackingSheet(models.Model):
             }
         except:
             return {}
+
+
+class AdminIp(models.Model):
+    ip = models.CharField(max_length=100, unique=True)
+    who = models.CharField(max_length=100)
+
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def get_all(cls):
+        try:
+            _all = cls.objects.all().values_list('ip', flat=True)
+            return _all
+        except:
+            return []
