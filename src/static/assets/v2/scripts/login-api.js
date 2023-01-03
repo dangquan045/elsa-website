@@ -124,38 +124,36 @@ function checkLoginState(type) {
     // prompt user to login via facebook
     if (window.isInstagram()) {
         // manualFacebookLogin(type)
-        try {
-            FB.getLoginStatus(function (response) {
-                if (response.status !== 'connected') {
-                    slog('critical', 'Check login status: ' + JSON.stringify(response));
-                    return FB.login(function (response) {
-                        slog('critical', 'Login response: ' + JSON.stringify(response));
-                        if (response.authResponse) {
-                            _try_insta = true;
-                            processResponse(response, type);
-                        } else {
-                            console.log('User cancelled login or did not fully authorize.');
-                            slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
-                        }
-                    }, {
-                        scope: 'email'
-                    });
-                } else {
+        FB.getLoginStatus(function (response) {
+            slog('critical', 'Check login status: ' + JSON.stringify(response));
+            if (response.status !== 'connected') {
+                FB.login(function (response) {
                     _try_insta = true;
-                    processResponse(response, type);
-                }
-            });
-        } catch (error) {
-            slog('critical', error.message);
-        }
-        if (!_try_insta) {
-            let message = "You are using Instagram's in-app browser that does not support Facebook signup/login. Please open this page on another browser (Chrome/Firefox/Safari/Edge ...).";
-            showLoginMessageModal(type, message);
-        } 
+                    slog('critical', 'Login response: ' + JSON.stringify(response));
+                    if (response.authResponse) {
+                        processResponse(response, type);
+                    } else {
+                        console.log('User cancelled login or did not fully authorize.');
+                        slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+                    }
+                }, {
+                    scope: 'email'
+                });
+                setTimeout(() => {
+                    if (!_try_insta) {
+                        let message = "Can not login? Instagram's in-app browser may not support Facebook signup/login. Please open this page on another browser (Chrome/Firefox/Safari/Edge ...).";
+                        showLoginMessageModal(type, message);
+                    } 
+                }, 5000);
+            } else {
+                _try_insta = true;
+                processResponse(response, type);
+            }
+        });
     } else {
         FB.getLoginStatus(function (response) {
             if (response.status !== 'connected') {
-                return FB.login(function (response) {
+                FB.login(function (response) {
                     if (response.authResponse) {
                         processResponse(response, type);
                     } else {
