@@ -134,7 +134,7 @@ function checkLoginState(type) {
                         processResponse(response, type);
                     } else {
                         console.log('User cancelled login or did not fully authorize.');
-                        slog('error', 'User cancelled login or did not fully authorize: ' + JSONG.stringify(response));
+                        slog('error', 'User cancelled login or did not fully authorize: ' + JSON.stringify(response));
                     }
                 }, {
                     scope: 'email'
