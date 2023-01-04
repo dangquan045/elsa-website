@@ -448,6 +448,7 @@ def get_deal_from_deal_zoho(record_id):
         elif response.status_code == 200:
             deal_info = json.loads(response.text)['data'][0]
         else:
+            logger.warning(f"Get an error when get deal, record {record_id} {response.status_code} {response.text}")
             raise ValueError(f"Get an error when get deal, record {record_id}")
     except Exception:
         deal_info = {}
