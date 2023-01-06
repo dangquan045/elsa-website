@@ -593,6 +593,10 @@ ECOMOBI_API = os.getenv('ECOMOBI_API', 'http://dev-cps.mtrackings.mobi/api/postb
 ECOMOBI_TOKEN = os.getenv('ECOMOBI_TOKEN', 'd9e5ca7f9fa085a15b7322d4fbefdfd9')
 ECOMOBI_OFFER_ID = os.getenv('ECOMOBI_OFFER_ID', 'vn.elsaspeak.com')
 
+ADFLEX_API = os.getenv('ADFLEX_API', 'https://s2s.adflex.vn/v2/cpa/advertisers/elsa/postbacks.json')
+ADFLEX_TOKEN = os.getenv('ADFLEX_TOKEN', 'xGfS24511OqpkVV5mcL9')
+ADFLEX_OFFER_ID = os.getenv('ADFLEX_OFFER_ID', 'elsaspeak-vn')
+
 SPEECH_ACCESS = os.getenv('SPEECH_ACCESS')
 SPEECH_SECRET_KEY = os.getenv('SPEECH_SECRET_KEY')
 SPEECH_SCORE_AUDIO_URL = os.getenv('SPEECH_SCORE_AUDIO_URL')
