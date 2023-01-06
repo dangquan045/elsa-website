@@ -1,0 +1,35 @@
+{% load ui_filters %}
+
+Dear {{name}}
+
+Thanks for subscribing to ELSA's Buy one Get one Offer!
+
+Your account has been upgraded successfully to ELSA Pro membership. To complete the upgrade process, please log out and log back into your account.
+
+To check your ELSA Pro status, go to your profile. It should show the following:
+
+Account: 365 Days Remaining (for one-year membership) 
+
+Note: If you have subscribed to a different subscription or to free trial of ELSA Pro from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewals. For more details on how to cancel the subscriptions, open https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid for Android and https://support.apple.com/en-vn/HT202039 Apple.
+
+Here is the GIFT CODE to the second ELSA SPEECH ANALYZER! Heads up! Make sure they redeem the voucher code within 30 days (after, this code will be invalid).
+Speech Analyzer is our AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback. To learn more about its many features and functionalities, open https://speechanalyzer.elsaspeak.com/.
+
+{% for voucher in voucher_list %}
+    {{ voucher }}
+{% endfor %}
+
+To redeem the code:
+
+- Go to https://elsaspeak.com/app/redeem
+- Log in using your correct ELSA account
+- Insert your code into the text box and click "Redeem" 
+- You will see a confirmation page once your code has been successfully redeemed
+- If your profile does not display that status, try re-logging in and restoring your purchase
+- See more detail here [https://youtu.be/FKdSGneXikU]
+
+Once again, thank you for choosing ELSA. We are happy to become a part of your English learning journey. If you have any questions, feel free to contact us at support@elsanow.io at any time.
+
+Enjoy your learning! 
+
+- ELSA team

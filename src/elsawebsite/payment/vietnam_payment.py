@@ -21,6 +21,7 @@ from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from combo.models import Combo, BasicProductType
+from configuration.models import AdminIp
 from discount.models import DiscountCode, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
@@ -1648,11 +1649,17 @@ class ShopeeNotify(BasePaymentMultiVN):
         if self._check_ip:
             ip = request.META.get("HTTP_CF_CONNECTING_IP")
             if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
-                logger.warning(f'Shopee Post :: IP not in range')
-                return HttpResponse(json.dumps({
-                    "errcode": 1,
-                    "debug_msg": 'IP not in range',
-                }), content_type='application/json')
+                _is_admin = False
+                try:
+                    _is_admin = ip in AdminIp.get_all()
+                except:
+                    logger.exception('check _is_admin ip')
+                if not _is_admin:
+                    logger.warning(f'Shopee Post :: IP not in range')
+                    return HttpResponse(json.dumps({
+                        "errcode": 1,
+                        "debug_msg": 'IP not in range',
+                    }), content_type='application/json')
         order_no = data_post.get('reference_id')
         client_id = request.META.get("HTTP_X_AIRPAY_CLIENTID")
         signature = request.META.get("HTTP_X_AIRPAY_REQ_H")

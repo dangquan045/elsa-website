@@ -188,9 +188,9 @@ class ZohoCODStageChange(SmsService):
             elif stage in ['Failed Delivery', "Closed Lost"]:
                 # Once the stage of a deal on CRM changes from proposal to failed delivery,
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
-                # and all the proccess of sending voucher code will run as usual.
+                # and all the process of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
-                self.postback_lost(deal_id)
+                # self.postback_lost(deal_id)
             elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
                 self.update_sms(deal_id, 1)
 
