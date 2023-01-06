@@ -896,6 +896,70 @@ class Ecomobi(AccessTrade):
             raise
 
 
+class Adflex(AccessTrade):
+    headers = {}
+    class_name = 'Adflex'
+    lower_security = False
+    domain = ''
+    url = settings.ADFLEX_API
+    url_create = url
+    url_update = url
+    create_method = 'get'
+    close_method = 'get'
+    query_key = 'adf_click'  # query param appear on landing page url, eg. ?click_id=
+    cookie_key = 'adf_click'  # cookie key that affiliate script use to save click_id
+    create_new_order = False
+    close_won = True
+    close_lost = False  # do not close lost on CRM hook update
+    send_lead_to_aff = False  # send lead info to Affiliate after form submit
+    elsa_crm = True
+    allow_cod = False
+
+    @classmethod
+    def _prepare_close_body(cls, transaction_id, product_code='', close='lost',
+                            click_id='', reason='', price=0,
+                            name='',
+                            phone='',
+                            c_email=''
+                            ):
+        if close == 'won':
+            # https://s2s.adflex.vn/v2/cpa/advertisers/elsa/postbacks.json?phone=0908765432&name=Lam&product_id=lifetime_membership&click_id=63b404455fb5fa00409b1097&transaction_id=6432100&time=1672740769&address=Hanoi&quantity=1&api_key=xGfS24511OqpkVV5mcL9&offer_id=elsaspeak-vn&status=-1
+            body = {
+                "transaction_id": transaction_id,  # -- Mã đơn hàng
+                "time": int(timezone.now().timestamp()),
+                # "price": price,
+                "status": "1",  # {pending 0/ approved 1/ reject -1},
+                "click_id": click_id,
+                # "reject_reason": reason,
+                "product_id": product_code,
+                # "email": c_email,
+                "name": name,
+                "phone": phone,
+                "quantity": 1,
+                "api_key": settings.ADFLEX_TOKEN,
+                "offer_id": settings.ADFLEX_OFFER_ID,
+                "address": ""
+            }
+        else:
+            body = {
+                "transaction_id": transaction_id,  # -- Mã đơn hàng
+                "time": int(timezone.now().timestamp()),
+                # "price": price,
+                "status": "-1",  # {pending 0/ approved 1/ reject -1},
+                "click_id": click_id,
+                # "reject_reason": reason,
+                "product_id": product_code,
+                # "email": c_email,
+                "name": name,
+                "phone": phone,
+                "quantity": 1,
+                "api_key": settings.ADFLEX_TOKEN,
+                "offer_id": settings.ADFLEX_OFFER_ID,
+                "address": ""
+            }
+        return body
+
+
 class AffTest(Rentracks):
     url = '/api/aff-test'
     class_name = 'AffTest'
@@ -918,6 +982,7 @@ def get_class(lead_source):
         'Affiliate_TESTING': AffTest,
         'VNCO_ACCESSTRADE': AccessTradeCPQL,
         'VNCO_ECOMOBI': Ecomobi,
+        'VNCO_ADFLEX': Adflex,
     }
     return _.get(lead_source)
 

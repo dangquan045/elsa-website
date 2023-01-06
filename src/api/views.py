@@ -190,7 +190,7 @@ class ZohoCODStageChange(SmsService):
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the process of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
-                self.postback_lost(deal_id)
+                # self.postback_lost(deal_id)
             elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
                 self.update_sms(deal_id, 1)
 
@@ -389,7 +389,7 @@ class WebhookZoho(FPTGetCode):
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
-            # self.postback_lost(deal_id)
+            self.postback_lost(deal_id)
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
         # TODO: bundle of packages ???

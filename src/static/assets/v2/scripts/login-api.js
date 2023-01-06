@@ -256,7 +256,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             if (jqXHR.responseJSON && jqXHR.responseJSON.msg) {
                 showLoginMessageModal(type, jqXHR.responseJSON.msg)
             } else {
-                slog('error', 'textStatus: ' + textStatus + 'errorMessage: ' + errorMessage);
+                slog('error', 'textStatus: ' + textStatus + ' errorMessage: ' + errorMessage);
             }
         }
     });
