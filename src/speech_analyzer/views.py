@@ -64,7 +64,7 @@ class SALandingPage(BaseLandingView):
                 distance_status = 1
             # print(f'[ip_country] {get_country(request)} [LANGUAGE_CODE] {request.LANGUAGE_CODE}')
             country = request.GET.get('_country_') or config.info.get('country') or get_country(request)
-            user_language = request.GET.get('_lang_') or config.info.get('lang')
+            user_language = request.GET.get('_lang_') or request.LANGUAGE_CODE or config.info.get('lang')
             try:
                 if user_language:
                     set_lang(request, lang=user_language)
