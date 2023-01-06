@@ -2706,7 +2706,6 @@
                 collection2[j].style.display = "block";
             }
         } catch (err) {
-            slog('error', err.message);
         }
     }
 
@@ -2721,7 +2720,6 @@
             document.getElementById('item-m-' + pos).classList.remove("show");
             document.getElementById('item-nav-' + pos).classList.add("active");
         } catch (err) {
-            slog('error', err.message);
         }
     }
 
@@ -2760,7 +2758,6 @@
             document.getElementById('box-' + pos).classList.remove("show");
             document.getElementById('box-nav-' + pos).classList.add("active");
         } catch (err) {
-            slog('error', err.message);
         }
     }
 
