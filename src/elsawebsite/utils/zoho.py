@@ -630,7 +630,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
 
     if quantity_check and amount_dict:
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
-    print(QUANTITY_PACKAGE)
+
     QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
 
     data = {
