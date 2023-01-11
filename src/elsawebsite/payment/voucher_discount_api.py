@@ -355,6 +355,7 @@ class DiscountAPI(BaseLeadView):
 
     def handle(self, data):
         if data['combo']:
+            # add combo_obj to data
             order_description = self.check_first_price_combo(data)
         else:
             order_description = self.check_first_price(data)
