@@ -75,7 +75,7 @@ class DiscountAPI(BaseLeadView):
                                    'package_payment': data['membership'],
                                },
                                _type="DEAL",
-                               data=data)
+                               all_data=data)
 
     @staticmethod
     def update_crm_lead(data):
@@ -102,7 +102,7 @@ class DiscountAPI(BaseLeadView):
                                    'package_payment': data['membership'],
                                },
                                _type="LEAD",
-                               data=data)
+                               all_data=data)
 
     def check_first_price_combo(self, data):
         if data['combo']:
@@ -374,6 +374,15 @@ class DiscountAPI(BaseLeadView):
                 data['voucher'] = ''  # avoid passing invalid data to post-payment process
                 if data['crm_id']:
                     data['new_price'] = data['price']
+                    if not data['combo']:
+                        memberships, dict_package_price_data = self.get_amount_multi(
+                            data["membership"],
+                            discount_code=data['discount_code'],
+                            currency=data['currency']
+                        )
+                    else:
+                        memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
+                    data['dict_package_price_data'] = dict_package_price_data
                     self.update_crm(data)
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
@@ -470,9 +479,17 @@ class DiscountAPI(BaseLeadView):
         except ValueError as e:
             data['voucher'] = ''  # avoid passing invalid data to post-payment process
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-            if data['crm_id']:
-                data['new_price'] = data['price']
-                self.update_crm(data)
+            data['new_price'] = data['price']
+            if not data['combo']:
+                memberships, dict_package_price_data = self.get_amount_multi(
+                    data["membership"],
+                    discount_code=data['discount_code'],
+                    currency=data['currency']
+                )
+            else:
+                memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
+            data['dict_package_price_data'] = dict_package_price_data
+            self.update_crm(data)
             return {
                 'check_external_vouchers': data['check_external_vouchers'],
                 'status': 'OK',

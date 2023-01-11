@@ -137,9 +137,26 @@ class MultiMembership(BaseVoucherPayment):
             order_description, amount_per_package = self.get_base_amount_single(name,
                                                                                 discount_code=discount_code,
                                                                                 currency=currency)
-            amount_dict[name] = amount_per_package
+            amount_dict[name] = amount_per_package * memberships[name]
 
         return amount_dict
+
+    def get_amount_multi(self, membership, discount_code, currency):
+        memberships = self.break_memberships(membership)
+        amount_dict = {}
+        discount_first = DiscountFirst(discount_code, currency)
+        for name in memberships:
+            order_description = discount_first.get(name)['order_description']
+            if currency == 'usd' and discount_first.get(name)['usd']:
+                amount_per_package = discount_first.get(name)['usd']
+            else:
+                amount_per_package = discount_first.get(name)['discount_price']
+            # order_description, amount_per_package = self.get_base_amount_single(name,
+            #                                                                     discount_code=discount_code,
+            #                                                                     currency=currency)
+            amount_dict[name] = (order_description, amount_per_package * memberships[name])
+
+        return memberships, amount_dict
 
     def get_package_dict(self, membership, discount_code, currency, price_reducing_code='', voucher_dict=None, convert_to_usd=True, external_vouchers=()):
         try:

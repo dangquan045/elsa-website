@@ -26,6 +26,12 @@ PACAKGES = [
     "six_months_credit",
     "three_months_credit",
     "one_month_credit",
+    "lifetime_membership_sa",
+    "two_years_credit_sa",
+    "one_year_credit_sa",
+    "six_months_credit_sa",
+    "three_months_credit_sa",
+    "one_month_credit_sa",
     "oxford_starter",
     "oxford_elementary",
     "oxford_pre_intermediate",
@@ -144,7 +150,8 @@ def parse_quantity_package(membership, amount_dict):
     _quantity_dict = {k: v for k, v in _quantity_dict.items() if v is not None}
 
     # This line return {'one_year_credit': 1790, 'lifetime_membership': 1499}
-    _multiply_amount: dict = {k: _membership[k] * amount_dict[k] for k in _membership}
+    # _multiply_amount: dict = {k: _membership[k] * amount_dict[k] for k in _membership}
+    _multiply_amount: dict = {k: amount_dict[k] for k in _membership}  # already multiplied
     # This line return {'lifetime_membership_amount': 1499, 'one_year_credit_amount': 1790}
     _multiply_amount: dict = {k+"_amount": _multiply_amount.get(k, None) for k in PACAKGES}
     _multiply_amount = {k: v for k, v in _multiply_amount.items() if v is not None}
@@ -614,16 +621,16 @@ def update_crm_field(record_id, field, value, _type="LEAD"):
     return crm_update_record(record_id=record_id, data=data, module=_type)
 
 
-@fake_zoho
-def update_crm_fields(record_id, field_value, _type="LEAD", data={}):
+# @fake_zoho
+def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
     quantity_package = field_value.get('quantity_package', '')
     amount_dict = field_value.get('amount_dict', {})
     quantity_check = is_quantity(quantity_package)
     QUANTITY_PACKAGE = {}
 
-    if quantity_check:
+    if quantity_check and amount_dict:
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
-
+    print(QUANTITY_PACKAGE)
     QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
 
     data = {
