@@ -471,7 +471,7 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
 
 
 @fake_zoho
-def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
+def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token='', all_data={}):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
     if field_value:

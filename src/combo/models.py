@@ -74,8 +74,22 @@ class Combo(models.Model):
     def get_amount_dict(self):
         _ = self.data
         return {
-            name: _[name]["price"] for name in _ if _[name]
+            name: _[name]["quantity"] * _[name]["price"] for name in _ if _[name]
         }
+
+    def get_amount_multi(self):
+        _ = self.data
+        memberships = {
+            name: _[name]["quantity"] for name in _ if _[name]
+        }
+        result = {
+            name: (
+                _[name]["name"],
+                _[name]["quantity"] * _[name]["price"]
+            )
+            for name in _ if _[name]
+        }
+        return memberships, result
 
     def get_amount_second_discount_multi(self, discount_second: DiscountSecond):
         _ = self.data
