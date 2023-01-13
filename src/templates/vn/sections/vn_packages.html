@@ -347,10 +347,10 @@
                     alt="ELSA Speak Pro Trọn Đời"></figure>
             <h3 class="elsa-packages__title">ELSA Speak Pro Trọn Đời</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">9.997.000 Đ</p>
+                <p class="promotion">{{ prices.base_prices|get_item:'lifetime_membership'|intcomma:False|currency:prices.currency }}</p>
                 <div class="price">
-                    <div class="price-amount">1.995.000 Đ</div>
-                    <div class="price-discount badge">-80%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'lifetime_membership'|intcomma:False|currency:prices.currency }}</div>
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'lifetime_membership'}}%</div>
                 </div>
             </div>
             <p class="promotion-text">Nhập mã <strong>JAN23LT</strong> giảm thêm <strong>250K</strong></p>
@@ -362,14 +362,20 @@
                     alt="ELSA Speak Pro 1 Năm"></figure>
             <h3 class="elsa-packages__title">ELSA Speak Pro 1 Năm</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">989.000 Đ</p>
+                {% if prices.discount_percent|get_item:'one_year_credit' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_year_credit'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">895.000 Đ</div>
-                    <div class="price-discount badge">-10%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_year_credit'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_year_credit' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_year_credit'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p>
-            <a href="javascript:void(0)" data-value="one_month_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_year_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -377,10 +383,16 @@
                     alt="ELSA Speak Pro 2 Năm"></figure>
             <h3 class="elsa-packages__title">ELSA Speak Pro 2 Năm</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">1.987.000 Đ</p>
+                {% if prices.discount_percent|get_item:'two_years_credit' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'two_years_credit'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">1.395.000 Đ</div>
-                    <div class="price-discount badge">-30%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'two_years_credit'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'two_years_credit' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'two_years_credit'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <a href="javascript:void(0)" data-value="two_years_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
@@ -391,9 +403,16 @@
                     alt="ELSA Speak Pro 6 Tháng"></figure>
             <h3 class="elsa-packages__title">ELSA Speak Pro 6 Tháng</h3>
             <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'six_months_credit' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'six_months_credit'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
                 <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">589.000 Đ</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'six_months_credit'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'six_months_credit' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'six_months_credit'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p>
@@ -405,12 +424,17 @@
                     src="https://vn.elsaspeak.com/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2022/03/img-elsa-pro-3m.png.webp"
                     alt="ELSA Speak Pro 3 Tháng"></figure>
             <h3 class="elsa-packages__title">ELSA Speak Pro 3 Tháng</h3>
-            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'three_months_credit' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'three_months_credit'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
                 <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">329.000 Đ</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'three_months_credit'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'three_months_credit' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'three_months_credit'}}%</div>
+                    {% endif %}
                 </div>
-            </div>
             <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p>
             <a href="javascript:void(0)" data-value="three_months_credit" class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
@@ -436,10 +460,16 @@
                     alt="Gói Speech Analyzer 1 Tháng"></figure>
             <h3 class="elsa-packages__title">Gói Speech Analyzer 1 Tháng</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">620.000 Đ</p>
+                {% if prices.discount_percent|get_item:'one_month_credit_sa' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_month_credit_sa'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">425.000 Đ</div>
-                    <div class="price-discount badge">-31%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_month_credit_sa'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_month_credit_sa' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_month_credit_sa'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
@@ -452,10 +482,16 @@
                     alt="Gói Speech Analyzer 3 Tháng"></figure>
             <h3 class="elsa-packages__title">Gói Speech Analyzer 3 Tháng</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">1.399.000 Đ</p>
+                {% if prices.discount_percent|get_item:'three_months_credit_sa' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'three_months_credit_sa'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">825.000 Đ</div>
-                    <div class="price-discount badge">-41%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'three_months_credit_sa'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'three_months_credit_sa' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'three_months_credit_sa'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
@@ -468,10 +504,16 @@
                     alt="Gói Speech Analyzer 1 Năm"></figure>
             <h3 class="elsa-packages__title">Gói Speech Analyzer 1 Năm</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">4.099.000 Đ</p>
+                {% if prices.discount_percent|get_item:'one_year_credit_sa' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_year_credit_sa'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">2.880.000 Đ</div>
-                    <div class="price-discount badge">-30%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_year_credit_sa'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_year_credit_sa' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_year_credit_sa'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
@@ -495,10 +537,16 @@
                     alt="Gói Oxford All Books"></figure>
             <h3 class="elsa-packages__title">Gói Oxford All Books</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">816.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_all_books' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_all_books'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">449.000 Đ</div>
-                    <div class="price-discount badge">-45%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_all_books'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_all_books' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_all_books'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
@@ -513,10 +561,16 @@
                     alt="Gói Oxford Starter"></figure>
             <h3 class="elsa-packages__title">Gói Oxford Starter</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">136.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_starter' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_starter'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">109.000 Đ</div>
-                    <div class="price-discount badge">-20%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_starter'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_starter' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_starter'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
@@ -531,10 +585,16 @@
                     alt="Gói Oxford Elementary"></figure>
             <h3 class="elsa-packages__title">Gói Oxford Elementary</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">136.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_elementary' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_elementary'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">109.000 Đ</div>
-                    <div class="price-discount badge">-20%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_elementary'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_elementary' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_elementary'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
@@ -549,10 +609,16 @@
                     alt="Gói Oxford Pre Intermediate"></figure>
             <h3 class="elsa-packages__title">Gói Oxford Pre Intermediate</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">136.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_pre_intermediate' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_pre_intermediate'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">109.000 Đ</div>
-                    <div class="price-discount badge">-20%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_pre_intermediate'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_pre_intermediate' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_pre_intermediate'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
@@ -567,10 +633,16 @@
                     alt="Gói Oxford Intermediate"></figure>
             <h3 class="elsa-packages__title">Gói Oxford Intermediate</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">136.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_intermediate' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_intermediate'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">109.000 Đ</div>
-                    <div class="price-discount badge">-20%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_intermediate'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_intermediate' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_intermediate'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
@@ -585,10 +657,16 @@
                     alt="Gói Oxford Upper Intermediate"></figure>
             <h3 class="elsa-packages__title">Gói Oxford Upper Intermediate</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">136.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_upper_intermediate' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_upper_intermediate'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">109.000 Đ</div>
-                    <div class="price-discount badge">-20%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_upper_intermediate'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_upper_intermediate' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_upper_intermediate'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
@@ -603,10 +681,16 @@
                     alt="Gói Oxford Advanced"></figure>
             <h3 class="elsa-packages__title">Gói Oxford Advanced</h3>
             <div class="elsa-packages__price">
-                <p class="promotion">136.000 Đ</p>
+                {% if prices.discount_percent|get_item:'oxford_advanced' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'oxford_advanced'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
                 <div class="price">
-                    <div class="price-amount">109.000 Đ</div>
-                    <div class="price-discount badge">-20%</div>
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'oxford_advanced'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'oxford_advanced' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'oxford_advanced'}}%</div>
+                    {% endif %}
                 </div>
             </div>
             <ul class="elsa-packages__detail">
