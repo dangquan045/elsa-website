@@ -253,7 +253,12 @@ class StripeSubNotify(BaseStripePayment):
         start = data.get('start')
         order_no = self.get_order_no(payment_request_id, payment_info)
         all_data = self._tweak.get_all_data(order_no)
-        payment_info, extra = all_data['order_info'], all_data['extra'] or {}
+        try:
+            payment_info, extra = all_data['order_info'], all_data['extra'] or {}
+        except:
+            logger.warning(f're-new cases: order_no {order_no} missing country, language request body: {body}')
+            payment_info = self._tweak.get_user_info(order_no)
+            extra = {}
         if len(payment_info) > 1:
             try:
                 crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
