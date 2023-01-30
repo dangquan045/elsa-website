@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponseNotFound
 
 from configuration.data import get_elsa_info, configuration
-from elsawebsite.discount_plan import ORDER_DESCRIPTION
+from elsawebsite.discount_plan import ORDER_DESCRIPTION, ORDER_DESCRIPTION_SHORT
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
 from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG, \
     COUNTRY_LANGUAGE_MAP
@@ -127,8 +127,10 @@ class InfluencerView(BaseLandingView):
             print(f'user_language={user_language}')
             language_code = self.get_language_code(request, influencer.country)
             order_description = ORDER_DESCRIPTION.get(language_code)
+            order_description_short = ORDER_DESCRIPTION_SHORT.get(language_code)
             if not order_description:
                 order_description = ORDER_DESCRIPTION.get(user_language)
+                order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
 
             context = {
                 "campaign_text": campaign_text,
@@ -139,6 +141,7 @@ class InfluencerView(BaseLandingView):
                 'configuration_global': configuration(),
                 'prices': prices,
                 'order_description': order_description,
+                'order_description_short': order_description_short,
                 'environ': settings.ENVIRON,
                 'extra_info': influencer.extra_info,
                 'banner_title': influencer.banner_title or '',
