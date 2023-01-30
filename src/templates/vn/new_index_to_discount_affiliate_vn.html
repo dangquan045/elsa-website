@@ -974,6 +974,8 @@
                                     GÓI ELSA PRO 1 THÁNG
                                 {% elif  member == "two_years_credit" %}
                                     GÓI ELSA PRO 2 NĂM
+                                {% else %}
+                                    {{order_description|get_item:member}}
                                 {% endif %}
                             </h2>
                             <div class="price">
@@ -1098,6 +1100,8 @@
                                                                 Gói 1 tháng
                                                             {% elif  member == "two_years_credit" %}
                                                                 Gói 2 năm
+                                                            {% else %}
+                                                                {{order_description|get_item:member}}
                                                             {% endif %}
                                                         </label>
                                                     </div>
