@@ -271,10 +271,7 @@ class MomoTweak(VNTweak):
 
     @staticmethod
     def combine_info(*args):
-        try:
-            _ = '__'.join(args)
-        except:
-            raise ValueError(f'combine_info {args}')
+        _ = '__'.join(args)
         return base64.b64encode(_.encode('utf-8')).decode("utf-8")
 
     @staticmethod
