@@ -864,7 +864,7 @@ class MomoUrlDiscount(DiscountMultiAPI):
 
     def get(self, request):
         data = self.get_data(request.GET, request)
-        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '') or '12345678'
         res = self.handle(data)
         if 'momo_url' in res:
             return JsonResponse({'pay_url': res['momo_url']})
