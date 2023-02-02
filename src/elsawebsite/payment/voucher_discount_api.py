@@ -165,12 +165,12 @@ class DiscountAPI(BaseLeadView):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         try:
             crm_id = data["crm_id"]
-            if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
+            if not crm_id:  # somewhere, crm_id = false in javascript
                 if data['phone']:
                     crm_id = Leads.get_by_phone(data['phone']).get('CRMID', 'false')
                 elif data['email']:
                     crm_id = Leads.get_by_email(data['email']).get('CRMID', 'false')
-            if not crm_id or crm_id == 'false':
+            if not crm_id:
                 crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
 
             data['crm_id'] = crm_id
