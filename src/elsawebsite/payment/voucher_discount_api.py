@@ -167,9 +167,9 @@ class DiscountAPI(BaseLeadView):
             crm_id = data["crm_id"]
             if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
                 if data['phone']:
-                    crm_id = Leads.get_by_phone(data['phone'])
+                    crm_id = Leads.get_by_phone(data['phone']).get('CRMID')
                 elif data['email']:
-                    crm_id = Leads.get_by_email(data['email'])
+                    crm_id = Leads.get_by_email(data['email']).get('CRMID')
             if not crm_id or crm_id == 'false':
                 crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
 
@@ -864,7 +864,7 @@ class MomoUrlDiscount(DiscountMultiAPI):
 
     def get(self, request):
         data = self.get_data(request.GET, request)
-        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '') or '12345678'
         res = self.handle(data)
         if 'momo_url' in res:
             return JsonResponse({'pay_url': res['momo_url']})
