@@ -57,7 +57,7 @@ class LeadsAbstract(models.Model):
 				'CRMID': _.CRMID
 			}
 		except:
-			return None
+			return {}
 
 	@classmethod
 	def get_by_phone(cls, phone):
@@ -70,7 +70,7 @@ class LeadsAbstract(models.Model):
 				'CRMID': _.CRMID
 			}
 		except:
-			return None
+			return {}
 
 	@classmethod
 	def get(cls, crmid):
