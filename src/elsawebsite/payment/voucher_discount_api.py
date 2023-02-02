@@ -167,9 +167,9 @@ class DiscountAPI(BaseLeadView):
             crm_id = data["crm_id"]
             if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
                 if data['phone']:
-                    crm_id = Leads.get_by_phone(data['phone']).get('CRMID')
+                    crm_id = Leads.get_by_phone(data['phone']).get('CRMID', 'false')
                 elif data['email']:
-                    crm_id = Leads.get_by_email(data['email']).get('CRMID')
+                    crm_id = Leads.get_by_email(data['email']).get('CRMID', 'false')
             if not crm_id or crm_id == 'false':
                 crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
 
