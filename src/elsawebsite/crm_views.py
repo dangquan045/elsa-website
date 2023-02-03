@@ -950,6 +950,7 @@ class PaymentLead(BaseLeadView):
 
     @staticmethod
     def redirect_url(request):
+        # TODO: save error to database for easy checking, redirect to an explain page
         redirect_url = request.META.get('HTTP_REFERER', '/')
         if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
             logger.warning(f'redirect url {redirect_url} is not safe')
