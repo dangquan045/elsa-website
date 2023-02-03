@@ -434,10 +434,10 @@ def get_lead_by_lead_id(lead_id):
             return response.text
 
         else:
-            raise ValueError(f"Get an error when search lead, record {lead_id}")
+            raise ValueError(f"Get an error when search lead, record {lead_id} {response.status_code} {response.text}")
 
     except Exception as ex:
-        logger.error(ex)
+        logger.exception(f'Get an error when search lead, record {lead_id}')
         raise ex
 
 
