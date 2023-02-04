@@ -3079,7 +3079,9 @@ msgstr ""
 
 #: templates/promo_campaigns/growth/welcome_base.html:471
 #: templates/promo_campaigns/welcome_email_lp.html:601
-msgid "Copyright ©2021 ELSA, All rights reserved"
+#: templates/promo_campaigns/influencer/influencer_ui.html:2655
+#, python-format
+msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
 msgstr ""
 
 #: templates/promo_campaigns/growth/welcome_pricing_boxes.html:12
@@ -3601,7 +3603,8 @@ msgid "Redeem Code"
 msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:727
-msgid "© 2021 ELSA. All Rights Reserved"
+#, python-format
+msgid "© %(year)s ELSA. All Rights Reserved"
 msgstr ""
 
 #: templates/promo_campaigns/section/stripe_section.html:15

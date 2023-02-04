@@ -598,7 +598,10 @@ Redeem it before it expires in ...
                     <p>{% trans "The best way to improve your English speaking skills" %}</p>
                 </div>
                 <div class="col-lg-5 col-md-4 col-sm-12 footer-text-center">
-                    <p class="footer-float pl-0">{% trans "Copyright ©2021 ELSA, All rights reserved" %}</p>
+                    <p class="footer-float pl-0">
+                      {% now 'Y' as year %}
+                      {% blocktrans %}Copyright ©{{ year }} ELSA. All Rights Reserved{% endblocktrans %}
+                    </p>
                 </div>
             </div>
         </div>

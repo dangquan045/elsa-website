@@ -2650,7 +2650,10 @@
 </section>
 <footer>
     <div class="copyright">
-        <p>Copyright ©2021 ELSA, All rights reserved</p>
+        <p>
+            {% now 'Y' as year %}
+            {% blocktrans %}Copyright ©{{ year }} ELSA. All Rights Reserved{% endblocktrans %}
+        </p>
     </div>
     <div class="social-icons">
         <a href="https://www.facebook.com/elsaspeak/" target="_blank">
