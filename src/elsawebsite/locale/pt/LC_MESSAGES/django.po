@@ -941,8 +941,8 @@ msgstr "Ajuda ao Cliente"
 msgid "Redeem Code"
 msgstr "Código de Resgate"
 
-#, fuzzy
-msgid "© 2021 ELSA. All Rights Reserved"
+#, python-format
+msgid "© %(year)s ELSA. All Rights Reserved"
 msgstr ""
 
 msgid "Product"

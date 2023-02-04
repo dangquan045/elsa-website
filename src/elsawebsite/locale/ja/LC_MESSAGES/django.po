@@ -1697,8 +1697,8 @@ msgstr "カスタマー ヘルプ"
 msgid "Redeem Code"
 msgstr "コードを利用"
 
-#, fuzzy
-msgid "© 2021 ELSA. All Rights Reserved"
+#, python-format
+msgid "© %(year)s ELSA. All Rights Reserved"
 msgstr ""
 
 msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."

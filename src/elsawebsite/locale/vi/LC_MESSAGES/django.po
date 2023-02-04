@@ -1384,8 +1384,9 @@ msgstr "13M+ lượt tải về"
 msgid "The best way to improve your English speaking skills"
 msgstr "Phương pháp tốt nhất để cải thiện kỹ năng nói tiếng Anh"
 
-msgid "Copyright ©2021 ELSA, All rights reserved"
-msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
+#, python-format
+msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
+msgstr "© %(year)s - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
 
 msgid "Let's improve your <br>English pronunciation instantly!"
 msgstr "Giúp bạn cải thiện phát âm tiếng <br>Anh ngay tức thì với ELSA"
@@ -2211,8 +2212,8 @@ msgstr "Hỗ trợ Khách hàng"
 msgid "Redeem Code"
 msgstr "Kích hoạt Voucher"
 
-#, fuzzy
-msgid "© 2021 ELSA. All Rights Reserved"
+#, python-format
+msgid "© %(year)s ELSA. All Rights Reserved"
 msgstr ""
 
 msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
