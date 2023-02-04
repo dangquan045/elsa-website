@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import logging
+import re
 import urllib.parse
 import datetime
 import uuid
@@ -15,6 +16,8 @@ import requests
 from instamojo_wrapper import Instamojo
 import xendit
 import time
+
+from elsawebsite.utils.vnpay import VNPAY
 from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
@@ -219,9 +222,12 @@ class VNTweak(Tweak2):
     def create_order_no(cls, order_id, session='', data=None):
         # Need to be unique on dynamo table
         order_no = cls.build_order_no(order_id)
-        cls._model.update_or_create(order_no=order_no, session=session, data=data)
-        # TODO: migrate/backup to 1 database
-        vietnam_order(order_no=order_no, session=session, data=data)
+        if cls._model:
+            cls._model.update_or_create(order_no=order_no, session=session, data=data)
+            # TODO: migrate/backup to 1 database
+            vietnam_order(order_no=order_no, session=session, data=data)
+        else:
+            VietnamOrder.update_or_create(order_no=order_no, session=session, data=data)
         return order_no
 
     @classmethod
@@ -318,6 +324,81 @@ class PaypalVietnamTweak(VNTweak):
 class My2C2PVietnamTweak(VNTweak):
     _model = My2P2CVietnamOrder
     _prefix = settings.MY2C2P_VIETNAM_METHOD
+
+
+class VNPayTweak(VNTweak):
+    _model = None
+    _prefix = settings.VNPAY_METHOD
+
+
+def no_accent_vietnamese(s):
+    s = re.sub('[áàảãạăắằẳẵặâấầẩẫậ]', 'a', s)
+    s = re.sub('[ÁÀẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬ]', 'A', s)
+    s = re.sub('[éèẻẽẹêếềểễệ]', 'e', s)
+    s = re.sub('[ÉÈẺẼẸÊẾỀỂỄỆ]', 'E', s)
+    s = re.sub('[óòỏõọôốồổỗộơớờởỡợ]', 'o', s)
+    s = re.sub('[ÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢ]', 'O', s)
+    s = re.sub('[íìỉĩị]', 'i', s)
+    s = re.sub('[ÍÌỈĨỊ]', 'I', s)
+    s = re.sub('[úùủũụưứừửữự]', 'u', s)
+    s = re.sub('[ÚÙỦŨỤƯỨỪỬỮỰ]', 'U', s)
+    s = re.sub('[ýỳỷỹỵ]', 'y', s)
+    s = re.sub('[ÝỲỶỸỴ]', 'Y', s)
+    s = re.sub('đ', 'd', s)
+    s = re.sub('Đ', 'D', s)
+    return s
+
+
+def generate_vnpay_params(crm_id, membership, amount, currency, order_description,
+                          discount_code, email, phone, name,
+                          data_type='LEAD', price_reducing_code='', lead_source='',
+                          check_external_vouchers=[], combo=False, user_ip=''):
+    # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    session = VNPayTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
+                                      discount_code, price_reducing_code,
+                                      lead_source)
+    order_no = VNPayTweak.create_order_no(crm_id, session=session,
+                                          data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.MY2C2P_VIETNAM_METHOD,
+                                         })
+    order_type = '190004' #  Thẻ học trực tuyến/Thẻ hội viên
+    order_desc = no_accent_vietnamese(order_description)
+    # Build URL Payment
+    vnp = VNPAY()
+    vnp.requestData['vnp_Version'] = '2.1.0'
+    vnp.requestData['vnp_Command'] = 'pay'
+    vnp.requestData['vnp_TmnCode'] = settings.VNPAY_TMN_CODE
+    vnp.requestData['vnp_Amount'] = amount * 100
+    vnp.requestData['vnp_CurrCode'] = 'VND'
+    vnp.requestData['vnp_TxnRef'] = order_no
+    vnp.requestData['vnp_OrderInfo'] = order_desc
+    vnp.requestData['vnp_OrderType'] = order_type
+    vnp.requestData['vnp_Locale'] = 'vn'
+
+    vnp.requestData['vnp_CreateDate'] = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
+    vnp.requestData['vnp_IpAddr'] = user_ip
+    vnp.requestData['vnp_ReturnUrl'] = f"{settings.DOMAIN}/payment/thank-you/vnpay"
+    vnpay_payment_url = vnp.get_payment_url(settings.VNPAY_PAYMENT_URL, settings.VNPAY_HASH_SECRET_KEY)
+
+    return {
+        'vnpay_payment_url': vnpay_payment_url,
+        'status': 'OK',
+    }
 
 
 def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_description,
