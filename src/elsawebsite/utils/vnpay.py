@@ -13,6 +13,7 @@ class VNPAY:
         hasData = ''
         seq = 0
         for key, val in inputData:
+            print(key, val, queryString)
             if seq == 1:
                 queryString = queryString + "&" + key + '=' + urllib.parse.quote_plus(str(val))
             else:

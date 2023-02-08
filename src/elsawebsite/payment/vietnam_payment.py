@@ -32,6 +32,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
+from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
 from helper import profile as pf
 from elsawebsite.utils import fpt, gsheet, discount
@@ -850,8 +851,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                    discount_info=discount_info, payment_info=payment_info,
                                    campaign_info=campaign_info)
             # Send data to direct-sales server
-            send_data_to_dsm_server(crm_id=crm_id, lead_source=lead_source, method=method.lower(),
-                                    user_info=user_info, discount_info=discount_info)
+            # send_data_to_dsm_server(crm_id=crm_id, lead_source=lead_source, method=method.lower(),
+            #                         user_info=user_info, discount_info=discount_info)  # stop it
 
             # For VN only
             membership = discount_info.get('membership', '')
@@ -1741,6 +1742,53 @@ class ShopeeNotify(BasePaymentMultiVN):
             logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
 
 
+class VNPayReturn(BasePaymentMultiVN):
+    _tweak = VNPayTweak
+    _method = settings.VNPAY_METHOD
+    _country_code = 'VN'
+    _default_currency = 'VND'
+    # TODO: some dynamic settings to avoid checking when rerun
+    _check_ip = False
+    _check_signature = True
+
+    def get(self, request):
+        country = self._country_code
+        fail_template = self.get_fail_template(country)
+        input_data = request.GET
+        if input_data:
+            vnp = VNPAY()
+            vnp.responseData = input_data.dict()
+            order_id = input_data['vnp_TxnRef']
+            amount = int(input_data['vnp_Amount']) / 100
+            # order_desc = input_data['vnp_OrderInfo']
+            vnp_transaction_no = input_data['vnp_TransactionNo']
+            vnp_response_code = input_data['vnp_ResponseCode']
+            # vnp_TmnCode = input_data['vnp_TmnCode']
+            # vnp_PayDate = input_data['vnp_PayDate']
+            # vnp_BankCode = input_data['vnp_BankCode']
+            # vnp_CardType = input_data['vnp_CardType']
+            if vnp.validate_response(settings.VNPAY_HASH_SECRET_KEY):
+                if vnp_response_code == "00":
+                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                        self._tweak.get_user_info_v2(order_id)
+                    return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+                                        c_email=payer_email, c_phone=phone)
+                else:
+                    logger.warning(f'VNPay return {input_data}')
+                    return render(request, fail_template,
+                                  {"error_message": f"Thanh toán không thể xác thực, vui lòng thực hiện lại. "
+                                                    f"Mã giao dịch {vnp_transaction_no}. Mã lỗi: {vnp_response_code}."})
+            else:
+                logger.warning(f'VNPay return {input_data}')
+                return render(request, fail_template,
+                              {"error_message": f"Thanh toán không thể xác thực, vui lòng thực hiện lại. "
+                                                f"Mã giao dịch {vnp_transaction_no}. Mã lỗi: Sai checksum."})
+        else:
+            logger.warning(f'VNPay return {input_data}')
+            return render(request, fail_template,
+                          {"error_message": "Không rõ kết quả hanh toán, vui lòng thực hiện lại."})
+
+
 class VNPayNotify(BasePaymentMultiVN):
     _tweak = VNPayTweak
     _method = settings.VNPAY_METHOD
@@ -1750,130 +1798,89 @@ class VNPayNotify(BasePaymentMultiVN):
     _check_signature = True
 
     def get(self, request):
-        """
-        Wait for voucher being created and show customer
-        return_url?amount=1000&client_id=11000193&reference_id=Test_returnURL_015&result_code=204 &signature=LZJKgra6apb8-wNJE7pDEVNbiVfq5uzhfk41YJJLr1E%3D
-        """
-        # country = get_ip(request)
-        country = self._country_code
-        # page_template = self.get_template(country)
-        fail_template = self.get_fail_template(country)
-        result_code = request.GET.get('result_code', '')
-        amount = int(float(request.GET.get('amount', 0))) / 100
-        order_id = request.GET.get('reference_id', '')
-        transaction_sn = request.GET.get('transaction_sn', '')
-        client_id = request.GET.get('client_id', '')
-        signature = request.GET.get('signature', '')
-        if result_code == 201:
-            return render(request, fail_template,
-                          {"error_message": "Thanh toán đã bị huỷ, vui lòng thực hiện lại."})
-        elif result_code == 202:
-            return render(request, fail_template,
-                          {"error_message": "Thanh toán không thành công, vui lòng thực hiện lại."})
-        elif result_code == 204:
-            return render(request, fail_template,
-                          {"error_message": "Hết hạn thanh toán, vui lòng thực hiện lại."})
-
-        key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
-            else settings.SHOPEE_SECRET_KEY_APP
-        data = request.META['QUERY_STRING'].split('&signature')
-        data_rest = data[-1].split('&', 1)
-        if len(data_rest) > 1:
-            data = f'{data[0]}&{data_rest[-1]}'
-        else:
-            data = data[0]
-        check_signature = generate_redirect_shopee_signature(data, key)
-        if parse.unquote(signature) != check_signature:
-            return render(request, fail_template,
-                          {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
-        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            self._tweak.get_user_info_v2(order_id)
-        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
-                            c_email=payer_email, c_phone=phone)
-
-    def process(self, request, data):
-        data_post = json.loads(data)
-        logger.info(f'Header {request.META} {data_post}')
-        device = get_device(request)
-        logger.debug("device: ", device)
-
-        # country = get_ip(request)
-        if self._check_ip:
-            ip = request.META.get("HTTP_CF_CONNECTING_IP")
-            if settings.ELSA_STAGE == 'production' and ip not in settings.SHOPEE_IPS:
-                _is_admin = False
-                try:
-                    _is_admin = ip in AdminIp.get_all()
-                except:
-                    logger.exception('check _is_admin ip')
-                if not _is_admin:
-                    logger.warning(f'Shopee Post :: IP not in range')
-                    return HttpResponse(json.dumps({
-                        "errcode": 1,
-                        "debug_msg": 'IP not in range',
-                    }), content_type='application/json')
-        order_no = data_post.get('reference_id')
-        client_id = request.META.get("HTTP_X_AIRPAY_CLIENTID")
-        signature = request.META.get("HTTP_X_AIRPAY_REQ_H")
-        key = settings.SHOPEE_SECRET_KEY_WEB if client_id == settings.SHOPEE_CLIENT_ID_WEB \
-            else settings.SHOPEE_SECRET_KEY_APP
-
-        if self._check_signature:
-            check_signature = generate_shopee_signature_check(data, key)
-
-            if signature != check_signature:
-                logger.warning(
-                    f'Shopee Post :: signature {signature} != check_signature {check_signature}')
-                return HttpResponse(json.dumps({
-                    "errcode": 2,
-                    "debug_msg": 'Signature not match',
-                }), content_type='application/json')
-
         try:
-            # voucher_created = self.check_voucher_created(order_no)
-            voucher_list = voucher_util.get_voucher_list(order_no)
-        except Exception as e:
-            logger.exception(f"No voucher created for: {order_no}. Will create new one.")
-            voucher_list = False
-        if not voucher_list:
-            quantity = 1
-            device = ''
-            method = self._method
-            currency = self._default_currency
-            vnd_amount = int(data_post.get('amount')) / 100
-            # amount = self.convert_to_usd(vnd_amount, 'vnd')
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                self._tweak.get_user_info_v2(order_no)
-            if not discount_code:
-                discount_code = 'TELVI'
-            customer_email = payer_email
-            customer_name = name
-            payment_info = {
-                'data': data_post,
-                'data_order': self._tweak.get_data(order_no),
-            }
-            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                vnd_amount, currency.lower(),
-                                                device, method, payment_info, check_voucher_created=False)
-
-            return HttpResponse(json.dumps({
-                "errcode": 0,
-                "debug_msg": 'success',
-            }), content_type='application/json')
-        else:
-            return HttpResponse(json.dumps({
-                "errcode": 0,
-                "debug_msg": 'success',
-            }), content_type='application/json')
-
-    def post(self, request):
-        try:
-            return self.process(request, request.body)
+            return self.process(request, request.GET.dict())
         except:
-            logger.exception(f'Shoppe Post :: {dict(request.POST.dict())} {request.body}')
+            logger.exception(f'VNPayNotify :: {dict(request.GET.dict())}')
+
+    def process_check(self, request, data):
+        # logger.info(f'Header {request.META} {data}')
+        # device = get_device(request)
+
+        if data:
+            vnp = VNPAY()
+            vnp.responseData = data
+            order_no = data['vnp_TxnRef']
+            amount = data['vnp_Amount']
+            order_desc = data['vnp_OrderInfo']
+            vnp_TransactionNo = data['vnp_TransactionNo']
+            vnp_ResponseCode = data['vnp_ResponseCode']
+            # vnp_TmnCode = data['vnp_TmnCode']
+            # vnp_PayDate = data['vnp_PayDate']
+            # vnp_BankCode = data['vnp_BankCode']
+            # vnp_CardType = data['vnp_CardType']
+            if vnp.validate_response(settings.VNPAY_HASH_SECRET_KEY):
+                # Check & Update Order Status in your Database
+                try:
+                    # voucher_created = self.check_voucher_created(order_no)
+                    voucher_list = voucher_util.get_voucher_list(order_no)
+                except Exception as e:
+                    logger.exception(f"No voucher created for: {order_no}. Will create new one.")
+                    voucher_list = False
+                firstTimeUpdate = not voucher_list
+                totalAmount = amount
+                if totalAmount:
+                    if firstTimeUpdate:
+                        if vnp_ResponseCode == '00':
+                            # Payment Success.
+                            self.process_success_case(data)
+                        else:
+                            logger.warning(f'VNPay: Payment Error {data}')
+
+                        # Return VNPAY: Merchant update success
+                        result = JsonResponse({'RspCode': '00', 'Message': 'Confirm Success'})
+                    else:
+                        # Already Update
+                        result = JsonResponse({'RspCode': '02', 'Message': 'Order Already Update'})
+                else:
+                    # invalid amount
+                    result = JsonResponse({'RspCode': '04', 'Message': 'invalid amount'})
+            else:
+                # Invalid Signature
+                result = JsonResponse({'RspCode': '97', 'Message': 'Invalid Signature'})
+        else:
+            result = JsonResponse({'RspCode': '99', 'Message': 'Invalid request'})
+
+        return result
+
+
+    def process_success_case(self, data):
+        quantity = 1
+        device = ''
+        method = self._method
+        currency = self._default_currency
+        order_no = data['vnp_TxnRef']
+        amount = data['vnp_Amount']
+        vnd_amount = int(amount) / 100
+        # amount = self.convert_to_usd(vnd_amount, 'vnd')
+        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            self._tweak.get_user_info_v2(order_no)
+        if not discount_code:
+            discount_code = 'TELVI'
+        customer_email = payer_email
+        customer_name = name
+        payment_info = {
+            'data': data,
+            'data_order': self._tweak.get_data(order_no),
+        }
+        voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                            customer_email, phone,
+                                            lead_source, discount_code, price_reducing_code, membership,
+                                            quantity,
+                                            vnd_amount, currency.lower(),
+                                            device, method, payment_info, check_voucher_created=False)
+
+        return voucher_list
 
 
 class My2C2PReturn(BasePaymentMultiVN):

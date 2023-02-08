@@ -217,12 +217,13 @@ def vietnam_order(**kwargs):
 
 
 class VNTweak(Tweak2):
+    _model = VietnamOrder
 
     @classmethod
     def create_order_no(cls, order_id, session='', data=None):
         # Need to be unique on dynamo table
         order_no = cls.build_order_no(order_id)
-        if cls._model:
+        if cls._model is not VietnamOrder:
             cls._model.update_or_create(order_no=order_no, session=session, data=data)
             # TODO: migrate/backup to 1 database
             vietnam_order(order_no=order_no, session=session, data=data)
@@ -327,7 +328,7 @@ class My2C2PVietnamTweak(VNTweak):
 
 
 class VNPayTweak(VNTweak):
-    _model = None
+    # _model = None
     _prefix = settings.VNPAY_METHOD
 
 
@@ -374,7 +375,7 @@ def generate_vnpay_params(crm_id, membership, amount, currency, order_descriptio
                                              "combo": combo,
                                              "data_type": data_type,
                                              "order_description": order_description,
-                                             "method": settings.MY2C2P_VIETNAM_METHOD,
+                                             "method": settings.VNPAY_METHOD,
                                          })
     order_type = '190004' #  Thẻ học trực tuyến/Thẻ hội viên
     order_desc = no_accent_vietnamese(order_description)
@@ -383,7 +384,7 @@ def generate_vnpay_params(crm_id, membership, amount, currency, order_descriptio
     vnp.requestData['vnp_Version'] = '2.1.0'
     vnp.requestData['vnp_Command'] = 'pay'
     vnp.requestData['vnp_TmnCode'] = settings.VNPAY_TMN_CODE
-    vnp.requestData['vnp_Amount'] = amount * 100
+    vnp.requestData['vnp_Amount'] = int(float(amount)) * 100
     vnp.requestData['vnp_CurrCode'] = 'VND'
     vnp.requestData['vnp_TxnRef'] = order_no
     vnp.requestData['vnp_OrderInfo'] = order_desc
