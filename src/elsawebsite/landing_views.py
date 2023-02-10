@@ -30,6 +30,9 @@ def _format_number(num):
         return num
 
 
+PACKAGE_POSTFIX_MAP = {
+    'premium': '_premium'
+}
 def _inject_payment_prices(discount_code, products):
     json_data = get_payment_product(discount_code)
     print(f'json_payment_products {json_data}')
@@ -43,7 +46,10 @@ def _inject_payment_prices(discount_code, products):
                         products['subscription'] = {}
                         products['trial_period_days'] = {}
                     # rewrite price
-                    package_name = product['interval'] + '_credit'
+                    if product['product_type'] != 'elsa_pro':
+                        package_name = product['interval'] + '_credit' + PACKAGE_POSTFIX_MAP.get(product['product_type'], '')
+                    else:
+                        package_name = product['interval'] + '_credit'
                     if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
                         products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
