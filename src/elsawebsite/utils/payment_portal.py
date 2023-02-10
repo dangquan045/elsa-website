@@ -1204,6 +1204,7 @@ def get_payment_product(code):
     query = urllib.parse.urlencode({
         'ts': int(time.time()),
         'codes': code,
+        'product_types': 'premium,elsa_speak'
     })
     signature = str(hmac.new(settings.VOUCHER_SECRET_KEY.encode(), str(query).encode(), hashlib.sha256).hexdigest())
     headers = {
