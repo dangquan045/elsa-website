@@ -24,7 +24,7 @@ function selectOriginPackage(package) {
     //         errorMessage: 'wrong package: ' + package
     //     })
     // }
-    selectPackage('package')
+    selectPackage(package)
     $('.modal-title').hide();
     $('.payment-sub-button').hide();
     $(`.${package}-trial-days`).show();
