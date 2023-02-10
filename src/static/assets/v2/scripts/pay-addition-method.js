@@ -5,25 +5,26 @@ function trackingError(error) {
 }
 
 function selectOriginPackage(package) {
-    if (package === 'lifetime_membership') {
-        selectPackage('life_time');
-    } else if (package === 'two_years_credit') {
-        selectPackage('two_years')
-    } else if (package === 'one_year_credit') {
-        selectPackage('one_year')
-    } else if (package === 'six_months_credit') {
-        selectPackage('six_months')
-    } else if (package === 'three_months_credit') {
-        selectPackage('three_months')
-    } else if (package === 'one_month_credit') {
-        selectPackage('one_month')
-    } else if (package === 'one_day_credit') {
-        selectPackage('one_day')
-    } else {
-        trackingError({
-            errorMessage: 'wrong package: ' + package
-        })
-    }
+    // if (package === 'lifetime_membership') {
+    //     selectPackage('life_time');
+    // } else if (package === 'two_years_credit') {
+    //     selectPackage('two_years')
+    // } else if (package === 'one_year_credit') {
+    //     selectPackage('one_year')
+    // } else if (package === 'six_months_credit') {
+    //     selectPackage('six_months')
+    // } else if (package === 'three_months_credit') {
+    //     selectPackage('three_months')
+    // } else if (package === 'one_month_credit') {
+    //     selectPackage('one_month')
+    // } else if (package === 'one_day_credit') {
+    //     selectPackage('one_day')
+    // } else {
+    //     trackingError({
+    //         errorMessage: 'wrong package: ' + package
+    //     })
+    // }
+    selectPackage('package')
     $('.modal-title').hide();
     $('.payment-sub-button').hide();
     $(`.${package}-trial-days`).show();
@@ -32,12 +33,12 @@ function selectOriginPackage(package) {
 
 function selectPackage(package) {
     var membership = package;
-    if (package === 'life_time') {
+    if (package.startsWith('lifetime_membership')) {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
             $('#stripe-form button').text(confirm_text);
         }
-        membership = 'lifetime_membership';
+        // membership = 'lifetime_membership';
 
         $("#only-stripe-payment-method-label").hide();
         $("#all-payment-method-label").show();
@@ -46,7 +47,7 @@ function selectPackage(package) {
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
-        membership = `${package}_credit`;
+        // membership = `${package}_credit`;
         var trial_days = 0;
         if (prices.trial_period_days[membership])
             trial_days = prices.trial_period_days[membership];
@@ -62,17 +63,17 @@ function selectPackage(package) {
                 $('#stripe-form button').text(free_trial_text);
             }
         } else {
-            if (package === 'two_years') {
+            if (package.startsWith('two_years')) {
                 date = new Date(year + 2, month, day);
-            } else if (package === 'one_year') {
+            } else if (package.startsWith('one_year')) {
                 date = new Date(year + 1, month, day);
-            } else if (package === 'six_months') {
+            } else if (package.startsWith('six_months')) {
                 date = new Date(year, month + 6, day);
-            } else if (package === 'three_months') {
+            } else if (package.startsWith('three_months')) {
                 date = new Date(year, month + 3, day);
-            } else if (package === 'one_month') {
+            } else if (package.startsWith('one_month')) {
                 date = new Date(year, month + 1, day);
-            } else if (package === 'one_day') {
+            } else if (package.startsWith('one_day')) {
                 date = new Date(year, month, day + 1);
             }
             if (typeof subscribe_text != "undefined" && !window.content_obj) {
@@ -83,7 +84,7 @@ function selectPackage(package) {
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         $(`#${membership}_text`).show();
-        membership = `${package}_credit`;
+        // membership = `${package}_credit`;
 
         $("#only-stripe-payment-method-label").show();
         $("#all-payment-method-label").hide();
