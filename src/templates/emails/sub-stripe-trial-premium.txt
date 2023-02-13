@@ -1,0 +1,19 @@
+Hello{% if name|length > 0 %} {{ name }}{% endif %},
+
+Congratulations on starting your journey to stronger English speaking skills with ELSA!
+
+Your free 7-day trial of ELSA Pro and Speech Analyzer starts on {{start_trial_date}} and will allow you to experience the full range of lessons we have to offer.
+
+Please download the app and start learning. Your login account will be the same one that you used to sign up for ELSA.
+
+Explore more about Speech Analyzer here [https://speechanalyzer.elsaspeak.com] - the AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback.
+
+Your {{membership_name}} subscription will start on {{start_trial_date}}. If you wish to stop your recurring payment, you can cancel your subscription anytime before {{end_trial_date}} to ensure you are not charged.
+
+Happy learning!
+
+The ELSA Team
+
+Please reach out to us at support@elsanow.io for subscription cancellation 24 hours before the last day of trial.
+
+Our dedicated team will be happy to help you!

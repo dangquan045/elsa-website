@@ -413,6 +413,7 @@
         var lead_source = '{{ lead_source|default:"" }}';
         var order_id = '{{ order_id|default:"" }}';
         var amount = 0;
+        var is_premium = false;
 
         var getParameterByName = function (name, url) {
             if (!url) url = window.location.href;
@@ -504,7 +505,7 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkLeadSourceByOrder(data.order_id, amt);
                             $('.success').show();
-                            if (data.description.includes('bogosa')) {
+                            if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
                                 $('#access-sa-section').show();
                             } else {
@@ -556,6 +557,7 @@
                         } else {
                             $('.voucher-not-created').show();
                             // $('.loadersmall').show();
+                            is_premium = data.product_type == 'premium';
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
                             amount = amt
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
@@ -617,7 +619,12 @@
             if (data['voucher_list'].length > 0) {
                 $('.voucher-redeem-bogo').show();
             } else {
-                $('.voucher-redeem').show();
+                if (is_premium) {
+                    $('.voucher-redeem-bogosa').show();
+                    $('#access-sa-section').show();
+                } else {
+                    $('.voucher-redeem').show();
+                }
             }
         };
 
