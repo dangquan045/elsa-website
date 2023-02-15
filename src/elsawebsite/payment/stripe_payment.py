@@ -122,6 +122,16 @@ class StripeSubNotify(BaseStripePayment):
             logger.exception('get_discount_info')
             return 0
 
+    def get_bogo_email_template(self, product_type):
+        if product_type == 'premium':
+            # TODO: update premium template
+            subject = 'Welcome to ELSA Pro and Elsa Speech Analyzer'
+            template = 'voucher-en-premium'
+        else:
+            subject = 'Welcome to ELSA Pro'
+            template = 'voucher-en'
+        return subject, template
+
     def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email,
                                    phone, lead_source, discount_code, price_reducing_code, membership, quantity,
                                    amount, currency, device, method, payment_info, event, language='', **kwargs):
@@ -173,7 +183,13 @@ class StripeSubNotify(BaseStripePayment):
                 voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
                 if len(list(voucher_dict_bogo.keys())) > 0:
-                    self.send_email(customer_name, customer_email, voucher_list_bogo, discount_code, customer_country)
+                    subject, email_template = self.get_bogo_email_template(kwargs.get('product_type'))
+                    self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
+                                                    customer_country,
+                                                    email_text_template_file=f'emails/bogo/{email_template}.txt',
+                                                    email_html_template_file=f'emails/bogo/{email_template}.html',
+                                                    subject=subject)
+                    # self.send_email(customer_name, customer_email, voucher_list_bogo, discount_code, customer_country)
                     for name in voucher_dict_bogo:
                         if name not in package_dict:
                             package_dict[name] = {
@@ -235,6 +251,24 @@ class StripeSubNotify(BaseStripePayment):
             "currency": request.GET.get('currency', '').upper(),
         })
 
+    def get_email_confirmation_template(self, event, product_type):
+        subject, template = '', ''
+        if product_type == 'premium':
+            if event == 'TrialStarted':
+                subject = 'Your Free Trial to Elsa Pro+Speech Analyzer starts now!'
+                template = 'sub-stripe-trial-premium'
+            elif event == 'NewSubscription':
+                subject = 'Elsa Pro+Speech Analyzer Purchase Confirmation'
+                template = 'sub-stripe-new-premium'
+        else:
+            if event == 'TrialStarted':
+                subject = 'Your Free Trial to Elsa Pro starts now!'
+                template = 'sub-stripe-trial'
+            elif event == 'NewSubscription':
+                subject = 'ELSA Pro Purchase Confirmation'
+                template = 'sub-stripe-new'
+        return subject, template
+
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
         # logger.info(f'[StripeSubNotify] {body}')
@@ -253,6 +287,7 @@ class StripeSubNotify(BaseStripePayment):
         start = data.get('start')
         order_no = self.get_order_no(payment_request_id, payment_info)
         all_data = self._tweak.get_all_data(order_no)
+        product_type = data.get('product_type')
         try:
             payment_info, extra = all_data['order_info'], all_data['extra'] or {}
         except:
@@ -272,49 +307,51 @@ class StripeSubNotify(BaseStripePayment):
                                  f'Data post: {body}')
             customer_email = c_email
             customer_name = name
-            if event == 'TrialStarted':
-                subject = 'Your Free Trial to Elsa Pro starts now!'
-                template = 'sub-stripe-trial'
-                alternative_start_date = datetime.datetime.utcnow()
-                alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
-                if membership == 'one_year_credit':
-                    membership_name = 'annual'
-                elif membership == 'two_years_credit':
-                    membership_name = '2-year'
-                elif membership == 'six_months_credit':
-                    membership_name = '6-month'
-                elif membership == 'three_months_credit':
-                    membership_name = '3-month'
-                elif membership == 'one_month_credit':
-                    membership_name = '1-month'
-                else:
-                    membership_name = '1-day'
+            subject, template = self.get_email_confirmation_template(event, product_type)
+            if template:
+                if event == 'TrialStarted':
+                    # subject = 'Your Free Trial to Elsa Pro starts now!'
+                    # template = 'sub-stripe-trial'
+                    alternative_start_date = datetime.datetime.utcnow()
+                    alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
+                    if membership.startswith('one_year'):
+                        membership_name = 'annual'
+                    elif membership.startswith('two_years'):
+                        membership_name = '2-year'
+                    elif membership.startswith('six_months'):
+                        membership_name = '6-month'
+                    elif membership.startswith('three_months'):
+                        membership_name = '3-month'
+                    elif membership.startswith('one_month'):
+                        membership_name = '1-month'
+                    else:
+                        membership_name = '1-day'
 
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,
-                                           **{'membership': membership, 'membership_name': membership_name,
-                                              'start_trial_date': alternative_start_date.strftime("%B %d, %Y"),
-                                              'end_trial_date': alternative_next_billing_date.strftime("%B %d, %Y")})
-            elif event == 'NewSubscription':
-                subject = 'ELSA Pro Purchase Confirmation'
-                template = 'sub-stripe-new'
-                alternative_start_date = datetime.datetime.utcnow()
-                if membership == 'one_year_credit':
-                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
-                elif membership == 'two_years_credit':
-                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
-                elif membership == 'six_months_credit':
-                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
-                elif membership == 'three_months_credit':
-                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
-                elif membership == 'one_month_credit':
-                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
-                else:
-                    alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
+                    self.send_email_sub_stripe(customer_name, customer_email, template, subject,
+                                               **{'membership': membership, 'membership_name': membership_name,
+                                                  'start_trial_date': alternative_start_date.strftime("%B %d, %Y"),
+                                                  'end_trial_date': alternative_next_billing_date.strftime("%B %d, %Y")})
+                elif event == 'NewSubscription':
+                    # subject = 'ELSA Pro Purchase Confirmation'
+                    # template = 'sub-stripe-new'
+                    alternative_start_date = datetime.datetime.utcnow()
+                    if membership.startswith('one_year'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
+                    elif membership.startswith('two_years'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
+                    elif membership.startswith('six_months'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
+                    elif membership.startswith('three_months'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
+                    elif membership.startswith('one_month'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
+                    else:
+                        alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
 
-                self.send_email_sub_stripe(customer_name, customer_email, template, subject,
-                                           **{'currency': currency,
-                                              'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
-                                              'start_date': alternative_start_date.strftime("%B %d, %Y")})
+                    self.send_email_sub_stripe(customer_name, customer_email, template, subject,
+                                               **{'currency': currency,
+                                                  'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
+                                                  'start_date': alternative_start_date.strftime("%B %d, %Y")})
 
             if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal", "Refunded"]:
                 if status == 'active':
@@ -325,7 +362,8 @@ class StripeSubNotify(BaseStripePayment):
                                                     lead_source, discount_code, price_reducing_code, membership,
                                                     quantity,
                                                     amount, currency.lower(),
-                                                    device, method, payment_info, event, language=language)
+                                                    device, method, payment_info, event, language=language,
+                                                    product_type=product_type)
 
         return HttpResponse(json.dumps(body), content_type='application/json')
 

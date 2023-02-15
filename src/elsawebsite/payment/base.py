@@ -169,7 +169,6 @@ class BasePayment(View, Converter):
             email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
         except:
             logger.exception("Send Custom Email failed")
-            self.send_email(name, to_email, voucher_list, discount_code, country, **kwargs)
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:

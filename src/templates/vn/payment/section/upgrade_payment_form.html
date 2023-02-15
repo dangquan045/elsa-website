@@ -230,323 +230,99 @@
                 <div class="elsa-upgrade-container">
                     <div class="elsa-plan-chooser row" id="js-elsa-plan-summary">
                         <div class="col-12">
-                            <div class="item item-success active plan-summary" data-type="lifetime_membership" id="life_time_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.lifetime_membership.payment_box_package_name|default:'ELSA PRO pack for lifetime' }}</h4>
-                                <div class="price clearfix">
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    <span class="original-price text-secondary text-line-through float-left">
-                                        <del>
-                                            {{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
-                                        </del>
-                                    </span>
-                                </div>
-                                {% if prices.discount_percent.lifetime_membership %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Discount' %}
-                                        <span class="text-success">
-                                            {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.lifetime_membership.payment_box_discount_format %}
-                                                        {% if discount_format.lifetime_membership.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.lifetime_membership }}%
-                                                        {% else %}
-                                                            {{ prices.base_prices.lifetime_membership|subtract:prices.discount_prices.lifetime_membership |intcomma:False|currency:prices.currency }}
-                                                        {% endif %}
-                                                    {% else %}
-                                                        {{ prices.discount_percent.lifetime_membership }}%
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% else %}
-                                                {{ prices.discount_percent.lifetime_membership }}%
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="item item-success active plan-summary" data-type="two_years_credit" id="two_years_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.two_years_credit.payment_box_package_name|default:'ELSA PRO pack for 2-years' }}</h4>
-                                <div class="price clearfix">
-
-                                {% if prices.first_cycle_percent.two_years_credit %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.first_cycle_prices.two_years_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    <span class="original-price float-left pl-1">
-                                        {% blocktrans with dprice=prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
-                                    </span>
-                                {% else %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    {% if prices.discount_percent.two_years_credit %}
-                                        <span class="original-price text-secondary text-line-through float-left">
-                                            <del>
-                                                {{ prices.base_prices.two_years_credit|intcomma:False|currency:prices.currency}}
-                                            </del>
-                                        </span>
-                                    {% endif %}
-                                {% endif %}
-                                </div>
-                                {% if prices.discount_percent.two_years_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Discount' %}
-                                        <span class="text-success">
-                                            {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.two_years_credit.payment_box_discount_format %}
-                                                        {% if discount_format.two_years_credit.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.two_years_credit }}%
-                                                        {% else %}
-                                                        {{ prices.base_prices.two_years_credit|subtract:prices.discount_prices.two_years_credit |intcomma:False|currency:prices.currency }}
-                                                        {% endif %}
-                                                    {% else %}
-                                                        {{ prices.discount_percent.two_years_credit }}%
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% else %}
-                                                {{ prices.discount_percent.two_years_credit }}%
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="item item-success active plan-summary" data-type="one_year_credit" id="one_year_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.one_year_credit.payment_box_package_name|default:'ELSA PRO pack for 1-year' }}</h4>
-                                <div class="price clearfix">
-
-                                {% if prices.first_cycle_percent.one_year_credit %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.first_cycle_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    <span class="original-price float-left pl-1">
-                                        {% blocktrans with dprice=prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
-                                    </span>
-                                {% else %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    {% if prices.discount_percent.one_year_credit %}
-                                        <span class="original-price text-secondary text-line-through float-left">
-                                            <del>
-                                                {{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
-                                            </del>
-                                        </span>
-                                    {% endif %}
-                                {% endif %}
-                                </div>
-                                {% if prices.discount_percent.one_year_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Discount' %}
-                                        <span class="text-success">
-                                            {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.one_year_credit.payment_box_discount_format %}
-                                                        {% if discount_format.one_year_credit.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.one_year_credit }}%
-                                                        {% else %}
-                                                            {{ prices.base_prices.one_year_credit|subtract:prices.discount_prices.one_year_credit |intcomma:False|currency:prices.currency }}
-                                                        {% endif %}
-                                                    {% else %}
-                                                        {{ prices.discount_percent.one_year_credit }}%
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% else %}
-                                                {{ prices.discount_percent.one_year_credit }}%
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="item item-success active plan-summary" data-type="six_months_credit" id="six_months_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.six_months_credit.payment_box_package_name|default:'ELSA PRO pack for 6-months' }}</h4>
-                                <div class="price clearfix">
-
-                                {% if prices.first_cycle_percent.six_months_credit %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.first_cycle_prices.six_months_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    <span class="original-price float-left pl-1">
-                                        {% blocktrans with dprice=prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
-                                    </span>
-                                {% else %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    {% if prices.discount_percent.six_months_credit %}
-                                        <span class="original-price text-secondary text-line-through float-left">
-                                            <del>
-                                                {{ prices.base_prices.six_months_credit|intcomma:False|currency:prices.currency}}
-                                            </del>
-                                        </span>
-                                    {% endif %}
-                                {% endif %}
-                                </div>
-                                {% if prices.discount_percent.six_months_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Discount' %}
-                                        <span class="text-success">
-                                            {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.six_months_credit.payment_box_discount_format %}
-                                                        {% if discount_format.six_months_credit.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.six_months_credit }}%
-                                                        {% else %}
-                                                            {{ prices.base_prices.six_months_credit|subtract:prices.discount_prices.six_months_credit |intcomma:False|currency:prices.currency }}
-                                                        {% endif %}
-                                                    {% else %}
-                                                        {{ prices.discount_percent.six_months_credit }}%
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% else %}
-                                                {{ prices.discount_percent.six_months_credit }}%
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="item item-success active plan-summary" data-type="three_months_credit" id="three_months_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.three_months_credit.payment_box_package_name|default:'ELSA PRO pack for 3-months' }}</h4>
-                                <div class="price clearfix">
-
-                                    {% if prices.first_cycle_percent.three_months_credit %}
+                        {% for membership in prices.base_prices %}
+                            {% if 'lifetime_membership' in membership %}
+                                {% with title=content.pricing_boxes|get_item:membership %}
+                                <div class="item item-success active plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
+                                    <h4 class="subtitle font-weight-semibold mb-2">{{ title.payment_box_package_name|default:'ELSA PRO pack for lifetime' }}</h4>
+                                    <div class="price clearfix">
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                            {{ prices.first_cycle_prices.three_months_credit|intcomma:False|currency:prices.currency }}
+                                            {{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}
                                         </span>
-                                        <span class="original-price float-left pl-1">
-                                            {% blocktrans with dprice=prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            <del>
+                                                {{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}
+                                            </del>
                                         </span>
-                                    {% else %}
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                            {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
-                                        </span>
-                                        {% if prices.discount_percent.three_months_credit %}
-                                            <span class="original-price text-secondary text-line-through float-left">
-                                                <del>
-                                                    {{ prices.base_prices.three_months_credit|intcomma:False|currency:prices.currency}}
-                                                </del>
+                                    </div>
+                                    {% if prices.discount_percent|get_item:membership %}
+                                        <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">
+                                                {% if content.pricing_boxes %}
+                                                    {% with discount_format=content.pricing_boxes|get_item:membership  discount_price=prices.discount_prices|get_item:membership%}
+                                                        {% if discount_format.payment_box_discount_format %}
+                                                            {% if discount_format.payment_box_discount_format == "percentage" %}
+                                                                {{ prices.discount_percent|get_item:membership }}%
+                                                            {% else %}
+                                                                {{ prices.base_prices|get_item:membership|subtract:discount_price |intcomma:False|currency:prices.currency }}
+                                                            {% endif %}
+                                                        {% else %}
+                                                            {{ prices.discount_percent|get_item:membership }}%
+                                                        {% endif %}
+                                                    {% endwith %}
+                                                {% else %}
+                                                    {{ prices.discount_percent|get_item:membership }}%
+                                                {% endif %}
                                             </span>
-                                        {% endif %}
+                                        </div>
                                     {% endif %}
                                 </div>
-                                {% if prices.discount_percent.three_months_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Discount' %}
-                                        <span class="text-success">
-                                            {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.three_months_credit.payment_box_discount_format %}
-                                                        {% if discount_format.three_months_credit.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.three_months_credit }}%
-                                                        {% else %}
-                                                            {{ prices.base_prices.three_months_credit|subtract:prices.discount_prices.three_months_credit |intcomma:False|currency:prices.currency }}
-                                                        {% endif %}
-                                                    {% else %}
-                                                        {{ prices.discount_percent.three_months_credit }}%
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% else %}
-                                                {{ prices.discount_percent.three_months_credit }}%
-                                            {% endif %}
-                                        </span>
-                                    </div>
+                                {% endwith %}
+                            {% else %}
+                            <div class="item item-success active plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
+                                {% if content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' %}
+                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' }}</h4>
+                                {% else %}
+                                <h4 class="subtitle font-weight-semibold mb-2">{{content.pricing_boxes|get_item:membership|get_item:'discount_title'}}</h4>
                                 {% endif %}
-                            </div>
-                            <div class="item item-success active plan-summary" data-type="one_month_credit" id="one_month_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.one_month_credit.payment_box_package_name|default:'ELSA PRO pack for 1-month' }}</h4>
                                 <div class="price clearfix">
 
-                                {% if prices.first_cycle_percent.one_month_credit %}
+                                {% if prices.first_cycle_percent|get_item:membership %}
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.first_cycle_prices.one_month_credit|intcomma:False|currency:prices.currency }}
+                                        {{ prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency }}
                                     </span>
                                     <span class="original-price float-left pl-1">
-                                        {% blocktrans with dprice=prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
+                                        {% blocktrans with dprice=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
                                     </span>
                                 {% else %}
                                     <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
+                                        {{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}
                                     </span>
-                                    {% if prices.discount_percent.one_month_credit %}
-                                    <span class="original-price text-secondary text-line-through float-left">
-                                        <del>
-                                            {{ prices.base_prices.one_month_credit|intcomma:False|currency:prices.currency}}
-                                        </del>
-                                    </span>
-                                    {% endif %}
-                                {% endif %}
-                                </div>
-                                {% if prices.discount_percent.one_month_credit %}
-                                    <div class="text font-weight-semibold mt-1">
-                                        {% trans 'Discount' %}
-                                        <span class="text-success">
-                                            {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.one_month_credit.payment_box_discount_format %}
-                                                        {% if discount_format.one_month_credit.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.one_month_credit }}%
-                                                        {% else %}
-                                                            {{ prices.base_prices.one_month_credit|subtract:prices.discount_prices.one_month_credit |intcomma:False|currency:prices.currency }}
-                                                        {% endif %}
-                                                    {% else %}
-                                                        {{ prices.discount_percent.one_month_credit }}%
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% else %}
-                                                {{ prices.discount_percent.one_month_credit }}%
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="item item-success active plan-summary" data-type="one_day_credit" id="one_day_summary">
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes.one_day_credit.payment_box_package_name|default:'ELSA PRO pack for 1-day' }}</h4>
-                                <div class="price clearfix">
-
-                                {% if prices.first_cycle_percent.one_day_credit %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.first_cycle_prices.one_day_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    <span class="original-price float-left">
-                                        {% blocktrans with dprice=prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
-                                    </span>
-                                {% else %}
-                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
-                                        {{ prices.discount_prices.one_day_credit|intcomma:False|currency:prices.currency }}
-                                    </span>
-                                    {% if prices.discount_percent.one_day_credit %}
+                                    {% if prices.discount_percent|get_item:membership %}
                                         <span class="original-price text-secondary text-line-through float-left">
                                             <del>
-                                                {{ prices.base_prices.one_day_credit|intcomma:False|currency:prices.currency}}
+                                                {{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency}}
                                             </del>
                                         </span>
                                     {% endif %}
                                 {% endif %}
                                 </div>
-                                {% if prices.discount_percent.one_day_credit %}
+                                {% if prices.discount_percent|get_item:membership %}
                                     <div class="text font-weight-semibold mt-1">
                                         {% trans 'Discount' %}
                                         <span class="text-success">
                                             {% if content.pricing_boxes %}
-                                                {% with discount_format=content.pricing_boxes %}
-                                                    {% if discount_format.one_day_credit.payment_box_discount_format %}
-                                                        {% if discount_format.one_day_credit.payment_box_discount_format == "percentage" %}
-                                                            {{ prices.discount_percent.one_day_credit }}%
+                                                {% with discount_format=content.pricing_boxes|get_item:membership discount_price=prices.discount_prices|get_item:membership%}
+                                                    {% if discount_format.payment_box_discount_format %}
+                                                        {% if discount_format.payment_box_discount_format == "percentage" %}
+                                                            {{ prices.discount_percent|get_item:membership }}%
                                                         {% else %}
-                                                            {{ prices.base_prices.one_day_credit|subtract:prices.discount_prices.one_day_credit |intcomma:False|currency:prices.currency }}
+                                                        {{ prices.base_prices|get_item:membership|subtract:discount_price|intcomma:False|currency:prices.currency }}
                                                         {% endif %}
                                                     {% else %}
-                                                        {{ prices.discount_percent.one_day_credit }}%
+                                                        {{ prices.discount_percent|get_item:membership }}%
                                                     {% endif %}
                                                 {% endwith %}
                                             {% else %}
-                                                {{ prices.discount_percent.one_day_credit }}%
+                                                {{ prices.discount_percent|get_item:membership }}%
                                             {% endif %}
                                         </span>
                                     </div>
                                 {% endif %}
                             </div>
+                            {% endif %}
+                        {% endfor %}
                         </div>
                     </div>
                     <div class="elsa-payment-method row" id="elsa-payment-method">

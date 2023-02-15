@@ -611,5 +611,24 @@ class MainPro(ElsaProView):
         pass
 
 
+class MainProPremium(ElsaProView):
+    prefix = 'PROSUBEN'
+    prefix_map = {
+        'VN': 'PROSUBEN',
+        'US': 'PROSUBEN',
+        'JP': 'PROSUBJA',
+        'IN': 'PROSUBEN',
+        'ID': 'PROSUBEN'
+    }
+    # specified_language = 'en'
+    template = 'promo_campaigns/main/pro_sub.html'
+
+    def _set_template(self, country, language):
+        if country == 'JP':
+            # Still missing translation
+            self.template = 'pages/weblio_new_paypal-new.html'
+        pass
+
+
 class WelcomeEmail(ElsaProView):
     template = 'promo_campaigns/welcome_email_lp.html'
