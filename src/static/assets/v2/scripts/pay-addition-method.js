@@ -24,14 +24,14 @@ function selectOriginPackage(package) {
     //         errorMessage: 'wrong package: ' + package
     //     })
     // }
-    selectPackage(package)
+    selectPackageGeneral(package)
     $('.modal-title').hide();
     $('.payment-sub-button').hide();
     $(`.${package}-trial-days`).show();
 }
 
 
-function selectPackage(package) {
+function selectPackageGeneral(package) {
     var membership = package;
     if (package.startsWith('lifetime_membership')) {
         $('.recurring-alert').hide();
@@ -85,6 +85,81 @@ function selectPackage(package) {
         $(`#${package}_text`).show();
         $(`#${membership}_text`).show();
         // membership = `${package}_credit`;
+
+        $("#only-stripe-payment-method-label").show();
+        $("#all-payment-method-label").hide();
+
+        $("#elsa-paypal-option-btn").hide();
+        $("#elsa-stripe-option-btn").css("max-width", "100%");
+        $("#elsa-stripe-option-btn").css("width", "100%");
+    }
+
+    $(".plan-summary").hide();
+    $(`#${package}_summary`).show();
+    var e = $(this).data("type");
+
+    $('#paypal-form input[name="item_name"]').val(membership);
+    // we using currency USD for currency not support paypal
+    $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
+
+    $('#stripe-form input[name="item_name"]').val(membership);
+}
+
+function selectPackage(package) {
+    var membership = package;
+    if (package === 'life_time') {
+        $('.recurring-alert').hide();
+        if (typeof confirm_text != "undefined") {
+            $('#stripe-form button').text(confirm_text);
+        }
+        membership = 'lifetime_membership';
+
+        $("#only-stripe-payment-method-label").hide();
+        $("#all-payment-method-label").show();
+
+        $("#elsa-paypal-option-btn").show();
+        $("#elsa-stripe-option-btn").css("max-width", "");
+        $("#elsa-stripe-option-btn").css("width", "");
+    } else {
+        membership = `${package}_credit`;
+        var trial_days = 0;
+        if (prices.trial_period_days[membership])
+            trial_days = prices.trial_period_days[membership];
+        var year = new Date().getFullYear();
+        var month = new Date().getMonth();
+        var day = new Date().getDate();
+        var date = '';
+        var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        if (trial_days > 0) {
+            date = new Date(year, month, day + trial_days);
+            if (typeof free_trial_text != "undefined" && !window.content_obj) {
+                free_trial_text = free_trial_text.replace('trial_days', trial_days)
+                $('#stripe-form button').text(free_trial_text);
+            }
+        } else {
+            if (package === 'two_years') {
+                date = new Date(year + 2, month, day);
+            } else if (package === 'one_year') {
+                date = new Date(year + 1, month, day);
+            } else if (package === 'six_months') {
+                date = new Date(year, month + 6, day);
+            } else if (package === 'three_months') {
+                date = new Date(year, month + 3, day);
+            } else if (package === 'one_month') {
+                date = new Date(year, month + 1, day);
+            } else if (package === 'one_day') {
+                date = new Date(year, month, day + 1);
+            }
+            if (typeof subscribe_text != "undefined" && !window.content_obj) {
+                $('#stripe-form button').text(subscribe_text);
+            }
+        }
+        $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+        $('.recurring-alert').hide();
+        $(`#${package}_text`).show();
+        $(`#${membership}_text`).show();
+        membership = `${package}_credit`;
 
         $("#only-stripe-payment-method-label").show();
         $("#all-payment-method-label").hide();
