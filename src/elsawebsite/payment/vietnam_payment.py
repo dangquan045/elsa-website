@@ -481,6 +481,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
     def retrieve_external_code(self, discount_code, lead_source, membership, order_no):
         if discount_code in settings.YOLA_DISCOUNT_CODES:
             yola_obj = YolaActivationCode.get_next_one(referent_id=order_no)
+            if not yola_obj:
+                logger.warning(f'Can not get Yola voucher discount_code: {discount_code}, order_no: {order_no},'
+                               f'lead_source: {lead_source}, membership: {membership}')
             self.external_codes = {
                 settings.YOLA_KEY_NAME: [yola_obj.code] if yola_obj else []
             }
