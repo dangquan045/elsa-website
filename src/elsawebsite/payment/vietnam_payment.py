@@ -1802,9 +1802,10 @@ class VNPayNotify(BasePaymentMultiVN):
 
     def get(self, request):
         try:
-            return self.process(request, request.GET.dict())
+            return self.process_check(request, request.GET.dict())
         except:
             logger.exception(f'VNPayNotify :: {dict(request.GET.dict())}')
+            return JsonResponse({'RspCode': '00', 'Message': 'Confirm Success'})
 
     def process_check(self, request, data):
         # logger.info(f'Header {request.META} {data}')
@@ -1855,7 +1856,6 @@ class VNPayNotify(BasePaymentMultiVN):
             result = JsonResponse({'RspCode': '99', 'Message': 'Invalid request'})
 
         return result
-
 
     def process_success_case(self, data):
         quantity = 1
