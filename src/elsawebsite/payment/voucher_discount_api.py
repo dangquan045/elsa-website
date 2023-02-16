@@ -528,7 +528,7 @@ class DiscountAPI(BaseLeadView):
             'email': data_dict.get('email', ''),
             'phone': data_dict.get('phone', ''),
             'currency': data_dict.get('currency', self.default_currency).lower(),
-            'crm_id': data_dict.get('crm_id', ''),
+            'crm_id': data_dict.get('crm_id', '') or data_dict.get('record_id', ''),
             'type': data_dict.get('type', 'LEAD'),
             'method': data_dict.get('method', '') or self.payment_method,
             'order_no': data_dict.get('order_no', ''),
@@ -722,7 +722,7 @@ class DiscountAPI2C2PVietnam(DiscountMultiAPI):
 
 
 class DiscountVNPay(DiscountMultiAPI):
-    http_method_names = ['get']
+    http_method_names = ['get', 'post']
     gen_payment_params = True
     default_currency = 'vnd'
     payment_method = settings.VNPAY_METHOD
