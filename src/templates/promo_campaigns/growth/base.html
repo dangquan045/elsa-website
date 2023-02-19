@@ -41,8 +41,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     {% endif %}
 
-    
-
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
     <link rel="stylesheet" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
     <link rel="stylesheet" media="print" onload="this.onload=null;this.removeAttribute('media');" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184959">
     <!-- no-JS fallback -->
@@ -130,7 +130,7 @@
             <h2 style="color:{{ info.title_text_color }}">{{ content.banner_subtitle|safe }}</h2>
         {% endif %}
     </div>
-    <section id="body-section" class="text-center">
+    <section id="body-section" class="text-center" style="display:none">
       <div class="body-section">
       {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
         <div id="countdown-text">
@@ -519,14 +519,7 @@
     <input type="hidden" name="utm_source" value="{{ utm_source }}">
 
 {% include "pieces/loader.html" %}
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script type="text/javascript">
-  window.onload = function(){
-    var tag = document.createElement("script");
-    tag.src = '{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184855';
-    document.getElementsByTagName("head")[0].appendChild(tag);
-  };
-</script>
+
 <script type="text/javascript">
     const True = true;
     const False = false;
@@ -550,6 +543,7 @@
 
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function () {
+      $('#body-section').css(display, 'flex')
         $(document).ready(function () {
             $('.name').change(function () {
                 window.dataLayer = window.dataLayer || [];
