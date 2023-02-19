@@ -185,6 +185,7 @@ class DiscountAPI(BaseLeadView):
         payoo_qr = {}
         shopee_qr = {}
         shopee = {}
+        _vnpay = {}
         # if self.gen_payment_params or is_valid:
         # refactor for gotit voucher - remove gen payment param from check discount - gen only with pay button
         if self.gen_payment_params:
@@ -245,6 +246,20 @@ class DiscountAPI(BaseLeadView):
                                                                           combo=data.get('combo'),
                                                                           )
                 }
+            if data['method'] == settings.VNPAY_METHOD:
+                _vnpay = {
+                    data['method']:
+                        payment_portal.generate_vnpay_params(data['crm_id'], data['membership'], new_price, data['currency'],
+                                                     order_description,
+                                                     data['discount_code'], data['email'], data['phone'],
+                                                     data['name'],
+                                                     data['type'], price_reducing_code=data['voucher'],
+                                                     lead_source=data['lead_source'],
+                                                     check_external_vouchers=data['check_external_vouchers'],
+                                                     combo=data.get('combo'),
+                                                     user_ip=data['user_ip'],
+                                                     )
+                }
             self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
@@ -253,6 +268,7 @@ class DiscountAPI(BaseLeadView):
             **payoo_qr,
             **shopee_qr,
             **shopee,
+            **_vnpay,
         }
 
     def mark_using_unique_internal_voucher(self, price_reducing_code):
@@ -512,7 +528,7 @@ class DiscountAPI(BaseLeadView):
             'email': data_dict.get('email', ''),
             'phone': data_dict.get('phone', ''),
             'currency': data_dict.get('currency', self.default_currency).lower(),
-            'crm_id': data_dict.get('crm_id', ''),
+            'crm_id': data_dict.get('crm_id', '') or data_dict.get('record_id', ''),
             'type': data_dict.get('type', 'LEAD'),
             'method': data_dict.get('method', '') or self.payment_method,
             'order_no': data_dict.get('order_no', ''),
@@ -703,6 +719,41 @@ class DiscountAPI2C2PVietnam(DiscountMultiAPI):
                                                              check_external_vouchers=data['check_external_vouchers'],
                                                              combo=data.get('combo'),
                                                              )
+
+
+class DiscountVNPay(DiscountMultiAPI):
+    http_method_names = ['get', 'post']
+    gen_payment_params = True
+    default_currency = 'vnd'
+    payment_method = settings.VNPAY_METHOD
+
+    def get(self, request):
+        data = self.get_data(request.GET, request)
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse(res)
+
+    # def generate_payment_params(self, is_valid, new_price, order_description, data):
+    #     amt = two_decimal_number(new_price)
+    #     crm_id = data["crm_id"]
+    #     if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
+    #         crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+    #     if data['web_tracking_lead_source']:
+    #         self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+    #                                            **{key: data[key] for key in data if
+    #                                               key not in ['crm_id', 'web_tracking_lead_source']})
+    #     self.mark_using_unique_internal_voucher(data['voucher'])
+    #     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    #     return payment_portal.generate_vnpay_params(data['crm_id'], data['membership'], amt, data['currency'],
+    #                                                 order_description,
+    #                                                 data['discount_code'], data['email'], data['phone'],
+    #                                                 data['name'],
+    #                                                 data['type'], price_reducing_code=data['voucher'],
+    #                                                 lead_source=data['lead_source'],
+    #                                                 check_external_vouchers=data['check_external_vouchers'],
+    #                                                 combo=data.get('combo'),
+    #                                                 user_ip=data['user_ip'],
+    #                                                 )
 
 
 class DiscountAPIStripeOnetime(DiscountMultiAPI):

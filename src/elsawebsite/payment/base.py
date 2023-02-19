@@ -127,8 +127,8 @@ class BasePayment(View, Converter):
                                discount_info=discount_info, payment_info=payment_info,
                                campaign_info=campaign_info)
             # Send data to direct-sales server
-            send_data_to_dsm_server(crm_id=crm_id, lead_source=lead_source, method=method.lower(),
-                                    user_info=user_info, discount_info=discount_info)
+            # send_data_to_dsm_server(crm_id=crm_id, lead_source=lead_source, method=method.lower(),
+                                    # user_info=user_info, discount_info=discount_info) # stop it
             # Other post payment process (Affiliate, ....)
             # Affiliate.postback(lead_source, web_tracking_lead_source, lead_id, payment_info, method=method.upper()
             #                    , close='won')
@@ -169,7 +169,6 @@ class BasePayment(View, Converter):
             email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
         except:
             logger.exception("Send Custom Email failed")
-            self.send_email(name, to_email, voucher_list, discount_code, country, **kwargs)
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:

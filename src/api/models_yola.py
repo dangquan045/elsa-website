@@ -1,4 +1,7 @@
+import logging
+
 from django.db import models, transaction
+logger = logging.getLogger(__name__)
 
 
 class ExternalCodeAbstract(models.Model):
@@ -25,6 +28,7 @@ class ExternalCodeAbstract(models.Model):
                     next_one.save()
                 return next_one
         except:
+            logger.exception(f'{cls.__name__} get_next_one, referent_id {referent_id}')
             return None
 
 

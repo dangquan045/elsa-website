@@ -55,6 +55,8 @@ urlpatterns = [
     url(r"^referral/(?P<encoded_string>.*)/$", landing_views_promotion.ReferralView.as_view(), name="referral"),
     url(r"^main-pro$", landing_views_promotion.MainPro.as_view(), name="main-pro"),
     url(r"^welcome$", landing_views_promotion.WelcomeEmail.as_view(), name="welcome"),
+    # TODO: create new template for premium
+    # url(r"^premium$", landing_views_promotion.MainProPremium.as_view(), name="product_premium"),
 ]
 
 
