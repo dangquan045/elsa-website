@@ -166,7 +166,7 @@
     {% if info.show_sa_benefit %}
       {% include "promo_campaigns/growth/sa_benefit.html" %}
     {% else %}
-    <section id="body-section-1" class="text-center">
+    <section id="body-section-1" class="text-center" style="display:none">
       <h1>{% trans "Why ELSA Pro?" %}</h1>
       <div class="row m-0">
         <table>
@@ -204,7 +204,7 @@
       </div>
     </section>
     {% endif %}
-    <section id="body-section-2" class="text-center">
+    <section id="body-section-2" class="text-center" style="display:none">
       <h1>{% trans "ELSA Pro Benefits" %}</h1>
       <h2>{% trans "Make faster progress with full access to the latest and greatest from ELSA" %}</h2>
       <div class="row text-left desktop-flex slider-box">
@@ -401,7 +401,7 @@
         </div>
       </div>
     </section>
-    <section id="body-section-3" class="text-center">
+    <section id="body-section-3" class="text-center" style="display:none">
       <div class="body-section-3">
       <h2>{% trans "Anybody can speak English confidently" %}</h2>
       <div class="container-fluid">
@@ -542,8 +542,11 @@
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('load', function () {
         $('#body-section').removeAttr("style")
+        $('#body-section-1').removeAttr("style")
+        $('#body-section-2').removeAttr("style")
+        $('#body-section-3').removeAttr("style")
         $(document).ready(function () {
             $('.name').change(function () {
                 window.dataLayer = window.dataLayer || [];
@@ -608,7 +611,7 @@
 </script>
 
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('load', function () {
         $(document).ready(function () {
             $(document).on('click', function () {
                 $('.collapse').collapse('hide');
