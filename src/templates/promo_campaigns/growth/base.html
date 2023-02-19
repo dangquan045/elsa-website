@@ -543,7 +543,7 @@
 
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function () {
-      $('#body-section').css(display, 'flex')
+        $('#body-section').removeAttr("style")
         $(document).ready(function () {
             $('.name').change(function () {
                 window.dataLayer = window.dataLayer || [];
