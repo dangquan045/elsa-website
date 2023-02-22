@@ -198,7 +198,7 @@
                                 <div class="cta">
                                     <a href="javascript:;" data-type="lifetime_membership"
                                         {%if country == 'VN'%}onclick="payment.step1()"
-                                        {%else%}onclick="selectPackage('life_time')" {%endif%}
+                                        {%else%}onclick="selectPackageGeneral('lifetime_membership')" {%endif%}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% blocktrans   with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
                                     </a>

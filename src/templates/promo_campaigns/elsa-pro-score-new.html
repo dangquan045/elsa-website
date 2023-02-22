@@ -210,7 +210,7 @@
                                 </div>
                                 <div class="cta">
                                     <a href="javascript:;" data-type="lifetime_membership"
-                                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackage('life_time')" {% endif %}
+                                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackageGeneral('lifetime_membership')" {% endif %}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% trans 'Purchase lifetime pack'%}
                                     </a>
@@ -270,7 +270,7 @@
                                     {% endif %}
                                     <div class="cta">
                                         <a href="javascript:;" data-type="one_year_credit"
-                                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackage('one_year')" {% endif %}
+                                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackageGeneral('one_year_credit')" {% endif %}
                                             class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                             {% trans 'Purchase 1-year pack'%}
                                         </a>
@@ -314,7 +314,7 @@
             </div>
             <br/>
             {% if country != 'VN'%}
-            <a href="javascript:;" data-toggle="modal" onclick="selectPackage('life_time')"
+            <a href="javascript:;" data-toggle="modal" onclick="selectPackageGeneral('lifetime_membership')"
                 class="select-plan btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
                 {% trans "Upgrade now"%}
             </a>
@@ -444,7 +444,7 @@
                             <div class="row">
                                 <div class="col-12" style="text-align: center;">
                                     <a href="javascript:;"
-                                       {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackage('life_time')" {% endif %}
+                                       {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1()" {% else %}onclick="selectPackageGeneral('lifetime_membership')" {% endif %}
                                         data-toggle="modal"
                                         class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                         data-wow-delay="0.5s"

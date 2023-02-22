@@ -154,7 +154,7 @@
     </a>
     <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
 
-    <a class="select-plan btn btn-success text-uppercase font-weight-bold" href="javascript:;" data-type="lifetime_membership" onclick="selectPackage('life_time')" data-toggle="modal">
+    <a class="select-plan btn btn-success text-uppercase font-weight-bold" href="javascript:;" data-type="lifetime_membership" onclick="selectPackageGeneral('lifetime_membership')" data-toggle="modal">
         {% trans "Upgrade to ELSA PRO" %}
     </a>
 
@@ -236,7 +236,7 @@
                             </div>
                             <div class="cta">
                                 <a href="javascript:;" data-type="lifetime_membership"
-                                   onclick="selectPackage('life_time')"
+                                   onclick="selectPackageGeneral('lifetime_membership')"
                                    class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                     {% trans 'Purchase lifetime pack' %}
                                 </a>
@@ -286,7 +286,7 @@
                         {% endif %}
                         <div class="cta">
                             <a href="javascript:;" data-type="one_year_credit"
-                               onclick="selectPackage('one_year')"
+                               onclick="selectPackageGeneral('one_year_credit')"
                                class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                 {% trans 'Purchase 1-year pack' %}
                             </a>
@@ -436,7 +436,7 @@
                     </h2>
                     {% if extra_info and extra_info.hide_download %}
                         <div class="text-center pt-5">
-                            <a href="javascript:;" onclick="selectPackage('life_time')" data-toggle="modal"
+                            <a href="javascript:;" onclick="selectPackageGeneral('lifetime_membership')" data-toggle="modal"
                                class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                style="padding: 15px 30px;"
                                data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
