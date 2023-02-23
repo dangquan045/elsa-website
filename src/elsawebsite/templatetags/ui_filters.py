@@ -282,3 +282,21 @@ def env(key):
 @register.filter()
 def dev_config(key):
     return configuration(key=CONFIGURATION_DEV).get(key, '')
+
+
+@register.filter()
+def to_duration_description(package):
+    if package.startswith('two_years'):
+        return '2-Years Membership'
+    elif package.startswith('one_year'):
+        return '1-Year Membership'
+    elif package.startswith('six_months'):
+        return '6-Months Membership'
+    elif package.startswith('three_months'):
+        return '3-Months Membership'
+    elif package.startswith('one_month'):
+        return '1-Month Membership'
+    elif package.startswith('one_day'):
+        return '1-Day Membership'
+    else:
+        return package.replace('_', ' ')
