@@ -355,6 +355,8 @@ def product_code_convert(membership, product_type):
             duration = packages_product_mappings[membership]['duration']
             if duration and product_type:
                 return duration, product_type
+            else:
+                product_type = 'ELSA_SPEAK'
         else:
             product_type = 'ELSA_SPEAK'
     return membership, product_type
