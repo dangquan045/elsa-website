@@ -297,6 +297,16 @@ class BaseVoucherPayment(BasePayment):
     voucher_dict_bogo = {}
     voucher_dict_discount_bogo = {}
     voucher_list = []
+    external_codes = {}
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # Start new pointers to avoid missing re-assignment later
+        self.voucher_dict = {}
+        self.voucher_dict_bogo = {}
+        self.voucher_dict_discount_bogo = {}
+        self.voucher_list = []
+        self.external_codes = {}
 
     def free_voucher(self, membership_param='three_months_credit', prefix='COVID', is_new=False):
         """
