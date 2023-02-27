@@ -29,9 +29,6 @@ function updateFloatingCTA() {
                 menu.style.display = "none";
                 body.style.marginBottom = 0;
             }
-            if(!value.display) {
-                menu.style.display = "none";
-            }
             if(value.text) {
                 text.innerText = value.text
             }
