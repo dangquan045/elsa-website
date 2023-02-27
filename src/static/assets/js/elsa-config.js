@@ -21,7 +21,7 @@ function updateElsaInfo() {
 function updateFloatingCTA() {
     if (!window.elsa_info) return;
     Object.entries(window.elsa_info).forEach(([key, value]) => {
-        if(key == 'floatingCTA_settings') {
+        if(key == 'home_bottom_banner_setting') {
             let text = document.getElementById('floating-menu-text');
             let menu = document.getElementById('floating-menu');
             if(!value.display) {
