@@ -1,5 +1,8 @@
 from django.db import models
 from django.contrib.postgres.fields import JSONField
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 # Create your models here.
@@ -27,6 +30,7 @@ class RevenueTrackingSheet(models.Model):
                 _.year: _.sheet_id for _ in _all
             }
         except:
+            logger.exception('Can not get revenue sheet info')
             return {}
 
 

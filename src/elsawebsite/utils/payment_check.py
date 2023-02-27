@@ -67,4 +67,7 @@ def check_payoo_order(order_id, purchase_date):
 
 
 def check_shopee_order(order_no, amount, method):
+    # Transaction processing: status = 2
+    # Transaction successful: status = 3
+    # Transaction failed: status = 4
     return payment_portal.get_shopee_pay_status(order_no, amount, method)

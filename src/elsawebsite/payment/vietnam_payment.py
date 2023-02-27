@@ -312,7 +312,6 @@ class BasePaymentViewVN(BaseVoucherPayment):
     to_email = 'cs@elsanow.io'
     method = 'payoo'
     currency = 'vnd'
-    external_codes = {}
     multiple_support = False
 
     def validate_membership(self, membership, **kwargs):
@@ -1057,6 +1056,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     discount_second.mark_unique_code_used(membership=membership, method=method,
                                                       price=amount, prefix=discount_code, lead_source=lead_source)
                 _ = combo.data
+                self.voucher_dict = {}
                 for product in _:
                     if _[product].get('product_type') == BasicProductType.ELSA_ACTIVATION_CODE:
                         if discount_second and discount_second.calculating_code:
