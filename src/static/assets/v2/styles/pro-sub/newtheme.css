@@ -30,6 +30,7 @@ body {
     height: 100%;
     margin: 0;
     color: #121131;
+    margin-bottom: 96px;
 }
 a {
     color: #FFFFFF;
@@ -882,6 +883,20 @@ tr:first-child {
     transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
     transition: transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55),-webkit-transform 0s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
+.download-CTA {
+    color: #3CADFF !important;
+    border: 2px solid #3CADFF;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 1em;
+    letter-spacing: -0.25px;
+    height: 40px;
+    width: 14em;
+    text-align: center;
+    padding: 6px 20px;
+    margin-left: 1em;
+    cursor: pointer;
+}
 @media (min-width: 1500px) {
     .margin-left-side {
         margin-left: 30%;
@@ -1329,6 +1344,12 @@ tr:first-child {
         line-height: 1.375rem;
         margin: 1.5rem 0;
     }
+    .download-CTA {
+        display: none;
+    }
+    .body {
+        margin-bottom: 0;
+    }
 }
 @media (max-width: 767px) {
     #menu-language-menu {
@@ -1647,4 +1668,57 @@ button.close {
     color: #fff;
     background-color: #3352b2;
     border-color: #304da9;
+}
+
+#js-elsa-download .modal-dialog {
+    max-width: 1090px;
+    margin: 0.75rem auto;
+}
+
+#js-elsa-download .modal-content {
+    text-align: center;
+    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/modal-bg.svg');
+    height: max-content;
+    padding-bottom: 32px;
+    max-width: 1068px;
+    width: 100%;
+    margin: 5% 5%;
+    border-radius: 20px;
+    z-index: 3;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#js-elsa-download .modal-body {
+    padding: 2em 2em;
+}
+
+.elsa-modal__content-score {
+    color: #FFFFFF;
+    font-size: 20px !important;
+    font-weight: 600;
+    position: relative;
+    bottom: 177px;
+}
+
+.elsa-modal__content-qr-text {
+    color: #478DFF;
+    font-size: 24px !important;
+    font-weight: 500 !important;
+}
+
+.elsa-modal__content-qr {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 16px;
+}
+
+.elsa-modal__close {
+    cursor: pointer;
+    display: flex;
+    justify-content: right;
+    float: right;
+    width:100%;
+    max-height: 32px;
+    max-width: 32px;
 }

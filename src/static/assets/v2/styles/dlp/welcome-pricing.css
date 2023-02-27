@@ -3,6 +3,7 @@
     font-weight: 900;
     font-style: normal;
     src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Heavy.ttf');
+    font-display: swap;
 }
 .welcome-header-bg, #pricing-section{
     position: relative;

@@ -23,7 +23,7 @@
         <div class="membership-box" style="position: relative;">
           <h2>{{ texts.discount_title|default:package }}</h2>
           {% if price|subtract:discount_price > 0 %}
-          <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy">
+          <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy" loading="lazy">
           <p class="coupon-text">COUPON</p><p class="coupon-price">{{ price|subtract:discount_price|currency_v2:prices.currency}}</p>
           {% endif %}
           <p class="price-strike">{{ price|currency_v2:prices.currency}}</p>
