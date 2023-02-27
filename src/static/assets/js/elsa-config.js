@@ -5,6 +5,7 @@ function handleFetchElsaInfoResponse(data) {
         sessionStorage.setItem('elsa_info', JSON.stringify(elsa_info))
     }
     updateElsaInfo();
+    updateFloatingCTA();
 }
 
 function updateElsaInfo() {
@@ -16,6 +17,29 @@ function updateElsaInfo() {
         }
     });
 }
+
+function updateFloatingCTA() {
+    if (!window.elsa_info) return;
+    Object.entries(window.elsa_info).forEach(([key, value]) => {
+        if(key == 'floatingCTA_settings') {
+            let text = document.getElementById('floating-menu-text');
+            let menu = document.getElementById('floating-menu');
+            if(!value.display) {
+                menu.style.display = "none";
+            }
+            if(value.text) {
+                text.innerText = value.text
+            }
+            if(value.text_color) {
+                menu.style.color = value.text_color
+            }
+            if(value.background_color) {
+                menu.style.backgroundColor = value.background_color
+            }
+        }
+    });
+}
+
 
 function fetchElsaInfo() {
     fetch('/api/elsa-config')
@@ -32,4 +56,5 @@ if (!elsa_info){
     fetchElsaInfo();
 } else {
     updateElsaInfo();
+    updateFloatingCTA();
 }
