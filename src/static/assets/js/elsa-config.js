@@ -21,11 +21,13 @@ function updateElsaInfo() {
 function updateFloatingCTA() {
     if (!window.elsa_info) return;
     Object.entries(window.elsa_info).forEach(([key, value]) => {
-        if(key == 'floatingCTA_settings') {
+        if(key == 'home_bottom_banner_setting') {
             let text = document.getElementById('floating-menu-text');
             let menu = document.getElementById('floating-menu');
+            let body = document.getElementById('home-page');
             if(!value.display) {
                 menu.style.display = "none";
+                body.style.marginBottom = 0;
             }
             if(value.text) {
                 text.innerText = value.text
@@ -39,7 +41,6 @@ function updateFloatingCTA() {
         }
     });
 }
-
 
 function fetchElsaInfo() {
     fetch('/api/elsa-config')
