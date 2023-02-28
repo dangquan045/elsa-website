@@ -136,6 +136,7 @@ class ConfigEdit(View):
         except:
             return HttpResponseNotFound('<h1>Page not found</h1>')
         context['rows'] = rows
+        context['domain'] = settings.DOMAIN
         return render(request, self._template, context)
 
     def post(self, request, _id):
@@ -184,7 +185,7 @@ class ConfigAdd(View):
             'title': 'Create landing page',
             'description': '',
             'keys': self.keys,
-
+            "domain": settings.DOMAIN
         }
         return render(request, self._template, context)
 
@@ -249,6 +250,7 @@ class ConfigTool(View):
             'edit_url': self.edit_url,
             'add_url': self.add_url,
             'dup_url': self.dup_url,
+            'domain': settings.DOMAIN
         }
         rows = self.get_rows(request)
         context['rows'] = rows
