@@ -109,12 +109,16 @@
 
 </style>
 <section class="text-center feature-table">
+    {% if content.feature.premium_title %}
+    <h1>{{content.feature.premium_title|safe}}</h1>
+    {% else %}
     <h1>{% trans "Why ELSA Premium?" %}</h1>
+    {% endif %}
     <div class="row m-0">
         <table>
         <tr>
             <th class="text-left pb-2 mb-12">{% trans "Features" %}</th>
-            <th class="p-0 green table-inner-box-top" width="20%"><p class="elsa-pro">ELSA</br><span>{% trans "Bundle" %}</span></p></th>
+            <th class="p-0 green table-inner-box-top" width="20%"><p class="elsa-pro">ELSA</br><span>Premium</span></p></th>
             <th class="p-0" width="20%"><p class="elsa-free m-0">ELSA</br><span>{% trans "Free" %}</span></p></th>
         </tr>
         <tr>
