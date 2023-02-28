@@ -8,6 +8,7 @@ from django.template.defaultfilters import stringfilter
 from django.utils.safestring import mark_safe
 
 from configuration.data import configuration, CONFIGURATION_DEV
+from elsawebsite.utils.voucher_util import product_code_to_product_type
 
 register = template.Library()
 logger = logging.getLogger(__name__)
@@ -282,3 +283,28 @@ def env(key):
 @register.filter()
 def dev_config(key):
     return configuration(key=CONFIGURATION_DEV).get(key, '')
+
+
+@register.filter()
+def to_duration_description(package):
+    if package.startswith('two_years'):
+        return '2-Years Membership'
+    elif package.startswith('one_year'):
+        return '1-Year Membership'
+    elif package.startswith('six_months'):
+        return '6-Months Membership'
+    elif package.startswith('three_months'):
+        return '3-Months Membership'
+    elif package.startswith('one_month'):
+        return '1-Month Membership'
+    elif package.startswith('one_day'):
+        return '1-Day Membership'
+    else:
+        return package.replace('_', ' ')
+
+
+@register.filter()
+def to_package_description(package):
+    product_type = product_code_to_product_type(package, None)
+    _ = to_duration_description(package)
+    return f"{_} {product_type.replace('_', ' ')}"

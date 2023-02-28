@@ -32,7 +32,7 @@ body {
     color: #121131;
 }
 
-.header-bg, #body-section, #body-section-1, #body-section-2, #body-section-3, #body-section-sa-bundle {
+.header-bg, #body-section, #body-section-1, #body-section-2, #body-section-3, #body-section-sa-bundle, .feature-table {
     position: relative;
     display: flex;
     justify-content: center;
@@ -381,6 +381,7 @@ table {
     width: 1200px !important;
 }
 
+
 td, th {
     padding: 1rem;
     font-size: 1.25rem;
@@ -415,33 +416,33 @@ padding: 0.25rem 1rem;
     border-radius: 8px;
     color: white;
     padding: 0.25rem 1rem;
-    }
+}
 
-    #body-section-sa-bundle .table-inner-box-middle p { 
-        padding: 2rem 0 !important;
-    }
+#body-section-sa-bundle .table-inner-box-middle p { 
+    padding: 2rem 0 !important;
+}
 
-    #body-section-sa-bundle .table-inner-box-middle p {
-        border: 6px solid #27AE60;
-        border-top: none;
-        border-bottom: none;
-    }
+#body-section-sa-bundle .table-inner-box-middle p {
+    border: 6px solid #27AE60;
+    border-top: none;
+    border-bottom: none;
+}
 
-    #body-section-sa-bundle .table-inner-box-bottom p {
-        border: 6px solid #27AE60;
-        border-top: none;
-        padding: 2rem 0;
-    }
+#body-section-sa-bundle .table-inner-box-bottom p {
+    border: 6px solid #27AE60;
+    border-top: none;
+    padding: 2rem 0;
+}
 
-    #body-section-sa-bundle .elsa-pro {
-        border: 6px solid #27AE60;
-        border-bottom: none;
-        line-height: 1.5;
-    }
+#body-section-sa-bundle .elsa-pro {
+    border: 6px solid #27AE60;
+    border-bottom: none;
+    line-height: 1.5;
+}
 
-    #body-section-sa-bundle .elsa-free {
-        line-height: 1.5;
-    }
+#body-section-sa-bundle .elsa-free {
+    line-height: 1.5;
+}
 
 #body-section-4 {
     background: linear-gradient(180deg, #3321A3 -14.55%, #0D0D25 127.6%);

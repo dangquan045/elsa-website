@@ -25,9 +25,6 @@ function selectOriginPackage(package) {
     //     })
     // }
     selectPackageGeneral(package)
-    $('.modal-title').hide();
-    $('.payment-sub-button').hide();
-    $(`.${package}-trial-days`).show();
 }
 
 
@@ -94,9 +91,8 @@ function selectPackageGeneral(package) {
         $("#elsa-stripe-option-btn").css("width", "100%");
     }
 
-    $(".plan-summary").hide();
-    $(`#${package}_summary`).show();
-    var e = $(this).data("type");
+    
+    // var e = $(this).data("type");
 
     $('#paypal-form input[name="item_name"]').val(membership);
     // we using currency USD for currency not support paypal
@@ -104,6 +100,13 @@ function selectPackageGeneral(package) {
     $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
 
     $('#stripe-form input[name="item_name"]').val(membership);
+
+    // show/hide
+    $(".plan-summary").hide();
+    $(`#${package}_summary`).show();
+    $('.modal-title').hide();
+    $('.payment-sub-button').hide();
+    $(`.${package}-trial-days`).show();
 }
 
 function selectPackage(package) {

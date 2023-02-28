@@ -12,12 +12,12 @@
     text-align: center;
     overflow: hidden;
 }
-.welcome-header-bg {
+/* .welcome-header-bg {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-new.png);
     background-size: 100% 100%;
     background-repeat: no-repeat;
     padding: 4rem;
-}
+} */
 #pricing-section {
     background:  url(https://d1t11jpd823i7r.cloudfront.net/dlp/pricing-bg.svg);
     background-size: 85%;
@@ -532,12 +532,12 @@
     #pricing-section {
         background-size: 100%;
     }
-    .welcome-header-bg {
+    /* .welcome-header-bg {
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png);
         background-size: 100%;
         background-repeat: no-repeat;
         min-height: 720px;
-    }
+    } */
     #pricing-section .mobile {
         height: 535px;
     }

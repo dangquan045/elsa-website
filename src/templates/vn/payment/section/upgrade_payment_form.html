@@ -273,8 +273,16 @@
                             <div class="item item-success active plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
                                 {% if content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' %}
                                 <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' }}</h4>
-                                {% else %}
+                                {% elif content.pricing_boxes|get_item:membership|get_item:'discount_title' %}
                                 <h4 class="subtitle font-weight-semibold mb-2">{{content.pricing_boxes|get_item:membership|get_item:'discount_title'}}</h4>
+                                {% elif order_description|get_item:membership %}
+                                <h4 class="subtitle font-weight-semibold mb-2">
+                                    {{order_description|get_item:membership}}
+                                </h4>
+                                {% else %}
+                                <h4 class="subtitle font-weight-semibold mb-2">
+                                    {{membership|to_package_description}}
+                                </h4>
                                 {% endif %}
                                 <div class="price clearfix">
 

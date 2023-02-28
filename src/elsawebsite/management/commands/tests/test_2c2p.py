@@ -22,7 +22,7 @@ class Test(unittest.TestCase):
             "invoiceNo": "1523953661",
             "description": "item 1",
             "amount": 1000.00,
-            "currencyCode": "SGD"
+            "currencyCode": "SGD",
         }
 
         secret = "ECC4E54DBA738857B84A7EBC6B5DC7187B8DA68750E88AB53AAA41F548D6F2D9"
@@ -46,7 +46,34 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         pass
 
+    def jwt_encode(self):
+        data = {"name": "Akkapon kruetaeng", "combo": 0,
+                "email": "giftkool@hotmail.com", "phone": "0647825445",
+                "amount": "2444.00", "crm_id": "3360854000281195332",
+                "method": "my2cp2_vietnam", "currency": "thb", "data_type": "LEAD",
+                "membership": "lifetime_membership",
+                "lead_source": "LPTHKOL-MEIJI", "actual_amount": "2444.00",
+                "discount_code": "THKOL",
+                "order_description": "Lifetime membership",
+                "price_reducing_code": "MEIJI", "check_external_vouchers": []}
+        header = {
+            "typ": "JWT",
+            "alg": "HS256"
+        }
+        payload = {
+            "merchantID": settings.MY2C2P_VIETNAM_MERCHANT_ID,
+            "invoiceNo": "3360854000281195332_my2cp2_vietnam_62ab",
+            "description": "Lifetime membership",
+            "amount": 2444.00,
+            "currencyCode": "THB",
+            "respCode": "0000"
+        }
+
+        jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header, payload)
+        print(jwt_payload)
+
     def handle(self, *args, **options):
-        tests = unittest.TestSuite(map(Test, unittest.getTestCaseNames(Test, prefix='test')))
-        unittest.TextTestRunner(verbosity=2).run(tests)
+        # tests = unittest.TestSuite(map(Test, unittest.getTestCaseNames(Test, prefix='test')))
+        # unittest.TextTestRunner(verbosity=2).run(tests)
+        self.jwt_encode()
         pass
