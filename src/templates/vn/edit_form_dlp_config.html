@@ -154,13 +154,11 @@
         copyElem.addEventListener('click', function() {
             const url_id = document.getElementById('url_id').value;
             var text = `{{domain}}/ema/${url_id}`;
-            const copyContent = async () => {
-                try {
-                    await navigator.clipboard.writeText(text);
-                    console.log('Copied to clipboard');
-                } catch (err) {
-                    console.error('Failed to copy: ', err);
-                }
+            try {
+                navigator.clipboard.writeText(text);
+                console.log('Copied to clipboard');
+            } catch (err) {
+                console.error('Failed to copy: ', err);
             }
         })
         var submitElem = document.getElementById('save');
