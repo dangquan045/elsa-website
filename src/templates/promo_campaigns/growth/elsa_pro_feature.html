@@ -1,7 +1,11 @@
 {% load static %}
 {% load i18n %}
 <section id="body-section-1" class="text-center">
+  {% if content.feature.elsa_title %}
+    <h1>{{content.feature.elsa_title|safe}}</h1>
+    {% else %}
     <h1>{% trans "Why ELSA Pro?" %}</h1>
+    {% endif %}
     <div class="row m-0">
       <table>
         <tr>

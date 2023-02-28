@@ -144,14 +144,14 @@
         // var json = JSON.parse(label);
         var json = JSON.parse(document.getElementById('json').textContent);
         var editor = new JSONEditor(container, options, json);
-        var open = document.getElementById('open');
-        open.addEventListener('click', function() {
+        var openElem = document.getElementById('open');
+        openElem.addEventListener('click', function() {
             const url_id = document.getElementById('url_id').value;
             var text = `{{domain}}/ema/${url_id}?cache=no`;
             window.open(text, '_blank');
         })
-        var copy = document.getElementById('copy');
-        copy.addEventListener('click', function() {
+        var copyElem = document.getElementById('copy');
+        copyElem.addEventListener('click', function() {
             const url_id = document.getElementById('url_id').value;
             var text = `{{domain}}/ema/${url_id}`;
             const copyContent = async () => {
@@ -163,22 +163,8 @@
                 }
             }
         })
-        function handle_copy(id) {
-            let copyLink = document.querySelector('#code-detail-' + id);
-            copyLink.setAttribute('type', 'text');
-            copyLink.select();
-            try {
-                var successful = document.execCommand('copy');
-                var msg = successful ? 'successful' : 'unsuccessful';
-                alert('Copied ' + msg)
-            } catch (err) {
-                console.log(err)
-            }
-            copyLink.setAttribute('type', 'hidden');
-            window.getSelection().removeAllRanges()
-        }
-        var submit = document.getElementById('save');
-        submit.addEventListener('click', function() {
+        var submitElem = document.getElementById('save');
+        submitElem.addEventListener('click', function() {
             const url_id = document.getElementById('url_id').value;
             const active = parseInt(document.getElementById('active').value);
             const from_date = $('#value_from_date').val()
