@@ -479,7 +479,11 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def retrieve_external_code(self, discount_code, lead_source, membership, order_no):
         if discount_code in settings.YOLA_DISCOUNT_CODES:
-            yola_obj = YolaActivationCode.get_next_one(referent_id=order_no)
+            code_type = settings.YOLA_DISCOUNT_CODES[discount_code].get('code_type')
+            if not code_type:
+                logger.warning(f'Can not get Yola voucher code_type: {discount_code}, order_no: {order_no},'
+                               f'lead_source: {lead_source}, membership: {membership}')
+            yola_obj = YolaActivationCode.get_next_one(referent_id=order_no, code_type=code_type)
             if not yola_obj:
                 logger.warning(f'Can not get Yola voucher discount_code: {discount_code}, order_no: {order_no},'
                                f'lead_source: {lead_source}, membership: {membership}')
@@ -1085,7 +1089,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         ratio, usd_amount_order = self.ratio_convert_to_usd(float(_[product]['price']),
                                                                             combo.combo_currency)
                         for i in range(int(_[product]['quantity'])):
-                            yola_obj = YolaActivationCode.get_next_one(referent_id=order_no)
+                            yola_obj = YolaActivationCode.get_next_one(referent_id=order_no, code_type=product)
                             if settings.YOLA_KEY_NAME not in self.external_codes:
                                 self.external_codes[settings.YOLA_KEY_NAME] = [yola_obj.code] if yola_obj else []
                             else:
@@ -1107,7 +1111,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             else:
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
 
-            self.retrieve_external_code(discount_code, lead_source, membership, order_no)
+            # self.retrieve_external_code(discount_code, lead_source, membership, order_no)
             dynamo_voucher_list = []
             for v in voucher_list:
                 dynamo_voucher_list.append(v)

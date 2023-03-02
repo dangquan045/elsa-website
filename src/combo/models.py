@@ -40,6 +40,11 @@ class Combo(models.Model):
     combo_currency = models.CharField(max_length=20, null=True, blank=True, default='vnd')
     allow_discount = models.IntegerField(default=0, null=True, blank=True)
     data = JSONField(null=True)
+    # Data example
+    # {"one_year_credit": {"name": "Khóa học nói tiếng Anh ELSA 1 năm", "price": 0, "quantity": 1,
+    #                      "product_type": "elsa_activation_code", "discount_percent": 0},
+    #  "lifetime_membership": {"name": "Khóa học nói tiếng Anh ELSA không giới hạn", "price": 1995000, "quantity": 1,
+    #                          "product_type": "elsa_activation_code", "discount_percent": 0}}
 
     active = models.IntegerField(default=1, null=True)
     effective = models.DateTimeField(default=timezone.now)
