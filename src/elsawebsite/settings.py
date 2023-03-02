@@ -616,7 +616,12 @@ SODEXO_AUTH_KEY = os.getenv('SODEXO_AUTH_KEY')
 
 # Hardcoded values
 YOLA_KEY_NAME = 'yola_codes'
-YOLA_DISCOUNT_CODES = ['VNPARTNER_YOLA']
+YOLA_DISCOUNT_CODES = {
+    'VNPARTNER_YOLA': {
+        'code_type': 'yola_code_1y'
+    }
+}
+
 YOLA_TEMPLATE = 'pages/payment/vn-yola.html'
 
 # Lead source
