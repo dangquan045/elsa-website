@@ -9,7 +9,11 @@
     <div class="giftbox">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/giftbox.png" alt="giftbox"/>
     </div>
+    {% if content.pricing_title %}
+    <p class="pricing-title">{{content.pricing_title|safe}}</p>
+    {% else %}
     <p class="pricing-title">{% trans "Claim your gift and improve your English pronunciation instantly!" %}</p>
+    {% endif %}
   </div>
   
   <div class="pricing-boxes row m-0">

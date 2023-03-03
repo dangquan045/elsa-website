@@ -212,7 +212,7 @@
                                 <div class="cta">
                                     <a href="javascript:;" data-type="lifetime_membership"
                                         {%if country == 'VN'%}onclick="payment.step1()"
-                                        {%else%}onclick="selectPackage('life_time')" {%endif%}
+                                        {%else%}onclick="selectPackageGeneral('lifetime_membership')" {%endif%}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% trans 'Purchase lifetime pack'%}
                                     </a>
@@ -268,7 +268,7 @@
                                     {% endif %}
                                     <div class="cta">
                                         <a href="javascript:;" data-type="one_year_credit"
-                                            {%if country == 'VN'%}onclick="payment.step1(1)"{%else%}onclick="selectPackage('one_year')"{%endif%}
+                                            {%if country == 'VN'%}onclick="payment.step1(1)"{%else%}onclick="selectPackageGeneral('one_year_credit')"{%endif%}
                                             class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                             {% trans 'Purchase 1-year pack'%}
                                         </a>
@@ -534,7 +534,7 @@
                             <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
                                 <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
                                     {%if country == 'VN'%}onclick="payment.step1()"
-                                    {%else%}onclick="selectPackage('life_time')" {%endif%}>
+                                    {%else%}onclick="selectPackageGeneral('lifetime_membership')" {%endif%}>
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
@@ -564,7 +564,7 @@
                             <div class="col-12 col-md-{%if hide_lifetime %}12{%else%}6{%endif%}">
                                 <a class="item item-info" href="javascript:;" data-type="one_year_credit"
                                     {%if country == 'VN'%}onclick="payment.step1(1)"
-                                    {%else%}onclick="selectPackage('one_year')" {%endif%}>
+                                    {%else%}onclick="selectPackageGeneral('one_year_credit')" {%endif%}>
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
@@ -811,6 +811,20 @@
             } else if (package === 'life_time') {
                 membership = 'lifetime_membership';
             }
+            var e = $(this).data("type");
+
+            $('#paypal-form input[name="item_name"]').val(membership);
+            // // we using currency USD for currency not support paypal
+            $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+            $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
+        }
+        function selectPackageGeneral(package) {
+            var membership = package;
+            // if (package === 'one_year') {
+            //     membership = 'one_year_credit';
+            // } else if (package === 'life_time') {
+            //     membership = 'lifetime_membership';
+            // }
             var e = $(this).data("type");
 
             $('#paypal-form input[name="item_name"]').val(membership);

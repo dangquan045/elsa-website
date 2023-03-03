@@ -7,8 +7,4 @@
       <img class="sa-bundle-img1" src="{{content.campaign_explain.image1|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk2.svg'}}"/>
       <img class="sa-bundle-img2" src="{{content.campaign_explain.image2|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk1.svg'}}"/>
     </div>
-    {% if info.campaign_explain.premium_feature or is_bogo_sa %}
-        {% include "promo_campaigns/growth/premium_feature.html" %}
-    {% endif %}
-    
 </section>

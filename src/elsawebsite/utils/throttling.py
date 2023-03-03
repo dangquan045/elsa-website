@@ -19,10 +19,14 @@ SENSITIVE_URLS = [
     '/reset-password',
 ]
 
+SKIP_LOG_URLS = [
+    '/api/proxy/pronounce/'
+]
+
 
 def real_ip(request, log=False):
     try:
-        if log:
+        if log and request.META.get("RAW_URI") not in SKIP_LOG_URLS:
             logger.info(f'Header {request.META}')
             request_body = ''
             try:

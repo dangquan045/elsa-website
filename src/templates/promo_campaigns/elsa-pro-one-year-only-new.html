@@ -204,7 +204,7 @@
                                 </div>
                                 <div class="cta">
                                     <a href="javascript:;" data-type="one_year_credit"
-                                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1(1)"{% else %}onclick="selectPackage('one_year')"{% endif %}
+                                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}onclick="payment.step1(1)"{% else %}onclick="selectPackageGeneral('one_year_credit')"{% endif %}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% blocktrans   with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
                                     </a>
@@ -228,7 +228,7 @@
             <br/>
             {% if country != 'VN'%}
             <a href="javascript:;" data-type="lifetime_membership"
-                onclick="selectPackage('life_time')" data-toggle="modal"
+                onclick="selectPackageGeneral('lifetime_membership')" data-toggle="modal"
                 class="select-plan btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
                 {% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
             </a>

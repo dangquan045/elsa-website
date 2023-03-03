@@ -165,7 +165,7 @@
     <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
     {% if country != 'VN' %}
         <a href="javascript:;" data-type="lifetime_membership"
-           onclick="selectPackage('life_time')"
+           onclick="selectPackageGeneral('lifetime_membership')"
            class="select-plan btn btn-success text-uppercase font-weight-bold"
            style="padding: 15px 30px;"
            data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
@@ -245,7 +245,7 @@
                             <div class="cta">
                                 <a href="javascript:;" data-type="lifetime_membership"
                                    {% if country == 'VN' %}onclick="payment.step1()"
-                                   {% else %}onclick="selectPackage('life_time')" {% endif %}
+                                   {% else %}onclick="selectPackageGeneral('lifetime_membership')" {% endif %}
                                    class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                     {% trans 'Purchase lifetime pack' %}
                                 </a>
@@ -297,7 +297,7 @@
                             <div class="cta">
                                 <a href="javascript:;" data-type="one_month_credit"
                                    {% if country == 'VN' %}onclick="payment.step1(1)"
-                                   {% else %}onclick="selectPackage('one_month')"{% endif %}
+                                   {% else %}onclick="selectPackageGeneral('one_month_credit')"{% endif %}
                                    class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                     {% trans 'Purchase 1-month pack' %}
                                 </a>
@@ -350,7 +350,7 @@
                             <div class="cta">
                                 <a href="javascript:;" data-type="one_day_credit"
                                    {% if country == 'VN' %}onclick="payment.step1(1)"
-                                   {% else %}onclick="selectPackage('one_day')"{% endif %}
+                                   {% else %}onclick="selectPackageGeneral('one_day_credit')"{% endif %}
                                    class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                     {% trans 'Purchase 1-day pack' %}
                                 </a>
@@ -544,7 +544,7 @@
                            data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
                     {% else %}
                         <button href="javascript:;" data-toggle="modal"
-                                onclick="selectPackage('life_time')"
+                                onclick="selectPackageGeneral('lifetime_membership')"
                                 class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                 style="padding: 15px 30px;"
                                 data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
@@ -578,7 +578,7 @@
                                    data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</a>
                             {% else %}
                                 <button href="javascript:;"
-                                        onclick="selectPackage('life_time')"
+                                        onclick="selectPackageGeneral('lifetime_membership')"
                                         class="select-plan btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                                         style="padding: 15px 30px;"
                                         data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO" %}</button>
