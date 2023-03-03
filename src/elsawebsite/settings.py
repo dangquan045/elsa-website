@@ -619,6 +619,9 @@ YOLA_KEY_NAME = 'yola_codes'
 YOLA_DISCOUNT_CODES = {
     'VNPARTNER_YOLA': {
         'code_type': 'yola_code_1y'
+    },
+    'VNPARTNER_YOLA3Y': {
+        'code_type': 'yola_code_3y'
     }
 }
 

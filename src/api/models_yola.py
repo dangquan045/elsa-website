@@ -21,7 +21,8 @@ class ExternalCodeAbstract(models.Model):
     def get_next_one(cls, referent_id=None, code_type=None):
         try:
             with transaction.atomic():
-                next_one = cls.objects.select_for_update(skip_locked=True).filter(used=False).first()
+                code_type = code_type or 'yola_code_1y'
+                next_one = cls.objects.select_for_update(skip_locked=True).filter(used=False, code_type=code_type).first()
                 if next_one:
                     next_one.used = True
                     if referent_id:
@@ -37,4 +38,5 @@ class YolaActivationCode(ExternalCodeAbstract):
     class Meta:
         indexes = [
             models.Index(fields=['used'], name='yolaactivationcode_flag'),
+            models.Index(fields=['used', 'code_type'], name='yolaactivationcode_type'),
         ]
