@@ -141,7 +141,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         session_context['error'] = error
         return render(request, template_redeem, session_context)
     elif 500 <= response.status_code < 600:  # 5xx
-        backend_notification(VOUCHER_URL, response.status_code)
+        backend_notification(VOUCHER_URL, response.status_code, message=response.text)
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
     else:  # or response.status_code == 404
@@ -278,7 +278,7 @@ class LoginView(View):
                 logger.exception('Login return empty session')
                 return redirect('login')
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(LOGIN_URL, response.status_code)
+            backend_notification(LOGIN_URL, response.status_code, message=response.text)
             return self.error_case(request, sorry_message)
 
         else:  # or response.status_code == 404
@@ -402,7 +402,7 @@ class SignUp(LoginView):
             _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
             return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(SIGNUP_URL, response.status_code)
+            backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
@@ -442,7 +442,7 @@ def resetPassword(request):
             return render(request, template_login, {"error": message,
                                                     'captcha_invalid': ugettext_lazy('Invalid captcha')})
         if 500 <= response.status_code < 600:  # 5xx
-            backend_notification(PASSWORD_RESET_URL, response.status_code)
+            backend_notification(PASSWORD_RESET_URL, response.status_code, message=response.text)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
                           {"error": sorry_message,
@@ -490,7 +490,7 @@ class ResetPassView(View):
         # country = get_ip(request)
         template_login = 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
-            backend_notification(LOGIN_URL, response.status_code)
+            backend_notification(LOGIN_URL, response.status_code, message=response.text)
             return render(request, template_login,
                           {"error": sorry_message,
                            'captcha_invalid': ugettext_lazy('Invalid captcha')}, status=200)
@@ -576,7 +576,7 @@ class Dashboard(View):
                     login_context['error'] = sorry_message
                     return render(request, 'pages/user-dash.html', login_context)
             if 500 <= response.status_code < 600:  # 5xx
-                backend_notification(LOGIN_URL, response.status_code)
+                backend_notification(LOGIN_URL, response.status_code, message=response.text)
                 login_context['error'] = sorry_message
                 return render(request, 'pages/user-dash.html', login_context)
             else:  # or response.status_code == 404
@@ -601,7 +601,7 @@ class Dashboard(View):
                                "display": "none",
                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
             if 500 <= response.status_code < 600:  # 5xx
-                backend_notification(LOGIN_URL, response.status_code)
+                backend_notification(LOGIN_URL, response.status_code, message=response.text)
                 login_context['error'] = sorry_message
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message,
@@ -633,7 +633,7 @@ class Dashboard(View):
                 return render(request, 'pages/login.html', {"error": success_msg,
                                                             'captcha_invalid': ugettext_lazy('Invalid captcha')})
             if 500 <= response.status_code < 600:  # 5xx
-                backend_notification(LOGIN_URL, response.status_code)
+                backend_notification(LOGIN_URL, response.status_code, message=response.text)
                 login_context['error'] = sorry_message
                 return render(request, 'pages/user-dash.html', login_context)
             else:  # or response.status_code == 404
@@ -659,7 +659,7 @@ class Dashboard(View):
                     login_context['error'] = ugettext_lazy('Only humans allowed!')
                     return render(request, 'pages/user-dash.html', login_context)
             if 500 <= response.status_code < 600:  # 5xx
-                backend_notification(LOGIN_URL, response.status_code)
+                backend_notification(LOGIN_URL, response.status_code, message=response.text)
                 login_context['error'] = sorry_message
                 return render(request, 'pages/user-dash.html', login_context)
             else:  # or response.status_code == 404

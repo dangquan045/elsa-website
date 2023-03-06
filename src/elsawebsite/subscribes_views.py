@@ -87,7 +87,7 @@ class ProcessView(BaseLandingView):
             if response.status_code == 200:
                 return response
             elif 500 <= response.status_code < 600:
-                backend_notification(LOGIN_URL, response.status_code)
+                backend_notification(LOGIN_URL, response.status_code, message=response.text)
                 return sorry_message
             else:  # or response.status_code == 404
                 return 'Không đúng email hoặc mật khẩu đăng nhập'
@@ -189,7 +189,7 @@ class SignUpView(ProcessView):
                 context['message'] = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập'
             elif 500 <= response.status_code < 600:  # 5xx
                 context['message'] = sorry_message
-                backend_notification(SIGNUP_URL, response.status_code)
+                backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             else:  # or response.status_code == 404
                 context['message'] = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
         except:
@@ -254,7 +254,7 @@ def resetPassword(request):
             context['status'] = 'success'
             context['message'] = f"Một liên kết đã được gửi tới {email} để thay đổi mật khẩu của bạn. Vui lòng kiểm tra email của bạn và thư mục Spam"
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(PASSWORD_RESET_URL, response.status_code)
+            backend_notification(PASSWORD_RESET_URL, response.status_code, message=response.text)
         else:  # or response.status_code == 404
             context['message'] = 'Địa chỉ email không chính xác'
         return HttpResponse(json.dumps(context), content_type='application/json')

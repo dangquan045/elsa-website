@@ -619,6 +619,9 @@ YOLA_KEY_NAME = 'yola_codes'
 YOLA_DISCOUNT_CODES = {
     'VNPARTNER_YOLA': {
         'code_type': 'yola_code_1y'
+    },
+    'VNPARTNER_YOLA3Y': {
+        'code_type': 'yola_code_3y'
     }
 }
 
@@ -627,3 +630,4 @@ YOLA_TEMPLATE = 'pages/payment/vn-yola.html'
 # Lead source
 LEAD_SOURCE_ACCESSTRADE_CPQL = 'VNCO_ACCESSTRADE'
 CRM_THB_VND_RATIO = 655
+YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
