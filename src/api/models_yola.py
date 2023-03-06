@@ -1,6 +1,11 @@
 import logging
 
+from django.conf import settings
 from django.db import models, transaction
+from django.db.models import Count
+
+from elsawebsite.utils.notification import notify_stakeholder
+
 logger = logging.getLogger(__name__)
 
 
@@ -32,6 +37,13 @@ class ExternalCodeAbstract(models.Model):
         except:
             logger.exception(f'{cls.__name__} get_next_one, referent_id {referent_id}')
             return None
+
+    @classmethod
+    def get_remain_number(cls):
+        q = cls.objects.values('code_type').filter(used=False).annotate(count=Count('id'))
+        for i in q:
+            if i['count'] < 500:
+                notify_stakeholder(settings.YOLA_SLACK_CHANNEL, "Yola voucher number notification", f"Number of remaining {i['code_type']}: {i['count']}")
 
 
 class YolaActivationCode(ExternalCodeAbstract):

@@ -29,7 +29,7 @@ def notify(url_path, status_code, message=''):
     # construct slack attachment detail fields
     attachments = [
         {
-            'title': 'Website notification on user/voucher services @joaonrb @xavier @Ricardo',
+            'title': 'Website notification on user/voucher services @Lam Tran',
             'color': 'danger',
             'fields': [
                 {
@@ -46,6 +46,11 @@ def notify(url_path, status_code, message=''):
                     "title": "Status Code",
                     "value": status_code,
                     "short": True,
+                },
+                {
+                    "title": "Message",
+                    "value": message,
+                    "short": True,
                 }
             ],
         },
@@ -59,3 +64,31 @@ def notify(url_path, status_code, message=''):
     }
     r = requests.post(webhook_url, data=data)
     pass
+
+
+def notify_stakeholder(slack_hook, subject='', message=''):
+    # construct slack attachment detail fields
+    blocks = [
+        {
+            "type": "header",
+            "text": {
+                "type": "plain_text",
+                "text": subject
+            }
+        },
+        {
+            "type": "section",
+            "text": {
+                "type": "mrkdwn",
+                "text": f'<!channel|channel> {message}'
+            }
+        }
+    ]
+    # construct main text
+
+    main_text = f'Website notification <!channel|channel>'
+    data = {
+        'payload': json.dumps({'text': main_text, 'blocks': blocks}),
+    }
+    r = requests.post(slack_hook, data=data)
+    print(r.text)

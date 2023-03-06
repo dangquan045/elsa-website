@@ -315,7 +315,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         response_text = response.text
         logger.info(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
         if 500 <= response.status_code < 600:  # 5xx
-            backend_notification(url, response.status_code)
+            backend_notification(url, response.status_code, message=response.text)
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
         response_json = response.json()

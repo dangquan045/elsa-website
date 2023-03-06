@@ -118,7 +118,7 @@ class YouthRegistrationApi(View):
         if response.status_code == 200:
             return response.json()['profile']['external_id']
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(LOGIN_URL, response.status_code)
+            backend_notification(LOGIN_URL, response.status_code, message=response.text)
             raise ValueError(
                 'Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
         else:  # or response.status_code == 404
@@ -152,7 +152,7 @@ class YouthRegistrationApi(View):
             _error = 'Email này liên kết với một tài khoản Facebook. Vui lòng đăng nhập với  Facebook.'
             raise ValueError(_error)
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(SIGNUP_URL, response.status_code)
+            backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             raise ValueError('Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
         else:  # or response.status_code == 404
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
