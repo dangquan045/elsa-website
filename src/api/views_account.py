@@ -145,7 +145,7 @@ class LoginView(View):
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(LOGIN_URL, response.status_code)
+            backend_notification(LOGIN_URL, response.status_code, message=response.text)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
 
         else:  # or response.status_code == 404
@@ -288,7 +288,7 @@ class SignUp(LoginView):
             _error = ugettext("This email address is already linked to a Apple account. Please login via Apple.")
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
-            backend_notification(SIGNUP_URL, response.status_code)
+            backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         else:  # or response.status_code == 404
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'

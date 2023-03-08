@@ -14,6 +14,7 @@ from django.db import connection, transaction
 
 from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm
 from api.models_affiliate import AccessTradeCPQLModel
+from api.models_yola import YolaActivationCode
 from configuration.data import configuration, CONFIGURATION_DEV
 from discount.models import UniqueDiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
@@ -718,3 +719,13 @@ class AccessTradeCPQLCron(View):
     def get(self, request):
         self.handle()
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
+
+
+class YolaVoucherCron(View):
+    def get(self, request):
+        self.handle()
+        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
+
+    @pf.run_async_in_thread
+    def handle(self):
+        YolaActivationCode.get_remain_number()
