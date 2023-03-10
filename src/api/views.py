@@ -738,6 +738,12 @@ class LandingPageB2BView(BaseLandingPageView):
             "calls_to_action": calls_to_action,
         }
 
+        # new fields
+        code = json_data.get("code", "")
+        if code:
+            company_kwargs['code'] = code
+            contact_kwargs['code'] = code
+
         cross_object = {
             "country": country,
             "promotion_package": promotion_package,
