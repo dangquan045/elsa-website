@@ -821,6 +821,8 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
 
 
 class DiscountAPIFundiin(DiscountMultiAPI):
+    payment_method = 'fundiin'
+
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         if 'check_external_vouchers' not in data:
             data['check_external_vouchers'] = []

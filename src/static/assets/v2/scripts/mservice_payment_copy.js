@@ -553,27 +553,10 @@ payment.handleShopeeQRCode = function (result, show_qr = false) {
 }
 
 payment.payWithFundiin = function () {
-    // var data = payment.orderInformation;
-    // data.price = payment.price;
-    // data.method = 'fundiin';
-    // data.type = 'LEAD';
-    var data = {
-        'voucher': $('#discount-input').val(),
-        'currency': 'vnd',
-        'discount_code': payment.orderInformation.discount_code,
-        'lead_source': payment.orderInformation.lead_source,
-        'membership': payment.orderInformation.membership,
-        'price': payment.price,
-        'method': 'fundiin',
-        'email': payment.orderInformation.email,
-        'phone': payment.orderInformation.phone,
-        'crm_id': payment.orderInformation.record_id,
-        'name': payment.orderInformation.name,
-        'type': payment.orderInformation.type,
-    }
+    addVoucherToOrder();
     $.post(
         '/payment/check-discount-fundiin',
-        data,
+        payment.orderInformation,
         function (data, status, xhr) {
             if (data.fundiin_success) window.location.href = `/payment/new-payment/thank-you/fundiin?o=${data.fundiin_message}&amount=${payment.price}&currency=vnd`;
             else {
