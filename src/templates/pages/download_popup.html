@@ -1,0 +1,121 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+
+<style>
+    .modal-wrapper {
+       position: fixed;
+       top: 0;
+       right: 0;
+       bottom: 0;
+       left: 0;
+       background: rgba(0, 0, 0, 0.8);
+       z-index: -1;
+       opacity: 0;
+       -webkit-transition: opacity 0.2s ease-in;
+       -moz-transition: opacity 0.2s ease-in;
+       transition: opacity 0.2s ease-in;
+       pointer-events: auto;
+    }
+    .modal-box {
+        text-align: center;
+        background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/modal-bg.svg');
+        height: max-content;
+        padding-bottom: 32px;
+        max-width: 840px;
+        height: 100%;
+        width: 100%;
+        margin: auto;
+        border-radius: 20px;
+        z-index: 9;
+        background-size: 100%;
+        background-repeat: no-repeat;
+        vertical-align: middle;
+        position: absolute;
+        top: 80px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+    }
+    .modal-info {
+        padding: 0em 2em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        justify-content: center;
+    }
+    .download-image {
+        width: 360px;
+    }
+    .elsa-modal__content-score {
+        color: #FFFFFF;
+        font-size: 20px !important;
+        font-weight: 600;
+        position: relative;
+        bottom: 155px;
+        height: 0;
+    }
+    .elsa-modal__content-qr-text {
+        color: #478DFF;
+        font-size: 24px !important;
+        font-weight: 500 !important;
+        margin: 0;
+        padding: 0 3em;
+    }
+    .elsa-modal__content-qr {
+        width: 100%;
+        max-width: 200px;
+        margin-bottom: 16px;
+    }
+    .elsa-modal__close {
+        cursor: pointer;
+        display: flex;
+        justify-content: right;
+        float: right;
+        width:100%;
+        max-height: 32px;
+        max-width: 32px;
+        margin: 20px 20px 0 0;
+    }
+</style>
+    
+<div id="elsa-download-popup" class="modal-wrapper">
+    <div class="modal-box">
+        <a href="#close" title="Close" class="close-modal" aria-label="Close">
+            <img class="elsa-modal__close" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/download-cta-close.svg" alt="">
+        </a>
+        <div class="modal-info">
+            <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/modal-image.svg" alt="Elsa Speak AI" class="download-image">
+            <p class="elsa-modal__content-score">
+                Hey...
+            </p>
+            <p class="elsa-modal__content-qr-text">
+                Open your camera app, scan the QR code below to download our ELSA app
+            </p>
+            <img src="{% static "assets/v2/assets/images/Desktop-Elsa-redeem-top-menu-download-CTA.png" %}" alt="Website_global_download_button" id="QR-code" class="elsa-modal__content-qr">
+        </div>
+    </div>
+</div>
+    
+<script>
+    var close = document.querySelectorAll(".close-modal");
+    close[0].addEventListener("click", function() {
+        var dia = this.parentNode.parentNode; /* You need to update this part if you change level of close button */
+        dia.style.opacity = 0;
+        dia.style.zIndex = -1;
+    });
+    var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    var app_download_CTA = document.querySelectorAll(".app-download-CTA");
+    if(width >= 840) {
+        for (i = 0; i < app_download_CTA.length; i++) {
+            app_download_CTA[i].removeAttribute("href");
+            app_download_CTA[i].addEventListener("click", function() {  
+                var target = document.getElementById('elsa-download-popup');
+                target.style.opacity = 1;
+                target.style.zIndex = 9999;
+            });
+        }
+    }
+</script>
