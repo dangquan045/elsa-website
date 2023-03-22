@@ -31,8 +31,8 @@ from api.models import (
 from configuration.data import get_elsa_info
 from discount.models import DiscountCode
 from elsawebsite import utils
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
-from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, ORDER_DESCRIPTION
+from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN, MultiMembership
 from elsawebsite.utils import fpt, voucher_util, payment_portal, get_country
 from elsawebsite.utils import (
     send_to_fpt_cod, Shipment,
@@ -269,7 +269,7 @@ class FPTGetCode(ZohoCODStageChange):
         data = zoho.get_amount_from_deal(deal_id)
         # TODO: call zoho api can fail -> retry 3 times?
         if data:
-            code, amount, name, email, phone, membership, crm_id, stage, discount_code = data
+            code, amount, name, c_email, phone, membership, crm_id, stage, discount_code, lead_source, *args = data
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponse(json.dumps(
@@ -305,13 +305,54 @@ class FPTGetCode(ZohoCODStageChange):
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True)
         else:
             voucher_list = self.list_from_dict(voucher_dict)
-        voucher = ', '.join(voucher_list)
+
+        self.retrieve_external_code(discount_code, lead_source, membership, f'sms_{deal_id}')
+        currency = 'vnd'
+        multi_membership = MultiMembership()
+        # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
+        # TODO: UPDATE
+        package_dict = multi_membership.get_package_dict(membership=membership,
+                                                         discount_code=discount_code,
+                                                         currency=currency,
+                                                         price_reducing_code='',
+                                                         voucher_dict=voucher_dict,
+                                                         external_vouchers=[],
+                                                         )
+        for name in self.external_codes:
+            package_dict[name] = {
+                'quantity': 1,
+                'price': 0,
+                'amount': 0,
+                'currency': 'vnd',
+                'vouchers': self.external_codes[name],
+                'usd': 0,
+                'usd_ratio': 1,
+                'product_type': 'EXTERNAL_CODES'
+            }
+
+        dynamo_voucher_list = []
+        voucher_list_and_external_code = []
+        for v in voucher_list:
+            dynamo_voucher_list.append(v)
+            voucher_list_and_external_code.append(v)
+        for _membership, _list in self.external_codes.items():
+            dynamo_voucher_list += [f'{code}|||{_membership}' for code in _list]
+            voucher_list_and_external_code += [f'{code} ({_membership.replace("_", "")})' for code in _list]
+        voucher_util.post_to_dynamodb(f'sms_{deal_id}', discount_percent, dynamo_voucher_list, c_email,
+                                      str(discount_code),
+                                      str(membership), package_dict=package_dict)
+        voucher = ', '.join(voucher_list_and_external_code)
         logger.info(f'deal {deal_id} phone {phone} get voucher {voucher}')
         self.save_voucher(deal_id, voucher, phone_param)
-        self.send_email(name, email, voucher_list, discount_code, 'VN')
-        self.deal_cod_close_won(deal_id, voucher_list, data, auto=True)
+        self.send_email(name, email, voucher_list, discount_code, 'VN',
+                        **self.external_codes,
+                        membership=membership,
+                        package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership),
+                        product_types=self.get_product_types(package_dict)
+                        )
+        self.deal_cod_close_won(deal_id, voucher_list_and_external_code, data, auto=True)
         # Deal COD only closed manually
-        zoho.update_deal_on_zoho(deal_id, voucher_list, method='cod')
+        zoho.update_deal_on_zoho(deal_id, voucher_list_and_external_code, method='cod')
         return HttpResponse(json.dumps(
             {'voucher': voucher}), content_type='application/json', status=200)
 
@@ -339,6 +380,7 @@ class FPTGetCode(ZohoCODStageChange):
                                              'type': 'DEAL', 'country': 'VN', 'cod_partner': cod_partner},
                                   payment_info={'data': data},
                                   discount_info={'voucher': voucher_list, 'membership': membership,
+                                                 'external_codes': self.external_codes,
                                                  'amount': self.convert_to_usd(amount, currency.lower()),
                                                  'currency': 'USD',
                                                  'discount_code': discount_code,

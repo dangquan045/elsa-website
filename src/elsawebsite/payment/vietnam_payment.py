@@ -1113,12 +1113,15 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             # self.retrieve_external_code(discount_code, lead_source, membership, order_no)
             dynamo_voucher_list = []
+            voucher_list_and_external_code = []
             for v in voucher_list:
                 dynamo_voucher_list.append(v)
+                voucher_list_and_external_code.append(v)
             for _membership, _list in self.external_codes.items():
                 dynamo_voucher_list += [f'{code}|||{_membership}' for code in _list]
-                voucher_list += [f'{code} ({_membership.replace("_", "")})' for code in _list]
-            voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email, str(discount_code),
+                voucher_list_and_external_code += [f'{code} ({_membership.replace("_", "")})' for code in _list]
+            voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email,
+                                          str(discount_code),
                                           str(membership), package_dict=package_dict)
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
@@ -1147,12 +1150,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
-            self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list, customer_email, discount_code,
+            self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list_and_external_code, customer_email, discount_code,
                                               membership, before_external_voucher_usd_amount, device, phone, method,
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code, package_dict=package_dict,
                                               lead_source=lead_source, order_id=order_no)
-            self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+            self.post_to_gsheet_vietnam(crm_id, discount_percent, voucher_list_and_external_code, customer_email, str(discount_code),
                                         str(membership), before_external_voucher_usd_amount, device, phone, method,
                                         formatted_date=formatted_date, month=month,
                                         price_reducing_code=price_reducing_code, package_dict=package_dict,
@@ -1162,7 +1165,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': customer_country},
                               payment_info=payment_info,
-                              discount_info={'voucher': voucher_list, 'membership': membership,
+                              discount_info={'voucher': voucher_list_and_external_code, 'membership': membership,
+                                             'external_codes': self.external_codes,
                                              'amount': before_external_voucher_amount, 'currency': currency,
                                              'discount_code': discount_code,
                                              'price_reducing_code': price_reducing_code,
@@ -1183,7 +1187,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
                     # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
-                                              customer_name, voucher_list, price_reducing_code=price_reducing_code)
+                                              customer_name, voucher_list_and_external_code,
+                                              price_reducing_code=price_reducing_code)
             return voucher_list
 
         return voucher_util.get_voucher_list(order_no)
