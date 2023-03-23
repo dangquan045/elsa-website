@@ -35,7 +35,7 @@ PACKAGE_POSTFIX_MAP = {
 }
 def _inject_payment_prices(discount_code, products):
     json_data = get_payment_product(discount_code)
-    print(f'json_payment_products {json_data}')
+    # print(f'json_payment_products {json_data}')
     if json_data['status_code'] == 200:
         product_dict = json.loads(json_data['content'])
         if len(product_dict) > 0:
@@ -68,7 +68,7 @@ def _inject_payment_prices(discount_code, products):
                         }
             # convert usd
             products = s3.update_usd_to_product_data(products)
-    print(f'inject_payment_prices {discount_code} {products}')
+    # print(f'inject_payment_prices {discount_code} {products}')
     return products
 
 

@@ -581,12 +581,13 @@ def get_amount_from_deal(crm_id):
         name = deal_info['Deal_Name']
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
+        lead_source = deal_info['Lead_Source'] or ''
         # membership = get_membership(deal_info)
         # Should use package sold for COD since quantity_package field may not be update
         membership = get_membership(deal_info)
         # membership = package_sold_to_membership(deal_info.get('Package_sold'))
         discount_code = deal_info.get('Discount_Code_Selling_Price')
-        return code, amount, name, email, phone, membership, crm_id, stage, discount_code
+        return code, amount, name, email, phone, membership, crm_id, stage, discount_code, lead_source
 
     return None
 
