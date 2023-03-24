@@ -131,11 +131,6 @@
         div #intro {
         margin-bottom: 10px;
         }
-        #intro #code-button {
-        width: 90%;
-        height: 40px;
-        z-index: 999999;
-        }
         #intro h1,
         #intro p {
         padding: 0 7px 0 7px;
@@ -143,12 +138,6 @@
         #intro img {
         width: 20%;
         padding-top: 30px;
-        }
-        #intro #code-button #code {
-        font-size: 22px;
-        }
-        #intro #code-button {
-        width: 80%;
         }
         #arrow {
         /* top: -105px;*/
@@ -294,28 +283,31 @@
         #code-button {
         background: #25BDFF;
         border-radius: 4px;
-        width: 80%;
-        height: 50px;
-        margin: auto;
+        /* width: 90%; */
+        margin-left: 10px;
+        margin-right: 10px;
+        max-height: 50px;
+        height: 10vw;
+        /* margin: auto; */
         padding: 0;
         text-align: center;
         z-index: 9999;
         }
-        #code-button label {
+        /* #code-button label {
         font-size: 30px;
-        }
+        } */
         #code {
         padding-top: 5px;
         text-align: center;
         border: 0px;
-        font-size: 30px;
+        font-size: min(4vw, 30px);
         background-color: transparent;
         color: white;
         font-weight: bold;
         }
-        #code label {
+        #code {
         position: relative;
-        top: 4px;
+        top: 9px;
         }
         #arrow img {
         width: 40px;
@@ -489,9 +481,7 @@
                                                                         {% for voucher in voucher_list %}
                                                                             <span>{{ voucher|split_description }}</span>
                                                                             <div id="code-button">
-                                                                                <button id="code" type="button"><label
-                                                                                        id="code">{{voucher|split_voucher}}</label>
-                                                                                </button>
+                                                                                <span id="code">TELVIOXFORDANFSIFSHSFISHFHIFIH</span>
                                                                             </div>
                                                                         {%endfor%}
                                                                         {% include "emails/adhoc/bonus_voucher.html" %}
