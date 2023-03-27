@@ -172,7 +172,7 @@
       {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
     {% endif %}
 
-    <section id="body-section-3" class="text-center">
+    <section id="body-section-3" class="text-center d-none">
       <div class="body-section-3">
       <h2>{% trans "Anybody can speak English confidently" %}</h2>
       <div class="container-fluid">
@@ -378,9 +378,10 @@
 </script>
 
 <script type="text/javascript">
-  document.addEventListener('scroll', function () {
-    $(document).ready(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    $(document).scroll(function () {
       $('#body-section-2').removeClass('d-none')
+      $('#body-section-3').removeClass('d-none')
 
       $('#slider').on('slide.bs.carousel', function () {
           toIndex = $('div.active').index();
@@ -410,6 +411,18 @@
           $('.owl-carousel').trigger('next.owl.carousel');
           $('.owl-carousel').trigger('to.owl.carousel', 2)
       });
+
+      
+      $("#testimonial-slider").owlCarousel({
+          items: 4,
+          itemsDesktop: [1600, 3],
+          itemsDesktopSmall: [1100, 2],
+          itemsMobile: [576, 1],
+          navigation: true,
+          navigationText: ["", ""],
+          pagination: true,
+          autoPlay: true
+      });
     });
   });
 
@@ -421,17 +434,6 @@
 
           $(function () {
               $('.lazy').Lazy();
-          });
-
-          $("#testimonial-slider").owlCarousel({
-              items: 4,
-              itemsDesktop: [1600, 3],
-              itemsDesktopSmall: [1100, 2],
-              itemsMobile: [576, 1],
-              navigation: true,
-              navigationText: ["", ""],
-              pagination: true,
-              autoPlay: true
           });
 
           $("#benefits-slider").owlCarousel({
