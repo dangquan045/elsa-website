@@ -379,6 +379,7 @@
 
 <script type="text/javascript">
   document.addEventListener('scroll', function () {
+    $(document).ready(function () {
       $('#body-section-2').removeClass('d-none')
 
       $('#slider').on('slide.bs.carousel', function () {
@@ -409,6 +410,7 @@
           $('.owl-carousel').trigger('next.owl.carousel');
           $('.owl-carousel').trigger('to.owl.carousel', 2)
       });
+    });
   });
 
   document.addEventListener('DOMContentLoaded', function () {
