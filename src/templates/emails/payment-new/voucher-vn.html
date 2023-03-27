@@ -481,7 +481,7 @@
                                                                         {% for voucher in voucher_list %}
                                                                             <span>{{ voucher|split_description }}</span>
                                                                             <div id="code-button">
-                                                                                <span id="code">TELVIOXFORDANFSIFSHSFISHFHIFIH</span>
+                                                                                <span id="code">{{voucher|split_voucher}}</span>
                                                                             </div>
                                                                         {%endfor%}
                                                                         {% include "emails/adhoc/bonus_voucher.html" %}
