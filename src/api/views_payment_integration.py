@@ -19,7 +19,7 @@ def signature(message, secret):
 class BotCakeMomo(BasePaymentMultiVN):
     # if do not support multi package -> only inherit BasePaymentViewVN
     _country_code = 'VN'
-    _method = 'botcake_momo'
+    _method = settings.BOTCAKE_MOMO_METHOD
     _default_currency = 'vnd'
 
     def post(self, request):

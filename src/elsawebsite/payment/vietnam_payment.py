@@ -1035,16 +1035,34 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           method=method.lower(), lead_source='',
                                                           discount_second=discount_second)
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
-                multi_membership = MultiMembership()
-                # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
-                # TODO: UPDATE
-                package_dict = multi_membership.get_package_dict(membership=membership,
-                                                                 discount_code=discount_code,
-                                                                 currency=currency,
-                                                                 price_reducing_code=price_reducing_code,
-                                                                 voucher_dict=self.voucher_dict,
-                                                                 external_vouchers=external_vouchers,
-                                                                 )
+
+                if method == settings.BOTCAKE_MOMO_METHOD:
+                    # BOTCAKE_MOMO_METHOD: 1 single package + custom price
+                    memberships = self.break_memberships(membership)  # memberships: {'one_year_credit': 1}
+
+                    for name in memberships:
+                        package_dict = {
+                                'quantity': quantity,
+                                'price': before_external_voucher_vnd_amount,
+                                'amount': before_external_voucher_vnd_amount,
+                                'currency': currency,
+                                'vouchers': self.voucher_dict[name],
+                                'usd': before_external_voucher_usd_amount,
+                                'usd_ratio': ratio,
+                                'product_type': product_code_to_product_type(name, None)
+                            }
+                else:
+                    multi_membership = MultiMembership()
+                    # this logic is not really correct in case multiple + BOGO: bonus vouchers can join the normal membership
+                    # TODO: UPDATE
+                    package_dict = multi_membership.get_package_dict(membership=membership,
+                                                                     discount_code=discount_code,
+                                                                     currency=currency,
+                                                                     price_reducing_code=price_reducing_code,
+                                                                     voucher_dict=self.voucher_dict,
+                                                                     external_vouchers=external_vouchers,
+                                                                     )
+
                 for name in self.external_codes:
                     package_dict[name] = {
                         'quantity': 1,
@@ -1056,6 +1074,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         'usd_ratio': 1,
                         'product_type': 'EXTERNAL_CODES'
                     }
+
             else:
                 # combo do support second discount for now
                 # allow second discount on combo (calculate reducing money on each product)
