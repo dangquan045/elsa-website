@@ -843,10 +843,13 @@ class DiscountAPIFundiin(DiscountMultiAPI):
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
-        fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
-                  'membership', 'discount_code', 'price', 'lead_source', 'check_external_vouchers']
-        obj = {key: data.get(key, ' ') for key in fields}
+        # fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
+        #           'membership', 'discount_code', 'price', 'lead_source', 'check_external_vouchers']
+        # obj = {key: data.get(key, ' ') for key in fields}
+        obj = {key: data.get(key, ' ') for key in data}
         obj['second_discount_code'] = data.get('voucher', '')
+        if 'voucher' in obj:
+            del obj['voucher']
         _amount = int(amt) - sum([_['total_amount'] for _ in data['check_external_vouchers']])
         _amount = max(int(_amount), 0)
         obj['price'] = _amount

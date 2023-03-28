@@ -411,6 +411,7 @@ MOMO_PARTNER_CODE = os.getenv('MOMO_PARTNER_CODE')
 MOMO_ACCESS_KEY = os.getenv('MOMO_ACCESS_KEY')
 MOMO_SECRET_KEY = os.getenv('MOMO_SECRET_KEY')
 MOMO_METHOD = 'momo'
+BOTCAKE_MOMO_METHOD = 'botcake_momo'
 
 FUNDIIN_DOMAIN = os.getenv('FUNDIIN_DOMAIN', 'https://fundiin.vn/api')
 FUNDIIN_BRAND_NAME = os.getenv('FUNDIIN_BRAND_NAME', 'elsa')
