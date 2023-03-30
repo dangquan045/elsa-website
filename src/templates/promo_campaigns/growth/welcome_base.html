@@ -30,9 +30,9 @@
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184999" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230727"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20230727" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=1539185009"></noscript>
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230330"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20230330" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20230330"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese"></noscript>
@@ -65,9 +65,10 @@
         @media (max-width: 768px) {
           .welcome-header-bg {
               background: url({{info.section_background_mobile|default:"https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png"}});
-              background-size: 100%;
+              background-size: cover;
               background-repeat: no-repeat;
-              min-height: 720px;
+              /* min-height: 720px; */
+              height: 100vw;
           }
           
         }
@@ -138,8 +139,6 @@
             </div>
             <div class="col-lg-12">
                 <h1 style="color:{{ info.title_text_color }}"><span id="uname"></span>{{ content.banner_title|safe }}</h1>
-            </div>
-            <div class="col-lg-12">
                 {% if content.banner_subtitle %}
                 <p style="color:{{ info.title_text_color }}">{{content.banner_subtitle|safe}}</p>
                 {% else %}
