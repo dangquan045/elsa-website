@@ -237,7 +237,11 @@
                         <div class="wrap-footer__top-inner-evaluate-item">
                             <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/rating-start.svg" alt="ELSA" />
                             <p class="wrap-footer__top-inner-evaluate-item-title">
-                                4.7 {% trans "Stars" %}
+                              {% if elsa_info and elsa_info.rating_point %}
+                                  {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
+                              {% else %}
+                                  4.5 {% trans 'Stars' %}
+                              {% endif %}
                             </p>
                             <p class="wrap-footer__top-inner-evaluate-item-description">
                                 {% trans "Average Rating" %} *
@@ -246,7 +250,11 @@
                         <div class="wrap-footer__top-inner-evaluate-item">
                             <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/champion-cup.svg" alt="ELSA" />
                             <p class="wrap-footer__top-inner-evaluate-item-title">
-                                710K+ {% trans "Ratings" %}
+                              {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                                  {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                              {% else %}
+                                  460K+ {% trans 'Ratings' %}
+                              {% endif %}
                             </p>
                             <p class="wrap-footer__top-inner-evaluate-item-description">
                                 {% trans "From Satisfied" %} *
@@ -255,7 +263,11 @@
                         <div class="wrap-footer__top-inner-evaluate-item">
                             <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/community.svg" alt="ELSA" />
                             <p class="wrap-footer__top-inner-evaluate-item-title">
-                                40M+ {% trans "Downloads" %}
+                              {% if elsa_info and elsa_info.number_of_downloads_short %}
+                                  {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                              {% else %}
+                                  40M+ {% trans 'Downloads' %}
+                              {% endif %}
                             </p>
                             <p class="wrap-footer__top-inner-evaluate-item-description">
                                 {% trans "By Global Learners" %} *

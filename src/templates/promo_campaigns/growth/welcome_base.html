@@ -61,6 +61,7 @@
             background-size: cover;
             background-repeat: no-repeat;
             padding: 4rem;
+            height: 32vw;
         }
         @media (max-width: 768px) {
           .welcome-header-bg {
@@ -224,17 +225,35 @@
         <div class="row text-center text-white join m-0">
             <div class="col-lg-3 col-md-3 join-box">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" style="aspect-ratio: auto 152 / 24;" width="152" alt="5 stars" />
-                <p class="join-box-text">{% trans "4.6 Stars" %}</p>
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.rating_point %}
+                    {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
+                  {% else %}
+                      4.5 {% trans 'Stars' %}
+                  {% endif %}
+                </p>
                 <p class="join-box-sub-text">{% trans "Average rating" %}</p>
             </div>
             <div class="col-lg-3 col-md-3 join-box">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Trophy" />
-                <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                      {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                  {% else %}
+                      460K+ {% trans 'Ratings' %}
+                  {% endif %}
+                </p>
                 <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
             </div>
             <div class="col-lg-3 col-md-3 join-box">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Download" />
-                <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.number_of_downloads_short %}
+                      {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                  {% else %}
+                      40M+ {% trans 'Downloads' %}
+                  {% endif %}
+                </p>
                 <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
             </div>
         </div>
