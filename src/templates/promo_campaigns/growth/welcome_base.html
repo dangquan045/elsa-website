@@ -156,9 +156,6 @@
       {% include "promo_campaigns/growth/campaign_explain.html" %}
     {% endif %}
 
-    {% if info.show_sa_benefit %}
-      {% include "promo_campaigns/growth/sa_benefit.html" %}
-    {% endif %}
 
     {% if info.show_premium_feature %}
       {% include "promo_campaigns/growth/premium_feature.html" %}
@@ -170,6 +167,10 @@
 
     {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
       {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
+    {% endif %}
+
+    {% if info.show_sa_benefit %}
+      {% include "promo_campaigns/growth/sa_benefit.html" %}
     {% endif %}
     <section id="body-section-3" class="text-center">
       <div class="body-section-3">
