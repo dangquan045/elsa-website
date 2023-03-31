@@ -29,10 +29,10 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=1539184999" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230727"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20230727" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=1539185009"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230331" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230331"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20230330" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20230330"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese"></noscript>
@@ -61,13 +61,15 @@
             background-size: cover;
             background-repeat: no-repeat;
             padding: 4rem;
+            height: 32vw;
         }
         @media (max-width: 768px) {
           .welcome-header-bg {
               background: url({{info.section_background_mobile|default:"https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png"}});
-              background-size: 100%;
+              background-size: cover;
               background-repeat: no-repeat;
-              min-height: 720px;
+              /* min-height: 720px; */
+              height: 100vw;
           }
           
         }
@@ -156,9 +158,6 @@
       {% include "promo_campaigns/growth/campaign_explain.html" %}
     {% endif %}
 
-    {% if info.show_sa_benefit %}
-      {% include "promo_campaigns/growth/sa_benefit.html" %}
-    {% endif %}
 
     {% if info.show_premium_feature %}
       {% include "promo_campaigns/growth/premium_feature.html" %}
@@ -170,6 +169,10 @@
 
     {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
       {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
+    {% endif %}
+
+    {% if info.show_sa_benefit %}
+      {% include "promo_campaigns/growth/sa_benefit.html" %}
     {% endif %}
     <section id="body-section-3" class="text-center d-none">
       <div class="body-section-3">
@@ -225,17 +228,35 @@
         <div class="row text-center text-white join m-0">
             <div class="col-lg-3 col-md-3 join-box">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" style="aspect-ratio: auto 152 / 24;" width="152" alt="5 stars" />
-                <p class="join-box-text">{% trans "4.6 Stars" %}</p>
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.rating_point %}
+                    {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
+                  {% else %}
+                      4.5 {% trans 'Stars' %}
+                  {% endif %}
+                </p>
                 <p class="join-box-sub-text">{% trans "Average rating" %}</p>
             </div>
             <div class="col-lg-3 col-md-3 join-box">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Trophy" />
-                <p class="join-box-text">{% trans "175K+ Ratings" %}</p>
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                      {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                  {% else %}
+                      460K+ {% trans 'Ratings' %}
+                  {% endif %}
+                </p>
                 <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
             </div>
             <div class="col-lg-3 col-md-3 join-box">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Download" />
-                <p class="join-box-text">{% trans "13M+ Downloads" %}</p>
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.number_of_downloads_short %}
+                      {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                  {% else %}
+                      40M+ {% trans 'Downloads' %}
+                  {% endif %}
+                </p>
                 <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
             </div>
         </div>

@@ -57,7 +57,8 @@ body {
 #body-section-2 {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/slider-img.svg);
     background-size: cover;
-    height: 1331px;
+    /* height: 1331px; */
+    padding-bottom: 10px;
 }
 
 #body-section-3 {
@@ -522,7 +523,7 @@ padding: 0.25rem 1rem;
 }
 
 .slider-box {
-    position: absolute;
+    /* position: absolute; */
     padding-top: 12.25rem;
 }
 
@@ -642,7 +643,7 @@ tr:first-child {
 }
 
 #carouselBulletImage {
-    position: absolute;
+    /* position: absolute; */
     padding-top: 10rem;
     width: 100%;
     min-width: 320px;
@@ -1050,9 +1051,9 @@ tr:first-child {
 }
 
 @media (max-width: 1200px) {
-    #body-section-2 {
+    /* #body-section-2 {
         height: 1431px;
-    }
+    } */
 
     .plans-list {
         padding: 14rem 0rem 4rem;
@@ -1088,9 +1089,9 @@ tr:first-child {
 }
 
 @media (max-width: 1100px) {
-    #body-section-2 {
+    /* #body-section-2 {
         height: 1531px;
-    }
+    } */
 
     #body-section-4 {
         height: 580px;
@@ -1179,9 +1180,9 @@ tr:first-child {
         width: 345px !important;
     }
 
-    #body-section-2 {
+    /* #body-section-2 {
         height: 890px;
-    }
+    } */
 
     #body-section-1 {
         height: 500px;

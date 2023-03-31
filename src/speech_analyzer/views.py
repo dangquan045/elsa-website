@@ -44,9 +44,6 @@ class SALandingPage(BaseLandingView):
         # 'ES': 'es',
     }
 
-    def get_language_code(self, request, country):
-        return self.lang_by_country.get(country, request.LANGUAGE_CODE)
-
     def get(self, request, url_id):
         try:
             config = PageConfig.objects.get(
