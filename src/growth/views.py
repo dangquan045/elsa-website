@@ -40,13 +40,17 @@ class GrowthLandingPage(BaseLandingView):
         'US': 'en',
         'ID': 'id',  # Indonesia
         'TH': 'th',
-        'BR': 'br',
+        # 'BR': 'br',
+        'BR': 'pt',
         'ES': 'es',
     }
     template = 'promo_campaigns/growth/growth_global.html'
 
     def get_language_code(self, request, country):
-        return self.lang_by_country.get(country, request.LANGUAGE_CODE)
+        lang = self.lang_by_country.get(country, request.LANGUAGE_CODE)
+        if lang == 'pt-br':
+            lang = 'br'
+        return lang
 
     def get(self, request, url_id):
         try:

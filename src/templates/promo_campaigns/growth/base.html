@@ -28,8 +28,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=202307273" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=202307273"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230331" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230331"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese"></noscript>
@@ -164,12 +164,12 @@
       {% include "promo_campaigns/growth/elsa_pro_feature.html" %}
     {% endif %}
 
-    {% if info.show_sa_benefit %}
-      {% include "promo_campaigns/growth/sa_benefit.html" %}
-    {% endif %}
-
     {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
       {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
+    {% endif %}
+
+    {% if info.show_sa_benefit %}
+      {% include "promo_campaigns/growth/sa_benefit.html" %}
     {% endif %}
 
     <section id="body-section-3" class="text-center d-none">
@@ -237,7 +237,11 @@
                         <div class="wrap-footer__top-inner-evaluate-item">
                             <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/rating-start.svg" alt="ELSA" />
                             <p class="wrap-footer__top-inner-evaluate-item-title">
-                                4.7 {% trans "Stars" %}
+                              {% if elsa_info and elsa_info.rating_point %}
+                                  {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
+                              {% else %}
+                                  4.5 {% trans 'Stars' %}
+                              {% endif %}
                             </p>
                             <p class="wrap-footer__top-inner-evaluate-item-description">
                                 {% trans "Average Rating" %} *
@@ -246,7 +250,11 @@
                         <div class="wrap-footer__top-inner-evaluate-item">
                             <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/champion-cup.svg" alt="ELSA" />
                             <p class="wrap-footer__top-inner-evaluate-item-title">
-                                710K+ {% trans "Ratings" %}
+                              {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                                  {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                              {% else %}
+                                  460K+ {% trans 'Ratings' %}
+                              {% endif %}
                             </p>
                             <p class="wrap-footer__top-inner-evaluate-item-description">
                                 {% trans "From Satisfied" %} *
@@ -255,7 +263,11 @@
                         <div class="wrap-footer__top-inner-evaluate-item">
                             <img class="wrap-footer__top-inner-evaluate-item-image" src="https://d1t11jpd823i7r.cloudfront.net/20200225_1031/community.svg" alt="ELSA" />
                             <p class="wrap-footer__top-inner-evaluate-item-title">
-                                40M+ {% trans "Downloads" %}
+                              {% if elsa_info and elsa_info.number_of_downloads_short %}
+                                  {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                              {% else %}
+                                  40M+ {% trans 'Downloads' %}
+                              {% endif %}
                             </p>
                             <p class="wrap-footer__top-inner-evaluate-item-description">
                                 {% trans "By Global Learners" %} *
@@ -412,7 +424,7 @@
           $('.owl-carousel').trigger('to.owl.carousel', 2)
       });
 
-      
+
       $("#testimonial-slider").owlCarousel({
           items: 4,
           itemsDesktop: [1600, 3],
@@ -448,7 +460,7 @@
               items: 1,
               autoPlay: true,
               loop: true
-          });     
+          });
       });
 
       var getRawParams = function (name) {
@@ -462,63 +474,6 @@
       }
   });
 </script>
-{% if info.show_sa_benefit %}
-<script type="text/javascript">
-    const metricTabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
-    let selectedMetricIndex = 0;
-    let selectedMetric = 'pronunciation';
-    let swiper;
-
-    function changeSelectedMetric(value) {
-        selectedMetricIndex = metricTabs.findIndex(item => item === value) || 0;
-        selectedMetric = value;
-        swiper.slideTo(selectedMetricIndex);
-        $(".metric-tab").removeClass("active");
-        $(`#metric-${selectedMetric}`).addClass("active");
-        changeSelectedMetricImg(value);
-    }
-
-    function changeSelectedMetricImg(value) {
-        $(".metric-tab-img").removeClass("active");
-        $(`#metric-${value}-img`).addClass("active");
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        swiper = new Swiper('.how-it-work-swiper', {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2000,
-                disableOnInteraction: false,
-            },
-        })
-
-        swiper.on('slideChange', () => {
-            const realIndex = metricTabs[swiper.realIndex];
-            changeSelectedMetric(realIndex);
-            const bounding = document.getElementById("metrics-tabs").getBoundingClientRect()
-
-            if (
-                window.innerWidth < 640 &&
-                bounding.top >= 0 &&
-                bounding.bottom <= window.innerHeight
-            ) {
-                // in viewport
-                document.getElementById(`metric-${realIndex}`).scrollIntoView({ block: 'nearest', inline: 'start' })
-            }
-        })
-
-        $("a.metric-tab")
-            .mouseenter(function () {
-                const selected = $(this).attr('id').split('-')[1];
-                changeSelectedMetricImg(selected);
-            })
-            .mouseleave(function () {
-                changeSelectedMetricImg(selectedMetric);
-            });
-    });
-</script>
-{% endif %}
 {% block Payment %}{% endblock %}
 </body>
 

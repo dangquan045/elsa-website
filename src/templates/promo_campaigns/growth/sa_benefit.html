@@ -77,3 +77,58 @@
         </div>
     </div>
 </section>
+<script type="text/javascript">
+    const metricTabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
+    let selectedMetricIndex = 0;
+    let selectedMetric = 'pronunciation';
+    let swiper;
+
+    function changeSelectedMetric(value) {
+        selectedMetricIndex = metricTabs.findIndex(item => item === value) || 0;
+        selectedMetric = value;
+        swiper.slideTo(selectedMetricIndex);
+        $(".metric-tab").removeClass("active");
+        $(`#metric-${selectedMetric}`).addClass("active");
+        changeSelectedMetricImg(value);
+    }
+
+    function changeSelectedMetricImg(value) {
+        $(".metric-tab-img").removeClass("active");
+        $(`#metric-${value}-img`).addClass("active");
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        swiper = new Swiper('.how-it-work-swiper', {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2000,
+                disableOnInteraction: false,
+            },
+        })
+
+        swiper.on('slideChange', () => {
+            const realIndex = metricTabs[swiper.realIndex];
+            changeSelectedMetric(realIndex);
+            const bounding = document.getElementById("metrics-tabs").getBoundingClientRect()
+
+            if (
+                window.innerWidth < 640 &&
+                bounding.top >= 0 &&
+                bounding.bottom <= window.innerHeight
+            ) {
+                // in viewport
+                document.getElementById(`metric-${realIndex}`).scrollIntoView({ block: 'nearest', inline: 'start' })
+            }
+        })
+
+        $("a.metric-tab")
+            .mouseenter(function () {
+                const selected = $(this).attr('id').split('-')[1];
+                changeSelectedMetricImg(selected);
+            })
+            .mouseleave(function () {
+                changeSelectedMetricImg(selectedMetric);
+            });
+    });
+</script>

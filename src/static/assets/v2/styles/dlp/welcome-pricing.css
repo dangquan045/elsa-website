@@ -547,22 +547,22 @@
         line-height: 3rem;
         margin: 0;
     }
-    .welcome-header-bg p {
+    /* .welcome-header-bg p {
         margin-top: -11rem;
-    }
+    } */
 }
 @media (max-width: 576px) {
-    .welcome-header-bg p {
+    /* .welcome-header-bg p {
         margin-top: -4rem;
-    }
+    } */
     .welcome-header-bg {
         min-height: 430px;
     }
 }
 @media (max-width: 414px) {
-    .welcome-header-bg p {
+    /* .welcome-header-bg p {
         margin-top: -1.5rem;
-    }
+    } */
     .welcome-header-bg {
         min-height: 345px;
     }
