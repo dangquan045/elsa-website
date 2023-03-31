@@ -108,7 +108,7 @@
                         <p class="header-title">{% trans 'ELSA Pro' %}</p>
                     </div>
                     <div class="col-lg-12 mb-2 p-0">
-                        <p class="header-description">{% trans 'ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more.' %}</p>
+                        <p class="header-description">{% trans 'Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!' %}</p>
                     </div>
                     <div class="col-lg-12 mt-4 p-0">
                         <a class="elsa-pro-button plans-section" href="#body-section">{% trans 'Start Free 7-Day Trial' %}</a>
@@ -193,7 +193,7 @@
             </tr>
             <tr>
                 <td class="text-left td">
-                    <span class="mobile-inline">{% trans 'Progress Tracking' %}</span><span class="desktop-inline">{% trans 'Tools to Track Your Progress and Achievements' %}</span>
+                    <span class="mobile-inline">{% trans 'Progress Tracking' %}</span><span class="desktop-inline">{% trans 'Tools to Track Your Progress and Achievements.' %}</span>
                 </td>
                 <td>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -637,7 +637,7 @@
                         <img data-src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-m.svg" class="lazy mobile-inline"/>
                     </div>
                     <div class="col-lg-12 col-xs-12 elsa-pro-textbox">
-                        <p class="elsa-pro-title">{% trans 'Improve your pronunciation with ELSA Pro' %}</p>
+                        <p class="elsa-pro-title">{% trans 'Improve Your English skills with ELSA Pro' %}</p>
                         <a class="elsa-pro-button plans-section" href="#body-section">{% trans 'Start Free 7-Day Trial' %}</a>
                     </div>
                 </div>
@@ -665,10 +665,10 @@
                 <p class="error-subscribe none"><i class="fa fa-exclamation-circle"></i>&nbsp;{% trans 'This email address is not available.Choose a different address.' %}</p>
             </div>
             <div class="row d-inline-block desktop">
-                <a href="https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886" id="download-ios" class="ml-3" target="_blank">
+                <a id="download-ios" class="ml-3 footer-download-CTA" target="_blank">
                     <img data-src="https://d1t11jpd823i7r.cloudfront.net/homepage/Appstore.png" class="appstore lazy"/>
                 </a>
-                <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US&gl=US" id="download-android" class="ml-3" target="_blank">
+                <a id="download-android" class="ml-3 footer-download-CTA" target="_blank">
                     <img data-src="https://d1t11jpd823i7r.cloudfront.net/homepage/GooglePlay.png" class="googleplay lazy"/>
                 </a>
                 <a href="https://www.producthunt.com/posts/elsa-speech-analyzer?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-elsa&#0045;speech&#0045;analyzer" target="_blank">
@@ -677,12 +677,12 @@
             </div>
         </div>
         <div class="col-lg-2 col-md-6 col-sm-6 col-xs-6 col-6 mobile mb-4">
-            <a href="https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886" id="download-ios" class="mobile-ios" target="_blank">
+            <a href="https://elsaspeak.onelink.me/A06P/x3j86hs2" id="download-ios" class="mobile-ios" target="_blank">
                 <img data-src="https://d1t11jpd823i7r.cloudfront.net/homepage/Appstore.png" class="appstore lazy"/>
             </a>
         </div>
         <div class="col-lg-2 col-md-6 col-sm-6 col-xs-6 col-6 mobile mb-4">
-            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US&gl=US" id="download-android" class="mobile-googleplay" target="_blank">
+            <a href="https://elsaspeak.onelink.me/l4WW/dcmnq7m5" id="download-android" class="mobile-googleplay" target="_blank">
                 <img data-src="https://d1t11jpd823i7r.cloudfront.net/homepage/GooglePlay.png" class="googleplay lazy"/>
             </a>
         </div>
@@ -859,12 +859,17 @@
         });
 
         $(".download-CTA").on("click", function () {
-            $("#QR-code").attr('src','https://d1t11jpd823i7r.cloudfront.net/pro-subscription/Website_global_top_menu_navigation_download_button.png')
+            $("#QR-code").attr('src','https://d1t11jpd823i7r.cloudfront.net/pro-subscription/desktop-Elsa-global-product-top-menu-download-CTA.png')
             $("#js-elsa-download").modal("show");
         })
 
         $(".bottom-download-CTA").on("click", function () {
-            $("#QR-code").attr('src','https://d1t11jpd823i7r.cloudfront.net/pro-subscription/Website_global_bottom_floating_menu_download_button.png')
+            $("#QR-code").attr('src','https://d1t11jpd823i7r.cloudfront.net/pro-subscription/desktop-Elsa-global-product-bottom-floating-menu-download-CTA.png')
+            $("#js-elsa-download").modal("show");
+        })
+
+        $(".footer-download-CTA").on("click", function () {
+            $("#QR-code").attr('src','https://d1t11jpd823i7r.cloudfront.net/pro-subscription/desktop-Elsa-global-product-footer-download-CTA.png')
             $("#js-elsa-download").modal("show");
         })
     });

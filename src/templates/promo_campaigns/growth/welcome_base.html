@@ -140,6 +140,8 @@
             </div>
             <div class="col-lg-12">
                 <h1 style="color:{{ info.title_text_color }}"><span id="uname"></span>{{ content.banner_title|safe }}</h1>
+            </div>
+            <div class="col-lg-12">
                 {% if content.banner_subtitle %}
                 <p style="color:{{ info.title_text_color }}">{{content.banner_subtitle|safe}}</p>
                 {% else %}
@@ -172,7 +174,7 @@
     {% if info.show_sa_benefit %}
       {% include "promo_campaigns/growth/sa_benefit.html" %}
     {% endif %}
-    <section id="body-section-3" class="text-center">
+    <section id="body-section-3" class="text-center d-none">
       <div class="body-section-3">
       <h2>{% trans "Anybody can speak English confidently" %}</h2>
       <div class="container-fluid">
@@ -386,41 +388,60 @@
     });
 </script>
 <script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function () {
+    $(window).scroll(function () {
+      $('#body-section-2').removeClass('d-none')
+      $('#body-section-3').removeClass('d-none')
+
+      $('#slider').on('slide.bs.carousel', function () {
+          toIndex = $('div.active').index();
+          $('.item-' + toIndex).removeClass("back-ground-active");
+          $('.item-' + toIndex).find('.title-item').removeClass("title-active");
+          $('.item-' + toIndex).find('.icon-active').hide();
+          $('.item-' + toIndex).find('.icon-inactive').show();
+      });
+
+      $('#slider').on('slid.bs.carousel', function () {
+          fromIndex = $('div.active').index();
+          $('.item-' + fromIndex).addClass("back-ground-active");
+          $('.item-' + fromIndex).find('.title-item').addClass('title-active');
+          $('.item-' + fromIndex).find('.icon-active').show();
+          $('.item-' + fromIndex).find('.icon-inactive').hide();
+      });
+
+      $('.item-slide-width').click(function () {
+          $('.item-slide-width').removeClass('back-ground-active')
+          $('.item-slide-width').find('.title-item').removeClass("title-active");
+          $('.item-slide-width').find('.icon-active').hide();
+          $('.item-slide-width').find('.icon-inactive').show();
+          $(this).addClass('back-ground-active')
+          $(this).find('.title-item').addClass('title-active');
+          $(this).find('.icon-active').show();
+          $(this).find('.icon-inactive').hide();
+          $('.owl-carousel').trigger('next.owl.carousel');
+          $('.owl-carousel').trigger('to.owl.carousel', 2)
+      });
+
+      $("#testimonial-slider").owlCarousel({
+          items: 4,
+          itemsDesktop: [1600, 3],
+          itemsDesktopSmall: [1100, 2],
+          itemsMobile: [576, 1],
+          navigation: true,
+          navigationText: ["", ""],
+          pagination: true,
+          autoPlay: true
+      });
+    });
+  });
     document.addEventListener('DOMContentLoaded', function () {
         $(document).ready(function () {
             $(document).on('click', function () {
                 $('.collapse').collapse('hide');
             });
 
-            $('#slider').on('slide.bs.carousel', function () {
-                toIndex = $('div.active').index();
-                $('.item-' + toIndex).removeClass("back-ground-active");
-                $('.item-' + toIndex).find('.title-item').removeClass("title-active");
-                $('.item-' + toIndex).find('.icon-active').hide();
-                $('.item-' + toIndex).find('.icon-inactive').show();
-            });
-
-            $('#slider').on('slid.bs.carousel', function () {
-                fromIndex = $('div.active').index();
-                $('.item-' + fromIndex).addClass("back-ground-active");
-                $('.item-' + fromIndex).find('.title-item').addClass('title-active');
-                $('.item-' + fromIndex).find('.icon-active').show();
-                $('.item-' + fromIndex).find('.icon-inactive').hide();
-            });
-
             $(function () {
                 $('.lazy').Lazy();
-            });
-
-            $("#testimonial-slider").owlCarousel({
-                items: 4,
-                itemsDesktop: [1600, 3],
-                itemsDesktopSmall: [1100, 2],
-                itemsMobile: [576, 1],
-                navigation: true,
-                navigationText: ["", ""],
-                pagination: true,
-                autoPlay: true
             });
 
             $("#benefits-slider").owlCarousel({
@@ -435,19 +456,6 @@
                 items: 1,
                 autoPlay: true,
                 loop: true
-            });
-
-            $('.item-slide-width').click(function () {
-                $('.item-slide-width').removeClass('back-ground-active')
-                $('.item-slide-width').find('.title-item').removeClass("title-active");
-                $('.item-slide-width').find('.icon-active').hide();
-                $('.item-slide-width').find('.icon-inactive').show();
-                $(this).addClass('back-ground-active')
-                $(this).find('.title-item').addClass('title-active');
-                $(this).find('.icon-active').show();
-                $(this).find('.icon-inactive').hide();
-                $('.owl-carousel').trigger('next.owl.carousel');
-                $('.owl-carousel').trigger('to.owl.carousel', 2)
             });
 
             var getRawParams = function (name) {

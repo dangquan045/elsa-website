@@ -166,6 +166,7 @@ CORS_ORIGIN_WHITELIST = [
     "https://elsaspeak.shop",
     "https://partner.elsaspeak.com",
     "https://dashboard-stag.elsaspeak.biz",
+    "https://checkout-stag.elsanow.co",
     # "http://localhost:8000",
     # "http://127.0.0.1:5500",
 ]

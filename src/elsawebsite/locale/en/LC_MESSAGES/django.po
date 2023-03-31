@@ -3139,10 +3139,8 @@ msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2248
 #: templates/promo_campaigns/main/pro_sub_ui.html:188
-#, fuzzy
-#| msgid "Track Your Progress and Achievements"
-msgid "Tools to Track Your Progress and Achievements"
-msgstr "Track Your Progress and Achievements."
+msgid "Tools to Track Your Progress and Achievements."
+msgstr ""
 
 #: templates/promo_campaigns/influencer/influencer_ui.html:2282
 #: templates/promo_campaigns/influencer/influencer_ui.html:2365
@@ -3446,7 +3444,7 @@ msgid "ADD CREDIT OR DEBIT CARD"
 msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:103
-msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
+msgid "Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!"
 msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:106
@@ -3547,7 +3545,7 @@ msgid "The best app I’ve ever used. I really improved my English with it. Not 
 msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:634
-msgid "Improve your pronunciation with ELSA Pro"
+msgid "Improve Your English skills with ELSA Pro"
 msgstr ""
 
 #: templates/promo_campaigns/main/pro_sub_ui.html:651
