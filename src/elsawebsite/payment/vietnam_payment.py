@@ -2405,7 +2405,7 @@ class MomoFix(PaymentFix):
                                                                                              currency=currency)
             # vnd_amount = amount_order
             vnd_amount = data.get('actual_amount', amount_order)
-            total_amount = self.convert_to_usd(amount_order, currency='vnd')
+            total_amount = self.convert_to_usd(vnd_amount, currency='vnd')
             discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
 
             return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
@@ -2491,7 +2491,7 @@ class PayooFix(PaymentFix):
                 order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
                 # vnd_amount = amount_order
                 vnd_amount = data.get('actual_amount', amount_order)
-                total_amount = self.convert_to_usd(amount_order, currency='vnd')
+                total_amount = self.convert_to_usd(vnd_amount, currency='vnd')
                 discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
 
                 return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,

@@ -28,7 +28,10 @@ class InfluencerView(BaseLandingView):
     payment_url = VN_AFFILIATE_PAYMENT
 
     def get_language_code(self, request, country):
-        return self.lang_by_country.get(country, request.LANGUAGE_CODE)
+        lang = self.lang_by_country.get(country, request.LANGUAGE_CODE)
+        if lang == 'pt-br':
+            lang = 'br'
+        return lang
 
     def get(self, request, influencer_id):
         try:
