@@ -1017,7 +1017,7 @@ tr:first-child {
         height: 690px;
     }
     .navbar {
-        padding: 0.75rem 7rem !important;
+        padding: 0.75rem 4rem !important;
     }
     .plans-list {
         padding: 12rem 4rem 4rem;
@@ -1046,7 +1046,10 @@ tr:first-child {
         height: 730px;
     }
     .navbar {
-        padding: 0.75rem 3rem !important;
+        padding: 0.75rem 0rem !important;
+    }
+    .navbar-nav li {
+        margin: 0 0 !important; 
     }
     .plans-list {
         padding: 12rem 1rem 4rem;
@@ -1078,7 +1081,7 @@ tr:first-child {
         width: 158px;
     }
     .navbar {
-        padding: 0.75rem 1rem !important;
+        padding: 0.75rem 0rem !important;
     }
     #body-section-4 {
         height: 580px;
@@ -1567,7 +1570,11 @@ tr:first-child {
     color: #322F65 !important;
 }
 .navbar {
-    padding:0.407rem 9rem;
+    padding:0.407rem 7rem;
+    position: fixed;
+    z-index: 9;
+    box-shadow: 0px 0px 15px 2px #4840af;
+    width: 100%;
 }
 .navbar-nav li {
     margin:0 0.5rem;
