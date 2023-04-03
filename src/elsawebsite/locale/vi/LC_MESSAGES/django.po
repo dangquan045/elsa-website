@@ -1,16 +1,14 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-08 04:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: lokalise.com\n"
+"Project-Id-Version: web-django\n"
+"PO-Revision-Date: 2023-04-03 07:21\n"
+"Last-Translator: lokalise.com\n"
+"Language-Team: lokalise.com\n\n"
+"Language: vi\n"
 
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
 msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau."
@@ -27,23 +25,12 @@ msgstr "Thiếu email hoặc mật khẩu"
 msgid "Email already exists. Please sign in."
 msgstr "Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập"
 
-msgid "The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account."
-msgstr "Email liên kết với tài khoản Facebook này đã đăng ký. Vui lòng đăng nhập bằng email đó hoặc đăng ký bằng tài khoản Facebook khác."
-
-msgid "This email address is already linked to a Facebook account. Please login via Facebook."
-msgstr "Email này liên kết với một tài khoản Facebook. Vui lòng đăng nhập với  Facebook."
-
-msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
-msgstr "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm ít nhất một chữ viết hoa, một chữ số hoặc một ký tự đặc biệt @!&#34;#$&#37;&'()*+,-./:;<=>?"
-
 msgid "Please try again without special characters in your password."
 msgstr "Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn"
 
-msgid "User update failed."
+#, fuzzy
+msgid "Losing session, please login again!"
 msgstr ""
-
-msgid "Session expired, please login again!"
-msgstr "Phiên đăng nhập của bạn hết hạn, xin hãy đăng nhập lại!"
 
 msgid "Invalid captcha"
 msgstr "Mã xác thực captcha không hiệu lực"
@@ -81,15 +68,19 @@ msgstr "Bạn quên điền email"
 msgid "Invalid Email Address"
 msgstr "Địa chỉ email không chính xác"
 
+#, fuzzy
 msgid "Only humans allowed!"
 msgstr ""
 
+#, fuzzy
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
+#, fuzzy
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr ""
 
+#, fuzzy
 msgid "Your account was not deleted. Please try again."
 msgstr ""
 
@@ -120,35 +111,41 @@ msgstr "Số điện thoại này đã nhận một mã voucher. Bạn không th
 msgid "Server Error"
 msgstr "Lỗi hệ thống. Xin lỗi bạn, hãy liên hệ với bộ phận tư vấn để được hỗ trợ"
 
+#, fuzzy
 msgid "English"
 msgstr ""
 
+#, fuzzy
 msgid "表示言語"
 msgstr ""
 
+#, fuzzy
 msgid "Tiếng Việt"
 msgstr ""
 
+#, fuzzy
 msgid "bahasa Indonesia"
 msgstr ""
 
+#, fuzzy
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
 msgid "Indian"
 msgstr "Ấn Độ"
 
+#, fuzzy
 msgid "Español"
 msgstr ""
 
+#, fuzzy
 msgid "Brazilian"
 msgstr ""
 
-
-#| msgid "Portugal"
 msgid "Portuguese"
 msgstr "Bồ Đào Nha"
 
+#, fuzzy
 msgid "American"
 msgstr ""
 
@@ -176,13 +173,12 @@ msgstr "^san-pham-hoc-tieng-anh-elsa-speak/"
 msgid "^products/"
 msgstr "^san-pham-danh-cho-doanh-nghiep/"
 
+#, fuzzy
 msgid "Documentation"
 msgstr ""
 
-
 msgid "Change password"
 msgstr "Đổi Mật khẩu"
-
 
 msgid "Log out"
 msgstr "Đăng xuất"
@@ -190,6 +186,7 @@ msgstr "Đăng xuất"
 msgid "B2B Solution"
 msgstr "Giải pháp B2B"
 
+#, fuzzy
 msgid "About us"
 msgstr "Về chúng tôi"
 
@@ -241,6 +238,7 @@ msgstr "Trải nghiệm giải pháp <br>"
 msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
 msgstr "Đào tạo Tiếng Anh doanh nghiệp elsa 3-trong-1"
 
+#, fuzzy
 msgid "1. Elsa Pro"
 msgstr ""
 
@@ -259,6 +257,7 @@ msgstr "6.000+ bài tập với 40 chủ đề phong phú, bao gồm các chủ 
 msgid "It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S."
 msgstr "Hiệu quả bất ngờ! 27 giờ học cùng ELSA tương đương với một học kỳ học ngữ âm và nói Tiếng Anh tại một trường đại học ở Mỹ!"
 
+#, fuzzy
 msgid "2. Company Dashboard"
 msgstr ""
 
@@ -277,6 +276,7 @@ msgstr "Nói Tiếng Anh mạch lạc hơn, tự tin hơn sau 3-6 tháng"
 msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
 msgstr "Thành thạo giao tiếp sau 9-12 tháng."
 
+#, fuzzy
 msgid "3. Customized Content"
 msgstr ""
 
@@ -391,18 +391,22 @@ msgstr "Bồ Đào Nha"
 msgid "India"
 msgstr "Ấn Độ"
 
+#, fuzzy
 msgid "Product"
 msgstr "Sản phẩm"
 
+#, fuzzy
 msgid "Company"
 msgstr "Công ty"
 
 msgid "Contact"
 msgstr "Liên hệ"
 
+#, fuzzy
 msgid "FAQs"
 msgstr "Câu hỏi thường gặp"
 
+#, fuzzy
 msgid "Careers"
 msgstr "Tuyển dụng"
 
@@ -442,6 +446,7 @@ msgstr "Dành cho doanh nghiệp"
 msgid "Languages:"
 msgstr "Ngôn ngữ"
 
+#, fuzzy
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
@@ -460,9 +465,11 @@ msgstr "Điều khoản"
 msgid "Contact us"
 msgstr "Liên hệ"
 
+#, fuzzy
 msgid "Blogs"
 msgstr ""
 
+#, fuzzy
 msgid "Privacy"
 msgstr "Bảo mật"
 
@@ -481,75 +488,99 @@ msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép Đ
 msgid "Keep Learning with ELSA"
 msgstr "Học Tiếng Anh với ELSA"
 
+#, fuzzy
 msgid "Free access to English language app for K-12 students"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
 msgstr ""
 
+#, fuzzy
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
 msgstr ""
 
+#, fuzzy
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
 msgstr ""
 
+#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
 msgstr ""
 
+#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
 msgstr ""
 
+#, fuzzy
 msgid "Let's #Keeplearning together"
 msgstr ""
 
+#, fuzzy
 msgid "Request free ELSA PRO access"
 msgstr ""
 
+#, fuzzy
 msgid "New to ELSA?"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
 msgstr ""
 
+#, fuzzy
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
 msgstr ""
 
+#, fuzzy
 msgid "Discover Your Proficiency Level"
 msgstr ""
 
+#, fuzzy
 msgid "Take an assessment test to find your English pronunciation level."
 msgstr ""
 
+#, fuzzy
 msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
 msgstr ""
 
+#, fuzzy
 msgid "Learn with <br>Thousands of Lessons"
 msgstr ""
 
+#, fuzzy
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
 msgstr ""
 
+#, fuzzy
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
 msgstr ""
 
+#, fuzzy
 msgid "ELSA will help you be conversational in no time! "
 msgstr ""
 
+#, fuzzy
 msgid "Practice with Specific Feedback"
 msgstr ""
 
+#, fuzzy
 msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
 msgstr ""
 
+#, fuzzy
 msgid "The secret to success is never giving up and practicing with meaningful feedback!"
 msgstr ""
 
+#, fuzzy
 msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
 msgstr ""
 
+#, fuzzy
 msgid "ELSA hopes you and your loved ones stay safe and healthy."
 msgstr ""
 
+#, fuzzy
 msgid "We will get through this and come out stronger."
 msgstr ""
 
@@ -562,111 +593,144 @@ msgstr "Tuy cơ hội nhận quà đã kết thúc, nhưng bạn vẫn có thể
 msgid "We wish you and your family safe and sound!"
 msgstr "Chúc bạn và người thân của mình được khỏe mạnh và bình an!"
 
+#, fuzzy
 msgid "Keep Learning English with ELSA!"
 msgstr ""
 
+#, fuzzy
 msgid "Thank you for your interest in ELSA! Please submit your information to receive a free ELSA Pro account through June 30, 2020. After submitting this form, you will receive an email from ELSA with your ELSA PRO activation code within 24 hours (excluding weekends) - please be sure to check your spam folder!"
 msgstr ""
 
+#, fuzzy
 msgid "- For K-12 students: please use your school email address. For elementary school students, please have a parent sign up using their email address and your school name."
 msgstr ""
 
+#, fuzzy
 msgid "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university \".edu\" email address and we will get back to you."
 msgstr ""
 
+#, fuzzy
 msgid "Thanks for learning with ELSA!"
 msgstr ""
 
+#, fuzzy
 msgid "Required"
 msgstr ""
 
+#, fuzzy
 msgid "Student Name"
 msgstr ""
 
+#, fuzzy
 msgid "School Name"
 msgstr ""
 
+#, fuzzy
 msgid "Parent Name (if elementary school student)"
 msgstr ""
 
+#, fuzzy
 msgid "Email Address"
 msgstr ""
 
 msgid "Phone number"
 msgstr "Số điện thoại"
 
+#, fuzzy
 msgid "Grade Level"
 msgstr ""
 
+#, fuzzy
 msgid "Elememetary School"
 msgstr ""
 
+#, fuzzy
 msgid "Middle School"
 msgstr ""
 
+#, fuzzy
 msgid "High School"
 msgstr ""
 
+#, fuzzy
 msgid "Other (College)"
 msgstr ""
 
+#, fuzzy
 msgid "Proof of enrollment - please submit a photo of your student ID"
 msgstr ""
 
+#, fuzzy
 msgid "Select Image"
 msgstr ""
 
 msgid "How did you hear about us?"
-msgstr ""
+msgstr "Bạn biết đến chúng tôi từ đâu?"
 
+#, fuzzy
 msgid "Social Media"
 msgstr ""
 
+#, fuzzy
 msgid "Friend / classmate referral"
 msgstr ""
 
+#, fuzzy
 msgid "Google search"
 msgstr ""
 
+#, fuzzy
 msgid "Online article or website"
 msgstr ""
 
+#, fuzzy
 msgid "Other"
 msgstr ""
 
 msgid "Submit"
 msgstr "Gửi"
 
+#, fuzzy
 msgid "Check Information"
 msgstr ""
 
+#, fuzzy
 msgid "Phone number is not in correct format!"
 msgstr ""
 
+#, fuzzy
 msgid "Email is not in correct format!"
 msgstr ""
 
+#, fuzzy
 msgid "You forgot to upload image!"
 msgstr ""
 
+#, fuzzy
 msgid "You forgot to check Captcha!"
 msgstr ""
 
+#, fuzzy
 msgid "You forgot "
 msgstr ""
 
+#, fuzzy
 msgid "OK"
 msgstr ""
 
+#, fuzzy
 msgid "Re-check"
 msgstr ""
 
+#, fuzzy
 msgid "Are you sure to input information correctly?"
 msgstr ""
 
+#, fuzzy
 msgid "Success"
 msgstr ""
 
+#, fuzzy
 msgid "Ok"
 msgstr ""
 
@@ -676,6 +740,7 @@ msgstr "Xác nhận số điện thoại của bạn để nhận mã kích ho�
 msgid "A verification code is sent to your phone, please fill it here and submit."
 msgstr "Một mã số đã được gửi đến số của bạn. Vui lòng điền số đó tại đây để chúng tôi có thể xác thực."
 
+#, fuzzy
 msgid "Verification code"
 msgstr ""
 
@@ -706,6 +771,7 @@ msgstr "Đăng nhập"
 msgid "Login with facebook"
 msgstr "Đăng nhập với tài khoản Facebook"
 
+#, fuzzy
 msgid "Email"
 msgstr ""
 
@@ -751,6 +817,7 @@ msgstr "Email của bạn không khớp! Vui lòng nhập lại."
 msgid "Enter your credit card information"
 msgstr "Nhập thông tin thẻ tín dụng của bạn"
 
+#, fuzzy
 msgid "Why do we ask for your payment now?"
 msgstr "Vì sao chúng tôi yêu cầu cung cấp phương thức thanh toán?"
 
@@ -769,34 +836,42 @@ msgstr "Thông tin thẻ"
 msgid "Start My Free 7 Day Trial"
 msgstr "Bắt đầu 7 ngày học thử của tôi"
 
+#, fuzzy
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Khoảng thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"pro-date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước khi thời hạn học thử kết thúc bằng cách vào mục Cài đặt Đăng kí và Thanh toán. Khi nhấn vào 'Bắt đầu bản học thử %(days)s ngày', bạn đã đồng ý với điều khoản dịch vụ của chúng tôi và xác nhận cho phép khoản thanh toán định kì này."
 
 msgid "Error"
 msgstr "Có lỗi xảy ra"
 
+#, fuzzy
 msgid "Please login and try again later."
 msgstr ""
 
-
+#, fuzzy
 msgid "Congratulations on your commitment to improve your English speaking skills!"
 msgstr ""
 
+#, fuzzy
 msgid "Your subscription is not created successfully yet. Please try again later."
 msgstr ""
 
+#, fuzzy
 msgid "Your payment didn't go through. Please try a different payment method or try again later."
 msgstr ""
 
+#, fuzzy
 msgid "We are processing your order. Please take the time to download the app to your device."
 msgstr ""
 
+#, fuzzy
 msgid "You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now."
 msgstr ""
 
+#, fuzzy
 msgid "You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now."
 msgstr ""
 
+#, fuzzy
 msgid "CLICK TO<br>DOWNLOAD"
 msgstr ""
 
@@ -809,6 +884,7 @@ msgstr "Bạn đã có mã khoá học? Kích hoạt mã tại đây!"
 msgid "Voucher Code: "
 msgstr "Mã kích hoạt: "
 
+#, fuzzy
 msgid "Enter your code here"
 msgstr ""
 
@@ -820,16 +896,6 @@ msgstr "Ứng dụng học phát âm Tiếng Anh<br/> tốt nhất thế giới"
 
 msgid "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology."
 msgstr "Nói Tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị. Nhận phản hồi tức thì nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền"
-
-
-msgid "Contact Us"
-msgstr "Liên hệ"
-
-msgid "Working Hours:"
-msgstr ""
-
-msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
-msgstr ""
 
 msgid "Who we are"
 msgstr "Về chúng tôi"
@@ -867,6 +933,7 @@ msgstr "BE Information Technology tại Cochin University 7 năm kinh nghiệm p
 msgid "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
 msgstr "MSc Comp Sci tại Birkbeck, University of London Nhà phát triển phần mềm chuyên về AI Từng sống ở 6 thành phố, 4 quốc gia trong vòng 7 năm"
 
+#, fuzzy
 msgid "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer"
 msgstr ""
 
@@ -885,18 +952,23 @@ msgstr "Văn hoá làm việc vốn dĩ rất khó định nghĩa. Nhưng chính
 msgid "Join the Elsa team"
 msgstr "Gia nhập đội ngũ ELSA"
 
+#, fuzzy
 msgid "Open Positions"
 msgstr ""
 
+#, fuzzy
 msgid "JOB TITLE"
 msgstr ""
 
+#, fuzzy
 msgid "DEPARTMENT"
 msgstr ""
 
+#, fuzzy
 msgid "LOCATION"
 msgstr ""
 
+#, fuzzy
 msgid "Hotline:"
 msgstr ""
 
@@ -912,6 +984,7 @@ msgstr "Lời nhắn"
 msgid "I am a teacher or manager of a school"
 msgstr "Tôi là giáo viên hoặc quản lý trường học"
 
+#, fuzzy
 msgid "What can we help you with?"
 msgstr ""
 
@@ -984,27 +1057,33 @@ msgstr "Người dùng nói gì về ELSA?"
 msgid "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
 msgstr "Công nghệ nhận diện giọng nói người dùng và so sánh trực tiếp với giọng bản xứ. Đây sẽ là một bước tiến lớn so với cách học tiếng Anh truyền thống"
 
+#, fuzzy
 msgid "Vinh Pham"
 msgstr ""
 
+#, fuzzy
 msgid "Google Play Store"
 msgstr ""
 
 msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
 msgstr "Đây là lần đầu tiên tôi tin rằng một ứng dụng có thể giúp tôi cải thiện tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cám ơn ELSA"
 
+#, fuzzy
 msgid "Digital Media Specialist"
 msgstr ""
 
+#, fuzzy
 msgid "I love it!"
 msgstr ""
 
 msgid "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
 msgstr " Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi ngày khi dùng ELSA"
 
+#, fuzzy
 msgid "Mai Nguyen"
 msgstr ""
 
+#, fuzzy
 msgid "Brand Manager, P&G"
 msgstr ""
 
@@ -1047,6 +1126,7 @@ msgstr "ELSA chỉ cho bạn cách phát âm các thành ngữ, các câu, mẩu
 msgid "Upgrade to ELSA PRO"
 msgstr "NÂNG CẤP ELSA PRO"
 
+#, fuzzy
 msgid "72 HOUR FLASH SALE!"
 msgstr ""
 
@@ -1110,6 +1190,7 @@ msgstr "Tính năng"
 msgid "Free"
 msgstr "Miễn Phí"
 
+#, fuzzy
 msgid "PRO"
 msgstr ""
 
@@ -1140,14 +1221,21 @@ msgstr "Kích Hoạt Mã Code Elsa"
 msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
 msgstr "Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn"
 
+#, fuzzy
 msgid "Please remember to check your MAILBOX/ SPAM regularly."
 msgstr ""
 
 msgid "Select the ELSA PRO package"
 msgstr "Chọn gói học"
 
+msgid "ELSA PRO pack for lifetime"
+msgstr "Gói ELSA PRO không giới hạn"
+
 msgid "Saving"
 msgstr "Giảm"
+
+msgid "ELSA PRO pack for 1-year"
+msgstr "Gói ELSA PRO một năm"
 
 msgid "Pay with PayPal"
 msgstr "Thanh toán với Paypal"
@@ -1170,20 +1258,8 @@ msgstr "Học phí gói không giới hạn"
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
 msgstr "Nhận %(discount)s%% giảm giá <br>gói trọn đời!"
 
-msgid ""
-"\n"
-"                            <p>\n"
-"                                After completing payment transaction, Elsa team would send you a confirmation email\n"
-"                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n"
-"                                <span class=\"text-danger\">\n"
-"                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n"
-"                                        holiday)</span></span> to continue using ELSA application\n"
-"                            </p>\n"
-"                            <p>\n"
-"                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n"
-"                                regularly.\n"
-"                            </p>\n"
-"                            "
+#, fuzzy
+msgid "\n                            <p>\n                                After completing payment transaction, Elsa team would send you a confirmation email\n                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                            </p>\n                            <p>\n                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                regularly.\n                            </p>\n                            "
 msgstr ""
 
 msgid "1st Annual Membership"
@@ -1255,6 +1331,9 @@ msgstr "Nâng cao độ chính xác của bạn với ELSA PRO"
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr "Chú ý: Đối với chuyển khoản vào cuối tuần, vì các ngân hàng đóng cửa nên ELSA chỉ nhận được thanh toán vào thứ hai, vì vậy chúng tôi sẽ xử lý đơn hàng của bạn vào cuối ngày hôm đó."
 
+msgid "ELSA PRO pack for 1-month"
+msgstr "Gói ELSA PRO một tháng"
+
 msgid "Purchase 1-month pack"
 msgstr "MUA GÓI 1 THÁNG"
 
@@ -1264,21 +1343,8 @@ msgstr "Gói ELSA PRO một ngày"
 msgid "Purchase 1-day pack"
 msgstr "MUA GÓI 1 NGÀY"
 
-msgid ""
-"\n"
-"                                <p>\n"
-"                                    After completing payment transaction, Elsa team would send you a confirmation email\n"
-"                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n"
-"                                    <span class=\"text-danger\">\n"
-"                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n"
-"                                        holiday)</span></span> to continue using ELSA application\n"
-"                                </p>\n"
-"                                <p>\n"
-"                                    Please remember to check your <span\n"
-"                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n"
-"                                    regularly.\n"
-"                                </p>\n"
-"                            "
+#, fuzzy
+msgid "\n                                <p>\n                                    After completing payment transaction, Elsa team would send you a confirmation email\n                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                    <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                                </p>\n                                <p>\n                                    Please remember to check your <span\n                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                    regularly.\n                                </p>\n                            "
 msgstr ""
 
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
@@ -1300,10 +1366,7 @@ msgid "ELSA Free"
 msgstr "ELSA miễn phí"
 
 msgid "ELSA Pro"
-msgstr ""
-
-msgid "Lessons cover 44 English Language Sounds and Various Topics"
-msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
+msgstr "ELSA Pro"
 
 msgid "Ad-Free to Stay Focuses on Your Learning"
 msgstr "Không có quảng cáo giúp bạn tập trung học tốt hơn."
@@ -1332,12 +1395,15 @@ msgstr "Không có quảng cáo"
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Thời gian của bạn hết sức quý giá. Trải nghiệm không quảng cáo với gói học ELSA Pro sẽ mang đến cho bạn sự tập trung cao độ để hoàn thành các bài học thật nhanh."
 
+#, fuzzy
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "Với ELSA Pro, bạn sẽ hiểu rõ hơn về điểm mạnh và điểm yếu về khả năng phát âm của mình. Với công nghệ AI, bạn sẽ nhanh chóng xác định được các vấn đề cần được tập trung cải thiện."
 
+#, fuzzy
 msgid "Daily Customized Learning Plans"
 msgstr "Kế hoạch học tập được tùy chỉnh mỗi ngày "
 
+#, fuzzy
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr "ELSA liên tục đánh giá khả năng phát âm tiếng Anh của bạn. Mỗi ngày, ELSA sẽ cung cấp một kế hoạch học được thiết kế cá nhân hóa nhằm giúp bạn tiến bộ nhanh chóng hơn."
 
@@ -1350,15 +1416,17 @@ msgstr "ELSA theo dõi tiến độ học để cho thấy sự tiến bộ củ
 msgid "Anybody can speak English confidently"
 msgstr "Bất cứ ai cũng có thể giao tiếp tiếng Anh một cách tự tin nhất"
 
+#, fuzzy
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr "Tôi chưa bao giờ nghĩ rằng mình có thể loại bỏ được chất giọng nặng của mình khi nói tiếng Anh... Nhờ tìm ra ứng dụng này, tôi đã có thể xác định rõ các vấn đề cần khắc phục với phát âm tiếng Anh của mình mà trước đây tôi không nhận ra. Tôi đang bắt đầu nhận thấy được sự tiến bộ to lớn trong giao tiếp của mình. "
 
-#, python-format
-msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
-msgstr "Tôi vô cùng yêu ứng dụng này! Nhờ có công cụ này, tôi đã có thể giao tiếp lưu loát và cải thiện chất giọng nặng của mình. Tôi có thể nhận thấy sự tiến bộ chỉ sau 3 tháng sử dụng.... khi tôi nói vào ứng dụng Google Dịch, kết quả cho thấy tôi nói đúng đến %(percentage)s, tốt hơn nhiều so với trước đây. "
+#, fuzzy
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
+msgstr "Tôi vô cùng yêu ứng dụng này! Nhờ có công cụ này, tôi đã có thể giao tiếp lưu loát và cải thiện chất giọng nặng của mình. Tôi có thể nhận thấy sự tiến bộ chỉ sau 3 tháng sử dụng.... khi tôi nói vào ứng dụng Google Dịch, kết quả cho thấy tôi nói đúng đến 85%, tốt hơn nhiều so với trước đây. "
 
+#, fuzzy
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
-msgstr "Ứng dụng này thật tuyệt vời. Tôi không bao giờ viết đánh giá cho ứng dụng nào. Nhưng ứng dụng này thì thật sự để lại ấn tượng lớn với tôi, thiết kế thân thiện với người dùng, nhiều khuyến mãi. Tôi đã mua gói học 1 năm. Rất cảm ơn đội ngũ phát triển ứng dụng này! "
+msgstr "Ứng dụng này thật tuyệt vời. Tôi không bao giờ viết đánh giá cho ứng dụng nào. Nhưng ứng dụng này thì thật sự để lại ấn tượng lớn với tôi, thiết kế thân thiện với người dùng, nhiều khuyến mãi. Tôi đã mua gói học 1 năm. Rất cảm ơn đội ngũ phát triển ứng dụng này! ❤️"
 
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
@@ -1366,27 +1434,17 @@ msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr "Tham gia cùng hàng triệu người nói tiếng Anh tự tin hơn với ELSA"
 
-msgid "4.6 Stars"
-msgstr "4.6 Sao"
-
 msgid "Average rating"
 msgstr "Đánh giá trung bình"
-
-msgid "175K+ Ratings"
-msgstr "175K Đánh giá"
 
 msgid "On iOS and Google Play"
 msgstr "Trên iOS và Google Play"
 
-msgid "13M+ Downloads"
-msgstr "13M+ lượt tải về"
-
 msgid "The best way to improve your English speaking skills"
 msgstr "Phương pháp tốt nhất để cải thiện kỹ năng nói tiếng Anh"
 
-#, python-format
-msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
-msgstr "© %(year)s - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
+msgid "Copyright ©2021 ELSA, All rights reserved"
+msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
 
 msgid "Let's improve your <br>English pronunciation instantly!"
 msgstr "Giúp bạn cải thiện phát âm tiếng <br>Anh ngay tức thì với ELSA"
@@ -1394,45 +1452,33 @@ msgstr "Giúp bạn cải thiện phát âm tiếng <br>Anh ngay tức thì vớ
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr "Nhận quà tặng của bạn và cải thiện khả năng phát âm tiếng Anh ngay tức thì!"
 
-msgid ""
-"Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\n"
-"Redeem it before it expires in ..."
-msgstr ""
-"Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng cho tài khoản của bạn. </br> \n"
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\nRedeem it before it expires in ..."
+msgstr "Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng cho tài khoản của bạn. </br> "
 " Đổi quà trước khi hết hạn sau ..."
 
+#, fuzzy
 msgid "off"
 msgstr ""
 
+#, fuzzy
 msgid "SELECT"
 msgstr ""
 
-msgid "<span class=\"desktop\">ELSA</span> Free"
-msgstr ""
-
-msgid "<span class=\"desktop\">ELSA</span> Pro"
-msgstr ""
-
-
-#| msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sounds and Various Topics.</span>"
 msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
 
 msgid "Limited"
 msgstr "Giới hạn"
 
-msgid "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focused.</span>"
-msgstr ""
-
 msgid "Progress Tracking"
 msgstr "Theo dõi Tiến độ"
 
-
 msgid "Tools to Track Your Progress and Achievements"
-msgstr "Theo dõi Kết quả và Tiến Độ Học."
+msgstr "Theo dõi Kết quả và Tiến độ Học."
 
-msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Trên %(number)s bài học được sắp xếp trong 22 kỹ năng chính cần thiết để thành thạo phát âm tiếng Anh, với các bài học mới được cập nhật thường xuyên."
+#, fuzzy
+msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr ""
 
 msgid "Ad-Free Experience"
 msgstr "Trải nghiệm không có quảng cáo"
@@ -1440,117 +1486,74 @@ msgstr "Trải nghiệm không có quảng cáo"
 msgid "Detailed Speech Analysis"
 msgstr "Phân tích giọng nói chi tiết"
 
-
 msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
 msgstr "Với ELSA Pro, bạn sẽ hiểu rõ hơn về điểm mạnh và điểm yếu về khả năng phát âm của mình. Với công nghệ AI, bạn sẽ nhanh chóng xác định được các vấn đề cần được tập trung cải thiện."
-
 
 msgid "Customized Learning Plans"
 msgstr "Kế hoạch học tập được tùy chỉnh mỗi ngày "
 
-
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgstr "ELSA liên tục đánh giá khả năng phát âm tiếng Anh của bạn. Mỗi ngày, ELSA sẽ cung cấp một kế hoạch học được thiết kế cá nhân hóa nhằm giúp bạn tiến bộ nhanh chóng hơn."
-
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
 msgstr "ELSA theo dõi tiến độ học để cho thấy sự tiến bộ của bạn. Bạn sẽ ngạc nhiên khi biết mình sẽ tiến bộ nhanh chóng như thế nào"
 
+#, fuzzy
 msgid "ELSA by the Numbers"
 msgstr ""
 
+#, fuzzy
 msgid "27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university."
 msgstr ""
-
-msgid "Based on learners who use ELSA for 10 minutes a day for three months."
-msgstr ""
-
 
 msgid "see an improvement in<br>pronunciation"
 msgstr "Phát âm rõ hơn"
 
+#, fuzzy
 msgid "express higher confidence<br>in speaking English"
 msgstr ""
-
 
 msgid "feel they speak<br>more clearly"
 msgstr "nói chuyện <br/> dễ hơn"
 
+#, fuzzy
+msgid "Based on learners who use ELSA for 10 minutes a day for three months."
+msgstr ""
 
 msgid "Stars"
 msgstr "Sao"
 
-
 msgid "Average Rating"
 msgstr "Đánh giá trung bình"
-
 
 msgid "Ratings"
 msgstr "Đánh giá"
 
-
 msgid "Downloads"
 msgstr "lượt tải về"
-
-
-msgid "Anybody Can Speak English Confidently"
-msgstr "Bất cứ ai cũng có thể giao tiếp tiếng Anh một cách tự tin nhất"
-
-msgid "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
-msgstr ""
-
-msgid "ELSA Speak is an amazing app. It helps you improve your english. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
-msgstr ""
-
-msgid "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn english no matter what level you're at."
-msgstr ""
-
-msgid "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
-msgstr ""
-
-msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
-msgstr ""
-
-msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
-msgstr ""
-
-msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
-msgstr ""
-
-msgid "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
-msgstr ""
-
-msgid "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
-msgstr ""
-
-msgid "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
-msgstr ""
-
-msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
-msgstr ""
-
-msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
-msgstr ""
-
 
 msgid "Start Learning"
 msgstr "Bắt đầu học"
 
+#, fuzzy
 msgid "Take advantage of the exclusive discount and kick start your learning right away!"
 msgstr ""
 
+#, fuzzy
 msgid "Start Subscription"
 msgstr ""
 
+#, fuzzy
 msgid "Not ready to subscribe?"
 msgstr ""
 
+#, fuzzy
 msgid "Try the app FREE for 7 days instead."
 msgstr ""
 
+#, fuzzy
 msgid "Full price applied after 7 days"
 msgstr ""
-
 
 msgid "Start Free Trial"
 msgstr "Bắt đầu học thử"
@@ -1558,13 +1561,14 @@ msgstr "Bắt đầu học thử"
 msgid "Try 7-day ELSA Pro for free"
 msgstr "Bắt đầu 7 ngày học thử của tôi"
 
-
+#, fuzzy
 msgid "Start your subscription"
 msgstr ""
 
 msgid "Claim Your Special Offer"
 msgstr "Nhận Ưu đãi Đặc biệt dành cho bạn"
 
+#, fuzzy
 msgid "Select a plan"
 msgstr ""
 
@@ -1577,6 +1581,10 @@ msgstr "Đăng ký"
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Khoản thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước kì thanh toán tiếp theo. Khi nhấn vào 'Đăng kí', bạn đã đồng ý với <a target=\"_blank\" href=\"https://elsaspeak.com/terms\"> điều khoản dịch vụ </a> của chúng tôi và xác nhận cho phép khoản thanh toán định kì này. "
 
+#, fuzzy
+msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
+msgstr ""
+
 msgid "You already had an account as <span id=\"uemail\"></span>. Do you want to continue with this?"
 msgstr "Bạn đã có tài khoản với địa chỉ email <span id=\"uemail\"></span>. Bạn có muốn tiếp tục đăng nhập với email này?"
 
@@ -1586,22 +1594,31 @@ msgstr "Không"
 msgid "Yes"
 msgstr "Có"
 
+#, fuzzy
 msgid "Confirm"
 msgstr ""
 
+#, fuzzy
 msgid "This field is required."
 msgstr ""
 
-#, python-brace-format
+#, fuzzy
 msgid "Enter at least {0} characters"
 msgstr ""
 
+#, fuzzy
+msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
+msgstr ""
+
+#, fuzzy
 msgid "The password can not contain any part of you provided email address."
 msgstr ""
 
+#, fuzzy
 msgid "Please enter a valid email address."
 msgstr ""
 
+#, fuzzy
 msgid "Please enter the same value again."
 msgstr ""
 
@@ -1620,13 +1637,9 @@ msgstr "Thêm thẻ tín dụng hoặc thẻ ghi nợ"
 msgid "Start my 7-day Free Trial"
 msgstr "Bắt đầu 7 ngày học thử của tôi"
 
-
-msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
-msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
-
+#, fuzzy
 msgid "3000+"
 msgstr ""
-
 
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Giáo viên môn Anh văn đã giới thiệu ứng dụng này cho tôi. Tôi đã học thử và nó thật sự có tác dụng! Phát âm của tôi không được tốt. Nhưng sau khi sử dụng ELSA, tôi nhận thấy kỹ năng nói được cải thiện đáng kể mỗi ngày. Cảm ơn đội ngũ ELSA!"
@@ -1796,8 +1809,16 @@ msgstr "Văn Đinh Hồng Vũ"
 msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
 msgstr "Thạc sỹ Giáo dục & <br/>Quản trị kinh doanh từ Đại học<br/>Stanford"
 
+#, fuzzy
+msgid "Xavier Anguera"
+msgstr ""
+
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
 msgstr "Tiến sỹ Công nghệ Xử lý giọng <br/>nói; 15 năm kinh nghiệm đầu <br/>ngành với hơn 100+ công trình <br/>nghiên cứu"
+
+#, fuzzy
+msgid "Paul Meier"
+msgstr ""
 
 msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
 msgstr "Chuyên gia ngôn ngữ, 35+ năm <br/>kinh nghiệm huấn luyện phát âm <br/>cho các nhà quản trị cấp cao & <br/>diễn viên Hollywood"
@@ -1844,13 +1865,18 @@ msgstr "ELSA hiện đang được sử dùng hàng ngày bởi hơn 7+ triệu 
 msgid "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr "ELSA hiện đang được sử dùng hàng ngày bởi hơn 7+ triệu học viên, giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới."
 
+#, fuzzy
 msgid "Brand Manager P&G"
 msgstr ""
 
 msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
 msgstr "Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi ngày khi dùng ELSA!"
 
+#, fuzzy
+msgid "Anh Tran"
+msgstr ""
 
+#, fuzzy
 msgid "Founder DigiSuccess"
 msgstr ""
 
@@ -1860,6 +1886,7 @@ msgstr "CÔNG NGHỆ TUYỆT VỜI"
 msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
 msgstr "Trước giờ tôi cứ nghĩ Tiếng Anh của mình ổn, nhưng khi học thử ELSA, tôi mới biết Tiếng Anh của mình tệ như thế nào. Tôi thích ELSA vì nó giúp tôi cải thiện Tiếng Anh một cách nhanh chóng và thú vị."
 
+#, fuzzy
 msgid "Digital Media Specialist, Nestlé"
 msgstr ""
 
@@ -2022,18 +2049,22 @@ msgstr "Đăng nhập vào tài khoản của bạn"
 msgid "Don't have an account?"
 msgstr "Không có tài khoản?"
 
+#, fuzzy
 msgid "Payment Information"
 msgstr ""
 
+#, fuzzy
 msgid "Total"
 msgstr ""
 
 msgid "Pay with Instamojo"
 msgstr "Thanh toán với Paypal"
 
+#, fuzzy
 msgid "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction"
 msgstr ""
 
+#, fuzzy
 msgid "Pay with paypal, debit or credit card"
 msgstr ""
 
@@ -2046,67 +2077,180 @@ msgstr "Bắt đầu bản dùng thử %(trial_days)s ngày miễn phí của b�
 msgid "Next billing cycle price %(dprice)s"
 msgstr "Thanh toán chỉ %(dprice)s vào các kỳ tiếp theo"
 
+#, fuzzy
+msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr ""
+
+#, fuzzy
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
+msgstr ""
+
+msgid "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focused.</span>"
+msgstr ""
+
+msgid "The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account."
+msgstr "Email liên kết với tài khoản Facebook này đã đăng ký. Vui lòng đăng nhập bằng email đó hoặc đăng ký bằng tài khoản Facebook khác."
+
+msgid "This email address is already linked to a Facebook account. Please login via Facebook."
+msgstr "Email này liên kết với một tài khoản Facebook. Vui lòng đăng nhập với  Facebook."
+
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "Mật khẩu phải chứa ít nhất 8 ký tự, bao gồm itd nhất một chữ viết hoa, một chữ số hoặc một ký tự đặc biệt @!&#34;#$&#37;&'()*+,-./:;<=>?"
+
+#, fuzzy
+msgid "User update failed."
+msgstr ""
+
+msgid "Session expired, please login again!"
+msgstr "Phiên đăng nhập của bạn hết hạn, xin hãy đăng nhập lại!"
+
+#, fuzzy
+msgid "Contact Us"
+msgstr "Liên hệ"
+
+#, fuzzy
+msgid "Working Hours:"
+msgstr ""
+
+#, fuzzy
+msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
+msgstr ""
+
+msgid "Lessons cover 44 English Language Sounds and Various Topics"
+msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
+
+msgid "4.6 Stars"
+msgstr "4.6 Sao"
+
+msgid "175K+ Ratings"
+msgstr "175K Đánh giá"
+
+msgid "13M+ Downloads"
+msgstr "13M+ lượt tải về"
+
+#, fuzzy
+msgid "<span class=\"desktop\">ELSA</span> Free"
+msgstr ""
+
+#, fuzzy
+msgid "<span class=\"desktop\">ELSA</span> Pro"
+msgstr ""
+
+#, fuzzy
+msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr ""
+
+msgid "Anybody Can Speak English Confidently"
+msgstr "Bất cứ ai cũng có thể nói tiếng Anh một cách tự tin"
+
+#, fuzzy
+msgid "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Speak is an amazing app. It helps you improve your english. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn english no matter what level you're at."
+msgstr ""
+
+#, fuzzy
+msgid "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
+msgstr ""
+
+#, fuzzy
+msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
+msgstr ""
+
+#, fuzzy
+msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
+msgstr ""
+
+#, fuzzy
+msgid "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
+msgstr ""
+
+msgid "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
+msgstr "Mình nghĩ điều tuyệt vời nhất khi sử dụng ELSA là mình có thể học ở bất cứ đâu, thời gian có thể điều chỉnh theo lịch trình của mình và chỉ mất 20 phút mỗi ngày. ELSA cũng sẽ sửa lỗi phát âm của bạn và chỉ ra bạn đang sai ở đâu, điều này cực kỳ hữu ích khi chúng ta nói trực tiếp."
+
+#, fuzzy
+msgid "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
+msgstr ""
+
+#, fuzzy
+msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
+msgstr ""
+
+#, fuzzy
+msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
+msgstr ""
+
+msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
+msgstr "Các bài học bao gồm 44 âm của Tiếng Anh và các chủ đề đa dạng."
+
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Số tiền %(intro_price)s sẽ được trừ vào tài khoản của bạn hôm nay. Sau đó, khoản thanh toán định kì %(price)s sẽ được áp dụng tự động với các đợt thanh toán tiếp theo bắt đầu từ ngày <span class=\"date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào. Khi nhấn vào 'Đăng kí', bạn đã đồng ý với <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Điều khoản dịch vụ</a> của chúng tôi và xác nhận cho phép khoản thanh toán định kì này."
 
-msgid "ELSA PRO pack for lifetime"
+msgid "templates::payment-form::ELSA PRO pack for lifetime"
 msgstr "Gói ELSA PRO trọn đời"
 
-msgid "ELSA PRO pack for 2-years"
+msgid "templates::payment-form::ELSA PRO pack for 2-years"
 msgstr "Gói ELSA PRO trong 2 năm"
 
-msgid "ELSA PRO pack for 1-year"
+msgid "templates::payment-form::ELSA PRO pack for 1-year"
 msgstr "Gói ELSA PRO trong 1 năm"
 
-msgid "ELSA PRO pack for 6-months"
+msgid "templates::payment-form::ELSA PRO pack for 6-months"
 msgstr "Gói ELSA PRO trong 6 tháng"
 
-msgid "ELSA PRO pack for 3-months"
+msgid "templates::payment-form::ELSA PRO pack for 3-months"
 msgstr "Gói ELSA PRO trong 3 tháng"
 
-msgid "ELSA PRO pack for 1-month"
+msgid "templates::payment-form::ELSA PRO pack for 1-month"
 msgstr "Gói ELSA PRO trong 1 tháng"
 
-msgid "ELSA Pro - 1 Month"
+msgid "templates::payment-form::ELSA PRO pack for 1-day"
+msgstr "Gói ELSA PRO 1 ngày"
+
+msgid "templates::payment-form::ELSA Pro - 1 Month"
 msgstr "ELSA Pro - 1 Tháng"
 
-msgid "billed"
+msgid "templates::payment-form::billed"
 msgstr "thanh toán"
 
-msgid "monthly"
+msgid "templates::payment-form::monthly"
 msgstr "hàng tháng"
 
-msgid "ELSA Pro - 3 Months"
+msgid "templates::payment-form::ELSA Pro - 3 Months"
 msgstr "ELSA Pro - 3 Tháng"
 
-msgid "quarterly"
+msgid "templates::payment-form::quarterly"
 msgstr "hàng quý"
 
-msgid "ELSA Pro - 6 Months"
+msgid "templates::payment-form::ELSA Pro - 6 Months"
 msgstr "ELSA Pro - 6 Tháng"
 
-msgid "biannually"
+msgid "templates::payment-form::biannually"
 msgstr "6 tháng một lần"
 
-msgid "ELSA Pro - 1 Year"
+msgid "templates::payment-form::ELSA Pro - 1 Year"
 msgstr "ELSA Pro - 1 Năm"
 
-msgid "annually"
+msgid "templates::payment-form::annually"
 msgstr "hàng năm"
 
-msgid "Start your free"
-msgstr "Bắt đầu miễn phí của bạn"
+msgid "templates::payment-form::Start your free days"
+msgstr "Bắt đầu \\ \"+ trial_days + \\\" ngày dùng thử miễn phí của bạn"
 
-msgid "days"
-msgstr "ngày"
+msgid "templates::payment-form::Your plan after day free trial"
+msgstr "Kế hoạch học tập sau \\ \"+ trial_days + \\\" ngày dùng thử"
 
-msgid "Your plan after"
-msgstr "Kế hoạch học tập sau"
-
-msgid "-day free trial"
-msgstr " ngày dùng thử"
-
-msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
+msgid "templates::payment-form::Please reach out to us at"
 msgstr "Vui lòng liên hệ với chúng tôi tại <a href=\"mailto:support@elsanow.io\">support@elsanow.io </a> để hủy đăng ký 24 giờ trước ngày dùng thử cuối cùng."
 
 msgid "Learn English"
@@ -2135,6 +2279,15 @@ msgstr "Quà tặng dành cho Giáo viên"
 
 msgid "Blog"
 msgstr "Blog"
+
+msgid "monthly"
+msgstr "hàng tháng"
+
+msgid "quarterly"
+msgstr "hàng quý"
+
+msgid "annually"
+msgstr "hàng năm"
 
 msgid "Start Free 7-Day Trial"
 msgstr "Bắt đầu 7 ngày dùng thử miễn phí"
@@ -2169,11 +2322,11 @@ msgstr "1 năm"
 msgid "3 months"
 msgstr "3 tháng"
 
-msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Trên %(number_format)s bài học được sắp xếp trong 22 kỹ năng chính cần thiết để thành thạo phát âm tiếng Anh, với các bài học mới được cập nhật thường xuyên."
+msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Trên %(elsa_info.number_of_lessons_format) bài học được sắp xếp trong 22 kỹ năng chính cần thiết để thành thạo phát âm tiếng Anh, với các bài học mới được cập nhật thường xuyên."
 
-msgid "Improve your pronunciation with ELSA Pro"
-msgstr "Cải thiện kỹ năng phát âm của bạn với ELSA Pro"
+msgid "Improve Your English skills with ELSA Pro"
+msgstr "Cải thiện Kỹ năng Tiếng Anh của bạn với ELSA Pro"
 
 msgid "Sign up for our newsletter"
 msgstr "Đăng ký nhận bản tin của chúng tôi"
@@ -2212,8 +2365,8 @@ msgstr "Hỗ trợ Khách hàng"
 msgid "Redeem Code"
 msgstr "Kích hoạt Voucher"
 
-#, python-format
-msgid "© %(year)s ELSA. All Rights Reserved"
+#, fuzzy
+msgid "© 2021 ELSA. All Rights Reserved"
 msgstr ""
 
 msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
@@ -2234,47 +2387,189 @@ msgstr "ELSA dương như đi trước đối thủ 5 năm. Tôi đã sử dụn
 msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
 msgstr "Ứng dụng này đơn giản là tuyệt vời. Nó có rất nhiều công cụ khác nhau để giúp bạn tìm hiểu mọi thứ về tiếng Anh. Tôi gần như không tin khi tôi thấy số lượng bài học trong đó. Nó có giao diện tuyệt đẹp và giọng nói giúp bạn không giống như một con robot."
 
+msgid "Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!"
+msgstr "Nâng cao kỹ năng tiếng Anh của bạn với ELSA Pro - một nền tảng toàn diện cung cấp các kế hoạch học tập tùy chỉnh và các bài học năng động, được thiết kế để tăng tốc quá trình học tập của bạn!"
+
+#, fuzzy
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
+msgstr ""
+
+#, fuzzy
+msgid "ELSA PRO pack for 2-years"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA PRO pack for 6-months"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA PRO pack for 3-months"
+msgstr ""
+
+#, fuzzy
+msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Pro - 1 Month"
+msgstr ""
+
+#, fuzzy
+msgid "billed"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Pro - 3 Months"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Pro - 6 Months"
+msgstr ""
+
+#, fuzzy
+msgid "biannually"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA Pro - 1 Year"
+msgstr ""
+
+#, fuzzy
+msgid "Start your free"
+msgstr ""
+
+#, fuzzy
+msgid "days"
+msgstr ""
+
+#, fuzzy
+msgid "Your plan after"
+msgstr ""
+
+#, fuzzy
+msgid "-day free trial"
+msgstr ""
+
+#, fuzzy
+msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr ""
+
+#, fuzzy
+msgid "Improve your pronunciation with ELSA Pro"
+msgstr ""
+
+#, fuzzy
+msgid "© %(year)s ELSA. All Rights Reserved"
+msgstr ""
+
+#, fuzzy
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
+msgstr ""
+
+#, fuzzy
 msgid "What is the ELSA Bundle?"
 msgstr ""
 
+#, fuzzy
 msgid "The ELSA Bundle gives you access to two amazing products"
-msgstr "Gói ELSA Bundle cung cấp cho bạn quyền truy cập vào hai sản phẩm tuyệt vời"
+msgstr ""
 
+#, fuzzy
 msgid "Bundle"
 msgstr ""
 
+#, fuzzy
 msgid "Record work meetings and receive immediate feedback"
-msgstr "Ghi lại các cuộc họp và nhận phản hồi ngay lập tức"
+msgstr ""
 
+#, fuzzy
 msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
-msgstr "Nhận phản hồi về Phát âm, Ngữ điệu, Sự lưu loát, Ngữ pháp, Từ vựng"
+msgstr ""
 
+#, fuzzy
 msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
-msgstr "Các đề xuất CEFR tự động để chuẩn bị cho IELTS, TOEIC và TOEFL"
+msgstr ""
 
+#, fuzzy
 msgid "Speech Analyzer Benefits"
-msgstr "Lợi ích của Speech Analyzer"
+msgstr ""
 
+#, fuzzy
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
-msgstr "Nhận được phản hồi theo thời gian thực về lời nói của bạn trong các cuộc họp trực tuyến, bài thuyết trình, cuộc phỏng vấn hoặc cuộc gọi của khách hàng"
+msgstr ""
 
+#, fuzzy
 msgid "Pronunciation"
-msgstr "Phát âm"
+msgstr ""
 
+#, fuzzy
 msgid "Intonation"
-msgstr "Ngữ điệu"
+msgstr ""
 
+#, fuzzy
 msgid "Fluency"
-msgstr "Sự trôi chảy"
+msgstr ""
 
+#, fuzzy
 msgid "Grammar"
-msgstr "Ngữ pháp"
+msgstr ""
 
+#, fuzzy
 msgid "Vocabulary"
-msgstr "Từ vựng"
+msgstr ""
 
+#, fuzzy
 msgid "Practice real-life English"
-msgstr "Thực hành tiếng Anh thực tế"
+msgstr ""
 
+#, fuzzy
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
-msgstr "Cho dù bạn đang học tiếng Anh để làm việc, học tập hay sử dụng hàng ngày, chúng tôi đều có thể giúp bạn. Nội dung bài học của chúng tôi luôn tập trung vào các cuộc trò chuyện và tình huống thực tế!"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it`s an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
+msgstr ""
+
+#, fuzzy
+msgid "seconds"
+msgstr ""
+
+#, fuzzy
+msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgstr ""
+
+#, fuzzy
+msgid "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
+msgstr ""
+
+#, fuzzy
+msgid "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
+msgstr ""
+
+#, fuzzy
+msgid "CARD NUMBER"
+msgstr ""
+
+#, fuzzy
+msgid "please enter number only"
+msgstr ""
+
+#, fuzzy
+msgid "MM"
+msgstr ""
+
+#, fuzzy
+msgid "YY"
+msgstr ""
+
+#, fuzzy
+msgid "CVC"
+msgstr ""
+
+#, fuzzy
+msgid "Your payment didn"
+msgstr ""
+
+#, fuzzy
+msgid "Start your free %(trial_days)s days"
+msgstr ""
