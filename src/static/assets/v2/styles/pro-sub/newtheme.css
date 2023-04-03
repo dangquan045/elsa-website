@@ -1350,7 +1350,7 @@ tr:first-child {
     .download-CTA {
         display: none;
     }
-    .body {
+    body {
         margin-bottom: 0;
     }
 }
