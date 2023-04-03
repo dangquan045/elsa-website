@@ -2781,3 +2781,7 @@ msgstr ""
 #, fuzzy
 msgid "Start your free %(trial_days)s days"
 msgstr ""
+
+#, fuzzy
+msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
+msgstr ""

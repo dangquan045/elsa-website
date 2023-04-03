@@ -3064,3 +3064,7 @@ msgstr ""
 
 msgid "Start your free %(trial_days)s days"
 msgstr "무료 %(trial_days)s일 시작"
+
+#, fuzzy
+msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
+msgstr ""
