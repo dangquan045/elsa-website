@@ -358,7 +358,7 @@ LANGUAGES = (
     ('vi', _('Tiếng Việt')),
     ('id', _('bahasa Indonesia')),
     ('th', _('ภาษาไทย Thailand')),
-    ('hi', _('Indian')),
+    ('hi', _('Hindi')),
     ('es', _('Español')),
     ('br', _('Brazilian')),
     ('pt', _('Portuguese')),

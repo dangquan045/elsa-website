@@ -1041,7 +1041,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     memberships = self.break_memberships(membership)  # memberships: {'one_year_credit': 1}
 
                     for name in memberships:
-                        package_dict = {
+                        package_dict[name] = {
                                 'quantity': quantity,
                                 'price': before_external_voucher_vnd_amount,
                                 'amount': before_external_voucher_vnd_amount,

@@ -57,6 +57,8 @@ class InfluencerView(BaseLandingView):
                     pass
             elif influencer.extra_info and influencer.extra_info.get('lang'):
                 user_language = influencer.extra_info.get('lang')
+                if user_language == 'kr':
+                    user_language = 'ko'
                 set_lang(request, lang=user_language)
             else:
                 # support_languages = []  # TODO: add to model or create a table link-lang_supported
