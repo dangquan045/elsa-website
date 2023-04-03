@@ -1571,7 +1571,6 @@ tr:first-child {
 }
 .navbar {
     padding:0.407rem 7rem;
-    position: fixed;
     z-index: 9;
     box-shadow: 0px 0px 15px 2px #4840af;
     width: 100%;
