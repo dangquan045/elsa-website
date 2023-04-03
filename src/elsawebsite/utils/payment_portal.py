@@ -119,6 +119,7 @@ class Tweak2(Tweak):
             session = _order.session
             return {
                 'order_info': cls.break_info(session),
+                'data': _order.data,
                 'extra': _order.data,
             }
         except:
@@ -1038,15 +1039,67 @@ def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, e
 
 def generate_stripe_sub_order(amount_order, order_description, membership, name, phone, email, crm_id,
                               discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
-                              extra_info=None):
+                              extra_info={}):
     order_id = crm_id  # generate
     request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
                                              price_reducing_code, data_type,
                                              name, lead_source)
-
-    StripeSubTweak.create_order_no(order_id, session=request_id, data=extra_info)
+    data = {
+        "crm_id": crm_id,
+        "membership": membership,
+        "name": name,
+        "email": email,
+        "phone": phone,
+        "discount_code": discount_code,
+        "price_reducing_code": price_reducing_code,
+        "lead_source": lead_source,
+        "amount": amount_order,
+        "actual_amount": amount_order,
+        "data_type": data_type,
+        "order_description": order_description,
+        "method": settings.STRIPESUB_METHOD,
+        **extra_info
+    }
+    StripeSubTweak.create_order_no(order_id, session=request_id, data=data)
 
     return order_id
+
+
+def generate_stripe_onetime_order(amount_order, order_description, membership, name, phone, email, crm_id,
+                              discount_code, currency, price_reducing_code='', data_type='LEAD', lead_source='',
+                              extra_info={}):
+    session = StripeOnetimeTweak.combine_info(membership,
+                                              phone,
+                                              email,
+                                              discount_code,
+                                              price_reducing_code,
+                                              data_type,
+                                              name,
+                                              str(amount_order),
+                                              currency,
+                                              lead_source,
+                                              crm_id)
+    data = {
+        "crm_id": crm_id,
+        "membership": membership,
+        "name": name,
+        "email": email,
+        "phone": phone,
+        "discount_code": discount_code,
+        "price_reducing_code": "",
+        "lead_source": lead_source,
+        "amount": amount_order,
+        "actual_amount": amount_order,
+        "data_type": data_type,
+        "order_description": order_description,
+        "method": settings.STRIPESUB_METHOD,
+        **extra_info
+    }
+    order_no = StripeOnetimeTweak.create_order_no(crm_id,
+                                                  session=session,
+                                                  data=data)
+
+    return order_no
 
 
 def get_stripe_token(amount_order, currency):
