@@ -120,7 +120,7 @@ class Tweak2(Tweak):
             return {
                 'order_info': cls.break_info(session),
                 'data': _order.data,
-                'extra': _order.data.get('extra_info'),
+                'extra': _order.data,
             }
         except:
             return None
@@ -1039,7 +1039,7 @@ def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, e
 
 def generate_stripe_sub_order(amount_order, order_description, membership, name, phone, email, crm_id,
                               discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
-                              extra_info=None):
+                              extra_info={}):
     order_id = crm_id  # generate
     request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
                                              price_reducing_code, data_type,
@@ -1058,7 +1058,7 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
         "data_type": data_type,
         "order_description": order_description,
         "method": settings.STRIPESUB_METHOD,
-        "extra_info": extra_info
+        **extra_info
     }
     StripeSubTweak.create_order_no(order_id, session=request_id, data=data)
 
@@ -1067,7 +1067,7 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
 
 def generate_stripe_onetime_order(amount_order, order_description, membership, name, phone, email, crm_id,
                               discount_code, currency, price_reducing_code='', data_type='LEAD', lead_source='',
-                              extra_info=None):
+                              extra_info={}):
     session = StripeOnetimeTweak.combine_info(membership,
                                               phone,
                                               email,
@@ -1093,7 +1093,7 @@ def generate_stripe_onetime_order(amount_order, order_description, membership, n
         "data_type": data_type,
         "order_description": order_description,
         "method": settings.STRIPESUB_METHOD,
-        "extra_info": extra_info
+        **extra_info
     }
     order_no = StripeOnetimeTweak.create_order_no(crm_id,
                                                   session=session,
