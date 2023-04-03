@@ -197,8 +197,8 @@ def update_usd_to_price_data(obj):
         _currency = all_discount_plan[code]['currency']
         usd = {}
         base_usd = {}
-        discount_prices = all_discount_plan[code]['discount_prices']
-        base_prices = all_discount_plan[code]['base_prices']
+        discount_prices = all_discount_plan[code].get('discount_prices', {})
+        base_prices = all_discount_plan[code].get('base_prices', {})
         for key in discount_prices:
             usd[key] = converter.convert_to_usd(discount_prices[key], _currency)
             base_usd[key] = converter.convert_to_usd(base_prices[key], _currency)
