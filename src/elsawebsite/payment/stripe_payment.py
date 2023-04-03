@@ -296,15 +296,15 @@ class StripeSubNotify(BaseStripePayment):
             extra = {}
             order_data = {}
         if order_data:  # new way
-            name = data.get('name', '')
-            crm_id = data.get('crm_id', '')
-            membership = data.get('membership', '')
-            discount_code = data.get('discount_code', '')
-            price_reducing_code = data.get('price_reducing_code', '')
-            c_email = data.get('email', '')
-            phone = data.get('phone', '')
-            lead_source = data.get('lead_source', '')
-            data_type = data.get('data_type', '')
+            name = order_data.get('name', '')
+            crm_id = order_data.get('crm_id', '')
+            membership = order_data.get('membership', '')
+            discount_code = order_data.get('discount_code', '')
+            price_reducing_code = order_data.get('price_reducing_code', '')
+            c_email = order_data.get('email', '')
+            phone = order_data.get('phone', '')
+            lead_source = order_data.get('lead_source', '')
+            data_type = order_data.get('data_type', '')
         elif len(payment_info) > 1:  # old way
             try:
                 crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
@@ -536,15 +536,15 @@ class StripeNotify(BaseStripePayment):
                 all_data = self._tweak.get_all_data(order_no)
                 payment_info, extra, order_data = all_data['order_info'], all_data['extra'] or {}, all_data.get('data', {})
                 if order_data:  # new way
-                    name = data.get('name', '')
-                    crm_id = data.get('crm_id', '')
-                    membership = data.get('membership', '')
-                    discount_code = data.get('discount_code', '')
-                    price_reducing_code = data.get('price_reducing_code', '')
-                    c_email = data.get('email', '')
-                    phone = data.get('phone', '')
-                    lead_source = data.get('lead_source', '')
-                    data_type = data.get('data_type', '')
+                    name = order_data.get('name', '')
+                    crm_id = order_data.get('crm_id', '')
+                    membership = order_data.get('membership', '')
+                    discount_code = order_data.get('discount_code', '')
+                    price_reducing_code = order_data.get('price_reducing_code', '')
+                    c_email = order_data.get('email', '')
+                    phone = order_data.get('phone', '')
+                    lead_source = order_data.get('lead_source', '')
+                    data_type = order_data.get('data_type', '')
                 elif payment_info:  # old way
                     membership, phone, c_email, discount_code, price_reducing_code, data_type, name, amount, currency, \
                     lead_source, crm_id, *args = payment_info
