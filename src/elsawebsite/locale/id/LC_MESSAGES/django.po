@@ -293,8 +293,8 @@ msgstr "Manfaat ELSA Pro"
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Raih kemajuan lebih cepat dengan akses penuh ke fitur-fitur terbaru dan terhebat dari ELSA"
 
-msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "Lebih dari 3,000 pelajaran ditata menjadi 22 keterampilan kunci yang diperlukan untuk menguasai pengucapan bahasa Inggris, dan pelajaran-pelajaran baru senantiasa ditambahkan."
+msgid "We’ve created over 7,100 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
+msgstr "Lebih dari 7,100 pelajaran ditata menjadi 22 keterampilan kunci yang diperlukan untuk menguasai pengucapan bahasa Inggris, dan pelajaran-pelajaran baru senantiasa ditambahkan."
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Waktu Anda sangat berharga. Pengalaman tanpa iklan ELSA Pro akan membantu Anda tetap fokus dan menyelesaikan pelajaran lebih cepat."

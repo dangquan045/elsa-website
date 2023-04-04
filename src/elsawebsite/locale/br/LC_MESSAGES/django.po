@@ -2642,8 +2642,8 @@ msgstr "Avance mais rápido com acesso total ao que há de melhor e mais recente
 #: templates/promo_campaigns/growth/welcome_base.html:306
 #: templates/promo_campaigns/welcome_email_lp.html:315
 #: templates/promo_campaigns/welcome_email_lp.html:421
-msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "Criamos mais de 3.000 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês"
+msgid "We’ve created over 7,100 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
+msgstr "Criamos mais de 7.100 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês"
 
 #: templates/promo_campaigns/growth/base.html:208
 #: templates/promo_campaigns/growth/base.html:322
