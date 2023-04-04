@@ -880,8 +880,8 @@ msgstr "ELSAプロの利点"
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "ELSAの最新・最高の機能をフル活用してぐんぐん上達"
 
-msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "正しい英語の発音をマスターするために必要な22種類の主要スキルが網羅された3,000以上のレッスンを作成しました。私たちのELSAは、さらに多くのレッスンを開発しております。"
+msgid "We’ve created over 7,100 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
+msgstr "正しい英語の発音をマスターするために必要な22種類の主要スキルが網羅された7,100以上のレッスンを作成しました。私たちのELSAは、さらに多くのレッスンを開発しております。"
 
 msgid "Ad-Free"
 msgstr "無料"
