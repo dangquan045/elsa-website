@@ -63,6 +63,16 @@ data:
         autoindex on;
       }
       # ---------------- Landing Page ---------------------------
+      location = /elsa-ambassador {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
+      location ~ "^/([a-z]{2,2}/)(elsa-ambassador)" {
+        proxy_pass         http://{{ .Values.nginx.s3_url }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+      }
       location = /elsa-api {
         proxy_pass         http://{{ .Values.nginx.s3_url }};
         proxy_redirect     off;
