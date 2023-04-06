@@ -569,6 +569,96 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
     return json.loads(response.text)['payUrl']
 
 
+def generate_postpaid_momo_url(crm_id, membership, amount, order_description, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[],
+                      combo=False, all_data={}):
+    _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    _amount = max(int(_amount), 0)
+    partner_code = settings.MOMO_PARTNER_CODE
+    access_key = settings.MOMO_ACCESS_KEY
+    serect_key = settings.MOMO_SECRET_KEY
+
+    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
+    notify_url = f"{settings.DOMAIN}/notify_momo"
+
+    request_id = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
+                                        name,
+                                        lead_source)
+    order_id = MomoTweak.create_order_no(crm_id, session=request_id,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": _amount,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.MOMO_METHOD,
+                                         }
+                                         )
+
+    request_type = "payWithVTS"
+    extra_data = name.strip()
+    raw_signature = "accessKey=" + str(access_key) + "&amount=" + str(_amount) + "&extraData=" + str(extra_data) + "&ipnUrl=" \
+                    + str(notify_url) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_description) + "&partnerCode=" + str(partner_code)\
+                    + "&redirectUrl=" + str(return_url) + "&requestId=" + str(request_id[:50]) + "&requestType=" + str(request_type)
+    h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
+    signature = h.hexdigest()
+    body = {
+        'partnerCode': str(partner_code),
+        'accessKey': str(access_key),
+        'requestId': str(request_id[:50]),
+        'amount': _amount,
+        'orderId': str(order_id),
+        'orderInfo': str(order_description),
+        'redirectUrl': str(return_url),
+        'ipnUrl': str(notify_url),
+        'extraData': str(extra_data),
+        'requestType': str(request_type),
+        'signature': str(signature),
+        "userInfo": {
+            "name": name,
+            "phoneNumber": phone,
+            "email": email,
+        }
+    }
+    items = []
+    if all_data and all_data.get('memberships') and all_data.get('dict_package_price_data'):
+        memberships = all_data.get('memberships')
+        dict_package_price_data = all_data.get('dict_package_price_data')
+        for name in memberships:
+            try:
+                items.append({
+                    "id": name,
+                    "name": dict_package_price_data[name][0],
+                    # "description": "",
+                    # "category": "",
+                    # "imageUrl":"",
+                    # "manufacturer": "ELSA",
+                    "price": dict_package_price_data[name][1] / memberships[name],
+                    "quantity": memberships[name],
+                    # "unit":"gói học",
+                    "totalPrice": dict_package_price_data[name][1],
+                    "currency": "VND",
+                    # "taxAmount": 200
+                })
+            except:
+                logger.warning('can not add item')
+    if items:
+        body["items"] = items
+    momo_endpoint = settings.MOMO_POSTPAID_ENDPOINT
+    response = requests.post(momo_endpoint, json=body)
+    # print(response.text)
+    return json.loads(response.text)['payUrl']
+
+
 def generate_payoo_order(amount, order_description, membership, name, phone, email, crm_id,
                          discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
                          domain=settings.DOMAIN,

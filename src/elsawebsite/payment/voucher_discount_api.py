@@ -186,6 +186,7 @@ class DiscountAPI(BaseLeadView):
         shopee_qr = {}
         shopee = {}
         _vnpay = {}
+        _momo_postpaid = {}
         # if self.gen_payment_params or is_valid:
         # refactor for gotit voucher - remove gen payment param from check discount - gen only with pay button
         if self.gen_payment_params:
@@ -260,6 +261,20 @@ class DiscountAPI(BaseLeadView):
                                                      user_ip=data['user_ip'],
                                                      )
                 }
+            if data['method'] == settings.MOMO_POSTPAID_METHOD:
+                _momo_postpaid = {
+                    'momo_url':
+                    payment_portal.generate_postpaid_momo_url(data['crm_id'], data['membership'], new_price,
+                                                              order_description,
+                                                              data['discount_code'], data['email'], data['phone'],
+                                                              data['name'],
+                                                              data['type'], price_reducing_code=data['voucher'],
+                                                              lead_source=data['lead_source'],
+                                                              check_external_vouchers=data['check_external_vouchers'],
+                                                              combo=data.get('combo'),
+                                                              all_data=data
+                                                         )
+                }
             self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
@@ -269,6 +284,7 @@ class DiscountAPI(BaseLeadView):
             **shopee_qr,
             **shopee,
             **_vnpay,
+            **_momo_postpaid,
         }
 
     def mark_using_unique_internal_voucher(self, price_reducing_code):
@@ -400,6 +416,7 @@ class DiscountAPI(BaseLeadView):
                     else:
                         memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
                     data['dict_package_price_data'] = dict_package_price_data
+                    data['memberships'] = memberships
                     self.update_crm(data)
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
@@ -440,6 +457,7 @@ class DiscountAPI(BaseLeadView):
                     # do not count external voucher reducing amount
                     data['new_price'] = new_price  # note: keep internal reducing only for later step
                     data['dict_package_price_data'] = dict_package_price_data
+                    data['memberships'] = memberships
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
                     data['voucher'] = ''  # avoid passing invalid data to post-payment process
@@ -729,6 +747,7 @@ class DiscountVNPay(DiscountMultiAPI):
 
     def get(self, request):
         data = self.get_data(request.GET, request)
+        data['method'] = self.payment_method
         data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
         res = self.handle(data)
         return JsonResponse(res)
@@ -754,6 +773,20 @@ class DiscountVNPay(DiscountMultiAPI):
     #                                                 combo=data.get('combo'),
     #                                                 user_ip=data['user_ip'],
     #                                                 )
+
+
+class DiscountMomoPostPaid(DiscountMultiAPI):
+    http_method_names = ['get', 'post']
+    gen_payment_params = True
+    default_currency = 'vnd'
+    payment_method = settings.MOMO_POSTPAID_METHOD
+
+    def get(self, request):
+        data = self.get_data(request.GET, request)
+        data['method'] = self.payment_method
+        data['crm_id'] = data['crm_id'] or request.GET.get('record_id', '')
+        res = self.handle(data)
+        return JsonResponse(res)
 
 
 class DiscountAPIStripeOnetime(DiscountMultiAPI):
