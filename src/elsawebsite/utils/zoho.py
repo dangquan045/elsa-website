@@ -517,6 +517,17 @@ def get_data_from_deal_v0(crm_id):
     return name, email, phone, membership, crm_id, deal_info['Stage']
 
 
+def get_membership_info(crm_info: dict):
+    """
+    LEAD: Field `Package` is mandatory
+    DEAL: Field `Package_sold` is mandatory
+    """
+    membership = crm_info.get('package_payment') or crm_info.get('quantity_package') or \
+                 crm_info.get('Package') or package_sold_to_membership(crm_info.get('Package_sold', crm_info.get('Package_Name', ''))) or \
+                 None
+    return membership
+
+
 def get_membership(crm_info: dict):
     """
     LEAD: Field `Package` is mandatory

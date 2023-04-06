@@ -26,7 +26,7 @@ class PaymentOrder(models.Model):
     @classmethod
     def get_orders(cls, crm_id):
         try:
-            return cls.objects.filter(order_no__lte=f'{crm_id}z', order_no__gte=crm_id)
+            return cls.objects.filter(order_no__lte=f'{crm_id}z', order_no__gte=crm_id).order_by('-updated')
         except cls.DoesNotExist:
             logger.warning(f'[DoesNotExist] crm_id: {crm_id} does not exist in table {cls.__name__}')
             return None

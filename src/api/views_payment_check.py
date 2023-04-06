@@ -211,172 +211,74 @@ class CheckPaypal(NewPayPal):
 
 
 class CheckMomo(View):
-    id_form = '<h3>Input Momo Order ID OR CRM ID</h3>' \
-              '<form method="GET">' \
-              '<label for="order_id">Order ID</label><br>' \
-              '<input type="text" name="order_id">' \
-              '<label for="crm_id">CRM ID</label><br>' \
-              '<input type="text" name="crm_id">' \
-              '<input type="submit" name="submit">' \
-              '</form>'
-    post_form = '' \
-                '<form method="POST" style="border: solid; padding: 15px; width: 45vw; float: left;">' \
-                '<input hidden type="text" name="transaction_id" value="{transaction_id}">' \
-                '<p>Item No (example: INFID-ELSASPEAK-PAYPAL_NONZOHO-28ecf...bbb_paypal_b6ef)</p>' \
-                '<input type="text" name="item_no">' \
-                '<p>Customer email:</p>' \
-                '<input type="text" name="customer_email">' \
-                '<br><input type="submit" name="submit">' \
-                '<p>Optional:</p>' \
-                '<p>Customer name</p>' \
-                '<input type="text" name="customer_name">' \
-                '<p>Customer country (example: VN/ID/TH)</p>' \
-                '<input type="text" name="customer_country">' \
-                '</form>' \
-                '<img src="https://elsaspeak.com/wp-content/uploads/2021/03/paypal_example.png"  style="width: 45vw; float: right;">'
+    template_path = 'vn/internal/momo_payment_checking.html'
 
     def get_momo_data(self, crm_id):
         orders = MomoOrder.get_orders(crm_id)
         data = []
+        success_case = None
+        success = False
         for order in orders:
             _ = check_momo_order(order.order_no, order.session)
             if _:
                 data.append(_)
-        return data
+                if _[1].get('resultCode') == 0 and not success:
+                    success = True
+                    success_case = _
+        return data, success_case
+
+    def get_voucher_data(self, order_id):
+        voucher = voucher_util.get_voucher_list(order_id)
+        return voucher
 
     def get(self, request):
         order_id = request.GET.get('order_id')
         crm_id = request.GET.get('crm_id')
         if order_id:
             data = check_momo_order(order_id)
-            template = Template(f'{self.id_form}'
-                                f'<hr>'
-                                f'<pre><code>{data}</code></pre>'
-                                f'{self.post_form.format(order_id=order_id)}'
-                                )
-            return HttpResponse(template.render(RequestContext(request)))
+            if data and data[1].get('resultCode') == 0:
+                success = True
+                order_id = data[0]
+                return render(request, self.template_path, {
+                    'data': data,
+                    'success_order_id': order_id,
+                    'success': success
+                })
+            else:
+                return render(request, self.template_path, {
+                    'data': data,
+                    'success': False
+                })
         else:
             if not crm_id:
-                template = Template(self.id_form)
-                return HttpResponse(template.render(RequestContext(request)))
+                render(request, self.template_path, {})
             else:
-                data = self.get_momo_data(crm_id)
-                tx = crm_id
-                try:
-                    voucher = voucher_util.get_voucher_list(tx)
-                    if voucher:
-                        template = Template(f'<h3>{tx}: Voucher Generated: {voucher}</h3>'
-                                            f'{self.id_form}')
-                        return HttpResponse(template.render(RequestContext(request)))
-                except:
-                    pass
-                template = Template(f'{self.id_form}'
-                                    f'<hr>'
-                                    f'<pre><code>{data}</code></pre>'
-                                    f'{self.post_form.format(order_id=order_id)}'
-                                    )
-                return HttpResponse(template.render(RequestContext(request)))
+                data, success_case = self.get_momo_data(crm_id)
+                if not success_case:
+                    render(request, self.template_path, {
+                        'data': data,
+                        'success': False
+                    })
+                else:
+                    order_id = success_case[0]
+                    try:
+                        vouchers = self.get_voucher_data(order_id)
+                        if vouchers:
+                            render(request, self.template_path, {
+                                'data': data,
+                                'voucher': vouchers,
+                                'success': True
+                            })
+                    except:
+                        pass
+                return render(request, self.template_path, {
+                    'data': data,
+                    'success_order_id': order_id,
+                    'success': True
+                })
 
     def post(self, request):
-        try:
-            tx = request.POST['transaction_id']
-            item_number = request.POST['item_no']
-            customer_email = request.POST['customer_email']
-        except KeyError as e:
-            return HttpResponse(f'Missing {e}', status=400)
-        # Option field
-        customer_name = request.POST.get('name', '')
-        customer_country = request.POST.get('customer_country', '').upper()
-        page_template = self.get_template(customer_country)
-        quantity = 1
-        device = ''
-        # ------------------------------------------------------------------------------------
-        order_no = item_number.split('-ELSASPEAK-')[-1]
-        crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
-        try:
-            membership, phone, _email, discount_code, price_reducing_code, _type, name, amt, currency, lead_source = \
-                payment_portal.PayooTweak.break_info(session)
-            amt = float(amt)
-        except:
-            reason = 'Wrong Item No (example: INFID-ELSASPEAK-PAYPAL_NONZOHO-28ecf710-c914-4985-8649-ac9a047a0bbb_paypal_b6ef)'
-            return self.fail_case(request, reason)
-        discount_code = discount_code.split(',')[0]
-        if price_reducing_code:
-            # usd_amount = self.convert_to_usd(amt, currency)
-            # prefix = discount_code
-            discount_second = DiscountSecond(price_reducing_code)
-            if not discount_second.check_price(amt, discount_code, currency, membership):
-                reason = 'Price is not correct'
-                return self.fail_case(request, reason)
-        # ------------------------------------------------------------------------------------
-        payment_info = {
-            'data': {
-                'mc_gross': amt,
-                'payment_status': 'Completed',
-                'quantity': quantity,
-                'payer_email': customer_email,
-                'txn_id': tx,
-                'last_name': customer_name,
-                'item_name': membership,
-                'discount': '0.00',
-                'mc_currency': currency,
-                'item_number': item_number,
-                'residence_country': customer_country,
-                'payment_gross': amt,
-            }
-        }
-        method = PAYPAL_METHOD
-        voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
-                                            lead_source, discount_code, price_reducing_code, membership, quantity,
-                                            amt, currency,
-                                            device, method, payment_info)
-        # ------------------------------------------------------------------------------------
-        data_lead_global = {}
-        query_dict = {}
-        try:
-            if lead_source == 'AFF':
-                try:
-                    discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
-                except:
-                    discount_price, list_price = 0, 0
-                self.update_lead_global(membership, crm_id, tx, payment_info['data'], discount_price, list_price,
-                                        price_reducing_code, voucher_list)
-
-                # filter data lead from crm_id
-                try:
-                    lead_by_crm = LeadsGlobal.objects.filter(crm_id=crm_id).get()
-                    if lead_by_crm and lead_by_crm.data:
-                        data_lead_global = lead_by_crm.data
-                except Exception as e:
-                    logger.warning(f"get LeadsGlobal by crm is not found {str(e)}")
-                    pass
-            else:
-                try:
-                    tracking_data = TrackingLeadSource.get_tracking_data(crm_id)
-                    logger.info(f'query_dict {tracking_data} {crm_id}')
-                    if tracking_data and tracking_data.get('query_dict'):
-                        query_dict = tracking_data.get('query_dict')
-                except Exception as e:
-                    logger.warning(f"get get_web_tracking_data {str(e)}")
-                    pass
-        except:
-            logger.exception('Check global')
-        # ------------------------------------------------------------------------------------
-        return render(request, page_template,
-                      {"voucher_list": voucher_list,
-                       "customer_email": customer_email, 'name': name, 'discount_code': discount_code,
-                       'method': 'paypal',
-                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
-                       'data_lead_global': data_lead_global, 'query_dict': query_dict})
-
-    def fail_case(self, request, reason):
-        tx = request.POST['transaction_id']
-        template = Template(f'{self.id_form}'
-                            f'<hr>'
-                            f'<p>{reason}</p>'
-                            f'{self.post_form.format(transaction_id=tx)}'
-                            )
-        return HttpResponse(template.render(RequestContext(request)))
+        pass
 
 
 class RerunBotcakeMomo(View):
@@ -437,8 +339,12 @@ class RerunBotcakeMomo(View):
                         'discount_code': json_data.get('Discount_Code_Selling_Price', 'VNBOT'),
                         'price_reducing_code': '',
                         'lead_source': json_data['Lead_Source'] or 'BOTCAKE',
-                        'membership': zoho.get_membership(json_data),
+                        'membership': zoho.get_membership_info(json_data),
                     }
+                    if not _['membership']:
+                        _ = f"Do not know which package that user bought. Please check CRM"
+                        template = Template(f'{_}{self.id_form}')
+                        return HttpResponse(template.render(RequestContext(request)))
                     voucher_list = BotCakeMomo().handle(_)
                     _ = f"RESULT: Voucher {voucher_list} was sent to user!<br>" \
                         "------------------------------<br>"

@@ -275,6 +275,9 @@ class StripeSubNotify(BaseStripePayment):
         event = body.get('event', '')
         data = body.get('data', {})
         payment_request_id = data.get('order_id')
+        if not payment_request_id:
+            logger.warning(f'notify sub stripe missing order_id {body} -> skip')
+            return HttpResponse(f'Missing order_id', status=400)
         payment_info = {}
         quantity = data.get('quantity') or 1
         device = ''
