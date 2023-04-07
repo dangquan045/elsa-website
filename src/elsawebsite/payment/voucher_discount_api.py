@@ -421,7 +421,7 @@ class DiscountAPI(BaseLeadView):
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
             if not discount_second.code:  # CASE 1.1:  no discount found
-                self._update_crm_no_discount(data)
+                self._update_data_and_crm_no_discount(data)
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
                     **self.code_non_exist_response(),
