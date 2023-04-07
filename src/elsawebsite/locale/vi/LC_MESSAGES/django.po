@@ -1399,8 +1399,8 @@ msgstr "Lợi ích của ELSA Pro"
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr "Tiến bộ nhanh hơn với quyền truy cập đầy đủ vào những thứ mới nhất và tuyệt vời nhất từ ELSA"
 
-msgid "We’ve created over 7,100 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "Chúng tôi đã thiết kế hơn 7100 bài học tập trung vào 22 kỹ năng trọng yếu để bạn thành thạo kỹ năng phát âm tiếng Anh. Đội ngũ ELSA hiện vẫn liên tục phát triển nhiều bài học hơn nữa!"
+msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
+msgstr "Chúng tôi đã thiết kế hơn 7000 bài học tập trung vào 22 kỹ năng trọng yếu để bạn thành thạo kỹ năng phát âm tiếng Anh. Đội ngũ ELSA hiện vẫn liên tục phát triển nhiều bài học hơn nữa!"
 
 msgid "Ad-Free"
 msgstr "Không có quảng cáo"
@@ -2501,7 +2501,6 @@ msgstr "Từ vựng"
 msgid "Practice real-life English"
 msgstr "Thực hành tiếng Anh thực tế"
 
-#, fuzzy
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
 msgstr "Cho dù bạn đang học tiếng Anh để làm việc, học tập hay sử dụng hàng ngày, chúng tôi đều có thể giúp bạn. Nội dung bài học của chúng tôi luôn tập trung vào các cuộc trò chuyện và tình huống thực tế!"
 
