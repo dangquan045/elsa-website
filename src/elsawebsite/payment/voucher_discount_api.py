@@ -385,6 +385,22 @@ class DiscountAPI(BaseLeadView):
                     if data['valid']:
                         SodexotDiscountCode.new(code=data['voucher'], user_id=email)
 
+    def _update_data_and_crm_no_discount(self, data):
+        data['voucher'] = ''  # avoid passing invalid data to post-payment process
+        data['new_price'] = data['price']
+        if not data['combo']:
+            memberships, dict_package_price_data = self.get_amount_multi(
+                data["membership"],
+                discount_code=data['discount_code'],
+                currency=data['currency']
+            )
+        else:
+            memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
+        data['dict_package_price_data'] = dict_package_price_data
+        data['memberships'] = memberships
+        if data['crm_id']:
+            self.update_crm(data)
+
     def handle(self, data):
         if data['combo']:
             # add combo_obj to data
@@ -398,26 +414,14 @@ class DiscountAPI(BaseLeadView):
         sum_amount_external_vouchers = sum([obj['total_amount'] for obj in data['check_external_vouchers']])
 
         discount_second = None
+        data['new_price'] = data['price']
         # allow second discount on combo (calculate reducing money on each product)
         # if data['voucher'] and not data['combo']:
-        if data['voucher'] and (not data['combo'] or data['combo_obj'].allow_discount):
+        if data['voucher'] and (not data['combo'] or data['combo_obj'].allow_discount):  # CASE 1
             discount_second = DiscountSecond(data['voucher'])
             # TODO: correct message for using/used code
-            if not discount_second.code:
-                data['voucher'] = ''  # avoid passing invalid data to post-payment process
-                if data['crm_id']:
-                    data['new_price'] = data['price']
-                    if not data['combo']:
-                        memberships, dict_package_price_data = self.get_amount_multi(
-                            data["membership"],
-                            discount_code=data['discount_code'],
-                            currency=data['currency']
-                        )
-                    else:
-                        memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
-                    data['dict_package_price_data'] = dict_package_price_data
-                    data['memberships'] = memberships
-                    self.update_crm(data)
+            if not discount_second.code:  # CASE 1.1:  no discount found
+                self._update_data_and_crm_no_discount(data)
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
                     **self.code_non_exist_response(),
@@ -431,15 +435,17 @@ class DiscountAPI(BaseLeadView):
                         return self.checked_response(reason)
             except:
                 logger.exception('Check discount restriction')
+        else:  # CASE2: no voucher or combo not allow discount
+            self._update_data_and_crm_no_discount(data)
         try:
             # Step 1: check internal discount
             can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
             # (can_apply, is_valid, message) is for checking discount_second only
-            if discount_second:
+            if discount_second:   # CASE 1.2:  discount found
                 can_apply = discount_second.code.can_apply(data['method'])  # if not -> go to exception
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 # new_price = self.get_new_price(discount_second, data)
-
+                # CASE 1.2.1:  discount can be applied
                 if not data['combo']:
                     memberships, dict_package_price_data = self.get_amount_second_discount_multi(
                         data["membership"],
@@ -460,7 +466,7 @@ class DiscountAPI(BaseLeadView):
                     data['memberships'] = memberships
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
-                    data['voucher'] = ''  # avoid passing invalid data to post-payment process
+                    self._update_data_and_crm_no_discount(data)
 
             # Step 2: handle new-price and external discount and generate payment params
             if new_price == 0 and data['membership'] in PACKAGES:  # free voucher
@@ -511,20 +517,9 @@ class DiscountAPI(BaseLeadView):
                     'message': is_valid if is_valid else message,
                     **self.generate_payment_params(is_valid, new_price, order_description, data)
                 }
-        except ValueError as e:
-            data['voucher'] = ''  # avoid passing invalid data to post-payment process
+        except ValueError as e:  # CASE 1.2.2:  discount can not be applied
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-            data['new_price'] = data['price']
-            if not data['combo']:
-                memberships, dict_package_price_data = self.get_amount_multi(
-                    data["membership"],
-                    discount_code=data['discount_code'],
-                    currency=data['currency']
-                )
-            else:
-                memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
-            data['dict_package_price_data'] = dict_package_price_data
-            self.update_crm(data)
+            self._update_data_and_crm_no_discount(data)
             return {
                 'check_external_vouchers': data['check_external_vouchers'],
                 'status': 'OK',
