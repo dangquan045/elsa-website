@@ -1640,7 +1640,7 @@ msgid "Make faster progress with full access to the latest and greatest from ELS
 msgstr ""
 
 #, fuzzy
-msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
+msgid "We’ve created over 7,100 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr ""
 
 #, fuzzy
