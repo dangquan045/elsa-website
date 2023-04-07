@@ -385,20 +385,20 @@ class DiscountAPI(BaseLeadView):
                     if data['valid']:
                         SodexotDiscountCode.new(code=data['voucher'], user_id=email)
 
-    def _update_crm_no_discount(self, data):
+    def _update_data_and_crm_no_discount(self, data):
         data['voucher'] = ''  # avoid passing invalid data to post-payment process
         data['new_price'] = data['price']
+        if not data['combo']:
+            memberships, dict_package_price_data = self.get_amount_multi(
+                data["membership"],
+                discount_code=data['discount_code'],
+                currency=data['currency']
+            )
+        else:
+            memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
+        data['dict_package_price_data'] = dict_package_price_data
+        data['memberships'] = memberships
         if data['crm_id']:
-            if not data['combo']:
-                memberships, dict_package_price_data = self.get_amount_multi(
-                    data["membership"],
-                    discount_code=data['discount_code'],
-                    currency=data['currency']
-                )
-            else:
-                memberships, dict_package_price_data = data['combo_obj'].get_amount_multi()
-            data['dict_package_price_data'] = dict_package_price_data
-            data['memberships'] = memberships
             self.update_crm(data)
 
     def handle(self, data):
@@ -436,7 +436,7 @@ class DiscountAPI(BaseLeadView):
             except:
                 logger.exception('Check discount restriction')
         else:  # CASE2: no voucher or combo not allow discount
-            self._update_crm_no_discount(data)
+            self._update_data_and_crm_no_discount(data)
         try:
             # Step 1: check internal discount
             can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
@@ -466,7 +466,7 @@ class DiscountAPI(BaseLeadView):
                     data['memberships'] = memberships
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
-                    self._update_crm_no_discount(data)
+                    self._update_data_and_crm_no_discount(data)
 
             # Step 2: handle new-price and external discount and generate payment params
             if new_price == 0 and data['membership'] in PACKAGES:  # free voucher
@@ -519,7 +519,7 @@ class DiscountAPI(BaseLeadView):
                 }
         except ValueError as e:  # CASE 1.2.2:  discount can not be applied
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-            self._update_crm_no_discount(data)
+            self._update_data_and_crm_no_discount(data)
             return {
                 'check_external_vouchers': data['check_external_vouchers'],
                 'status': 'OK',
