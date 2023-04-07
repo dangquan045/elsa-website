@@ -827,8 +827,14 @@
         </tr>
         <tr>
           <td class="text-left td">{% trans "Lessons cover 44 English Language Sounds and Various Topics" %}</td>
-          <td class="table-inner-box-middle"><p>3000+</p></td>
-          <td>25</td>
+          <td class="table-inner-box-middle"><p>
+              {% if elsa_info and elsa_info.number_of_lessons %}
+                            {{ elsa_info.number_of_lessons|default:'7100' |safe }}+
+                        {% else %}
+                            7100+
+                        {% endif %}
+          </p></td>
+          <td>{% trans "Limited" %}</td>
         </tr>
         <tr>
           <td class="text-left td">{% trans "Detailed Analysis of Your Speaking Score" %}</td>

@@ -273,8 +273,14 @@ Redeem it before it expires in ...
           </tr>
           <tr>
             <td class="text-left td">{% trans "Lessons cover 44 English Languague Sounds and Various  Topics" %}</td>
-            <td>25</td>
-            <td class="table-inner-box-middle vn-padder">{% trans "3000+" %}</td>
+            <td>{% trans "Limited" %}</td>
+            <td class="table-inner-box-middle vn-padder">
+                {% if elsa_info and elsa_info.number_of_lessons %}
+                    {{ elsa_info.number_of_lessons|default:'7100' |safe }}+
+                {% else %}
+                    7100+
+                {% endif %}
+            </td>
           </tr>
           <tr>
             <td class="text-left td">{% trans "Ad-Free to Stay Focuses on Your Learning" %}</td>

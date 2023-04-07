@@ -25,7 +25,7 @@
 			<div class="elsa-section__title text-white elsa-countup__block wow fadeInUp" data-type="counter-up" data-wow-delay="0.125s">
 					<div class="row">
 							<div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
-									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{elsa_info.number_of_users}}">0,000,000
+									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{elsa_info.number_of_users_format}}">
 									</div>
 									<div class="elsa-countup__label">
 
@@ -33,7 +33,7 @@
 									</div>
 							</div>
 							<div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
-									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{elsa_info.number_of_lessons}}">0,000,000
+									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{elsa_info.number_of_lessons_format}}">
 									</div>
 									<div class="elsa-countup__label">
 
@@ -45,7 +45,7 @@
 									</div>
 									<div class="elsa-countup__label">
 
-										{{elsa_info.number_of_rating_users}} {% trans "users rating" %}
+										{{elsa_info.number_of_rating_users_format}} {% trans "users rating" %}
 									</div>
 							</div>
 					</div>

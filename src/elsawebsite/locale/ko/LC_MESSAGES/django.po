@@ -1384,6 +1384,7 @@ msgstr "개의 레슨"
 msgid "ELSA PRO <br>pack for 1-year"
 msgstr "ELSA PRO의<br>1년 회원권"
 
+#, fuzzy
 msgid "Purchase 1-year pack"
 msgstr "1년 회원권 구매"
 
@@ -1605,7 +1606,6 @@ msgstr ""
 msgid "Mins"
 msgstr ""
 
-#, fuzzy
 msgid "Why ELSA Pro?"
 msgstr ""
 
@@ -1621,27 +1621,21 @@ msgstr ""
 msgid "ELSA Pro"
 msgstr ""
 
-#, fuzzy
 msgid "Ad-Free to Stay Focuses on Your Learning"
 msgstr ""
 
-#, fuzzy
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr ""
 
-#, fuzzy
 msgid "Daily Customized Coaching Program"
 msgstr ""
 
-#, fuzzy
 msgid "Track Your Progress and Achievements"
 msgstr ""
 
-#, fuzzy
 msgid "ELSA Pro Benefits"
 msgstr ""
 
-#, fuzzy
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
 msgstr ""
 
@@ -1653,55 +1647,42 @@ msgstr ""
 msgid "Ad-Free"
 msgstr ""
 
-#, fuzzy
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr ""
 
-#, fuzzy
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr ""
 
-#, fuzzy
 msgid "Daily Customized Learning Plans"
 msgstr ""
 
-#, fuzzy
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
 msgstr ""
 
-#, fuzzy
 msgid "Track Your Progress"
 msgstr ""
 
-#, fuzzy
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr ""
 
-#, fuzzy
 msgid "Anybody can speak English confidently"
 msgstr ""
 
-#, fuzzy
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
 msgstr ""
 
-#, fuzzy
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
 msgstr ""
 
-#, fuzzy
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
 msgstr ""
 
-#, fuzzy
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
 msgstr ""
 
-#, fuzzy
 msgid "Join millions speaking English more confidently with ELSA"
 msgstr ""
 
-#, fuzzy
 msgid "Average rating"
 msgstr ""
 
@@ -1741,7 +1722,6 @@ msgstr ""
 msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sounds and Various Topics.</span>"
 msgstr ""
 
-#, fuzzy
 msgid "Limited"
 msgstr ""
 
@@ -1777,7 +1757,6 @@ msgstr ""
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgstr ""
 
-#, fuzzy
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
 msgstr ""
 
@@ -1809,15 +1788,12 @@ msgstr ""
 msgid "Stars"
 msgstr ""
 
-#, fuzzy
 msgid "Average Rating"
 msgstr ""
 
-#, fuzzy
 msgid "Ratings"
 msgstr ""
 
-#, fuzzy
 msgid "Downloads"
 msgstr ""
 
@@ -1940,10 +1916,6 @@ msgstr ""
 
 #, fuzzy
 msgid "3000+"
-msgstr ""
-
-#, fuzzy
-msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr ""
 
 #, fuzzy
@@ -2496,6 +2468,7 @@ msgstr ""
 msgid "Start your %(trial_days)s-day Free Trial"
 msgstr ""
 
+#, fuzzy
 msgid "Next billing cycle price %(dprice)s"
 msgstr "다음 결제 기간가격 %(dprice)s"
 
@@ -2542,7 +2515,6 @@ msgstr ""
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
 
-#, fuzzy
 msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr ""
 
@@ -2570,7 +2542,6 @@ msgstr ""
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr ""
 
-#, fuzzy
 msgid "Anybody Can Speak English Confidently"
 msgstr ""
 
@@ -2970,23 +2941,18 @@ msgstr ""
 msgid "Bundle"
 msgstr ""
 
-#, fuzzy
 msgid "Record work meetings and receive immediate feedback"
 msgstr ""
 
-#, fuzzy
 msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
 msgstr ""
 
-#, fuzzy
 msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
 msgstr ""
 
-#, fuzzy
 msgid "Speech Analyzer Benefits"
 msgstr ""
 
-#, fuzzy
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
 msgstr ""
 
@@ -3010,7 +2976,6 @@ msgstr ""
 msgid "Vocabulary"
 msgstr ""
 
-#, fuzzy
 msgid "Practice real-life English"
 msgstr ""
 
@@ -3067,4 +3032,80 @@ msgstr "무료 %(trial_days)s일 시작"
 
 #, fuzzy
 msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
+msgstr ""
+
+#, fuzzy
+msgid "This email address is already linked to a Google account. Please login via Google."
+msgstr ""
+
+#, fuzzy
+msgid "This email address is already linked to a Apple account. Please login via Apple."
+msgstr ""
+
+#, fuzzy
+msgid "Hindi"
+msgstr ""
+
+#, fuzzy
+msgid "Congratulations on starting your journey to improve your English speaking skills with ELSA!"
+msgstr ""
+
+#, fuzzy
+msgid "Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\"> see the instruction here.</a>"
+msgstr ""
+
+#, fuzzy
+msgid "You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now."
+msgstr ""
+
+#, fuzzy
+msgid "If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content."
+msgstr ""
+
+#, fuzzy
+msgid "Just a heads-up!"
+msgstr ""
+
+#, fuzzy
+msgid "If you previously subscribed to a different subscription or to a free trial of ELSA Pro (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals."
+msgstr ""
+
+#, fuzzy
+msgid "To cancel your in-app subscriptions, <a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">click here for Apple</a> and <a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">here for Google.</a>"
+msgstr ""
+
+#, fuzzy
+msgid "To cancel a subscription subscribed from ELSA website, contact <a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a> with your account information for further assistance."
+msgstr ""
+
+#, fuzzy
+msgid "Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback."
+msgstr ""
+
+#, fuzzy
+msgid "CLICK TO<br>ACCESS"
+msgstr ""
+
+#, fuzzy
+msgid "HURRY UP!"
+msgstr ""
+
+#, fuzzy
+msgid "From Satisfied"
+msgstr ""
+
+#, fuzzy
+msgid "By Global Learners"
+msgstr ""
+
+#, fuzzy
+msgid "Why ELSA Premium?"
+msgstr ""
+
+#, fuzzy
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
+msgstr ""
+
+#, fuzzy
+msgid "Input your vouchers (voucher1,voucher2...)"
 msgstr ""
