@@ -1,25 +1,25 @@
 
 # Translation
 ### How to do translation: follow below steps
-0. Run makemessages command to generate new .po file (for 1 lang each time)
-1. Download file from Lokalise -> Compare and merge with the local file
-2. Upload .po file to Lokalise
-3. Run compilemessages command to generate new .mo file
+0. Run makemessages command to generate a new .po file (for 1 lang English)
+1. Upload English .po file to Lokalise -> ask someone to provide translation
+2. Download all language files from Lokalise -> Replace local files
+3. Run compilemessages command to generate new .mo files
 4. Commit your code
 
 ### Django Note
 
 ```shell
 # Make messages (avoid line break / clear fuzzy line)
-python manage.py makemessages --no-wrap --no-location --no-obsolete -s -l vi
+python manage.py makemessages --no-wrap --no-location --no-obsolete -s -l en
 
 # Review file .po
 - Remove fuzzy translation added automatic by Django: You can use **Regular Expression** `^\#, fuzzy`
-- Replace `"` with `&#34;`
-- Replace `%` with `&#37;`
+- For password rule keys: Replace `"` with `&#34;`
+- For password rule keys: Replace `%` with `&#37;`
 
 # Remember to check the change on .po file carefully before compiling
-python manage.py compilemessages -l vi
+python manage.py compilemessages
 ```
 
 ### Lokalise CLI
@@ -40,8 +40,8 @@ lokalise2 \
     --token <token> \
     --project-id "<project id>" \
     file upload \
-    --file "src/elsawebsite/locale/vi/LC_MESSAGES/django.po" \
-    --lang-iso vi \
+    --file "src/elsawebsite/locale/en/LC_MESSAGES/django.po" \
+    --lang-iso en \
     --tags "20220708" \
     --replace-modified
 ```
