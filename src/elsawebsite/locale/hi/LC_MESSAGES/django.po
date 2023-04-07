@@ -1666,7 +1666,7 @@ msgid "Make faster progress with full access to the latest and greatest from ELS
 msgstr "ELSA से लेटेस्ट और बेहतर के पूरे एक्सेस के साथ तेज़ी से प्रगति करें"
 
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "हमने 3,000 से ज़्यादा लेसन बनाए हैं जो अंग्रेज़ी उच्चारण में महारत हासिल करने के लिए आवश्यक 22 मुख्य हुनर में व्यवस्थित हैं"
+msgstr ""
 
 msgid "Ad-Free"
 msgstr "विज्ञापन-मुक्त"

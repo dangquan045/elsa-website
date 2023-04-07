@@ -1642,7 +1642,7 @@ msgid "Make faster progress with full access to the latest and greatest from ELS
 msgstr "Avance mais rápido com acesso total ao que há de melhor e mais recente do ELSA"
 
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "Criamos mais de 3.000 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês"
+msgstr "Criamos mais de 7.100 aulas que são organizadas nas 22 principais habilidades necessárias para dominar a pronúncia do inglês. Nossa equipe está constantemente desenvolvendo mais lições!"
 
 msgid "Ad-Free"
 msgstr "Anúncio grátis"
@@ -2884,9 +2884,8 @@ msgstr ""
 msgid "Practice real-life English"
 msgstr "Pratique inglês da vida real"
 
-#, fuzzy
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
-msgstr ""
+msgstr "Se você está aprendendo inglês para trabalho, estudos ou uso diário, nós temos tudo o que você precisa. Nosso conteúdo sempre se concentra em conversas e cenários da vida real!"
 
 #, fuzzy
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it`s an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
