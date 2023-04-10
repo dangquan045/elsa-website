@@ -2335,42 +2335,42 @@ class MomoFix(PaymentFix):
             # crm_id = payment_portal.MomoTweak.get_user_id(order_id)
             # return self.base_zoho(request, order_id, crm_id, method='MOMO')
 
-    def manual(self, request):
-        data = request.GET
-        _type = 'LEAD'
-        count_discount_code_applied = True
-        order_id = data.get('order_id')
-        crm_id = payment_portal.MomoTweak.get_user_id(order_id)
-        customer_name = data.get('customer_name')
-        customer_email = data.get('customer_email')
-        phone = data.get('phone')
-        membership = data.get('membership')
-        _type = data.get('type', _type)
-        discount_code = data.get('discount_code', 'TELVI')
-        currency = 'vnd'
-        lead_source = data.get('lead_source', 'unknown')
-        if data.get('requestId'):
-            requestId = data.get('requestId')
-            _ = payment_portal.MomoTweak.break_info(requestId)
-            try:
-                membership, phone, customer_email, discount_code, price_reducing_code, _type, name = _[:7]
-                lead_source = _[7]
-            except ValueError:
-                logger.warning(f'Old payoo payment {_}')
-                return render(request, self.get_fail_template('VN'),
-                              {"error_message": "Your payment did not go through. Please try again"})
-        order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
-        vnd_amount = amount_order
-        total_amount = self.convert_to_usd(amount_order, currency='vnd')
-        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
-        price_reducing_code = ''
-
-        return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
-                                   discount_percent,
-                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type,
-                                   order_id, crm_id,
-                                   lead_source=lead_source,
-                                   )
+    # def manual(self, request):
+    #     data = request.GET
+    #     _type = 'LEAD'
+    #     count_discount_code_applied = True
+    #     order_id = data.get('order_id')
+    #     crm_id = payment_portal.MomoTweak.get_user_id(order_id)
+    #     customer_name = data.get('customer_name')
+    #     customer_email = data.get('customer_email')
+    #     phone = data.get('phone')
+    #     membership = data.get('membership')
+    #     _type = data.get('type', _type)
+    #     discount_code = data.get('discount_code', 'TELVI')
+    #     currency = 'vnd'
+    #     lead_source = data.get('lead_source', 'unknown')
+    #     if data.get('requestId'):
+    #         requestId = data.get('requestId')
+    #         _ = payment_portal.MomoTweak.break_info(requestId)
+    #         try:
+    #             membership, phone, customer_email, discount_code, price_reducing_code, _type, name = _[:7]
+    #             lead_source = _[7]
+    #         except ValueError:
+    #             logger.warning(f'Old payoo payment {_}')
+    #             return render(request, self.get_fail_template('VN'),
+    #                           {"error_message": "Your payment did not go through. Please try again"})
+    #     order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
+    #     vnd_amount = amount_order
+    #     total_amount = self.convert_to_usd(amount_order, currency='vnd')
+    #     discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
+    #     price_reducing_code = ''
+    #
+    #     return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
+    #                                discount_percent,
+    #                                total_amount, vnd_amount, customer_name, customer_email, phone, _type,
+    #                                order_id, crm_id,
+    #                                lead_source=lead_source,
+    #                                )
 
     def base_log(self, request):
         data_post = request.GET.dict()
