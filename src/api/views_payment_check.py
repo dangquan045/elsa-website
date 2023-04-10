@@ -11,6 +11,7 @@ from api.models import TrackingLeadSource
 from api.views_payment_integration import BotCakeMomo
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment.paypal_payment import NewPayPal
+from elsawebsite.payment.vietnam_payment import MomoFix
 from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho
 from elsawebsite.utils.payment_check import check_momo_order
 from payoo.models import MomoOrder
@@ -251,11 +252,11 @@ class CheckMomo(View):
                 })
         else:
             if not crm_id:
-                render(request, self.template_path, {})
+                return render(request, self.template_path, {})
             else:
                 data, success_case = self.get_momo_data(crm_id)
                 if not success_case:
-                    render(request, self.template_path, {
+                    return render(request, self.template_path, {
                         'data': data,
                         'success': False
                     })
@@ -264,7 +265,7 @@ class CheckMomo(View):
                     try:
                         vouchers = self.get_voucher_data(order_id)
                         if vouchers:
-                            render(request, self.template_path, {
+                            return render(request, self.template_path, {
                                 'data': data,
                                 'voucher': vouchers,
                                 'success': True
@@ -278,7 +279,11 @@ class CheckMomo(View):
                 })
 
     def post(self, request):
-        pass
+        order_id = request.POST.get('order_id')
+        return self.rerun(request, order_id)
+
+    def rerun(self, request, order_id):
+        return MomoFix().base_momo_request_id(request, order_id)
 
 
 class RerunBotcakeMomo(View):
