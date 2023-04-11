@@ -1246,6 +1246,8 @@ class MomoReturn(BasePaymentMultiVN):
     _method = settings.MOMO_METHOD
     _country_code = 'VN'
     _default_currency = 'VND'
+    page_template = 'pages/payment/new-vn.html'
+    code_result_key = 'errorCode'
 
     def get(self, request):
         """
@@ -1256,77 +1258,40 @@ class MomoReturn(BasePaymentMultiVN):
         country = get_ip(request)
         # page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
-        partnerCode = request.GET.get('partnerCode', '')
-        accessKey = request.GET.get('accessKey', '')
-        requestId = request.GET.get('requestId', '')
-        amount = request.GET.get('amount', '')
-        order_id = request.GET.get('orderId', '')
-        orderInfo = request.GET.get('orderInfo', '')
-        orderType = request.GET.get('orderType', '')
-        transId = request.GET.get('transId', '')
-        message = request.GET.get('message', '')
-        localMessage = request.GET.get('localMessage', '')
-        responseTime = request.GET.get('responseTime', '')
-        errorCode = request.GET.get('errorCode', '')
-        payType = request.GET.get('payType', '')
-        extraData = request.GET.get('extraData', '')
-        signature = request.GET.get('signature', '')
-
-        serectkey = settings.MOMO_SECRET_KEY
-        rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-                       + "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
-                       + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
-                       + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-                       + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
-        h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
-        check_signature = h.hexdigest()
-        if signature != check_signature:
+        data_get = request.GET.dict()
+        if not self.check_signature(data_get):
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
-
-        if errorCode == '0':
-            _ = payment_portal.MomoTweak.break_info(requestId)
-            try:
-                membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
-                lead_source = _[7]
-                if lead_source == 'CB_Direct':
-                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
-            except ValueError:
-                logger.warning(f'Old payoo payment {_}')
-                return render(request, fail_template,
-                              {"error_message": "Your payment did not go through. Please try again"})
-            name = extraData
-            # crm_id, session = self._tweak.get_crm_id_and_session(order_id)
-            # crm_id = payment_portal.MomoTweak.get_user_id(order_id)
+        errorCode = data_get.get(self.code_result_key, '')
+        order_id = data_get.get('orderId', '')
+        amount = data_get.get('amount', '')
+        if str(errorCode) == '0':
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
                 self._tweak.get_user_info_v2(order_id)
+            if lead_source == 'CB_Direct':
+                return redirect('https://m.me/elsaspeakvn?ref=thank-you')
             return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
                                 c_email=payer_email, c_phone=phone)
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
-    def process(self, request, data_post):
-        device = get_device(request)
-        logger.debug("device: ", device)
-
-        page_template = 'pages/payment/new-vn.html'
-
-        partnerCode = data_post.get('partnerCode')
-        accessKey = data_post.get('accessKey')
-        requestId = data_post.get('requestId')
-        amount = data_post.get('amount')
-        order_no = data_post.get('orderId')
-        orderInfo = data_post.get('orderInfo')
-        orderType = data_post.get('orderType')
-        transId = data_post.get('transId')
-        message = data_post.get('message')
-        localMessage = data_post.get('localMessage')
-        responseTime = data_post.get('responseTime')
-        errorCode = data_post.get('errorCode')
-        payType = data_post.get('payType')
-        extraData = data_post.get('extraData').strip()
-        signature = data_post.get('signature')
+    def check_signature(self, data_post):
+        partnerCode = data_post.get('partnerCode', '')
+        accessKey = data_post.get('accessKey', '')
+        requestId = data_post.get('requestId', '')
+        amount = data_post.get('amount', '')
+        order_no = data_post.get('orderId', '')
+        orderInfo = data_post.get('orderInfo', '')
+        orderType = data_post.get('orderType', '')
+        transId = data_post.get('transId', '')
+        message = data_post.get('message', '')
+        localMessage = data_post.get('localMessage', '')
+        responseTime = data_post.get('responseTime', '')
+        errorCode = data_post.get(self.code_result_key, '')
+        payType = data_post.get('payType', '')
+        extraData = data_post.get('extraData', '').strip()
+        signature = data_post.get('signature', '')
 
         serectkey = settings.MOMO_SECRET_KEY
         rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
@@ -1342,56 +1307,70 @@ class MomoReturn(BasePaymentMultiVN):
         if signature != check_signature:
             logger.warning(
                 f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+            return False
+        else:
+            return True
+
+    def process(self, request, data_post):
+        # TODO: save post data to track fail reason
+        device = get_device(request)
+        logger.debug("device: ", device)
+
+        page_template = self.page_template
+        errorCode = data_post.get(self.code_result_key, '')
+        order_no = data_post.get('orderId', '')
+        amount = data_post.get('amount', '')
+
+        if not self.check_signature(data_post):
             return render(request, page_template,
                           {"error_message": "Your payment did not go through. Please try again"})
-
-        if errorCode == '0':
-            try:
-                # voucher_created = voucher_util.check_voucher_created(order_id)
-                voucher_list = voucher_util.get_voucher_list(order_no)
-            except Exception as e:
-                logger.exception("/notify_momo: check_voucher_created {}".format(order_no))
-                voucher_list = False
-            vnd_amount = amount
-            # crm_id, session = self._tweak.get_crm_id_and_session(order_no)
-            # membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            #     self._tweak.break_info(session)
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                self._tweak.get_user_info_v2(order_no)
-            if not voucher_list:
-                quantity = 1
-                device = ''
-                method = self._method
-                currency = self._default_currency
-                customer_email = payer_email
-                customer_name = name
-                payment_info = {
-                    'data': data_post,
-                    'data_order': self._tweak.get_data(order_no),
-                }
-                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                    customer_email, phone,
-                                                    lead_source, discount_code, price_reducing_code, membership,
-                                                    quantity,
-                                                    vnd_amount, currency.lower(),
-                                                    device, method, payment_info, check_voucher_created=False)
-                name = 'quý khách hàng'
-                customer_email = 'EMAIL'
-                return render(request, page_template,
-                              {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': discount_code, "is_auto_redeem": False,
-                               "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
-            else:
-                name = 'quý khách hàng'
-                customer_email = 'EMAIL'
-                return render(request, page_template,
-                              {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                               'discount_code': 'discount_code', "is_auto_redeem": False,
-                               "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
+        if str(errorCode) == '0':
+            return self.process_successful_case(request, order_no, amount, data_post)
         else:
             logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,
                           {"error_message": "Your payment did not go through. Please try again"})
+
+    def process_successful_case(self, request, order_no, amount, data_post):
+        try:
+            # voucher_created = voucher_util.check_voucher_created(order_id)
+            voucher_list = voucher_util.get_voucher_list(order_no)
+        except Exception as e:
+            logger.exception("/notify_momo: check_voucher_created {}".format(order_no))
+            voucher_list = False
+        vnd_amount = amount
+        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            self._tweak.get_user_info_v2(order_no)
+        if not voucher_list:
+            quantity = 1
+            device = ''
+            method = self._method
+            currency = self._default_currency
+            customer_email = payer_email
+            customer_name = name
+            payment_info = {
+                'data': data_post,
+                'data_order': self._tweak.get_data(order_no),
+            }
+            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                vnd_amount, currency.lower(),
+                                                device, method, payment_info, check_voucher_created=False)
+            name = 'quý khách hàng'
+            customer_email = 'EMAIL'
+            return render(request, self.page_template,
+                          {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                           'discount_code': discount_code, "is_auto_redeem": False,
+                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
+        else:
+            name = 'quý khách hàng'
+            customer_email = 'EMAIL'
+            return render(request, self.page_template,
+                          {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                           'discount_code': 'discount_code', "is_auto_redeem": False,
+                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
 
     def gen_voucher_for_new_case(self, order_no, crm_id, membership, quantity, discount_percent, discount_code,
                                  amount, vnd_amount, price_reducing_code, lead_source,
@@ -1418,6 +1397,58 @@ class MomoReturn(BasePaymentMultiVN):
             return self.process(request, request.POST.dict())
         except:
             logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
+            raise
+
+
+class MomoPostPaidNotify(MomoReturn):
+    _method = settings.MOMO_POSTPAID_METHOD
+    code_result_key = 'resultCode'  # https://developers.momo.vn/v3/vi/docs/payment/api/result-handling/resultcode/
+
+    def post(self, request):
+        logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
+        try:
+            return self.process(request, json.loads(request.body.decode('utf-8')))
+        except:
+            logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
+            raise
+
+    def check_signature(self, data_post):
+        #  https://developers.momo.vn/v3/vi/docs/payment/api/buynowpaylater/pay-later/#xử-lý-kết-quả-thanh-toán
+        # https://developers.momo.vn/v3/vi/docs/payment/api/result-handling/notification/#processing-payment-result
+        partnerCode = data_post.get('partnerCode', '')
+        requestId = data_post.get('requestId', '')
+        amount = data_post.get('amount', '')
+        orderId = data_post.get('orderId', '')
+        orderInfo = data_post.get('orderInfo', '')
+        orderType = data_post.get('orderType', '')
+        transId = data_post.get('transId', '')
+        message = data_post.get('message', '')
+        localMessage = data_post.get('localMessage', '')
+        responseTime = data_post.get('responseTime', '')
+        resultCode = data_post.get(self.code_result_key, '')
+        payType = data_post.get('payType', '')
+        extraData = data_post.get('extraData', '').strip()
+        signature = data_post.get('signature', '')
+
+        serectkey = settings.MOMO_SECRET_KEY
+        access_key = settings.MOMO_ACCESS_KEY
+        raw_signature = f'accessKey={access_key}&amount={amount}&extraData={extraData}&message={message}' \
+                        f'&orderId={orderId}&orderInfo={orderInfo}&orderType={orderType}&partnerCode={partnerCode}' \
+                        f'&payType={payType}&requestId={requestId}&responseTime={responseTime}&' \
+                        f'resultCode={resultCode}&transId={transId}'
+
+        print('MomoReturn rawSignature {}'.format(raw_signature))
+        h = hmac.new(serectkey.encode(), raw_signature.encode(), hashlib.sha256)
+        check_signature = h.hexdigest()
+
+        if signature != check_signature:
+            print(
+                f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+            return False
+        else:
+            print(
+                f'MomoReturn Post :: signature {signature} == check_signature {check_signature}')
+            return True
 
 
 class PayooNotify(BasePaymentMultiVN):
