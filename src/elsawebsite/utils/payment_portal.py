@@ -565,7 +565,11 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
     }
     momo_endpoint = settings.MOMO_ENDPOINT
     response = requests.post(momo_endpoint, json=body)
-    logger.info(response.text)
+    try:
+        if not response.json().get('payUrl'):
+            logger.warning(f'Momo API do not return pay url {response.text} body {body}')
+    except:
+        logger.warning(f'Momo API do not return json {response.text} body {body}')
     return json.loads(response.text)['payUrl']
 
 
@@ -578,7 +582,7 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
 
-    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
+    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/postpaid-momo"
     notify_url = f"{settings.DOMAIN}/payment/notify_postpaid_momo"
 
     session = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
@@ -655,12 +659,11 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
         body["items"] = items
     momo_endpoint = settings.MOMO_POSTPAID_ENDPOINT
     response = requests.post(momo_endpoint, json=body)
-
-    print(response.text)
-    print(response.json()['message'])
-    print(f"Invalid signature. Check raw signature before signed. Raw data before hash: Invalid signature. Check raw signature before signed. Raw data before hash: {raw_signature}")
-    print(body)
-    print(raw_signature)
+    try:
+        if not response.json().get('payUrl'):
+            logger.warning(f'Momo Postpaid API do not return pay url {response.text} body {body}')
+    except:
+        logger.warning(f'Momo Postpaid API do not return json {response.text} body {body}')
     return json.loads(response.text)['payUrl']
 
 
