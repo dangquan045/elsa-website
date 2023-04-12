@@ -1327,7 +1327,7 @@ class MomoReturn(BasePaymentMultiVN):
         if str(errorCode) == '0':
             return self.process_successful_case(request, order_no, amount, data_post)
         else:
-            logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
+            logger.warning(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
@@ -1437,16 +1437,16 @@ class MomoPostPaidNotify(MomoReturn):
                         f'&payType={payType}&requestId={requestId}&responseTime={responseTime}&' \
                         f'resultCode={resultCode}&transId={transId}'
 
-        print('MomoReturn rawSignature {}'.format(raw_signature))
+        # print('MomoReturn rawSignature {}'.format(raw_signature))
         h = hmac.new(serectkey.encode(), raw_signature.encode(), hashlib.sha256)
         check_signature = h.hexdigest()
 
         if signature != check_signature:
-            print(
+            logger.warning(
                 f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
             return False
         else:
-            print(
+            logger.warning(
                 f'MomoReturn Post :: signature {signature} == check_signature {check_signature}')
             return True
 
