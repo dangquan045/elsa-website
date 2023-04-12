@@ -579,12 +579,12 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
     serect_key = settings.MOMO_SECRET_KEY
 
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
-    notify_url = f"{settings.DOMAIN}/notify_momo"
+    notify_url = f"{settings.DOMAIN}/payment/notify_postpaid_momo"
 
-    request_id = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
+    session = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
                                         name,
                                         lead_source)
-    order_id = MomoTweak.create_order_no(crm_id, session=request_id,
+    order_id = MomoTweak.create_order_no(crm_id, session=session,
                                          data={
                                              "crm_id": crm_id,
                                              "membership": membership,
@@ -600,10 +600,10 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
                                              "combo": combo,
                                              "data_type": data_type,
                                              "order_description": order_description,
-                                             "method": settings.MOMO_METHOD,
+                                             "method": settings.MOMO_POSTPAID_METHOD,
                                          }
                                          )
-
+    request_id = order_id
     request_type = "payWithVTS"
     extra_data = name.strip()
     raw_signature = "accessKey=" + str(access_key) + "&amount=" + str(_amount) + "&extraData=" + str(extra_data) + "&ipnUrl=" \
@@ -655,7 +655,12 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
         body["items"] = items
     momo_endpoint = settings.MOMO_POSTPAID_ENDPOINT
     response = requests.post(momo_endpoint, json=body)
-    # print(response.text)
+
+    print(response.text)
+    print(response.json()['message'])
+    print(f"Invalid signature. Check raw signature before signed. Raw data before hash: Invalid signature. Check raw signature before signed. Raw data before hash: {raw_signature}")
+    print(body)
+    print(raw_signature)
     return json.loads(response.text)['payUrl']
 
 
