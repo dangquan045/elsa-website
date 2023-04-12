@@ -15,7 +15,7 @@ def check_momo_order(order_id, request_id=None):
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
-    momo_endpoint = 'https://payment.momo.vn/v2/gateway/api/query'
+    momo_endpoint = settings.MOMO_CHECKING_ENDPOINT  # 'https://payment.momo.vn/v2/gateway/api/query'
     raw_signature = f'accessKey={access_key}&orderId={order_id}&partnerCode={partner_code}&requestId={request_id}'
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
