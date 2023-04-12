@@ -123,6 +123,34 @@ payment.payWithMomo = function () {
     }
 }
 
+payment.payWithMomoPostPaid = function () {
+    if (payment.orderInformation.postpaid_momo_url) {
+        location.href = payment.orderInformation.postpaid_momo_url;
+    } else {
+        // add voucher to check discount
+        addVoucherToOrder();
+        $.ajax({
+            type: "GET",
+            url: '/payment/check-discount-postpaid-momo',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                if (result.postpaid_momo_url) {
+                    location.href = result.postpaid_momo_url;
+                }
+                else {
+                    swal({
+                        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+                        text: `Có một lỗi đã xảy ra: ${result.message}. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ`,
+                        icon: "error"
+                    });
+                }
+            }
+        });
+    }
+}
+
+
 payment.payWithPayoo = function () {
     if ($('form#frmPayByPayoo input[name=OrdersForPayoo]').val()) {
         $('#frmPayByPayoo').submit();
@@ -298,6 +326,8 @@ payment.Order = function () {
         payment.payWithShopeeQRCode();
     } else if (payment.method === 9) {
         payment.payWithShopeeMobile();
+    } else if (payment.method === 10) {
+        payment.payWithMomoPostPaid();
     } else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +

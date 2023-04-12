@@ -263,7 +263,7 @@ class DiscountAPI(BaseLeadView):
                 }
             if data['method'] == settings.MOMO_POSTPAID_METHOD:
                 _momo_postpaid = {
-                    'momo_url':
+                    'postpaid_momo_url':
                     payment_portal.generate_postpaid_momo_url(data['crm_id'], data['membership'], new_price,
                                                               order_description,
                                                               data['discount_code'], data['email'], data['phone'],
