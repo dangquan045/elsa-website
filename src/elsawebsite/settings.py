@@ -415,6 +415,7 @@ BOTCAKE_MOMO_METHOD = 'botcake_momo'
 
 MOMO_POSTPAID_ENDPOINT = os.getenv('MOMO_POSTPAID_ENDPOINT', 'https://test-payment.momo.vn/v2/gateway/api/create')
 MOMO_POSTPAID_METHOD = 'postpaid_momo'
+MOMO_CHECKING_ENDPOINT = os.getenv('MOMO_CHECKING_ENDPOINT', 'https://test-payment.momo.vn/v2/gateway/api/query')
 
 
 FUNDIIN_DOMAIN = os.getenv('FUNDIIN_DOMAIN', 'https://fundiin.vn/api')

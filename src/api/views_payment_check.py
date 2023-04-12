@@ -240,15 +240,28 @@ class CheckMomo(View):
             if data and data[1].get('resultCode') == 0:
                 success = True
                 order_id = data[0]
+                try:
+                    vouchers = self.get_voucher_data(order_id)
+                    if vouchers:
+                        return render(request, self.template_path, {
+                            'data': data,
+                            'voucher': vouchers,
+                            'success': True,
+                            'message': 'This is a successful payment and vouchers were generated'
+                        })
+                except:
+                    pass
                 return render(request, self.template_path, {
                     'data': data,
                     'success_order_id': order_id,
-                    'success': success
+                    'success': success,
+                    'message': 'The user paid successfully'
                 })
             else:
                 return render(request, self.template_path, {
                     'data': data,
-                    'success': False
+                    'success': False,
+                    'message': 'The payment was not successful'
                 })
         else:
             if not crm_id:
@@ -258,7 +271,8 @@ class CheckMomo(View):
                 if not success_case:
                     return render(request, self.template_path, {
                         'data': data,
-                        'success': False
+                        'success': False,
+                        'message': 'There is not any payment that was successful'
                     })
                 else:
                     order_id = success_case[0]
@@ -268,14 +282,16 @@ class CheckMomo(View):
                             return render(request, self.template_path, {
                                 'data': data,
                                 'voucher': vouchers,
-                                'success': True
+                                'success': True,
+                                'message': 'There is 1 successful payment and vouchers were generated'
                             })
                     except:
                         pass
                 return render(request, self.template_path, {
                     'data': data,
                     'success_order_id': order_id,
-                    'success': True
+                    'success': True,
+                    'message': 'There is 1 successful payment and vouchers were not generated'
                 })
 
     def post(self, request):
