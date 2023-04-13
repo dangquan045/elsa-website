@@ -139,14 +139,16 @@ payment.payWithMomoPostPaid = function () {
                     location.href = result.postpaid_momo_url;
                 }
                 else {
-                    swal({
-                        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
-                        text: `Có một lỗi đã xảy ra: ${result.message}. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ`,
-                        icon: "error"
-                    });
+                    showError()
                 }
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+                logError('postpaid momo error', {error: errorMessage});
+                showError()
             }
-        });
+        })
+
+        
     }
 }
 
