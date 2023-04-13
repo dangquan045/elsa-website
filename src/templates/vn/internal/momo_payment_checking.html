@@ -35,57 +35,69 @@
         <![endif]-->
         <div class="container">
             {% if message %}
-            <p>Note: {{message}}</p>
+            <fieldset class="border p-2">
+                <legend class="float-none w-auto p-2"><h1>Result/Re-run</h1></legend>
+                <p>Note: {{message}}</p>
+                {% if data %}
+                <fieldset class="border p-2">
+                    <legend class="float-none w-auto p-2">Payment Information</legend>
+                    <pre><code>{{data}}</code></pre>
+                </fieldset>
+                {% endif %}
+                {% if success %}
+                <div class="box">
+                    <h4>If the payment has not been processed, check the order_id and click Re-run button</h4>
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label" for="order_id">Order ID</label>
+                            <input class="form-control" type="text" name="order_id" value="{{success_order_id}}">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Re-run</button>
+                    </form>
+                </div>
+                {% endif %}
+            </fieldset>
+            <hr>
+            <hr>
+            <hr>
             {% endif %}
-            {% if data %}
-            <pre><code>{{data}}</code></pre>
-            {% endif %}
-            {% if success %}
-            <div class="box">
-                <h3>If payment has not been processed, check the order_id and click Re-run button</h3>
-                <form method="POST">
-                    <div class="mb-3">
-                        <label class="form-label" for="order_id">Order ID</label>
-                        <input class="form-control" type="text" name="order_id" value="{{order_id}}">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Re-run</button>
-                </form>
-            </div>
-            {% endif %}
-        
-            <div class="box">
-                <h3>If you have Momo Order input it here and hit Check button</h3>
-                <form method="GET">
-                    <div class="mb-3">
-                        <label class="form-label" for="order_id">Order ID</label>
-                        <input class="form-control" type="text" name="order_id">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Check</button>
-                </form>
-            </div>
-            <h1>OR</h1>
-            <div class="box">
-                <h3>If you do not have Momo Order input CRM ID here and hit Check button</h3>
-                <form method="GET">
-                    <div class="mb-3">
-                        <label class="form-label" for="crm_id">CRM ID</label>
-                        <input class="form-control" type="text" name="crm_id">
-                    </div>
-                    <div class="form-check-inline">
-                        <input class="form-check-input" type="radio" name="crm_type" id="crm_type1" checked>
-                        <label class="form-check-label" for="crm_type1">
-                          Lead
-                        </label>
-                      </div>
-                    <div class="form-check-inline">
-                        <input class="form-check-input" type="radio" name="crm_type" id="crm_type2">
-                        <label class="form-check-label" for="crm_type2">
-                          Deal
-                        </label>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Check</button>
-                </form>
-            </div>
+            <fieldset class="border p-2">
+                <legend class="float-none w-auto p-2"><h1>Check Momo Order</h1></legend>
+                <p>You can check by order_id or crm_id</p>
+                <div class="box">
+                    <h4>If you have Momo Order input it here and hit Check button</h4>
+                    <form method="GET">
+                        <div class="mb-3">
+                            <label class="form-label" for="order_id">Order ID</label>
+                            <input class="form-control" type="text" name="order_id">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Check</button>
+                    </form>
+                </div>
+                <h2>OR</h2>
+                <div class="box">
+                    <h4>If you do not have Momo Order input CRM ID here and hit Check button</h4>
+                    <form method="GET">
+                        <div class="mb-3">
+                            <label class="form-label" for="crm_id">CRM ID</label>
+                            <input class="form-control" type="text" name="crm_id">
+                        </div>
+                        <!-- <div class="form-check-inline">
+                            <input class="form-check-input" type="radio" name="crm_type"  value="lead"  id="crm_type1" checked>
+                            <label class="form-check-label" for="crm_type1">
+                            Lead
+                            </label>
+                        </div>
+                        <div class="form-check-inline">
+                            <input class="form-check-input" type="radio" name="crm_type"   value="deal" id="crm_type2">
+                            <label class="form-check-label" for="crm_type2">
+                            Deal
+                            </label>
+                        </div> -->
+                        <button type="submit" class="btn btn-primary">Check</button>
+                    </form>
+                </div>
+            </fieldset>
         </div>
     </body>
 </html>
