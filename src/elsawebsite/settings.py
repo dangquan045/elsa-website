@@ -524,7 +524,7 @@ if ELSA_STAGE == 'staging':
     ])
 if ELSA_STAGE == 'development':
     DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
-
+BASE_URL = SESSION_COOKIE_DOMAIN
 PAYOO_API = os.getenv('PAYOO_API', 'https://www.payoo.vn/v2/paynow/order/create')
 
 # ZOHO CRM CREDS
