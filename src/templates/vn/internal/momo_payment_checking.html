@@ -44,6 +44,12 @@
                     <pre><code>{{data}}</code></pre>
                 </fieldset>
                 {% endif %}
+                {% if voucher %}
+                <fieldset class="border p-2">
+                    <legend class="float-none w-auto p-2">Vouchers</legend>
+                    <pre><code>{{voucher}}</code></pre>
+                </fieldset>
+                {% else %}
                 {% if success %}
                 <div class="box">
                     <h4>If the payment has not been processed, check the order_id and click Re-run button</h4>
@@ -55,6 +61,7 @@
                         <button type="submit" class="btn btn-primary">Re-run</button>
                     </form>
                 </div>
+                {% endif %}
                 {% endif %}
             </fieldset>
             <hr>

@@ -247,7 +247,7 @@ class CheckMomo(View):
                             'data': data,
                             'voucher': vouchers,
                             'success': True,
-                            'message': 'This is a successful payment and vouchers were generated'
+                            'message': 'This is a successful payment. Vouchers were generated, no need to re-run',
                         })
                 except:
                     pass
