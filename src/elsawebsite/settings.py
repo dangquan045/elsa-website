@@ -514,8 +514,10 @@ TWILIO_SID = os.getenv('TWILIO_SID')
 TWILIO_TOKEN = os.getenv('TWILIO_TOKEN')
 MERCHANT_ID = os.getenv('MERCHANT_ID')
 DOMAIN = os.getenv('DOMAIN', 'https://elsaspeak.com')
+SESSION_COOKIE_DOMAIN = 'elsaspeak.com'
 if ELSA_STAGE == 'staging':
     DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
+    SESSION_COOKIE_DOMAIN = 'web-stag.elsanow.co'
     CORS_ORIGIN_WHITELIST.extend([
         "https://vn-stag.elsaspeak.com",
         'https://elsaspeak.com'
