@@ -116,7 +116,9 @@
         </div>
         <div class="col-xs-12 payment-method">
             {% include "vn/payment/section/mobile/payoo.html" %}
+            {% if not configuration_global or not configuration_global.hide_vts_momo %}
             {% include "vn/payment/section/mobile/momo_postpaid.html" %}
+            {% endif %}
             {% include "vn/payment/section/mobile/momo.html" %}
             {% include "vn/payment/section/mobile/shopee-qr.html" %}
             {% if allow_payoo_qr %}
