@@ -43,7 +43,7 @@ class ConfigEdit(View):
     _template = 'vn/edit_form_configuration.html'
     key = CONFIGURATION_GLOBAL_KEY
     allow_keys = ['affiliate_vn', 'shopee_discount', 'payment_vn_online_discount_hook', "THBVND",
-                  'payment_th_online_discount_hook']
+                  'payment_th_online_discount_hook', 'hide_vts_momo']
 
     def get(self, request):
         context = {
