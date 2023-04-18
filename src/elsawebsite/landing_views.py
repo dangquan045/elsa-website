@@ -8,6 +8,7 @@ from django.views import View
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.utils import set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
+from elsawebsite.utils.currency_format import currency_mapping
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.payment_portal import get_payment_product
 from elsawebsite.utils import s3
@@ -50,7 +51,7 @@ def _inject_payment_prices(discount_code, products):
                         package_name = product['interval'] + '_credit' + PACKAGE_POSTFIX_MAP.get(product['product_type'], '')
                     else:
                         package_name = product['interval'] + '_credit'
-                    if (package_name in products['base_prices']) and (products['currency'] == product['currency']):
+                    if (package_name in products['base_prices']) and (currency_mapping(products['currency']) == product['currency'].upper()):
                         products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
                         products['discount_prices'][package_name] = _format_number(product['price'])

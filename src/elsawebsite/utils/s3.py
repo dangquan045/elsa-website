@@ -6,6 +6,8 @@ import boto3
 import json
 import logging
 from django.conf import settings
+
+from elsawebsite.utils.currency_format import currency_mapping
 from elsawebsite.utils.redis import mem_cache
 
 logger = logging.getLogger(__name__)
@@ -102,12 +104,14 @@ class Converter:
 
     def get_cc_ration(self, c1, c2):
         # return r: 1xc1 = rxc2 => r = c1/c2 = (USD/c2)/(USD/c1) = r2/r1
-        c1 = c1.upper()
-        c2 = c2.upper()
-        if c1 == 'RP':
-            c1 = 'IDR'
-        if c2 == 'RP':
-            c2 = 'IDR'
+        # c1 = c1.upper()
+        # c2 = c2.upper()
+        # if c1 == 'RP':
+        #     c1 = 'IDR'
+        # if c2 == 'RP':
+        #     c2 = 'IDR'
+        c1 = currency_mapping(c1)
+        c2 = currency_mapping(c2)
         _currency_ratio = currency_ratio()
         if (
                 f"{c1}{c2}" not in _currency_ratio.get('quotes', {})
@@ -121,9 +125,10 @@ class Converter:
             return 1/float(_currency_ratio['quotes'][f"{c2}{c1}"])
 
     def get_usd_ratio(self, currency='usd'):
-        currency = currency.upper()
-        if currency == 'RP':
-            currency = 'IDR'
+        # currency = currency.upper()
+        # if currency == 'RP':
+        #     currency = 'IDR'
+        currency = currency_mapping(currency)
         _currency_ratio = currency_ratio()
         if (
                 not _currency_ratio.get('success')
