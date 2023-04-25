@@ -93,6 +93,7 @@ urlpatterns = [
     url(r"^profile", views_account.ProfileView.as_view(), name="profile"),
     # url(r"^vietcetera-token", views.FPTGetCode.as_view(), name="vietcetera-token"),
     url(r"^partner/registry$", views.PartnerRegistry.as_view(), name="partner-registry"),
+    url(r"^partner/registry-new$", views.PartnerRegistryNew.as_view(), name="partner-registry-new"),
     url(r"^shopee-payment-status$", views.ShopeePayStatus.as_view(), name="shopeepay-status"),
     url(r"^proxy/pronounce", views_proxy.SpeechAPI.as_view(), name="proxy-pronounce"),
     url(r"^contact/submit$", views.ContactSubmit.as_view(), name="contact-submit"),
