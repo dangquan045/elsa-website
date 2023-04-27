@@ -147,6 +147,7 @@ class HubSpotTool:
                         "firstname": first_name,
                         "lastname": last_name,
                         "mobilephone": client_phone_number,
+                        "phone": client_phone_number,
                         "jobtitle": job_title,
                         "message": message,
                         "number_of_employees": company_kwargs.get("company_size", 0),
