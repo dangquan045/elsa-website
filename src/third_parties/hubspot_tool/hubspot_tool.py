@@ -21,7 +21,7 @@ from .exceptions import (
     MissingConfiguration,
     DuplicateDataError,
 )
-from .settings import HUBSPOT_API_KEY
+from .settings import HUBSPOT_API_KEY, HUBSPOT_ACCESS_TOKEN
 logger = logging.getLogger(__name__)
 
 
@@ -29,10 +29,11 @@ class HubSpotTool:
     client: hubspot.Client
 
     def __init__(self):
-        if not HUBSPOT_API_KEY:
-            raise MissingConfiguration("Missing HUBSPOT_API_KEY configuration")
+        if not HUBSPOT_ACCESS_TOKEN:
+            raise MissingConfiguration("Missing HUBSPOT_ACCESS_TOKEN configuration")
         self.client = hubspot.Client.create(
-            api_key=HUBSPOT_API_KEY
+            # api_key=HUBSPOT_API_KEY,
+            access_token=HUBSPOT_ACCESS_TOKEN,
         )
 
     def search_by_company_name(self, company_name: str) -> list:
