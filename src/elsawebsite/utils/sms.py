@@ -43,6 +43,8 @@ class SMS:
             "to": phone,
             # "sender_id": "+84814538798",
         }
+        if phone.startswith('+44'):  # UK - not allow international long code -> use Alphanumeric Sender IDs
+            payload['sender_id'] = settings.SMS_ALPHANUMERIC_SENDER_IDS
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {settings.SMS_TO_KEY}'
@@ -57,10 +59,12 @@ class SMS:
         account_sid = settings.TWILIO_SID
         auth_token = settings.TWILIO_TOKEN
         client = Client(account_sid, auth_token)
-
+        from_ = '+19099134771'
+        if phone.startswith('+44'):  # UK - not allow international long code -> use Alphanumeric Sender IDs
+            from_ = settings.SMS_ALPHANUMERIC_SENDER_IDS
         message = client.messages.create(
             body=message,
-            from_='+19099134771',
+            from_=from_,
             to=phone
         )
         logger.info(f'twilio {message.__dict__}')
@@ -74,7 +78,7 @@ class SMS:
             MessageAttributes={
                 'AWS.SNS.SMS.SenderID': {
                     'DataType': 'String',
-                    'StringValue': "ELSA"
+                    'StringValue': settings.SMS_ALPHANUMERIC_SENDER_IDS
                 },
                 'AWS.SNS.SMS.SMSType': {
                     'DataType': 'String',
