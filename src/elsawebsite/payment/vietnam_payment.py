@@ -30,7 +30,8 @@ from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
-    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak
+    generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
+    My2C2PIndoTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -1958,6 +1959,7 @@ class My2C2PReturn(BasePaymentMultiVN):
     _tweak = My2C2PVietnamTweak
     _method = settings.MY2C2P_VIETNAM_METHOD
     _merchant = settings.MY2C2P_VIETNAM_MERCHANT_ID
+    _secret = settings.MY2C2P_VIETNAM_SECRET
     _default_discount_code = 'THTEL'
     _country_code = 'TH'
     _default_currency = 'THB'
@@ -2010,43 +2012,6 @@ class My2C2PReturn(BasePaymentMultiVN):
 
 
 class My2C2PNotify(My2C2PReturn):
-    _tweak = My2C2PVietnamTweak
-    _method = settings.MY2C2P_VIETNAM_METHOD
-    _merchant = settings.MY2C2P_VIETNAM_MERCHANT_ID
-    _default_discount_code = 'THTEL'
-    _country_code = 'TH'
-    _default_currency = 'THB'
-    _agent = ''
-    _currency_key = 'currencyCode'
-    _amount_key = 'amount'
-    _order_no_key = 'invoiceNo'
-    _merchant_key = 'merchantID'
-    _country_key = ''
-    _status_key = 'respCode'
-    _expected_status = ["0000"]
-    # BE payment response
-    # {
-    #     "merchantID": "JT04",
-    #     "invoiceNo": "280520075921",
-    #     "cardNo": "411111XXXXXX1111",
-    #     "amount": "230.87",
-    #     "currencyCode": "THB",
-    #     "tranRef": "2868821",
-    #     "referenceNo": "2785703",
-    #     "approvalCode": "531484",
-    #     "eci": "05",
-    #     "transactionDateTime": "20200528080508",
-    #     "respCode": "0000",
-    #     "respDesc": "Success"
-    # }
-    # FE payment response
-    # {
-    #     "invoiceNo": "280520075921",
-    #     "channelCode": "CC",
-    #     "respCode": "2000",
-    #     "respDesc": "Transaction is completed, please do payment inquiry request for full payment information."
-    # }
-
     def verify_data(self, data_post):
         # TODO: write verify function
         return True
@@ -2140,7 +2105,7 @@ class My2C2PNotify(My2C2PReturn):
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
-                                                amount, currency.lower(),
+                                                amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
 
             return HttpResponse(json.dumps({
@@ -2156,13 +2121,49 @@ class My2C2PNotify(My2C2PReturn):
     def post(self, request):
         try:
             res = json.loads(request.body)
-            return self.process(request,  jwt.decode(res['payload'], settings.MY2C2P_VIETNAM_SECRET, algorithms=["HS256"]))
+            return self.process(request,  jwt.decode(res['payload'], self._secret, algorithms=["HS256"]))
         except:
             logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
                 "debug_msg": 'exception',
             }), content_type='application/json')
+
+
+class My2C2PReturnID(My2C2PReturn):
+    _tweak = My2C2PIndoTweak
+    _method = settings.MY2C2P_INDO_METHOD
+    _merchant = settings.MY2C2P_INDO_MERCHANT_ID
+    _secret = settings.MY2C2P_INDO_SECRET
+    _default_discount_code = 'IDTEL'
+    _country_code = 'ID'
+    _default_currency = 'RP'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
+
+
+class My2C2PNotifyID(My2C2PNotify):
+    _tweak = My2C2PIndoTweak
+    _method = settings.MY2C2P_INDO_METHOD
+    _merchant = settings.MY2C2P_INDO_MERCHANT_ID
+    _secret = settings.MY2C2P_INDO_SECRET
+    _default_discount_code = 'IDTEL'
+    _country_code = 'ID'
+    _default_currency = 'IDR'
+    _agent = ''
+    _currency_key = 'currencyCode'
+    _amount_key = 'amount'
+    _order_no_key = 'invoiceNo'
+    _merchant_key = 'merchantID'
+    _country_key = ''
+    _status_key = 'respCode'
+    _expected_status = ["0000"]
 
 
 class PaypalVietnamNotify(My2C2PNotify):
