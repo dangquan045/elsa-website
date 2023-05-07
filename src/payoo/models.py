@@ -84,5 +84,9 @@ class My2P2CVietnamOrder(PaymentOrder):
     pass
 
 
+class My2P2CIndoOrder(PaymentOrder):
+    pass
+
+
 class VietnamOrder(PaymentOrder):
     pass

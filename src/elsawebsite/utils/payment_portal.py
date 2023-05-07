@@ -21,7 +21,8 @@ from elsawebsite.utils.vnpay import VNPAY
 from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
-    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder
+    StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
+    My2P2CIndoOrder
 
 logger = logging.getLogger(__name__)
 
@@ -328,6 +329,11 @@ class My2C2PVietnamTweak(VNTweak):
     _prefix = settings.MY2C2P_VIETNAM_METHOD
 
 
+class My2C2PIndoTweak(VNTweak):
+    _model = My2P2CIndoOrder
+    _prefix = settings.MY2C2P_INDO_METHOD
+
+
 class VNPayTweak(VNTweak):
     # _model = None
     _prefix = settings.VNPAY_METHOD
@@ -452,6 +458,68 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
     try:
         res = response.json()
         payload = jwt.decode(res['payload'], settings.MY2C2P_VIETNAM_SECRET, algorithms=["HS256"])
+    except:
+        logger.exception(f'2C2P response {response.text}')
+        raise
+    return {
+        **payload,
+        'status': 'OK' if payload.get('respCode') == '0000' else 'Fail',
+        # 'order_no': order_no,
+        # 'amount': amount,
+        # 'currency_code': currency.upper(),
+        # 'item_name': order_description
+    }
+
+
+def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False):
+    # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    session = My2C2PIndoTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
+                                              discount_code, price_reducing_code,
+                                              lead_source)
+    order_no = My2C2PIndoTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.MY2C2P_INDO_METHOD,
+                                         })
+    header_data = {
+      "alg": "HS256",
+      "typ": "JWT"
+    }
+
+    payload_data = {
+        'frontendReturnUrl': f"{settings.DOMAIN}/payment/thank-you/2c2p-indo",
+        'backendReturnUrl': f"{settings.DOMAIN}/payment/notify_2c2p_indo",
+        "merchantID": settings.MY2C2P_INDO_MERCHANT_ID,
+        "invoiceNo": order_no,
+        "description": order_description,
+        "amount": amount,
+        "currencyCode": currency.upper(),
+        "locale": "th",
+        "paymentChannel": ["WEBPAY", "CC", "DPAY", "QR", "COUNTER", "IMBANK"]  # Specify which payment option
+    }
+    # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)
+    jwt_payload = jwt.encode(payload_data, settings.MY2C2P_INDO_SECRET, algorithm="HS256", headers=header_data)
+    response = requests.post(settings.MY2C2P_ENDPOINT, json={'payload': jwt_payload})
+    try:
+        res = response.json()
+        payload = jwt.decode(res['payload'], settings.MY2C2P_INDO_SECRET, algorithms=["HS256"])
     except:
         logger.exception(f'2C2P response {response.text}')
         raise
