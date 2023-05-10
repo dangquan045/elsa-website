@@ -45,7 +45,7 @@ website:
     PAYOO_API: https://newsandbox.payoo.com.vn/v2/paynow/order/create
     VIP_WAITING_TABLE: ghost-vip-waiting-list
     USER_TABLE_DYNAMO: ghost-users
-    PAYMENT_URL: https://payment-stag.elsanow.co
+    PAYMENT_URL: https://payment-stag.elsanow.io
     SHOPEE_PAYMENT_URL: https://api.uat.wallet.airpay.vn
     SHOPEE_CLIENT_ID_WEB: "11000338"
     SHOPEE_CLIENT_ID_APP: "11000339"

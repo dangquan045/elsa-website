@@ -404,7 +404,7 @@
             };
             document.body.appendChild(img);
         }
-        var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.co{% else %}https://payment.elsanow.co{% endif %}";
+        var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.io{% else %}https://payment.elsanow.io{% endif %}";
         var checkVoucher;
         var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
         var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
