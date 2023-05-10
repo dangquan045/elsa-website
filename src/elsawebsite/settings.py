@@ -77,7 +77,7 @@ STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?" \
                                           "deliver_to="
 STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
 # STAGING PAYMENT URL
-STAGING_PAYMENT_URL = "https://payment-stag.elsanow.co"
+STAGING_PAYMENT_URL = "https://payment-stag.elsanow.io"
 
 # USER PRODUCTION URL
 # PRODUCTION_URL = "https://pool.elsanow.io/user"

@@ -3,10 +3,10 @@
 <script defer src="{% static "assets/v2/scripts/jquery.validate.min.js" %}"></script>
 <script>
 {% if environ != 'PROD' %}
-    var base_payment_url = "https://payment-stag.elsanow.co";
+    var base_payment_url = "https://payment-stag.elsanow.io";
     var stripe_pk = "pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r";
 {% else %}
-    var base_payment_url = "https://payment.elsanow.co";
+    var base_payment_url = "https://payment.elsanow.io";
     var stripe_pk = "pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1";
 {% endif %}
     var stripe;
