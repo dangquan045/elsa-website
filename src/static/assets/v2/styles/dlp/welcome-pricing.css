@@ -452,6 +452,7 @@
     }
     .pricing-section {
         margin-top: 0rem; 
+        width: 750px;
     }
     .package-box {
         top: 6rem;
@@ -528,6 +529,8 @@
 @media (max-width: 768px) {
     .membership-box {
         width: 243px;
+        margin: auto;
+        margin-top: 3rem;
     }
     #pricing-section {
         background-size: 100%;
