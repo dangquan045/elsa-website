@@ -21,6 +21,7 @@ from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from combo.models import Combo, BasicProductType
+from configuration.data import configuration
 from configuration.models import AdminIp
 from discount.models import DiscountCode, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite import utils
@@ -544,6 +545,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             if currency.lower() == 'vnd':
                 vnd_amount = amount
+            elif currency.lower() == 'thb':
+                try:
+                    _ratio = configuration().get('THBVND') or settings.CRM_THB_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert thb to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
@@ -992,6 +1000,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             if currency.lower() == 'vnd':
                 vnd_amount = amount
+            elif currency.lower() == 'thb':
+                try:
+                    _ratio = configuration().get('THBVND') or settings.CRM_THB_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert thb to vnd')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
