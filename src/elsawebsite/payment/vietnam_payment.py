@@ -550,7 +550,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     _ratio = configuration().get('THBVND') or settings.CRM_THB_VND_RATIO
                     vnd_amount = int(amount * _ratio)
                 except:
-                    logger.exception('payment convert thb to vnd')
+                    logger.exception('payment convert thb to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
