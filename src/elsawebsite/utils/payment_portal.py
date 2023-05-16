@@ -967,6 +967,12 @@ def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code
 
 
 def get_shopee_pay_status(order_no, amount, method="qr"):
+    """
+    return status:
+    2: processing
+    3: successful
+    4: failed
+    """
     amount_order = max(int(float(amount)), 0) * 100
     request_data = {
         "request_id": order_no,
