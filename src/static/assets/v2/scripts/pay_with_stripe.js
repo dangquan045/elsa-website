@@ -345,6 +345,7 @@ function getProducts(membership) {
 // call on login/signup success
 function getPayments() {
     // 2023-05-16: Hide card save session
+    $("#payment-method-form").hide();
     setPaymentMethodId('-1');
     return;
     var url_payment = `${base_payment_url}/account/payment-methods`;

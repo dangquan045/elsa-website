@@ -272,6 +272,7 @@ function checkStripe() {
 
 async function getPayments() {
     // 2023-05-16: Hide card save session
+    $("#payment-method-form").hide();
     setPaymentMethodId('-1');
     return;
     // no need to get payment methods with guest
