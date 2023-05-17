@@ -146,3 +146,52 @@
         </div>
     </div>
 </section>
+<!--benefits slider-->
+<script>
+
+    var idx = 0;
+    slide(idx);
+
+    setInterval(function () {
+        if (idx > 4) {
+            idx = 0;
+        }
+        slide(idx);
+        mobileSlide(idx);
+        idx++;
+    }, 6000);
+
+    function slide(pos) {
+        try {
+            idx = pos
+            const collection = document.getElementsByClassName("w-image");
+            for (let k = 0; k < collection.length; k++) {
+                collection[k].style.display = "none";
+            }
+            for (let m = 0; m <= 4; m++) {
+                document.getElementById('item-' + m).classList.remove("back-ground-active");
+            }
+            document.getElementById('item-' + pos).classList.add("back-ground-active");
+            const collection2 = document.getElementsByClassName('item-image-' + pos);
+            for (let j = 0; j < collection2.length; j++) {
+                collection2[j].style.display = "block";
+            }
+        } catch (err) {
+        }
+    }
+
+    function mobileSlide(pos) {
+        try {
+            for (let p = 0; p <= 4; p++) {
+                document.getElementById('item-nav-' + p).classList.remove("active");
+            }
+            for (let n = 0; n <= 4; n++) {
+                document.getElementById('item-m-' + n).classList.add("show");
+            }
+            document.getElementById('item-m-' + pos).classList.remove("show");
+            document.getElementById('item-nav-' + pos).classList.add("active");
+        } catch (err) {
+        }
+    }
+
+</script>
