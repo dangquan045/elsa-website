@@ -111,3 +111,39 @@
         <li onclick="testimonialSlide(5)" id="box-nav-5"></li>
     </ol>
 </section>
+<!--testimonial slider-->
+<script>
+
+    var j = 0;
+    testimonialSlide(j);
+
+    setInterval(function () {
+        if (j > 5) {
+            j = 0
+        }
+        testimonialSlide(j);
+        j++;
+    }, 6000);
+
+    function testimonialSlide(pos) {
+        try {
+            if (pos > 5) {
+                pos = 0;
+            } else if (pos < 0) {
+                pos = 5;
+            }
+            j = pos;
+
+            for (let p = 0; p <= 5; p++) {
+                document.getElementById('box-nav-' + p).classList.remove("active");
+            }
+            for (let n = 0; n <= 5; n++) {
+                document.getElementById('box-' + n).classList.add("show");
+            }
+            document.getElementById('box-' + pos).classList.remove("show");
+            document.getElementById('box-nav-' + pos).classList.add("active");
+        } catch (err) {
+        }
+    }
+
+</script>
