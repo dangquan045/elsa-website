@@ -308,3 +308,8 @@ def to_package_description(package):
     product_type = product_code_to_product_type(package, None)
     _ = to_duration_description(package)
     return f"{_} {product_type.replace('_', ' ')}"
+
+
+@register.filter()
+def startswith(text, starts):
+    return text.startswith(starts)
