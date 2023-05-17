@@ -1,0 +1,64 @@
+{% load static %}
+{% load i18n %}
+<section class="elsa-by-numbers inf-flex inf-align-center" id="elsa-by-numbers">
+    <h1>{% trans 'ELSA by the Numbers' %}</h1>
+    <p class="sub__title">{% trans '27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university.' %}</p>
+    <p class="percent-text mobile">(*{% trans 'Based on learners who use ELSA for 10 minutes a day for three months.' %})</p>
+    <div class="percent-boxes inf-flex">
+        <div class="percent-box inf-flex inf-align-center box-1">
+            <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/90.png" style="">
+            <p class="percent-1">90%</p>
+            <p class="percent-text-1">{% blocktrans trimmed %}see an improvement in<br>pronunciation{% endblocktrans %}</p>
+        </div>
+        <div class="percent-box inf-flex inf-align-center box-2">
+            <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/95.png" style="">
+            <p class="percent-2">95%</p>
+            <p class="percent-text-1">{% blocktrans trimmed %}express higher confidence<br>in speaking English{% endblocktrans %}</p>
+        </div>
+        <div class="percent-box inf-flex inf-align-center box-3">
+            <img class="percent-img lazy" src="https://d1t11jpd823i7r.cloudfront.net/homepage/68.png" style="">
+            <p class="percent-3">68%</p>
+            <p class="percent-text-1">{% blocktrans trimmed %}feel they speak<br>more clearly{% endblocktrans %}</p>
+        </div>
+    </div>
+    <p class="percent-text desktop">(*{% trans 'Based on learners who use ELSA for 10 minutes a day for three months.' %})</p>
+    <div class="number-sec inf-flex inf-align-center">
+        <div class="number-text">
+            <h2>{% trans 'Join millions speaking English more confidently with ELSA' %}</h2>
+        </div>
+        <div class="number-line"></div>
+        <div class="number-box">
+            <img class="lazy number-box-img" src="https://d1t11jpd823i7r.cloudfront.net/homepage/starts-a.svg" style="">
+            <p class="text">
+                {% if elsa_info and elsa_info.rating_point %}
+                    {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
+                {% else %}
+                    4.5 {% trans 'Stars' %}
+                {% endif %}
+            </p>
+            <p class="sub-text">{% trans 'Average Rating' %} *</p>
+        </div>
+        <div class="number-box">
+            <img class="lazy number-box-img-1" src="https://d1t11jpd823i7r.cloudfront.net/homepage/rating-a.svg" style="">
+            <p class="text">
+                {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                    {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                {% else %}
+                    460K+ {% trans 'Ratings' %}
+                {% endif %}
+            </p>
+            <p class="sub-text">{% trans 'On iOS and Google Play' %}</p>
+        </div>
+        <div class="number-box">
+            <img class="lazy number-box-img-2" src="https://d1t11jpd823i7r.cloudfront.net/homepage/downloads-a.svg" style="">
+            <p class="text">
+                {% if elsa_info and elsa_info.number_of_downloads_short %}
+                    {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                {% else %}
+                    40M+ {% trans 'Downloads' %}
+                {% endif %}
+            </p>
+            <p class="sub-text">{% trans 'On iOS and Google Play' %}</p>
+        </div>
+    </div>
+</section>
