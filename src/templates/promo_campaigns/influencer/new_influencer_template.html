@@ -587,9 +587,9 @@
     var optionElements = {};
 
     function generateLabelPackage() {
-        $.each(prices.discount_prices, function (key, value) {
-            $("." + key + " .duration").text(labelPackage[key]);
-        })
+        // $.each(prices.discount_prices, function (key, value) {
+        //     $("." + key + " .duration").text(labelPackage[key]);
+        // })
         $('.dropdown-packages > div > p').each(function (index, item) {
             optionElements[$(item).data("package")] = item.outerHTML;
         });
