@@ -83,8 +83,16 @@
         </header>
         <div class="bg">
             <picture>
+                {% if extra_info.banner_dk %}
+                <img class="desktop" src="{{ extra_info.banner_dk }}" alt="">
+                {% else %}
                 <img class="desktop" src="{{ configuration_global.affiliate_vn.banner_dk|default:'https://elsaspeak.com/assets/vn/images/lp1/LP_Header.png' }}" alt="">
+                {% endif %}
+                {% if extra_info.banner_mb %}
+                <img class="mobile" src="{{ extra_info.banner_mb }}" alt="">
+                {% else %}
                 <img class="mobile" src="{{ configuration_global.affiliate_vn.banner_mb|default:'https://elsaspeak.com/assets/vn/images/lp1/LP_Header1.png' }}" alt="">
+                {% endif %}
             </picture>
         </div>
         <div class="content">
