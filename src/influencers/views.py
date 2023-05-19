@@ -162,6 +162,7 @@ class InfluencerView(BaseLandingView):
                 'facebook_ids': facebook_ids(),
                 'country': country,
                 'LANGUAGE_CODE': language_code,
+                'lang': language_code,
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 # ----
