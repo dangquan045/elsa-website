@@ -409,8 +409,8 @@
                                             {% if membership in package_of_discount_code %}
                                                 {% with name=extra_info.package_name|get_item:membership %}
                                                 <p class="package-info {{ membership }}" data-package="{{ membership }}">
-                                                    {% if name %}
-                                                    <span class="duration">{{ name }}</span>
+                                                    {% if name and name|get_item:LANGUAGE_CODE %}
+                                                    <span class="duration">{{ name|get_item:LANGUAGE_CODE|default:''|safe }}</span>
                                                     {% elif order_description|get_item:membership %}
                                                     <span class="duration">{{ order_description|get_item:membership }}</span>
                                                     {% else %}
