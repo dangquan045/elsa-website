@@ -15,8 +15,21 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <div id="download-box" class="d-md-flex align-items-center ml-auto">
                 <ul id="nav-menu" class="navbar-nav mr-auto">
-                    <li id="menu-item-3216" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3216">
-                        <a href="#body-section" class="nav-link plans-section">{% trans 'Product' %}</a>
+                    <li id="menu-item-3216" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-3216">
+                        <a class="dropdown-toggle nav-link" data-toggle="dropdown" href="#">{% trans 'Product' %}</a>
+                        <ul class="dropdown-menu">
+                            <li id="menu-item-3215" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3217">
+                                <a href="#body-section" class="nav-link" target="_blank">
+                                    {% trans 'Elsa Speak' %}
+                                </a>
+                            </li>
+                            <li id="menu-item-3215" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3217">
+                                <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="nav-link">
+                                    {% trans 'Speech Analyzer' %}
+                                </a>
+                            </li>
+                            <!-- <li id="menu-item-3217" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3217"><a href="https://elsaspeak.com/pronounce-sitemap" class="nav-link"><i class="fa fa-microphone"></i>&nbsp;&nbsp;ELSA Speak</a></li> -->
+                        </ul>
                     </li>
                     <li id="menu-item-3261" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-3261">
                         <a class="dropdown-toggle nav-link" data-toggle="dropdown" href="#">{% trans 'Learn English' %}</a>
