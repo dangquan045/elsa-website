@@ -36,9 +36,11 @@ CURRENCY_BY_LANG = {
     'id': 'Rp',
     'en-us': 'usd',
     'en-ca': 'cad',
-    'es': 'usd',
+    'es': 'mxn',
+    'es-mx': 'mxn',
     'br': 'brl',
     'th': 'thb',
+    'fr': 'eur',
 }
 COUNTRY_LANGUAGE_MAP = {
     'VN': 'vi',
@@ -46,11 +48,13 @@ COUNTRY_LANGUAGE_MAP = {
     'IN': 'hi',
     'TH': 'th',
     'US': 'en',
-    'ES': 'es',
+    'ES': 'en',  # !
+    'MX': 'es',  # !
     'ID': 'id',
     'AR': 'es',
     'BR': 'br',
     'PT': 'pt',
+    'FR': 'fr'
 }
 
 AVAILABLE_LANGUAGE_MAP = {
@@ -66,6 +70,7 @@ AVAILABLE_LANGUAGE_MAP = {
     'br': 'br',
     'en-us': 'en',
     'en-ca': 'en',
+    'fr': 'fr',
 }
 
 
