@@ -4,6 +4,7 @@ __author__ = "Tomia"
 __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
+import json
 import logging
 import os
 import time
@@ -26,6 +27,27 @@ logger.debug(f"""ZOHO CRM AUTHENTICATOR::: STARTING......""")
 server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
 rerun = 0
 
+_PERSISTENCE_NAME = "zoho_crm_token"
+
+
+def get_token_simple_way():
+    try:
+        _data = {}
+        _path = PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("zohocrm_oauthtokens.json")
+        with open(_path, 'r') as f:
+            _data = json.load(f)
+        if _data:
+            _tmp = _data.get(_PERSISTENCE_NAME, {})
+            _max = 1
+            for key in _tmp.keys():
+                _key = int(key)
+                if _key > _max:
+                    _max = _key
+            return _tmp.get(str(_max), {})
+    except:
+        logger.exception('get_token_simple_way')
+    return {}
+
 
 @attr.s(repr=False)
 class TokenHandler(metaclass=Singleton):
@@ -47,16 +69,26 @@ class TokenHandler(metaclass=Singleton):
 
     def token_controller(self) -> str:
         try:
-            _saved_token: dict = TokenPersistenceHandler().get_token
+            try:
+                _saved_token: dict = TokenPersistenceHandler().get_token
+            except:
+                logger.exception('token_controller')
+                time.sleep(1)
+                try:
+                    _saved_token: dict = TokenPersistenceHandler().get_token
+                except:
+                    _saved_token = get_token_simple_way()
+
             logger.info(f"{type(self).__name__}::: Get from Database:::  {_saved_token}")
             if _saved_token is not None:
                 access_token = _saved_token.get("access_token")
-                now: int = pendulum.now("UTC").int_timestamp
-                token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
+
                 if not access_token:
                     return self.refresh_access_token()
 
                 if access_token:
+                    now: int = pendulum.now("UTC").int_timestamp
+                    token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
                     if token_expired_in > 0:
                         return access_token
 
@@ -140,7 +172,7 @@ class TokenHandler(metaclass=Singleton):
 
 class TokenPersistenceHandler:
 
-    persistence_name = "zoho_crm_token"
+    persistence_name = _PERSISTENCE_NAME
 
     @property
     def persistence_connect_handle(self):
