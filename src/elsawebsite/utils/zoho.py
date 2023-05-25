@@ -783,7 +783,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
                 except Exception as e:
                     raise e
-
+        else:
+            logger.error(f'Convert_lead_to_deal::: {record_id} - {response.status_codes} {response.text}')
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
 
