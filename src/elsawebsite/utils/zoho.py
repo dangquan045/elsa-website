@@ -716,7 +716,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         code = ', '.join(voucher_list)
         _data = {
             "Payment_method": payment_method,
-            # "Deal_Name": deal_name,
+            "Deal_Name": deal_name,
             "Amount": int(amount),
             "Code": str(code)[:125],
             "voucher_code": str(code),
