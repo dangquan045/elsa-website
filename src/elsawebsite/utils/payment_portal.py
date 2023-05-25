@@ -516,7 +516,7 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
     }
     # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)
     jwt_payload = jwt.encode(payload_data, settings.MY2C2P_INDO_SECRET, algorithm="HS256", headers=header_data)
-    response = requests.post(settings.MY2C2P_ENDPOINT, json={'payload': jwt_payload})
+    response = requests.post(settings.MY2C2P_ID_ENDPOINT, json={'payload': jwt_payload})
     try:
         res = response.json()
         payload = jwt.decode(res['payload'], settings.MY2C2P_INDO_SECRET, algorithms=["HS256"])
