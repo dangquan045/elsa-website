@@ -702,35 +702,37 @@ def update_lead_payment_method(record_id, payment_method):
 
 @fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
-    """
-    Close Won a lead
-    """
-    update_lead_payment_method(record_id, payment_method)  # so that Contacts will
-    # have online payment method and Sam can set contact payment method default to COD
-    lead_owner_id = get_lead_owner(record_id)
-
-    code = ', '.join(voucher_list)
-    _data = {
-        "Payment_method": payment_method,
-        # "Deal_Name": deal_name,
-        "Amount": int(amount),
-        "Code": str(code)[:125],
-        "voucher_code": str(code),
-    }
-    if 'price_reducing_code' in kwargs:
-        _data['Discount_Code'] = kwargs['price_reducing_code']
-    data = {
-        "data": [
-            {
-                "overwrite": True,
-                "assign_to": lead_owner_id,
-                "notify_lead_owner": True,
-                "Deals": _data
-            }
-        ]
-    }
+    
 
     try:
+        """
+        Close Won a lead
+        """
+        logger.warning(f'convert_lead_to_deal {record_id}')
+        update_lead_payment_method(record_id, payment_method)  # so that Contacts will
+        # have online payment method and Sam can set contact payment method default to COD
+        lead_owner_id = get_lead_owner(record_id)
+
+        code = ', '.join(voucher_list)
+        _data = {
+            "Payment_method": payment_method,
+            # "Deal_Name": deal_name,
+            "Amount": int(amount),
+            "Code": str(code)[:125],
+            "voucher_code": str(code),
+        }
+        if 'price_reducing_code' in kwargs:
+            _data['Discount_Code'] = kwargs['price_reducing_code']
+        data = {
+            "data": [
+                {
+                    "overwrite": True,
+                    "assign_to": lead_owner_id,
+                    "notify_lead_owner": True,
+                    "Deals": _data
+                }
+            ]
+        }
         crm_client = crm_client_handler()
         crm_update_record(record_id=record_id,
                           data={"data": [{"Submit_Deal": True}]},
@@ -738,7 +740,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
 
         if response.status_code == 401:
-            logger.warning("convert_lead_to_deal::: Invalid token, refresh new one...")
+            logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
             crm_client = crm_client_handler(refresh=True)
             response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
             deal_id = json.loads(response.text)['data'][0]['Deals']
@@ -751,7 +753,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
-                logger.error(msg)
+                logger.error(f'Convert_lead_to_deal::: {record_id} - {msg}')
 
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
@@ -776,7 +778,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
                         update_deal_on_zoho(deal_id, voucher_list)
                     else:
-                        logger.error("Get an error when create new deal")
+                        logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal "
+                                     f"{deal_response.text}")
 
                 except Exception as e:
                     raise e

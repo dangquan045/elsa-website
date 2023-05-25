@@ -43,8 +43,7 @@
   {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
   <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/timer-bg.png" alt="timer-bg" class="timer-bg" style="z-index: -1;"/>
   <h2 id="countdown-text" style="position: relative!important;">
-    {% blocktrans with coupon_price=prices|get_best_discount:info.pricing_boxes_setting|currency_v2:prices.currency %}Your <b>{{ coupon_price }} coupon</b> has been applied to your account.</br>
-Redeem it before it expires in ...{% endblocktrans %}
+    {% blocktrans with coupon_price=prices|get_best_discount:info.pricing_boxes_setting|currency_v2:prices.currency %}Your <b>{{ coupon_price }} coupon</b> has been applied to your account.</br>Redeem it before it expires in ...{% endblocktrans %}
   </h2>
   <div id="countdown">
     <ul>
