@@ -716,6 +716,13 @@ h5.text_bank.checked {
 }
 
 /* SMS Viettel modal */
+.modal-sms-viettel .close {
+    position: absolute;
+    right: 20px;
+    top: 30px;
+    opacity: 1;
+    color: #333;
+}
 .payment-info {
     font-size: 15px;
     border: 1px solid #333;

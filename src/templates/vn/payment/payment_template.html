@@ -66,10 +66,13 @@
 {% include "vn/payment/voucher_modal.html" %}
 
 {% include "vn/payment/section/modal_fundiin.html" %}
-{% if not is_mobile %}
-    {% include "vn/payment/section/desktop/modal_sms_viettel.html" %}
-{% else %}
-    {% include "vn/payment/section/mobile/modal_sms_viettel.html" %}
+
+{% if allow_sms_viettel %}
+    {% if not is_mobile %}
+        {% include "vn/payment/section/desktop/modal_sms_viettel.html" %}
+    {% else %}
+        {% include "vn/payment/section/mobile/modal_sms_viettel.html" %}
+    {% endif %}
 {% endif %}
 {% include "vn/payment/section/integration_script.html" %}
 </body>
