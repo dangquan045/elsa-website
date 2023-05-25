@@ -614,7 +614,7 @@ def crm_update_record(record_id, data, module="LEAD"):
                 response = crm_client_handler(refresh=True).DEALS.update_deal_info(record_id=record_id, data=data)
         else:
             raise ValueError('UNIMPLEMENTED')
-        logger.info(f'Update {module}/record_id {record_id}, {data}: {response.text}')
+        logger.info(f'crm_update_record {record_id}, {data}: {response.text}')
 
         return response
 
