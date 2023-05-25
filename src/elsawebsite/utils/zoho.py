@@ -702,35 +702,37 @@ def update_lead_payment_method(record_id, payment_method):
 
 @fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
-    """
-    Close Won a lead
-    """
-    update_lead_payment_method(record_id, payment_method)  # so that Contacts will
-    # have online payment method and Sam can set contact payment method default to COD
-    lead_owner_id = get_lead_owner(record_id)
-
-    code = ', '.join(voucher_list)
-    _data = {
-        "Payment_method": payment_method,
-        # "Deal_Name": deal_name,
-        "Amount": int(amount),
-        "Code": str(code)[:125],
-        "voucher_code": str(code),
-    }
-    if 'price_reducing_code' in kwargs:
-        _data['Discount_Code'] = kwargs['price_reducing_code']
-    data = {
-        "data": [
-            {
-                "overwrite": True,
-                "assign_to": lead_owner_id,
-                "notify_lead_owner": True,
-                "Deals": _data
-            }
-        ]
-    }
+    
 
     try:
+        """
+        Close Won a lead
+        """
+        logger.warning(f'convert_lead_to_deal {record_id}')
+        update_lead_payment_method(record_id, payment_method)  # so that Contacts will
+        # have online payment method and Sam can set contact payment method default to COD
+        lead_owner_id = get_lead_owner(record_id)
+
+        code = ', '.join(voucher_list)
+        _data = {
+            "Payment_method": payment_method,
+            # "Deal_Name": deal_name,
+            "Amount": int(amount),
+            "Code": str(code)[:125],
+            "voucher_code": str(code),
+        }
+        if 'price_reducing_code' in kwargs:
+            _data['Discount_Code'] = kwargs['price_reducing_code']
+        data = {
+            "data": [
+                {
+                    "overwrite": True,
+                    "assign_to": lead_owner_id,
+                    "notify_lead_owner": True,
+                    "Deals": _data
+                }
+            ]
+        }
         crm_client = crm_client_handler()
         crm_update_record(record_id=record_id,
                           data={"data": [{"Submit_Deal": True}]},
