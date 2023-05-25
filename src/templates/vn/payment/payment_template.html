@@ -67,5 +67,10 @@
 
 {% include "vn/payment/section/modal_fundiin.html" %}
 {% include "vn/payment/section/integration_script.html" %}
+{% if not is_mobile %}
+    {% include "vn/payment/section/desktop/modal_sms_viettel.html" %}
+{% else %}
+    {% include "vn/payment/section/mobile/modal_sms_viettel.html" %}
+{% endif %}
 </body>
 {% endblock %}

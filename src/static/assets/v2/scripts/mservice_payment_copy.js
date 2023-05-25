@@ -246,6 +246,7 @@ payment.getPrice = function () {
     var fundiin_price = payment.price;
     fundiin_price = (Math.floor((+fundiin_price) / 3000) * 1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
     $('#fundiin-price').text(fundiin_price);
+    $('#sms-viettel-price').text(payment.price.toLocaleString(('it-IT')));
 }
 
 payment.SaveVAT = function () {
@@ -330,6 +331,8 @@ payment.Order = function () {
         payment.payWithShopeeMobile();
     } else if (payment.method === 10) {
         payment.payWithMomoPostPaid();
+    } else if (payment.method === 11) {
+        payment.handleSMSViettel();
     } else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
@@ -611,6 +614,10 @@ payment.payWithFundiin = function () {
         }
     );
 }
+
+payment.handleSMSViettel = function () {
+    $('#sms-viettel').modal('show');
+};
 
 function addVoucherToOrder() {
     // add voucher to check discount
