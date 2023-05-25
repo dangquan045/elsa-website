@@ -740,7 +740,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
 
         if response.status_code == 401:
-            logger.warning("convert_lead_to_deal::: Invalid token, refresh new one...")
+            logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
             crm_client = crm_client_handler(refresh=True)
             response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
             deal_id = json.loads(response.text)['data'][0]['Deals']
@@ -753,7 +753,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
-                logger.error(msg)
+                logger.error(f'Convert_lead_to_deal::: {record_id} - {msg}')
 
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
@@ -778,7 +778,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
                         update_deal_on_zoho(deal_id, voucher_list)
                     else:
-                        logger.error("Get an error when create new deal")
+                        logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal "
+                                     f"{deal_response.text}")
 
                 except Exception as e:
                     raise e
