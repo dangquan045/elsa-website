@@ -167,7 +167,7 @@ class MultiMembership(BaseVoucherPayment):
             memberships = self.break_memberships(membership)
             # memberships: {'one_year_credit': 2, 'six_months_credit': 2}
             packages = {}
-
+            added_external_voucher = False
             for name in memberships:
                 quantity = memberships[name]
                 order_description, amount_per_package = self.get_base_amount_single(name,
@@ -197,7 +197,7 @@ class MultiMembership(BaseVoucherPayment):
                     packages[name]['usd'] = amount_per_package_usd * quantity
                     packages[name]['usd_ratio'] = ratio
 
-                if currency == 'vnd' and len(memberships) == 1 and len(external_vouchers) > 0:
+                if currency == 'vnd' and not added_external_voucher and len(external_vouchers) > 0:
                     """
                     [{
                         'provider': 'gotit',
@@ -212,6 +212,7 @@ class MultiMembership(BaseVoucherPayment):
                             "amount": val["total_amount"],
                         }
                     packages[name]['external_vouchers'] = format_external_vouchers
+                    added_external_voucher = True
 
             if voucher_dict is not None:
                 for name in voucher_dict:
