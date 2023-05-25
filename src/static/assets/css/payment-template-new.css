@@ -752,6 +752,8 @@ h5.text_bank.checked {
 .sms-syntax {
     border: 1px solid #333;
     border-radius: 20px;
+    width: 90%;
+    margin: 0 auto;
     padding: 15px;
     font-size: 20px;
 }
