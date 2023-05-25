@@ -79,7 +79,7 @@ class TokenHandler(metaclass=Singleton):
                 except:
                     _saved_token = get_token_simple_way()
 
-            logger.info(f"{type(self).__name__}::: Get from Database:::  {_saved_token}")
+            logger.warning(f"{type(self).__name__}::: Get from Database:::  {_saved_token}")
             if _saved_token is not None:
                 access_token = _saved_token.get("access_token")
 
@@ -93,7 +93,7 @@ class TokenHandler(metaclass=Singleton):
                         return access_token
 
                     elif token_expired_in <= 0:
-                        logger.info(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
+                        logger.warning(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
                         return self.refresh_access_token()
 
             if _saved_token is None:
@@ -106,7 +106,7 @@ class TokenHandler(metaclass=Singleton):
 
     def refresh_access_token(self):
         global rerun
-        logger.info(f"{type(self).__name__}::: Refresh new token from server.....")
+        logger.warning(f"{type(self).__name__}::: Refresh new token from server.....")
         url = (urljoin(self.base_auth_url, "token") +
                f"?refresh_token={self.refresh_token}"
                f"&client_id={self.client_id}"
