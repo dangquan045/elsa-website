@@ -51,7 +51,7 @@ $(document).ready(function () {
     payment.getPrice();
     $('#vat-checkbox').on('change', function () {
         $('#collapseVat input, #collapseVat textarea').prop('disabled', !$('#vat-checkbox').prop('checked'));
-    });
+    })
 
     if ($('.js-sms-link').length && isIOS()) {
         var smsLink = $('.js-sms-link').attr('href');
