@@ -105,6 +105,9 @@
                 method = 'shopee-qr';
             } else if (payment.method == 9) {
                 method = 'shopee-mobile';
+            } else if (payment.method === 11) {
+                alert('CTMK không áp dụng cho phương thức thanh toán này!');
+                return;
             } else {
                 method = 'cod';
                 delete send_data.external_vouchers;

@@ -1,0 +1,31 @@
+<div class="modal fade modal-sms-viettel" tabindex="-1" id="sms-viettel" style="z-index: 9999;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Xác nhận</h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-info">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>Tài khoản</td>
+                                <td>{{ phone }}</td>
+                            </tr>
+                            <tr>
+                                <td>Tổng thanh toán</td>
+                                <td><span id="sms-viettel-price"></span>đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Lưu ý: CTKM không áp dụng cho phương thức thanh toán này!</p>
+                </div>
+                <div class="sms-syntax">
+                    <p>Soạn</p>
+                    <p><strong>E5 gửi 1023</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

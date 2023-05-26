@@ -715,4 +715,54 @@ h5.text_bank.checked {
   outline: none;
 }
 
+/* SMS Viettel modal */
+.modal-sms-viettel .close {
+    position: absolute;
+    right: 20px;
+    top: 30px;
+    opacity: 1;
+    color: #333;
+}
+.payment-info {
+    font-size: 15px;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.payment-info table {
+    width: 100%;
+    margin-bottom: 4px;
+}
+.payment-info table td {
+    padding: 5px 10px;
+    text-align: left;
+}
+.payment-info table td:last-child {
+    text-align: right;
+    font-weight: 700;
+}
+.payment-info p {
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+    color: #FF5722;
+}
+
+.sms-syntax {
+    border: 1px solid #333;
+    border-radius: 20px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 15px;
+    font-size: 20px;
+}
+.sms-syntax p:last-of-type {
+    margin-bottom: 0
+}
+.sms-syntax a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 700;
+}
 /* end */

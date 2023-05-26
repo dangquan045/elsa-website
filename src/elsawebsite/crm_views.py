@@ -44,6 +44,7 @@ class BaseLeadView(BasePaymentMultiVN):
     allow_paypal = False
     not_allow_cod = False
     allow_payoo_qr = True
+    allow_sms_viettel = False
     tracking_lead = True
     check_discount_url = '/payment/check-discount-multi'
 
@@ -91,6 +92,8 @@ class BaseLeadView(BasePaymentMultiVN):
                 # order_description += ' and Mã kích hoạt YOLA 1 năm'
                 order_description = f'Combo {order_description} & YOLA Lexis 1 năm'
             amount_order = discount_first['discount_price']
+        if 'six_months_credit' in membership and ' and ' not in membership:
+            self.allow_sms_viettel = True
         try:
             format_phone = utils.SMS.format_vn_phone(phone)
         except:
@@ -119,6 +122,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           **self.extra_params(request),
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
+                          'allow_sms_viettel': self.allow_sms_viettel,
                           'not_allow_cod': self.not_allow_cod,
                           'allow_payoo_qr': self.allow_payoo_qr,
                           'display_discount': {
