@@ -234,6 +234,7 @@ class DiscountAPI(BaseLeadView):
                                                                       lead_source=data['lead_source'],
                                                                       check_external_vouchers=data['check_external_vouchers'],
                                                                       combo=data.get('combo'),
+                                                                      original_price=data.get('price', new_price),
                                                                       )
                 }
             if data['method'] == 'shopee-mobile':
@@ -245,6 +246,7 @@ class DiscountAPI(BaseLeadView):
                                                                           lead_source=data['lead_source'],
                                                                           check_external_vouchers=data['check_external_vouchers'],
                                                                           combo=data.get('combo'),
+                                                                          original_price=data.get('price', new_price)
                                                                           )
                 }
             if data['method'] == settings.VNPAY_METHOD:

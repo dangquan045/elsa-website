@@ -952,18 +952,18 @@ def generate_redirect_shopee_signature(queystring, key):
 
 def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                       check_external_vouchers=[], combo=False):
+                       check_external_vouchers=[], combo=False, **kwargs):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo)
+                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo, **kwargs)
 
 
 def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                           check_external_vouchers=[], combo=False):
+                           check_external_vouchers=[], combo=False, **kwargs):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo)
+                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo, **kwargs)
 
 
 def get_shopee_pay_status(order_no, amount, method="qr"):
@@ -1004,8 +1004,10 @@ def get_shopee_pay_status(order_no, amount, method="qr"):
 
 def generate_shopee_payment(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                             data_type='LEAD', price_reducing_code='', lead_source='', method='qr',
-                            check_external_vouchers=[], combo=False):
+                            check_external_vouchers=[], combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    promo_ids = []
+    original_price = kwargs.get('original_price', amount)
     amount_order = max(int(_amount), 0) * 100
     message_code = {
         0: 'Thành công',
@@ -1070,6 +1072,16 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
         }),
         **mobile_params,
     }
+
+    if _amount < int(original_price):
+        if price_reducing_code:
+            promo_ids.append(price_reducing_code)
+        if len(check_external_vouchers):
+            promo_ids += check_external_vouchers
+
+    if len(promo_ids):
+        request_data["promo_ids"] = "promo_applied"
+        
     headers = {
         'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
         'X-Airpay-Req-H': generate_shopee_signature(request_data,
