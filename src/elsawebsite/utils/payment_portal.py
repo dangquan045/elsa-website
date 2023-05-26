@@ -1080,7 +1080,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
             promo_ids += check_external_vouchers
 
     if len(promo_ids):
-        request_data["promo_ids"] = ",".join(promo_ids)
+        request_data["promo_ids"] = "promo_applied"
         
     headers = {
         'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
