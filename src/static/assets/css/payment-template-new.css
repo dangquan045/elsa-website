@@ -765,7 +765,6 @@ h5.text_bank.checked {
     background: #ee0033;
     padding: 10px 25px;
     border-radius: 8px 8px 8px 0;
-    cursor: pointer;
     box-shadow: 2px 2px 2px rgba(0 0 0 / 15%);
     text-decoration: none;
     color: #fff;
