@@ -35,9 +35,9 @@
     <noscript>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     </noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539185010" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539185012" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=15391845010">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=15391845012">
     </noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -92,7 +92,8 @@
             }
         {% endif %}
     </style>
-
+    {% block CustomStyle %}
+    {% endblock %}
 </head>
 
 <body class="">
@@ -122,243 +123,8 @@
         </div>
     </div>
 </div>
-<section id="body-section-1" class="text-center">
-    <h1>{% trans 'Compare' %}</h1>
-    <div class="row m-0">
-        <table>
-            <tr>
-                <th class="float-left pb-0 mb-12">{% trans 'Features' %}</th>
-                <th class="p-0" width="20%"><p class="elsa-free m-0">{% trans 'ELSA Free' %}</p></th>
-                <th class="p-0 green table-inner-box-top" width="20%"><p class="elsa-pro">{% trans 'ELSA Pro' %}</p></th>
-            </tr>
-            <tr>
-                <td class="text-left td">{% trans 'Lessons' %} <span class="desktop-inline">{% trans 'Covering 44 English Language Sounds and Various Topics.' %}</span>
-                </td>
-                <td>{% trans 'Limited' %}</td>
-                <td class="table-inner-box-middle"><p>{{elsa_info.number_of_lessons}}+</p></td>
-            </tr>
-            <tr>
-                <td class="text-left td">{% trans 'Ad-Free Experience' %}
-                    <span class="desktop-inline"> {% trans 'to Help You Stay Focused.' %}</span></td>
-                <td>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
-                        <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </td>
-                <td class="table-inner-box-middle">
-                    <p>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
-                            <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td class="text-left td">{% trans 'Detailed Analysis of Your Speaking Score' %}</td>
-                <td>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"/>
-                        <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"/>
-                        <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"/>
-                    </svg>
-                </td>
-                <td class="table-inner-box-middle">
-                    <p>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
-                            <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td class="text-left td">{% trans 'Daily Customized Coaching Program' %}</td>
-                <td>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"/>
-                        <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"/>
-                        <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"/>
-                    </svg>
-                </td>
-                <td class="table-inner-box-middle">
-                    <p>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
-                            <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td class="text-left td">
-                    <span class="mobile-inline">{% trans 'Progress Tracking' %}</span><span class="desktop-inline">{% trans 'Tools to Track Your Progress and Achievements' %}</span>
-                </td>
-                <td>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.21468e-07 10C-6.54238e-07 15.5228 4.47717 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 -1.88698e-07 10 -4.21468e-07C4.47717 -6.54238e-07 -1.88698e-07 4.47717 -4.21468e-07 10Z" fill="#F12F92"/>
-                        <rect x="14.3433" y="12.728" width="2" height="10" rx="1" transform="rotate(135 14.3433 12.728)" fill="white"/>
-                        <rect x="7.27222" y="14.1421" width="2" height="10" rx="1" transform="rotate(-135 7.27222 14.1421)" fill="white"/>
-                    </svg>
-                </td>
-                <td class="table-inner-box-bottom">
-                    <p>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
-                            <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </p>
-                </td>
-            </tr>
-        </table>
-    </div>
-</section>
-<section id="body-section" class="text-center">
-    <h1>{% trans 'ELSA Pro Plans' %}</h1>
-    <div class="row plans-list m-0" id="plans-list">
-        <div class="col-md-12 col-sm-12 col-lg-10 col-12 col-12">
-            <div class="row desktop-flex">
-                <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="plan-box">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <p class="plan-duration">{% trans '1 month' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <p class="plan-price">
-                                    {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                            </div>
-                            <div class="col-lg-12 ">
-                                <p class="plan-info">{% trans 'Billed' %}
-                                    {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
-                                    {% trans 'monthly' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackageGeneral('one_month_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="plan-box active-box one-year" {% if LANGUAGE_CODE != 'en' %} style='height:380px' {% endif %}>
-                        <div class="row">
-                            <div class="col-lg-12  d-flex justify-center">
-                                <p class="plan-offer">{% trans 'Best Value' %}</p>
-                            </div>
-                            <div class="col-lg-12">
-                                <p class="plan-duration">{% trans '1 year' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <p class="plan-price">
-                                    {{ prices.discount_prices.one_year_credit|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                            </div>
-                            <div class="col-lg-12 ">
-                                <p class="plan-info">{% trans 'Billed' %}
-                                    {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                    {% trans 'annually' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackageGeneral('one_year_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="plan-box">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <p class="plan-duration">{% trans '3 months' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <p class="plan-price">
-                                    {{ prices.discount_prices.three_months_credit|divisionByMonth:3|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                            </div>
-                            <div class="col-lg-12 ">
-                                <p class="plan-info">{% trans 'Billed' %}
-                                    {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
-                                    {% trans 'quarterly' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="three_months_credit" onclick="selectPackageGeneral('three_months_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mobile">
-                <div class="col-lg-4 col-md-12 col-sm-12 mb-4">
-                    <div class="plan-box active-box one-year" {% if LANGUAGE_CODE != 'en' %} style='height:380px' {% endif %}>
-                        <div class="row">
-                            <div class="col-lg-12 d-flex justify-center">
-                                <p class="plan-offer">{% trans 'Best Value' %}</p>
-                            </div>
-                            <div class="col-lg-12">
-                                <p class="plan-duration">{% trans '1 year' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <p class="plan-price">
-                                    {{ prices.discount_prices.one_year_credit|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                            </div>
-                            <div class="col-lg-12 ">
-                                <p class="plan-info">{% trans 'Billed' %}
-                                    {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                    {% trans 'annually' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackageGeneral('one_year_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 col-sm-12 mb-4">
-                    <div class="plan-box">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <p class="plan-duration">{% trans '3 months' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <p class="plan-price">
-                                    {{ prices.discount_prices.three_months_credit|divisionByMonth:3|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                            </div>
-                            <div class="col-lg-12 ">
-                                <p class="plan-info">{% trans 'Billed' %}
-                                    {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
-                                    {% trans 'quarterly' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="three_months_credit" onclick="selectPackageGeneral('three_months_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="plan-box">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <p class="plan-duration">{% trans '1 month' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <p class="plan-price">
-                                    {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                            </div>
-                            <div class="col-lg-12 ">
-                                <p class="plan-info">{% trans 'Billed' %}
-                                    {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
-                                    {% trans 'monthly' %}</p>
-                            </div>
-                            <div class="col-lg-12 p-0">
-                                <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackageGeneral('one_month_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
+{% block Compare %}{% endblock %}
+{% block Pricing %}{% endblock %}
 <section id="body-section-2" class="text-center">
     <h1>{% trans 'ELSA Pro Benefits' %}</h1>
     <h2>{% trans 'Make faster progress with full access to the latest and greatest from ELSA' %}</h2>
@@ -657,7 +423,7 @@
                 <p class="footer-text pt-2 mb-2">{% trans 'Sign up for our newsletter' %}</p>
                 <div class="newsletter">
                     <form name="form" method="post" id="form">
-                        <input type="text" name="email" placeholder="Your email address" id="email"/>
+                        <input type="text" name="email" placeholder="Your email address" id="newsletter-email"/>
                         <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/send-message.svg" id="subscribe-img" onclick="subscribe(document.form.email)">
                     </form>
                 </div>
@@ -833,7 +599,7 @@
         });
     });
     $(document).ready(function () {
-        $('#email').on('keyup', function () {
+        $('#newsletter-email').on('keyup', function () {
             $("#subscribe-img").attr("src", "https://d1t11jpd823i7r.cloudfront.net/pro-subscription/send-message-active.svg");
         });
 
