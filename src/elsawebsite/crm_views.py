@@ -553,7 +553,7 @@ class BaseLeadView(BasePaymentMultiVN):
             elif currency_check == 'idr':
                 _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:
-                _ratio = self.get_cc_ration(currency_check, 'VND')
+                _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)
             _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
             amount_dict = _tmp
