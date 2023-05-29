@@ -44,11 +44,12 @@ class DiscountAPI(BaseLeadView):
         data['crm_amount'] = data['new_price']
         _dict_tmp = data.get('dict_package_price_data', {})
         data['amount_dict'] = {}
-        if data['currency'].lower() != 'vnd':
-            if data['currency'].lower() == 'thb':
+        currency_check = currency_mapping(data['currency']).lower()
+        if currency_check != 'vnd':
+            if currency_check == 'thb':
                 global_configuration = configuration()
                 _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
-            elif data['currency'].lower() == 'rp':
+            elif currency_check == 'idr':
                 global_configuration = configuration()
                 _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:

@@ -43,6 +43,7 @@ from elsawebsite.utils import get_ip, get_device, voucher_util
 from elsawebsite.utils import payment_portal
 from elsawebsite.utils import zoho
 from elsawebsite.utils.payment_check import check_payoo_order
+from elsawebsite.utils.currency_format import currency_mapping
 
 logger = logging.getLogger(__name__)
 
@@ -544,16 +545,17 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
         if not voucher_created:
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
-            if currency.lower() == 'vnd':
+            currency_check = currency_mapping(currency).lower()
+            if currency_check == 'vnd':
                 vnd_amount = amount
-            elif currency.lower() == 'thb':
+            elif currency_check == 'thb':
                 try:
                     _ratio = configuration().get('THBVND') or settings.CRM_THB_VND_RATIO
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert thb to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
-            elif currency.lower() == 'rp':
+            elif currency_check == 'idr':
                 try:
                     _ratio = configuration().get('IDRVND') or settings.CRM_IDR_VND_RATIO
                     vnd_amount = int(amount * _ratio)
@@ -1006,16 +1008,17 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         if not voucher_created:
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
-            if currency.lower() == 'vnd':
+            currency_check = currency_mapping(currency).lower()
+            if currency_check == 'vnd':
                 vnd_amount = amount
-            elif currency.lower() == 'thb':
+            elif currency_check == 'thb':
                 try:
                     _ratio = configuration().get('THBVND') or settings.CRM_THB_VND_RATIO
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert thb to vnd')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
-            elif currency.lower() == 'idr':
+            elif currency_check == 'idr':
                 try:
                     _ratio = configuration().get('IDRVND') or settings.CRM_IDR_VND_RATIO
                     vnd_amount = int(amount * _ratio)

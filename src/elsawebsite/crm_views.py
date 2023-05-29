@@ -27,6 +27,7 @@ from elsawebsite.utils import get_ip
 from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+from elsawebsite.utils.currency_format import currency_mapping
 from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
 from .utils.website import get_time
@@ -544,14 +545,15 @@ class BaseLeadView(BasePaymentMultiVN):
                                                                             currency=currency)
             currency = _currency
             amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
-        if currency != 'vnd':
+        currency_check = currency_mapping(currency).lower()
+        if currency_check != 'vnd':
             global_configuration = global_configuration or configuration()
-            if currency == 'thb':
+            if currency_check == 'thb':
                 _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
-            elif currency == 'rp':
+            elif currency_check == 'idr':
                 _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:
-                _ratio = self.get_cc_ration(currency, 'VND')
+                _ratio = self.get_cc_ration(currency_check, 'VND')
             amount_order = int(amount_order * _ratio)
             _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
             amount_dict = _tmp
