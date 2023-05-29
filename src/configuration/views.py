@@ -42,8 +42,8 @@ class ConfigEdit(View):
     keys = ['name', 'info']
     _template = 'vn/edit_form_configuration.html'
     key = CONFIGURATION_GLOBAL_KEY
-    allow_keys = ['affiliate_vn', 'shopee_discount', 'payment_vn_online_discount_hook', "THBVND",
-                  'payment_th_online_discount_hook', 'hide_vts_momo']
+    allow_keys = ['affiliate_vn', 'shopee_discount', 'payment_vn_online_discount_hook', "THBVND", "IDRVND",
+                  'payment_th_online_discount_hook', 'hide_vts_momo', 'payment_id_online_discount_hook']
 
     def get(self, request):
         context = {
