@@ -48,6 +48,9 @@ class DiscountAPI(BaseLeadView):
             if data['currency'].lower() == 'thb':
                 global_configuration = configuration()
                 _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
+            elif data['currency'].lower() == 'rp':
+                global_configuration = configuration()
+                _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:
                 _ratio = self.get_cc_ration(data['currency'], 'VND')
             data['crm_amount'] = int(data['new_price'] * _ratio)

@@ -548,6 +548,8 @@ class BaseLeadView(BasePaymentMultiVN):
             global_configuration = global_configuration or configuration()
             if currency == 'thb':
                 _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
+            elif currency == 'rp':
+                _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:
                 _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)
