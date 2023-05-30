@@ -145,9 +145,6 @@ class BasePayment(View, Converter):
         elif country == 'TH':
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
-        elif country == 'ID':
-            plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
-            htmly_file = f'{self.email_template_folder}/voucher-id.html'
         elif country == 'JP':
             plaintext_file = f'{self.email_template_folder}/voucher-jp.txt'
             htmly_file = f'{self.email_template_folder}/voucher-jp.html'
