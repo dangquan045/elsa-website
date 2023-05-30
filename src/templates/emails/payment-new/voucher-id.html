@@ -1,3 +1,4 @@
+{% load ui_filters %}
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office"
   xmlns:v="urn:schemas-microsoft-com:vml">
 
@@ -384,7 +385,7 @@
                                             style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: justify;">
                                             <font color="#333333" face="Arial, Helvetica">
                                               <font style="font-size: 11pt;">
-                                                <span><span>ELSA Speak mengirimkan Anda kode aktivasi {{voucher}}. Silakan mengaktifkan kode ini dalam waktu 24 jam setelah menerimanya. </span></span></font>
+                                                <span><span>ELSA Speak mengirimkan Anda kode aktivasi {{voucher|split_description}}. Silakan mengaktifkan kode ini dalam waktu 24 jam setelah menerimanya. </span></span></font>
                                             </font>
                                           </p>
                                         </td>
@@ -445,7 +446,7 @@
                                                       <div style>
                                                         <p style="line-height:1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;text-align: center; line-height: 19pt;">
                                                           <font face="Arial, Helvetica" style="font-size: 20pt;">
-                                                            <b style>{{voucher}}</b>
+                                                            <b style>{{voucher|split_voucher}}</b>
                                                           </font>
                                                         </p>
                                                       </div>
