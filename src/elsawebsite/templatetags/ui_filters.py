@@ -287,13 +287,13 @@ def dev_config(key):
 
 @register.filter()
 def to_duration_description(package):
-    if package.startswith('two_years'):
+    if package.startswith('two_year'):
         return '2-Years Membership'
     elif package.startswith('one_year'):
         return '1-Year Membership'
-    elif package.startswith('six_months'):
+    elif package.startswith('six_month'):
         return '6-Months Membership'
-    elif package.startswith('three_months'):
+    elif package.startswith('three_month'):
         return '3-Months Membership'
     elif package.startswith('one_month'):
         return '1-Month Membership'

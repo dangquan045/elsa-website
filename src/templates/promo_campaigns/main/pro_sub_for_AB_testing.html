@@ -1,0 +1,194 @@
+{% extends "promo_campaigns/main/pro_sub_ui.html" %}
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+{% block CustomStyle %}
+<style>
+  #body-section-b .nav-justified {
+    width: 450px;
+    height: 36px;
+    background: #E9EEF6;
+    border-radius: 100px;
+  }
+  #body-section-b .nav-link {
+    border-radius: 100px;
+    height: 36px;
+    box-sizing: border-box;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: #8692A7;
+    padding: 6px!important;
+  }
+  #body-section-b .nav-link.active {
+    color: #FFFFFF;
+  }
+  #body-section-b .cancelable-text {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    /* identical to box height, or 125% */
+    text-align: center;
+
+    /* Colors | Graybase / Gray 1 */
+    color: #8E8E93;
+    width: 100%;
+    margin-top: 12px;
+  }
+  #body-section-b {
+    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/plans-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    padding-bottom: 80px;
+    padding-top: 80px;
+  }
+  .higlight-pricing-box {
+    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/best-plan.png);
+    background-repeat: no-repeat;
+    background-position: unset;
+    background-size: cover;
+    color: #ffffff;
+    border-radius: 36px;
+  }
+  .higlight-pricing-box .plan-button-blue {
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    color: white;
+    border: none;
+  }
+  .flex-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  #body-section-1-b {
+    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/table-bg.svg);
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-top: 80px;
+    margin-bottom: 80px;
+  }
+  @media (max-width: 992px) {
+    #body-section-1-b {
+      background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/compare-bg.svg);
+      background-position: top;
+    }
+  }
+  #body-section-1-b table p {
+    padding: 1rem 0;
+    margin: 0;
+    border: none;
+  
+  }
+  #body-section-1-b table td {
+    padding-top: 0;
+    padding-bottom: 0;
+    display: table-cell;
+  }
+  #body-section-1-b table td.text-left {
+    padding-left: 24px;
+    font-size: 18px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+  }
+  #body-section-1-b table tbody{
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  #body-section-1-b table {
+    display: table!important;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+  }
+  #body-section-1-b table th {
+    border-bottom: 1px solid #D1D1D6;
+  }
+  
+  #body-section-1-b .table-inner-box-middle {
+    width: 140px;
+    border: 2px solid #27AE60;
+    border-top: none;
+    border-bottom: none;
+  }
+  #body-section-1-b  .table-inner-box-top {
+    width: 140px;
+    border: 2px solid #27AE60;
+    border-bottom: 1px solid #D1D1D6;
+    border-radius: 12px 12px 0 0;
+    display: table-cell;
+  }
+  #body-section-1-b .table-inner-box-bottom {
+    width: 140px;
+    border: 2px solid #27AE60;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+  }
+  .variant {
+    display: none;
+  }
+</style>
+{% endblock %}
+{% block Compare %}
+  {% include "promo_campaigns/main/section_compare_pro_free.html" %}
+  {% include "promo_campaigns/main/section_compare_pro_free_premium.html" %}
+{% endblock %}
+{% block Pricing %}
+  {% include "promo_campaigns/main/section_pricing_pro.html" %}
+  {% include "promo_campaigns/main/section_pricing_pro_premium.html" %}
+{% endblock %}
+{%block Payment%}
+<!-- load price from BE-->
+<input type="hidden" id="life_base_price" name="life_base_price">
+<input type="hidden" id="life_discount_price" name="life_discount_price">
+<input type="hidden" id="one_base_price" name="one_base_price">
+<input type="hidden" id="one_discount_price" name="one_discount_price">
+<input type="hidden" id="life_percent_price" name="life_percent_price">
+<input type="hidden" id="one_percent_price" name="one_percent_price">
+<!-- end -->
+<script>
+  const True = true;
+  const False = false;
+  {% autoescape off %}
+  const prices = {{ prices }};
+  const order_description = {{ order_description|default:'{}' }};
+  {% endautoescape %}
+  var DISCOUNT_CODE = "{{discount_code|default:''}}";
+  var LEAD_SOURCE = "{{lead_source|default:''}}";
+  var ENVIRON = "{{environ|default:'PROD'}}";
+  var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+
+  function variant_b() {
+    $('.origin').css('display', 'none');
+    $('.variant').css('display', 'flex');
+    parent.location.hash = "variant_b";
+    localStorage.setItem('source_url', location.href);
+  }
+  $(document).ready(function () {
+    if(window.location.hash == '#variant_b') {
+      variant_b();
+    }
+  })
+  
+</script>
+
+<!-- Modal Login-->
+{% include "vn/payment/section/login_api_form.html" %}
+
+<!-- Modal -->
+{% include "vn/payment/section/upgrade_payment_form.html" %}
+
+
+{% include "promo_campaigns/main/pro_stripe_checkout.html" %}
+{%endblock%}

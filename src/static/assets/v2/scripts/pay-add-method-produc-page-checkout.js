@@ -58,13 +58,13 @@ function selectPackageGeneral(package) {
                 $('#stripe-form button').text(free_trial_text);
             }
         } else {
-            if (package.startsWith('two_years')) {
+            if (package.startsWith('two_year')) {
                 date = new Date(year + 2, month, day);
             } else if (package.startsWith('one_year')) {
                 date = new Date(year + 1, month, day);
-            } else if (package.startsWith('six_months')) {
+            } else if (package.startsWith('six_month')) {
                 date = new Date(year, month + 6, day);
-            } else if (package.startsWith('three_months')) {
+            } else if (package.startsWith('three_month')) {
                 date = new Date(year, month + 3, day);
             } else if (package.startsWith('one_month')) {
                 date = new Date(year, month + 1, day);

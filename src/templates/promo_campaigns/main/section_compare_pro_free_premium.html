@@ -1,0 +1,209 @@
+{% load static %}
+{% load i18n %}
+<section id="body-section-1-b" class="text-center flex-section variant" >
+    <h1 style="margin-bottom: 24px;">{% trans 'Compare' %}</h1>
+    <div class="row m-0">
+        <table style="width: 1120px; max-width: 100vw;height: auto!important;background-color: transparent;">
+            <tbody>
+                <tr>
+                    <th class="pb-0 mb-12"  style="width:465px;">{% trans 'Features' %}</th>
+                    
+                    <th class="p-0"  style="width:140px;"><p class="elsa-free m-0">{% trans 'Free' %}</p></th>
+                    <th class="p-0"  style="width:140px;"><p class="elsa-free m-0">{% trans 'Pro' %}</p></th>
+                    <th class="p-0 green table-inner-box-top" style="width:140px; margin-top:16px;"><p class="higlight-feature">{% trans 'Premium' %}</p></th>
+                    
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Bite-size lessons catering to your specific areas of improvement' %}</span>
+                    </td>
+                    
+                    
+                    <td style="padding-left: 0; padding-right: 0;">{% trans 'Limited' %}</td>
+                    <td style="padding-left: 0; padding-right: 0;">{% trans 'Limited' %}</td>
+                    <td class="table-inner-box-middle"><p>{{elsa_info.number_of_lessons}}+</p></td>
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Daily customized recommendations' %}</td>
+                    
+                    <td>
+                    </td>
+                    <td>
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    
+                    
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Ad-free so you can stay focused on your learning' %}</td>
+                    
+                    <td></td>
+                    <td>
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Detailed analysis of your speaking score' %}</td>
+                    
+                    <td></td>
+                    <td>
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    
+                    
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Track your progress and achievements' %}</td>
+                    
+                    <td></td>
+                    <td>
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    
+                    
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Speak freely on topics of your choice and receive a actionable feedback on pronunciation, intonation, fluency, grammar, and vocabulary' %}                    
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                    
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Practice with guidance to prepare for interviews, presentations, English tests or simply feel more confident in daily conversation' %}</td>
+                    
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Benchmark your English level with test score prediction for IELTS, TOEFL, CEFR, PTE' %}</td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Pinpoint areas of improvement easily with live transcript of your free speech' %}</td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td class="table-inner-box-middle">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-left td">{% trans 'Generative AI to help rephrase/ rewrite your spoken message and make it clearer' %}</span>
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td class="table-inner-box-bottom"  style="margin-bottom:16px;">
+                        <p>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.967308" fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47717 15.5228 0 10 0C4.47717 0 0 4.47717 0 10C0 15.5228 4.47717 20 10 20Z" fill="#27AE60"/>
+                                <path d="M7.5 10.2928L9.251 12.0835L12.9167 8.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
