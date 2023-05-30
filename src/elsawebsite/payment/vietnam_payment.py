@@ -511,6 +511,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'TH':
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
+        elif country == 'ID' or discount_code in ('IDTEL'):
+            plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-id.html'
         else:
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             # htmly_file = f'{self.email_template_folder}/voucher-vn.html'
@@ -525,6 +528,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
+        elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
+            page_template = 'pages/payment/new-id.html'
         else:
             page_template = 'pages/payment/new-vn.html'
         return page_template
@@ -818,11 +823,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = settings.YOLA_TEMPLATE
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
         return render(request, page_template,
                       {
                           "voucher_list": elsa_voucher_list, "customer_email": customer_email, 'name': name,
                           "discount_code": discount_code, "is_auto_redeem": False,
-                          "amt": vnd_amount, "currency": "VND",
+                          "amt": vnd_amount, "currency": _currency,
                           "facebook_pixel": ["325175681738700"],
                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                           "method": method,
