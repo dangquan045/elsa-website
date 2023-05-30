@@ -368,7 +368,7 @@
                                 </div>
                               </td>
                             </tr>
-														{% for voucher in voucher_list %}
+                            {% for voucher in voucher_list %}
                             <tr>
                               <td class="txtsize" id="elm_1647405915284"
                                 style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
@@ -384,7 +384,7 @@
                                             style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: justify;">
                                             <font color="#333333" face="Arial, Helvetica">
                                               <font style="font-size: 11pt;">
-                                                <span><span>ELSA Speak mengirimkan Anda kode aktivasi {{voucher|split_description}}. Silakan mengaktifkan kode ini dalam waktu 24 jam setelah menerimanya. </span></span></font>
+                                                <span><span>ELSA Speak mengirimkan Anda kode aktivasi {{voucher}}. Silakan mengaktifkan kode ini dalam waktu 24 jam setelah menerimanya. </span></span></font>
                                             </font>
                                           </p>
                                         </td>
@@ -445,7 +445,7 @@
                                                       <div style>
                                                         <p style="line-height:1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;text-align: center; line-height: 19pt;">
                                                           <font face="Arial, Helvetica" style="font-size: 20pt;">
-                                                            <b style>{{voucher|split_voucher}}</b>
+                                                            <b style>{{voucher}}</b>
                                                           </font>
                                                         </p>
                                                       </div>
@@ -462,7 +462,7 @@
                                 </div>
                               </td>
                             </tr>
-														{%endfor%}
+                            {%endfor%}
                             <tr>
                               <td class="txtsize" id="elm_1615224965375"
                                 style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
