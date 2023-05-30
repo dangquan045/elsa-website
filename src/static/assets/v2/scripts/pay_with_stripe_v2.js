@@ -1,5 +1,11 @@
 'use strict';
 
+function getSourceUrl() {
+    if (window.location.pathname == '/payment/stripe/checkout') {
+        return localStorage.getItem('source_url') || document.referrer;
+    }
+    return window.location.href;
+}
 function trackingError(error) {
     if (typeof window.tracking_error === 'function') {
         window.tracking_error(error)
@@ -118,7 +124,7 @@ function stripePaymentMethodHandler(result) {
         const token = result.token.id;
         const type = PAY_WITH_ACCOUNT ? 'guest' : 'account';
         let json = {
-            "source_url": window.location.href, // for tracking payment source
+            "source_url": getSourceUrl(), // for tracking payment source
             'payment_method_id': PAYMENT_METHOD_ID,
             'token': token,
             'verify': {

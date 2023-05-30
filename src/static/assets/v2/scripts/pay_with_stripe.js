@@ -1,5 +1,12 @@
 'use strict';
 
+function getSourceUrl() {
+    if (window.location.pathname == '/payment/stripe/checkout') {
+        return localStorage.getItem('source_url') || document.referrer;
+    }
+    return window.location.href;
+}
+
 function trackingError(error) {
     if (typeof window.tracking_error === 'function') {
         window.tracking_error(error)
@@ -69,7 +76,7 @@ function stripePaymentMethodHandler(result) {
             onetimeStripeOrder(token);
         } else {
             var json = {
-                "source_url": window.location.href, // for tracking payment source
+                "source_url": getSourceUrl(), // for tracking payment source
                 'email': getSessionEmailOrEmailPaymentFormOrUserId(),
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': payment_method_id,
@@ -224,7 +231,7 @@ var payWithCardSubscription = function (token, json) {
 var prepareOnetimePayWithCard = function (order_no, token) {
     var product_id = prices.onetime.lifetime_membership;
     var json = {
-        "source_url": window.location.href, // for tracking payment source
+        "source_url": getSourceUrl(), // for tracking payment source
         'product_id': product_id,
         'order_id': order_no,
         'payment_method_id': payment_method_id,

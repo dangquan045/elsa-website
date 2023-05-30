@@ -173,7 +173,14 @@
     $('.origin').css('display', 'none');
     $('.variant').css('display', 'flex');
     parent.location.hash = "variant_b";
+    localStorage.setItem('source_url', location.href);
   }
+  $(document).ready(function () {
+    if(window.location.hash == '#variant_b') {
+      variant_b();
+    }
+  })
+  
 </script>
 
 <!-- Modal Login-->
