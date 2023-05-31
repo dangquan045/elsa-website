@@ -1171,9 +1171,9 @@ tr:first-child {
         min-width: 320px;
         margin-left: 0;
     }
-    .header-bg img {
+    /* .header-bg img {
         height: 654px;
-    }
+    } */
     #body-section-10 {
         height: 735px;
     }
