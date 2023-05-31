@@ -40,6 +40,7 @@
     function facebookEvent(amt, currency, is_trial, method, is_global=false) {
         var content_type = 'vnlocal';
         if (is_global || method == 'stripe') content_type = 'global';
+        if (currency === 'IDR') content_type = 'product'
         if (is_trial) {
             fbq('track', 'StartTrial', {
                 value: 0,

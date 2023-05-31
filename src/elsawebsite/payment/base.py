@@ -345,6 +345,8 @@ class BaseVoucherPayment(BasePayment):
             page_template = 'pages/payment/new-jp.html'
         elif customer_country == 'TH':
             page_template = 'pages/payment/new-th.html'
+        elif customer_country == 'ID':
+            page_template = 'pages/payment/new-id.html'
         else:
             page_template = 'pages/payment/new-en.html'
         return page_template
