@@ -1449,11 +1449,19 @@ def get_payment_product(code):
         "Elsa-Signature": signature,
         "Elsa-Access": settings.VOUCHER_ELSA_ACCESS
     }
-    response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers)
-    status_code = response.status_code
-    if status_code == 404:
-        logger.exception(f"Discount Code {code} not found on Payment server")
-    return {'status_code': status_code, 'content': response.content}
+    try:
+        response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers, timeout=(4, 6))
+        # connect timeout = 4, wait response = 6
+        status_code = response.status_code
+        if status_code == 404:
+            logger.error(f"Discount Code {code} not found on Payment server")
+        elif status_code != 200:
+            logger.error(f"Call payment server to get products {status_code} {response.text}")
+        return {'status_code': status_code, 'content': response.content}
+    except:
+        # TODO: using cache data
+        logger.exception('Call payment server to get products')
+        return {'status_code': 500, 'content': '{}'}
 
 
 def base64url_encode(input: bytes):
