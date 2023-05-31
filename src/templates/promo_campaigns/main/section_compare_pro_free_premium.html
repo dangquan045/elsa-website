@@ -6,7 +6,7 @@
         <table style="width: 1120px; max-width: 100vw;height: auto!important;background-color: transparent;">
             <tbody>
                 <tr>
-                    <th class="pb-0 mb-12"  style="width:465px;">{% trans 'Features' %}</th>
+                    <th class="pb-0 mb-12"  style="width:465px;text-align: left;">{% trans 'Features' %}</th>
                     
                     <th class="p-0"  style="width:140px;"><p class="elsa-free m-0">{% trans 'Free' %}</p></th>
                     <th class="p-0"  style="width:140px;"><p class="elsa-free m-0">{% trans 'Pro' %}</p></th>
@@ -19,7 +19,7 @@
                     
                     
                     <td style="padding-left: 0; padding-right: 0;">{% trans 'Limited' %}</td>
-                    <td style="padding-left: 0; padding-right: 0;">{% trans 'Limited' %}</td>
+                    <td style="padding-left: 0; padding-right: 0;">{{elsa_info.number_of_lessons}}+</td>
                     <td class="table-inner-box-middle"><p>{{elsa_info.number_of_lessons}}+</p></td>
                 </tr>
                 <tr>

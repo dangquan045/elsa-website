@@ -168,12 +168,13 @@
   var LEAD_SOURCE = "{{lead_source|default:''}}";
   var ENVIRON = "{{environ|default:'PROD'}}";
   var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
-
+  localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit');
   function variant_b() {
     $('.origin').css('display', 'none');
     $('.variant').css('display', 'flex');
     parent.location.hash = "variant_b";
     localStorage.setItem('source_url', location.href);
+    localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit one_year_credit_premium three_months_credit_premium');
   }
   $(document).ready(function () {
     if(window.location.hash == '#variant_b') {
