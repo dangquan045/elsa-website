@@ -315,12 +315,15 @@
         }
         var renderPackageSelector = function() {
             packages_sorted = sortObjectEntries(prices.discount_prices)
+            let package_list = localStorage.getItem('package_list').split(' ');
             $.each(packages_sorted, function(key, value) {
-                var text = labelPackage[value]
-                $('#package-form select')
-                    .append($("<option></option>")
-                                .attr("value", value));
-                $('.dropdown-packages').append(text);
+                if (package_list.length == 0 || package_list.includes(value)) {
+                    var text = labelPackage[value]
+                    $('#package-form select')
+                        .append($("<option></option>")
+                                    .attr("value", value));
+                    $('.dropdown-packages').append(text);
+                }
             })
         }
         $("document").ready(function () {
