@@ -76,6 +76,7 @@ function selectPackageGeneral(package) {
             }
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+        $('.pro-date').text(shortMonths[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear());
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         $(`#${membership}_text`).show();
@@ -88,7 +89,6 @@ function selectPackageGeneral(package) {
         $("#elsa-stripe-option-btn").css("max-width", "100%");
         $("#elsa-stripe-option-btn").css("width", "100%");
     }
-
     $(".plan-summary").hide();
     $(`#${package}_summary`).show();
     var e = $(this).data("type");
