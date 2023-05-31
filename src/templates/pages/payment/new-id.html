@@ -13,26 +13,6 @@
     {% endif %}
 </script>
 {% endblock %}
-{% block scriptTikTok %}
-    {% if lead_source_config and lead_source_config.titok_pixel %}
-        {% include "vn/ad_channel_tracking/tiktok_pixel.html" %}
-        <script async defer>
-            function tiktokEvent(amt, currency, is_trial, method, is_global=false) {
-                var content_type = 'vnlocal';
-                if (window.ttq) {
-                    ttq.track('CompletePayment', {
-                        value: amt,
-                        currency: currency.toUpperCase(),
-                        content_category: method
-                    }) 
-                }
-            }
-            {% if amt and currency %}
-                tiktokEvent({{amt}}, "{{currency}}", false, "{{method}}", false)
-            {% endif %}
-        </script>
-    {% endif %}
-{% endblock %}
 {% block style %}
 <style>
     @font-face {
