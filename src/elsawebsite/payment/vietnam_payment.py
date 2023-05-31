@@ -824,7 +824,6 @@ class BasePaymentViewVN(BaseVoucherPayment):
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
         _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
-        logger.info(f"voucher list >>> {elsa_voucher_list}")
         return render(request, page_template,
                       {
                           "voucher_list": elsa_voucher_list, "customer_email": customer_email, 'name': name,
