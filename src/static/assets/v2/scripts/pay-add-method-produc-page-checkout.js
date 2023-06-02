@@ -58,13 +58,13 @@ function selectPackageGeneral(package) {
                 $('#stripe-form button').text(free_trial_text);
             }
         } else {
-            if (package.startsWith('two_years')) {
+            if (package.startsWith('two_year')) {
                 date = new Date(year + 2, month, day);
             } else if (package.startsWith('one_year')) {
                 date = new Date(year + 1, month, day);
-            } else if (package.startsWith('six_months')) {
+            } else if (package.startsWith('six_month')) {
                 date = new Date(year, month + 6, day);
-            } else if (package.startsWith('three_months')) {
+            } else if (package.startsWith('three_month')) {
                 date = new Date(year, month + 3, day);
             } else if (package.startsWith('one_month')) {
                 date = new Date(year, month + 1, day);
@@ -76,6 +76,7 @@ function selectPackageGeneral(package) {
             }
         }
         $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+        $('.pro-date').text(shortMonths[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear());
         $('.recurring-alert').hide();
         $(`#${package}_text`).show();
         $(`#${membership}_text`).show();
@@ -88,7 +89,6 @@ function selectPackageGeneral(package) {
         $("#elsa-stripe-option-btn").css("max-width", "100%");
         $("#elsa-stripe-option-btn").css("width", "100%");
     }
-
     $(".plan-summary").hide();
     $(`#${package}_summary`).show();
     var e = $(this).data("type");

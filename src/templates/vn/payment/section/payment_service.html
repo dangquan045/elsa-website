@@ -22,7 +22,7 @@
         display: none;
     }
 </style>
-<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20230413"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=2023052603"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
@@ -105,6 +105,9 @@
                 method = 'shopee-qr';
             } else if (payment.method == 9) {
                 method = 'shopee-mobile';
+            } else if (payment.method === 11) {
+                alert('CTMK không áp dụng cho phương thức thanh toán này!');
+                return;
             } else {
                 method = 'cod';
                 delete send_data.external_vouchers;

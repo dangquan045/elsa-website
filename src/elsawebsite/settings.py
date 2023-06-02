@@ -363,6 +363,7 @@ LANGUAGES = (
     ('es', _('Español')),
     ('br', _('Brazilian')),
     ('pt', _('Portuguese')),
+    ('fr', _('Français')),
     ('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
@@ -587,6 +588,7 @@ SHOPEE_METHOD = 'shopee'
 PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
 MY2C2P_VIETNAM_METHOD = '2cp2'
 MY2C2P_ENDPOINT = os.getenv('MY2C2P_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
+MY2C2P_ID_ENDPOINT = os.getenv('MY2C2P_ID_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
 MY2C2P_VIETNAM_MERCHANT_ID = os.getenv('MY2C2P_VIETNAM_MERCHANT_ID', '764764000011822')
 MY2C2P_VIETNAM_SECRET = os.getenv('MY2C2P_VIETNAM_SECRET','0E913FC39506BAE24BACC591C8BB6918B1CFAC958702DCEFD573D518EAD70519')
 MY2C2P_INDO_METHOD = 'id2cp2'
@@ -643,5 +645,6 @@ YOLA_TEMPLATE = 'pages/payment/vn-yola.html'
 # Lead source
 LEAD_SOURCE_ACCESSTRADE_CPQL = 'VNCO_ACCESSTRADE'
 CRM_THB_VND_RATIO = 655
+CRM_IDR_VND_RATIO = 1.59
 YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
 SMS_ALPHANUMERIC_SENDER_IDS = os.getenv('SMS_ALPHANUMERIC_SENDER_IDS', 'ELSASPEAK')

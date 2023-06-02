@@ -3,6 +3,12 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
+{% block Compare %}
+  {% include "promo_campaigns/main/section_compare_pro_free.html" %}
+{% endblock %}
+{% block Pricing %}
+  {% include "promo_campaigns/main/section_pricing_pro.html" %}
+{% endblock %}
 {%block Payment%}
 <!-- load price from BE-->
 <input type="hidden" id="life_base_price" name="life_base_price">

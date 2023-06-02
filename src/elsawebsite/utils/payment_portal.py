@@ -516,7 +516,7 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
     }
     # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)
     jwt_payload = jwt.encode(payload_data, settings.MY2C2P_INDO_SECRET, algorithm="HS256", headers=header_data)
-    response = requests.post(settings.MY2C2P_ENDPOINT, json={'payload': jwt_payload})
+    response = requests.post(settings.MY2C2P_ID_ENDPOINT, json={'payload': jwt_payload})
     try:
         res = response.json()
         payload = jwt.decode(res['payload'], settings.MY2C2P_INDO_SECRET, algorithms=["HS256"])
@@ -952,18 +952,18 @@ def generate_redirect_shopee_signature(queystring, key):
 
 def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                       check_external_vouchers=[], combo=False):
+                       check_external_vouchers=[], combo=False, **kwargs):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo)
+                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo, **kwargs)
 
 
 def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                           check_external_vouchers=[], combo=False):
+                           check_external_vouchers=[], combo=False, **kwargs):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo)
+                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo, **kwargs)
 
 
 def get_shopee_pay_status(order_no, amount, method="qr"):
@@ -1004,8 +1004,10 @@ def get_shopee_pay_status(order_no, amount, method="qr"):
 
 def generate_shopee_payment(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                             data_type='LEAD', price_reducing_code='', lead_source='', method='qr',
-                            check_external_vouchers=[], combo=False):
+                            check_external_vouchers=[], combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
+    promo_ids = []
+    original_price = kwargs.get('original_price', amount)
     amount_order = max(int(_amount), 0) * 100
     message_code = {
         0: 'Thành công',
@@ -1070,6 +1072,16 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
         }),
         **mobile_params,
     }
+
+    if _amount < int(original_price):
+        if price_reducing_code:
+            promo_ids.append(price_reducing_code)
+        if len(check_external_vouchers):
+            promo_ids += check_external_vouchers
+
+    if len(promo_ids):
+        request_data["promo_ids"] = "promo_applied"
+        
     headers = {
         'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
         'X-Airpay-Req-H': generate_shopee_signature(request_data,
@@ -1437,11 +1449,19 @@ def get_payment_product(code):
         "Elsa-Signature": signature,
         "Elsa-Access": settings.VOUCHER_ELSA_ACCESS
     }
-    response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers)
-    status_code = response.status_code
-    if status_code == 404:
-        logger.exception(f"Discount Code {code} not found on Payment server")
-    return {'status_code': status_code, 'content': response.content}
+    try:
+        response = requests.get(f'{settings.PAYMENT_URL}/payments/products?{query}', headers=headers, timeout=(4, 6))
+        # connect timeout = 4, wait response = 6
+        status_code = response.status_code
+        if status_code == 404:
+            logger.error(f"Discount Code {code} not found on Payment server")
+        elif status_code != 200:
+            logger.error(f"Call payment server to get products {status_code} {response.text}")
+        return {'status_code': status_code, 'content': response.content}
+    except:
+        # TODO: using cache data
+        logger.exception('Call payment server to get products')
+        return {'status_code': 500, 'content': '{}'}
 
 
 def base64url_encode(input: bytes):

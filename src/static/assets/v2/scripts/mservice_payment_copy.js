@@ -4,6 +4,14 @@ function logError(msg, jsonContext = null) {
     }
 }
 
+function isIOS() {
+    const userAgent = navigator.userAgent;
+    if(/iPad|iPhone|iPod/i.test(userAgent)){
+        return true;
+    }
+    return false;
+}
+
 $(document).ready(function () {
     //Select QR code
     $('#select-qr').on('click', function () {
@@ -44,6 +52,12 @@ $(document).ready(function () {
     $('#vat-checkbox').on('change', function () {
         $('#collapseVat input, #collapseVat textarea').prop('disabled', !$('#vat-checkbox').prop('checked'));
     })
+
+    if ($('.js-sms-link').length && isIOS()) {
+        var smsLink = $('.js-sms-link').attr('href');
+        var newSMSLink = smsLink.replace('?', '&');
+        $('.js-sms-link').attr('href', newSMSLink);
+    }
     // $('#city').keyup(function () {
     //     if (this.value.length > 0) {
     //         $('#district').show();
@@ -246,6 +260,9 @@ payment.getPrice = function () {
     var fundiin_price = payment.price;
     fundiin_price = (Math.floor((+fundiin_price) / 3000) * 1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
     $('#fundiin-price').text(fundiin_price);
+    if ($('#sms-viettel-price').length) {
+        $('#sms-viettel-price').text(payment.price.toLocaleString(('it-IT')));
+    }
 }
 
 payment.SaveVAT = function () {
@@ -330,6 +347,8 @@ payment.Order = function () {
         payment.payWithShopeeMobile();
     } else if (payment.method === 10) {
         payment.payWithMomoPostPaid();
+    } else if (payment.method === 11) {
+        payment.handleSMSViettel();
     } else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
@@ -611,6 +630,10 @@ payment.payWithFundiin = function () {
         }
     );
 }
+
+payment.handleSMSViettel = function () {
+    $('#sms-viettel').modal('show');
+};
 
 function addVoucherToOrder() {
     // add voucher to check discount
