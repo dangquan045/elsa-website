@@ -229,7 +229,8 @@ function amplitudeEvent(email, event, label) {
 
 //amplitude event tracking through GTM dataLayer
 function productAmplitudeEvent(event, label, error=null) {
-    var session_id = document.cookie.match(/PHPSESSID=[^;]+/)[0].replace('PHPSESSID=', '');
+    var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
+    var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
     var user_id = getSessionEmailOrUserId();
     var eventProperties = {    
         'session_id': session_id,
