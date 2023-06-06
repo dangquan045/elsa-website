@@ -172,9 +172,26 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     QUANTITY_PACKAGE = {
         "quantity_package": membership,
     }
+    SUBFORM_DATA = {
+        "Order_Information" : []
+    }
 
     quantity_check = is_quantity(QUANTITY_PACKAGE["quantity_package"])
     amount_dict = order_info.get('amount_dict', {})
+    quantity_dict = break_quantity_memberships(membership)
+
+    logger.info(f"amount_dict::: {amount_dict} >>> quantity_dict::: {quantity_dict}")
+    for package_name, amount in amount_dict.items():
+        quantity = quantity_dict.get(package_name)
+        _amount = amount / quantity
+        pre_data = {
+            "Created_By": "ELSA VIETNAM",
+            "Package_Name": package_name,
+            "Price": round(_amount, 2),
+            "Quantity": quantity,
+            "Total_Amount": amount
+        }
+        SUBFORM_DATA["Order_Information"].append(pre_data)
 
     if quantity_check:
         QUANTITY_PACKAGE = {
@@ -263,7 +280,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 **LEAD_INFORMATION,
                 **TRACKING_PARAMETERS,
                 **CUSTOMER_INSIGHTS,
-                **QUANTITY_PACKAGE
+                **QUANTITY_PACKAGE,
+                **SUBFORM_DATA,
             }
         ]
     }
