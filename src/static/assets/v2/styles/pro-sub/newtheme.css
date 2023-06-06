@@ -161,7 +161,7 @@ body {
 .plans-list {
     position: absolute;
     width: 100%;
-    padding: 12rem 12rem 0rem;
+    padding: 12rem 9rem 0rem;
 }
 .plan-box {
     background: #FFFFFF;
@@ -913,7 +913,7 @@ tr:first-child {
 }
 @media (min-width: 1650px) {
     .plans-list {
-        padding: 12rem 18rem 4rem;
+        padding: 12rem 16rem 4rem;
     }
     .margin-left-side {
         margin-left: 30%;
@@ -994,7 +994,7 @@ tr:first-child {
         margin: 0.5rem 5.25rem;
     }
     .plans-list {
-        padding: 12rem 8rem 4rem;
+        padding: 12rem 5rem 4rem;
     }
     .margin-left-side {
         margin-left: 15%;
@@ -1020,7 +1020,7 @@ tr:first-child {
         padding: 0.75rem 4rem !important;
     }
     .plans-list {
-        padding: 12rem 4rem 4rem;
+        padding: 12rem 3rem 4rem;
     }
     .margin-left-side {
         margin-left: 9%;
