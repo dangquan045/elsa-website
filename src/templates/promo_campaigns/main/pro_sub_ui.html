@@ -552,6 +552,9 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
+        if (window.location.href.indexOf("/product") > -1) {
+            localStorage.setItem('source_url', location.href);
+        }
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
         });
