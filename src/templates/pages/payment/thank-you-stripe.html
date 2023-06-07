@@ -30,6 +30,7 @@
             color: #222326;
             min-height: 100%;
             margin:0;
+            background-color: #f4f9ff;
         }
 
         .navbar {
@@ -128,7 +129,11 @@
 
         .center-content-2 {
             text-align: center;
-            margin-top: 64px;
+            padding-top: 64px;
+            background-image: url("../../../assets/v2/images/payment-bg.svg");
+            background-repeat: no-repeat;
+            background-size: 100%;
+            height: 100vh;
         }
 
         .center-image {
@@ -138,7 +143,7 @@
 
         .center-image-1 {
             margin-top: 22px;
-            width: 320px;
+            width: 302px;
             margin-bottom: 16px;
         }
 
@@ -169,6 +174,16 @@
             line-height: 32px;
         }
 
+        .product-page-text {
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 24px;
+            letter-spacing: -0.25px;
+            color: #3CADFF;
+            max-width: 675px;
+            margin: 8px auto 24px auto;
+        }
+
         .voucher-redeem a {
             color: #2F80ED;
         }
@@ -194,25 +209,55 @@
         .download-below-text {
             font-style: normal;
             font-weight: 500;
-            font-size: 18px;
+            font-size: 16px;
             line-height: 143%;
             text-align: center;
             color: #121131;
-            margin-bottom: 24px;
+            margin-bottom: 0px;
             margin-top: 12px;
+        }
+
+        .download-below-sub-text {
+            font-style: normal;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 143%;
+            text-align: center;
+            color: #FFAA33;
+            margin-bottom: 24px;
+            margin-top: 8px;
         }
 
         .download-below-content {
             font-style: normal;
             font-weight: 500;
-            font-size: 16px;
-            line-height: 143%;
+            font-size: 14px;
+            line-height: 24px;
             text-align: left;
             list-style: auto;
-            color: #121131;
-            opacity: 0.6;
+            color: #2F2F2F;
+            padding: 16px 24px;
+            gap: 8px;
+            max-width: 930px;
+            min-height: 160px;
+            background: #F2F5F9;
+            border: 1px solid #E7EBEE;
+            border-radius: 8px;
             margin-bottom: 24px;
-            padding: 0px 12px;
+        }
+
+        .download-below-content h2  {
+            margin: 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .download-below-content p  {
+            margin: 8px;
+        }
+        .download-below-content li  {
+            list-style: lower-alpha;
+            margin-left: 24px;
         }
 
         .download-text .divider {
@@ -222,7 +267,42 @@
             margin: 0 24px;
         }
 
+        .QRcode {
+            display: inline-flex;
+        }  
+
+        .download-now {
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .center-content-2 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
         @media (max-width: 768px) {
+            .QRcode {
+                display: none;
+            }  
+
+            .download-now {
+                width: 153px;
+                height: 40px;
+                background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+                border-radius: 100px;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: white;
+                text-decoration: none;
+                margin-bottom: 16px;
+            }
 
             nav img {
                 width: 104px;
@@ -252,7 +332,7 @@
             }
 
             .center-content-2 {
-                margin-top: 32px;
+                padding-top: 32px;
             }
 
             .center-text {
@@ -266,14 +346,14 @@
                 width: auto;
             }
 
-            .center-image-1 {
-                margin-top: -70px;
-            }
-
             .voucher-redeem {
                 font-size: 20px;
                 line-height: 25px;
                 font-weight: 500;
+            }
+
+            .product-page-text {
+                font-size: 16px;
             }
         }
     </style>
@@ -281,12 +361,7 @@
 {% block scriptGTM %}
 {% endblock %}
 {% block content %}
-    <nav class="navbar">
-        <div class="desktop">
-            <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.png" %}" alt=""></a>
-            <!-- <p class="header-text">Đăng xuất</p>-->
-        </div>
-    </nav>
+{% include "pages/payment/components/nav.html" %}
     <div class="center-content-2">
         <h1 class="center-text">
             <div class="success" style="display: none;">
@@ -303,8 +378,11 @@
                 {% trans 'We are processing your order. Please take the time to download the app to your device.' %}
             </div>
         </h1>
-        <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
+        <img src="{% static "assets/v2/images/congrats-stripe.svg" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
+            <div class="product-page-text" style="display: none;">
+                {% trans 'Scan the QR code with your phone to install ELSA Speak application and start improving your English speaking skills with us!' %}
+            </div>
             <div class="row voucher">
                 <div class="loadersmall" style="display: none;"></div>
                 <div class="voucher-redeem" style="display: none;">
@@ -317,14 +395,9 @@
                     {% trans 'You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now.' %}
                </div>
             </div>
-            <div class="row download-text" style="display: inline-flex; align-items: center;">
-                <div class="col-4 divider"></div>
-                <div class="self-center col-4">{% trans 'CLICK TO<br>DOWNLOAD' %}</div>
-                <div class="col-4 divider"></div>
-            </div>
             <div class="row">
                 <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
-                    <div class="row" style="display: inline-flex;">
+                    <div class="row non-product-page" style="display: inline-flex;">
                         <div class="self-center col-md-6">
                             <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886"
                                style="padding-right: 14px;" target="_blank" onclick="goToDownload()">
@@ -338,8 +411,23 @@
                             </a>
                         </div>
                     </div>
+                    <div class="row product-page" style="display: none;">
+                        <div class="self-center col-md-12">
+                            <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
+                        </div>
+                        <div class="self-center col-md-12">
+                            <a class="download-now" href="https://elsaspeak.onelink.me/A06P/gli0dbjz"
+                               target="_blank">
+                                Download Now
+                            </a>
+                        </div>
+                    </div>
                 </div>
                 <div class="row download-below-text" style="display: inline-block; align-items: center;">
+                    {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank" style="color:#3CADFF;text-decoration: none;"> see the instruction here.</a>{% endblocktrans %}
+                </div>
+                </br>
+                <div class="row download-below-sub-text" style="display: inline-block; align-items: center;">
                     {% trans 'If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %} 
                 </div>
             </div>
@@ -384,6 +472,18 @@
     <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
     <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
     <script type="text/javascript">
+        function showProductPageContent() {
+            source_url = localStorage.getItem('source_url');
+            if(source_url != null) {
+                if (source_url.indexOf("/product") > -1) {
+                    $('.center-text').hide();
+                    $('.voucher').hide();
+                    $('.product-page-text').show();
+                    $('.product-page').show();
+                    $('.non-product-page').hide();
+                }
+            }
+        }
         function trackingError(error) {
             if (typeof window.tracking_error === 'function') {
                 window.tracking_error(error)
@@ -519,7 +619,7 @@
                         } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
-
+                        showProductPageContent();
                         stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {

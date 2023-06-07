@@ -1,0 +1,696 @@
+{% extends "pages/base_payment.html" %}
+{% load static %}
+{% load i18n %}
+{% load ui_filters %}
+{% block scriptFB %}
+    <script>
+        fbq('init', '325175681738700');
+        fbq('track', 'CompleteOnlinePayment')
+    </script>
+{% endblock %}
+{% block style %}
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i");
+
+        @font-face {
+            font-family: 'SF Display';
+            font-weight: normal;
+            font-style: normal;
+            src: url('{% static "assets/v2/fonts/appspecial/sf-ui-display-medium-58646be638f96.otf" %}') format("opentype");
+        }
+
+        @font-face {
+            font-family: GraublauWeb;
+            src: url("path/GraublauWeb.otf") format("opentype");
+        }
+
+        body {
+            font-family: "SF Display";
+            width: 100%;
+            color: #222326;
+            min-height: 100%;
+            margin:0;
+        }
+
+        .navbar {
+            position: relative;
+            min-height: 90px;
+            border: 1px solid transparent;
+            border-bottom: 1px solid #C4C4C4;
+            margin-bottom: 32px;
+            background-color: white;
+            text-align: center;
+            display: block;
+        }
+
+        nav img {
+            width: 150px;
+            height: 50px;
+            margin: 16px 0 16px 60px;
+            float: left;
+        }
+
+        .header-text {
+            font-size: 16px;
+            line-height: 21px;
+            font-weight: 700;
+            float: right;
+            margin: 30px 60px 30px 0px;
+        }
+
+        .center-text {
+            font-size: 40px;
+            line-height: 60px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #121131;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .sa-intro-text {
+            padding: 20px;
+            font-size: 18px;
+            line-height: 156%;
+            text-align: center;
+            max-width: 606px;
+            margin: auto;
+        }
+
+        .center-sub-text {
+            font-size: 18px;
+            line-height: 24px;
+        }
+
+        .center-sub-text-1 {
+            font-size: 16px;
+            line-height: 21px;
+        }
+
+        .center-button {
+            text-align: center;
+            font-size: 24px;
+            line-height: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+            width: 360px;
+            display: inline-block;
+            border-radius: 50px;
+            padding: 22px 0px;
+            margin-top: 30px;
+        }
+
+        .center-button-1 {
+            border: 1px solid #cfcfcf;
+            text-align: center;
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 700;
+            color: #2F80ED;
+            width: 346px;
+            display: inline-block;
+            border-radius: 16px;
+            padding: 11px 0px;
+            margin-bottom: 8px;
+        }
+
+        .center-content {
+            text-align: center;
+            margin-top: 250px;
+        }
+
+        .center-content-1 {
+            text-align: center;
+            margin-top: 94px;
+        }
+
+        .center-content-2 {
+            text-align: center;
+            margin-top: 64px;
+        }
+
+        .center-image {
+            width: 320px;
+            margin-bottom: 32px;
+        }
+
+        .center-image-1 {
+            margin-top: 22px;
+            width: 320px;
+            margin-bottom: 16px;
+        }
+
+        .center-sub-link {
+            /* font-size: 13px; */
+            line-height: 24px;
+            color: #2F80ED;
+            text-decoration: underline;
+
+        }
+
+        .center-button-1 {
+            border: 1px solid #cfcfcf;
+            text-align: center;
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 700;
+            color: #2F80ED;
+            width: 500px;
+            display: inline-block;
+            border-radius: 16px;
+            padding: 11px 0px;
+            margin-bottom: 8px;
+        }
+
+        .voucher-redeem {
+            font-size: 20px;
+            line-height: 32px;
+        }
+
+        .voucher-redeem a {
+            color: #2F80ED;
+        }
+
+        .voucher {
+            padding: 20px;
+            font-size: 18px;
+            line-height: 156%;
+            text-align: center;
+        }
+
+        .download-text {
+            font-style: normal;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 143%;
+            text-align: center;
+            color: #121131;
+            opacity: 0.4;
+            margin-bottom: 24px;
+        }
+
+        .download-below-text {
+            font-style: normal;
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 143%;
+            text-align: center;
+            color: #121131;
+            margin-bottom: 24px;
+            margin-top: 12px;
+        }
+
+        .download-below-content {
+            font-style: normal;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 143%;
+            text-align: left;
+            list-style: auto;
+            color: #121131;
+            opacity: 0.6;
+            margin-bottom: 24px;
+            padding: 0px 12px;
+        }
+
+        .download-text .divider {
+            width: 108px;
+            height: 2px;
+            background: #E6E6E6;
+            margin: 0 24px;
+        }
+
+        @media (max-width: 768px) {
+
+            nav img {
+                width: 104px;
+                height: 35px;
+                margin: 12px 0 12px 20px;
+                float: left;
+            }
+
+            .navbar {
+                min-height: 64px;
+            }
+
+            .header-text {
+                margin: 20px 20px 20px 0px;
+            }
+
+            .center-button {
+                width: 340px;
+            }
+
+            .center-content {
+                margin-top: 200px;
+            }
+
+            .center-content-1 {
+                margin-top: 25px;
+            }
+
+            .center-content-2 {
+                margin-top: 32px;
+            }
+
+            .center-text {
+                line-height: 2.25rem;
+                margin-left: 16px;
+                margin-right: 16px;
+                font-size: 1.5rem;
+            }
+
+            .center-button-1 {
+                width: auto;
+            }
+
+            .center-image-1 {
+                margin-top: -70px;
+            }
+
+            .voucher-redeem {
+                font-size: 20px;
+                line-height: 25px;
+                font-weight: 500;
+            }
+        }
+    </style>
+{% endblock %}
+{% block scriptGTM %}
+{% endblock %}
+{% block content %}
+    <nav class="navbar">
+        <div class="desktop">
+            <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.png" %}" alt=""></a>
+            <!-- <p class="header-text">Đăng xuất</p>-->
+        </div>
+    </nav>
+    <div class="center-content-2">
+        <h1 class="center-text">
+            <div class="success" style="display: none;">
+                {% trans 'Congratulations on starting your journey to improve your English speaking skills with ELSA!' %}
+            </div>
+            <div class="inactive" style="display: none;"></div>
+            <div class="not-create-yet" style="display: none;">
+                {% trans 'Your subscription is not created successfully yet. Please try again later.' %}
+            </div>
+            <div class="failed" style="display: none;">
+                {% trans "Your payment didn't go through. Please try a different payment method or try again later." %}
+            </div>
+            <div class="voucher-not-created" style="display: none;">
+                {% trans 'We are processing your order. Please take the time to download the app to your device.' %}
+            </div>
+        </h1>
+        <img src="{% static "assets/v2/images/congrat-stripe.png" %}" class="center-image-1" alt="congrat stripe">
+        <div class="container">
+            <div class="row voucher">
+                <div class="loadersmall" style="display: none;"></div>
+                <div class="voucher-redeem" style="display: none;">
+                    {% blocktrans %}Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank"> see the instruction here.</a>{% endblocktrans %} 
+                </div>
+                <div class="voucher-redeem-bogo" style="display: none;">
+                    {% trans 'You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now.' %}
+                </div>
+                <div class="voucher-redeem-bogosa" style="display: none;">
+                    {% trans 'You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now.' %}
+               </div>
+            </div>
+            <div class="row download-text" style="display: inline-flex; align-items: center;">
+                <div class="col-4 divider"></div>
+                <div class="self-center col-4">{% trans 'CLICK TO<br>DOWNLOAD' %}</div>
+                <div class="col-4 divider"></div>
+            </div>
+            <div class="row">
+                <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                    <div class="row" style="display: inline-flex;">
+                        <div class="self-center col-md-6">
+                            <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886"
+                               style="padding-right: 14px;" target="_blank" onclick="goToDownload()">
+                                <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple" alt="apple">
+                            </a>
+                        </div>
+                        <div class="self-center col-md-6">
+                            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US"
+                               target="_blank" onclick="goToDownload()">
+                                <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google" alt="google">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row download-below-text" style="display: inline-block; align-items: center;">
+                    {% trans 'If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %} 
+                </div>
+            </div>
+            <div class="row download-below-content" style="display: inline-flex;align-items: flex-start;flex-direction: column;">
+                <h2>
+                    {% trans 'Just a heads-up!' %} 
+                </h2>
+                <p>
+                    {% trans 'If you previously subscribed to a different subscription or to a free trial of ELSA Pro (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals.' %} 
+                </p>
+                <li>
+                    {% trans 'To cancel your in-app subscriptions, <a href="https://support.apple.com/en-us/HT202039" target="_blank">click here for Apple</a> and <a href="https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%3DAndroid&hl=en" target="_blank">here for Google.</a>' %} 
+                </li>
+                <li>
+                    {% trans 'To cancel a subscription subscribed from ELSA website, contact <a href="mailto:support@elsanow.io" target="_blank">support@elsanow.io</a> with your account information for further assistance.' %} 
+                </li>
+            </div>
+            <div id="access-sa-section" style="display: none;">
+                <div class="row voucher sa-intro-text">
+                    {% trans 'Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback.' %}
+                </div>
+                <div class="row download-text" style="display: inline-flex; align-items: center;">
+                    <div class="col-4 divider"></div>
+                    <div class="self-center col-4">{% trans 'CLICK TO<br>ACCESS' %}</div>
+                    <div class="col-4 divider"></div>
+                </div>
+                <div class="row">
+                    <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                        <div class="row" style="display: inline-flex;">
+                            <div class="self-center col-md-6">
+                                <a href="https://speechanalyzer.elsaspeak.com/">
+                                    <img src="https://d1t11jpd823i7r.cloudfront.net/logo/sa-logo.png" id="speechanalyzer" alt="speechanalyzer" height="56">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% include "pieces/loader.html" %}
+    <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
+    <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
+    <script type="text/javascript">
+        function trackingError(error) {
+            if (typeof window.tracking_error === 'function') {
+                window.tracking_error(error)
+            }
+        }
+        function shareASaleEvent(transaction_id, amount) {
+            const img = document.createElement('img');
+            img.src = "https://www.shareasale.com/sale.cfm?tracking=" + transaction_id + "&amount=" + amount + "&merchantID=121670&transtype=sale";
+            img.width = 1;
+            img.height = 1;
+            img.id = '_SHRSL_img_1';
+            img.onload = function() {
+                const script = document.createElement('script');
+                script.src = 'https://www.dwin1.com/19038.js';
+                script.type = 'text/javascript';
+                script.defer = 'defer';
+                document.body.appendChild(script);
+            };
+            document.body.appendChild(img);
+        }
+        var base_payment_url = "{% if environ != 'PROD' %}https://payment-stag.elsanow.io{% else %}https://payment.elsanow.io{% endif %}";
+        var checkVoucher;
+        var is_onetime = '{{ is_onetime|yesno:"true,false" }}';
+        var is_redeemed = '{{ is_redeemed|yesno:"true,false" }}';
+        var auto_redeem_failed = '{{ auto_redeem_failed|yesno:"true,false" }}';
+        var voucher_list = {% if is_onetime %}{{ voucher_list|safe }}{% else %}[]{% endif %};
+        var lead_source = '{{ lead_source|default:"" }}';
+        var order_id = '{{ order_id|default:"" }}';
+        var amount = 0;
+        var is_premium = false;
+
+        var getParameterByName = function (name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        };
+
+        var getRawParams = function (name) {
+            var url = window.location.href;
+            var params = {};
+            var parser = document.createElement('a');
+            parser.href = url;
+            var query = parser.search.substring(1);
+            var vars = query.split('&');
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split('=');
+                params[pair[0]] = decodeURIComponent(pair[1]);
+            }
+            return params[name] ?? '';
+        };
+
+        var getSessionToken = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object) {
+                return {
+                    name: 'x-session-token',
+                    value: object.value,
+                };
+            } else {
+                return null;
+            }
+        };
+
+        var getSessionLeadSource = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object && object.lead_source) {
+                return object.lead_source;
+            }
+            return '';
+        };
+
+        var getUserToken = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            if (object) {
+                var msg = object.value + ' ' + Date.now();
+                return {
+                    name: 'x-user-token',
+                    value: window.btoa(unescape(encodeURIComponent(msg))),
+                };
+            } else {
+                return null;
+            }
+        };
+
+        var getType = function () {
+            var object = JSON.parse(localStorage.getItem("session_token"));
+            var type = 'account';
+            if (object && object.profile && object.profile.type && object.profile.type === 'guest') {
+                type = 'guest';
+            }
+            return type;
+        };
+
+        var getSubPaymentDetail = function () {
+            var subId = getParameterByName('id');
+            var type = getType();
+            var token = (type === 'account') ? getSessionToken() : getUserToken();
+
+            if (subId !== '') {
+                // loadingL();
+                $.ajax({
+                    url: `${base_payment_url}/${type}/subscription/` + subId,
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader(token.name, token.value);
+                        xhr.setRequestHeader('store', 'stripe');
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        if (data.status === 'active') {
+                            var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
+                            amount = amt;
+                            facebookEvent(amt, data.currency, data.is_trial, 'stripe');
+                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            checkLeadSourceByOrder(data.order_id, amt);
+                            $('.success').show();
+                            if (data.description.includes('bogosa') || data.product_type == 'premium') {
+                                $('.voucher-redeem-bogosa').show();
+                                $('#access-sa-section').show();
+                            } else {
+                                $('.voucher-redeem').show();
+                            }
+                        } else if (data.status == 'inactive' || data.status == 'failed') {
+                            $('.not-create-yet').show();
+                            if (data.detail) {
+                                $('.inactive').append(data.detail).show();
+                            }
+                        } else if (data.status == 'pending') {
+                            $('.voucher-not-created').show();
+                        }
+
+                        stopLoadingL();
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        stopLoadingL();
+                        $('.not-create-yet').show();
+                        console.log(errorThrown);
+                        trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
+                    }
+                });
+            } else {
+                $('.not-create-yet').show();
+            }
+        };
+
+        var getPaymentDetail = function () {
+            // loadingL();
+            var paymentId = getRawParams('id');
+            var type = getType();
+            var token = (type === 'account') ? getSessionToken() : getUserToken();
+
+            if (paymentId !== '') {
+                $.ajax({
+                    url: `${base_payment_url}/${type}/payment/` + paymentId,
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader(token.name, token.value);
+                        xhr.setRequestHeader('store', 'stripe');
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        if (data.status == 'failed') {
+                            $('.failed').show();
+                            stopLoadingL();
+                        } else {
+                            $('.voucher-not-created').show();
+                            // $('.loadersmall').show();
+                            is_premium = data.product_type == 'premium';
+                            var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
+                            amount = amt
+                            facebookEvent(amt, data.currency, data.is_trial, 'stripe');
+                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            checkVoucher = setInterval(checkVoucherCreated, 15000);
+                        }
+                        // stopLoadingL();
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        console.log(errorThrown);
+                        trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
+                        stopLoadingL();
+                    }
+                });
+            } else {
+                $('.not-create-yet').show();
+            }
+        };
+
+        var checkVoucherCreated = function () {
+            var paymentId = getParameterByName('id');
+            var orderId = getParameterByName('order_id');
+            if (paymentId != '') {
+                $.ajax({
+                    url: '/payment/thank-you/stripe',
+                    dataType: 'json',
+                    type: 'get',
+                    contentType: 'application/json',
+                    data: {
+                        id: paymentId,
+                        order_id: orderId,
+                        is_check_voucher: 1
+                    },
+                    success: function (data, textStatus, jQxhr) {
+                        if (data['voucher_created'] == true && (data['is_redeemed'] == true || data['auto_redeem_failed'] == true)) {
+                            clearInterval(checkVoucher);
+                            show_voucher(data);
+                            if (data.lead_source && data.lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                                shareASaleEvent(orderId, amount);
+                            }
+                            stopLoadingL();
+                        }
+                    },
+                    error: function (jqXhr, textStatus, errorThrown) {
+                        console.log(errorThrown);
+                        trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
+                        stopLoadingL();
+                    }
+                });
+            } else {
+                $('.voucher-not-created').show();
+            }
+        };
+
+        var show_voucher = function (data) {
+            $('.loadersmall').hide();
+            $('.voucher-not-created').hide();
+            $('.success').show();
+            if (data['voucher_list'].length > 1) {
+                $('.voucher-redeem-bogo').show();
+            } else {
+                if (is_premium) {
+                    $('.voucher-redeem-bogosa').show();
+                    $('#access-sa-section').show();
+                } else {
+                    $('.voucher-redeem').show();
+                }
+            }
+        };
+
+        var checkLeadSourceByOrder = function (order_id, order_amount) {
+            const session_lead_source = getSessionLeadSource();
+            if (session_lead_source && session_lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                shareASaleEvent(order_id, order_amount);
+            }
+        };
+
+        var getCampaignQueryString = function () {
+            // get from URL query string fist
+            var utm_source = getParameterByName('utm_source');
+            var utm_campaign = getParameterByName('utm_campaign');
+            var utm_term = getParameterByName('utm_term');
+            if (utm_source != '' && utm_campaign != '' && utm_term != '') {
+                return { utm_source, utm_campaign, utm_term };
+            }
+            // then get from localStorage
+            var object = JSON.parse(localStorage.getItem("query_string"));
+            if (object && object.query_string) {
+                return object.query_string;
+            }
+            return {};
+        };
+
+        var goToDownload = function () {
+            const { utm_source, utm_campaign, utm_term } = getCampaignQueryString();
+            if (utm_source && utm_campaign && utm_term) {
+                window.open(`https://elsaspeak.onelink.me/FgYJ?pid=${utm_source}&c=${utm_campaign}&af_adset=${utm_term}`, '_blank');
+            }
+        }
+
+        // handle call api payment to check payment success/fail
+        $("document").ready(function () {
+            loadingL();
+            if (is_onetime == 'true') {
+                // onetime payment check success status on web server first
+                // if not success then checking on payment server
+                if (is_redeemed == 'true') {
+                    // There is a record in SuccessPayment table (server check)
+                    show_voucher({
+                        voucher_list: voucher_list,
+                    });
+                    {% if discount_info and discount_info.payment_amount %}
+                        {% autoescape off %}
+                            var discount_info = {{discount_info}};
+                        {% endautoescape %}
+
+                        facebookEvent(discount_info.payment_amount, discount_info.payment_currency, false, 'stripe')
+                        gtagEvent(discount_info.payment_amount, discount_info.payment_currency, false, 'stripe');
+                        if (lead_source.toUpperCase() === 'AFFSHAREASALE') {
+                            shareASaleEvent(order_id, discount_info.payment_amount);
+                        }
+                        stopLoadingL();
+                    {% else %}
+                        getPaymentDetail();
+                    {% endif %}
+                } else {
+                    getPaymentDetail();
+                }
+            } else {
+                // subscription payment check success status on payment server
+                getSubPaymentDetail();
+            }
+        })
+
+    </script>
+{% endblock %}
