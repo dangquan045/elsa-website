@@ -1,0 +1,440 @@
+<style lang="css" scoped>
+    .navig-bar {
+      background-color: white;
+      z-index: 99;
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      font-size: 10px;
+    }
+    .topbar {
+        width: 100%;
+        max-width: 1280px;
+        height: 64px;
+        color: #121131;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        box-sizing: border-box;
+        padding: 1em 0;
+    }
+    .topbar__left {
+        display: flex;
+        align-items: center;
+    }
+    .topbar__menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1040px;
+        flex-basis: 100%;
+    }
+    .topbar__menu .menu-item{
+        color: #8793A5;
+        font-size: 1.6em;
+        font-weight: 400;
+        text-decoration: none;
+    }
+    .menu-item a {
+      text-decoration: none;
+      color: #8793A5;
+    }
+    .menu-item:hover {
+        color: #322F65;
+    
+    }
+    .menu-item a:hover {
+        color: #322F65;
+    
+    }
+    .topbar__dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    .topbar__dropdown:after {
+        display: inline-block;
+        margin-left: 0.255em;
+        vertical-align: 0.255em;
+        content: "";
+        border-top: 0.3em solid;
+        border-right: 0.3em solid transparent;
+        border-bottom: 0;
+        border-left: 0.3em solid transparent;
+    }
+    .topbar__dropdown-content {
+        display: none;
+        position: absolute;
+        padding: 0.8em 0.8em;
+        background-color: #f9f9f9;
+        min-width: 16em;
+        box-shadow: 1px 8px 16px 6px rgba(0, 0, 0, 0.2);
+        border-radius: 0.5em;
+        z-index: 99999999;
+    }
+    .topbar__dropdown:hover .topbar__dropdown-content {
+        display: block;
+    }
+    .topbar__dropdown-content a {
+        width: 100%;
+        display: block;
+        padding: 0.8em 0.8em;
+        color: #8E8E93;
+        border-radius: 0.5em;
+    }
+    .topbar__dropdown-content a:hover {
+        color: #322F65;
+    }
+    .language-selection {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        max-width: 158px;
+    }
+    .language-selection img {
+      width: 22px!important;
+      height: auto!important;
+    }
+    .language-selection__selected {
+        min-width: 85px;
+        color: #8793A5 !important;
+        border: 1px solid #E6E6E6;
+        padding: 1.1em 2.4em;
+        border-radius: 3em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .language-selection__options {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        width: 100%;
+      min-width: 134px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        border-radius: 2px;
+        top: 33px;
+        z-index: 99999999;
+    }
+    .language-selection:hover .language-selection__options {
+        display: block;
+      padding:1.6em 1.6em 0;
+    }
+    .topbar__dropdown.hovered .topbar__dropdown-content {
+        display: block;
+    }
+    .language-selection.hovered .language-selection__options {
+        display: block;
+        padding:1.6em 1.6em 0;
+    }
+    .language-selection__item {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+      align-items: center;
+        box-sizing: border-box;
+      margin-bottom:1.6em;
+    }
+    .language-selection__language {
+        padding-left: 0.5em;
+      font-size: 1.6em;
+      color: #8793A5;
+    }
+    .language-selection__language:hover {
+        color: #322F65;
+    }
+    .language-selection__down-arrow {
+        display: inline-block;
+        margin-left: 0.255em;
+        vertical-align: 0.255em;
+        content: "";
+        border-top: 0.3em solid;
+        border-right: 0.3em solid transparent;
+        border-bottom: 0;
+        border-left: 0.3em solid transparent;
+    }
+    .navbar-toggler {
+        display: none;
+        border: none;
+        background-color: transparent;
+        outline: none;
+    }
+    
+    .download-CTA {
+        color: #3CADFF !important;
+        border: 2px solid #3CADFF;
+        border-radius: 100px;
+        font-weight: 500;
+        font-size: 1em;
+        letter-spacing: -0.25px;
+        height: 40px;
+        width: 14em;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        margin-left: 1em;
+        cursor: pointer;
+    }
+    
+    .download-CTA img {
+        width: 16px;
+        margin-right: 0.5em;
+    }
+    @media screen and (max-width: 1172px) {
+      .topbar__left {
+        margin-left: 1.6em ;
+      }
+      .topbar__menu {
+        margin-right: 1.6em ;
+      }
+    }
+    @media screen and (max-width: 1024px) {
+      .language-selection img {
+        width: 18px!important;
+        height: auto!important;
+      }
+      .topbar__menu {
+        max-width: 685px;
+      }
+      .topbar__menu .menu-item {
+        font-size:1.2em;
+      }
+      .language-selection__language {
+        font-size: 1.2em;
+      }
+      .language-selection__selected {
+        min-width: 100px;
+      }
+      .topbar__menu .menu-item {
+          margin: 1em 1.25em;
+      }
+      .language-selection {
+          margin: 0 0em 0 2em;
+      }
+    }
+    @media screen and (max-width: 840px) {
+      .topbar__menu {
+        max-width: 100%;
+      }
+      .topbar__menu .menu-item {
+        font-size:1.6em;
+      }
+        .navbar-toggler {
+          display: block;
+        margin-right: 1.6em ;
+        margin-top: -0.4em;
+      }
+      .topbar {
+        flex-wrap: wrap;
+      }
+      .topbar__left {
+        margin-bottom: 1.6em ;
+        /*  to avoid topbar reduce height */
+      }
+      .topbar__menu {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-basis: 100%;
+        margin: 0;
+        z-index:99999999;
+        background-color:white;
+        padding:1.6em 1.6em;
+        margin-top: -0.2em;
+      }
+      .d-none-mobile {
+        display: none;
+      }
+      .topbar__menu .menu-item {
+        margin-left: 0;
+      }
+      .language-selection__selected {
+        border:none;
+        padding: 1em 0em;
+      }
+      .language-selection {
+        margin:0;
+      }
+      .language-selection__language {
+        font-size: 1.6em;
+      }
+      .d-flex-mobile {
+        display: flex;
+      }
+      .download-CTA {
+        display: none;
+      }
+    }
+    
+    .fixed {
+      position: fixed;
+    }
+    </style>
+
+
+<div class="navig-bar">
+    <div class="topbar">
+      <div class="topbar__left">
+        <a href="https://elsaspeak.com/en/" aria-current="page" class="nuxt-link-exact-active nuxt-link-active">
+          <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/exp-logo.svg" alt="Logo" width="116px">
+        </a>
+      </div>
+      <button class="navbar-toggler" type="button" onclick="togglerNav()">
+        <span class="navbar-toggler-icon">
+          <svg width="25" height="21" viewBox="0 0 25 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23.5275 20.0004C23.9014 20.0123 24.2649 19.8769 24.5399 19.6234C24.8149 19.37 24.9794 19.0187 24.9981 18.6451C25.0167 18.2716 24.8879 17.9057 24.6394 17.6261C24.391 17.3466 24.0427 17.1758 23.6695 17.1504L23.5275 17.1444H2.46654C2.09294 17.133 1.72979 17.2687 1.45515 17.5222C1.18051 17.7757 1.01631 18.1269 0.997839 18.5002C0.979369 18.8735 1.10811 19.2392 1.35638 19.5186C1.60466 19.798 1.95264 19.9689 2.32554 19.9944L2.46654 20.0004H23.5275ZM15.4965 11.4284C15.6896 11.4373 15.8825 11.4069 16.0636 11.3391C16.2446 11.2713 16.41 11.1675 16.5498 11.034C16.6895 10.9004 16.8008 10.74 16.8768 10.5622C16.9528 10.3845 16.992 10.1932 16.992 9.99991C16.992 9.8066 16.9528 9.61531 16.8768 9.43758C16.8008 9.25984 16.6895 9.09937 16.5498 8.96585C16.41 8.83233 16.2446 8.72854 16.0636 8.66074C15.8825 8.59295 15.6896 8.56255 15.4965 8.57141H2.49654C2.30344 8.56255 2.11055 8.59295 1.92952 8.66074C1.7485 8.72854 1.5831 8.83233 1.44332 8.96585C1.30354 9.09937 1.19228 9.25984 1.11627 9.43758C1.04025 9.61531 1.00106 9.8066 1.00106 9.99991C1.00106 10.1932 1.04025 10.3845 1.11627 10.5622C1.19228 10.74 1.30354 10.9004 1.44332 11.034C1.5831 11.1675 1.7485 11.2713 1.92952 11.3391C2.11055 11.4069 2.30344 11.4373 2.49654 11.4284H15.4965ZM2.99654 2.85841H23.4965C23.885 2.86753 24.2613 2.72204 24.5425 2.45389C24.8238 2.18575 24.9871 1.8169 24.9965 1.42841C24.9866 1.04027 24.8231 0.671927 24.5418 0.404212C24.2606 0.136497 23.8847 -0.00872646 23.4965 0.000406076H2.49654C2.10838 -0.00872646 1.73245 0.136497 1.45124 0.404212C1.17002 0.671927 1.0065 1.04027 0.996541 1.42841C1.00461 1.79165 1.14801 2.13878 1.39865 2.40182C1.64929 2.66485 1.98911 2.82483 2.35154 2.85041L2.49654 2.85741L2.99654 2.85841Z" fill="#322F65" />
+          </svg>
+        </span>
+      </button>
+      <div class="topbar__menu" class="d-flex-mobile">
+        <div class="topbar__dropdown menu-item">
+          Product
+          <div class="topbar__dropdown-content">
+            <a href="https://elsaspeak.com/en/product" target="_blank">
+              Elsa Speak
+            </a>
+            <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">
+              Speech Analyzer
+            </a>
+          </div>
+        </div>
+        <div class="topbar__dropdown menu-item">
+          Learn English
+          <div class="topbar__dropdown-content">
+            <a href="https://elsaspeak.com/en/learn-english/how-to-pronounce" target="_blank">
+              <svg width="10" height="15" viewBox="0 0 10 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_20_3733)">
+                  <path d="M4.8125 10.3525C6.26227 10.3525 7.4375 9.1773 7.4375 7.72754V3.35254C7.4375 1.90277 6.26227 0.727539 4.8125 0.727539C3.36273 0.727539 2.1875 1.90277 2.1875 3.35254V7.72754C2.1875 9.1773 3.36273 10.3525 4.8125 10.3525ZM9.1875 5.97754H8.75C8.50828 5.97754 8.3125 6.17332 8.3125 6.41504V7.72754C8.3125 9.77285 6.5491 11.414 4.46277 11.2106C2.64441 11.0331 1.3125 9.39852 1.3125 7.57168V6.41504C1.3125 6.17332 1.11672 5.97754 0.875 5.97754H0.4375C0.195781 5.97754 0 6.17332 0 6.41504V7.51316C0 9.96426 1.74918 12.1493 4.15625 12.4812V13.415H2.625C2.38328 13.415 2.1875 13.6108 2.1875 13.8525V14.29C2.1875 14.5318 2.38328 14.7275 2.625 14.7275H7C7.24172 14.7275 7.4375 14.5318 7.4375 14.29V13.8525C7.4375 13.6108 7.24172 13.415 7 13.415H5.46875V12.4916C7.81238 12.1701 9.625 10.1584 9.625 7.72754V6.41504C9.625 6.17332 9.42922 5.97754 9.1875 5.97754Z" fill="#8793A5" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_20_3733">
+                    <rect width="9.625" height="14" fill="white" transform="translate(0 0.727539)" />
+                  </clipPath>
+                </defs>
+              </svg>
+              &nbsp;&nbsp;How to Pronounce
+            </a>
+            <a href="https://elsaspeak.com/experience" target="_blank">
+              <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3804 11.4769L15.381 11.4787C15.5873 11.7476 15.6861 12.641 14.2712 12.4822C13.6902 12.4254 13.1191 12.293 12.5725 12.0883C12.1452 11.9245 11.7365 11.7158 11.3533 11.4656C10.7854 11.6941 10.1838 11.828 9.57263 11.862C9.13644 12.4473 8.56944 12.9225 7.9169 13.2497C7.26436 13.5768 6.54436 13.7469 5.81439 13.7463C5.32186 13.7468 4.83234 13.6695 4.36387 13.5175C4.08877 13.6769 3.77615 13.8326 3.43103 13.9633C2.73077 14.2284 2.14994 14.3278 1.73229 14.3571C1.41967 14.3803 1.19897 14.364 1.09018 14.3515C0.851343 14.324 0.637516 14.1877 0.544982 13.9589C0.505245 13.8599 0.491508 13.7523 0.505078 13.6465C0.518648 13.5407 0.559075 13.4401 0.622511 13.3543C0.780068 13.1386 0.92512 12.9129 1.06267 12.6841C1.33027 12.2377 1.59286 11.7563 1.65914 11.2324C1.36594 10.6727 1.18889 10.0595 1.13862 9.4297C1.08836 8.79987 1.1659 8.16637 1.36661 7.56726C1.56732 6.96814 1.88704 6.41577 2.30659 5.94331C2.72613 5.47085 3.23684 5.08805 3.80804 4.8179C4.00802 4.06237 4.36322 3.35678 4.85099 2.74611C5.33875 2.13543 5.9484 1.63306 6.64106 1.27101C7.33373 0.908966 8.09423 0.69518 8.87409 0.64328C9.65395 0.59138 10.4361 0.702505 11.1706 0.969573C11.9052 1.23664 12.576 1.65379 13.1404 2.19445C13.7048 2.7351 14.1504 3.3874 14.4487 4.10977C14.7471 4.83213 14.8916 5.60873 14.8732 6.39006C14.8548 7.17139 14.6739 7.94033 14.3419 8.64785C14.2231 9.72569 14.7658 10.6329 15.3804 11.4769ZM3.6286 6.40278C3.66377 7.64656 4.11005 8.84365 4.89771 9.80693C5.68536 10.7702 6.76998 11.4454 7.98205 11.7269C7.36977 12.2255 6.604 12.4972 5.81439 12.4959C5.35798 12.4959 4.92469 12.4078 4.5283 12.2477C4.43551 12.2102 4.33506 12.1955 4.2354 12.2048C4.13574 12.2142 4.03978 12.2473 3.95559 12.3015C3.68112 12.4784 3.35538 12.6547 2.98774 12.7942C2.77035 12.877 2.54795 12.9461 2.32188 13.0011C2.53008 12.6216 2.74078 12.1696 2.83706 11.7445C2.88521 11.5338 2.91209 11.3293 2.92334 11.1374C2.93097 11.0139 2.90182 10.891 2.83956 10.7841C2.53452 10.2599 2.37441 9.66391 2.37565 9.05736C2.37565 7.98827 2.86332 7.0336 3.6286 6.40278Z" fill="#8793A5" />
+              </svg>
+              &nbsp;Experience ELSA
+            </a>
+          </div>
+        </div>
+        <div class="topbar__dropdown menu-item">
+          English for Companies
+          <div class="topbar__dropdown-content">
+            <a href="https://elsaspeak.com/b2b/homepage" target="_blank">
+              <svg width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.00631 10.8251C6.84837 10.8251 4.69044 10.826 2.53162 10.8251C1.38919 10.8242 0.709228 10.1567 0.706565 9.02754C0.703902 7.43062 0.703014 5.8337 0.707453 4.23766C0.711003 3.20973 1.3883 2.52445 2.4251 2.51114C3.40065 2.49871 4.3762 2.49605 5.35176 2.51557C5.63581 2.5209 5.7086 2.43391 5.68641 2.16761C5.66599 1.91906 5.65978 1.66075 5.69972 1.41575C5.8382 0.558255 6.4649 0.0247641 7.36411 0.0123366C8.45772 -0.0027538 9.55223 -0.00541682 10.6458 0.0123366C11.6676 0.0292024 12.3191 0.705609 12.3342 1.72111C12.3457 2.50759 12.3457 2.50759 13.1482 2.50759C13.9462 2.50759 14.7442 2.50226 15.5431 2.50936C16.6305 2.51912 17.306 3.19731 17.3087 4.28116C17.3123 5.87719 17.3132 7.47412 17.3087 9.07015C17.306 10.138 16.6075 10.8224 15.5263 10.8242C13.3524 10.826 11.1793 10.8251 9.00631 10.8251ZM9.00542 2.50759C9.46346 2.50759 9.92239 2.51469 10.3795 2.51469C10.6982 2.51469 10.66 2.12056 10.66 2.12056C10.66 2.12056 10.6796 1.68027 10.384 1.68027C9.4679 1.68027 8.55093 1.67939 7.63485 1.67939C7.33571 1.67939 7.35523 2.07174 7.35523 2.07174C7.35523 2.07174 7.27889 2.5138 7.6313 2.5138C8.08845 2.5138 8.54738 2.50759 9.00542 2.50759ZM8.98855 9.15448C9.49186 9.16069 9.83628 8.84024 9.84693 8.35557C9.85758 7.85315 9.49275 7.47589 9.00098 7.47944C8.51542 7.48388 8.16923 7.83274 8.16746 8.32007C8.16568 8.81894 8.49057 9.14915 8.98855 9.15448Z" fill="#8793A5" />
+                <path d="M17.3026 10.5431C17.3026 11.5284 17.3283 12.5146 17.2946 13.499C17.2653 14.3414 16.4744 14.9832 15.5201 14.9876C13.9694 14.9938 12.4186 14.9894 10.8678 14.9894C8.12048 14.9894 5.37402 14.9681 2.62667 15.0001C1.46382 15.0134 0.614319 14.226 0.693322 13.0587C0.750133 12.2243 0.703974 11.3837 0.730605 10.5244C1.12828 11.4236 1.84552 11.6775 2.75894 11.674C6.96828 11.6571 11.1767 11.6615 15.3861 11.6704C16.2516 11.6722 16.896 11.365 17.3026 10.5431Z" fill="#8793A5" />
+              </svg>
+              &nbsp;English for Companies
+            </a>
+            <a href="https://elsaspeak.com/b2b/plans?lang=en" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.0127 0.0883225L0.341453 7.39857C-0.153369 7.68289 -0.0904911 8.37181 0.401598 8.57959L3.30765 9.79887L11.1619 2.87682C11.3123 2.74287 11.5255 2.9479 11.397 3.10373L4.81126 11.1275V13.3282C4.81126 13.9734 5.5904 14.2277 5.97313 13.7602L7.70911 11.6469L11.1155 13.074C11.5037 13.238 11.9465 12.9947 12.0176 12.5764L13.986 0.766311C14.0789 0.214078 13.4857 -0.18506 13.0127 0.0883225Z" fill="#8793A5" />
+              </svg>
+              &nbsp;Plans
+            </a>
+            <a href="https://partner.elsaspeak.com/login" target="_blank">
+              <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.375 10.5H9.07812C8.89766 10.5 8.75 10.3523 8.75 10.1719V9.07812C8.75 8.89766 8.89766 8.75 9.07812 8.75H11.375C11.859 8.75 12.25 8.35898 12.25 7.875V2.625C12.25 2.14102 11.859 1.75 11.375 1.75H9.07812C8.89766 1.75 8.75 1.60234 8.75 1.42188V0.328125C8.75 0.147656 8.89766 0 9.07812 0H11.375C12.8242 0 14 1.17578 14 2.625V7.875C14 9.32422 12.8242 10.5 11.375 10.5ZM10.0898 5.00391L5.49609 0.410156C5.08594 0 4.375 0.287109 4.375 0.875V3.5H0.65625C0.292578 3.5 0 3.79258 0 4.15625V6.78125C0 7.14492 0.292578 7.4375 0.65625 7.4375H4.375V10.0625C4.375 10.6504 5.08594 10.9375 5.49609 10.5273L10.0898 5.93359C10.3441 5.67656 10.3441 5.26094 10.0898 5.00391Z" fill="#8793A5" />
+              </svg>
+              &nbsp;Partner Login
+            </a>
+          </div>
+        </div>
+        <div class="topbar__dropdown menu-item">
+          English for Schools
+          <div class="topbar__dropdown-content">
+            <a href="https://elsaspeak.com/en/schools/homepage" target="_blank">
+              <svg width="20" height="13" viewBox="0 0 20 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_20_3533)">
+                  <path d="M9.95587 7.20102C9.45742 7.22425 8.96901 7.03898 8.47717 6.8758C5.84097 5.99994 3.20564 5.12178 0.569731 4.2442C0.401957 4.18827 0.237338 4.12461 0.106561 3.99985C-0.0374085 3.86219 -0.0354009 3.71449 0.11201 3.5797C0.24881 3.45466 0.417731 3.38612 0.59124 3.33421C3.34416 2.50825 6.09822 1.68688 8.84999 0.857474C9.29682 0.722682 9.74479 0.631482 10.2134 0.659301C10.6123 0.682818 10.9875 0.807859 11.3654 0.921142C14.0366 1.72186 16.7075 2.52373 19.3787 3.32532C19.5525 3.37751 19.7231 3.43803 19.8643 3.55762C20.0518 3.71679 20.0446 3.89575 19.8473 4.04402C19.7243 4.13665 19.5838 4.19487 19.4387 4.24305C17.6319 4.84417 15.8254 5.44586 14.0183 6.04582C12.9953 6.38567 11.9717 6.72409 10.9473 7.06021C10.637 7.1623 10.3172 7.2102 9.95587 7.20102Z" fill="#8793A5" />
+                  <path d="M16.0865 6.20164C16.0865 6.3069 16.0865 6.41674 16.0865 6.52629C16.0865 7.67317 16.0816 8.82005 16.0902 9.96693C16.0922 10.2213 16.0028 10.4189 15.835 10.595C15.5037 10.9432 15.0951 11.1778 14.6672 11.3797C13.7391 11.8176 12.7571 12.0711 11.7445 12.2188C10.9475 12.335 10.1465 12.3723 9.34402 12.3264C7.78416 12.2372 6.27851 11.928 4.89818 11.1548C4.60192 10.9888 4.32631 10.7917 4.10692 10.5262C3.98073 10.3736 3.91907 10.2053 3.91993 10.0016C3.92538 8.78306 3.9228 7.56448 3.9228 6.3459C3.9228 6.17555 3.9228 6.17612 4.08971 6.23147C5.69861 6.76605 7.30924 7.29461 8.91527 7.83722C9.70481 8.10393 10.4717 8.05432 11.2515 7.7876C12.8108 7.25417 14.3775 6.74282 15.9417 6.22401C15.9853 6.20996 16.0274 6.17612 16.0865 6.20164Z" fill="#8793A5" />
+                  <path d="M18.8604 6.72092C18.8604 7.13648 18.8633 7.55233 18.8584 7.96789C18.857 8.08117 18.8808 8.18011 18.9344 8.27992C19.122 8.6278 19.2826 8.98715 19.3996 9.366C19.5519 9.85928 19.4644 10.2955 19.1145 10.6789C18.9425 10.8676 18.7446 11.0225 18.528 11.1556C18.4799 11.1851 18.4409 11.1949 18.3852 11.161C18.0878 10.9806 17.8266 10.763 17.6304 10.4722C17.3989 10.1289 17.3875 9.76149 17.5013 9.37719C17.6112 9.00636 17.7663 8.65418 17.9507 8.31577C18.0196 8.18958 18.0465 8.06425 18.0459 7.92172C18.0416 7.16688 18.0462 6.41204 18.0414 5.6572C18.0408 5.5531 18.0723 5.50549 18.1721 5.47767C18.3597 5.42519 18.5458 5.36611 18.7277 5.29671C18.8329 5.25656 18.865 5.26373 18.8633 5.38791C18.8564 5.83215 18.8604 6.27668 18.8604 6.72092Z" fill="#8793A5" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_20_3533">
+                    <rect width="20" height="11.6908" fill="white" transform="translate(0 0.654785)" />
+                  </clipPath>
+                </defs>
+              </svg>
+              &nbsp;English for Schools
+            </a>
+            <a href="https://elsaspeak.com/en/schools/plans" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.0127 0.0883225L0.341453 7.39857C-0.153369 7.68289 -0.0904911 8.37181 0.401598 8.57959L3.30765 9.79887L11.1619 2.87682C11.3123 2.74287 11.5255 2.9479 11.397 3.10373L4.81126 11.1275V13.3282C4.81126 13.9734 5.5904 14.2277 5.97313 13.7602L7.70911 11.6469L11.1155 13.074C11.5037 13.238 11.9465 12.9947 12.0176 12.5764L13.986 0.766311C14.0789 0.214078 13.4857 -0.18506 13.0127 0.0883225Z" fill="#8793A5" />
+              </svg>
+              &nbsp;&nbsp;Plans
+            </a>
+            <a href="https://business.elsaspeak.com/elsa-for-educators" target="_blank">
+              <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.875 11.375C0.875 11.859 1.26602 12.25 1.75 12.25H6.125V7.875H0.875V11.375ZM7.875 12.25H12.25C12.734 12.25 13.125 11.859 13.125 11.375V7.875H7.875V12.25ZM13.125 3.5H11.9738C12.1434 3.16914 12.25 2.80273 12.25 2.40625C12.25 1.08008 11.1699 0 9.84375 0C8.70625 0 7.9707 0.582422 7.02734 1.86758C6.08398 0.582422 5.34844 0 4.21094 0C2.88477 0 1.80469 1.08008 1.80469 2.40625C1.80469 2.80273 1.90859 3.16914 2.08086 3.5H0.875C0.391016 3.5 0 3.89102 0 4.375V6.5625C0 6.80312 0.196875 7 0.4375 7H13.5625C13.8031 7 14 6.80312 14 6.5625V4.375C14 3.89102 13.609 3.5 13.125 3.5ZM4.2082 3.5C3.60391 3.5 3.11445 3.01055 3.11445 2.40625C3.11445 1.80195 3.60391 1.3125 4.2082 1.3125C4.75234 1.3125 5.1543 1.40273 6.5625 3.5H4.2082ZM9.84375 3.5H7.48945C8.89492 1.4082 9.28594 1.3125 9.84375 1.3125C10.448 1.3125 10.9375 1.80195 10.9375 2.40625C10.9375 3.01055 10.448 3.5 9.84375 3.5Z" fill="#8793A5" />
+              </svg>
+              &nbsp;&nbsp;Free Gifts for Educators
+            </a>
+          </div>
+        </div>
+        <a href="https://blog.elsaspeak.com/en" target="_blank" class="menu-item">
+          Blog
+        </a>
+        <div class="language-selection">
+          <div class="language-selection__selected">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAHzSURBVHjaYkxOP8IAB//+Mfz7w8Dwi4HhP5CcJb/n/7evb16/APL/gRFQDiAAw3JuAgAIBEDQ/iswEERjGzBQLEru97ll0g0+3HvqMn1SpqlqGsZMsZsIe0SICA5gt5a/AGIEarCPtFh+6N/ffwxA9OvP/7//QYwff/6fZahmePeB4dNHhi+fGb59Y4zyvHHmCEAAAW3YDzQYaJJ93a+vX79aVf58//69fvEPlpIfnz59+vDhw7t37968efP3b/SXL59OnjwIEEAsDP+YgY53b2b89++/awvLn98MDi2cVxl+/vl6mituCtBghi9f/v/48e/XL86krj9XzwEEEENy8g6gu22rfn78+NGs5Ofr16+ZC58+fvyYwX8rxOxXr169fPny+fPn1//93bJlBUAAsQADZMEBxj9/GBxb2P/9+S/R8u3vzxuyaX8ZHv3j8/YGms3w8ycQARmi2eE37t4ACCDGR4/uSkrKAS35B3TT////wADOgLOBIaXIyjBlwxKAAGKRXjCB0SOEaeu+/y9fMnz4AHQxCP348R/o+l+//sMZQBNLEvif3AcIIMZbty7Ly6t9ZmXl+fXj/38GoHH/UcGfP79//BBiYHjy9+8/oUkNAAHEwt1V/vI/KBY/QSISFqM/GBg+MzB8A6PfYC5EFiDAABqgW776MP0rAAAAAElFTkSuQmCC" width="16" height="11" class="language-selection__flag">
+            <span class="language-selection__language">
+              English
+            </span>
+            <span class="language-selection__down-arrow" />
+          </div>
+          <div class="language-selection__options">
+            <div class="language-selection__item">
+              <img
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAHzSURBVHjaYkxOP8IAB//+Mfz7w8Dwi4HhP5CcJb/n/7evb16/APL/gRFQDiAAw3JuAgAIBEDQ/iswEERjGzBQLEru97ll0g0+3HvqMn1SpqlqGsZMsZsIe0SICA5gt5a/AGIEarCPtFh+6N/ffwxA9OvP/7//QYwff/6fZahmePeB4dNHhi+fGb59Y4zyvHHmCEAAAW3YDzQYaJJ93a+vX79aVf58//69fvEPlpIfnz59+vDhw7t37968efP3b/SXL59OnjwIEEAsDP+YgY53b2b89++/awvLn98MDi2cVxl+/vl6mituCtBghi9f/v/48e/XL86krj9XzwEEEENy8g6gu22rfn78+NGs5Ofr16+ZC58+fvyYwX8rxOxXr169fPny+fPn1//93bJlBUAAsQADZMEBxj9/GBxb2P/9+S/R8u3vzxuyaX8ZHv3j8/YGms3w8ycQARmi2eE37t4ACCDGR4/uSkrKAS35B3TT////wADOgLOBIaXIyjBlwxKAAGKRXjCB0SOEaeu+/y9fMnz4AHQxCP348R/o+l+//sMZQBNLEvif3AcIIMZbty7Ly6t9ZmXl+fXj/38GoHH/UcGfP79//BBiYHjy9+8/oUkNAAHEwt1V/vI/KBY/QSISFqM/GBg+MzB8A6PfYC5EFiDAABqgW776MP0rAAAAAElFTkSuQmCC"
+                title="English"
+                alt="English"
+                width="16"
+                height="11"
+                style="width: 16px; height: 11px;"
+              > <span class="language-selection__language">
+                English
+              </span>
+            </div>
+            <div class="language-selection__item">
+              <img
+                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXZuIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9InZuLWEiPgogICAgICA8cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNLTg1LjMgMGg2ODIuNnY1MTJILTg1LjN6Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcGF0aD0idXJsKCN2bi1hKSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODApIHNjYWxlKC45Mzc1KSI+CiAgICA8cGF0aCBmaWxsPSIjZWMwMDE1IiBkPSJNLTEyOCAwaDc2OHY1MTJoLTc2OHoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZjAiIGQ9Ik0zNDkuNiAzODEgMjYwIDMxNC4zbC04OSA2Ny4zTDIwNCAyNzJsLTg5LTY3LjcgMTEwLjEtMSAzNC4yLTEwOS40TDI5NCAyMDNsMTEwLjEuMS04OC41IDY4LjQgMzMuOSAxMDkuNnoiLz4KICA8L2c+Cjwvc3ZnPgo="
+                title="Tiếng Việt"
+                alt="Tiếng Việt"
+                width="16"
+                height="11"
+                style="width: 16px; height: 11px;"
+              > <span class="language-selection__language">
+                Tiếng Việt
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+	var toggle = false;
+
+	function togglerNav() {
+		toggle = !toggle;
+		if (toggle) {
+			document.getElementsByClassName('topbar__menu')[0].classList.add('d-flex-mobile');
+		} else {
+			document.getElementsByClassName('topbar__menu')[0].classList.remove('d-flex-mobile');
+		}
+	}
+</script>
