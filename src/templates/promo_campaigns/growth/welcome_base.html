@@ -167,6 +167,10 @@
       {% include "promo_campaigns/growth/elsa_pro_feature.html" %}
     {% endif %}
 
+    {% if info.show_premium_pro_feature %}
+      {% include "promo_campaigns/growth/premium_pro_feature.html" %}
+    {% endif %}
+
     {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
       {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
     {% endif %}
