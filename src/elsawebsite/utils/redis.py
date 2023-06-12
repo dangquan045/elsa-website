@@ -11,7 +11,7 @@ if settings.ENVIRON == 'DEV' or os.getenv('IS_GITLAB_CI'):
 else:
     mem_cache = redis.Redis(
         host=settings.REDIS_DB_HOST,
-        port=6379,
-        db=0,
+        port=settings.REDIS_DB_PORT,
+        db=settings.REDIS_DB_DB,
         decode_responses=True
     )

@@ -495,6 +495,8 @@ PRICE_S3_KEY = 'website/price.json'
 PRICE_FILE = os.path.join(MAIN_DIR, 'price.json')
 REDIS_DB_FILE = os.path.join(MAIN_DIR, 'redis.db')
 REDIS_DB_HOST = os.getenv('REDIS_DB_HOST', '172.31.0.106')
+REDIS_DB_PORT = os.getenv('REDIS_DB_PORT', 6379)
+REDIS_DB_DB = os.getenv('REDIS_DB_DB', 0)
 PAYPAL_SUPPORT_CURRENCIES = ['usd', 'jpy', 'brl', 'thb']
 
 API_USERNAME_PAYOO = os.getenv('API_USERNAME_PAYOO')

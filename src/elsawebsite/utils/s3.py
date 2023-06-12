@@ -38,7 +38,12 @@ def get_cache_string(key):
 
 
 def set_cache_json(key, value):
-    mem_cache.hmset(key, value)
+    # DeprecationWarning: Redis.hmset() is deprecated. Use Redis.hset() instead.
+    try:
+        mem_cache.hset(key, mapping=value)
+    except:
+        logger.exception('set_cache_json')
+        mem_cache.hmset(key, value)
 
 
 def get_cache_json(key):
