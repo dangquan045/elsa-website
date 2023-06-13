@@ -42,8 +42,8 @@
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
 
     {% if extra_info.show_sa_benefit %}
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112022" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112022"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023"></noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     {% endif %}
@@ -2125,7 +2125,7 @@
 {% endwith %}
 {% if extra_info.show_elsa_premium_feature %}
     {% include "promo_campaigns/growth/campaign_explain.html" %}
-    {% include "promo_campaigns/growth/premium_feature.html" %}
+    {% include "promo_campaigns/growth/premium_pro_feature.html" %}
 {% endif %}
 
 {% if extra_info.show_sa_benefit %}

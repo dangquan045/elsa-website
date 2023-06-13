@@ -195,10 +195,10 @@
 
 @media (min-width: 640px) {
     .sm\:block {
-        display: block;
+        display: block!important;
     }
 
     .sm\:hidden {
-        display: none;
+        display: none!important;
     }
 }
