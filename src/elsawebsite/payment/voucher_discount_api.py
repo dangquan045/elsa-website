@@ -44,10 +44,14 @@ class DiscountAPI(BaseLeadView):
         data['crm_amount'] = data['new_price']
         _dict_tmp = data.get('dict_package_price_data', {})
         data['amount_dict'] = {}
-        if data['currency'].lower() != 'vnd':
-            if data['currency'].lower() == 'thb':
+        currency_check = currency_mapping(data['currency']).lower()
+        if currency_check != 'vnd':
+            if currency_check == 'thb':
                 global_configuration = configuration()
                 _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
+            elif currency_check == 'idr':
+                global_configuration = configuration()
+                _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:
                 _ratio = self.get_cc_ration(data['currency'], 'VND')
             data['crm_amount'] = int(data['new_price'] * _ratio)
@@ -234,6 +238,7 @@ class DiscountAPI(BaseLeadView):
                                                                       lead_source=data['lead_source'],
                                                                       check_external_vouchers=data['check_external_vouchers'],
                                                                       combo=data.get('combo'),
+                                                                      original_price=data.get('price', new_price),
                                                                       )
                 }
             if data['method'] == 'shopee-mobile':
@@ -245,6 +250,7 @@ class DiscountAPI(BaseLeadView):
                                                                           lead_source=data['lead_source'],
                                                                           check_external_vouchers=data['check_external_vouchers'],
                                                                           combo=data.get('combo'),
+                                                                          original_price=data.get('price', new_price)
                                                                           )
                 }
             if data['method'] == settings.VNPAY_METHOD:

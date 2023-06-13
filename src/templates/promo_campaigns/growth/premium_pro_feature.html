@@ -1,0 +1,263 @@
+{% load static %}
+{% load i18n %}
+<style>
+    .feature-table-1 {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        padding-top: 30px;
+        padding-bottom: 20px;
+    }
+    .feature-table-1 table {
+        width: 1118px !important;
+        display: table;
+        margin-right: 8px;
+        display: table!important;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: none;
+        border-bottom-left-radius: 20px;
+        padding-bottom: 0;
+        padding-top: 0;
+    }
+    .feature-table-1 th {
+        font-size: 1.75rem;
+        display: table-cell;
+        width: auto;
+        min-width: 150px;
+        border-bottom: 1px solid #D1D1D6;
+    }
+    .feature-table-1 td {
+        font-size: 1.10rem;
+        margin-bottom: 0;
+        display: table-cell;
+        width: auto;
+    }
+    .feature-table-1 p {
+        margin-bottom: 0;
+    }
+    .feature-table-1 .row {
+        justify-content: space-evenly;
+    }
+    .feature-table-1 {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-table-1 .table-inner-box-middle {
+        border: 2px solid #27AE60;
+        border-top: none;
+        border-bottom: none;
+        margin-right: 0;
+    }
+
+    .feature-table-1 .table-inner-box-middle p, .feature-table-1 .table-inner-box-bottom p {
+        border: none;
+        border-top: none;
+        border-bottom: none;
+        padding: 0;
+        margin: 0;
+        margin-right: 0;
+    }
+
+    .feature-table-1 h1 {
+        font-weight: 700;
+        font-size: 2.5rem;
+        line-height: 3rem;
+        width: 100%;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .feature-table-1 h2 {
+        font-weight: 400;
+        font-size: 1.25rem;
+        line-height: 1.5rem;
+    }
+
+    .feature-table-1 .table-inner-box-bottom {
+        border: 2px solid #27AE60;
+        border-top: 1px solid #ff000000;
+        margin: 0;
+        margin-right: 0;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .feature-table-1 .table-inner-box-top {
+        border: 2px solid #27AE60;
+        border-bottom: 1px solid #D1D1D6;
+        line-height: 1.5;
+        margin-right: 0;
+        border-radius: 12px 12px 0 0;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 0;
+        min-width: 150px;
+    }
+
+    .feature-table-1 .elsa-free {
+        line-height: 1.5;
+    }
+    .feature-table-1 tr:first-child {
+        border-bottom: 1px solid #D1D1D6;
+    }
+
+    @media (max-width: 992px) {
+        .feature-table-1 table {
+            width: 100% !important;
+        }
+        .feature-table-1 .table-inner-box-top {
+            min-width: 120px;
+        }
+        .feature-table-1 table img {
+            width: 18px;
+        }
+        .feature-table-1 th {
+            font-size: 1.5rem;
+            min-width: unset;
+        }
+        .feature-table-1 td {
+            font-size: 1rem;
+            margin-bottom: 0;
+            line-height: 1.5rem;
+        }
+    }
+    @media (max-width: 768px) {
+        .feature-table-1 h1 {
+            font-size: 1.5rem;
+            line-height: 1.675rem;
+        }
+
+        .feature-table-1 h2 {
+            font-size: 1rem;
+            line-height: 1.5rem;
+        }
+
+        .feature-table-1 .row {
+            width: 100%;
+        }
+
+        .feature-table-1 .table-inner-box-top {
+            min-width: 110px;
+        }
+
+        .feature-table-1 th {
+            font-size: 1rem;
+            width: 100% !important;
+        }
+
+        .feature-table-1 td {
+            font-size: 0.875rem;
+            margin-bottom: 0;
+            line-height: 1.5rem;
+        }
+    }
+    @media (max-width: 576px) {  
+        .feature-table-1 tbody {
+            display: revert;
+        }
+        .feature-table-1 .table-inner-box-top {
+            min-width: 80px;
+        }
+    }
+    @media (max-width: 415px) {  
+        .feature-table-1 h2 {
+            font-size: 0.8rem;
+            line-height: 1rem;
+        }
+    }
+
+</style>
+<section class="text-center feature-table-1">
+    {% if content.feature.premium_title %}
+    <h1>{{content.feature.pro_premium_title|safe}}</h1>
+    {% else %}
+    <h1>{% trans "Compare" %}</h1>
+    {% endif %}
+    <div class="row m-0">
+        <table>
+        <tr>
+            <th class="text-left pb-2 mb-12">{% trans "Features" %}</th>
+            <th class="p-0" width="13%"><p class="elsa-free m-0">{% trans "Free" %}</p></th>
+            <th class="p-0" width="13%"><p class="elsa-free m-0">{% trans "Pro" %}</p></th>
+            <th class="green table-inner-box-top" width="17%"><p class="elsa-premium"><span>Premium</span></p></th>
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Bite-Sized Lessons Covering 44 English Language Sounds and Various Topics" %}</td>
+            <td>{% trans "Limited" %}</td>
+            <td><p>{% if elsa_info and elsa_info.number_of_lessons %}
+                {{ elsa_info.number_of_lessons|default:'7100' |safe }}+
+                {% else %}
+                    7100+
+                {% endif %}
+                </p>
+            </td>
+            <td class="table-inner-box-middle"><p>{% if elsa_info and elsa_info.number_of_lessons %}
+                {{ elsa_info.number_of_lessons|default:'7100' |safe }}+
+                {% else %}
+                    7100+
+                {% endif %}
+                </p>
+            </td>
+            
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Ad-Free Focused Learning Experience" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td>  
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Instant AI-Powered Feedback and Analysis of Your Pronunciation" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Daily Personalized Tutoring and Learning Plans" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Learning Progress, Achievements, and Rewards Tracking" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Real Conversations Recording with Actionable Feedback on Pronunciation, Intonation, Fluency, Grammar, Vocabulary" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "Guided Practice for Interviews, Presentations, English Tests or Daily Conversation" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td>
+        </tr>
+        <tr>
+            <td class="text-left td">{% trans "English Test Score Prediction for IELTS, TOEFL, CEFR, PTE and TOEIC" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
+         </tr>
+         <tr>
+            <td class="text-left td">{% trans "Live Transcript with Detailed Recommendations for Improvement" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td>
+        </tr>
+        <tr>
+            <td style="border-bottom-left-radius: 12px;" class="text-left td">{% trans "Sentence Paraphrasing and Vocabulary Recommendation by Generative AI" %}</td>
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
+            <td style="border-bottom-right-radius: 12px;border-bottom-left-radius: 12px;" class="table-inner-box-bottom"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
+         </tr>
+
+        </table>
+    </div>
+</section>

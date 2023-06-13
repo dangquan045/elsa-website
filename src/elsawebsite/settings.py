@@ -160,6 +160,7 @@ CORS_ORIGIN_WHITELIST = [
     "https://elsaspeak.blog",
     "http://cms-elsa.elsanow.io",
     "https://vn-stag.elsaspeak.com",
+    "https://id-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://phuhuynhcongnghe.com",
     "https://stag.elsaspeak.shop",
@@ -646,5 +647,6 @@ YOLA_TEMPLATE = 'pages/payment/vn-yola.html'
 # Lead source
 LEAD_SOURCE_ACCESSTRADE_CPQL = 'VNCO_ACCESSTRADE'
 CRM_THB_VND_RATIO = 655
+CRM_IDR_VND_RATIO = 1.59
 YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
 SMS_ALPHANUMERIC_SENDER_IDS = os.getenv('SMS_ALPHANUMERIC_SENDER_IDS', 'ELSASPEAK')

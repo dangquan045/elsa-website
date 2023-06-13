@@ -227,6 +227,45 @@ function amplitudeEvent(email, event, label) {
     }
 }
 
+//amplitude event tracking through GTM dataLayer
+function productAmplitudeEvent(event, label, error=null, user_id) {
+    var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
+    var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
+    var eventProperties = {    
+        'session_id': session_id,
+        'URL': window.location.href,
+        login_option: null,
+        register_option: null,
+        event_time: null,
+        error: null,
+        user_id: null
+    };
+        
+    if (label == "fb")
+        amp_option = "FACEBOOK";
+    else
+        amp_option = "EMAIL"
+
+    if (event == "confirmed_signup") {
+        eventType = "[Web] Product Page :: On Signup" + (error!=null ? " Fail" : " Successed");
+        eventProperties['event_time'] = new Date().toISOString();
+        eventProperties['register_option'] = amp_option;
+    }
+    else {
+        eventType = "[Web] Product Page :: On Login"  + (error!=null ? " Fail" : " Successed");
+        eventProperties['login_option'] = amp_option;
+    }
+
+    if(error) {
+        eventProperties['error'] = error;
+    }
+    else {
+        eventProperties['user_id'] = user_id;
+        dataLayer.push({'event': 'setUserId', 'userId': user_id});
+    }
+    dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
+}
+
 function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
     $.ajax({
@@ -243,6 +282,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 amplitudeEvent(email, event, label)
                 setLoadingStatus(false);
                 saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
+                productAmplitudeEvent(event, label, null, response.user_id)
                 afterLoginCallback();
             } catch (err) {
                 slog('error', err.message);
@@ -254,10 +294,13 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             grecaptcha.reset(widget1);
             grecaptcha.reset(widget2);
             if (jqXHR.responseJSON && jqXHR.responseJSON.msg) {
+                var amp_error = textStatus + ':' + jqXHR.status + '-' + jqXHR.statusText + '-' + jqXHR.responseJSON.msg;
                 showLoginMessageModal(type, jqXHR.responseJSON.msg)
             } else {
+                var amp_error = textStatus + ':' + errorMessage;
                 slog('error', 'textStatus: ' + textStatus + ' errorMessage: ' + errorMessage);
             }
+            productAmplitudeEvent(event, label, amp_error, null)
         }
     });
 }

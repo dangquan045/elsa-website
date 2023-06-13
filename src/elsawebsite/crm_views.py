@@ -27,6 +27,7 @@ from elsawebsite.utils import get_ip
 from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+from elsawebsite.utils.currency_format import currency_mapping
 from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
 from .utils.website import get_time
@@ -44,6 +45,7 @@ class BaseLeadView(BasePaymentMultiVN):
     allow_paypal = False
     not_allow_cod = False
     allow_payoo_qr = True
+    allow_sms_viettel = False
     tracking_lead = True
     check_discount_url = '/payment/check-discount-multi'
 
@@ -91,6 +93,8 @@ class BaseLeadView(BasePaymentMultiVN):
                 # order_description += ' and Mã kích hoạt YOLA 1 năm'
                 order_description = f'Combo {order_description} & YOLA Lexis 1 năm'
             amount_order = discount_first['discount_price']
+        if 'six_months_credit' in membership and ' and ' not in membership:
+            self.allow_sms_viettel = True
         try:
             format_phone = utils.SMS.format_vn_phone(phone)
         except:
@@ -119,6 +123,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           **self.extra_params(request),
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
+                          'allow_sms_viettel': self.allow_sms_viettel,
                           'not_allow_cod': self.not_allow_cod,
                           'allow_payoo_qr': self.allow_payoo_qr,
                           'display_discount': {
@@ -540,10 +545,13 @@ class BaseLeadView(BasePaymentMultiVN):
                                                                             currency=currency)
             currency = _currency
             amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
-        if currency != 'vnd':
+        currency_check = currency_mapping(currency).lower()
+        if currency_check != 'vnd':
             global_configuration = global_configuration or configuration()
-            if currency == 'thb':
+            if currency_check == 'thb':
                 _ratio = global_configuration.get('THBVND') or settings.CRM_THB_VND_RATIO
+            elif currency_check == 'idr':
+                _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             else:
                 _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)

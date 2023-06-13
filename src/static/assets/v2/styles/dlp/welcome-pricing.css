@@ -91,7 +91,7 @@
     border-radius: 24px 24px 0 0;
     height: 405px;
     width: 405px;
-    margin: 0 2rem;
+    margin: auto;
     margin-top: 2.5rem;
 }
 .membership-box h2 {
@@ -216,6 +216,7 @@
 .pricing-boxes { 
     margin-bottom: 60px!important;
     justify-content: center;
+    width: 1024px;
 }
 #countdown {
     position: relative!important;
@@ -452,6 +453,7 @@
     }
     .pricing-section {
         margin-top: 0rem; 
+        width: 750px;
     }
     .package-box {
         top: 6rem;
@@ -528,6 +530,8 @@
 @media (max-width: 768px) {
     .membership-box {
         width: 243px;
+        margin: auto;
+        margin-top: 3rem;
     }
     #pricing-section {
         background-size: 100%;

@@ -132,6 +132,9 @@
                 {% include "vn/payment/section/mobile/cod.html" %}
             {% endif %}
             {% include "vn/payment/section/mobile/fundiin.html" %}
+            {% if allow_sms_viettel %}
+                {% include "vn/payment/section/sms_viettel.html" %}
+            {% endif %}
             <div class="row">
                 <div class="col-xs-12" style="text-align: center;">
                     <button id="paynow" class="btn" onclick="payment.Order()"
