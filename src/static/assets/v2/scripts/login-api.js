@@ -256,11 +256,13 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
         eventProperties['login_option'] = amp_option;
     }
 
-    if(error) 
+    if(error) {
         eventProperties['error'] = error;
-    else 
+    }
+    else {
         eventProperties['user_id'] = user_id;
-
+        dataLayer.push({'event': 'setUserId', 'userId': user_id});
+    }
     dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
 }
 
