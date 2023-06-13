@@ -228,10 +228,9 @@ function amplitudeEvent(email, event, label) {
 }
 
 //amplitude event tracking through GTM dataLayer
-function productAmplitudeEvent(event, label, error=null) {
+function productAmplitudeEvent(event, label, error=null, user_id) {
     var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
     var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
-    var user_id = getSessionEmailOrUserId();
     var eventProperties = {    
         'session_id': session_id,
         'URL': window.location.href,
@@ -281,7 +280,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 amplitudeEvent(email, event, label)
                 setLoadingStatus(false);
                 saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
-                productAmplitudeEvent(event, label)
+                productAmplitudeEvent(event, label, null, response.user_id)
                 afterLoginCallback();
             } catch (err) {
                 slog('error', err.message);
@@ -299,7 +298,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 var amp_error = textStatus + ':' + errorMessage;
                 slog('error', 'textStatus: ' + textStatus + ' errorMessage: ' + errorMessage);
             }
-            productAmplitudeEvent(event, label, amp_error)
+            productAmplitudeEvent(event, label, amp_error, null)
         }
     });
 }
