@@ -595,38 +595,24 @@ class Promembership(ElsaProView):
 class MainPro(ElsaProView):
     prefix = 'PROSUBEN'
     prefix_map = {
-        'VN': 'PROSUBEN',
-        'US': 'PROSUBEN',
+        # 'VN': 'PROSUBEN',
+        'US': 'PROSUBUS',
         'JP': 'PROSUBJA',
-        'IN': 'PROSUBEN',
-        'ID': 'PROSUBEN'
+        # 'IN': 'PROSUBEN',
+        'ID': 'PROSUBID',
+        'BR': 'PROSUBBR',
+        'ES': 'PROSUBES',
     }
     # specified_language = 'en'
     template = 'promo_campaigns/main/pro_sub_for_AB_testing.html'
 
     def _set_template(self, country, language):
-        if country == 'JP':
-            # Still missing translation
-            self.template = 'pages/weblio_new_paypal-new.html'
-        pass
-
-
-class MainProPremium(ElsaProView):
-    prefix = 'PROSUBEN'
-    prefix_map = {
-        'VN': 'PROSUBEN',
-        'US': 'PROSUBEN',
-        'JP': 'PROSUBJA',
-        'IN': 'PROSUBEN',
-        'ID': 'PROSUBEN'
-    }
-    # specified_language = 'en'
-    template = 'promo_campaigns/main/pro_sub.html'
-
-    def _set_template(self, country, language):
-        if country == 'JP':
-            # Still missing translation
-            self.template = 'pages/weblio_new_paypal-new.html'
+        # if country == 'JP':
+        #     # Still missing translation
+        #     self.template = 'pages/weblio_new_paypal-new.html'
+        # if language.lower() == 'ja':
+        #     # Still missing translation
+        #     self.template = 'pages/weblio_new_paypal-new.html'
         pass
 
 
