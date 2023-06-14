@@ -32,7 +32,8 @@ def _format_number(num):
 
 
 PACKAGE_POSTFIX_MAP = {
-    'premium': '_premium'
+    'premium': '_premium',
+    'speech_analyzer_pro': '_sa'
 }
 def _inject_payment_prices(discount_code, products):
     json_data = get_payment_product(discount_code)
@@ -47,10 +48,13 @@ def _inject_payment_prices(discount_code, products):
                         products['subscription'] = {}
                         products['trial_period_days'] = {}
                     # rewrite price
-                    if product['product_type'] != 'elsa_pro':
-                        package_name = product['interval'] + '_credit' + PACKAGE_POSTFIX_MAP.get(product['product_type'], '')
+                    if product.get('extra', {}).get('source_package'):
+                        package_name = product.get('extra', {}).get('source_package')
                     else:
-                        package_name = product['interval'] + '_credit'
+                        if product['product_type'] != 'elsa_pro':
+                            package_name = product['interval'] + '_credit' + PACKAGE_POSTFIX_MAP.get(product['product_type'], '')
+                        else:
+                            package_name = product['interval'] + '_credit'
                     if (package_name in products['base_prices']) and (currency_mapping(products['currency']) == product['currency'].upper()):
                         products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
@@ -59,7 +63,10 @@ def _inject_payment_prices(discount_code, products):
                         products['trial_period_days'].update({package_name: product['trial_period_days']})
                 elif product['type'] == 'onetime' and product['interval'] == 'lifetime':
                     # rewrite price
-                    package_name = 'lifetime_membership'
+                    if product.get('extra', {}).get('source_package'):
+                        package_name = product.get('extra', {}).get('source_package')
+                    else:
+                        package_name = 'lifetime_membership'
                     if (package_name in products['base_prices']) and (currency_mapping(products['currency']) == product['currency'].upper()):
                         products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
