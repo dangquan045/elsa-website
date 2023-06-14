@@ -1088,6 +1088,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
                                                     settings.SHOPEE_SECRET_KEY_WEB if method == 'qr'
                                                     else settings.SHOPEE_SECRET_KEY_APP),
     }
+    logger.info(f"shopeepay request: {request_data}")
     try:
         if method == 'qr':
             url = f"{settings.SHOPEE_PAYMENT_URL}/v3/merchant-host/qr/create"
