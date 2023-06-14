@@ -1079,8 +1079,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
         if len(check_external_vouchers):
             promo_ids += check_external_vouchers
 
-    if len(promo_ids):
-        request_data["promo_ids"] = "promo_applied"
+    if len(promo_ids) == 0:
+        request_data["promo_ids"] = "None"
         
     headers = {
         'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
@@ -1088,6 +1088,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
                                                     settings.SHOPEE_SECRET_KEY_WEB if method == 'qr'
                                                     else settings.SHOPEE_SECRET_KEY_APP),
     }
+    logger.info(f"shopeepay request: {request_data}")
     try:
         if method == 'qr':
             url = f"{settings.SHOPEE_PAYMENT_URL}/v3/merchant-host/qr/create"
