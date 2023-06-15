@@ -81,7 +81,7 @@ function getThankYouUrl(paymentId, order_id) {
     let amount = 0;
     let _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
     let _url = ''
-    if (_package === 'lifetime_membership') {
+    if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
         amount = prices.discount_prices[_package];
         _url = `${location.origin}/payment/thank-you/stripe?order_id=${order_id}&amount=${amount}&currency=${_currency}`
     } else {
@@ -141,7 +141,7 @@ function stripePaymentMethodHandler(result) {
 
         loadingL();
 
-        if (membership === 'lifetime_membership') {
+        if (membership.startsWith('lifetime_membership') || membership.startsWith('two_year')) {
             const onetime_json = Object.assign({}, json, {
                 'order_id': ONETIME_PAYMENT.order_id,
                 'product_id': ONETIME_PAYMENT.product_id,
@@ -269,7 +269,7 @@ function checkStripe() {
         // not call first time
         stopLoadingL();
     } else {
-        if (_package === 'lifetime_membership') {
+        if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
             stripeOnetimeOrder(data).then(stopLoadingL);
         } else {
             stripeSubscriptionOrder(data).then(stopLoadingL);
