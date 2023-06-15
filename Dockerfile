@@ -1,5 +1,5 @@
 # Declare build stage
-FROM python:3.7-slim as build
+FROM python:3.7.17-bullseye as build
 
 WORKDIR /tmp/elsa
 
@@ -14,7 +14,7 @@ RUN apt-get update && \
     pip install --upgrade .
 
 # Declare runtime stage
-FROM python:3.7-slim
+FROM python:3.7.17-bullseye
 
 ARG VCS_REF
 
