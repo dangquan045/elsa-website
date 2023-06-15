@@ -54,6 +54,10 @@ class BasePayment(View, Converter):
     to_email = 'cs@elsanow.io'
 
     @staticmethod
+    def get_package_name(membership, lang='en'):
+        return ORDER_DESCRIPTION.get(lang, {}).get(membership, '')
+
+    @staticmethod
     def get_web_tracking_data(crm_id):
         return TrackingLeadSource.get_tracking_data(crm_id)
 
