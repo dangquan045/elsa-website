@@ -28,7 +28,7 @@ function selectOriginPackage(package) {
 
 function selectPackageGeneral(package) {
     var membership = package;
-    if (package.startsWith('lifetime_membership')) {
+    if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
             $('#stripe-form button').text(confirm_text);
