@@ -30,7 +30,7 @@ function selectOriginPackage(package) {
 
 function selectPackageGeneral(package) {
     var membership = package;
-    if (package.startsWith('lifetime_membership')) {
+    if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
             $('#stripe-form button').text(confirm_text);
@@ -187,7 +187,7 @@ function selectPackage(package) {
 function selectInfPackage(package) {
     var membership = package;
     // if (package === 'lifetime_membership') {
-    if (package.startsWith('lifetime_membership')) {
+    if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
         $('.modal-title').hide();
         $(`.${package}-title`).show();
