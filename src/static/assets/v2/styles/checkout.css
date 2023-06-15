@@ -403,11 +403,11 @@ nav img {
     }
 
     .package-info .duration {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 
     .package-info .ppm {
-        font-size: 1rem;
+        font-size: 0.9rem;
         line-height: 1.5rem;
     }
 
@@ -431,7 +431,7 @@ nav img {
     }
 
     .package-info {
-        padding: 0 0.875rem;
+        padding: 0 0.5rem;
     }
 
     .price-hr {
