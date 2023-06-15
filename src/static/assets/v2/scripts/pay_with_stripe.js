@@ -24,7 +24,7 @@ var reCAPTCHA_response;
 
 function getReturnUrl() {
     var _package = $('#stripe-form input[name="item_name"]').val();
-    if (_package === 'lifetime_membership') {
+    if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
         return `${location.origin}/payment/thank-you/stripe`;
     } else {
         return `${location.origin}/payment/thank-you/sub_stripe`;
@@ -41,7 +41,7 @@ function getThankYouUrl(paymentId, order_id) {
         campaign = `&utm_source=${utm_source}&utm_campaign=${utm_campaign}&utm_term=${utm_term}`
     }
     var _url = ''
-    if (_package === 'lifetime_membership') {
+    if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
         amount = prices.discount_prices[_package];
         _url = `${location.origin}/payment/thank-you/stripe?order_id=${order_id}&amount=${amount}&currency=${_currency}${campaign}`;
     } else {
@@ -72,7 +72,7 @@ function stripePaymentMethodHandler(result) {
 
         loadingL();
 
-        if (_package === 'lifetime_membership') {
+        if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
             onetimeStripeOrder(token);
         } else {
             var json = {
@@ -452,7 +452,7 @@ var checkStripe = function () {
         showSigninRequiredModal();
     } else {
         loadingL();
-        if (_package === 'lifetime_membership') {
+        if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
             onetimeStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
         } else {
             subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price);
