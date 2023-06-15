@@ -61,12 +61,17 @@ def _inject_payment_prices(discount_code, products):
                         products['discount_prices'][package_name] = _format_number(product['price'])
                         products['subscription'].update({package_name: product['id']})
                         products['trial_period_days'].update({package_name: product['trial_period_days']})
-                elif product['type'] == 'onetime' and product['interval'] == 'lifetime':
+                elif product['type'] == 'onetime':
                     # rewrite price
                     if product.get('extra', {}).get('source_package'):
                         package_name = product.get('extra', {}).get('source_package')
                     else:
-                        package_name = 'lifetime_membership'
+                        if product['interval'] == 'lifetime':
+                            package_name = 'lifetime_membership' + PACKAGE_POSTFIX_MAP.get(
+                                product['product_type'], '')
+                        else:
+                            package_name = product['interval'] + '_credit' + PACKAGE_POSTFIX_MAP.get(
+                                product['product_type'], '')
                     if (package_name in products['base_prices']) and (currency_mapping(products['currency']) == product['currency'].upper()):
                         products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
