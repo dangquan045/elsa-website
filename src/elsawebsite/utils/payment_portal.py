@@ -1080,7 +1080,14 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
             promo_ids += check_external_vouchers
 
     if len(promo_ids) == 0:
-        request_data["promo_ids"] = "None"
+        if " and " not in membership:
+            for package_name in settings.SHOPEE_PROMO_PACKAGES:
+                if package_name in membership:
+                    if "lifetime_membership" in membership:
+                        request_data["promo_ids"] = "pro"
+                    elif "three_months_credit_sa" in membership:
+                        request_data["promo_ids"] = "sa"
+                    break
         
     headers = {
         'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
