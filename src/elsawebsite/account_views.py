@@ -267,7 +267,7 @@ class LoginView(View):
         except:
             print(f'Fail to request login server')
             return self.error_case(request, sorry_message)
-        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        logger.warning(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']
