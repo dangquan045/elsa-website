@@ -249,6 +249,13 @@ class LoginView(View):
             if not facebook_token:
                 return self.error_case(request, ugettext_lazy('Fail to login with facebook, please try again!'))
             body = {"facebook_token": facebook_token}
+        elif request_type == 'apple_login':
+            apple_token = request.POST.get('apple_token')
+            apple_code = request.POST.get('apple_code')
+            body = {
+                'apple_token': apple_token,
+                'code': apple_code
+            }
         else:
             if not email or not password:
                 return self.error_case(request, ugettext_lazy('Missing email or password'))

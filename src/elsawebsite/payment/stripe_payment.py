@@ -614,7 +614,7 @@ class StripeNotify(BaseStripePayment):
                                   campaign_info={},
                                   package_dict=package_dict)
 
-                subject = 'ELSA Pro Purchase Confirmation'
+                subject = 'ELSA Pro+Speech Analyzer Purchase Confirmation'
                 try:
                     subject = f'{self.get_package_name(membership)} Purchase Confirmation'
                 except:
