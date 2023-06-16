@@ -254,7 +254,8 @@ class LoginView(View):
             apple_code = request.POST.get('apple_code')
             body = {
                 'apple_token': apple_token,
-                'code': apple_code
+                'code': apple_code,
+                'apple_client_id': 'com.elsaspeak.speechanalyzer'
             }
         else:
             if not email or not password:
