@@ -62,6 +62,8 @@ def _inject_payment_prices(discount_code, products):
                         products['subscription'].update({package_name: product['id']})
                         products['trial_period_days'].update({package_name: product['trial_period_days']})
                 elif product['type'] == 'onetime':
+                    if 'onetime' not in products:
+                        products['onetime'] = {}
                     # rewrite price
                     if product.get('extra', {}).get('source_package'):
                         package_name = product.get('extra', {}).get('source_package')
@@ -76,9 +78,9 @@ def _inject_payment_prices(discount_code, products):
                         products['base_prices'][package_name] = _format_number(product['base_price'])
                         products['discount_percent'][package_name] = product['discount_percent']
                         products['discount_prices'][package_name] = _format_number(product['price'])
-                        products['onetime'] = {
+                        products['onetime'].update({
                             package_name: product['id']
-                        }
+                        })
             # convert usd
             products = s3.update_usd_to_product_data(products)
     # print(f'inject_payment_prices {discount_code} {products}')
