@@ -394,6 +394,12 @@ nav img {
 }
 
 @media (max-width: 575px) {
+    .tooltip .tooltiptext {
+        width: 270px !important;
+    }
+    .tooltip .tooltiptext::after {
+        left: 37% !important;
+    }
     .mobile {
         display: unset;
     }
@@ -403,16 +409,16 @@ nav img {
     }
 
     .package-info .duration {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
     }
 
     .package-info .ppm {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
         line-height: 1.5rem;
     }
 
     .package-info .price {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
         line-height: 1.25rem;
         padding: 11px 0;
     }
@@ -449,7 +455,7 @@ nav img {
     }
 
     .card-element {
-        padding: 8px 0px 8px 0px;
+        padding: 8px 4px;
         height: 40px;
     }
 
