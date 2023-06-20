@@ -3,12 +3,14 @@
    <div class="card" style="padding: 20px; margin: 20px;">
       <img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
       {% if error_message %}
-      <h5 style="color: red;">{{error_message}}</h5>
-      {% if currency == "IDR" %}
-      <p>Jika ada pertanyaan, silakan hubungi kami melalui <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
-      {% else %}
-      <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
-      {% endif %}
+         <h5 style="color: red;">{{error_message}}</h5>
+         {% if currency == "IDR" %}
+         <p>Jika ada pertanyaan, silakan hubungi kami melalui <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+         {% elif currency == "THB" %}
+         <p>Email <a href="mailto:support@elsanow.io">support@elsanow.io</a> | Line ID: 1657791093</p>
+         {% else %}
+         <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+         {% endif %}
       {% else  %}
       <p>Thân gửi <strong>{{name}}</strong>, </p>
       <p>Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO thông qua <span style="color: #efbe04">{{discount_code}}</span></p>

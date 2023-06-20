@@ -2010,6 +2010,7 @@ class My2C2PReturn(BasePaymentMultiVN):
     _country_key = ''
     _status_key = 'respCode'
     _expected_status = ["0000"]
+    payment_error_timeout_msg = "ขออภัย ระบบต้องใช้เวลาในการดำเนินงาน. กรุณาติดต่อแผนกดูแลลูกค้าเพื่อได้รับความช่วยเหลือ"
     # BE payment response
     # {
     #     "merchantID": "JT04",
