@@ -249,6 +249,13 @@ class LoginView(View):
             if not facebook_token:
                 return self.error_case(request, ugettext_lazy('Fail to login with facebook, please try again!'))
             body = {"facebook_token": facebook_token}
+        elif request_type == 'apple_login':
+            apple_token = request.POST.get('apple_token')
+            apple_code = request.POST.get('apple_code')
+            body = {
+                'apple_token': apple_code,
+                'apple_client_id': 'com.elsaspeak.speechanalyzer'
+            }
         else:
             if not email or not password:
                 return self.error_case(request, ugettext_lazy('Missing email or password'))
@@ -259,7 +266,7 @@ class LoginView(View):
         except:
             print(f'Fail to request login server')
             return self.error_case(request, sorry_message)
-        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        logger.warning(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']

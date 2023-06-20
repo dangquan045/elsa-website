@@ -64,6 +64,10 @@
         #signup-btn {
             margin: 15px 0 15px 0;
         }
+        .apple-btn {
+            background: #121724!important;
+            font-size: 100%;
+        }
     </style>
 </head>
 
@@ -127,7 +131,59 @@
         });
     }
 </script> <!-- end facebook oauth -->
+<script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+<script>
+    AppleID.auth.init({
+        clientId : 'com.elsaspeak.speechanalyzer',
+        scope : '',
+        redirectURI : window.location.origin + '/app/login',
+        state : '',
+        nonce : '[NONCE]',
+        usePopup : true
+    });
+    function signInWithApple() {
+      try {
+        window?.AppleID.auth && window.AppleID.auth.signIn()
+      } catch (error) {
+        handleLoginAppleFailed(error)
+      }
+    };
+    async function handleLoginAppleSuccess(evt) {
+      try {
+        const {
+          authorization: { code, id_token },
+        } = evt?.detail
+        console.log(id_token)
+        document.getElementById('apple_login_token').value = id_token;
+        document.getElementById('apple_login_code').value = code;
+        // document.getElementById('apple_signup_token').value = id_token;
+        document.getElementById("apple_login").submit();
+        // document.getElementById("apple_signup").submit();
+      } catch (error) {
+        console.log('User cancelled login or did not fully authorize.');
+      }
+    };
+    function handleLoginAppleFailed(evt) {
+      if (evt?.detail?.error === 'popup_closed_by_user') {
+        return
+      }
+      console.log('User cancelled login or did not fully authorize.');
+    };
 
+    // Listen for authorization success.
+    document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
+
+
+    // Listen for authorization failures.
+    document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
+
+    function onAppleLogin(token) {
+        signInWithApple()
+    }
+    function onAppleSignup(token) {
+        signInWithApple()
+    }
+</script>
 {% include "pages/lang/app_menu.html" %}
 <!-- Top content -->
 <div class="top-content">
@@ -151,6 +207,19 @@
                         </form>
                         <br>
                         <!-- facebook login -->
+
+                        <!-- apple login -->
+                        <form action="/app/login" method="post" id="apple_login">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="apple_voucher" name="voucher">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" id="apple_login_token" name="apple_token">
+                            <input type="hidden" id="apple_login_code" name="apple_code">
+                            <input type="hidden" name="type" value="apple_login">
+                            <button class="screen-btn apple-btn g-recaptcha" id="apple_login_submit" data-color="black" data-border="true" data-type="sign in" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleLogin'>{% trans 'Login with Apple' %}</button>
+                        </form>
+                        <br>
+                        <!-- apple login -->
 
                         <img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"/><br>
                         <p>{{ error }}</p>
@@ -264,12 +333,14 @@
 {% endcomment %}
 {% if captcha %}
 <script type="text/javascript">
-    var w1, w2, w3, w4;
+    var w1, w2, w3, w4, w5, w6;
 	var CaptchaCallback = function() {
 		w1 = grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
 		w2 = grecaptcha.render('RecaptchaField2', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
         w3 = grecaptcha.render('fb_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
 		w4 = grecaptcha.render('fb_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        w3 = grecaptcha.render('apple_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+		w4 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
 	};
 </script>
 {% endif %}

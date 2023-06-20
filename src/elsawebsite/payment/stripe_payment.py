@@ -614,7 +614,11 @@ class StripeNotify(BaseStripePayment):
                                   campaign_info={},
                                   package_dict=package_dict)
 
-                subject = 'Lifetime ELSA Pro Purchase Confirmation'
+                subject = 'ELSA Pro+Speech Analyzer Purchase Confirmation'
+                try:
+                    subject = f'{self.get_package_name(membership)} Purchase Confirmation'
+                except:
+                    logger.exception('get_package_name')
                 template = 'onetime-stripe-en'
                 self.send_email_sub_stripe(name, c_email, template, subject)
             except Exception as e:
