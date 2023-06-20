@@ -317,6 +317,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
     method = 'payoo'
     currency = 'vnd'
     multiple_support = False
+    payment_error_timeout_msg = "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"
 
     def validate_membership(self, membership, **kwargs):
         return membership in PACKAGES
@@ -789,8 +790,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             logger.exception(f'wait_for_voucher on {method} thankyou api')
             fail_template = 'pages/paypal-vn.html'
             return render(request, fail_template,
-                          {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, "
-                                            "vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
+                          {"error_message": self.payment_error_timeout_msg})
 
         if discount_code == 'SUBSCRIPT':
             # wait for subsciption and show result if success, return voucher for manual redeem if false
@@ -2010,6 +2010,7 @@ class My2C2PReturn(BasePaymentMultiVN):
     _country_key = ''
     _status_key = 'respCode'
     _expected_status = ["0000"]
+    payment_error_timeout_msg = "ขออภัย ระบบต้องใช้เวลาในการดำเนินงาน. กรุณาติดต่อแผนกดูแลลูกค้าเพื่อได้รับความช่วยเหลือ"
     # BE payment response
     # {
     #     "merchantID": "JT04",
@@ -2185,6 +2186,7 @@ class My2C2PReturnID(My2C2PReturn):
     _country_key = ''
     _status_key = 'respCode'
     _expected_status = ["0000"]
+    payment_error_timeout_msg = "Maaf, sistem terlalu lama untuk diproses, silakan hubungi pihak layanan pelanggan untuk mendapatkan bantuan!"
 
 
 class My2C2PNotifyID(My2C2PNotify):
