@@ -242,15 +242,33 @@ class SignUp(LoginView):
                    "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
         if request_type == "fb_signup":
+            if not facebook_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to signup with facebook, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
             body = {"facebook_token": facebook_token,
                     "finish_onboard": finish_onboard}
-        elif request_type == 'apple_login':
+        elif request_type == 'apple_signup':
+            if not apple_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to signup with apple, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
             body = {
                 'apple_token': apple_token,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer',
                 "finish_onboard": finish_onboard
             }
         else:
+            if not email or not password:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Missing email or password')}),
+                    content_type='application/json',
+                    status=400
+                )
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
