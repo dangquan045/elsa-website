@@ -281,9 +281,9 @@ class SignUp(LoginView):
         # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         # https://elsacorp.atlassian.net/browse/PLAT-1094
-        if response.status_code == 201:
+        if response.status_code == 201 or response.status_code in (200, 204):
             # sign users in after they have successfully signed up
-            logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
+            logger.warning(f"Signup [{response.status_code}] {response.text}")
             try:
                 login_response = requests.post(
                     LOGIN_URL, headers=headers, json=body)
@@ -329,6 +329,7 @@ class SignUp(LoginView):
             backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         else:  # or response.status_code == 404
+            logger.warning(f"Signup {headers}  email {email} facebook_token {facebook_token} [{response.status_code}] {response.text}")
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
             try:
                 _error = response.json()['message']
