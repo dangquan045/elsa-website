@@ -67,7 +67,7 @@ class LoginView(View):
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
 
-        request_type = data['type']
+        request_type = data.get('type')
         if not self.check_capcha(request):
             json_resp = {
                 "success": False,
@@ -78,12 +78,13 @@ class LoginView(View):
 
         set_lang(request, self.lang)
         # form params
-        username = data['username']
-        email = data['email']
-        password = data['password']
-        finish_onboard = data['finish_onboard']
-        facebook_token = data['facebook_token']
-        server = data['server']
+        username = data.get('username', '')
+        email = data.get('email', '')
+        password = data.get('password')
+        finish_onboard = data.get('finish_onboard', False)
+        facebook_token = data.get('facebook_token', '')
+        apple_token = data.get('apple_token', '')
+        server = data.get('server', '')
         user_ip = real_ip(request)
         country = get_ip(request)
 
@@ -110,6 +111,17 @@ class LoginView(View):
                     status=400
                 )
             body = {"facebook_token": facebook_token}
+        elif request_type == 'apple_login':
+            if not apple_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to login with apple, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
+            body = {
+                'apple_token': apple_token,
+                'apple_client_id': 'com.elsaspeak.speechanalyzer'
+            }
         else:
             if not email or not password:
                 return HttpResponse(
@@ -131,7 +143,7 @@ class LoginView(View):
                 session_token = res['session']
                 external_id = res['profile']['external_id']
                 user_email = email
-                if request_type == 'fb_login':
+                if request_type == 'fb_login' or request_type == 'apple_login':
                     user = self._get_elsa_user_by_id(external_id)
                     if user and user['email']:
                         user_email = user['email']
@@ -198,13 +210,15 @@ class SignUp(LoginView):
         else:
             set_lang(request, self.lang)
         # form params
-        username = data['username']
-        email = data['email']
-        password = data['password']
-        finish_onboard = data['finish_onboard']
-        facebook_token = data['facebook_token']
-        request_type = data['type']
-        server = data['server']
+        username = data.get('username', '')
+        email = data.get('email', '')
+        password = data.get('password')
+        finish_onboard = data.get('finish_onboard', False)
+        facebook_token = data.get('facebook_token', '')
+        apple_token = data.get('apple_token', '')
+        server = data.get('server', '')
+        request_type = data.get('type')
+
         user_ip = real_ip(request)
         country = get_ip(request)
         if not self.check_capcha(request):
@@ -230,6 +244,12 @@ class SignUp(LoginView):
         if request_type == "fb_signup":
             body = {"facebook_token": facebook_token,
                     "finish_onboard": finish_onboard}
+        elif request_type == 'apple_login':
+            body = {
+                'apple_token': apple_token,
+                'apple_client_id': 'com.elsaspeak.speechanalyzer',
+                "finish_onboard": finish_onboard
+            }
         else:
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
@@ -257,7 +277,7 @@ class SignUp(LoginView):
             session_token = res['session']
             external_id = res['profile']['external_id']
             user_email = email
-            if request_type == 'fb_signup':
+            if request_type == 'fb_signup' or request_type == 'apple_signup':
                 user = self._get_elsa_user_by_id(external_id)
                 if user and user['email']:
                     user_email = user['email']
