@@ -782,15 +782,17 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN'):
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
+
         try:
             voucher_info = voucher_util.wait_for_voucher_info(order_id)
         except:
             logger.exception(f'wait_for_voucher on {method} thankyou api')
             fail_template = 'pages/paypal-vn.html'
             return render(request, fail_template,
-                          {"error_message": self.payment_error_timeout_msg})
+                          {"error_message": self.payment_error_timeout_msg, "currency": _currency})
 
         if discount_code == 'SUBSCRIPT':
             # wait for subsciption and show result if success, return voucher for manual redeem if false
@@ -823,7 +825,6 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = settings.YOLA_TEMPLATE
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
         return render(request, page_template,
                       {
                           "voucher_list": elsa_voucher_list, "customer_email": customer_email, 'name': name,
