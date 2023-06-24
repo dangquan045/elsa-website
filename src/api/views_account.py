@@ -281,21 +281,34 @@ class SignUp(LoginView):
         # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         # https://elsacorp.atlassian.net/browse/PLAT-1094
+        user_email = email
         if response.status_code == 201 or response.status_code in (200, 204):
             # sign users in after they have successfully signed up
             logger.warning(f"Signup [{response.status_code}] {response.text}")
-            try:
-                login_response = requests.post(
-                    LOGIN_URL, headers=headers, json=body)
-            except:
-                logger.exception(f'Fail to request signup server')
-                return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-            logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
-            res = json.loads(login_response.text)
-            session_token = res['session']
-            external_id = res['profile']['external_id']
-            user_email = email
-            if request_type == 'fb_signup' or request_type == 'apple_signup':
+            if len(response.text) > 0 and 'session' in response.json() and 'profile' in response.json():
+                res = json.loads(response.text)
+                session_token = res['session']
+                external_id = res['profile']['external_id']
+                if not user_email:
+                    user_email = res['profile'].get('email', '')
+            else:
+                try:
+                    login_response = requests.post(
+                        LOGIN_URL, headers=headers, json=body)
+                except:
+                    logger.exception(f'Fail to request signup server')
+                    return HttpResponse(json.dumps({'msg': 'Your account was created. Please login to continue!'}), content_type='application/json', status=201)
+                logger.warning(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
+                # print(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
+                if login_response.status_code == 200:
+                    res = json.loads(login_response.text)
+                    session_token = res['session']
+                    external_id = res['profile']['external_id']
+                    if not user_email:
+                        user_email = res['profile'].get('email', '')
+                else:
+                    return HttpResponse(json.dumps({'msg': 'Your account was created. Please login to continue!'}), content_type='application/json', status=201)
+            if not user_email:
                 user = self._get_elsa_user_by_id(external_id)
                 if user and user['email']:
                     user_email = user['email']
