@@ -18,7 +18,7 @@ from django.views import View, defaults
 from django.http import (
     HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
-from elsawebsite.utils.notification import backend_notification
+from elsawebsite.utils.notification import backend_notification, notify_stakeholder
 from django.utils.translation import ugettext
 import hashlib
 import hmac
@@ -163,8 +163,15 @@ class LoginView(View):
         else:  # or response.status_code == 404
             if request_type == 'fb_login' or request_type == 'apple_login':
                 # TODO: consider signup?
+                logger.warning(f'login {response.status_code}  {response.text} -> try to signup')
                 try:
-                    return SignUp().post(request)
+                    notify_stakeholder(settings.LOG_SLACK_WEBHOOK_URL, 'login api', f'login {response.status_code}  {response.text} -> try to signup')
+                except:
+                    pass
+                try:
+                    x = SignUp()
+                    x.captcha = False
+                    return x.post(request)
                 except:
                     if country == 'VN':
                         error = 'Tài khoản chưa tồn tại. Vui lòng đăng ký mới!'
