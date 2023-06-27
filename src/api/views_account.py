@@ -165,7 +165,7 @@ class LoginView(View):
                 # TODO: consider signup?
                 logger.warning(f'login {response.status_code}  {response.text} -> try to signup')
                 try:
-                    notify_stakeholder(settings.LOG_SLACK_WEBHOOK_URL, 'login api', f'login {response.status_code}  {response.text} -> try to signup')
+                    notify_stakeholder(settings.LOG_SLACK_WEBHOOK_URL, 'login api', f'login {response.status_code}  {response.text} -> try to signup', False)
                 except:
                     pass
                 try:
@@ -258,7 +258,7 @@ class SignUp(LoginView):
         headers = {"x-access-token": TOKEN,
                    "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
-        if request_type == "fb_signup":
+        if request_type == "fb_signup" or request_type == "fb_login":
             if not facebook_token:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to signup with facebook, please try again!')}),
@@ -267,7 +267,7 @@ class SignUp(LoginView):
                 )
             body = {"facebook_token": facebook_token,
                     "finish_onboard": finish_onboard}
-        elif request_type == 'apple_signup':
+        elif request_type == 'apple_signup' or request_type == "apple_login":
             if not apple_token:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to signup with apple, please try again!')}),
