@@ -66,7 +66,7 @@ def notify(url_path, status_code, message=''):
     pass
 
 
-def notify_stakeholder(slack_hook, subject='', message=''):
+def notify_stakeholder(slack_hook, subject='', message='', at_channel=True):
     # construct slack attachment detail fields
     blocks = [
         {
@@ -80,7 +80,7 @@ def notify_stakeholder(slack_hook, subject='', message=''):
             "type": "section",
             "text": {
                 "type": "mrkdwn",
-                "text": f'<!channel|channel> {message}'
+                "text": f'<!channel|channel> {message}' if at_channel else message
             }
         }
     ]
