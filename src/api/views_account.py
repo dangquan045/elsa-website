@@ -161,10 +161,20 @@ class LoginView(View):
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
 
         else:  # or response.status_code == 404
-            if country == 'VN':
-                error = 'Không đúng email hoặc mật khẩu đăng nhập'
+            if request_type == 'fb_login' or request_type == 'apple_login':
+                # TODO: consider signup?
+                try:
+                    return SignUp().post(request)
+                except:
+                    if country == 'VN':
+                        error = 'Tài khoản chưa tồn tại. Vui lòng đăng ký mới!'
+                    else:
+                        error = 'This account does not exist. Please try to register for a new account!'
             else:
-                error = 'Invalid email/password'
+                if country == 'VN':
+                    error = 'Không đúng email hoặc mật khẩu đăng nhập'
+                else:
+                    error = 'Invalid email/password'
             return HttpResponse(json.dumps({'msg': error}), content_type='application/json', status=400)
 
     @staticmethod
