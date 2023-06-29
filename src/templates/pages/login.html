@@ -57,9 +57,7 @@
             });
         }
     </script>
-    {% if captcha %}
-        <script src="https://www.google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit" async defer></script>
-    {% endif %}
+    <script src="https://www.google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit" async defer></script>
     <style>
         #signup-btn {
             margin: 15px 0 15px 0;
@@ -331,19 +329,21 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
     <script src={% static "assets/js/scripts.js" %}></script>
 {% endcomment %}
-{% if captcha %}
 <script type="text/javascript">
     var w1, w2, w3, w4, w5, w6;
 	var CaptchaCallback = function() {
+        {% if captcha %}
 		w1 = grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
 		w2 = grecaptcha.render('RecaptchaField2', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
+        {% endif %}
         w3 = grecaptcha.render('fb_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
 		w4 = grecaptcha.render('fb_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
-        w3 = grecaptcha.render('apple_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
-		w4 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        w5 = grecaptcha.render('apple_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+		w6 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
 	};
 </script>
-{% endif %}
+
+
 <script type="text/javascript">
     $('#password-form').bind('submit', function (e) {
         var button = $('#password-btn');
