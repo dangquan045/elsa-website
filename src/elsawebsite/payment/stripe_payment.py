@@ -615,12 +615,17 @@ class StripeNotify(BaseStripePayment):
                                   package_dict=package_dict)
 
                 subject = 'ELSA Pro+Speech Analyzer Purchase Confirmation'
+                package_name = 'ELSA Pro+Speech Analyzer'
                 try:
-                    subject = f'{self.get_package_name(membership)} Purchase Confirmation'
+                    package_name = self.get_package_name(membership)
+                    subject = f'{package_name} Purchase Confirmation'
                 except:
                     logger.exception('get_package_name')
                 template = 'onetime-stripe-en'
-                self.send_email_sub_stripe(name, c_email, template, subject)
+                self.send_email_sub_stripe(name, c_email, template, subject,
+                                           **{
+                                               'package_name': package_name
+                                           })
             except Exception as e:
                 email_sender.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
                 logger.exception(f'StripeNotify {str(e)}')
