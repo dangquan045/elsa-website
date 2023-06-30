@@ -156,33 +156,46 @@ class LoginView(View):
             except:
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
+        elif response.status_code == 441:
+            _error = ugettext('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 442:
+            _error = ugettext('This email address is already linked to a Facebook account. Please login via Facebook.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 443:
+            _error = ugettext('This email address is already linked to a Google account. Please login via Google.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 444:
+            _error = ugettext("This email address is already linked to a Apple account. Please login via Apple.")
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 422:
+            _error = ugettext("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 404:
+            # try:
+            #     x = SignUp()
+            #     x.captcha = False
+            #     return x.post(request)
+            # except:
+            #     pass
+            if request_type == 'fb_login' or request_type == 'apple_login':
+                _error = ugettext("This account does not exist.")
+            else:
+                _error = ugettext("Wrong email or password")
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code, message=response.text)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
 
-        else:  # or response.status_code == 404
-            if request_type == 'fb_login' or request_type == 'apple_login':
-                # TODO: consider signup?
-                logger.warning(f'login {response.status_code}  {response.text} -> try to signup')
-                try:
-                    notify_stakeholder(settings.LOG_SLACK_WEBHOOK_URL, 'login api', f'login {response.status_code}  {response.text} -> try to signup', False)
-                except:
-                    pass
-                try:
-                    x = SignUp()
-                    x.captcha = False
-                    return x.post(request)
-                except:
-                    if country == 'VN':
-                        error = 'Tài khoản chưa tồn tại. Vui lòng đăng ký mới!'
-                    else:
-                        error = 'This account does not exist. Please try to register for a new account!'
-            else:
-                if country == 'VN':
-                    error = 'Không đúng email hoặc mật khẩu đăng nhập'
-                else:
-                    error = 'Invalid email/password'
-            return HttpResponse(json.dumps({'msg': error}), content_type='application/json', status=400)
+        else:  # unknown cases
+            logger.warning(f'login {response.status_code}  {response.text}')
+            try:
+                notify_stakeholder(settings.LOG_SLACK_WEBHOOK_URL, 'login api',
+                                   f'login {response.status_code}  {response.text}', False)
+            except:
+                pass
+            _error = ugettext('Something goes wrong. Please try again.')
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
 
     @staticmethod
     def _get_elsa_user_by_id(external_id):
@@ -349,22 +362,33 @@ class SignUp(LoginView):
             # TODO: add translation
             _error = ugettext('This email address is already linked to a Google account. Please login via Google.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
-        elif response.status_code == 422:
-            _error = ugettext("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif response.status_code == 444:
             _error = ugettext("This email address is already linked to a Apple account. Please login via Apple.")
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+        elif response.status_code == 422:
+            _error = ugettext(
+                "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        else:  # or response.status_code == 404
-            logger.warning(f"Signup {headers}  email {email} facebook_token {facebook_token} [{response.status_code}] {response.text}")
-            # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+        else:  # unknown cases
+            logger.warning(
+                f"Signup {headers}  email {email} facebook_token {facebook_token} [{response.status_code}] {response.text}")
+            try:
+                notify_stakeholder(settings.LOG_SLACK_WEBHOOK_URL, 'Signup api',
+                                   f'Signup {response.status_code}  {response.text}', False)
+            except:
+                pass
             try:
                 _error = response.json()['message']
             except:
-                _error = ugettext('Please try again without special characters in your password.')
+                if request_type == 'fb_login' or request_type == "fb_signup" or request_type == "apple_login" or request_type == 'apple_signup':
+                    _error = ugettext('Something goes wrong. Please try again.')
+                else:
+                    _error = ugettext('Something goes wrong. Please try again.')
+            # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
 
 
