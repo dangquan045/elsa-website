@@ -106,7 +106,7 @@
                             <p>{{item.package_name}}:</p>
                         </div>
                         <div class="col-xs-4">
-                            <p class="text-right">{{item.discount_price|locale_format_price:item.currency}} {{ currency|upper }}</p>
+                            <p class="text-right">{{item.discount_price|locale_format_price:currency}} {{ currency|upper }}</p>
                         </div>
                         {% endfor %}
                     {% endif %}
