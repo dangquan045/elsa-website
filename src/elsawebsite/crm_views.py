@@ -114,7 +114,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'environ': settings.ENVIRON,
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
-                          'order_description': order_description,
+                          'order_description': order_description.replace(' and ', '</br>'),
                           'list_packages': list_packages,
                           'name': name,
                           'email': email,
