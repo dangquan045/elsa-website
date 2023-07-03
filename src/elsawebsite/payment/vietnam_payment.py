@@ -87,22 +87,27 @@ class MultiMembership(BaseVoucherPayment):
         memberships = self.break_memberships(membership)
         discount_first = DiscountFirst(discount_code, currency)
         result = {}
-        order_description = ''
-        order_description_short = ''
+        order_description = []
         membership_discount_first = {}
         for name in memberships:
             membership_discount_first = discount_first.get(name)
             result[name] = membership_discount_first
         quantity = sum(memberships.values())
         if quantity > 1:
-            order_description = ' and '.join(
-                [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
-            order_description_short = ' and '.join(
-                [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+            for name in memberships:
+                order_info = {
+                    "package_name": f'{memberships[name]} {result[name]["order_description"]}',
+                    "package_name_short": f'{memberships[name]} {result[name]["order_description_short"]}',
+                    "discount_price": result[name]["discount_price"],
+                }
+                order_description.append(order_info)
         else:
             for name in memberships:
-                order_description = result[name]["order_description"]
-                order_description_short = result[name]["order_description_short"]
+                order_description.append({
+                    "package_name": result[name]["order_description"],
+                    "package_name_short": result[name]["order_description_short"],
+                    "discount_price": result[name]["discount_price"],
+                })
         discount_payoo_momo = 0
         discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships]) + discount_payoo_momo
         base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
@@ -116,7 +121,6 @@ class MultiMembership(BaseVoucherPayment):
             'base_price': base_price,
             'discount_percent': discount_percent,
             'discount_price': discount_price,
-            'order_description_short': order_description_short,
             'usd': usd,
             'base_usd': base_usd,
         }

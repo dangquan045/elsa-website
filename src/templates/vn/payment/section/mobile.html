@@ -55,12 +55,14 @@
                         </div>
                         {% endfor %}
                     {% else %}
+                        {% for item in order_description %}
                         <div class="col-xs-8">
-                            <p>{% include "vn/payment/section/membership_name.html" %}:</p>
+                            <p>{{item.package_name}}:</p>
                         </div>
                         <div class="col-xs-4">
-                            <p id="price"></p>
+                            <p>{{item.discount_price|locale_format_price:item.currency}}</p>
                         </div>
+                        {% endfor %}
                     {% endif %}
                 </div>
                 <div class="row">
