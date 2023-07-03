@@ -1,4 +1,5 @@
 {% load static %}
+{% load ui_filters %}
 <div class="mobile" style="width:100%;">
     <div class="row" style="margin-right: 7px;margin-left: 7px;">
         <div class="col-xs-12 mobile">
@@ -60,7 +61,7 @@
                             <p>{{item.package_name}}:</p>
                         </div>
                         <div class="col-xs-4">
-                            <p>{{item.discount_price}}</p>
+                            <p class="text-right">{{item.discount_price|locale_format_price:item.currency}} {{ currency|upper }}</p>
                         </div>
                         {% endfor %}
                     {% endif %}
