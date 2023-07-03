@@ -87,23 +87,31 @@ class MultiMembership(BaseVoucherPayment):
         memberships = self.break_memberships(membership)
         discount_first = DiscountFirst(discount_code, currency)
         result = {}
-        order_description = []
+        list_packages = []
+        order_description = ''
+        order_description_short = ''
         membership_discount_first = {}
         for name in memberships:
             membership_discount_first = discount_first.get(name)
             result[name] = membership_discount_first
         quantity = sum(memberships.values())
         if quantity > 1:
+            order_description = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
+            order_description_short = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
             for name in memberships:
                 order_info = {
                     "package_name": f'{memberships[name]} {result[name]["order_description"]}',
                     "package_name_short": f'{memberships[name]} {result[name]["order_description_short"]}',
                     "discount_price": result[name]["discount_price"],
                 }
-                order_description.append(order_info)
+                list_packages.append(order_info)
         else:
             for name in memberships:
-                order_description.append({
+                order_description = result[name]["order_description"]
+                order_description_short = result[name]["order_description_short"]
+                list_packages.append({
                     "package_name": result[name]["order_description"],
                     "package_name_short": result[name]["order_description_short"],
                     "discount_price": result[name]["discount_price"],
@@ -118,9 +126,11 @@ class MultiMembership(BaseVoucherPayment):
             'currency': membership_discount_first['currency'],  # or discount_first.currency
             'membership': membership,
             'order_description': order_description,
+            'list_packages': list_packages,
             'base_price': base_price,
             'discount_percent': discount_percent,
             'discount_price': discount_price,
+            'order_description_short': order_description_short,
             'usd': usd,
             'base_usd': base_usd,
         }

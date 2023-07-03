@@ -89,12 +89,14 @@ class BaseLeadView(BasePaymentMultiVN):
                                                                           discount_code=discount_code,
                                                                           currency=currency)
             order_description = discount_first['order_description']
+            list_packages = discount_first['list_packages']
             amount_order = discount_first['discount_price']
             if discount_code in settings.YOLA_DISCOUNT_CODES and 'one_year_credit' in membership:
                 # order_description += ' and Mã kích hoạt YOLA 1 năm'
-                order_description = [{
-                    'package_name': f'Combo {order_description.get("package_name")} & YOLA Lexis 1 năm',
-                    "package_name_short": f'Combo {order_description.get("package_name")} & YOLA Lexis 1 năm',
+                order_description = f'Combo {order_description} & YOLA Lexis 1 năm'
+                list_packages = [{
+                    "package_name": f'Combo {order_description} & YOLA Lexis 1 năm',
+                    "package_name_short": f'Combo {order_description} & YOLA Lexis 1 năm',
                     "discount_price": amount_order,
                 }]
         if 'six_months_credit' in membership and ' and ' not in membership:
@@ -113,6 +115,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
                           'order_description': order_description,
+                          'list_packages': list_packages,
                           'name': name,
                           'email': email,
                           'type': crm_type,
