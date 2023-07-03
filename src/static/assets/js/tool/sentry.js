@@ -11,13 +11,15 @@ sentry_sdk_script.setAttribute('src','https://browser.sentry-cdn.com/6.16.1/bund
 sentry_sdk_script.setAttribute('integrity','sha384-hySah00SvKME+98UjlzyfP852AXjPPTh2vgJu26gFcwTlZ02/zm82SINaKTKwIX2');
 sentry_sdk_script.setAttribute('crossorigin','anonymous');
 
+
 sentry_sdk_script.onload = function() {
+    var _environment = window.location.hostname
     Sentry.init({
         dsn: "https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
         // this assumes your build process sets "npm_package_version" in the env
         release: "website@2021",
         integrations: [new Sentry.Integrations.BrowserTracing()],
-      
+        environment: _environment,
         // We recommend adjusting this value in production, or using tracesSampler
         // for finer control
         tracesSampleRate: 0.1,
