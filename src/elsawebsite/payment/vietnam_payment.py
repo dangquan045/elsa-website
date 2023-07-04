@@ -87,6 +87,7 @@ class MultiMembership(BaseVoucherPayment):
         memberships = self.break_memberships(membership)
         discount_first = DiscountFirst(discount_code, currency)
         result = {}
+        list_packages = []
         order_description = ''
         order_description_short = ''
         membership_discount_first = {}
@@ -99,10 +100,22 @@ class MultiMembership(BaseVoucherPayment):
                 [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
             order_description_short = ' and '.join(
                 [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+            for name in memberships:
+                order_info = {
+                    "package_name": f'{memberships[name]} {result[name]["order_description"]}',
+                    "package_name_short": f'{memberships[name]} {result[name]["order_description_short"]}',
+                    "discount_price": result[name]["discount_price"],
+                }
+                list_packages.append(order_info)
         else:
             for name in memberships:
                 order_description = result[name]["order_description"]
                 order_description_short = result[name]["order_description_short"]
+                list_packages.append({
+                    "package_name": result[name]["order_description"],
+                    "package_name_short": result[name]["order_description_short"],
+                    "discount_price": result[name]["discount_price"],
+                })
         discount_payoo_momo = 0
         discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships]) + discount_payoo_momo
         base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
@@ -113,6 +126,7 @@ class MultiMembership(BaseVoucherPayment):
             'currency': membership_discount_first['currency'],  # or discount_first.currency
             'membership': membership,
             'order_description': order_description,
+            'list_packages': list_packages,
             'base_price': base_price,
             'discount_percent': discount_percent,
             'discount_price': discount_price,
