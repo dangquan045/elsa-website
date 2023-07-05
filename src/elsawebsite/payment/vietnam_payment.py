@@ -121,7 +121,7 @@ class MultiMembership(BaseVoucherPayment):
         base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
         usd = sum([result[name]["usd"] * memberships[name] for name in memberships])
         base_usd = sum([result[name]["base_usd"] * memberships[name] for name in memberships])
-        discount_percent = 100 - round(discount_price * 100 / base_price)
+        discount_percent = 100 - round(discount_price * 100 / base_price) if base_price > 0 else 0
         return {
             'currency': membership_discount_first['currency'],  # or discount_first.currency
             'membership': membership,
