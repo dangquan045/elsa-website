@@ -71,9 +71,8 @@ class BaseLeadView(BasePaymentMultiVN):
         search = request.POST.get('search', self.get_referrer(request))
         return self.search_to_json(search)
 
-    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
-               crm_type='LEAD', combo_obj=None, global_configuration=None
-               ):
+    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD', combo_obj=None, global_configuration=None):
+        list_packages = []
         if combo_obj is not None:
             # discount_first = combo_obj.get_dict_info()
             order_description, amount_order = combo_obj.get_total_info()
