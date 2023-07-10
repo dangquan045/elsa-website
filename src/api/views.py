@@ -38,6 +38,7 @@ from elsawebsite.utils import (
     send_to_fpt_cod, Shipment,
     zoho, s3, email
 )
+from combo.models import Combo
 from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
@@ -1430,6 +1431,25 @@ class GetPriceByCode(View):
                 'data': obj,
             }), content_type='application/json', status=200)
 
+
+class GetComboById(View):
+    def get(self, request):
+        try:
+            combo_id = request.GET.get('id')
+            ids = [int(num) for num in combo_id.split(",")]
+            data = []
+            combo_obj = Combo.get_combo_by_ids(ids)
+            if combo_obj:
+                for combo in combo_obj:
+                    data.append({
+                        "id": combo.id,
+                        "combo_name": combo.combo_name,
+                        "details": combo.data,
+                        **combo.get_dict_info()
+                    })
+            return JsonResponse({"status_code": 200, "data": data})
+        except Exception as e:
+            raise e
 
 class PhoneVerification(BasePaymentMultiVN):
     @staticmethod

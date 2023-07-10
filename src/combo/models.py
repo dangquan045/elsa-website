@@ -64,6 +64,10 @@ class Combo(models.Model):
     def get_combo_by_id(cls, combo_id):
         return cls._get_one(id=combo_id)
 
+    @classmethod
+    def get_combo_by_ids(cls, ids):
+        return cls.objects.filter(id__in=ids)
+
     def get_total_info(self):
         _ = self.data
         order_description = ' and '.join(
