@@ -1432,7 +1432,7 @@ class GetPriceByCode(View):
             }), content_type='application/json', status=200)
 
 
-class GetComboById(View):
+class GetComboByIds(View):
     def get(self, request):
         try:
             combo_ids = request.GET.get('ids')
