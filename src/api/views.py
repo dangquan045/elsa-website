@@ -1435,8 +1435,8 @@ class GetPriceByCode(View):
 class GetComboById(View):
     def get(self, request):
         try:
-            combo_id = request.GET.get('id')
-            ids = [int(num) for num in combo_id.split(",")]
+            combo_ids = request.GET.get('ids')
+            ids = [int(num) for num in combo_ids.split(",")]
             data = []
             combo_obj = Combo.get_combo_by_ids(ids)
             if combo_obj:
