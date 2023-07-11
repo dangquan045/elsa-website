@@ -667,7 +667,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
     QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
     
     for package_name, amount in amount_dict.items():
-        quantity = quantity_dict.get(package_name)
+        quantity = quantity_dict.get(package_name, 1)
         _amount = amount / quantity
         pre_data = {
             "Created_By": "ELSA VIETNAM",
