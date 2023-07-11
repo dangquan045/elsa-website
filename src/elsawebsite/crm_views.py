@@ -749,7 +749,7 @@ class AjaxPayment(BaseLeadView):
             return self.crm_response(crm_id)
         except:
             logger.exception('create crm lead fail')
-            return self.crm_response(f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}")
+            return self.crm_response('')
 
     def post(self, request):
         combo = request.POST.get('combo', '')
