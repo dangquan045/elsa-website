@@ -112,7 +112,7 @@
                         <p class="header-description">{% trans 'Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!' %}</p>
                     </div>
                     <div class="col-lg-12 mt-4 p-0">
-                        <a class="elsa-pro-button plans-section" id="hero-CTA" href="#body-section">{% trans 'Start Free 7-Day Trial' %}</a>
+                        <a class="elsa-pro-button plans-section" id="hero-CTA" href="#body-section-b">{% trans 'Start Free 7-Day Trial' %}</a>
                     </div>
                 </div>
             </div>
@@ -554,9 +554,6 @@
     $(document).ready(function () {
         if (window.location.href.indexOf("/product") > -1) {
             localStorage.setItem('source_url', location.href);
-        }
-        if(window.location.hash == '#variant_b') {
-            $('#hero-CTA').attr('href', '#body-section-b');    
         }
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
