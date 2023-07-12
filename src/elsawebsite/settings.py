@@ -173,7 +173,7 @@ CORS_ORIGIN_WHITELIST = [
 ]
 
 CORS_ORIGIN_REGEX_WHITELIST = [
-    r"^https://\w+\.elsaspeak\.com$",
+    r"^https://\w+\.elsaspeak\.\w$",
     r"^https://\w+\.elsanow\.io$",
 ]
 
