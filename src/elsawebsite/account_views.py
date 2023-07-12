@@ -537,7 +537,7 @@ class Dashboard(View):
         # get google captcha
         result = True
         if not facebook_token:
-            if self.captcha:
+            if self.captcha and request_type not in ('downloadData', 'delete'):
                 CAPTCHA_URL = settings.CAPTCHA_URL
                 values = {
                     'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
