@@ -132,4 +132,5 @@ debug.log
 # Helm release package
 *.tgz
 
-
+/data
+webenv

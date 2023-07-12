@@ -87,6 +87,7 @@ class MultiMembership(BaseVoucherPayment):
         memberships = self.break_memberships(membership)
         discount_first = DiscountFirst(discount_code, currency)
         result = {}
+        list_packages = []
         order_description = ''
         order_description_short = ''
         membership_discount_first = {}
@@ -99,20 +100,33 @@ class MultiMembership(BaseVoucherPayment):
                 [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
             order_description_short = ' and '.join(
                 [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+            for name in memberships:
+                order_info = {
+                    "package_name": f'{memberships[name]} {result[name]["order_description"]}',
+                    "package_name_short": f'{memberships[name]} {result[name]["order_description_short"]}',
+                    "discount_price": result[name]["discount_price"],
+                }
+                list_packages.append(order_info)
         else:
             for name in memberships:
                 order_description = result[name]["order_description"]
                 order_description_short = result[name]["order_description_short"]
+                list_packages.append({
+                    "package_name": result[name]["order_description"],
+                    "package_name_short": result[name]["order_description_short"],
+                    "discount_price": result[name]["discount_price"],
+                })
         discount_payoo_momo = 0
         discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships]) + discount_payoo_momo
         base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
         usd = sum([result[name]["usd"] * memberships[name] for name in memberships])
         base_usd = sum([result[name]["base_usd"] * memberships[name] for name in memberships])
-        discount_percent = 100 - round(discount_price * 100 / base_price)
+        discount_percent = 100 - round(discount_price * 100 / base_price) if base_price > 0 else 0
         return {
             'currency': membership_discount_first['currency'],  # or discount_first.currency
             'membership': membership,
             'order_description': order_description,
+            'list_packages': list_packages,
             'base_price': base_price,
             'discount_percent': discount_percent,
             'discount_price': discount_price,
@@ -317,6 +331,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
     method = 'payoo'
     currency = 'vnd'
     multiple_support = False
+    payment_error_timeout_msg = "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"
 
     def validate_membership(self, membership, **kwargs):
         return membership in PACKAGES
@@ -781,16 +796,17 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN'):
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
+
         try:
             voucher_info = voucher_util.wait_for_voucher_info(order_id)
         except:
             logger.exception(f'wait_for_voucher on {method} thankyou api')
             fail_template = 'pages/paypal-vn.html'
             return render(request, fail_template,
-                          {"error_message": "Xin lỗi, Hệ thống mất quá nhiều thời gian để xử lý, "
-                                            "vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ!"})
+                          {"error_message": self.payment_error_timeout_msg, "currency": _currency})
 
         if discount_code == 'SUBSCRIPT':
             # wait for subsciption and show result if success, return voucher for manual redeem if false
@@ -823,7 +839,6 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = settings.YOLA_TEMPLATE
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
         return render(request, page_template,
                       {
                           "voucher_list": elsa_voucher_list, "customer_email": customer_email, 'name': name,
@@ -2010,6 +2025,7 @@ class My2C2PReturn(BasePaymentMultiVN):
     _country_key = ''
     _status_key = 'respCode'
     _expected_status = ["0000"]
+    payment_error_timeout_msg = "ขออภัย ระบบต้องใช้เวลาในการดำเนินงาน. กรุณาติดต่อแผนกดูแลลูกค้าเพื่อได้รับความช่วยเหลือ"
     # BE payment response
     # {
     #     "merchantID": "JT04",
@@ -2185,6 +2201,7 @@ class My2C2PReturnID(My2C2PReturn):
     _country_key = ''
     _status_key = 'respCode'
     _expected_status = ["0000"]
+    payment_error_timeout_msg = "Maaf, sistem terlalu lama untuk diproses, silakan hubungi pihak layanan pelanggan untuk mendapatkan bantuan!"
 
 
 class My2C2PNotifyID(My2C2PNotify):

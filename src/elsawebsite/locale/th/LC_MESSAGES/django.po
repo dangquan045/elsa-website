@@ -973,7 +973,7 @@ msgid "Enter your code here"
 msgstr "ใส่รหัสของคุณที่นี่"
 
 msgid "Redeem"
-msgstr "ไถ่ถอน"
+msgstr "ยืนยัน"
 
 #, fuzzy
 msgid "World's Best English<br/>Pronunciation App"

@@ -1,4 +1,5 @@
 {% load static %}
+{% load ui_filters %}
 <div class="desktop">
     <div class="row" style="padding-bottom: 32px;display: flex;justify-content: center;align-items: center;">
         <div class="col-12">
@@ -100,12 +101,14 @@
                         </div>
                         {% endfor %}
                     {% else %}
+                        {% for item in list_packages %}
                         <div class="col-xs-8">
-                            <p>{% include "vn/payment/section/membership_name.html" %}:</p>
+                            <p>{{item.package_name}}:</p>
                         </div>
                         <div class="col-xs-4">
-                            <p id="price"></p>
+                            <p class="text-right">{{item.discount_price|locale_format_price:"brl"}} {{ currency|upper }}</p>
                         </div>
+                        {% endfor %}
                     {% endif %}
                 </div>
                 <div class="row">

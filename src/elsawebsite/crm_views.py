@@ -71,9 +71,8 @@ class BaseLeadView(BasePaymentMultiVN):
         search = request.POST.get('search', self.get_referrer(request))
         return self.search_to_json(search)
 
-    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
-               crm_type='LEAD', combo_obj=None, global_configuration=None
-               ):
+    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD', combo_obj=None, global_configuration=None):
+        list_packages = []
         if combo_obj is not None:
             # discount_first = combo_obj.get_dict_info()
             order_description, amount_order = combo_obj.get_total_info()
@@ -89,10 +88,16 @@ class BaseLeadView(BasePaymentMultiVN):
                                                                           discount_code=discount_code,
                                                                           currency=currency)
             order_description = discount_first['order_description']
+            list_packages = discount_first['list_packages']
+            amount_order = discount_first['discount_price']
             if discount_code in settings.YOLA_DISCOUNT_CODES and 'one_year_credit' in membership:
                 # order_description += ' and Mã kích hoạt YOLA 1 năm'
                 order_description = f'Combo {order_description} & YOLA Lexis 1 năm'
-            amount_order = discount_first['discount_price']
+                list_packages = [{
+                    "package_name": f'Combo {order_description} & YOLA Lexis 1 năm',
+                    "package_name_short": f'Combo {order_description} & YOLA Lexis 1 năm',
+                    "discount_price": amount_order,
+                }]
         if 'six_months_credit' in membership and ' and ' not in membership:
             self.allow_sms_viettel = True
         try:
@@ -109,6 +114,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
                           'order_description': order_description.replace(' and ', '</br>'),
+                          'list_packages': list_packages,
                           'name': name,
                           'email': email,
                           'type': crm_type,
