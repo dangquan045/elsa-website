@@ -1446,6 +1446,7 @@ def voucher_auto_redeem(prefix, membership, user_id, price):
 
 
 def get_payment_product(code):
+    # TODO: using both event-base + time-base to reduce number of call -  cache the result for 15s
     query = urllib.parse.urlencode({
         'ts': int(time.time()),
         'codes': code,

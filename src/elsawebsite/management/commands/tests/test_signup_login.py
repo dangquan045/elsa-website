@@ -42,6 +42,6 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # write code here
-        # self.sign_up_user('viethungs13@yahoo.com.vn', '123456', '127.0.0.1')
-        self.login_user('viethungs13@yahoo.com.vn', '123456', '127.0.0.1')
+        # self.sign_up_user('example@gmail.com', '123456', '127.0.0.1')
+        self.login_user('example@gmail.com', '123456', '127.0.0.1')
         pass
