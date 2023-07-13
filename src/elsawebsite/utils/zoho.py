@@ -543,16 +543,37 @@ def get_membership_info(crm_info: dict):
                  None
     return membership
 
+def get_membership_from_subform(data_crm: dict):
+    if data_crm.get("Order_Information"):
+        subform_data: list = data_crm.get("Order_Information") #Leads module
+    elif data_crm.get("Order_info_by_products"):
+        subform_data: list = data_crm.get("Order_info_by_products") # Deals module
+    else:
+        return None
+
+    if len(subform_data) == 1:
+        return subform_data[0]["Package_Name"]
+    else:
+        result = ""
+        for i, item in enumerate(subform_data):
+            quantity = item["Quantity"]
+            product_id = item["Package_Name"]
+            result += f"{quantity} x {product_id}"
+            if i < len(subform_data) - 1:
+                result += " and "
+        return result
+
 
 def get_membership(crm_info: dict):
     """
     LEAD: Field `Package` is mandatory
     DEAL: Field `Package_sold` is mandatory
     """
+    membership_subform = get_membership_from_subform(crm_info)
     membership = crm_info.get('package_payment') or crm_info.get('quantity_package') or \
                  crm_info.get('Package') or package_sold_to_membership(crm_info.get('Package_sold', crm_info.get('Package_Name', ''))) or \
                  'lifetime_membership'
-    return membership
+    return membership_subform if membership_subform else membership
 
     # membership = crm_info.get('quantity_package')
     # if not membership:
