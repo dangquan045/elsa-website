@@ -224,8 +224,8 @@ var showLoginModal = function () {
     var session_token = getSessionToken();
 
     //amplitude event tracking through GTM dataLayer
-    var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
-    var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
+    var cookieContent = document.cookie.match(/SessionUser[^;]+/) ? document.cookie.match(/SessionUser[^;]+/)[0] : null;
+    var session_id = cookieContent ? cookieContent.substring(cookieContent.indexOf("=") + 1) : null;
     var product_id = $(this).data("type");
     var eventType = '[Web] Product Page :: Option Clicked';
     var eventProperties = {
