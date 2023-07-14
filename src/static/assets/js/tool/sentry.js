@@ -22,6 +22,9 @@ sentry_sdk_script.onload = function() {
         environment: _environment,
         // We recommend adjusting this value in production, or using tracesSampler
         // for finer control
+        ignoreErrors:[
+            "zaloJSV2 is not defined"
+        ],
         tracesSampleRate: 0.1,
         debug: true,
       });

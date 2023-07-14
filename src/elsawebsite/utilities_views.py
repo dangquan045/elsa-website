@@ -184,6 +184,7 @@ class Logit(View):
             email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message} {service}', bcc_to_admins=False)
         elif level == "warn":
             logger.warn(f'Client Log [{level}]: {message} {detail} {service}')
+            self.slack_log(service, message, detail)
         elif level == "info":
             logger.info(f'Client Log [{level}]: {message} {detail} {service}')
         elif level == "debug":
