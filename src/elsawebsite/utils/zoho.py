@@ -570,10 +570,13 @@ def get_membership(crm_info: dict):
     DEAL: Field `Package_sold` is mandatory
     """
     membership_subform = get_membership_from_subform(crm_info)
+    if membership_subform is not None:
+        return membership_subform
+    
     membership = crm_info.get('package_payment') or crm_info.get('quantity_package') or \
                  crm_info.get('Package') or package_sold_to_membership(crm_info.get('Package_sold', crm_info.get('Package_Name', ''))) or \
                  'lifetime_membership'
-    return membership_subform if membership_subform else membership
+    return membership
 
     # membership = crm_info.get('quantity_package')
     # if not membership:
