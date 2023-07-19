@@ -16,6 +16,7 @@ from elsawebsite.payment.base import BaseVoucherPayment
 from elsawebsite.utils import email, voucher_util
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak
+from elsawebsite.utils.voucher_util import product_code_to_product_type
 from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from elsawebsite.exception import UnimplementedPrice
@@ -578,7 +579,8 @@ class PayPal(NewPayPal):
 
         page_template = self.get_template(customer_country)
         quantity = transaction_fields['quantity']
-        usd_amount = self.convert_to_usd(amt, currency)
+        # usd_amount = self.convert_to_usd(amt, currency)
+        ratio, usd_amount = self.ratio_convert_to_usd(amt, currency)
 
         discount_percent = self.old_get_discount_percent(membership, usd_amount)
         # group discount (family appspecial-cd4, stopped)
@@ -595,9 +597,23 @@ class PayPal(NewPayPal):
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
             voucher_list = self.list_from_dict(voucher_dict)
-        self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
+
+        # self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-        package_dict = self.get_package_dict(membership, discount_code, currency, '', voucher_dict)
+        # package_dict = self.get_package_dict(membership, discount_code, currency, '', voucher_dict)
+        package_dict = {
+            membership: {
+                'quantity': quantity,
+                'amount': amt,
+                'currency': currency,
+                'vouchers': voucher_list,
+                'usd': usd_amount,
+                'usd_ratio': ratio,
+                'product_type': product_code_to_product_type(membership, None)
+            }
+        }
+        voucher_util.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
+                                      membership, package_dict=package_dict)
         language = request.LANGUAGE_CODE
         self.post_to_rev_tracking_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                                   membership, _membership_amount, formatted_date=formatted_date, device=device,
