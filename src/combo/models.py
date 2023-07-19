@@ -121,7 +121,7 @@ class Combo(models.Model):
     def get_base_amount(self):
         _ = self.data
         base_amount = sum(
-            [_[name]["quantity"] * _[name]["price"] * 100 / (100 - float(_[name].get("discount_percent") or 0)) for name
+            [_[name]["quantity"] * (_[name].get("base_price") or _[name]["price"]) for name 
              in _ if _[name]])
         return base_amount
 
