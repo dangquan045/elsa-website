@@ -303,6 +303,12 @@ class BaseVoucherPayment(BasePayment):
     voucher_list = []
     external_codes = {}
 
+    @staticmethod
+    def post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                      membership, package_dict={}):
+        voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+                                      str(membership), package_dict=package_dict)
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         # Start new pointers to avoid missing re-assignment later
