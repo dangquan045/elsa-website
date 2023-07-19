@@ -95,6 +95,8 @@
                             <input class="form-control" name="quantity" type="number" value="{{value.quantity}}"/>
                             <label>Price: </label>
                             <input class="form-control" name="price" type="number" value="{{value.price}}"/>
+                            <label>Base price: </label>
+                            <input class="form-control" name="base_price" type="number" value="{{value.base_price|default:value.price}}"/>
                             <label>Discount (%): </label>
                             <input class="form-control" name="discount_percent" type="number" value="{{value.discount_percent|default:'0'}}"/>
                             <buttton class="btn btn-danger" onclick="remove(this)">Remove</buttton>
@@ -231,7 +233,8 @@
                 let select_element = nodes[i].firstElementChild;
                 let quantity_element = select_element.nextElementSibling.nextElementSibling;
                 let price_element = quantity_element.nextElementSibling.nextElementSibling;
-                let discount_element = price_element.nextElementSibling.nextElementSibling;
+                let base_price_element = price_element.nextElementSibling.nextElementSibling;
+                let discount_element = base_price_element.nextElementSibling.nextElementSibling;
                 let tmp = select_element.value.split('||');
                 let product = tmp[0]; product_type = tmp[1];
                 if (product in info) {
@@ -239,6 +242,7 @@
                         'product_type': product_type,
                         'quantity': parseInt(quantity_element.value),
                         'price': parseInt(price_element.value),
+                        'base_price': parseInt(base_price_element.value),
                         'discount_percent': parseInt(discount_element.value),
                         'name': select_element[select_element.selectedIndex].text
                     }
@@ -247,6 +251,7 @@
                         'product_type': product_type,
                         'quantity': parseInt(quantity_element.value),
                         'price': parseInt(price_element.value),
+                        'base_price': parseInt(base_price_element.value),
                         'discount_percent': parseInt(discount_element.value),
                         'name': select_element[select_element.selectedIndex].text
                     }
