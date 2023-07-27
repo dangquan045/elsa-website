@@ -1043,17 +1043,18 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         #                 phone, str(_membership), method)  # confuse users
             
             if method == "shopee":
-                co_funding = payment_info.get("co_funding", {})
-                redeemed_promotion_amount = co_funding.get("redeemed_promotion_amount", 0)
-                if redeemed_promotion_amount > 0:
-                    before_external_voucher_amount -= redeemed_promotion_amount/100
-                    before_external_voucher_vnd_amount -= redeemed_promotion_amount/100
-                    _ratio_before_external, _before_usd_amount = self.ratio_convert_to_usd(before_external_voucher_usd_amount, currency)
-                    first_package = next(iter(package_dict.keys()))
-                    package_dict[first_package]['amount'] -= redeemed_promotion_amount/100
-                    _ratio_first, _first_package_amount_usd = self.ratio_convert_to_usd(package_dict[first_package]['amount'], currency)
-                    package_dict[first_package]['usd'] = _first_package_amount_usd
-                    before_external_voucher_usd_amount = _before_usd_amount
+                co_funding = payment_info.get("co_funding", None)
+                if co_funding:
+                    redeemed_promotion_amount = co_funding.get("redeemed_promotion_amount", 0)
+                    if redeemed_promotion_amount > 0:
+                        before_external_voucher_amount -= redeemed_promotion_amount/100
+                        before_external_voucher_vnd_amount -= redeemed_promotion_amount/100
+                        _ratio_before_external, _before_usd_amount = self.ratio_convert_to_usd(before_external_voucher_usd_amount, currency)
+                        first_package = next(iter(package_dict.keys()))
+                        package_dict[first_package]['amount'] -= redeemed_promotion_amount/100
+                        _ratio_first, _first_package_amount_usd = self.ratio_convert_to_usd(package_dict[first_package]['amount'], currency)
+                        package_dict[first_package]['usd'] = _first_package_amount_usd
+                        before_external_voucher_usd_amount = _before_usd_amount
 
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
