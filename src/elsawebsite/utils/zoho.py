@@ -904,7 +904,7 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
 
 
 @fake_zoho
-def update_payment_deal_on_zoho(record_id, voucher_list, method):
+def update_payment_deal_on_zoho(record_id, voucher_list, method, amount):
     """
         Close Won a deal
         """
@@ -915,6 +915,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
             {
                 "Closing_Date": closing_date,
                 "Stage": 'Closed Won',
+                "Amount": int(amount),
                 "Code": str(code),
                 "Payment_method": method,
             }
