@@ -35,7 +35,7 @@ function getNextSubscriptionDate(package) {
 }
 function selectPackageGeneralNew(package) {
     var membership = package;
-    if (getPackageType(_package) == 'onetime') {
+    if (getPackageType(package) == 'onetime') {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
             $('#stripe-form button').text(confirm_text);
