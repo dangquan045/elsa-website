@@ -1232,7 +1232,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         #                 phone, str(_membership), method)  # confuse users
             
             if method == "shopee":
-                co_funding = payment_info.get("co_funding", None)
+                co_funding = payment_info.get("data", {}).get("co_funding", None)
                 if co_funding:
                     redeemed_promotion_amount = co_funding.get("redeemed_promotion_amount", 0)
                     if redeemed_promotion_amount > 0:
