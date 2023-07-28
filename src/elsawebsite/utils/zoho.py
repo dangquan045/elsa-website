@@ -904,7 +904,7 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
 
 
 @fake_zoho
-def update_payment_deal_on_zoho(record_id, voucher_list, method, amount):
+def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None):
     """
         Close Won a deal
         """
@@ -915,12 +915,14 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method, amount):
             {
                 "Closing_Date": closing_date,
                 "Stage": 'Closed Won',
-                "Amount": int(amount),
                 "Code": str(code),
                 "Payment_method": method,
             }
         ]
     }
+
+    if amount:
+        data["data"][0]["Amount"] = int(amount)
 
     try:
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")
