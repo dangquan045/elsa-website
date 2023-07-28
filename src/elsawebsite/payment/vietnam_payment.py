@@ -1238,7 +1238,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     if redeemed_promotion_amount > 0:
                         before_external_voucher_amount -= redeemed_promotion_amount/100
                         before_external_voucher_vnd_amount -= redeemed_promotion_amount/100
-                        _ratio_before_external, _before_usd_amount = self.ratio_convert_to_usd(before_external_voucher_usd_amount, currency)
+                        _ratio_before_external, _before_usd_amount = self.ratio_convert_to_usd(before_external_voucher_amount, currency)
+
                         first_package = next(iter(package_dict.keys()))
                         package_dict[first_package]['amount'] -= redeemed_promotion_amount/100
                         _ratio_first, _first_package_amount_usd = self.ratio_convert_to_usd(package_dict[first_package]['amount'], currency)
@@ -1797,6 +1798,7 @@ class ShopeeNotify(BasePaymentMultiVN):
 
     def process(self, request, data):
         data_post = json.loads(data)
+        return data_post
         logger.info(f'Header {request.META} {data_post}')
         device = get_device(request)
         logger.debug("device: ", device)
