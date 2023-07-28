@@ -1230,6 +1230,22 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 pass
                         # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                         #                 phone, str(_membership), method)  # confuse users
+            
+            if method == "shopee":
+                co_funding = payment_info.get("data", {}).get("co_funding", None)
+                if co_funding:
+                    redeemed_promotion_amount = co_funding.get("redeemed_promotion_amount", 0)
+                    if redeemed_promotion_amount > 0:
+                        before_external_voucher_amount -= redeemed_promotion_amount/100
+                        before_external_voucher_vnd_amount -= redeemed_promotion_amount/100
+                        _ratio_before_external, _before_usd_amount = self.ratio_convert_to_usd(before_external_voucher_amount, currency)
+
+                        first_package = next(iter(package_dict.keys()))
+                        package_dict[first_package]['amount'] -= redeemed_promotion_amount/100
+                        _ratio_first, _first_package_amount_usd = self.ratio_convert_to_usd(package_dict[first_package]['amount'], currency)
+                        package_dict[first_package]['usd'] = _first_package_amount_usd
+                        before_external_voucher_usd_amount = _before_usd_amount
+
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
@@ -1263,11 +1279,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
-                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
+                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount)
                 else:
-                    # TODO: hook to K12, remove after event finish
-                    if lead_source == 'LPK12-6710':
-                        self.generate_lottery_code(lead_id=crm_id, deal_email=customer_email, deal_name=customer_name)
                     # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list_and_external_code,
