@@ -1,0 +1,50 @@
+{% load static %}
+{% load i18n %}
+<script defer src="{% static "assets/v2/scripts/jquery.validate.min.js" %}"></script>
+<script>
+{% if environ != 'PROD' %}
+    var base_payment_url = "https://payment-stag.elsanow.io";
+    var stripe_pk = "pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r";
+{% else %}
+    var base_payment_url = "https://payment.elsanow.io";
+    var stripe_pk = "pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1";
+{% endif %}
+    var stripe;
+    var confirm_text = "{% trans 'Confirm' %}";
+    var subscribe_text = "{% trans 'Subscribe' %}";
+    var free_trial_text = "{% trans 'Start my 7-day Free Trial' %}";
+    var required_validate_msg = "{% trans 'This field is required.' %}";
+    var min_length_validate_msg = "{% trans 'Enter at least {0} characters' %}";
+    var special_password_validate_msg = "{% blocktrans %}Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?{% endblocktrans %}";
+    var notContainEmailPart_validate_msg = "{% trans 'The password can not contain any part of you provided email address.' %}";
+    var email_validate_msg = "{% trans 'Please enter a valid email address.' %}";
+    var equalTo_validate_msg = "{% trans 'Please enter the same value again.' %}";
+    var cvc_invalid_validate_msg = "{% trans 'CVC is invalid!' %}";
+    var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
+    var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
+    var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+    var content_obj = "{{ content|default:"" }}";
+
+    var PAY_WITH_ACCOUNT;
+    var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
+    var USER_EMAIL = "{{ email|default:"" }}";
+    var STRIPE_VERSION = "{{ stripe_version|default:"" }}";
+</script>
+
+<script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
+<script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.7"></script>
+{% if stripe_version and stripe_version == 'v2' %}
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.2.7"></script>
+{% else %}
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.2.9"></script>
+{% endif %}
+<script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.3.3"></script>
+{% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
+<script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.0.2"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.3.8"></script>
+<script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
+<script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
+{% if environ != 'DEV' %}
+    <script defer src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
+    {% include "promo_campaigns/section/amplitude.html" %}
+{% endif %}

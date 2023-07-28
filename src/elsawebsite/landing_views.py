@@ -35,6 +35,8 @@ PACKAGE_POSTFIX_MAP = {
     'premium': '_premium',
     'speech_analyzer_pro': '_sa'
 }
+
+
 def _inject_payment_prices(discount_code, products):
     json_data = get_payment_product(discount_code)
     # print(f'json_payment_products {json_data}')

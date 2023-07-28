@@ -1,3 +1,4 @@
+import requests
 from django.conf import settings
 from django.shortcuts import render, redirect
 from django.http import HttpResponseNotFound
@@ -5,6 +6,7 @@ from django.http import HttpResponseNotFound
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION, ORDER_DESCRIPTION_SHORT
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
+from elsawebsite.utils import s3
 from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG, \
     COUNTRY_LANGUAGE_MAP
 from influencers.models import Influencer
@@ -32,6 +34,53 @@ class InfluencerView(BaseLandingView):
         if lang == 'pt-br':
             lang = 'br'
         return lang
+
+    @staticmethod
+    def get_catalog_json_paywall(page_id, country):
+        res = requests.get(f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}')
+        if res.status_code != 200:
+            return {}
+        return res.json()
+
+    def get_prices_new(self, request, page_id, country=''):
+        prices = {
+            "version": "catalog",
+            "lang": "en",
+            "discount_code": "",
+            "currency": "usd",
+            "base_prices": {},
+            "discount_percent": {},
+            "first_cycle_percent": {},
+            "discount_prices": {},
+            "first_cycle_prices": {},
+            "trial_period_days": {},
+            "usd": {},
+            "base_usd": {},
+            "onetime": {},
+            "subscription": {}
+        }
+        if not country:
+            country = request.GET.get('_country_', get_country(request))
+        catalog_json_paywall = self.get_catalog_json_paywall(page_id, country)
+        catalogs = catalog_json_paywall.get('catalogs', [])
+        for item in catalogs:
+            variants = item.get('variants')
+            if variants is not None:
+                for v in variants:
+                    source_package = v['extra']['source_package']
+                    _type = v['type']
+                    prices[_type][source_package] = v['id']
+                    prices['currency'] = v['currency']
+                    prices['base_prices'][source_package] = v['base_price']
+                    prices['discount_prices'][source_package] = v['price']
+                    prices['discount_percent'][source_package] = v['discount_percent']
+                    prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
+                    prices['first_cycle_prices'][source_package] = v['first_cycle_price']
+                    prices['trial_period_days'][source_package] = v['trial_period_days']
+                    prices['discount_code'] = v['code']
+        # convert usd
+        prices = s3.update_usd_to_product_data(prices)
+        return prices
 
     def get(self, request, influencer_id):
         try:
@@ -114,8 +163,11 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-
-            prices = self.get_prices(request)
+            price_catalog = request.GET.get('_price_catalog_', '')
+            if price_catalog:
+                prices = self.get_prices_new(request, influencer_id)
+            else:
+                prices = self.get_prices(request)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
                 user_language = 'en'
                 set_lang(request, lang=user_language)

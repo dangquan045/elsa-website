@@ -689,7 +689,7 @@
     <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
 {% else %}
       <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
-    {% include "promo_campaigns/section/stripe_section.html" %}
+    {% include "promo_campaigns/section/stripe_section_new.html" %}
 {% endif %}
 <script type="text/javascript">
     var real_countdown = "{{extra_info.real_countdown|safe}}";
