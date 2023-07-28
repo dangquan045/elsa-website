@@ -42,10 +42,11 @@ class InfluencerView(BaseLandingView):
             return {}
         return res.json()
 
-    def get_prices(self, request, page_id, country=''):
+    def get_prices_new(self, request, page_id, country=''):
         prices = {
             "version": "catalog",
             "lang": "en",
+            "discount_code": "",
             "currency": "usd",
             "base_prices": {},
             "discount_percent": {},
@@ -76,7 +77,8 @@ class InfluencerView(BaseLandingView):
                     prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
                     prices['first_cycle_prices'][source_package] = v['first_cycle_price']
                     prices['trial_period_days'][source_package] = v['trial_period_days']
-                    # convert usd
+                    prices['discount_code'] = v['code']
+        # convert usd
         prices = s3.update_usd_to_product_data(prices)
         return prices
 
@@ -161,8 +163,11 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-
-            prices = self.get_prices(request, influencer_id)
+            price_catalog = request.GET.get('_price_catalog_', '')
+            if price_catalog:
+                prices = self.get_prices_new(request, influencer_id)
+            else:
+                prices = self.get_prices(request)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
                 user_language = 'en'
                 set_lang(request, lang=user_language)
