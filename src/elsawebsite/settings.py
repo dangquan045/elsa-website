@@ -92,6 +92,7 @@ DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
 DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
 
+BE_HOST = os.getenv('BE_HOST', 'https://staging.elsanow.co')
 # VOUCHER PRODUCTION URL
 VOUCHER_LOGIN_URL = os.getenv('VOUCHER_LOGIN_URL')
 VOUCHER_CREATION_URL = os.getenv('VOUCHER_CREATION_URL')

@@ -29,6 +29,7 @@ function selectOriginPackage(package) {
 
 
 function selectPackageGeneral(package) {
+    if(window.selectPackageGeneralNew) return window.selectPackageGeneralNew(package);
     var membership = package;
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
@@ -187,7 +188,8 @@ function selectPackage(package) {
 function selectInfPackage(package) {
     var membership = package;
     // if (package === 'lifetime_membership') {
-    if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
+    // if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
+    if (getPackageType(package) == 'onetime') {
         $('.recurring-alert').hide();
         $('.modal-title').hide();
         $(`.${package}-title`).show();
@@ -202,40 +204,23 @@ function selectInfPackage(package) {
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
     } else {
+        var date = '';
+        var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         var trial_days = 0;
         if (prices.trial_period_days[membership])
             trial_days = prices.trial_period_days[membership];
-        var year = new Date().getFullYear();
-        var month = new Date().getMonth();
-        var day = new Date().getDate();
-        var date = '';
-        var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        
         if (trial_days > 0) {
+            var year = new Date().getFullYear();
+            var month = new Date().getMonth();
+            var day = new Date().getDate();
             date = new Date(year, month, day + trial_days);
             if (typeof free_trial_text != "undefined" && !window.content_obj) {
                 free_trial_text = free_trial_text.replace('trial_days', trial_days);
                 $('#stripe-form button').text(free_trial_text);
             }
         } else {
-            // if (package === 'two_years_credit') {
-            if (package.startsWith('two_years')) {
-                date = new Date(year + 2, month, day);
-            // } else if (package === 'one_year_credit') {
-            } else if (package.startsWith('one_year')) {
-                date = new Date(year + 1, month, day);
-            // } else if (package === 'six_months_credit') {
-            } else if (package.startsWith('six_months')) {
-                date = new Date(year, month + 6, day);
-            // } else if (package === 'three_months_credit') {
-            } else if (package.startsWith('three_months')) {
-                date = new Date(year, month + 3, day);
-            // } else if (package === 'one_month_credit') {
-            } else if (package.startsWith('one_month')) {
-                date = new Date(year, month + 1, day);
-            // } else if (package === 'one_day_credit') {
-            } else if (package.startsWith('one_day')) {
-                date = new Date(year, month, day + 1);
-            }
+            date = getNextSubscriptionDate(package);
             // if (typeof subscribe_text != "undefined" && !window.content_obj) {
             //     $('#stripe-form button').text(subscribe_text);
             // }

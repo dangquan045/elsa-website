@@ -28,7 +28,7 @@ class MyAdmin(admin.ModelAdmin):
     def gsheet(self, obj):
         gsheet_id = 'need_updating'
         if obj.gsheet_id != 'need_updating':
-            tmp = obj.gsheet_id.split('/')
+            tmp = (obj.gsheet_id or gsheet_id).split('/')
             gsheet_id = tmp[0]
             for s in tmp:
                 if len(s) > len(gsheet_id):
