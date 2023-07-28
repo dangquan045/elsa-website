@@ -44,6 +44,7 @@ class InfluencerView(BaseLandingView):
 
     def get_prices(self, request, page_id, country=''):
         prices = {
+            "version": "catalog",
             "lang": "en",
             "currency": "usd",
             "base_prices": {},
