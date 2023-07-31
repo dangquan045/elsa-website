@@ -28,15 +28,14 @@
     <script defer>fbq('trackCustom', 'LaterPayment')</script>
 {% else %}
     <script defer>
-        fbq('track', 'CompleteRegistration'
-            {% if price and currency %}
-                ,
-                {
-                    value: {{ price }},
-                    currency: '{{ currency|upper }}',
-                }
-            {% endif %}
+        {% if price and currency %}
+        fbq('track', 'CompleteRegistration',
+            {
+                value: {{ price }},
+                currency: '{{ currency|upper }}',
+            }
         );
+        {% endif %}
         fbq('track', 'InitiateCheckout'
             {% if membership and currency %}
                 ,
