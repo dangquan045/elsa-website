@@ -597,7 +597,7 @@
     function generateLabelPackage() {
         // $.each(prices.discount_prices, function (key, value) {
         //     $("." + key + " .duration").text(labelPackage[key]);
-        // })
+        // }) using dynamic package name
         $('.dropdown-packages > div > p').each(function (index, item) {
             optionElements[$(item).data("package")] = item.outerHTML;
         });
