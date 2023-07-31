@@ -803,7 +803,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         try:
             voucher_info = voucher_util.wait_for_voucher_info(order_id)
         except:
-            logger.exception(f'wait_for_voucher on {method} thankyou api')
+            logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
             fail_template = 'pages/paypal-vn.html'
             return render(request, fail_template,
                           {"error_message": self.payment_error_timeout_msg, "currency": _currency})
