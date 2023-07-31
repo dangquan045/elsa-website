@@ -382,7 +382,7 @@
             <div class="modal-header">
                 {% for membership in package_of_discount_code %}
                     <h5 class="modal-title {{ membership }}-title" style="display: none">
-                        {% if membership != "lifetime_membership" %}
+                        {% if not prices.onetime or not price.onetime|get_item:membership %}
                             {% trans 'Start your subscription' %}
                         {% else %}
                             {% trans 'Claim Your Special Offer' %}
@@ -409,7 +409,7 @@
                                             {% if membership in package_of_discount_code %}
                                                 <p class="package-info {{ membership }}" data-package="{{ membership }}">
                                                     <span class="duration"></span>
-                                                    {% if membership == 'lifetime_membership' %}
+                                                    {% if prices.onetime and price.onetime|get_item:membership %}
                                                         <span class="price mr-64">
                                                             <b class="ppm">{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
                                                             <del>{{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
@@ -587,9 +587,9 @@
     var optionElements = {};
 
     function generateLabelPackage() {
-        // $.each(prices.discount_prices, function (key, value) {
-        //     $("." + key + " .duration").text(labelPackage[key]);
-        // })
+        $.each(prices.discount_prices, function (key, value) {
+            $("." + key + " .duration").text(labelPackage[key]);
+        })
         $('.dropdown-packages > div > p').each(function (index, item) {
             optionElements[$(item).data("package")] = item.outerHTML;
         });

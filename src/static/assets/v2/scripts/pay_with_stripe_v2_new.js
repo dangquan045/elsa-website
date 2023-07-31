@@ -143,7 +143,7 @@ function stripePaymentMethodHandler(result) {
         loadingL();
 
         // if (membership.startsWith('lifetime_membership') || membership.startsWith('two_year')) {
-        if (getPackageType(_package) == 'onetime') {
+        if (getPackageType(membership) == 'onetime') {
             const onetime_json = Object.assign({}, json, {
                 'order_id': ONETIME_PAYMENT.order_id,
                 'product_id': ONETIME_PAYMENT.product_id,
