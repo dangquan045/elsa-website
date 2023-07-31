@@ -351,24 +351,24 @@ class SignUp(LoginView):
 
         elif response.status_code == 409:
             _error = ugettext('Email already exists. Please sign in.')
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=409)
         elif response.status_code == 441:
             _error = ugettext('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=441)
         elif response.status_code == 442:
             _error = ugettext('This email address is already linked to a Facebook account. Please login via Facebook.')
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=442)
         elif response.status_code == 443:
             # TODO: add translation
             _error = ugettext('This email address is already linked to a Google account. Please login via Google.')
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=443)
         elif response.status_code == 444:
             _error = ugettext("This email address is already linked to a Apple account. Please login via Apple.")
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=444)
         elif response.status_code == 422:
             _error = ugettext(
                 "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
-            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=422)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code, message=response.text)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
