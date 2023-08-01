@@ -103,7 +103,7 @@ def create_lead_handler(crm_insert_data):
     else:
         msg = f"An error occurred while creating new Lead, can not refresh token::: {response.text}"
         logger.error(msg)
-        raise msg
+        return None
 
 
 def break_quantity_memberships(membership):
