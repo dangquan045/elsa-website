@@ -108,5 +108,5 @@ urlpatterns = [
         name="get-crm-info"),
     url(r"^crm-reason-v2-change$", views_crm.WebhookZohoCrmReasonV2Change.as_view(), name="crm-reason-v2-change"),
     url(r"^get-combo-by-ids$", views.GetComboByIds.as_view(), name="get-combo-by-ids"),
-
+    url(r"^clear-record-cache$", views.ClearMemCache.as_view(), name="clear-record-cache"),
 ]
