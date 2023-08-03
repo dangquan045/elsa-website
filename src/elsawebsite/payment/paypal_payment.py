@@ -502,12 +502,13 @@ class PayPal(NewPayPal):
         if not tx:
             return self.fail_case(request)
 
-        # try:
-        #     response_status, paypal_data = self.get_paypal_data(tx)  # 2023/08/03 API changed -> can not get paypal data for later check ->
-        # except:
-        #     self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), request.GET.dict())
-        #     return self.fail_case(request)
-        paypal_data = request.GET.dict()
+        try:
+            response_status, paypal_data = self.get_paypal_data(tx)  # 2023/08/03 API changed -> can not get paypal data for later check ->
+        except:
+            response_status, paypal_data = '', request.GET.dict()
+            # self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), request.GET.dict())
+            # return self.fail_case(request)
+
         status = request.GET.get('st')
         if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
             # if settings.ENVIRON == 'PROD':
@@ -529,13 +530,13 @@ class PayPal(NewPayPal):
         #     return self.fail_case(request)
 
         logger.info(f'/paypal1 tx: {tx} data: {paypal_data}')
-
-        # do not have full paypal_data to run new _api so wait for post IPN
-        try:
-            voucher_util.wait_for_voucher(tx)
-        except:
-            logger.exception('wait_for_voucher paypal')
-            return self.fail_case(request)
+        if not response_status:
+            # do not have full paypal_data to run new _api so wait for post IPN
+            try:
+                voucher_util.wait_for_voucher(tx)
+            except:
+                logger.exception('wait_for_voucher paypal')
+                return self.fail_case(request)
 
         try:
             voucher_created = voucher_util.check_voucher_created(tx)
