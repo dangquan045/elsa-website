@@ -64,6 +64,22 @@ class NewPayPal(BaseVoucherPayment):
         else:
             return 'Sir/Madam'
 
+    def verify_paypal_notification(self, data):
+        try:
+            url = settings.PAYPAL_URL
+
+            body = {"cmd": "_notify-validate", **data}
+            paypal_response = requests.post(url, body)
+
+            _text = paypal_response.text
+            _status = paypal_response.status_code
+            if _status == 200 and _text == 'VERIFIED':
+                return True
+
+        except:
+            logger.exception(f'check_paypal_data {data}')
+        return False
+
     def get_paypal_data(self, tx):
         _text = ''
         _status = ''
@@ -486,32 +502,41 @@ class PayPal(NewPayPal):
         if not tx:
             return self.fail_case(request)
 
-        try:
-            response_status, paypal_data = self.get_paypal_data(tx)
-        except:
-            self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), request.GET.dict())
-            return self.fail_case(request)
-
+        # try:
+        #     response_status, paypal_data = self.get_paypal_data(tx)  # 2023/08/03 API changed -> can not get paypal data for later check ->
+        # except:
+        #     self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), request.GET.dict())
+        #     return self.fail_case(request)
+        paypal_data = request.GET.dict()
         status = request.GET.get('st')
-        # if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
-        if paypal_data.get('payment_status') == 'Pending':
+        if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
             # if settings.ENVIRON == 'PROD':
             #     email.send_mail_async(settings.ADMIN_MAILS,
             #                           'Pending Payment',
             #                           f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}', bcc_to_admins=False)
             self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
+        if status != 'Completed' and paypal_data.get('payment_status') != 'Completed':
+            return self.fail_case(request)
+        # if not paypal_data or response_status != 'SUCCESS':
+        #     # NOTE: paypal_data become unavailable after few days
+        #     # TODO: inform user to contact support
+        #     logger.warning(f'/paypal1 empty data with tx {tx}')
+        #     return self.fail_case(request)
 
-        if not paypal_data or response_status != 'SUCCESS':
-            # NOTE: paypal_data become unavailable after few days
-            # TODO: inform user to contact support
-            logger.warning(f'/paypal1 empty data with tx {tx}')
-            return self.fail_case(request)
-        if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
-            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
-                                  f'{paypal_data} {request.GET.dict()}', bcc_to_admins=False)
-            return self.fail_case(request)
+        # if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
+        #     email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
+        #                           f'{paypal_data} {request.GET.dict()}', bcc_to_admins=False)
+        #     return self.fail_case(request)
 
         logger.info(f'/paypal1 tx: {tx} data: {paypal_data}')
+
+        # do not have full paypal_data to run new _api so wait for post IPN
+        try:
+            voucher_util.wait_for_voucher(tx)
+        except:
+            logger.exception('wait_for_voucher paypal')
+            return self.fail_case(request)
+
         try:
             voucher_created = voucher_util.check_voucher_created(tx)
             if voucher_created:
@@ -660,17 +685,27 @@ class PaypalNotify(NewPayPal):
             # Before you can trust the contents of the message, you must first verify that the message came from PayPal.
             # To verify the message, you must send back the contents in the exact order they were received and precede
             # it with the command _notify-validate
-            response_status, paypal_data = self.get_paypal_data(tx)
+            # response_status, paypal_data = self.get_paypal_data(tx) # this function no-longer work
+            if not self.verify_paypal_notification(data):
+                return HttpResponse('[accepted]')
         except:
             # self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), data)
             # return HttpResponse('[accepted]')
             raise  # so payal call this hook again, no need to saving_unverified_payment
 
+        paypal_data = data
+        issue = None
+        if paypal_data.get('case_type'):
+            email.send_mail_async([*settings.ADMIN_MAILS, "cs@elsanow.io"], f"Paypal case {paypal_data.get('case_type')}",
+                                  f'{paypal_data}', bcc_to_admins=False)
         if paypal_data.get('payment_status') == 'Pending':
             self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
-
-        if not paypal_data or response_status != 'SUCCESS':
+            issue = 'pending'
+        if paypal_data.get('payment_status') != 'Completed':
             return HttpResponse('[accepted]')
+
+        # if not paypal_data or response_status != 'SUCCESS':
+        #     return HttpResponse('[accepted]')
 
         if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
             logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
@@ -678,7 +713,6 @@ class PaypalNotify(NewPayPal):
                                   f'{paypal_data} {request.POST.dict()}', bcc_to_admins=False)
             return HttpResponse('[accepted]')
 
-        issue = None
         agent = request.META.get('HTTP_USER_AGENT')
         if agent and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
             logger.warning(f'paypal case need to check agent: {agent} {data}')
