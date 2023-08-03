@@ -6,7 +6,7 @@ import uuid
 from functools import wraps
 
 import pendulum
-import requests
+from elsawebsite.utils import s3
 
 from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
 from elsawebsite.elsa_dw.zoho.auth import token_updater
@@ -425,6 +425,18 @@ def get_client_info(record_id):
 
     return client_info
 
+@fake_zoho
+def cache_get_lead_by_lead_id(lead_id):
+    cache_key = f'{settings.CRM_LEAD_CACHE_KEY_PREFIX}_{lead_id}'
+    is_exist_cache = s3.is_exist(cache_key)
+    if is_exist_cache:
+        cache_lead_info = s3.get_cache_string(cache_key)
+        return cache_lead_info
+    else:
+        lead_info = get_lead_by_lead_id(lead_id)
+        ttl = 300
+        s3.set_cache_string(cache_key, lead_info, ttl)
+        return lead_info
 
 @fake_zoho
 def get_lead_by_lead_id(lead_id):
@@ -456,6 +468,20 @@ def get_lead_by_lead_id(lead_id):
         logger.exception(f'Get an error when search lead, record {lead_id}')
         raise ex
 
+@fake_zoho
+def cache_get_deal_from_deal_zoho(record_id):
+    cache_key = f'{settings.CRM_DEAL_CACHE_KEY_PREFIX}_{record_id}'
+    is_exist_cache = s3.is_exist(cache_key)
+
+    if is_exist_cache:
+        cache_deal_info = s3.get_cache_string(cache_key)
+        print('cached')
+        return json.loads(cache_deal_info)
+    else:
+        deal_info = get_deal_from_deal_zoho(record_id)
+        ttl = 300
+        s3.set_cache_string(cache_key, json.dumps(deal_info), ttl)
+        return deal_info
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
@@ -646,11 +672,13 @@ def get_amount_from_deal(crm_id):
 def crm_update_record(record_id, data, module="LEAD"):
     try:
         if module == "LEAD":
+            s3.del_cache_key(f"{settings.CRM_LEAD_CACHE_KEY_PREFIX}_{record_id}")
             response = crm_client_handler().LEADS.update_lead_info(record_id=record_id, data=data)
             if response.status_code == 401:
                 response = crm_client_handler(refresh=True).LEADS.update_lead_info(record_id=record_id, data=data)
 
         elif module == "DEAL":
+            s3.del_cache_key(f"{settings.CRM_DEAL_CACHE_KEY_PREFIX}_{record_id}")
             response = crm_client_handler().DEALS.update_deal_info(record_id=record_id, data=data)
             if response.status_code == 401:
                 response = crm_client_handler(refresh=True).DEALS.update_deal_info(record_id=record_id, data=data)

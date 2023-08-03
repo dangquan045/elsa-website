@@ -1892,3 +1892,18 @@ class ElsaGlobalConfig(View):
 class GetIP(View):
     def get(self, request):
         return JsonResponse({'ip': real_ip(request), 'country': get_country(request)})
+    
+
+class ClearMemCache(View):
+    def get(self, request):
+        token_hook = request.GET.get('token_hook', '')
+        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+        cache_key = request.GET.get('key')
+        if not cache_key:
+            return JsonResponse({'status': 'Fail', 'message': 'No key found'})
+
+        s3.del_cache_key(cache_key)
+        return JsonResponse({'status': 'OK', 'message': f'{cache_key} is removed'})
