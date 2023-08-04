@@ -436,6 +436,7 @@ def cache_get_lead_by_lead_id(lead_id):
         lead_info = get_lead_by_lead_id(lead_id)
         ttl = 300
         s3.set_cache_string(cache_key, lead_info, ttl)
+        logger.info(f"lead record {lead_id} cached.")
         return lead_info
 
 @fake_zoho
@@ -836,6 +837,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['Deals']
             update_deal_on_zoho(deal_id, voucher_list)
+            logger.info(f"lead record {record_id} is converted.")
 
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
