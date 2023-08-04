@@ -476,7 +476,6 @@ def cache_get_deal_from_deal_zoho(record_id):
 
     if is_exist_cache:
         cache_deal_info = s3.get_cache_string(cache_key)
-        print('cached')
         return json.loads(cache_deal_info)
     else:
         deal_info = get_deal_from_deal_zoho(record_id)
