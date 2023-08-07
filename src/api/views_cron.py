@@ -214,6 +214,8 @@ class MojoCron(MojoReturn):
         }), content_type='application/json', status=200)
 
     def handle(self, row):
+        if row.voucher:
+            return HttpResponse('[done]')
         payment_request_id = row.transaction_id
         try:
             voucher = voucher_util.get_voucher_list(payment_request_id)
@@ -256,6 +258,8 @@ class PaypalCron(PayPal):
         }), content_type='application/json', status=200)
 
     def handle(self, row):
+        if row.voucher:
+            return HttpResponse('[done]')
         tx = row.transaction_id
         try:
             voucher = voucher_util.get_voucher_list(tx)

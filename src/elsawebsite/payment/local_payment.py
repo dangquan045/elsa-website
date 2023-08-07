@@ -61,7 +61,7 @@ class MojoReturn(BaseVoucherPayment):
             phone = payment.get('buyer_phone') or ''
             amount = payment_info.get('payment_request', {}).get('amount')
             if amount != payment.get('amount'):
-                logger.warning(f'mojo case need to check status: {payment_info}')
+                logger.warning(f'mojo case need to check amount: {payment_info}')
                 email_sender.send_mail_async(settings.ADMIN_MAILS, 'mojo case need to check amount', f'{payment_info}')
             currency = payment_info.get('payment_request', {}).get('currency') or payment.get('currency') \
                        or self._default_currency
@@ -151,7 +151,7 @@ class MojoNotify(MojoReturn):
         payment_info = payment_portal.get_mojo_payment(payment_request_id)  # To avoid being hacked - find payment info
         issue = None
         # May 26 (Louis): move handling voucher from GET to POST
-        voucher_list = self.handle_voucher(payment_request_id, payment_info)
+        voucher_list = self.handle_voucher(payment_request_id, payment_info)  # included checking status
         logger.info(f'Mojo {payment_request_id} {voucher_list}')
         if payment_info and payment_info.get('success'):
             if payment_info.get('payment_request', {}).get('status') == 'Completed':

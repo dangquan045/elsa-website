@@ -891,12 +891,13 @@ class PaypalPayment(ElsaModel):
 
     @classmethod
     def get_cases(cls):
-        return cls.objects.filter(handled=False, created__lt=timezone.now() - timedelta(seconds=30))[:10]
+        # No issue cases
+        return cls.objects.filter(handled=False, issue__isnull=True, created__lt=timezone.now() - timedelta(seconds=30))[:10]
 
     @classmethod
     def get_first(cls):
         return cls.objects.filter(handled=False,
-                                  # issue__is_null=False,
+                                  # issue__isnull=False,
                                   created__lt=timezone.now() - timedelta(seconds=30))[:1]
 
 
@@ -928,12 +929,12 @@ class MojoPayment(ElsaModel):
 
     @classmethod
     def get_cases(cls):
-        return cls.objects.filter(handled=False, created__lt=timezone.now() - timedelta(seconds=30))[:10]
+        return cls.objects.filter(handled=False, issue__isnull=True, created__lt=timezone.now() - timedelta(seconds=30))[:10]
 
     @classmethod
     def get_first(cls):
         return cls.objects.filter(handled=False,
-                                  # issue__is_null=False,
+                                  # issue__isnull=False,
                                   created__lt=timezone.now() - timedelta(seconds=30))[:1]
 
 
@@ -965,12 +966,12 @@ class XenditPayment(ElsaModel):
 
     @classmethod
     def get_cases(cls):
-        return cls.objects.filter(handled=False, created__lt=timezone.now() - timedelta(seconds=30))[:10]
+        return cls.objects.filter(handled=False, issue__isnull=True, created__lt=timezone.now() - timedelta(seconds=30))[:10]
 
     @classmethod
     def get_first(cls):
         return cls.objects.filter(handled=False,
-                                  # issue__is_null=False,
+                                  # issue__isnull=False,
                                   created__lt=timezone.now() - timedelta(seconds=30))[:1]
 
 
