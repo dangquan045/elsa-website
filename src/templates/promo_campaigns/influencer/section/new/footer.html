@@ -1,0 +1,40 @@
+{% load static %}
+{% load i18n %}
+<section class="new-footer-section" id="footer">
+    <div class="logo">
+        <a id="footer-nav-home" href="https://elsaspeak.com/en" target="_blank">
+            <img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/influencer/elsa-logo-black.svg" alt="logo">
+        </a>
+    </div>
+    <div class="download-container">
+        <p>{% trans 'Try 7-day ELSA Pro for free' %}</p>
+        <a href="{{ tracking_link|default:'https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886'|safe }}" target="_blank" class="download-app" id="app-store">
+            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/Appstore.png" class="appstore lazy">
+        </a>
+        <a href="{{ tracking_link|default:'https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US&gl=US'|safe }}" class="mlll-15 download-app" id="google-play" target="_blank">
+            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/GooglePlay.png" class="googleplay lazy">
+        </a>
+    </div>
+</section>
+<footer>
+    <div class="copyright">
+        <p>
+            {% now 'Y' as year %}
+            {% blocktrans %}Copyright ©{{ year }} ELSA. All Rights Reserved{% endblocktrans %}
+        </p>
+    </div>
+    <div class="social-icons">
+        <a rel="noopener noreferrer" href="https://www.facebook.com/elsaspeak/" target="_blank">
+            <img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/influencer/Facebook.svg">
+        </a>
+        <a rel="noopener noreferrer" href="https://www.instagram.com/elsa_speak/" target="_blank">
+            <img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/influencer/Instagram.svg">
+        </a>
+        <a rel="noopener noreferrer" href="https://twitter.com/elsa_speak?lang=en" target="_blank">
+            <img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/influencer/Twitter.svg">
+        </a>
+        <a rel="noopener noreferrer" href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ" target="_blank">
+            <img class="lazy" src="https://d1t11jpd823i7r.cloudfront.net/influencer/Youtube.svg">
+        </a>
+    </div>
+</footer>

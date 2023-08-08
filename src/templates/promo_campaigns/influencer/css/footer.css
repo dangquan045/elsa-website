@@ -1,0 +1,183 @@
+.new-footer-section {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: space-between;
+    -ms-flex-pack: space-between;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: inset 0px 2px 0px #F6F6F9;
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: right;
+    padding: 3.2em 12em 4.8em 12em;
+    font-size: 10px;
+}
+
+.new-footer-section .logo img {
+    width: 10.41vw;
+}
+
+.download-container .appstore {
+    width: 8.6vw;
+    margin-right: 1.6em;
+}
+
+.download-container .googleplay {
+    width: 9.72vw;
+}
+
+.download-container p {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.6em;
+    line-height: 1.5em;
+    margin-bottom: 0.5em;
+    letter-spacing: 0.2px;
+    color: #121131;
+}
+
+footer {
+    background: rgba(18, 17, 49, 0.02);
+    padding: 0em 12em;
+    height: 5.6em;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    width: 12em;
+    justify-content: space-between;
+}
+
+.social-icons img {
+    width: 1.66vw;
+}
+
+.copyright p {
+    font-weight: 400;
+    font-size: 1.4em;
+    line-height: 1.5em;
+    letter-spacing: 0.25px;
+    color: #8181A5;
+    margin: 0;
+}
+
+@media (max-width: 1440px) {
+    footer, .new-footer-section {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 1400px) {
+    footer, .new-footer-section {
+        font-size: 8.5px;
+    }
+}
+
+@media (max-width: 1200px) {
+    footer, .new-footer-section {
+        font-size: 7.5px;
+    }
+}
+
+@media (max-width: 1100px) {
+    footer, .new-footer-section {
+        font-size: 7px;
+    }
+}
+
+@media (max-width: 992px) {
+    footer, .new-footer-section {
+        font-size: 6px;
+    }
+}
+
+@media (min-width: 1441px) {
+    footer, .new-footer-section {
+        font-size: 0.6944444444vw !important;
+    }
+}
+
+@media (max-width: 840px) {
+    footer {
+        font-size: 12px;
+        padding: 0em 2.4em;
+        flex-direction: row;
+        align-items: center;
+        height: 7.6em;
+    }
+
+    footer .copyright {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .new-footer-section {
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
+        padding: 3.2em;
+        font-size: 12px;
+    }
+
+    .download-container {
+        text-align: center;
+    }
+
+    .new-footer-section .logo img {
+        width: 40.41vw;
+        max-width: 150px;
+        margin-bottom: 2.4em;
+    }
+
+    .download-container p {
+        margin-bottom: 1em;
+    }
+
+    .download-container .appstore {
+        width: 31.6vw;
+        max-width: 125px;
+    }
+
+    .download-container .googleplay {
+        width: 35.72vw;
+        max-width: 140px;
+    }
+
+    .social-icons img {
+        width: 4.66vw;
+        min-width: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer, .new-footer-section {
+        font-size: 11.5px;
+    }
+}
+
+@media (max-width: 610px) {
+    footer, .new-footer-section {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 500px) {
+    footer, .new-footer-section {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 440px) {
+    footer, .new-footer-section {
+        font-size: 10px;
+    }
+}
