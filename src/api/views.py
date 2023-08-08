@@ -1026,7 +1026,7 @@ class PartnerRegistryNew(View):
             how_you_promote=data.get("how_you_promote") or '...',
             social_media_link=data.get("social_media_link"),
             website_link=data.get("website_link"),
-            country=data.get('country', ''),
+            country=data.get("country"),
             why_elsa=data.get("why_elsa") or '...',
             publisher_already=data.get("publisher_already") or 'No',
             comments=data.get("comments") or '...',
@@ -1067,7 +1067,7 @@ class PartnerRegistryNew(View):
         how_you_promote=json_data.get("how_you_promote") or '...',
         social_media_link=json_data.get("social_media_link"),
         website_link=json_data.get("website_link"),
-        country=json_data.get('country', ''),
+        country=json_data.get("country"),
         why_elsa=json_data.get("why_elsa") or '...',
         publisher_already=json_data.get("publisher_already") or 'No',
         comments=json_data.get("comments") or '...',
@@ -1096,8 +1096,8 @@ class PartnerRegistryNew(View):
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
     def send_email_to_b2bsupport(self, name, contact, company_name, contact_type, country, how_you_promote, contact_email, social_media_link, website_link, why_elsa, publisher_already, comments):
-        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
-        htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
+        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit-new.txt')
+        htmly = get_template(f'{self.email_template_folder}/inquiry-submit-new.html')
         email_fill_dict = {
             "name": name,
             "organization": company_name,
