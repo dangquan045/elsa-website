@@ -1100,7 +1100,7 @@ class PartnerRegistryNew(View):
         htmly = get_template(f'{self.email_template_folder}/inquiry-submit-new.html')
         email_fill_dict = {
             "name": name,
-            "organization": company_name,
+            "company_name": company_name,
             "country": country,
             "contact": contact,
             "contact_type": contact_type,
