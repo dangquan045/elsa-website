@@ -1,0 +1,63 @@
+.section-benefit-pro {
+    display: flex;
+    flex-direction:column;
+    align-items: flex-end;
+    position: relative;
+    margin-top: 9em;
+}
+
+.section-benefit-pro .section__text {
+    position: absolute;
+    left:  var(--section-padding-dk, 8em);
+    top: 0;
+}
+.section-benefit-pro .section__text h1 {
+    font-size: 3.2em;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    margin-bottom: 0.75em;
+    padding-left: 0.75em;
+}
+.benefits img {
+    width: 1.6em;
+    height: auto;
+}
+.benefit_details {
+
+}
+.benefit_details__item {
+    display: none;
+}
+.benefit_details__item.active{
+    display: flex;
+}
+.benefit_details__item {
+    flex-direction: row;
+    column-gap: 0;
+    align-items: center;
+}
+.benefit_details__item img.phone {
+    width: 27.5em;
+}
+.benefit_details__item p {
+    display: flex;
+    width: 16em;
+    height: 20em;
+    padding: 1.2em 2em 2em 2em;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 0em 1.2em 1.2em 0em;
+    background: var(--alpha-black-60, rgba(18, 17, 49, 0.60));
+
+    font-size: 2em;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.8; /* 180% */
+}
+.benefit_details__item p .available {
+    font-size: 0.9em;
+}
