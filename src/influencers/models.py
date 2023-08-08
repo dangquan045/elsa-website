@@ -97,6 +97,38 @@ def set_current_year():
 	return today.year
 
 
+
+class PartnershipNew(models.Model):
+	first_name = models.CharField(max_length=100, null=True)
+	last_name = models.CharField(max_length=100, null=True)
+	email = models.CharField(max_length=200, null=True, blank=True)
+	contact = models.CharField(max_length=200, null=True, blank=True)
+	contact_type = models.CharField(max_length=100, null=True, blank=True)
+	company_name = models.CharField(max_length=256, null=True, blank=True)
+	country = models.CharField(max_length=128)
+	social_media_link = models.CharField(max_length=200, null=True, blank=True)
+	website_link = models.CharField(max_length=200, null=True, blank=True)
+	publisher_already = models.CharField(max_length=10, null=True, blank=True)
+	how_you_promote = models.TextField(null=True, blank=True)
+	why_elsa = models.TextField(null=True, blank=True)
+	comments = models.TextField(null=True, blank=True)
+	hubspot_resp = JSONField(null=True, blank=True)
+	created = models.DateTimeField(auto_now_add=True)
+	updated = models.DateTimeField(auto_now=True)
+
+
+def set_current_month():
+	today = datetime.datetime.today()
+	return today.month
+
+
+def set_current_year():
+	today = datetime.datetime.today()
+	return today.year
+
+
+
+
 class Cost(models.Model):
 	influencer_id = models.ForeignKey(
 		Influencer,
