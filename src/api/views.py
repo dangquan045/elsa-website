@@ -44,7 +44,7 @@ from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
-from influencers.models import Partnership
+from influencers.models import Partnership, PartnershipNew
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -1016,7 +1016,7 @@ class PartnerRegistryNew(View):
             return {}
 
     def create_partnership(self, data, resp):
-        partner = Partnership(
+        partner = PartnershipNew(
             first_name=data.get("firstname"),
             last_name=data.get("lastname"),
             email=data.get("email"),
