@@ -978,7 +978,7 @@ class PaymentLead(BaseLeadView):
         if not lead_id:
             return HttpResponseRedirect(redirect_url)
 
-        lead_info = zoho.cache_get_lead_by_lead_id(lead_id)
+        lead_info = zoho.get_lead_by_lead_id(lead_id)
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
