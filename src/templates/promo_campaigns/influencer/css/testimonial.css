@@ -33,13 +33,16 @@
 }
 
 .testimonials .slider-item .testimonial {
-    max-width: 50.4em;
+    max-width: 56em;
     width: 100%;
     flex-wrap: wrap;
     flex-direction: column;
     padding: 2.4em 4em 4em 4em;
-    background: rgba(18, 17, 49, 0.02);
+    background:#29266F;
     border-radius: 1.6em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .testimonials .slider-item .testimonial .double-quote {
@@ -64,12 +67,12 @@
 }
 
 .testimonials .slider-item .testimonial .description { 
-    font-size: 1.6em;
-    line-height: 1.5em;
-    letter-spacing: 0.2px;
+    font-size: 2em;
+    line-height: 1.2em;
     text-align: left;
-    margin: 2em 0;
+    margin: 0.4em 0 1.2em;
     flex-grow: 1;
+    text-align: center;
 }
 
 .testimonials .show {
@@ -86,7 +89,7 @@
     position: relative;
     right: 0;
     bottom: 0;
-    top: 5.6em;
+    top: 4.6em;
     left: 0;
     z-index: 672;
     display: -ms-flexbox;
