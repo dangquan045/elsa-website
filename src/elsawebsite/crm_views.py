@@ -28,6 +28,8 @@ from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from elsawebsite.utils.currency_format import currency_mapping
+from elsawebsite.utils import s3
+from elsawebsite.settings import CRM_DEAL_CACHE_KEY_PREFIX, CRM_LEAD_CACHE_KEY_PREFIX
 from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
 from .utils.website import get_time
@@ -933,21 +935,25 @@ class PaymentDeal(BaseLeadView):
         deal_info = zoho.cache_get_deal_from_deal_zoho(deal_id)
 
         if deal_info:
-            lead_source = deal_info['Lead_Source'] or ''
-            logger.info(f'User payment by Deal, deal info: {deal_info}')
-            name, email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
-            if stage.lower() == 'closed won' or deal_info.get('Code'):
+            try:
+                lead_source = deal_info['Lead_Source'] or ''
+                logger.info(f'User payment by Deal, deal info: {deal_info}')
+                name, email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+                if stage.lower() == 'closed won' or deal_info.get('Code'):
+                    return HttpResponseRedirect(redirect_url)
+                if not email:
+                    return HttpResponseRedirect(redirect_url)
+                discount_code = deal_info.get('Discount_Code_Selling_Price') or discount_code
+                combo_obj = None
+                combo = deal_info.get('combo_id')
+                if combo:
+                    combo_obj = Combo.get_combo_by_id(combo)
+                if combo_obj:
+                    membership = combo_obj.get_multiple_membership()
+                    currency = combo_obj.combo_currency
+            except Exception:
+                s3.del_cache_key(f"{CRM_DEAL_CACHE_KEY_PREFIX}_{deal_id}")
                 return HttpResponseRedirect(redirect_url)
-            if not email:
-                return HttpResponseRedirect(redirect_url)
-            discount_code = deal_info.get('Discount_Code_Selling_Price') or discount_code
-            combo_obj = None
-            combo = deal_info.get('combo_id')
-            if combo:
-                combo_obj = Combo.get_combo_by_id(combo)
-            if combo_obj:
-                membership = combo_obj.get_multiple_membership()
-                currency = combo_obj.combo_currency
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                                crm_type='DEAL', combo_obj=combo_obj)
         else:
@@ -979,39 +985,49 @@ class PaymentLead(BaseLeadView):
             return HttpResponseRedirect(redirect_url)
 
         lead_info = zoho.cache_get_lead_by_lead_id(lead_id)
-        logger.info("User payment by Lead with lead_id %s" % lead_id)
+
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
             json_obj = json.loads(lead_info)
-            lead_data = json_obj.get("data", None)
-            currency = 'vnd'
             try:
+                lead_data = json_obj.get("data", None)
                 if lead_data:
-                    json_data = lead_data[0]
-                    email = json_data.get('Email')
-                    if not email:
-                        return HttpResponseRedirect(redirect_url)
-                    membership = zoho.get_membership(json_data)
-                    name = json_data['Full_Name']
-                    phone = json_data['Phone']
-                    lead_source = json_data['Lead_Source'] or ''
-                    discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
-                    combo_obj = None
-                    combo = json_data.get('combo_id')
-                    if combo:
-                        combo_obj = Combo.get_combo_by_id(combo)
-                    if combo_obj:
-                        membership = combo_obj.get_multiple_membership()
-                        currency = combo_obj.combo_currency
+                    name, email, phone, membership, lead_source, combo_obj, currency = self.payment_lead_process(lead_data, redirect_url)
+                else:
+                    s3.del_cache_key(f"{CRM_LEAD_CACHE_KEY_PREFIX}_{lead_id}")
+                    lead_info = zoho.get_lead_by_lead_id(lead_id)
+                    lead_data = json.loads(lead_info)["data"]
+                    name, email, phone, membership, lead_source, combo_obj, currency = self.payment_lead_process(lead_data, redirect_url)
+
             except Exception:
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
+
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id,
                                crm_type='LEAD', combo_obj=combo_obj)
         else:
             logger.warning("can't get lead by id %s" % lead_id)
             return HttpResponseRedirect(redirect_url)
 
+    def payment_lead_process(self, lead_data, redirect_url):
+        currency = 'vnd'
+        json_data = lead_data[0]
+        email = json_data.get('Email')
+        if not email:
+            return HttpResponseRedirect(redirect_url)
+        membership = zoho.get_membership(json_data)
+        name = json_data['Full_Name']
+        phone = json_data['Phone']
+        lead_source = json_data['Lead_Source'] or ''
+        discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
+        combo_obj = None
+        combo = json_data.get('combo_id')
+        if combo:
+            combo_obj = Combo.get_combo_by_id(combo)
+        if combo_obj:
+            membership = combo_obj.get_multiple_membership()
+            currency = combo_obj.combo_currency
+        return name, email, phone, membership, lead_source, combo_obj, currency
 
 class PaymentLeadSpecial(PaymentLead):
     http_method_names = ['get']

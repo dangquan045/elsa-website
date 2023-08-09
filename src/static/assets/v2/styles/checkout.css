@@ -1,4 +1,4 @@
-@font-face {
+/* @font-face {
     font-family: 'SF Pro Display' !important;
     font-weight: normal;
     font-style: normal;
@@ -29,7 +29,7 @@ body, html {
     margin: 0;
     width: 100%;
     color: #121131;
-}
+} */
 
 .navbar {
     position: relative;

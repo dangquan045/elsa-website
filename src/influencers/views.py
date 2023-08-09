@@ -28,6 +28,7 @@ class InfluencerView(BaseLandingView):
     }
     lang_by_country = COUNTRY_LANGUAGE_MAP
     payment_url = VN_AFFILIATE_PAYMENT
+    using_catalog = False
 
     def get_language_code(self, request, country):
         lang = self.lang_by_country.get(country, request.LANGUAGE_CODE)
@@ -36,8 +37,11 @@ class InfluencerView(BaseLandingView):
         return lang
 
     @staticmethod
-    def get_catalog_json_paywall(page_id, country):
-        res = requests.get(f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}')
+    def get_catalog_json_paywall(page_id, country, lang='en'):
+        url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}'
+        if 1:
+            url += '&purge_cache=true'
+        res = requests.get(url)
         if res.status_code != 200:
             return {}
         return res.json()
@@ -70,6 +74,59 @@ class InfluencerView(BaseLandingView):
                     source_package = v['extra']['source_package']
                     _type = v['type']
                     prices[_type][source_package] = v['id']
+                    prices['currency'] = v['currency']
+                    prices['base_prices'][source_package] = v['base_price']
+                    prices['discount_prices'][source_package] = v['price']
+                    prices['discount_percent'][source_package] = v['discount_percent']
+                    prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
+                    prices['first_cycle_prices'][source_package] = v['first_cycle_price']
+                    prices['trial_period_days'][source_package] = v['trial_period_days']
+                    prices['discount_code'] = v['code']
+        # convert usd
+        prices = s3.update_usd_to_product_data(prices)
+        return prices
+
+    def get_catalog_info(self, influencer_id):
+        return {}
+
+    def _get_by_catalog(self, request, influencer_id):
+        country = request.GET.get('_country_', get_country(request))
+        user_language = request.GET.get('_lang_')
+        if not user_language:
+            user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
+        catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
+
+    def get_prices_from_json_paywall(self, catalog_json_paywall):
+        prices = {
+            "version": "catalog",
+            "lang": "en",
+            "discount_code": "",
+            "currency": "usd",
+            "base_prices": {},
+            "discount_percent": {},
+            "first_cycle_percent": {},
+            "discount_prices": {},
+            "first_cycle_prices": {},
+            "trial_period_days": {},
+            "usd": {},
+            "base_usd": {},
+            "onetime": {},
+            "subscription": {},
+            "interface": {
+                "onetime": {},
+                "subscription": {},
+            }
+        }
+
+        catalogs = catalog_json_paywall.get('catalogs', [])
+        for item in catalogs:
+            variants = item.get('variants')
+            if variants is not None:
+                for v in variants:
+                    source_package = v['extra']['source_package']
+                    _type = v['type']
+                    prices[_type][source_package] = v['id']
+                    prices['interface'][_type][source_package] = v['interface']
                     prices['currency'] = v['currency']
                     prices['base_prices'][source_package] = v['base_price']
                     prices['discount_prices'][source_package] = v['price']
@@ -164,8 +221,11 @@ class InfluencerView(BaseLandingView):
                 partner_logo = ''
                 campaign_text = {}
             price_catalog = request.GET.get('_price_catalog_', '')
-            if price_catalog:
-                prices = self.get_prices_new(request, influencer_id)
+            catalog_json_paywall = {}
+            if price_catalog or template == 'promo_campaigns/influencer/premium.html':
+                catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
+                # prices = self.get_prices_new(request, influencer_id)
+                prices = self.get_prices_from_json_paywall(catalog_json_paywall)
             else:
                 prices = self.get_prices(request)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
@@ -224,6 +284,7 @@ class InfluencerView(BaseLandingView):
                 'payment_url': self.payment_url,
                 'partner_logo': partner_logo,
                 'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
+                'catalog_json_paywall': catalog_json_paywall
             }
             logging.info(f'Influencer context {context}')
             return render(request, template, context)

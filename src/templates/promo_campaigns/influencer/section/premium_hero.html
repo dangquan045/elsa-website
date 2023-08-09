@@ -1,0 +1,52 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+{% with number_of_plans=package_of_discount_code|length %}
+  <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 and not extra_info.vimeo or number_of_plans == 2 and not extra_info.vimeo  %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
+      <div class="content-container inf-flex">
+        {% if catalog_json_paywall and catalog_json_paywall.site.influencer.photo_url %}
+            <div class="influencer-image inf-flex">
+                <img class="desktop" src="{{ catalog_json_paywall.site.influencer.photo_url|default:'' }}"/>
+                {% if catalog_json_paywall and catalog_json_paywall.site.influencer.mobile_photo_url %}
+                <img class="mobile" src="{{ catalog_json_paywall.site.influencer.mobile_photo_url|default:'' }}"/>
+                {% else %}
+                <img class="mobile" src="{{ catalog_json_paywall.site.influencer.photo_url|default:'' }}"/>
+                {% endif %}
+            </div>
+        {% else %}
+            {% if extra_info and extra_info.influencer_desktop_image %}
+                <div class="influencer-image inf-flex">
+                    <img class="desktop" src="{{ extra_info.influencer_desktop_image|default:'' }}"/>
+                    <img class="mobile" src="{{ extra_info.influencer_mobile_image|default:'' }}"/>
+                </div>
+            {% endif %}
+        {% endif %}
+            <div class="content">
+              <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img ga-track" id="ELSA-logo">
+                  <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
+              </a>
+              {% if catalog_json_paywall and catalog_json_paywall.site.title %}
+                <h1>{{ catalog_json_paywall.site.title|safe }}</h1>
+              {% else %}
+                {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
+                    <h1>{{ banner_title|get_item:LANGUAGE_CODE|default:''|safe }}</h1>
+                {% else %}
+                    <h1>{{ banner_title|get_item:'en'|default:''|safe }}</h1>
+                {% endif %}
+              {% endif %}
+              {% if extra_info and extra_info.promotion_time %}
+                  <p class="time">
+                      {% if extra_info.promotion_time|get_item:LANGUAGE_CODE %}
+                          {{ extra_info.promotion_time|get_item:LANGUAGE_CODE|default:''|safe }}
+                      {% else %}
+                          {{ extra_info.promotion_time|get_item:'en'|default:''|safe }}
+                      {% endif %}
+                  </p>
+              {% endif %}
+
+              {% include "promo_campaigns/influencer/pricing_boxes_premium.html" %}
+            </div>
+      </div>
+  </section>
+{% endwith %}

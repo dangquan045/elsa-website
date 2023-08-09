@@ -1,0 +1,50 @@
+{% load static %}
+{% load i18n %}
+<section id="section-benefit-ai" class="section section-benefit-ai text-center">
+    <div class="section__text">
+        <img alt="" class="icon" width="586" height="96" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/elsa-ai-new-2.png"/>
+        <h1>Real conversations, real progress.</h1>
+        <div class="accordion">
+            <div onclick="elsaAI(1)" class="accordion__item active">
+                <h3>1.&nbsp;&nbsp;Select a real-life scenario or situation</h3>
+                <p>Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI.</p>
+            </div>
+            <div onclick="elsaAI(2)" class="accordion__item">
+                <h3>2.&nbsp;&nbsp;Start speaking English in minutes</h3>
+                <p>Have a realistic conversation with ELSA AI on a topic of your choice!</p>
+            </div>
+            <div onclick="elsaAI(3)" class="accordion__item">
+                <h3>3.&nbsp;&nbsp;Keep getting better with live feedback</h3>
+                <p>ELSA AI also acts as an English tutor, guiding you through lessons and giving you detailed feedback on your performance.</p>
+            </div>
+        </div>
+        <p class="available"><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/mobile-preview.png" width="24" height="24" alt="">Available on mobile app</p>
+    </div>
+    <div class="section_carousel">
+        <div id="img-1" class="carousel-item active"><img alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-1.png"/></div>
+        <div id="img-2" class="carousel-item"><img alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-8.png"/></div>
+        <div id="img-3" class="carousel-item"><img alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-7.png"/></div>
+    </div>
+</section>
+
+<script>
+    //define elsaAI function
+    function elsaAI(id) {
+        //get all benefit items
+        var elsaAIItems = document.getElementsByClassName('accordion__item');
+        //get all benefit tabs
+        var elsaAITabs = document.getElementsByClassName('carousel-item');
+        //remove active class from all benefit items
+        for (var i = 0; i < elsaAIItems.length; i++) {
+            elsaAIItems[i].classList.remove('active');
+        }
+        //remove active class from all benefit tabs
+        for (var i = 0; i < elsaAITabs.length; i++) {
+            elsaAITabs[i].classList.remove('active');
+        }
+        //add active class to the selected benefit item
+        elsaAIItems[id - 1].classList.add('active');
+        //add active class to the selected benefit tab
+        elsaAITabs[id - 1].classList.add('active');
+    }
+</script>
