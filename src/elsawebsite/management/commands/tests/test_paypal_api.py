@@ -7,6 +7,7 @@ import logging
 
 from django.core.management.base import BaseCommand, CommandError
 
+from api.models import PaypalPayment
 from elsawebsite.payment.paypal_payment import NewPayPal, PaypalNotify
 from elsawebsite.utils import payment_portal, voucher_util
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -18,12 +19,12 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         pass
 
-    def get_paypal_data(self, tx):
+    def get_paypal_data(self, tx, x={}):
         url = settings.PAYPAL_URL
         url = 'https://ipnpb.paypal.com/cgi-bin/webscr'
         identity_token = settings.PAYPAL_IDENTITY_TOKEN
         print(url, identity_token)
-        body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
+        body = {"cmd": "_notify-validate", **x}
         paypal_response = requests.post(url, body)
         print(paypal_response.status_code)
         # 403 - Forbidden + html
@@ -90,8 +91,50 @@ class Command(BaseCommand):
         membership = 'lifetime_membership'
         print(NewPayPal().check_price(discount_code, currency, amt, membership))
 
+    def new_api(self, tx):
+        x = 'https://api-m.paypal.com/v1/reporting/transactions'
+        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {settings.PAYPAL_IDENTITY_TOKEN}"}
+        res = requests.get(x, params={'transaction_id': tx, 'fields': 'all', 'page_size':100, 'page': 1}, headers=headers)
+        return res.text
+
     def handle(self, *args, **options):
         # self.test(*args, **options)
         # print(self.test_matching())
         # self.test_check_membership()
-        print(self.get_paypal_data('42W75738EJ231313S'))
+        x = dict(mc_gross = '12399',
+protection_eligibility = 'Eligible',
+payer_id = 'Q5DYVEZAV89HY',
+payment_date = '19:49:53 Aug 02, 2023 PDT',
+payment_status = 'Completed',
+charset = 'UTF-8',
+first_name = '真実',
+mc_fee = '668',
+notify_version = '3.9',
+custom = 'b68db838b9ad9ed524441f5d8aba43ffd2e99120a9d1787d6104322bebd6c6e9',
+payer_status = 'unverified',
+business = 'payment@elsanow.io',
+quantity = '1',
+verify_sign = 'AqNbfNxApeqBr67-zZtoehQil6qvA5zv1Ot8br06Izlm.Rk5PIs.vvH-',
+payer_email = 'truth-tree@sky.plala.or.jp',
+txn_id = '786845242N2374829',
+payment_type = 'instant',
+last_name = '木村',
+receiver_email = 'payment@elsanow.io',
+payment_fee = '',
+shipping_discount = '0',
+receiver_id = 'WM3SE49UXNE64',
+insurance_amount = '0',
+txn_type = 'web_accept',
+item_name = 'lifetime_membership',
+discount = '0',
+mc_currency = 'JPY',
+item_number = 'WEBJAPRO-ELSASPEAK-PAYPAL_NONZOHO-0ed35f8b-f3b9-431e-819e-0fd13340200a_paypal_8093',
+residence_country = 'JP',
+shipping_method = 'Default',
+transaction_subject = '',
+payment_gross = '',
+ipn_track_id = 'f504207fed99d')
+        # print(self.get_paypal_data('5FA70951M2046663F', x))
+        print(self.new_api('5FA70951M2046663F'))
+        # rows = PaypalPayment.get_cases()
+        # print(rows)
