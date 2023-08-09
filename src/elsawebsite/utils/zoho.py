@@ -434,6 +434,9 @@ def cache_get_lead_by_lead_id(lead_id):
         return cache_lead_info
     else:
         lead_info = get_lead_by_lead_id(lead_id)
+        crm_lead_info = json.loads(lead_info).get("data", None)
+        if not crm_lead_info:
+            return None
         ttl = 300
         s3.set_cache_string(cache_key, lead_info, ttl)
         logger.info(f"lead record {lead_id} cached.")
