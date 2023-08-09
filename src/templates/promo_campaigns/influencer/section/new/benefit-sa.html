@@ -47,23 +47,63 @@
             <p>Make yourself understood in the way you intend to and build your credibility</p>
             <p>Expand your vocabulary and beyond</p>
         </div> -->
-        <div class="metrics-content__tabs-content block sm:hidden">
+        <div class="metrics-content__tabs-content block">
             <div class="swiper how-it-work-swiper">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide active">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-pronunciation-en.png" alt="Pronunciation" class="w-full">
+                    <div id="pronunciation" class="swiper-slide active">
+                        <div>
+                            <h2>Pronunciation</h2>
+                            <p>Pinpoint your most challenging sounds and learn to speak English with clarity and confidence</p>
+                        </div>
+                        <picture>
+                          <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation.png" alt=""  width="760" height="417" >
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation-2.png" alt=""  width="295" height="840" >
+                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation-2.png"/>
+                        </picture>
                     </div>
-                    <div class="swiper-slide">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-intonation-en.png" alt="Intonation" class="w-full">
+                    <div id="intonation" class="swiper-slide">
+                        <div>
+                            <h2>Intonation</h2>
+                            <p>Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged</p>
+                        </div>
+                        <picture>
+                          <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation.png" alt=""  width="760" height="417" >
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-2.png" alt=""  width="295" height="840" >
+                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-2.png"/>
+                        </picture>
                     </div>
-                    <div class="swiper-slide">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-fluency-en.png" alt="Fluency" class="w-full">
+                    <div id="fluency" class="swiper-slide">
+                        <div>
+                            <h2>Fluency</h2>
+                            <p>Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease</p>
+                        </div>
+                        <picture>
+                          <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency.png" alt=""  width="760" height="417" >
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-2.png" alt=""  width="295" height="840" >
+                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-2.png"/>
+                        </picture>
                     </div>
-                    <div class="swiper-slide">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-grammar-en.png" alt="Grammar" class="w-full">
+                    <div id="grammar" class="swiper-slide">
+                        <div>
+                            <h2>Grammar</h2>
+                            <p>Make yourself understood in the way you intend to and build your credibility</p>
+                        </div>
+                        <picture>
+                          <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar.png" alt=""  width="760" height="417" >
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-2.png" alt=""  width="295" height="840" >
+                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-2.png"/>
+                        </picture>
                     </div>
-                    <div class="swiper-slide">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/metric-vocabulary-en.png" alt="Vocabulary" class="w-full">
+                    <div id="vocabulary" class="swiper-slide">
+                        <div>
+                            <h2>Vocabulary</h2>
+                            <p>Expand your vocabulary and beyond</p>
+                        </div>
+                        <picture>
+                          <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary.png" alt=""  width="760" height="417" >
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-2.png" alt=""  width="295" height="840" >
+                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-2.png"/>
+                        </picture>
                     </div>
                 </div>
                 <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
@@ -73,3 +113,24 @@
     <p class="available"><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/mobile-preview.png" width="24" height="24" alt=""><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/monitor-01.png" width="24" height="24" alt="">Available on website</p>
     <button class="btn btn-cta">SAVE ON PREMIUM TODAY</button>
 </section>
+
+<script>
+    //define changeSelectedMetric function
+		function changeSelectedMetric(id) {
+			//get all metric tabs
+			var metricTabs = document.getElementsByClassName('metric-tab');
+			var metricImages = document.getElementsByClassName('swiper-slide');
+			//remove active class from all metric tabs
+			for (var i = 0; i < metricTabs.length; i++) {
+				metricTabs[i].classList.remove('active');
+			}
+			//add active class to the selected metric tab
+			document.getElementById('metric-' + id).classList.add('active');
+			//remove active class from all metric tabs
+			for (var i = 0; i < metricImages.length; i++) {
+				metricImages[i].classList.remove('active');
+			}
+			//add active class to the selected metric tab
+			document.getElementById(id).classList.add('active');
+		}
+</script>
