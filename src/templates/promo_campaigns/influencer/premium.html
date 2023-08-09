@@ -361,12 +361,13 @@
 <input type="hidden" id="one_discount_price" name="one_discount_price">
 <input type="hidden" id="life_percent_price" name="life_percent_price">
 <input type="hidden" id="one_percent_price" name="one_percent_price">
+{{ prices|json_script:"json" }}
 <!-- end -->
 <script>
     const True = true;
     const False = false;
+    const prices = JSON.parse(document.getElementById('json').textContent);
     {% autoescape off %}
-    const prices = {{ prices }};
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     var DISCOUNT_CODE = "{{discount_code|default:''}}";
