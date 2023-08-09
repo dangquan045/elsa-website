@@ -6,7 +6,7 @@
 
 
 body {
-    color: #fff;
+    color: #fff!important;
     font-size: 1.6rem;
 
     width: 100vw;
@@ -178,6 +178,7 @@ body {
     background-color: white;
     border-radius: 10em;
     text-transform: uppercase;
+    color: #212529;
 }
 
 .hero-section .content-container .content .pricing-boxes .pink .discount span {
