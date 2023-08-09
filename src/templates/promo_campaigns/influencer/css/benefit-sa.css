@@ -92,3 +92,8 @@
     font-size: 1.6em;
     line-height: 1.5em;
 }
+
+.section-benefit-sa .swiper-slide {
+    background-color: #fff;
+    border-radius: 25px;
+}
