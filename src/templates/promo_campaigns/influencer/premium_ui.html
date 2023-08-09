@@ -114,15 +114,11 @@
             --alpha-white-10: rgba(255, 255, 255, 0.10);
             --alpha-black-60: rgba(18, 17, 49, 0.60);
         }
-        @media (max-width: 768px) {
-            .section {
-                font-size: 2.415458937vw;
-            }
-        }
+        
 
         .section {
             /*font-size: 10px;*/
-            font-size: 0.6944444444vw !important;
+            font-size: 0.6944444444vw;
             z-index: 2;
             position: relative;
             margin-left: var(--section-margin-dk, 14.4em);
@@ -133,11 +129,17 @@
         }
         section {
             color: white;
+            font-size: 0.6944444444vw;
         }
 
         @media (min-width: 1441px) {
-            .section {
-                font-size: 0.6944444444vw !important;
+            section, .section {
+                font-size: 0.6944444444vw;
+            }
+        }
+        @media (max-width: 768px) {
+            section, .section {
+                font-size: 2.415458937vw;
             }
         }
         /*------------------------------------------------*/
