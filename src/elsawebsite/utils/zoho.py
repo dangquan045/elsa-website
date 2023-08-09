@@ -6,7 +6,7 @@ import uuid
 from functools import wraps
 
 import pendulum
-import requests
+from elsawebsite.utils import s3
 
 from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
 from elsawebsite.elsa_dw.zoho.auth import token_updater
@@ -103,7 +103,7 @@ def create_lead_handler(crm_insert_data):
     else:
         msg = f"An error occurred while creating new Lead, can not refresh token::: {response.text}"
         logger.error(msg)
-        raise msg
+        return None
 
 
 def break_quantity_memberships(membership):
@@ -425,6 +425,19 @@ def get_client_info(record_id):
 
     return client_info
 
+@fake_zoho
+def cache_get_lead_by_lead_id(lead_id):
+    cache_key = f'{settings.CRM_LEAD_CACHE_KEY_PREFIX}_{lead_id}'
+    is_exist_cache = s3.is_exist(cache_key)
+    if is_exist_cache:
+        cache_lead_info = s3.get_cache_string(cache_key)
+        return cache_lead_info
+    else:
+        lead_info = get_lead_by_lead_id(lead_id)
+        ttl = 300
+        s3.set_cache_string(cache_key, lead_info, ttl)
+        logger.info(f"lead record {lead_id} cached.")
+        return lead_info
 
 @fake_zoho
 def get_lead_by_lead_id(lead_id):
@@ -456,6 +469,20 @@ def get_lead_by_lead_id(lead_id):
         logger.exception(f'Get an error when search lead, record {lead_id}')
         raise ex
 
+@fake_zoho
+def cache_get_deal_from_deal_zoho(record_id):
+    cache_key = f'{settings.CRM_DEAL_CACHE_KEY_PREFIX}_{record_id}'
+    is_exist_cache = s3.is_exist(cache_key)
+
+    if is_exist_cache:
+        cache_deal_info = s3.get_cache_string(cache_key)
+        print('cached')
+        return json.loads(cache_deal_info)
+    else:
+        deal_info = get_deal_from_deal_zoho(record_id)
+        ttl = 300
+        s3.set_cache_string(cache_key, json.dumps(deal_info), ttl)
+        return deal_info
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
@@ -543,12 +570,36 @@ def get_membership_info(crm_info: dict):
                  None
     return membership
 
+def get_membership_from_subform(data_crm: dict):
+    if data_crm.get("Order_Information"):
+        subform_data: list = data_crm.get("Order_Information") #Leads module
+    elif data_crm.get("Order_info_by_products"):
+        subform_data: list = data_crm.get("Order_info_by_products") # Deals module
+    else:
+        return None
+
+    if len(subform_data) == 1:
+        return subform_data[0]["Package_Name"]
+    else:
+        result = ""
+        for i, item in enumerate(subform_data):
+            quantity = item["Quantity"]
+            product_id = item["Package_Name"]
+            result += f"{quantity} x {product_id}"
+            if i < len(subform_data) - 1:
+                result += " and "
+        return result
+
 
 def get_membership(crm_info: dict):
     """
     LEAD: Field `Package` is mandatory
     DEAL: Field `Package_sold` is mandatory
     """
+    membership_subform = get_membership_from_subform(crm_info)
+    if membership_subform is not None:
+        return membership_subform
+    
     membership = crm_info.get('package_payment') or crm_info.get('quantity_package') or \
                  crm_info.get('Package') or package_sold_to_membership(crm_info.get('Package_sold', crm_info.get('Package_Name', ''))) or \
                  'lifetime_membership'
@@ -622,11 +673,13 @@ def get_amount_from_deal(crm_id):
 def crm_update_record(record_id, data, module="LEAD"):
     try:
         if module == "LEAD":
+            s3.del_cache_key(f"{settings.CRM_LEAD_CACHE_KEY_PREFIX}_{record_id}")
             response = crm_client_handler().LEADS.update_lead_info(record_id=record_id, data=data)
             if response.status_code == 401:
                 response = crm_client_handler(refresh=True).LEADS.update_lead_info(record_id=record_id, data=data)
 
         elif module == "DEAL":
+            s3.del_cache_key(f"{settings.CRM_DEAL_CACHE_KEY_PREFIX}_{record_id}")
             response = crm_client_handler().DEALS.update_deal_info(record_id=record_id, data=data)
             if response.status_code == 401:
                 response = crm_client_handler(refresh=True).DEALS.update_deal_info(record_id=record_id, data=data)
@@ -737,17 +790,12 @@ def update_lead_payment_method(record_id, payment_method):
 
 @fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
-    
 
     try:
         """
         Close Won a lead
         """
         logger.warning(f'convert_lead_to_deal {record_id}')
-        update_lead_payment_method(record_id, payment_method)  # so that Contacts will
-        # have online payment method and Sam can set contact payment method default to COD
-        lead_owner_id = get_lead_owner(record_id)
-
         code = ', '.join(voucher_list)
         _data = {
             "Payment_method": payment_method,
@@ -762,7 +810,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             "data": [
                 {
                     "overwrite": True,
-                    "assign_to": lead_owner_id,
                     "notify_lead_owner": True,
                     "Deals": _data
                 }
@@ -770,7 +817,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         }
         crm_client = crm_client_handler()
         crm_update_record(record_id=record_id,
-                          data={"data": [{"Submit_Deal": True}]},
+                          data={"data": [{"Submit_Deal": True, "Payment_method": payment_method}]},
                           module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
 
@@ -784,6 +831,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['Deals']
             update_deal_on_zoho(deal_id, voucher_list)
+            logger.info(f"lead record {record_id} is converted.")
 
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
@@ -856,7 +904,8 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
             {
                 "Closing_Date": closing_date,
                 "Stage": 'Closed Won',
-                "Code": str(code)
+                "Code": str(code),
+                "voucher_code": str(code),
             }
         ]
     }
@@ -866,7 +915,8 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
         data = {
             "data": [
                 {
-                    "Code": str(code)
+                    "Code": str(code),
+                    "voucher_code": str(code),
                 }
             ]
         }
@@ -880,7 +930,7 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
 
 
 @fake_zoho
-def update_payment_deal_on_zoho(record_id, voucher_list, method):
+def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None):
     """
         Close Won a deal
         """
@@ -896,6 +946,9 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
             }
         ]
     }
+
+    if amount:
+        data["data"][0]["Amount"] = int(amount)
 
     try:
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")

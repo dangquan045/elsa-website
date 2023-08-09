@@ -158,6 +158,7 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 CORS_ORIGIN_WHITELIST = [
     "https://elsanow.io",
+    "https://backend-vn-website.elsanow.io",
     "https://elsaspeak.blog",
     "http://cms-elsa.elsanow.io",
     "https://vn-stag.elsaspeak.com",
@@ -443,6 +444,8 @@ PROXY_TRUSTED_IPS = ['172.31.13.26', '172.31.42.172']
 PROD_PROXY_COUNT = 1
 RATELIMIT_ENABLE = True
 NON_ZOHO_PREFIX = 'NONZOHO-'
+CRM_LEAD_CACHE_KEY_PREFIX = 'zoho_lead_info'
+CRM_DEAL_CACHE_KEY_PREFIX = 'zoho_deal_info'
 ENVIRON = os.getenv('ENVIRON', 'DEV')
 SOCIAL_AUTH_URL_NAMESPACE = 'social'
 LOGIN_URL = '/internal/login/'

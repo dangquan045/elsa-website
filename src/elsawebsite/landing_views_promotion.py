@@ -602,7 +602,7 @@ class MainPro(ElsaProView):
         'ID': 'PROSUBEN'
     }
     # specified_language = 'en'
-    template = 'promo_campaigns/main/pro_sub_for_AB_testing.html'
+    template = 'promo_campaigns/main/pro_sub.html'
 
     def _set_template(self, country, language):
         if country == 'JP':

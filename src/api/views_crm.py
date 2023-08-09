@@ -27,13 +27,13 @@ class CrmInfo(View):
             return JsonResponse({'status': 'Error', 'message': 'Empty CRM ID'})
         try:
             if crm_type == 'lead':
-                lead_info = zoho.get_lead_by_lead_id(crm_id)
+                lead_info = zoho.cache_get_lead_by_lead_id(crm_id)
                 crm_info = json.loads(lead_info)["data"][0]
                 return JsonResponse(self.get_selected_fields(crm_info, crm_fields))
             if crm_type == 'deal':
-                crm_info = zoho.get_deal_from_deal_zoho(crm_id)
-                if crm_info:
-                    return JsonResponse(self.get_selected_fields(crm_info, crm_fields))
+                deal_info = zoho.cache_get_deal_from_deal_zoho(crm_id)
+                if deal_info:
+                    return JsonResponse(self.get_selected_fields(deal_info, crm_fields))
                 return JsonResponse({'status': 'Error', 'message': 'No CRM data found'})
         except:
             logger.exception('get crm info')

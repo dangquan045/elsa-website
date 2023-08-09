@@ -930,7 +930,7 @@ class PaymentDeal(BaseLeadView):
 
         logger.info(f"User payment by Deal with deal_id: {deal_id}")
         currency = 'vnd'
-        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+        deal_info = zoho.cache_get_deal_from_deal_zoho(deal_id)
 
         if deal_info:
             lead_source = deal_info['Lead_Source'] or ''
