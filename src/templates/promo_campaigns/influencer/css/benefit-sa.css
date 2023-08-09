@@ -35,6 +35,9 @@
     align-items: flex-start;
     gap: 2.4em;
 }
+.carousel__tabs > div .active{
+    border: 1px solid #6EE8FF
+}
 .carousel__tabs > div {
     width: 100%;
 }
@@ -72,4 +75,20 @@
 
 .section-benefit-sa .swiper-slide img {
     width: 76em;
+}
+.section-benefit-sa .swiper-slide div {
+    position: absolute;
+    width: 17.5em;
+    padding: 1.6em 2.4em;
+    text-align: left;
+}
+.section-benefit-sa .swiper-slide div h2 {
+    font-size: 2em;
+    line-height: 1.6em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+.section-benefit-sa .swiper-slide div p {
+    font-size: 1.6em;
+    line-height: 1.5em;
 }

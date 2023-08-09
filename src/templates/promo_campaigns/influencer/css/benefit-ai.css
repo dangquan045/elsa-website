@@ -59,7 +59,7 @@
     line-height: 1.6; /* 160% */
     color: var(--gray-text-color, #E3E3E3);
     text-align: left;
-    margin-left: 1.8em;
+    margin-left: 1.2em;
 }
 .accordion__item p {
     display: none;
