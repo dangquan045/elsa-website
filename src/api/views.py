@@ -1062,15 +1062,15 @@ class PartnerRegistryNew(View):
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        contact=json_data.get("contact"),
-        contact_type=json_data.get("contact_type"),
-        how_you_promote=json_data.get("how_you_promote") or '...',
-        social_media_link=json_data.get("social_media_link"),
-        website_link=json_data.get("website_link"),
-        country=json_data.get("country"),
-        why_elsa=json_data.get("why_elsa") or '...',
-        publisher_already=json_data.get("publisher_already") or 'No',
-        comments=json_data.get("comments") or '...',
+        contact=json_data.get("contact")
+        contact_type=json_data.get("contact_type")
+        how_you_promote=json_data.get("how_you_promote") or '...'
+        social_media_link=json_data.get("social_media_link")
+        website_link=json_data.get("website_link")
+        country=json_data.get("country")
+        why_elsa=json_data.get("why_elsa") or '...'
+        publisher_already=json_data.get("publisher_already") or 'No'
+        comments=json_data.get("comments") or '...'
         # portal_type = json_data.get('type', 'Partnerships')
 
 
