@@ -286,13 +286,13 @@ body {
 
 @media (max-width: 1440px) {
     .hero-section {
-        font-size: 10px;
+        font-size: 9px;
     }
 }
 
 @media (max-width: 1400px) {
     .hero-section {
-        font-size: 8.5px;
+        font-size: 8px;
     }
 }
 
@@ -406,6 +406,6 @@ body {
 
 @media (min-width: 1441px) {
     .hero-section {
-        font-size: 0.6944444444vw !important;
+        font-size: 0.5vw !important;
     }
 }
