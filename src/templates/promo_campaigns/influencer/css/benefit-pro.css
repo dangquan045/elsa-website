@@ -26,12 +26,43 @@
     padding: 0.1em 0.4em;
     border-radius: 0.4em;
 }
-.benefits img {
+.benefits svg {
     width: 1.6em;
     height: auto;
 }
-.benefit_details {
+.benefits {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.benefits p {
+    padding: 1em 1.2em;
+    font-size: 2em;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: -0.025em;
+    display: flex;
+    column-gap: 1.2em;
+    align-items: center;
+    align-self: stretch;
+}
 
+.benefits p.active {
+    background: var(--alpha-black-60, rgba(18, 17, 49, 0.60));
+    border-radius: 0.8em;
+}
+.benefits p svg path {
+    fill: none;
+    stroke: #EFEEEE;
+}
+.benefits p.active  svg path {
+    /* fill: url(#paint0_linear_1501_2969); */
+    stroke: url(#paint0_linear_1151_7581);
+}
+.benefits p.svg-fill.active  svg path {
+    fill: url(#paint0_linear_1501_2969);
+    stroke: none;
 }
 .benefit_details__item {
     display: none;
@@ -81,8 +112,8 @@
 .benefit_details__item.active img.phone{
     margin-right: -100px;
     opacity:0;
-    -webkit-transition:all 2s ease-out;
-    transition: all 2s ease-out;
+    -webkit-transition:all 1s ease-out;
+    transition: all 1s ease-out;
 }
 .benefit_details__item.active.trans img.phone{
     margin-right: 0;
@@ -92,8 +123,8 @@
 .benefit_details__item.active p{
     margin-top: -100px;
     opacity:0;
-    -webkit-transition:all 2s ease-out;
-    transition: all 2s ease-out;
+    -webkit-transition:all 1s ease-out;
+    transition: all 1s ease-out;
 }
 .benefit_details__item.active.trans p{
     margin-top: 0;
