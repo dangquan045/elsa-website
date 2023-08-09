@@ -8,7 +8,11 @@
         {% if catalog_json_paywall and catalog_json_paywall.site.influencer.photo_url %}
             <div class="influencer-image inf-flex">
                 <img class="desktop" src="{{ catalog_json_paywall.site.influencer.photo_url|default:'' }}"/>
+                {% if catalog_json_paywall and catalog_json_paywall.site.influencer.mobile_photo_url %}
+                <img class="mobile" src="{{ catalog_json_paywall.site.influencer.mobile_photo_url|default:'' }}"/>
+                {% else %}
                 <img class="mobile" src="{{ catalog_json_paywall.site.influencer.photo_url|default:'' }}"/>
+                {% endif %}
             </div>
         {% else %}
             {% if extra_info and extra_info.influencer_desktop_image %}
