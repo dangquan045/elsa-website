@@ -14,7 +14,7 @@
         </div>
     </div>
     <div class="benefit_details">
-        <div id="item-1" class="benefit_details__item active">
+        <div id="item-1" class="benefit_details__item active trans">
             <img alt="" class="phone" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-2.png"/>
             <p>
                 <span>
@@ -77,6 +77,7 @@
 </section>
 
 <script>
+    var trans = true;
     //define showBenefits function
 		function showBenefits(id) {
 			//get all benefit items
@@ -86,13 +87,24 @@
 			//remove active class from all benefit items
 			for (var i = 0; i < benefitItems.length; i++) {
 				benefitItems[i].classList.remove('active');
+                benefitItems[i].classList.remove('trans');
 			}
 			//remove active class from all benefit tabs
 			for (var i = 0; i < benefitTabs.length; i++) {
 				benefitTabs[i].classList.remove('active');
+                
 			}
 			//add active class to the selected benefit item
-			document.getElementById('item-' + id).classList.add('active');
+			
+            if (trans) {
+                document.getElementById('item-' + id).classList.add('active');
+                setTimeout(function () {
+                    document.getElementById('item-' + id).classList.add('trans');
+                }, 20);
+            } else {
+                document.getElementById('item-' + id).classList.add('active', 'trans');
+            }
+                
 			//add active class to the selected benefit tab
 			benefitTabs[id - 1].classList.add('active');
 

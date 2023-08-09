@@ -39,6 +39,9 @@
 .benefit_details__item.active{
     display: flex;
 }
+
+
+
 .benefit_details__item {
     flex-direction: row;
     column-gap: 0;
@@ -46,7 +49,9 @@
 }
 .benefit_details__item img.phone {
     width: 27.5em;
+    
 }
+
 .benefit_details__item p {
     display: flex;
     width: 16em;
@@ -71,4 +76,26 @@
 }
 .benefit_details__item p .available {
     font-size: 0.9em;
+}
+
+.benefit_details__item.active img.phone{
+    margin-right: -100px;
+    opacity:0;
+    -webkit-transition:all 2s ease-out;
+    transition: all 2s ease-out;
+}
+.benefit_details__item.active.trans img.phone{
+    margin-right: 0;
+    opacity:1;
+}
+
+.benefit_details__item.active p{
+    margin-top: -100px;
+    opacity:0;
+    -webkit-transition:all 2s ease-out;
+    transition: all 2s ease-out;
+}
+.benefit_details__item.active.trans p{
+    margin-top: 0;
+    opacity:1;
 }
