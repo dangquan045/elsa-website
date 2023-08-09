@@ -8,7 +8,7 @@
         {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
             {% if price %}
                     {% if prices.onetime|get_item:membership %}
-                    <div class="order-{{prices.interface.onetime|get_item:membership|get_item:'sort'|default:'4'}} pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if discount_percent and discount_percent != 0 %}{% else %}no-offer-box{% endif %}" style="background-color: {{prices.interface.onetime|get_item:membership|get_item:'background_color'|default:'rgba(255, 255, 255, 0.1)'}};">
+                    <div class="order-{{prices.interface.onetime|get_item:membership|get_item:'sort'|default:'4'}} pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if discount_percent and discount_percent != 0 %}{% else %}no-offer-box{% endif %}" style="background: {{prices.interface.onetime|get_item:membership|get_item:'background_color'|default:'rgba(255, 255, 255, 0.1)'}};">
                         <p class="package {% if discount_percent and discount_percent == 0 %} no-offer {% endif %}">
                             {% if prices.interface and prices.interface.onetime|get_item:membership and prices.interface.onetime|get_item:membership|get_item:'box_title'%}
                                 {{ prices.interface.onetime|get_item:membership|get_item:'box_title'|default:''|safe }}
@@ -42,7 +42,7 @@
                         </a>
                     </div>
                     {% else %}
-                    <div class="order-{{prices.interface.subscription|get_item:membership|get_item:'sort'}} pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if first_cycle_percent and first_cycle_percent != 0 %}{% else %}no-offer-box{% endif %}">
+                    <div class="order-{{prices.interface.subscription|get_item:membership|get_item:'sort'|default:'4'}} pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if first_cycle_percent and first_cycle_percent != 0 %}{% else %}no-offer-box{% endif %}"  style="background: {{prices.interface.subscription|get_item:membership|get_item:'background_color'|default:'rgba(255, 255, 255, 0.1)'}};">
                         <p class="package {% if first_cycle_percent and first_cycle_percent == 0 %} no-offer {% endif %}">
                             {% if prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'box_title' %}
                                 {{ prices.interface.subscription|get_item:membership|get_item:'box_title'|safe }}
