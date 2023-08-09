@@ -2,6 +2,8 @@
     position: relative;
     z-index: 1;
     margin-top: 10em;
+    display: flex;
+    justify-content: center;
 }
 .section-benefit .section__image {
     position: absolute;
@@ -9,6 +11,17 @@
     z-index: 1;
     left: 0;
     top: 3em;
+}
+.section-benefit .section__image2 {
+    position: absolute;
+    top: 213em;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .section-benefit .section__image2 {
+        top: 355em;
+    }
 }
 .section-benefit .section__text h1 {
     text-align: center;
