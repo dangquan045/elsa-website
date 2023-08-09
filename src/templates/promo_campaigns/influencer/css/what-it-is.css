@@ -3,11 +3,12 @@
     flex-direction:column;
     align-items: flex-end;
     position: relative;
+    margin-top: 10em;
 }
 .section-what-is .section__text {
     position: absolute;
     left:  4em;
-    top: 15.4em;
+    top: 4.4em;
     text-align: left;
 }
 .section-what-is .section__text h1 {
