@@ -978,31 +978,28 @@ class PaymentLead(BaseLeadView):
         if not lead_id:
             return HttpResponseRedirect(redirect_url)
 
-        lead_info = zoho.cache_get_lead_by_lead_id(lead_id)
+        lead_info = zoho.get_lead_by_lead_id(lead_id)
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
-            json_obj = json.loads(lead_info)
-            lead_data = json_obj.get("data", None)
             currency = 'vnd'
             try:
-                if lead_data:
-                    json_data = lead_data[0]
-                    email = json_data.get('Email')
-                    if not email:
-                        return HttpResponseRedirect(redirect_url)
-                    membership = zoho.get_membership(json_data)
-                    name = json_data['Full_Name']
-                    phone = json_data['Phone']
-                    lead_source = json_data['Lead_Source'] or ''
-                    discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
-                    combo_obj = None
-                    combo = json_data.get('combo_id')
-                    if combo:
-                        combo_obj = Combo.get_combo_by_id(combo)
-                    if combo_obj:
-                        membership = combo_obj.get_multiple_membership()
-                        currency = combo_obj.combo_currency
+                json_data = json.loads(lead_info)["data"][0]
+                email = json_data.get('Email')
+                if not email:
+                    return HttpResponseRedirect(redirect_url)
+                membership = zoho.get_membership(json_data)
+                name = json_data['Full_Name']
+                phone = json_data['Phone']
+                lead_source = json_data['Lead_Source'] or ''
+                discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
+                combo_obj = None
+                combo = json_data.get('combo_id')
+                if combo:
+                    combo_obj = Combo.get_combo_by_id(combo)
+                if combo_obj:
+                    membership = combo_obj.get_multiple_membership()
+                    currency = combo_obj.combo_currency
             except Exception:
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)

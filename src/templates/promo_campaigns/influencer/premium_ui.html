@@ -214,10 +214,14 @@
     {% if extra_info.show_elsa_bundle %}
         {% block bogosa_bundle_css %}{% endblock %}
     {% endif %}
+    <style type="text/css">
+        {% if catalog_json_paywall and catalog_json_paywall.site.influencer.photo_url %}
+            {% include "promo_campaigns/influencer/css/influencer_image.css" %}
+        {% endif %}
+    </style>
 </head>
 
 <body>
-<!-- Section Hero Banner  -->
 {% include "promo_campaigns/influencer/section/premium_hero.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit-pro.html" %}
