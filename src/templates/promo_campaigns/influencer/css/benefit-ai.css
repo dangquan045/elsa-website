@@ -73,7 +73,8 @@
     display: none;
 }
 .section-benefit-ai .section_carousel .carousel-item.active {
-    display: block;
+    display: flex;
+    justify-content: end;
 }
 
 .section-benefit-ai .section_carousel .carousel-item img {
