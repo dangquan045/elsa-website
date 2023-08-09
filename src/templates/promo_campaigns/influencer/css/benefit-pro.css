@@ -20,6 +20,12 @@
     margin-bottom: 0.75em;
     padding-left: 0.75em;
 }
+.section-benefit-pro .section__text h1 span:first-child {
+    background: var(--orange-gradient, linear-gradient(180.04deg, #FFB800 0.45%, #FF7F00 101.21%));
+    font-weight: 500;
+    padding: 0.1em 0.4em;
+    border-radius: 0.4em;
+}
 .benefits img {
     width: 1.6em;
     height: auto;
@@ -45,18 +51,23 @@
     display: flex;
     width: 16em;
     height: 20em;
-    padding: 1.2em 2em 2em 2em;
+    padding: 1.2em 2em 2em 1.2em;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
     border-radius: 0em 1.2em 1.2em 0em;
     background: var(--alpha-black-60, rgba(18, 17, 49, 0.60));
-
+    text-align: left;
     font-size: 2em;
     font-style: normal;
-    font-weight: 600;
     line-height: 1.8; /* 180% */
+}
+.benefit_details__item p span:first-child {
+    margin-top: 3em;
+}
+.benefit_details__item p span:first-child .bold {
+    font-weight: 700;
 }
 .benefit_details__item p .available {
     font-size: 0.9em;

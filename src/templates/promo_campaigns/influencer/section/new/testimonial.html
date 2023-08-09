@@ -1,7 +1,7 @@
 {% load static %}
 {% load i18n %}
 <section class="testimonials" id="testimonials">
-    <h1>Anybody Can Speak English Confidently</h1>
+    <h1>Speak English Confidently with Ease</h1>
     <div class="slider-item inf-flex" id="box-0">
         <div class="testimonial inf-flex inf-align-center">
             <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/d-quote.svg" class="double-quote" />
@@ -111,3 +111,39 @@
         <li onclick="testimonialSlide(5)" id="box-nav-5"></li>
     </ol>
 </section>
+
+<script>
+
+    var j = 0;
+    testimonialSlide(j);
+
+    setInterval(function () {
+        if (j > 5) {
+            j = 0
+        }
+        testimonialSlide(j);
+        j++;
+    }, 6000);
+
+    function testimonialSlide(pos) {
+        try {
+            if (pos > 5) {
+                pos = 0;
+            } else if (pos < 0) {
+                pos = 5;
+            }
+            j = pos;
+
+            for (let p = 0; p <= 5; p++) {
+                document.getElementById('box-nav-' + p).classList.remove("active");
+            }
+            for (let n = 0; n <= 5; n++) {
+                document.getElementById('box-' + n).classList.add("show");
+            }
+            document.getElementById('box-' + pos).classList.remove("show");
+            document.getElementById('box-nav-' + pos).classList.add("active");
+        } catch (err) {
+        }
+    }
+
+</script>
