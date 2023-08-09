@@ -31,9 +31,12 @@
     row-gap: 2.4em;
     margin-bottom: 6em;
 }
+.accordion .active {
+    border: 1px solid #29F4FF;
+}
 .accordion__item {
     display: flex;
-    padding: 2em 1.2em;
+    padding: 2em 2.4em;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.8em;
@@ -56,7 +59,7 @@
     line-height: 1.6; /* 160% */
     color: var(--gray-text-color, #E3E3E3);
     text-align: left;
-    margin-left: 1.8em;
+    margin-left: 1.2em;
 }
 .accordion__item p {
     display: none;
@@ -70,7 +73,8 @@
     display: none;
 }
 .section-benefit-ai .section_carousel .carousel-item.active {
-    display: block;
+    display: flex;
+    justify-content: end;
 }
 
 .section-benefit-ai .section_carousel .carousel-item img {
