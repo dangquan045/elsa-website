@@ -5,13 +5,20 @@
 {% with number_of_plans=package_of_discount_code|length %}
   <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 and not extra_info.vimeo or number_of_plans == 2 and not extra_info.vimeo  %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
       <div class="content-container inf-flex">
-          {% if extra_info and extra_info.influencer_desktop_image %}
-              <div class="influencer-image inf-flex">
-                  <img class="desktop" src="{{ extra_info.influencer_desktop_image|default:'' }}"/>
-                  <img class="mobile" src="{{ extra_info.influencer_mobile_image|default:'' }}"/>
-              </div>
-          {% endif %}
-          <div class="content">
+        {% if catalog_json_paywall and catalog_json_paywall.site.influencer.photo_url %}
+            <div class="influencer-image inf-flex">
+                <img class="desktop" src="{{ catalog_json_paywall.site.influencer.photo_url|default:'' }}"/>
+                <img class="mobile" src="{{ catalog_json_paywall.site.influencer.photo_url|default:'' }}"/>
+            </div>
+        {% else %}
+            {% if extra_info and extra_info.influencer_desktop_image %}
+                <div class="influencer-image inf-flex">
+                    <img class="desktop" src="{{ extra_info.influencer_desktop_image|default:'' }}"/>
+                    <img class="mobile" src="{{ extra_info.influencer_mobile_image|default:'' }}"/>
+                </div>
+            {% endif %}
+        {% endif %}
+            <div class="content">
               <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img ga-track" id="ELSA-logo">
                   <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
               </a>
@@ -35,7 +42,7 @@
               {% endif %}
 
               {% include "promo_campaigns/influencer/pricing_boxes_premium.html" %}
-          </div>
+            </div>
       </div>
   </section>
 {% endwith %}
