@@ -989,7 +989,6 @@ class PaymentLead(BaseLeadView):
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
             currency = 'vnd'
-            json_obj = json.loads(lead_info)
             try:
                 json_data = json.loads(lead_info)["data"][0]
                 email = json_data.get('Email')
@@ -1007,7 +1006,6 @@ class PaymentLead(BaseLeadView):
                 if combo_obj:
                     membership = combo_obj.get_multiple_membership()
                     currency = combo_obj.combo_currency
-
             except Exception:
                 logger.exception('PaymentLead')
                 s3.del_cache_key(f"{CRM_LEAD_CACHE_KEY_PREFIX}_{lead_id}")
@@ -1018,6 +1016,7 @@ class PaymentLead(BaseLeadView):
         else:
             logger.warning("can't get lead by id %s" % lead_id)
             return HttpResponseRedirect(redirect_url)
+
 
 class PaymentLeadSpecial(PaymentLead):
     http_method_names = ['get']
