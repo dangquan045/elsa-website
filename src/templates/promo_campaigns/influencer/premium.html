@@ -410,13 +410,21 @@
                                             {% if membership in package_of_discount_code %}
                                                 {% with name=extra_info.package_name|get_item:membership %}
                                                 <p class="package-info {{ membership }}" data-package="{{ membership }}">
-                                                    {% if name and name|get_item:LANGUAGE_CODE %}
-                                                    <span class="duration">{{ name|get_item:LANGUAGE_CODE|default:''|safe }}</span>
-                                                    {% elif order_description|get_item:membership %}
-                                                    <span class="duration">{{ order_description|get_item:membership }}</span>
+                                                    <span class="duration">
+                                                    {% if prices.interface and prices.interface.onetime|get_item:membership and prices.interface.onetime|get_item:membership|get_item:'package_name'%}
+                                                        {{ prices.interface.onetime|get_item:membership|get_item:'package_name'|safe }}
+                                                    {% elif prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'package_name'%}
+                                                        {{ prices.interface.subscription|get_item:membership|get_item:'package_name'|safe }}
                                                     {% else %}
-                                                    <span class="duration">{{ membership|to_package_description }}</span>
+                                                        {% if name and name|get_item:LANGUAGE_CODE %}
+                                                            {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                                        {% elif order_description|get_item:membership %}
+                                                            {{ order_description|get_item:membership }}
+                                                        {% else %}
+                                                            {{ membership|to_package_description }}
+                                                        {% endif %}
                                                     {% endif %}
+                                                    </span>
                                                     {% if prices.onetime and prices.onetime|get_item:membership %}
                                                         <span class="price mr-64">
                                                             <b class="ppm">{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
