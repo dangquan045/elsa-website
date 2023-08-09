@@ -952,7 +952,6 @@ class PaymentDeal(BaseLeadView):
                     membership = combo_obj.get_multiple_membership()
                     currency = combo_obj.combo_currency
             except Exception:
-                s3.del_cache_key(f"{CRM_DEAL_CACHE_KEY_PREFIX}_{deal_id}")
                 return HttpResponseRedirect(redirect_url)
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                                crm_type='DEAL', combo_obj=combo_obj)
@@ -1008,7 +1007,6 @@ class PaymentLead(BaseLeadView):
                     currency = combo_obj.combo_currency
             except Exception:
                 logger.exception('PaymentLead')
-                s3.del_cache_key(f"{CRM_LEAD_CACHE_KEY_PREFIX}_{lead_id}")
                 return HttpResponseRedirect(redirect_url)
 
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id,

@@ -431,10 +431,14 @@ def cache_get_lead_by_lead_id(lead_id):
     is_exist_cache = s3.is_exist(cache_key)
     if is_exist_cache:
         cache_lead_info = s3.get_cache_string(cache_key)
+        crm_lead_info = json.loads(cache_lead_info).get("data", [])
+        if not crm_lead_info:
+            s3.del_cache_key(cache_key)
+            return None
         return cache_lead_info
     else:
         lead_info = get_lead_by_lead_id(lead_id)
-        crm_lead_info = json.loads(lead_info).get("data", None)
+        crm_lead_info = json.loads(lead_info).get("data", [])
         if not crm_lead_info:
             return None
         ttl = 300
@@ -479,9 +483,14 @@ def cache_get_deal_from_deal_zoho(record_id):
 
     if is_exist_cache:
         cache_deal_info = s3.get_cache_string(cache_key)
+        if not cache_deal_info:
+            s3.del_cache_key(cache_key)
+            return None
         return json.loads(cache_deal_info)
     else:
         deal_info = get_deal_from_deal_zoho(record_id)
+        if not deal_info:
+            return None
         ttl = 300
         s3.set_cache_string(cache_key, json.dumps(deal_info), ttl)
         return deal_info
