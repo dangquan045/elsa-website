@@ -236,11 +236,13 @@ class InfluencerView(BaseLandingView):
             package_of_discount_code = []
             if 'discount_prices' in prices:
                 package_of_discount_code = list(prices['discount_prices'].keys())
-                if len(memberships) > 0:
-                    for membership in memberships:
-                        if membership not in package_of_discount_code:
-                            memberships.remove(membership)
-
+                if price_catalog or template == 'promo_campaigns/influencer/premium.html':
+                    memberships = package_of_discount_code
+                else:
+                    if len(memberships) > 0:
+                        for membership in memberships:
+                            if membership not in package_of_discount_code:
+                                memberships.remove(membership)
             print(f'user_language={user_language}')
             language_code = self.get_language_code(request, influencer.country)
             order_description = ORDER_DESCRIPTION.get(language_code)

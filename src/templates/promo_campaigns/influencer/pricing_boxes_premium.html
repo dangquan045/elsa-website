@@ -46,6 +46,8 @@
                         <p class="package {% if first_cycle_percent and first_cycle_percent == 0 %} no-offer {% endif %}">
                             {% if prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'box_title' %}
                                 {{ prices.interface.subscription|get_item:membership|get_item:'box_title'|safe }}
+                            {% elif prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'package_name' %}
+                                {{ prices.interface.subscription|get_item:membership|get_item:'package_name'|safe }}
                             {% else %}
                                 {% if name and name|get_item:LANGUAGE_CODE %}
                                     {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
