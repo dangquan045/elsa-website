@@ -44,6 +44,7 @@
         overflow-x: auto;
         -ms-overflow-style: none;  /* Internet Explorer 10+ */
         scrollbar-width: none;  /* Firefox */
+        transition: all 1s ease-out;
     }
     .benefits::-webkit-scrollbar { 
         display: none;  /* Safari and Chrome */
@@ -97,7 +98,7 @@
     .benefit_details {
         height: 95em;
     }
-    
+
     .benefit_details__item {
         display: none;
     }
