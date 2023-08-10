@@ -1,0 +1,33 @@
+@media (max-width: 768px) {
+    .section-what-is {
+        flex-direction:column;
+        align-items: center;
+        row-gap: 3.2em;
+    }
+    .section-what-is .section__text {
+        position: relative;
+        top: 0;
+        left: 0;
+    }
+
+    .section-what-is .section__text h1 {
+        font-size: 2.4em;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.33; /* 133.333% */
+        letter-spacing: -0.03125em;
+        margin-bottom: 0.4em;
+    }
+    .section-what-is .section__text p{
+        color: var(--gray-text-color, #E3E3E3);
+        font-family: SF Pro Display;
+        font-size: 1.8em;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.55;  /* 155.556% */
+    }
+    .section-what-is .section__image {
+        display: block;
+        width: 68.6em;
+    }
+}
