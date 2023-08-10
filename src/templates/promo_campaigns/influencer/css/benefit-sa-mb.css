@@ -57,27 +57,12 @@
         margin: auto;
         margin-bottom: 1.5em;
     }
-    .section-benefit-sa .swiper-slide.active {
-        display: block;
-    }
 
     .section-benefit-sa .swiper-slide img {
         width: 32.5em;
     }
     .section-benefit-sa .swiper-slide div {
-        position: absolute;
-        width: 17.5em;
-        padding: 1.6em 2.4em;
-        text-align: left;
-    }
-    .section-benefit-sa .swiper-slide div h2 {
-        font-size: 2em;
-        line-height: 1.6em;
-        font-weight: 600;
-        letter-spacing: -0.025em;
-    }
-    .section-benefit-sa .swiper-slide div p {
-        font-size: 1.6em;
-        line-height: 1.5em;
+        width: 32.5em;
+        padding: 1.4em 1.8em;
     }
 }
