@@ -15,26 +15,22 @@
     }
     .section-benefit .section__image2 {
         position: absolute;
-        top: 213.6em;
+        top: 394.5em;
         z-index: 2;
     }
 
-    @media (max-width: 768px) {
-        .section-benefit .section__image2 {
-            top: 355em;
-        }
-    }
     .section-benefit .section__text h1 {
         text-align: center;
         position: relative;
-        top: -1.2em;
+        margin-top: -1.4em;
+        top: 0;
 
         font-size: 2.4rem;
         font-weight: 600;
         line-height: 1.33; /* 133.333% */
     }
     .section-benefit .section__text h1 span {
-        font-size: 1.8em;
+        font-size: 1.5em;
         display: inline-block;
     }
     .section-benefit .section__text h1 span:first-child {

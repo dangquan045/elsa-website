@@ -25,6 +25,11 @@
         <div id="img-2" class="carousel-item"><img alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-8.png"/></div>
         <div id="img-3" class="carousel-item"><img alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-7.png"/></div>
     </div>
+    <ol class="carousel-indicators mobile-only">
+        <li onclick="elsaAI(0)" class="active" id="elsa-ai-box-nav-0"></li>
+        <li onclick="elsaAI(1)" id="elsa-ai-box-nav-1"></li>
+        <li onclick="elsaAI(2)" id="elsa-ai-box-nav-2"></li>
+    </ol>
 </section>
 
 <script>
@@ -46,5 +51,9 @@
         elsaAIItems[id - 1].classList.add('active');
         //add active class to the selected benefit tab
         elsaAITabs[id - 1].classList.add('active');
+        commonIndicator(id-1, 2, 'elsa-ai-box-nav-')
     }
+
+    var aiInd = {ind: 1, max: 3, min: 1};
+    autorunInd(aiInd, 6000, elsaAI);
 </script>
