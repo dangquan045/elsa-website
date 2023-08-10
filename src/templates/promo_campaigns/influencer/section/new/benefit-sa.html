@@ -122,9 +122,10 @@
 </section>
 
 <script>
+    var tabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
 		function changeSelectedMetric(id) {
 			//get all metric tabs
-            var tabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
+            
 			var metricTabs = document.getElementsByClassName('metric-tab');
 			var metricImages = document.getElementsByClassName('swiper-slide');
 			//remove active class from all metric tabs
@@ -139,9 +140,12 @@
 			}
 			//add active class to the selected metric tab
 			document.getElementById(tabs[id]).classList.add('active');
+
+            //add active class to the selected metric tab
+            document.getElementById('sa-box-nav-' + id).classList.add('active');
             commonIndicator(id-1, saInd.max-1, 'sa-box-nav-')
 		}
 
         var saInd = {ind: 1, max: 5, min: 1};
-        autorunInd(saInd, 6000, changeSelectedMetric);
+        //autorunInd(saInd, 6000, changeSelectedMetric);
 </script>
