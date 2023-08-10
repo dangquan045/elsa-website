@@ -87,11 +87,12 @@
             margin: 0;
             box-sizing: border-box;
             font-family: 'SF Pro Display', sans-serif;
-            max-width: 100%;
+            /* max-width: 100%; */
             font-size: 1em;
         }
         img {
             height: auto;
+            max-width: 100%;
         }
         /* *, :after, :before {
             -webkit-box-sizing: content-box;
@@ -139,6 +140,12 @@
                 font-size: 0.6944444444vw;
             }
         }
+        .mobile-only {
+            display: none;
+        }
+        .desktop-only {
+            display: block;
+        }
         @media (max-width: 768px) {
             section, .section {
                 font-size: 2.415458937vw;
@@ -148,6 +155,12 @@
                 margin-right: var(--section-margin-mb, 1.6em);
                 padding-left: var(--section-padding-mb, 0em);
                 padding-right: var(--section-padding-mb, 0em);
+            }
+            .mobile-only {
+                display: block;
+            }
+            .desktop-only {
+                display: none;
             }
         }
         /*------------------------------------------------*/
