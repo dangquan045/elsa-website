@@ -61,6 +61,9 @@
 .carousel__tabs > div img {
     width: 1.5em;
 }
+.carousel__tabs > div a:hover {
+   text-decoration: none;
+}
 .section-benefit-sa .section_carousel {
     display: flex;
     flex-direction:row;

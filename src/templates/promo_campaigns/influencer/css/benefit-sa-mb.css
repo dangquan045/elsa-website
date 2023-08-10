@@ -13,22 +13,30 @@
         margin-bottom: 1.5em;
     }
     .section-benefit-sa .available{
-        justify-content: end;
+        justify-content: center;
     }
     .section-benefit-sa .btn-cta {
-        margin-top:  1em;
+        margin-top:  1.5em;
     }
     .carousel__tabs {
-        display: flex;
-        width: 19.2em;
+        max-width: 37em;
+        display: inline-flex;
         flex-direction: row;
-        gap: 2.4em;
+        height: 8em;
+        overflow-x: auto;
+        position: relative;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
     .carousel__tabs > div .active{
         border: 1px solid #6EE8FF
     }
     .carousel__tabs > div {
+        max-width: fit-content;
         flex-shrink: 0;
+        display: inline-flex;
+        position: relative;
+        left: 25em;
     }
     .carousel__tabs > div a {
         padding: 1em;  
