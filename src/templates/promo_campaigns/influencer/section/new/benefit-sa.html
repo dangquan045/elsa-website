@@ -108,6 +108,13 @@
                 </div>
                 <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
             </div>
+            <ol class="carousel-indicators mobile-only">
+                <li onclick="changeSelectedMetric('pronunciation')" class="active" id="sa-box-nav-0"></li>
+                <li onclick="changeSelectedMetric('intonation')" id="sa-box-nav-1"></li>
+                <li onclick="changeSelectedMetric('fluency')" id="sa-box-nav-2"></li>
+                <li onclick="changeSelectedMetric('grammar')" id="sa-box-nav-3"></li>
+                <li onclick="changeSelectedMetric('vocabulary')" id="sa-box-nav-4"></li>
+            </ol>    
         </div>
     </div>
     <p class="available"><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/mobile-preview.png" width="24" height="24" alt=""><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/monitor-01.png" width="24" height="24" alt="">Available on website</p>
@@ -116,8 +123,12 @@
 
 <script>
     //define changeSelectedMetric function
+        //create a array with all tab title
+        
+
 		function changeSelectedMetric(id) {
 			//get all metric tabs
+            var tabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
 			var metricTabs = document.getElementsByClassName('metric-tab');
 			var metricImages = document.getElementsByClassName('swiper-slide');
 			//remove active class from all metric tabs
@@ -125,12 +136,12 @@
 				metricTabs[i].classList.remove('active');
 			}
 			//add active class to the selected metric tab
-			document.getElementById('metric-' + id).classList.add('active');
+			document.getElementById('metric-' + tabs[id]).classList.add('active');
 			//remove active class from all metric tabs
 			for (var i = 0; i < metricImages.length; i++) {
 				metricImages[i].classList.remove('active');
 			}
 			//add active class to the selected metric tab
-			document.getElementById(id).classList.add('active');
+			document.getElementById(tabs[id]).classList.add('active');
 		}
 </script>

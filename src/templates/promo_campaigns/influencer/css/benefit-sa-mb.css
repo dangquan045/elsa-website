@@ -1,6 +1,6 @@
 @media (max-width: 768px) {
     .section-benefit-sa {
-        top: 27em;
+        top: -4em;
     }
     .section-benefit-sa .section__text h1 {
         font-size: 2.85em;
@@ -22,6 +22,7 @@
         max-width: 37em;
         display: inline-flex;
         flex-direction: row;
+        width: 100%;
         height: 8em;
         overflow-x: auto;
         position: relative;
@@ -36,7 +37,7 @@
         flex-shrink: 0;
         display: inline-flex;
         position: relative;
-        left: 25em;
+        left: 26em;
     }
     .carousel__tabs > div a {
         padding: 1em;  
@@ -64,5 +65,14 @@
     .section-benefit-sa .swiper-slide div {
         width: 32.5em;
         padding: 1.4em 1.8em;
+    }
+    .section-benefit-sa .carousel-indicators {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        top: 111em;
+        left: 0;
+        height: max-content;
+        z-index: 3;
     }
 }
