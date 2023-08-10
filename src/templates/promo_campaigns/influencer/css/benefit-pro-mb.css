@@ -36,7 +36,7 @@
         flex-direction: row;
         align-items: flex-start;
         position: absolute;
-        top: 64em;
+        top: 68em;
         max-width: fit-content;
         overflow-x: hidden;
         max-width: 37em;
@@ -93,6 +93,11 @@
         fill: url(#paint0_linear_1501_2969);
         stroke: none;
     }
+
+    .benefit_details {
+        height: 95em;
+    }
+    
     .benefit_details__item {
         display: none;
     }
@@ -104,7 +109,7 @@
 
     .benefit_details__item {
         flex-direction: column;
-        row-gap: 10em;
+        row-gap: 14em;
         align-items: center;
     }
     .benefit_details__item img.phone {
@@ -162,4 +167,12 @@
         opacity:1;
     }
 
+    .section-benefit-pro .carousel-indicators {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        top: 65em;
+        left: 0;
+        z-index: 3;
+    }
 }
