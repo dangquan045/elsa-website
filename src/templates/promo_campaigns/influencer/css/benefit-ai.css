@@ -7,7 +7,7 @@
 }
 .section-benefit-ai .section__text {
     position: absolute;
-    left:  var(--section-padding-dk, 8em);;
+    left:  var(--section-padding-dk, 8em);
     top: 0;
 
     display: flex;
