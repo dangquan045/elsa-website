@@ -76,7 +76,7 @@
 }
 
 .testimonials .show {
-    display: none;
+    display: none !important;
 }
 
 .testimonials .desktop-hidden {
