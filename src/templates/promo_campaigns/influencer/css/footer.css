@@ -48,7 +48,7 @@ footer {
     padding: 0em 12em;
     height: 5.6em;
     font-size: 10px;
-    display: flex;
+    display: flex !important;
     justify-content: space-between;
     align-items: center;
 }
