@@ -159,7 +159,7 @@
         if (screen.width < 768){
             document.getElementById('benefits').scrollLeft= benefitTabs[id - 1].offsetLeft;
         }
-        commonIndicator(id-1, 4, 'benefit-box-nav-')
+        commonIndicator(id-1, benefitInd.max-1, 'benefit-box-nav-')
     }
     
     var benefitInd = {ind: 1, max: 5, min: 1};
