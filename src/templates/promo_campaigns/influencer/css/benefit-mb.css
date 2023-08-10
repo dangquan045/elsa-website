@@ -28,6 +28,7 @@
         font-size: 2.4rem;
         font-weight: 600;
         line-height: 1.33; /* 133.333% */
+        width: 11em;
     }
     .section-benefit .section__text h1 span {
         font-size: 1.5em;
