@@ -23,6 +23,7 @@
         font-style: normal;
         font-weight: 600;
         line-height: 1.33; /* 133.333% */
+        width: 11em;
     }
     .section-benefit-pro .section__text h1 span:first-child {
         background: var(--orange-gradient, linear-gradient(180.04deg, #FFB800 0.45%, #FF7F00 101.21%));

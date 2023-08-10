@@ -102,7 +102,7 @@
 .benefit_details__item p span:first-child {
     margin-top: 3em;
 }
-.benefit_details__item p span:first-child .bold {
+.benefit_details__item p span:first-child span span {
     font-weight: 700;
 }
 .benefit_details__item p .available {
