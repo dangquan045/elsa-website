@@ -11,6 +11,11 @@
         font-weight: 600;
         line-height: 1.5; /* 150% */
     }
+    .section-benefit-sa .section__text h1 span{
+        display: block;
+        width: max-content;
+        margin: auto;
+    }
     .section-benefit-sa .section__text p{
         font-size: 1.8em;
         line-height: 1.5;
