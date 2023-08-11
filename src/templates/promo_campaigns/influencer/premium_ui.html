@@ -234,6 +234,7 @@
         {% include "promo_campaigns/influencer/css/benefit-sa.css" %}
         {% include "promo_campaigns/influencer/css/testimonial.css" %}
         {% include "promo_campaigns/influencer/css/footer.css" %}
+        {% include "promo_campaigns/influencer/css/download-popup.css" %}
     </style>
     <style type="text/css">
         {% include "promo_campaigns/influencer/css/what-it-is-mb.css" %}
@@ -256,10 +257,15 @@
         {% endif %}
     </style>
     <script>
-        {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
+        var media_source_app = "{{catalog_json_paywall.site.media_source_app|default_if_none:''}}";
     </script>
     <script>
-        var media_source_app = "{{catalog_json_paywall.site.media_source_app|default_if_none:''}}";
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+        {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
+        var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        if(width > 768) {
+            {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
+        }
     </script>
 </head>
 
@@ -273,6 +279,7 @@
 {% include "promo_campaigns/influencer/section/new/benefit-sa.html" %}
 {% include "promo_campaigns/influencer/section/new/testimonial.html" %}
 {% include "promo_campaigns/influencer/section/new/footer.html" %}
+{% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
 <!-- Payment  -->
 {% block payment %}{% endblock %}
 
