@@ -17,3 +17,22 @@
     top: 213.6em;
     z-index: 2;
 }
+.section-benefit .section__text h1 {
+    text-align: center;
+    position: relative;
+    font-size: 3.2em;
+    font-weight: 600;
+    line-height: 1.33;
+}
+.section-benefit .section__text h1 span:first-child {
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    font-size: 1.2em;
+    display: inline-block;
+}
+.section-benefit .section__text h1 span:last-child {
+    background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+    font-weight: 500;
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+}

@@ -2,38 +2,38 @@
 {% load i18n %}
 <section id="section-benefit-sa" class="section section-benefit-sa text-center">
     <div class="section__text">
-        <h1>{% blocktrans trimmed %}Get feedback live or from a recording with <span>Speech Analyzer</span>{% endblocktrans %}</h1>
+        <h1>{% blocktrans trimmed %}Get feedback live or from a recording with <br class="mobile-only"><span>Speech Analyzer</span>{% endblocktrans %}</h1>
         <p>{% trans "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls." %}</p>
     </div>
     <div class="section_carousel">
         <div class="carousel">
-            <div class="carousel__tabs">
+            <div class="carousel__tabs" id="metrics">
                 <div>
-                    <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric(0)">
+                    <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric(1)">
                         <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-pronunciation.svg" alt="Pronunciation">
                         {% trans "Pronunciation" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-intonation" class="metric-tab metrics-content__tab-intonation" onclick="changeSelectedMetric(1)">
+                    <a id="metric-intonation" class="metric-tab metrics-content__tab-intonation" onclick="changeSelectedMetric(2)">
                         <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-intonation.svg" alt="Intonation">
                         {% trans "Intonation" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-fluency" class="metric-tab metrics-content__tab-fluency" onclick="changeSelectedMetric(2)">
+                    <a id="metric-fluency" class="metric-tab metrics-content__tab-fluency" onclick="changeSelectedMetric(3)">
                         <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-fluency.svg" alt="Fluency">
                         {% trans "Fluency" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-grammar" class="metric-tab metrics-content__tab-grammar" onclick="changeSelectedMetric(3)">
+                    <a id="metric-grammar" class="metric-tab metrics-content__tab-grammar" onclick="changeSelectedMetric(4)">
                         <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-grammar.svg" alt="Grammar">
                         {% trans "Grammar" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-vocabulary" class="metric-tab metrics-content__tab-vocabulary" onclick="changeSelectedMetric(4)">
+                    <a id="metric-vocabulary" class="metric-tab metrics-content__tab-vocabulary" onclick="changeSelectedMetric(5)">
                         <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-vocabulary.svg" alt="Vocabulary">
                         {% trans "Vocabulary" %}
                     </a>
@@ -142,7 +142,10 @@
 			document.getElementById(tabs[id-1]).classList.add('active');
 
             //add active class to the selected metric tab
-            document.getElementById('sa-box-nav-' + id).classList.add('active');
+            document.getElementById('sa-box-nav-' + id-1).classList.add('active');
+            if (screen.width < 768){
+                document.getElementById('metrics').scrollLeft= metricTabs[id - 1].offsetLeft;
+            }
             commonIndicator(id-1, saInd.max-1, 'sa-box-nav-')
 		}
 

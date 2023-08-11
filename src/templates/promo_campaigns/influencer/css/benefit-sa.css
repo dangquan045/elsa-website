@@ -11,6 +11,12 @@
     line-height: 1.5;
     margin-bottom: 0.375em;
 }
+.section-benefit-sa .section__text h1 span{
+    background: var(--button-gradient-sa, linear-gradient(314deg, #4E4AFE 0%, #0501B3 100%));
+    font-weight: 500;
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+}
 .section-benefit-sa .section__text p{
     font-size: 2em;
     font-style: normal;
