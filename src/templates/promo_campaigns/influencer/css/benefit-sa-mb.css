@@ -38,6 +38,7 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
         margin-left: -5em;
+        left: 2.5em;
     }
     
     .carousel__tabs::-webkit-scrollbar { 
@@ -88,7 +89,7 @@
         position: absolute;
         right: 0;
         bottom: 0;
-        top: 112em;
+        top: 121em;
         left: 0;
         height: max-content;
         z-index: 3;
