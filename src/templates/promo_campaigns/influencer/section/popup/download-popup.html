@@ -1,0 +1,61 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+    <div id="elsa-download-popup" class="modal-wrapper">
+        <div class="modal-box">
+            <a href="#close" title="Close" class="close-modal" aria-label="Close">
+                <img class="elsa-modal__close" src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/download-cta-close.svg" alt="">
+            </a>
+            <div class="modal-info">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/modal-image.svg" alt="Elsa Speak AI" class="download-image">
+                <p class="elsa-modal__content-score">
+                    Hey...
+                </p>
+                <p class="elsa-modal__content-qr-text">
+                    Open your camera app, scan the QR code below to download our ELSA app
+                </p>
+                <div class="QRcode" id="QRcode">
+                    <div id="qr-loader"></div>
+                    <img id="qr-img" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/influencer-footer-CTA-QRcode.png" width="100%" height="100%" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<script>
+    var close = document.querySelectorAll(".close-modal");
+    close[0].addEventListener("click", function() {
+        var dia = this.parentNode.parentNode; /* You need to update this part if you change level of close button */
+        dia.style.opacity = 0;
+        dia.style.zIndex = -1;
+    });
+
+    var app_download_CTA = document.querySelectorAll(".app-download-CTA");
+    var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    var onelink = "https://elsa.onelink.me/gPZ5";
+    for (i = 0; i < app_download_CTA.length; i++) {
+        if (width >= 840) {
+            app_download_CTA[i].removeAttribute("href");
+            var target = document.getElementById('elsa-download-popup');
+            target.style.opacity = 1;
+            target.style.zIndex = 9999;
+            var qrcode = new QRCode(document.getElementById("QRcode"), {
+                width : 100,
+                height : 100
+            });
+            if(media_source_app == ""){
+                qrcode.makeCode(onelink);
+            }
+            else if(media_source_app != ""){
+                qrcode.makeCode(onelink + "?pid=" + media_source_app);
+            }
+        }
+        else if(media_source_app != ""){
+            app_download_CTA[i].setAttribute("href", onelink + "?pid=" + media_source_app);
+            
+        }
+    } 
+
+
+</script>
