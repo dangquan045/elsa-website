@@ -16,8 +16,8 @@
                     Open your camera app, scan the QR code below to download our ELSA app
                 </p>
                 <div class="QRcode" id="QRcode">
-                    <div id="qr-loader"></div>
-                    <img id="qr-img" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/influencer-footer-CTA-QRcode.png" width="100%" height="100%" alt="">
+                    <!--<div id="qr-loader"></div>-->
+                   <!-- <img id="qr-img" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/influencer-footer-CTA-QRcode.png" width="100%" height="100%" alt="">-->
                 </div>
             </div>
         </div>
@@ -37,23 +37,24 @@
     for (i = 0; i < app_download_CTA.length; i++) {
         if (width >= 840) {
             app_download_CTA[i].removeAttribute("href");
-            var target = document.getElementById('elsa-download-popup');
-            target.style.opacity = 1;
-            target.style.zIndex = 9999;
-            var qrcode = new QRCode(document.getElementById("QRcode"), {
-                width : 100,
-                height : 100
+            app_download_CTA[i].addEventListener("click", function() {  
+                var target = document.getElementById('elsa-download-popup');
+                target.style.opacity = 1;
+                target.style.zIndex = 9999;
+                var qrcode = new QRCode(document.getElementById("QRcode"), {
+                    width : 100,
+                    height : 100
+                });
+                if(media_source_app == ""){
+                    qrcode.makeCode(onelink);
+                }
+                else if(media_source_app != ""){
+                    qrcode.makeCode(onelink + "?pid=" + media_source_app);
+                }
             });
-            if(media_source_app == ""){
-                qrcode.makeCode(onelink);
-            }
-            else if(media_source_app != ""){
-                qrcode.makeCode(onelink + "?pid=" + media_source_app);
-            }
         }
         else if(media_source_app != ""){
-            app_download_CTA[i].setAttribute("href", onelink + "?pid=" + media_source_app);
-            
+            app_download_CTA[i].setAttribute("href", onelink + "?pid=" + media_source_app);   
         }
     } 
 
