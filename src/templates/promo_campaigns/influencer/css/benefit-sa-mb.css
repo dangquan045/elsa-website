@@ -1,6 +1,7 @@
 @media (max-width: 768px) {
     .section-benefit-sa {
         margin-top: 0;
+        top: 3em;
     }
     .section-benefit-sa .section__text h1 {
         margin-bottom: 0.9em;
