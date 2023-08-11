@@ -1,11 +1,47 @@
 @media (max-width: 768px) {
-    .section-benefit .section__image2 {
-        top: 394.5em;
+    .section-benefit {
+        position: relative;
+        z-index: 1;
+        margin-top: 10em;
+        display: flex;
+        justify-content: center;
     }
+    .section-benefit .section__image {
+        position: absolute;
+        width: 115em;
+        z-index: 1;
+        left: 0;
+        top: 3em;
+    }
+    .section-benefit .section__image2 {
+        position: absolute;
+        top: 394.5em;
+        z-index: 2;
+    }
+
     .section-benefit .section__text h1 {
+        text-align: center;
+        position: relative;
+        margin-top: -1.4em;
+        top: 0;
+
         font-size: 2.6em;
+        font-weight: 600;
+        line-height: 1.33; /* 133.333% */
+        width: 11em;
+    }
+    .section-benefit .section__text h1 span {
+        font-size: 1.2em;
+        display: inline-block;
+    }
+    .section-benefit .section__text h1 span:first-child {
+        font-weight: 300;
+        letter-spacing: 0.1em;
     }
     .section-benefit .section__text h1 span:last-child {
-        padding: 0.1em 0.24em;
+        background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+        font-weight: 500;
+        padding: 0.15em 0.4em;
+        border-radius: 0.4em;
     }
 }

@@ -1,13 +1,12 @@
 @media (max-width: 768px) {
     .section-benefit-sa {
         margin-top: 0;
-        top: 3em;
     }
     .section-benefit-sa .section__text h1 {
         margin-bottom: 0.9em;
         padding: 0 0.25em;
 
-        font-size: 2.7em;
+        font-size: 2.4em;
         font-style: normal;
         font-weight: 600;
         line-height: 1.5; /* 150% */
@@ -18,7 +17,7 @@
         margin: auto;
     }
     .section-benefit-sa .section__text p{
-        font-size: 1.8em;
+        font-size: 1.6em;
         line-height: 1.5;
         margin-bottom: 1.5em;
     }
@@ -26,7 +25,7 @@
         justify-content: center;
     }
     .section-benefit-sa .btn-cta {
-        margin-top:  1.5em;
+        margin-top:  1em;
     }
     .carousel__tabs {
         max-width: 37em;
@@ -66,7 +65,7 @@
         display: flex;
         flex-direction: column-reverse;
         justify-content: space-between;
-        margin-bottom: 1.88em;
+        margin-bottom: 0.5em;
     }
     .section-benefit-sa .swiper-slide {
         display: none;
@@ -84,13 +83,13 @@
     }
     .section-benefit-sa .swiper-wrapper {
         height: 92.5em;
-        margin-bottom: 7em;
+        margin-bottom: 4em;
     }
     .section-benefit-sa .carousel-indicators {
         position: absolute;
         right: 0;
         bottom: 0;
-        top: 121em;
+        top: 112em;
         left: 0;
         height: max-content;
         z-index: 3;
