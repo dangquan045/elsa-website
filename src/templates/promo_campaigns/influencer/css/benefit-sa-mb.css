@@ -66,11 +66,15 @@
         width: 32.5em;
         padding: 1.4em 1.8em;
     }
+    .section-benefit-sa .swiper-wrapper {
+        height: 92.5em;
+        margin-bottom: 7em;
+    }
     .section-benefit-sa .carousel-indicators {
         position: absolute;
         right: 0;
         bottom: 0;
-        top: 111em;
+        top: 122em;
         left: 0;
         height: max-content;
         z-index: 3;

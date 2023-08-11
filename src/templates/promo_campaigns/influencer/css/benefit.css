@@ -17,28 +17,3 @@
     top: 213.6em;
     z-index: 2;
 }
-
-@media (max-width: 768px) {
-    .section-benefit .section__image2 {
-        top: 355em;
-    }
-}
-.section-benefit .section__text h1 {
-    text-align: center;
-    font-size: 3.2em;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 1.5;
-    position: relative;
-    top: 0.2em;
-}
-.section-benefit .section__text h1 span:first-child {
-    font-weight: 400;
-    letter-spacing: 0.1em;
-}
-.section-benefit .section__text h1 span:last-child {
-    background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
-    font-weight: 500;
-    padding: 0.15em 0.4em;
-    border-radius: 0.4em;
-}
