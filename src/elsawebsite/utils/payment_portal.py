@@ -1080,7 +1080,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
             promo_ids += check_external_vouchers
 
     if len(promo_ids) == 0:
-        if " and " not in membership:
+        if " and " not in membership and lead_source == "VNCO_SHOPEEPAY":
             for package_name in settings.SHOPEE_PROMO_PACKAGES_ALLOWED:
                 if package_name in membership:
                     if "lifetime_membership" in membership:
