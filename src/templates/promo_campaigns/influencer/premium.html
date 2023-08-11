@@ -435,7 +435,7 @@
                                                     {% elif prices.first_cycle_percent|get_item:membership > 0 %}
                                                     <span class="price mr-64">
                                                         <b class="ppm">{{ prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
-                                                        <del>{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
+                                                        <del>{{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
                                                     </span>
                                                     {% else %}
                                                     <span class="price no-discount mr-64">
