@@ -7,7 +7,7 @@
     </div>
     <div class="section_carousel">
         <div class="carousel">
-            <div class="carousel__tabs">
+            <div class="carousel__tabs" id="metrics">
                 <div>
                     <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric(0)">
                         <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-pronunciation.svg" alt="Pronunciation">
@@ -142,7 +142,10 @@
 			document.getElementById(tabs[id-1]).classList.add('active');
 
             //add active class to the selected metric tab
-            document.getElementById('sa-box-nav-' + id).classList.add('active');
+            document.getElementById('sa-box-nav-' + id-1).classList.add('active');
+            if (screen.width < 768){
+                document.getElementById('metrics').scrollLeft= metricTabs[id - 1].offsetLeft;
+            }
             commonIndicator(id-1, saInd.max-1, 'sa-box-nav-')
 		}
 
