@@ -140,11 +140,15 @@
                 font-size: 0.6944444444vw;
             }
         }
-        .mobile-only {
-            display: none!important;
-        }
-        .desktop-only {
-            display: block;
+        
+        
+        @media (min-width: 769px) {
+            .mobile-only {
+                display: none!important;
+            }
+            .desktop-only {
+                display: block;
+            }
         }
         @media (max-width: 768px) {
             section, .section {
@@ -160,7 +164,7 @@
                 display: block;
             }
             .desktop-only {
-                display: none!important;;
+                display: none!important;
             }
         }
         /*------------------------------------------------*/
