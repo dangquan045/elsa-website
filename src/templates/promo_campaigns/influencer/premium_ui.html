@@ -263,7 +263,7 @@
         {% include "promo_campaigns/influencer/js/appsflyer.js" %}
         {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
         var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-        if(width > 768) {
+        if(width >= 840) {
             {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
         }
     </script>
