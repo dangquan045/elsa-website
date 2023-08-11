@@ -258,6 +258,9 @@
     <script>
         {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
     </script>
+    <script>
+        var media_source_app = "{{catalog_json_paywall.site.media_source_app|default_if_none:''}}";
+    </script>
 </head>
 
 <body>

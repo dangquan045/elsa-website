@@ -27,7 +27,8 @@
                   <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
               </a>
               {% if catalog_json_paywall and catalog_json_paywall.site.title %}
-                <h1>{{ catalog_json_paywall.site.title|safe }}</h1>
+                {% blocktrans  asvar the_title %}Meet your personal AI English tutor!<br>SAVE today, thanks to {{influencer_name}}{% endblocktrans %}
+                <h1>{{ catalog_json_paywall.site.title|default:the_title}}</h1>
               {% else %}
                 {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
                     <h1>{{ banner_title|get_item:LANGUAGE_CODE|default:''|safe }}</h1>
