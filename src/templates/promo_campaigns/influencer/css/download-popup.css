@@ -74,3 +74,33 @@
      max-width: 32px;
      margin: 20px 20px 0 0;
  }
+ .QRcode {
+    width: 16.4rem;
+    height: 16.4rem;
+    margin: 1.8rem auto 1.6rem auto!important;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+ }
+ #QRcode canvas {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    padding: 0.8rem;
+ }
+ #QRcode img {
+    width: 90%;
+    height: 90%;
+ }
+ #QRcode #qr-loader {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    border: 5px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 5px solid #27ae60;
+    width: 6rem;
+    height: 6rem;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+ }
