@@ -175,19 +175,19 @@ def get_ip_sum(request):
 
 def set_lang(request, lang=''):
     if not lang:
-        set_session_language(request)
-        request.LANGUAGE_CODE = request.session[translation.LANGUAGE_SESSION_KEY]
+        request.LANGUAGE_CODE = set_session_language(request)
     else:
         translation.activate(lang)
         request.session[translation.LANGUAGE_SESSION_KEY] = lang
         request.LANGUAGE_CODE = lang
+    return request.LANGUAGE_CODE
 
 
 def set_session_language(request):
     pattern = LocalePrefixPattern()
     is_set_session_lang = False
     try:
-        if request.session[translation.LANGUAGE_SESSION_KEY]:
+        if request.session.get(translation.LANGUAGE_SESSION_KEY) or request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME):
             is_set_session_lang = True
     except:
         pass
@@ -195,8 +195,9 @@ def set_session_language(request):
         user_language = request.LANGUAGE_CODE
         translation.activate(user_language)
         request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+        return user_language
     else:
-        set_language_on_ip(request)
+        return set_language_on_ip(request)
 
 
 def set_language_on_ip(request):

@@ -1,0 +1,47 @@
+{% load static %}
+{% load i18n %}
+<ul class="lang-filter nav navbar-nav navbar-right">
+    <form action="{% url 'set_language' %}" method="post" id="languageForm">
+        {% csrf_token %}
+        <input name="request_path" type="hidden" value="{{ request.path }}"/>
+        <input name="next" type="hidden" value="{{ redirect_to }}"/>
+        <input id="lang" name="language" type="hidden" value="en"/>
+        <input name="session_token" type="hidden" value="{{ session_token }}">
+    </form>
+    <li class="dropdown">
+        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+            {% get_current_language as lang %}
+            {% get_language_info for LANGUAGE_CODE as lang %}
+            <span class="font-weight-bold">{{ lang.name_local }}</span>
+            <span class="caret"></span>
+        </a>
+        
+        <ul class="dropdown-menu">
+            {% get_language_info_list for LANGUAGES as languages %}
+            {% for language in languages %}
+                {% with available_langs=available_langs|default:'en,es,br,ja,vi,th,id' %}
+                {% if language.code in available_langs and language.code != LANGUAGE_CODE %}
+                <li><a href="javascript:;" onclick="changeLanguage('{{ language.code }}')">{{ language.name_local }}</a></li>
+                {% endif %}
+                {% endwith %}
+            {% endfor %}
+        </ul>
+    </li>
+    {% if show_downloads %}
+    <li style="display: flex; justify-content: center;">
+        <a class="nav-link py-2 px-md-0 app-download-CTA" href="https://elsaspeak.onelink.me/A06P/3669vabo">
+            <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
+        </a>
+        <a class="nav-link py-2 px-md-0 app-download-CTA"
+           href="https://elsaspeak.onelink.me/l4WW/jk795upz">
+            <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
+        </a>
+    </li>
+    {% endif %}
+</ul>
+<script>
+    function changeLanguage(lang) {
+        document.getElementById('lang').value = lang;
+        document.getElementById('languageForm').submit();
+    }
+</script>
