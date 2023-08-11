@@ -82,15 +82,12 @@
     justify-content: center;
     display: flex;
  }
- #QRcode canvas {
-    width: 100%;
-    height: 100%;
-    background: #fff;
-    padding: 0.8rem;
- }
+
  #QRcode img {
     width: 90%;
     height: 90%;
+    position: relative;
+    top: -20px;
  }
  #QRcode #qr-loader {
     position: absolute;
