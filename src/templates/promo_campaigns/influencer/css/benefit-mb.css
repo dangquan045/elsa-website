@@ -12,13 +12,11 @@
         z-index: 1;
         left: 0;
         top: 3em;
-        height: 433em;
     }
     .section-benefit .section__image2 {
         position: absolute;
         top: 394.5em;
         z-index: 2;
-        top: 409em;
     }
 
     .section-benefit .section__text h1 {
