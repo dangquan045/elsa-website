@@ -38,7 +38,7 @@
     }
     .section-benefit-ai .available {
         position: absolute;
-        top: 77em;
+        top: 73em;
     }
     .accordion .active {
         border: 1px solid #29F4FF;
@@ -67,7 +67,7 @@
         text-align: left;
         margin-left: 1.8em;
 
-        font-size: 1.6rem;
+        font-size: 1.6em;
         font-style: normal;
         font-weight: 400;
         line-height: 1.75; /* 175% */
