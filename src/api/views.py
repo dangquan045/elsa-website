@@ -44,7 +44,7 @@ from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
-from influencers.models import Partnership
+from influencers.models import Partnership, PartnershipNew
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -1016,16 +1016,20 @@ class PartnerRegistryNew(View):
             return {}
 
     def create_partnership(self, data, resp):
-        partner = Partnership(
+        partner = PartnershipNew(
             first_name=data.get("firstname"),
             last_name=data.get("lastname"),
             email=data.get("email"),
-            phone=data.get("phone_number") or data.get("phone"),
+            contact=data.get("contact"),
+            contact_type=data.get("contact_type"),
             company_name=data.get("company_name"),
-            job_title=data.get("job_title") or '...',
-            city=data.get("city") or '...',
-            country=data.get('country', ''),
-            detail_inquiry=data.get("detail_inquiry") or '...',
+            how_you_promote=data.get("how_you_promote") or '...',
+            social_media_link=data.get("social_media_link"),
+            website_link=data.get("website_link"),
+            country=data.get("country"),
+            why_elsa=data.get("why_elsa") or '...',
+            publisher_already=data.get("publisher_already") or 'No',
+            comments=data.get("comments") or '...',
             hubspot_resp=json.dumps(resp)
         )
         partner.save()
@@ -1049,20 +1053,24 @@ class PartnerRegistryNew(View):
             name = firstname + " " + lastname
 
         company_name = json_data.get("company_name")
-        phone_number = json_data.get("phone_number") or json_data.get("phone")
 
-        if not contact_email or not name or not company_name or not phone_number:
+        if not contact_email or not name or not company_name:
             json_resp = {
                 "success": False,
                 "error_code": "MISSING_IN_REQUEST",
-                "msg": "Missing \"email\", \"name\", \"company_name\", or \"phone_number\""
+                "msg": "Missing \"email\", \"name\", \"company_name\""
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        country = json_data.get('country', '')
-        city = json_data.get('city', '') or '...'
-        job_title = json_data.get("job_title") or '...'
-        detail_inquiry = json_data.get("detail_inquiry") or '...'
+        contact=json_data.get("contact")
+        contact_type=json_data.get("contact_type")
+        how_you_promote=json_data.get("how_you_promote") or '...'
+        social_media_link=json_data.get("social_media_link")
+        website_link=json_data.get("website_link")
+        country=json_data.get("country")
+        why_elsa=json_data.get("why_elsa") or '...'
+        publisher_already=json_data.get("publisher_already") or 'No'
+        comments=json_data.get("comments") or '...'
         # portal_type = json_data.get('type', 'Partnerships')
 
 
@@ -1080,23 +1088,29 @@ class PartnerRegistryNew(View):
         search = json_data.get('search', referrer)
         query_dict = self.search_to_json(search)
         self.create_partnership(json_data, {**query_dict, 'referrer': referrer, 'api_version': 'v2'})
-        self.send_email_to_b2bsupport(name, job_title, company_name, city, country, detail_inquiry, contact_email)
+        self.send_email_to_b2bsupport(name, contact, company_name, contact_type, country, how_you_promote, contact_email, social_media_link, website_link, why_elsa, publisher_already, comments)
         json_resp = {
                 "success": True,
                 "msg": "OK"
             }
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
-    def send_email_to_b2bsupport(self, name, job_title, company_name, city, country, detail_inquiry, contact_email):
-        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit.txt')
-        htmly = get_template(f'{self.email_template_folder}/inquiry-submit.html')
+    def send_email_to_b2bsupport(self, name, contact, company_name, contact_type, country, how_you_promote, contact_email, social_media_link, website_link, why_elsa, publisher_already, comments):
+        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit-new.txt')
+        htmly = get_template(f'{self.email_template_folder}/inquiry-submit-new.html')
         email_fill_dict = {
             "name": name,
-            "job_title": job_title,
-            "organization": company_name,
-            "city": city,
+            "company_name": company_name,
             "country": country,
-            "detailed_inquiry": detail_inquiry
+            "contact": contact,
+            "contact_type": contact_type,
+            "how_you_promote": how_you_promote,
+            "social_media_link": social_media_link,
+            "website_link": website_link,
+            "why_elsa": why_elsa,
+            "publisher_already": publisher_already,
+            "comments": comments,
+            "email": contact_email,
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)

@@ -1,0 +1,28 @@
+Thank you for your interest in partnering with ELSA!
+
+
+We are reviewing your inquiry and will reach out soon to discuss our opportunity for collaboration.
+
+
+Name: {{ name }}
+{{ contact_type }}: {{ contact }}
+Country: {{ country }}
+How will you promote our offers? (website, video reviews, paid ads, etc): {{ how_you_promote }}
+Company Name: {{ company_name }}
+Website Link: {{ website_link }}
+Social Media Link: {{ social_media_link }}
+Why do you think ELSA is the right app for your audience? *: {{ why_elsa }}
+Our Affiliate Program is associated with Impact Network. 
+Are you already a publisher on Impact? *: {{ publisher_already }}
+Comments: {{ comments }}
+
+
+In the mean time, you can get to know more about ELSA by clicking on the button below.
+
+Best regards.
+
+The ELSA Team
+
+<a href="https://elsaspeak.com/en/about-us"">About Us</a>
+
+If you encounter any problems, please reach out to us at support@elsanow.io Our dedicated team will be happy to help you!
