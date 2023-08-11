@@ -38,6 +38,7 @@
         if (width >= 840) {
             app_download_CTA[i].removeAttribute("href");
             app_download_CTA[i].addEventListener("click", function() {  
+                document.getElementById('QRcode').innerHTML = "";
                 var target = document.getElementById('elsa-download-popup');
                 target.style.opacity = 1;
                 target.style.zIndex = 9999;
