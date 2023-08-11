@@ -19,6 +19,7 @@
     text-align: left;
     margin-bottom: 0.75em;
     padding-left: 0.75em;
+    width: 11em;
 }
 .section-benefit-pro .section__text h1 span:first-child {
     background: var(--orange-gradient, linear-gradient(180.04deg, #FFB800 0.45%, #FF7F00 101.21%));

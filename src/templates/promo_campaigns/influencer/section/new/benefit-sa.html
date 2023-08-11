@@ -133,13 +133,13 @@
 				metricTabs[i].classList.remove('active');
 			}
 			//add active class to the selected metric tab
-			document.getElementById('metric-' + tabs[id]).classList.add('active');
+			document.getElementById('metric-' + tabs[id-1]).classList.add('active');
 			//remove active class from all metric tabs
 			for (var i = 0; i < metricImages.length; i++) {
 				metricImages[i].classList.remove('active');
 			}
 			//add active class to the selected metric tab
-			document.getElementById(tabs[id]).classList.add('active');
+			document.getElementById(tabs[id-1]).classList.add('active');
 
             //add active class to the selected metric tab
             document.getElementById('sa-box-nav-' + id).classList.add('active');
@@ -147,5 +147,5 @@
 		}
 
         var saInd = {ind: 1, max: 5, min: 1};
-        //autorunInd(saInd, 6000, changeSelectedMetric);
+        autorunInd(saInd, 6000, changeSelectedMetric);
 </script>
