@@ -57,7 +57,7 @@
                             {% endif %}
                         </p>
                         <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
-                            {{ discount_prices|intcomma:False|currency:prices.currency }}
+                            {{ price|intcomma:False|currency:prices.currency }}
                         </p>
                         {% if first_cycle_percent and first_cycle_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
