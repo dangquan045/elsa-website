@@ -47,15 +47,15 @@
                     height : 100
                 });
                 if(media_source_app == ""){
-                    qrcode.makeCode(onelink);
+                    qrcode.makeCode(onelink + "?c=landing_page");
                 }
                 else if(media_source_app != ""){
-                    qrcode.makeCode(onelink + "?pid=" + media_source_app);
+                    qrcode.makeCode(onelink + "?pid=" + media_source_app + "&c=landing_page");
                 }
             });
         }
         else if(media_source_app != ""){
-            app_download_CTA[i].setAttribute("href", onelink + "?pid=" + media_source_app);   
+            app_download_CTA[i].setAttribute("href", onelink + "?pid=" + media_source_app + "&c=landing_page");   
         }
     } 
 
