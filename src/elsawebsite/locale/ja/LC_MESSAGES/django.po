@@ -2709,8 +2709,8 @@ msgstr "ELSA Proのすべての利点"
 msgid "Live Speech Analyzer"
 msgstr "ライブスピーチアナライザー"
 
-msgid "What’s included in <span>ELSA</span> <span>Premium?</span>"
-msgstr "<span>ELSA</span> <span>プレミアムには何が含まれますか？</span>"
+msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
+msgstr "<span>ELSA</span> <span>プレミアム</span><br>には何が含まれますか？"
 
 msgid "ELSA <span>Pro</span> features for everyday learning"
 msgstr "日常学習のための ELSA <span>Pro</span> の機能"
