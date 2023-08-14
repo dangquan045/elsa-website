@@ -5,21 +5,6 @@
 }
 
 
-body {
-    color: #fff;
-    font-size: 1.6rem;
-
-    width: 100vw;
-    min-height: 100vh;
-    background-color: #221E4F;
-    padding: 0;
-    margin: 0;
-    /* background-image: url(https://d1t11jpd823i7r.cloudfront.net/20200225_1031/new_elsa_ai_bg_4.svg); */
-    /* background-position-y: calc(-7.9rem - var(--fixed-nav-height)); */
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
 .pink {
     background: var(--pink-gradient);
 }

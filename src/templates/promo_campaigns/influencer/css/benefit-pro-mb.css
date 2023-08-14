@@ -111,7 +111,7 @@
 
     .benefit_details__item {
         flex-direction: column;
-        row-gap: 14em;
+        row-gap: 12em;
         align-items: center;
     }
     .benefit_details__item img.phone {

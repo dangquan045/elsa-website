@@ -23,9 +23,12 @@
     }
     .section-benefit-sa .available{
         justify-content: center;
+        /* To save space */
+        font-size: 1em; 
     }
     .section-benefit-sa .btn-cta {
-        margin-top:  1em;
+        margin-top:  0em;
+        font-size: 1.5em;
     }
     .carousel__tabs {
         max-width: 37em;
@@ -86,11 +89,13 @@
         margin-bottom: 4em;
     }
     .section-benefit-sa .carousel-indicators {
-        position: absolute;
+        position: relative;
+        top: 0;
+        /* position: absolute;
+        top: 115em;
         right: 0;
         bottom: 0;
-        top: 115em;
-        left: 0;
+        left: 0; */
         height: max-content;
         z-index: 3;
     }
