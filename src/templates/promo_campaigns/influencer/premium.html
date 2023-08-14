@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211925" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211925"></noscript>
     <style type="text/css">
+        /* TODO: merge with checkout.css */
         /* start newtheme.css */
         .elsa-modal .modal-body {
             padding: 2em;
@@ -327,7 +328,7 @@
         }
 
         a {
-            color: #007bff !important;
+            color: #007bff;
         }
 
         .package-info {
@@ -434,7 +435,7 @@
                                                     {% elif prices.first_cycle_percent|get_item:membership > 0 %}
                                                     <span class="price mr-64">
                                                         <b class="ppm">{{ prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
-                                                        <del>{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
+                                                        <del>{{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
                                                     </span>
                                                     {% else %}
                                                     <span class="price no-discount mr-64">

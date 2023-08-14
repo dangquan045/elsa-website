@@ -2,40 +2,40 @@
 {% load i18n %}
 <section id="section-benefit-sa" class="section section-benefit-sa text-center">
     <div class="section__text">
-        <h1>Develop your communication skills with <span>Speech Analyzer</span></h1>
-        <p>Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls.</p>
+        <h1>{% blocktrans trimmed %}Get feedback live or from a recording with <span>Speech Analyzer</span>{% endblocktrans %}</h1>
+        <p>{% trans "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls." %}</p>
     </div>
     <div class="section_carousel">
         <div class="carousel">
-            <div class="carousel__tabs">
+            <div class="carousel__tabs" id="metrics">
                 <div>
-                    <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric('pronunciation')">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-pronunciation.svg" alt="Pronunciation">
-                        Pronunciation
+                    <a id="metric-pronunciation" class="metric-tab metrics-content__tab-pronunciation active" onclick="changeSelectedMetric(1)">
+                        <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-pronunciation.svg" alt="Pronunciation">
+                        {% trans "Pronunciation" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-intonation" class="metric-tab metrics-content__tab-intonation" onclick="changeSelectedMetric('intonation')">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-intonation.svg" alt="Intonation">
-                        Intonation
+                    <a id="metric-intonation" class="metric-tab metrics-content__tab-intonation" onclick="changeSelectedMetric(2)">
+                        <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-intonation.svg" alt="Intonation">
+                        {% trans "Intonation" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-fluency" class="metric-tab metrics-content__tab-fluency" onclick="changeSelectedMetric('fluency')">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-fluency.svg" alt="Fluency">
-                        Fluency
+                    <a id="metric-fluency" class="metric-tab metrics-content__tab-fluency" onclick="changeSelectedMetric(3)">
+                        <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-fluency.svg" alt="Fluency">
+                        {% trans "Fluency" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-grammar" class="metric-tab metrics-content__tab-grammar" onclick="changeSelectedMetric('grammar')">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-grammar.svg" alt="Grammar">
-                        Grammar
+                    <a id="metric-grammar" class="metric-tab metrics-content__tab-grammar" onclick="changeSelectedMetric(4)">
+                        <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-grammar.svg" alt="Grammar">
+                        {% trans "Grammar" %}
                     </a>
                 </div>
                 <div>
-                    <a id="metric-vocabulary" class="metric-tab metrics-content__tab-vocabulary" onclick="changeSelectedMetric('vocabulary')">
-                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-vocabulary.svg" alt="Vocabulary">
-                        Vocabulary
+                    <a id="metric-vocabulary" class="metric-tab metrics-content__tab-vocabulary" onclick="changeSelectedMetric(5)">
+                        <img loading="lazy" decoding="async" width="32" height="32" src="https://d1t11jpd823i7r.cloudfront.net/dlp/icon-vocabulary.svg" alt="Vocabulary">
+                        {% trans "Vocabulary" %}
                     </a>
                 </div>
             </div>
@@ -52,72 +52,80 @@
                 <div class="swiper-wrapper">
                     <div id="pronunciation" class="swiper-slide active">
                         <div>
-                            <h2>Pronunciation</h2>
-                            <p>Pinpoint your most challenging sounds and learn to speak English with clarity and confidence</p>
+                            <h2>{% trans "Pronunciation" %}</h2>
+                            <p>{% trans "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence" %}</p>
                         </div>
                         <picture>
                           <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation.png" alt=""  width="760" height="417" >
-                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation-2.png" alt=""  width="295" height="840" >
-                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation-2.png"/>
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation-mb.png" alt=""  width="295" height="840" >
+                          <img loading="lazy" decoding="async" alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Pronunciation-mb.png"/>
                         </picture>
                     </div>
                     <div id="intonation" class="swiper-slide">
                         <div>
-                            <h2>Intonation</h2>
-                            <p>Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged</p>
+                            <h2>{% trans "Intonation" %}</h2>
+                            <p>{% trans "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged" %}</p>
                         </div>
                         <picture>
                           <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-3.png" alt=""  width="760" height="417" >
-                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-2.png" alt=""  width="295" height="840" >
-                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-3.png"/>
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-mb.png" alt=""  width="295" height="840" >
+                          <img  loading="lazy" decoding="async" alt="" class="w-full" width="295" height="743" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Intonation-mb.png"/>
                         </picture>
                     </div>
                     <div id="fluency" class="swiper-slide">
                         <div>
-                            <h2>Fluency</h2>
-                            <p>Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease</p>
+                            <h2>{% trans "Fluency" %}</h2>
+                            <p>{% trans "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease" %}</p>
                         </div>
                         <picture>
                           <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-3.png" alt=""  width="760" height="417" >
-                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-2.png" alt=""  width="295" height="840" >
-                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-3.png"/>
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-mb.png" alt=""  width="295" height="840" >
+                          <img  loading="lazy" decoding="async" alt="" class="w-full" width="295" height="743" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Fluency-mb.png"/>
                         </picture>
                     </div>
                     <div id="grammar" class="swiper-slide">
                         <div>
-                            <h2>Grammar</h2>
-                            <p>Make yourself understood in the way you intend to and build your credibility</p>
+                            <h2>{% trans "Grammar" %}</h2>
+                            <p>{% trans "Make yourself understood in the way you intend to and build your credibility" %}</p>
                         </div>
                         <picture>
                           <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-3.png" alt=""  width="760" height="417" >
-                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-2.png" alt=""  width="295" height="840" >
-                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-3.png"/>
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-mb.png" alt=""  width="295" height="840" >
+                          <img  loading="lazy" decoding="async" alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Grammar-mb.png"/>
                         </picture>
                     </div>
                     <div id="vocabulary" class="swiper-slide">
                         <div>
-                            <h2>Vocabulary</h2>
-                            <p>Expand your vocabulary and beyond</p>
+                            <h2>{% trans "Vocabulary" %}</h2>
+                            <p>{% trans "Expand your vocabulary and beyond" %}</p>
                         </div>
                         <picture>
                           <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-4.png" alt=""  width="760" height="417" >
-                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-2.png" alt=""  width="295" height="840" >
-                          <img alt="" class="w-full" width="295" height="840" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-4.png"/>
+                          <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-mb.png" alt=""  width="295" height="840" >
+                          <img  loading="lazy" decoding="async" alt="" class="w-full" width="295" height="743" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/Vocabulary-mb.png"/>
                         </picture>
                     </div>
                 </div>
                 <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
             </div>
+            <ol class="carousel-indicators mobile-only">
+                <li onclick="changeSelectedMetric(0)" class="active" id="sa-box-nav-0"></li>
+                <li onclick="changeSelectedMetric(1)" id="sa-box-nav-1"></li>
+                <li onclick="changeSelectedMetric(2)" id="sa-box-nav-2"></li>
+                <li onclick="changeSelectedMetric(3)" id="sa-box-nav-3"></li>
+                <li onclick="changeSelectedMetric(4)" id="sa-box-nav-4"></li>
+            </ol>    
         </div>
     </div>
-    <p class="available"><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/mobile-preview.png" width="24" height="24" alt=""><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/monitor-01.png" width="24" height="24" alt="">Available on website</p>
-    <button class="btn btn-cta">SAVE ON PREMIUM TODAY</button>
+    <p class="available"><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/mobile-preview.png" width="24" height="24" alt=""><img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/monitor-01.png" width="24" height="24" alt="">{% trans "Available on website" %}</p>
+    <button class="btn-cta" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{% trans "SAVE ON PREMIUM TODAY" %}</button>
 </section>
 
 <script>
-    //define changeSelectedMetric function
+    var tabs = ['pronunciation', 'intonation', 'fluency', 'grammar', 'vocabulary'];
 		function changeSelectedMetric(id) {
 			//get all metric tabs
+            
 			var metricTabs = document.getElementsByClassName('metric-tab');
 			var metricImages = document.getElementsByClassName('swiper-slide');
 			//remove active class from all metric tabs
@@ -125,12 +133,21 @@
 				metricTabs[i].classList.remove('active');
 			}
 			//add active class to the selected metric tab
-			document.getElementById('metric-' + id).classList.add('active');
+			document.getElementById('metric-' + tabs[id-1]).classList.add('active');
 			//remove active class from all metric tabs
 			for (var i = 0; i < metricImages.length; i++) {
 				metricImages[i].classList.remove('active');
 			}
 			//add active class to the selected metric tab
-			document.getElementById(id).classList.add('active');
+			document.getElementById(tabs[id-1]).classList.add('active');
+
+            //add active class to the selected metric tab
+            if (screen.width < 768){
+                document.getElementById('metrics').scrollLeft= metricTabs[id - 1].offsetLeft;
+            }
+            commonIndicator(id-1, saInd.max-1, 'sa-box-nav-')
 		}
+
+        var saInd = {ind: 1, max: 5, min: 1};
+        autorunInd(saInd, 6000, changeSelectedMetric);
 </script>

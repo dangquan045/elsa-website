@@ -1,0 +1,180 @@
+@media (max-width: 768px) {
+    .section-benefit-pro {
+        display: flex;
+        flex-direction:column;
+        align-items: center;
+        position: relative;
+        margin-top: 4em;
+    }
+
+    .section-benefit-pro .section__text {
+        position: relative;
+        left:  0;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .section-benefit-pro .section__text h1 {
+        text-align: center;
+        margin-bottom: 0.75em;
+        padding-left: 0.75em;
+
+        font-size: 2.4em;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.33; /* 133.333% */
+        width: 11em;
+    }
+    .section-benefit-pro .section__text h1 span:first-child {
+        background: var(--orange-gradient, linear-gradient(180.04deg, #FFB800 0.45%, #FF7F00 101.21%));
+        font-weight: 500;
+        padding: 0.1em 0.4em;
+        border-radius: 0.4em;
+    }
+    
+    .benefits {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: flex-start;
+        position: absolute;
+        top: 68em;
+        max-width: fit-content;
+        overflow-x: hidden;
+        max-width: 37em;
+        margin-left: -5em;
+        overflow-x: auto;
+        -ms-overflow-style: none;  /* Internet Explorer 10+ */
+        scrollbar-width: none;  /* Firefox */
+        transition: all 1s ease-out;
+    }
+    .benefits::-webkit-scrollbar { 
+        display: none;  /* Safari and Chrome */
+    }
+    .benefits > div {
+        display: inline-flex;
+        max-width: fit-content;
+    }
+
+    .benefits p {
+        padding: 1em 1.2em;
+        font-size: 1.8em;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.6;
+        letter-spacing: -0.025em;
+        display: flex;
+        column-gap: 1.2em;
+        align-items: center;
+        align-self: center;
+        display: inline-flex;
+        
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    .benefits p.active {
+        background: var(--alpha-black-60, rgba(18, 17, 49, 0.60));
+        border-radius: 0.8em;
+    }
+
+    .benefits svg {
+        width: 1.5em;
+        height: auto;
+        flex-grow: 1
+    }
+
+    .benefits p svg path {
+        fill: none;
+        stroke: #EFEEEE;
+    }
+    .benefits p.active  svg path {
+        /* fill: url(#paint0_linear_1501_2969); */
+        stroke: url(#paint0_linear_1151_7581);
+    }
+    .benefits p.svg-fill.active  svg path {
+        fill: url(#paint0_linear_1501_2969);
+        stroke: none;
+    }
+
+    .benefit_details {
+        height: 95em;
+    }
+
+    .benefit_details__item {
+        display: none;
+    }
+    .benefit_details__item.active{
+        display: flex;
+    }
+
+
+
+    .benefit_details__item {
+        flex-direction: column;
+        row-gap: 14em;
+        align-items: center;
+    }
+    .benefit_details__item img.phone {
+        width: 27.5em;
+        
+    }
+
+    .benefit_details__item p {
+        display: flex;
+        width: 16em;
+        height: 14em;
+        flex-direction: column;
+        background: var(--alpha-black-60, rgba(18, 17, 49, 0.60));
+        text-align: left;
+        font-size: 1.8em;
+        font-style: normal;
+        line-height: 1.8; /* 180% */
+
+        border-radius: 1.33em;
+        padding: 1.33em;
+        justify-content: end;
+        row-gap: 2em;
+        align-items: flex-start;
+        flex-shrink: 0;
+    }
+    .benefit_details__item p span:first-child {
+        margin-top: 3em;
+    }
+    .benefit_details__item p span:first-child .bold {
+        font-weight: 700;
+    }
+    .benefit_details__item p .available {
+        font-size: 0.9em;
+    }
+
+    .benefit_details__item.active img.phone{
+        margin-right: -100px;
+        opacity:0;
+        -webkit-transition:all 1s ease-out;
+        transition: all 1s ease-out;
+    }
+    .benefit_details__item.active.trans img.phone{
+        margin-right: 0;
+        opacity:1;
+    }
+
+    .benefit_details__item.active p{
+        margin-top: -100px;
+        opacity:0;
+        -webkit-transition:all 1s ease-out;
+        transition: all 1s ease-out;
+    }
+    .benefit_details__item.active.trans p{
+        margin-top: 0;
+        opacity:1;
+    }
+
+    .section-benefit-pro .carousel-indicators {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        top: 65em;
+        left: 0;
+        z-index: 3;
+    }
+}

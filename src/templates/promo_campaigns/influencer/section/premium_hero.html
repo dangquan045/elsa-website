@@ -26,15 +26,10 @@
               <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img ga-track" id="ELSA-logo">
                   <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
               </a>
-              {% if catalog_json_paywall and catalog_json_paywall.site.title %}
-                <h1>{{ catalog_json_paywall.site.title|safe }}</h1>
-              {% else %}
-                {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
-                    <h1>{{ banner_title|get_item:LANGUAGE_CODE|default:''|safe }}</h1>
-                {% else %}
-                    <h1>{{ banner_title|get_item:'en'|default:''|safe }}</h1>
-                {% endif %}
-              {% endif %}
+              {% with influencer_name=catalog_json_paywall.site.influencer.name|default:'ELSA'%}
+              {% blocktrans  asvar the_title %}Meet your personal AI English tutor!<br>SAVE today, thanks to {{influencer_name}}{% endblocktrans %}
+                <h1>{{ catalog_json_paywall.site.title|default:the_title|safe}}</h1>
+              {% endwith %}
               {% if extra_info and extra_info.promotion_time %}
                   <p class="time">
                       {% if extra_info.promotion_time|get_item:LANGUAGE_CODE %}
@@ -44,7 +39,7 @@
                       {% endif %}
                   </p>
               {% endif %}
-
+                
               {% include "promo_campaigns/influencer/pricing_boxes_premium.html" %}
             </div>
       </div>

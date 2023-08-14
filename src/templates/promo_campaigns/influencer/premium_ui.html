@@ -22,23 +22,18 @@
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
 
     <!-- asycn loading css -->
-    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901"></noscript>
-    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230331" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230331"></noscript>
+    <!-- <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901"></noscript> -->
+
     
     
     <!-- Defer js -->
-    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
+    <!-- <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script> -->
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
 
-    {% if extra_info.show_sa_benefit %}
-    <link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023"></noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" media="print" onload="this.media='all'"/>
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" media="print" onload="this.media='all'"/>
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"></noscript>
-    <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
-    {% endif %}
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script> -->
 
     <!-- General CSS  -->
     <style type="text/css">
@@ -92,11 +87,12 @@
             margin: 0;
             box-sizing: border-box;
             font-family: 'SF Pro Display', sans-serif;
-            max-width: 100%;
+            /* max-width: 100%; */
             font-size: 1em;
         }
         img {
             height: auto;
+            max-width: 100%;
         }
         /* *, :after, :before {
             -webkit-box-sizing: content-box;
@@ -111,23 +107,22 @@
             --button-hover-gradient: linear-gradient(1deg, #6EE8FF 0%, #3A87FF 100%);
             --button-gradient-old:  linear-gradient(180.04deg, #6EE8FF 0.45%, #3A87FF 101.21%);
             --button-hover-gradient-old: linear-gradient(1deg,#29f4ff -46.11%,#5257ff 151.97%);
+            --button-gradient-sa:  linear-gradient(314deg, #4E4AFE 0%, #0501B3 100%);
             --highlight-text-color: #22F8E9;
             --dark-gradients-07: linear-gradient(314deg, #713FF4 0%, #CD55FF 100%);
             --section-margin-dk:  14.4em;
             --section-padding-dk:  8em;
+            --section-margin-mb:  1.6em;
+            --section-padding-mb:  0;
             --gray-text-color: #E3E3E3;
             --alpha-white-10: rgba(255, 255, 255, 0.10);
             --alpha-black-60: rgba(18, 17, 49, 0.60);
         }
-        @media (max-width: 768px) {
-            .section {
-                font-size: 2.415458937vw;
-            }
-        }
+        
 
         .section {
             /*font-size: 10px;*/
-            font-size: 0.6944444444vw !important;
+            font-size: 0.6944444444vw;
             z-index: 2;
             position: relative;
             margin-left: var(--section-margin-dk, 14.4em);
@@ -136,10 +131,41 @@
             padding-right: var(--section-padding-dk, 8em);
             color: white;
         }
+        section {
+            color: white;
+            font-size: 0.6944444444vw;
+        }
 
         @media (min-width: 1441px) {
+            section, .section {
+                font-size: 0.6944444444vw;
+            }
+        }
+        
+        
+        @media (min-width: 769px) {
+            .mobile-only {
+                display: none!important;
+            }
+            .desktop-only {
+                display: block;
+            }
+        }
+        @media (max-width: 768px) {
+            section, .section {
+                font-size: 2.415458937vw;
+            }
             .section {
-                font-size: 0.6944444444vw !important;
+                margin-left: var(--section-margin-mb, 1.6em);
+                margin-right: var(--section-margin-mb, 1.6em);
+                padding-left: var(--section-padding-mb, 0em);
+                padding-right: var(--section-padding-mb, 0em);
+            }
+            .mobile-only {
+                display: block;
+            }
+            .desktop-only {
+                display: none!important;
             }
         }
         /*------------------------------------------------*/
@@ -197,6 +223,7 @@
     </style>
     <!-- Section Hero Banner / pricing -->
     <style type="text/css">
+        {% include "pages/lang/lang_filter.css" %}
         {% include "promo_campaigns/influencer/css/premium_hero_section.css" %}
     </style>
     <style type="text/css">
@@ -207,6 +234,16 @@
         {% include "promo_campaigns/influencer/css/benefit-sa.css" %}
         {% include "promo_campaigns/influencer/css/testimonial.css" %}
         {% include "promo_campaigns/influencer/css/footer.css" %}
+        {% include "promo_campaigns/influencer/css/download-popup.css" %}
+    </style>
+    <style type="text/css">
+        {% include "promo_campaigns/influencer/css/what-it-is-mb.css" %}
+        {% include "promo_campaigns/influencer/css/carousel-indicator.css" %}
+        {% include "promo_campaigns/influencer/css/benefit-mb.css" %}
+        {% include "promo_campaigns/influencer/css/benefit-pro-mb.css" %}
+        {% include "promo_campaigns/influencer/css/benefit-ai-mb.css" %}
+        {% include "promo_campaigns/influencer/css/benefit-sa-mb.css" %}
+        {% include "promo_campaigns/influencer/css/testimonial-mb.css" %}
     </style>
     {% block payment_css %}{% endblock %}
     {% block with_image_css %}{% endblock %}
@@ -219,19 +256,30 @@
             {% include "promo_campaigns/influencer/css/influencer_image.css" %}
         {% endif %}
     </style>
+    <script>
+        var media_source_app = "{{catalog_json_paywall.site.media_source_app|default_if_none:''}}";
+    </script>
+    <script>
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+        {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
+        var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        if(width >= 840) {
+            {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
+        }
+    </script>
 </head>
 
 <body>
+{% include "pages/lang/lang_filter.html" %}
 {% include "promo_campaigns/influencer/section/premium_hero.html" %}
+{% include "promo_campaigns/influencer/section/new/what_is_premium.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit-pro.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit-ai.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit-sa.html" %}
-<section class="section  text-center">
-    <img style="margin-top: 3em;"src="https://d1t11jpd823i7r.cloudfront.net/new-inf/cai-no.svg" width="72" height="58" alt="">
-</section>
 {% include "promo_campaigns/influencer/section/new/testimonial.html" %}
 {% include "promo_campaigns/influencer/section/new/footer.html" %}
+{% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
 <!-- Payment  -->
 {% block payment %}{% endblock %}
 

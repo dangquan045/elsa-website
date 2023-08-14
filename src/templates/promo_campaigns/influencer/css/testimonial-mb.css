@@ -1,0 +1,48 @@
+
+@media (max-width: 768px) {
+    .testimonials {
+        font-size: 11.5px;
+        margin-top: 13em;
+    }
+    .testimonials .slider-item .testimonial {
+        max-width: unset !important;
+        margin-bottom: 2.4em;
+    }
+    .testimonials .mobile-hidden {
+        display: none !important;
+    }
+    .testimonials .desktop-hidden {
+        display: flex;
+    }
+    .testimonials .carousel-indicators {
+        top: -0.6em;
+    }
+    .testimonials h1 {
+        margin: 0 0 1.8em;
+        font-size: 2.4em;
+        padding: 0 1.8em;
+    }
+    .testimonials .slider-item .testimonial .description {
+        font-size: 1.8em;
+        line-height: 1.5em;
+    }
+
+}
+
+@media (max-width: 610px) {
+    .testimonials {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 500px) {
+    .testimonials {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 440px) {
+    .testimonials {
+        font-size: 10px;
+    }
+} 

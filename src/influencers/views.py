@@ -169,7 +169,8 @@ class InfluencerView(BaseLandingView):
             else:
                 # support_languages = []  # TODO: add to model or create a table link-lang_supported
                 # if country in support_languages:  # some template are not ready for translation (<100% transalated)
-                user_language = set_language_on_ip(request)
+                user_language = set_lang(request)
+                # user_language = set_language_on_ip(request)
             logging.info(f'influencer_id {influencer_id} {user_language}')
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
@@ -222,10 +223,12 @@ class InfluencerView(BaseLandingView):
                 campaign_text = {}
             price_catalog = request.GET.get('_price_catalog_', '')
             catalog_json_paywall = {}
+            available_langs = ''
             if price_catalog or template == 'promo_campaigns/influencer/premium.html':
                 catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall)
+                available_langs = ','.join(catalog_json_paywall.get('site', {}).get('languages', []))
             else:
                 prices = self.get_prices(request)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
@@ -236,11 +239,13 @@ class InfluencerView(BaseLandingView):
             package_of_discount_code = []
             if 'discount_prices' in prices:
                 package_of_discount_code = list(prices['discount_prices'].keys())
-                if len(memberships) > 0:
-                    for membership in memberships:
-                        if membership not in package_of_discount_code:
-                            memberships.remove(membership)
-
+                if price_catalog or template == 'promo_campaigns/influencer/premium.html':
+                    memberships = package_of_discount_code
+                else:
+                    if len(memberships) > 0:
+                        for membership in memberships:
+                            if membership not in package_of_discount_code:
+                                memberships.remove(membership)
             print(f'user_language={user_language}')
             language_code = self.get_language_code(request, influencer.country)
             order_description = ORDER_DESCRIPTION.get(language_code)
@@ -284,9 +289,10 @@ class InfluencerView(BaseLandingView):
                 'payment_url': self.payment_url,
                 'partner_logo': partner_logo,
                 'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
-                'catalog_json_paywall': catalog_json_paywall
+                'catalog_json_paywall': catalog_json_paywall,
+                'available_langs': available_langs,
             }
-            logging.info(f'Influencer context {context}')
+            # logging.info(f'Influencer context {context}')
             return render(request, template, context)
         except Influencer.DoesNotExist:
             return HttpResponseNotFound('<h1>Page not found</h1>')
