@@ -1,9 +1,9 @@
-Elsa website
-============
+# Elsa website
+
 Website deploy using python, django and gunicorn.
 
-Workflow
-------------
+## Workflow
+
 Developer creates new branch from dev following Engineering Rule book:
 
 https://elsacorp.atlassian.net/wiki/spaces/ENG/pages/267682123/Development+workflow+-+Backend+Web
@@ -14,34 +14,34 @@ Approver will create PR from dev to master, wait for build step pass and click t
 
 https://gitlab.com/elsacorp/website/pipelines
 
-Installation
-------------
+## Installation
 
 
-Run with docker on local
-------------------
-##### build
+### Run with docker on local
 
-```
+#### Build
+
+```bash
 docker-compose build
 ```
 ##### Case 1: Using available database
-on docker-compose.yml open the comment `network_mode: bridge`
-on your .env file, set `DATABASES_HOST=host.docker.internal`
+On docker-compose.yml open the comment `network_mode: bridge`  
+On your .env file, set `DATABASES_HOST=host.docker.internal`  
+
+Starting the server
 ```bash
 docker-compose up
 ```
 ##### Case 2: Using your new local database -> need to run the first migration
 on your .env file, set `DATABASES_HOST=db`
-####### migrations
-on docker-compose.yml open comment `entrypoint: python3 manage.py migrate`
-
-go to elsawebsite/urls.py comment most of pattern to avoid migrations error
+###### Migrations
+- On docker-compose.yml open comment `entrypoint: python3 manage.py migrate`
+- Go to elsawebsite/urls.py comment most of pattern to avoid migrations error
 ```
 docker-compose up -d
 ```
-####### run
-on docker-compose.yml open comment `entrypoint: python3 manage.py runserver 0.0.0.0:8000`
+###### Run
+On docker-compose.yml open comment `entrypoint: python3 manage.py runserver 0.0.0.0:8000`
  
 ```bash
 docker-compose up
