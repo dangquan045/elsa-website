@@ -26,6 +26,10 @@
     font-style: normal;
     font-weight: 400;
     line-height: 2; /* 200% */
+    margin-bottom: 0;
+}
+.section-what-is .section__text button.btn-cta{
+    margin-top: 1.33em;
 }
 .section-what-is .section__image {
     display: block;
