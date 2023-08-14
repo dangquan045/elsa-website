@@ -225,10 +225,15 @@ class InfluencerView(BaseLandingView):
             catalog_json_paywall = {}
             available_langs = ''
             if price_catalog or template == 'promo_campaigns/influencer/premium.html':
+                translated_lang = ['en', 'ja']
+                if user_language not in translated_lang:
+                    user_language = 'en'
                 catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall)
-                available_langs = ','.join(catalog_json_paywall.get('site', {}).get('languages', []))
+                _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
+                _available_langs = [l for l in _available_langs if l in translated_lang]
+                available_langs = ','.join(_available_langs)
             else:
                 prices = self.get_prices(request)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
