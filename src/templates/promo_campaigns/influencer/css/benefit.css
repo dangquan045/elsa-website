@@ -20,9 +20,12 @@
 .section-benefit .section__text h1 {
     text-align: center;
     position: relative;
-    font-size: 3.2em;
+    font-size: 3em;
     font-weight: 600;
     line-height: 1.33;
+}
+.section-benefit .section__text h1 br {
+    display: none;
 }
 .section-benefit .section__text h1 span:first-child {
     font-weight: 300;
