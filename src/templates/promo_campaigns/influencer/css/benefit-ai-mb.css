@@ -4,8 +4,8 @@
         flex-direction:column;
         align-items: center;
         position: relative;
-        margin-top: 3em;
-        margin-bottom: 68em;
+        margin-top: 2em;
+        margin-bottom: 69em;
     }
     .section-benefit-ai .section__text {
         position: relative;
@@ -38,7 +38,7 @@
     }
     .section-benefit-ai .available {
         position: absolute;
-        top: 72em;
+        top: 73em;
     }
     .accordion .active {
         border: 1px solid #29F4FF;
