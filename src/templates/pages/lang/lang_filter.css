@@ -28,16 +28,22 @@
     border-color: #ddd;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
     .navbar-toggle {
         display: none;
     }
+    
 }
-
 .lang-filter.navbar-right {
     float: right;
-    margin-right: 160px;
+    margin-right: 88px;
     color: #fff;
+}
+@media (max-width: 768px) {
+    .lang-filter.navbar-right {
+        margin-right: 26px;
+    }
+    
 }
 
 .lang-filter.navbar-right .dropdown-toggle {
