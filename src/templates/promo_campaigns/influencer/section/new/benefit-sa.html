@@ -127,6 +127,7 @@
 			//get all metric tabs
             
 			var metricTabs = document.getElementsByClassName('metric-tab');
+            var metricTabsDiv = document.getElementsByClassName('carousel__tabs')[0].getElementsByTagName('div');
 			var metricImages = document.getElementsByClassName('swiper-slide');
 			//remove active class from all metric tabs
 			for (var i = 0; i < metricTabs.length; i++) {
@@ -143,7 +144,7 @@
 
             //add active class to the selected metric tab
             if (screen.width < 768){
-                document.getElementById('metrics').scrollLeft= metricTabs[id - 1].offsetLeft;
+                document.getElementById('metrics').scrollLeft= metricTabsDiv[id - 1].offsetLeft;
             }
             commonIndicator(id-1, saInd.max-1, 'sa-box-nav-')
 		}
