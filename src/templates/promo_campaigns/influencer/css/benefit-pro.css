@@ -61,6 +61,10 @@
     /* fill: url(#paint0_linear_1501_2969); */
     stroke: url(#paint0_linear_1151_7581);
 }
+.benefits p.svg-fill svg path {
+    fill: white;
+    stroke: none;
+}
 .benefits p.svg-fill.active  svg path {
     fill: url(#paint0_linear_1501_2969);
     stroke: none;
