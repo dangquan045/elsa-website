@@ -333,13 +333,25 @@
     var w1, w2, w3, w4, w5, w6;
 	var CaptchaCallback = function() {
         {% if captcha %}
-		w1 = grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
-		w2 = grecaptcha.render('RecaptchaField2', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
+        if (document.getElementById('RecaptchaField1')) {
+            w1 = grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
+        }
+        if (document.getElementById('RecaptchaField2')) {
+            w2 = grecaptcha.render('RecaptchaField2', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
+        }
         {% endif %}
-        w3 = grecaptcha.render('fb_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
-		w4 = grecaptcha.render('fb_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
-        w5 = grecaptcha.render('apple_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
-		w6 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        if (document.getElementById('fb_login_submit')) {
+            w3 = grecaptcha.render('fb_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('fb_signup_submit')) {
+            w4 = grecaptcha.render('fb_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('apple_login_submit')) {
+            w5 = grecaptcha.render('apple_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('apple_signup_submit')) {
+            w6 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
 	};
 </script>
 
