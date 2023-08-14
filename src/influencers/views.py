@@ -228,6 +228,7 @@ class InfluencerView(BaseLandingView):
                 translated_lang = ['en', 'ja']
                 if user_language not in translated_lang:
                     user_language = 'en'
+                    set_lang(request, lang=user_language)
                 catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall)
@@ -252,9 +253,13 @@ class InfluencerView(BaseLandingView):
                             if membership not in package_of_discount_code:
                                 memberships.remove(membership)
             print(f'user_language={user_language}')
-            language_code = self.get_language_code(request, influencer.country)
-            order_description = ORDER_DESCRIPTION.get(language_code)
-            order_description_short = ORDER_DESCRIPTION_SHORT.get(language_code)
+            order_description = {}
+            order_description_short = {}
+            language_code = user_language
+            if influencer.country and influencer.country.upper() not in ('EN', 'ALL') and template != 'promo_campaigns/influencer/premium.html':
+                language_code = self.get_language_code(request, influencer.country)
+                order_description = ORDER_DESCRIPTION.get(language_code)
+                order_description_short = ORDER_DESCRIPTION_SHORT.get(language_code)
             if not order_description:
                 order_description = ORDER_DESCRIPTION.get(user_language)
                 order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
