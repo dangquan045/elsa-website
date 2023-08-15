@@ -13,7 +13,7 @@
 }
 
 @media (min-width: 769px) {
-    .section-benefit-sa .section__text h1,p {
+    .section-benefit-sa .section__text h1, .section-benefit-sa .section__text p {
         text-align: left;
     }
 
