@@ -29,6 +29,7 @@ class InfluencerView(BaseLandingView):
     lang_by_country = COUNTRY_LANGUAGE_MAP
     payment_url = VN_AFFILIATE_PAYMENT
     using_catalog = False
+    INFINDO_REDIRECT = ('sacha', 'dave', 'zahid', 'syarif', 'desiurdianti', 'qania', 'dennis', 'gurukumrd', 'discoveryenglish', 'austina', 'diera', 'ryan', 'erika', 'satu', 'juannazhen', 'gritteagatha', 'eno', 'kezia', 'miracle', 'ezahazami', 'nailafarhana2', 'puriviera', 'keluargabahagia', 'samuelray', 'maryamqonita', 'junarasunyi', 'handokotjung', 'mfaizghifari', 'geraldvincentt', 'prajaelfikri', 'paramasuteja', 'genesiasynclaire', 'yunisetya', 'englishwithkaridho', 'eccyabla', 'akikolahitani', 'msdinda', 'niaghania', 'zhafira', 'englishfess_', 'ulinaci', 'ladybossproject.id', 'hrdbacot', 'bangjoe', 'andrianpermadi', 'peachyliv', 'rykaww', 'improveenglishcourse', 'ricaasrosa', 'rifamulyawan', 'aisharizqy', 'deramelia', 'haiirene', 'ilhamsaheri', 'monarizqa', 'missririn', 'ieltspresso', 'fachruqi', 'blendosboo', 'entafadila', 'sourvive', 'fathiafairuza', 'ELSAINSTAGRAMINDO', 'shanonjustin', 'pinkybilika', 'wiwifau', 'fadiahmukhsen', 'elisabetguwanto', 'chelseapotts', 'zulfazida', 'tipspedia', 'aaronsenglish', 'fahrudin', 'cariuangyok', 'indahshafira', 'cellinewijaya', 'englishvit', 'taeyangkulture', 'dinikopi', 'coachlika', 'yourjwaa', 'englishstudio', 'sellyshafira', 'arkademi', 'nadiaamalia', 'latifaskaa', 'randi', 'jerhemyowen', 'vicario', 'didit', 'asumsi', 'yot', 'sch', 'ntang', 'Renestudie', 'irwan', 'zelynafah', 'rio', 'lavina', 'eranitri', 'ELSATWITTERINDO', 'arpi', 'estherlubis', 'idaa', 'arum', 'akasa', 'wai', 'budiharjo', 'alfi', 'kinara', 'ardi', 'mestara', 'rivalni', 'Mujab', 'asti', 'ngomu', 'flo', 'deviyuliana', 'bangroy', 'taranggita', 'ryandwana', 'aqila', 'bp', 'namira', 'senja', 'fryadivams')
 
     def get_language_code(self, request, country):
         lang = self.lang_by_country.get(country, request.LANGUAGE_CODE)
@@ -151,6 +152,8 @@ class InfluencerView(BaseLandingView):
                     )
                 return HttpResponseNotFound('<h1>Promotion stopped</h1>')
                 # raise ValueError('Inactive influencer!')
+            if influencer_id in self.INFINDO_REDIRECT:
+                return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':
