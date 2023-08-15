@@ -142,13 +142,9 @@ class InfluencerView(BaseLandingView):
 
     def get(self, request, influencer_id):
         try:
-            if influencer_id in self.INFINDO_REDIRECT:
-                return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
-
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id)
             )
-
             if not influencer.active:
                 if influencer.inactive_redirect_link:
                     return redirect(
@@ -156,6 +152,8 @@ class InfluencerView(BaseLandingView):
                     )
                 return HttpResponseNotFound('<h1>Promotion stopped</h1>')
                 # raise ValueError('Inactive influencer!')
+            if influencer_id in self.INFINDO_REDIRECT:
+                return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':
