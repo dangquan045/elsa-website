@@ -142,12 +142,12 @@ class InfluencerView(BaseLandingView):
 
     def get(self, request, influencer_id):
         try:
+            if influencer_id in self.INFINDO_REDIRECT:
+                return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
+
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id)
             )
-
-            if influencer_id in self.INFINDO_REDIRECT:
-                return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
 
             if not influencer.active:
                 if influencer.inactive_redirect_link:
