@@ -41,7 +41,7 @@
         top: 73em;
     }
     .accordion .active {
-        border: 1px solid #29F4FF;
+        border-color: #29F4FF;
     }
     .accordion__item {
         display: flex;
@@ -51,6 +51,7 @@
         gap: 0.8em;
         flex: 1 0 0;
         border-radius: 0.4em 2.4em 2.4em 2.4em;
+        border: 1px solid #29f4ff00;
         background: var(--alpha-white-10, rgba(255, 255, 255, 0.10));
         width: 29.5em;
     }
