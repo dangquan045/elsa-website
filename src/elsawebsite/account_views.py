@@ -140,6 +140,14 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         session_context['note'] = 'Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study.'
         session_context['error'] = error
         return render(request, template_redeem, session_context)
+    elif response.status_code == 401:
+        try:
+            error = json.loads(response.text)['message']
+        except:
+            error = response.text
+            return render(request, template_login,
+                        {'error': ugettext_lazy('Invalid Session, please login again!'),
+                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
     elif 500 <= response.status_code < 600:  # 5xx
         backend_notification(VOUCHER_URL, response.status_code, message=response.text)
         session_context['error'] = sorry_message
