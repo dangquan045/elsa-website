@@ -673,7 +673,7 @@ where zl.created <= %s"""
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
 
 
-class ExportLeadFake(View):
+class CRMInsertLeadFake(View):
     @pf.run_async_in_thread
     def handle(self):
         try:
