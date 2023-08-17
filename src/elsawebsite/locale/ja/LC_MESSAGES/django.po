@@ -1519,22 +1519,22 @@ msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 ke
 msgstr "英語の発音を身につけるために必要な22の大切なスキルを網羅した%(elsa_info.number_of_lessons)s以上のレッスン。新しいレッスンも定期的に追加。"
 
 msgid "Ad-Free Experience"
-msgstr "広告なしの体験"
+msgstr "広告ゼロで利用可能"
 
 msgid "Detailed Speech Analysis"
-msgstr "詳細な音声分析"
+msgstr "高精度な音声分析"
 
 msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
 msgstr "私たちのAIテクノロジーは,あなたのスピーキングの長所と短所を把握し,改善のための最も重要な分野を特定することができます。"
 
 msgid "Customized Learning Plans"
-msgstr "カスタマイズされた学習プラン"
+msgstr "学習プランを個別にカスタマイズ"
 
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
 msgstr "私たちはあなたの英語の発音を常に再評価し,迅速な上達に役立つ,カスタマイズされた学習プランを毎日提供します。"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
-msgstr "ELSAは進捗状況を追跡するので,どこまで到達したかを確認できます。あなたは自分自身の成長の早さに驚くかもしれません。"
+msgstr "進捗状況を把握できるので、あなたの英語レベルがどのように成長しているかをリアルタイムで把握できます。成長の早さに驚くかも？"
 
 msgid "ELSA by the Numbers"
 msgstr "数字で見るELSA"
@@ -2176,7 +2176,7 @@ msgid "The main problem for people who are learning english is the lack of speak
 msgstr "英語を学習している人にとっての主な問題は,話す練習ができないことです。ELSAは,英語学習者が話すだけでなく,上手に話せるようにするための理想的なツールです。生徒全員に使ってもらっています！"
 
 msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
-msgstr "ELSA Speakは素晴らしいアプリで,どう言えばいいかわからない特定の単語の発音方法を知るのに役立ちます。"
+msgstr "日本のインフルエンサーや著名人から集めましょう。たむけんさんとかも欲しいかも。一先ず、ボニーさん、サカモトさん、すきとほるさん、ゆっくり救急医さんからコメントをいただきます。"
 
 msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
 msgstr "ELSA Speakを一言で表すと,「実用的」です。好きな時間に,好きな場所で練習できます。"
@@ -2659,7 +2659,7 @@ msgid "Available on mobile app"
 msgstr "モバイルアプリで利用可能"
 
 msgid "Real conversations, real progress"
-msgstr "本物の会話,本物の進歩"
+msgstr "「AI英会話講師」英会話レッスンを、最も手軽に"
 
 #, fuzzy
 msgid "Choose a scenario"
@@ -2674,7 +2674,7 @@ msgid "Speak!"
 msgstr ""
 
 msgid "Have a realistic conversation with ELSA AI on a topic of your choice!"
-msgstr "選択したトピックについて,ELSA AIとリアルな会話をしましょう！"
+msgstr "実際に英語を使うシーンを何度でも練習可能。実践の英会話力が向上します。"
 
 #, fuzzy
 msgid "Get feedback"
@@ -2698,31 +2698,31 @@ msgid "Download the ELSA Speak App"
 msgstr "ELSA Speakアプリをダウンロード"
 
 msgid "All your ELSA tools in one!"
-msgstr "すべてのELSAのツールが1つに！"
+msgstr "英会話学習の常識を変える「３つの機能」"
 
 msgid "New generative AI tutor: ELSA AI"
-msgstr "新しい生成AI講師:ELSA AI"
+msgstr "AIが英会話の先生に「ELSA AI」"
 
 msgid "All the benefits of ELSA Pro"
-msgstr "ELSA Proのすべての利点"
+msgstr "業界No1の発音矯正「ELSA PRO」"
 
 msgid "Live Speech Analyzer"
-msgstr "ライブスピーチアナライザー"
+msgstr "スピーチの分析に「スピーチアナライザー」"
 
 msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
-msgstr "<span>ELSA</span> <span>プレミアム</span><br>には何が含まれますか？"
+msgstr "<span>ELSA</span> プレミアムに含まれる機能"
 
 msgid "ELSA <span>Pro</span> features for everyday learning"
-msgstr "日常学習のための ELSA <span>Pro</span> の機能"
+msgstr "業界No1の発音矯正機能 <span>「ELSA PRO」</span>"
 
 msgid "<span>%(number)s+</span> lessons"
-msgstr "<span>%(number)s+</span> レッスン"
+msgstr "<span>%(number)s+</span> 種類以上のミニレッスン"
 
 msgid "Select a real-life scenario or situation"
-msgstr "実際のシナリオまたは状況を選択してください"
+msgstr "実際に英語を使うシーンを 疑似体験。実践力を磨きます"
 
 msgid "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
-msgstr "就職面接や世間話など,何でも練習しましょう。ELSA AIを使用して,今すぐカスタムの状況を作成し,ロールプレイを行いましょう。"
+msgstr "カフェでの注文、就職面接や世間話など、実際に英語を使うシーンを何度でも練習可能。実践の英会話力が向上します。"
 
 msgid "Start speaking English in minutes"
 msgstr "数分で英語を話し始めましょう"
@@ -2752,7 +2752,7 @@ msgid "SAVE ON PREMIUM TODAY"
 msgstr "今すぐプレミアムでお得に利用しましょう"
 
 msgid "Back to top"
-msgstr "トップに戻る"
+msgstr "ELSAプレミアムをお得に始めるのボタンに変更"
 
 #, fuzzy
 msgid "It"
@@ -2775,31 +2775,31 @@ msgid "Over <span>%(number)s</span> lessons are organized into the 22 key skills
 msgstr ""
 
 msgid "SAVE ON PREMIUM"
-msgstr "プレミアムでお得に"
+msgstr "「はじめてみる」に変更"
 
 msgid "<span>22</span> key skill categories"
-msgstr "<span>22</span> の主要なスキルのカテゴリー"
+msgstr "<span>22</span> 種類の発音レッスン"
 
 msgid "Pronunciation lessons"
 msgstr "発音レッスン"
 
 msgid "<span>NEW</span> lessons regularly"
-msgstr "<span>新しい</span> レッスンを定期的に"
+msgstr "定期的に追加される新レッスン"
 
 msgid "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
 msgstr "重要な言葉を強調し,聴衆の関心を引きつける方法であなた自身を表現しましょう。"
 
 msgid "Speak English Confidently with Ease"
-msgstr "自信を持って簡単に英語を話しましょう"
+msgstr "自信をもって話せる英語力を、あなたに。"
 
 msgid "<span>%(number)s+</span> bite-sized lessons"
-msgstr "<span>%(number)s+</span> の一口サイズのレッスン"
+msgstr "<span>%(number)s+</span> 種類以上のミニレッスン"
 
 msgid "ELSA Pro is ad-free to keep you focused and save time."
-msgstr "ELSA Proには広告が表示されないため,集中力を維持して時間を節約できます。"
+msgstr "集中していただくために、広告が一切表示されません。隙間時間で高いクオリティの英会話学習が可能です。"
 
 msgid "ELSA’s AI can assess your skill level to help focus your areas for improvement."
-msgstr "ELSAのAIはあなたのスキルレベルを評価し,改善すべき領域に焦点を当てるのに役立ちます。"
+msgstr "発音の専門家も認める、高度な発音分析機能。あなたの英会話レベルを分析し、改善するためのポイントを提示します。"
 
 msgid "ELSA constantly reassesses your English to customize daily learning plans."
-msgstr "ELSAはあなたの英語を常に再評価し,毎日の学習プランをカスタマイズします。"
+msgstr "あなたの英語力を常に分析しながら、毎日の学習プランを個別にカスタマイズ。あなただけのレッスンプランを構築します。"
