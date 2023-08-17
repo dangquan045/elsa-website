@@ -307,7 +307,10 @@ var onetimeStripeOrder = function (token) {
         ).fail(function (_xhr, _status, _error) {
             stopLoadingL();
             unlockStripeSubmit();
-            showUpgradeErrorModal();
+            if(_status && _status == 401)
+                showLoginModal()
+            else
+                showUpgradeErrorModal();
         });
     }
 };
