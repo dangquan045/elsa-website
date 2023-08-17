@@ -23,6 +23,7 @@ from elsawebsite.payment.paypal_payment import PayPal
 from elsawebsite.utils import email, s3, voucher_util, payment_portal, zoho
 from elsawebsite.utils.affiliate_tracking import AffiliateRerun, AccessTradeCPQL
 from elsawebsite.utils.gsheet import GsheetWriter, post_to_tracking_hubspot
+from elsawebsite.utils.zoho import create_lead_handler, break_quantity_memberships
 from helper import profile as pf
 from influencers.models import Influencer
 from third_parties.hubspot_tool.settings import HUBSPOT_API_KEY
@@ -652,14 +653,14 @@ class ClearCRMLeadFake(View):
 select id, membership, substring(name, 1, 30), email, substring(phone, 1, 11), lead_source, address, crmid_fake, deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, extra_crmid, flag, data from zohoelsa_leadsfake zl
 where zl.created <= %s"""
             delete_query = """DELETE from zohoelsa_leadsfake zl
-where zl.created <= %s"""
+where zl.flag = %s"""
             today = timezone.now()
             previous_week = today - timedelta(days=30)
             query_params = [previous_week.strftime('%Y-%m-%d')]
             with transaction.atomic():
                 with connection.cursor() as cursor:
                     cursor.execute(insert_query, query_params)
-                    cursor.execute(delete_query, query_params)
+                    cursor.execute(delete_query, [True])
             stop_time = tm.time()
             last_run = stop_time - start_time
             email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'Timing: {last_run}s', bcc_to_admins=False)
@@ -671,6 +672,88 @@ where zl.created <= %s"""
         self.handle()
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
 
+
+class CRMInsertLeadFake(View):
+    @pf.run_async_in_thread
+    def handle(self):
+        try:
+            insert_query = f"""
+                SELECT
+                    id, membership as package, name, email, phone, lead_source, utm_source, utm_campaign, utm_term, utm_content, discount_code as prefix, data->>'Amount' as amount, data->>'Discount_Code_Selling_Price' as discount_code, data->>'Package_Name' as package_name, data->>'order_info' as amount_dict
+                FROM zohoelsa_leadsfake zlf
+                WHERE zlf.flag = %s
+                LIMIT 10
+            """
+
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(insert_query, [False])
+                    leads = cursor.fetchall()
+                    if not leads:
+                        return HttpResponse("No records to export.")
+
+                    for lead in leads:
+                        SUBFORM_DATA = {
+                            "Order_Information" : []
+                        }
+                        if lead[14]:
+                            record_id = lead[0]
+                            order_info = json.loads(lead[14])
+                            membership = lead[1]
+                            quantity_dict = break_quantity_memberships(membership)
+
+                            for package_name, amount in order_info.get("amount_dict", {}).items():
+                                quantity = quantity_dict.get(package_name)
+                                _amount = amount / quantity
+                                pre_data = {
+                                    "Created_By": "ELSA VIETNAM",
+                                    "Package_Name": package_name,
+                                    "Price": round(_amount, 2),
+                                    "Quantity": quantity,
+                                    "Total_Amount": amount
+                                }
+                                SUBFORM_DATA["Order_Information"].append(pre_data)
+
+                            crm_insert_data = {
+                                "data": [{
+                                    "Package": lead[1],
+                                    "Last_Name": lead[2],
+                                    "Email": lead[3],
+                                    "Phone": lead[4],
+                                    "Lead_Source": lead[5],
+                                    "UTM_Source": lead[6],
+                                    "UTM_Campaign": lead[7],
+                                    "UTM_Term": lead[8],
+                                    "UTM_Content": lead[9],
+                                    "Discount_Code_Selling_Price": lead[10],
+                                    "Amount": int(lead[11]),
+                                    "Discount_Code": lead[12],
+                                    "Package_Name": lead[13],
+                                    **SUBFORM_DATA
+                                }]
+                            }
+
+                            try:
+                                crm_id = create_lead_handler(crm_insert_data)
+
+                                if crm_id:
+                                    update_query = f"""
+                                        UPDATE zohoelsa_leadsfake
+                                        SET flag = TRUE
+                                        WHERE id = %s
+                                    """
+                                    cursor.execute(update_query, [record_id])
+
+                            except Exception as e:
+                                logger.exception(f'create crm lead fail {lead[0]}')
+                                raise e
+
+        except Exception as e:
+            raise e
+
+    def get(self, request):
+        self.handle()
+        return HttpResponse(json.dumps({"message": "API called."}), status=200)
 
 class AccessTradeCPQLCron(View):
 
