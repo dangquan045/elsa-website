@@ -21,14 +21,14 @@
                             {% endif %}
                         </p>
                         <p class="{% if discount_percent and discount_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
-                            {{ price|intcomma:False|currency:prices.currency }}
+                            {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                         </p>
                         {% if discount_percent and discount_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
                                 <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                             </p>
                             <p class="price">
-                                {{ discount_prices|intcomma:False|currency:prices.currency }}
+                                {{ discount_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                             </p>
                         {% endif %}
                         <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
@@ -57,14 +57,14 @@
                             {% endif %}
                         </p>
                         <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
-                            {{ price|intcomma:False|currency:prices.currency }}
+                            {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                         </p>
                         {% if first_cycle_percent and first_cycle_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
                                 <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                             </p>
                             <p class="price">
-                                {{ first_cycle_prices|intcomma:False|currency:prices.currency }}
+                                {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                             </p>
                         {% endif %}
                         <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
