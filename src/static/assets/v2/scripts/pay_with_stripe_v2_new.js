@@ -416,10 +416,7 @@ function makeOnetimeOrder() {
                 } else {
                     stopLoadingL();
                     unlockStripeSubmit();
-                    if(_status && _status == 401)
-                        showLoginModal()
-                    else
-                        showUpgradeErrorModal();
+                    showUpgradeErrorModal();
                 }
             }
         ).fail(function (_xhr, _status, _error) {
