@@ -206,8 +206,6 @@ var payWithCardSubscription = function (token, json) {
         },
         success: function (data, _textStatus, _jQxhr) {
             // trackPayment();
-            console.log('jqXhr', jqXhr)
-            console.log('_textStatus', _textStatus)
             if (data.verify) {
                 window.location.href = data.verify
             } else if (data.id) {
@@ -218,10 +216,7 @@ var payWithCardSubscription = function (token, json) {
             stopLoadingL();
             unlockStripeSubmit();
         },
-        error: function (jqXhr, _textStatus, _errorThrown) {
-            console.log('jqXhr', jqXhr)
-            console.log('_textStatus', _textStatus)
-            console.log('_errorThrown',_errorThrown)
+        error: function (jqXhr, _textStatus, _errorThrown) {   
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
