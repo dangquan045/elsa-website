@@ -206,6 +206,8 @@ var payWithCardSubscription = function (token, json) {
         },
         success: function (data, _textStatus, _jQxhr) {
             // trackPayment();
+            console.log('jqXhr', jqXhr)
+            console.log('_textStatus', _textStatus)
             if (data.verify) {
                 window.location.href = data.verify
             } else if (data.id) {
@@ -217,6 +219,9 @@ var payWithCardSubscription = function (token, json) {
             unlockStripeSubmit();
         },
         error: function (jqXhr, _textStatus, _errorThrown) {
+            console.log('jqXhr', jqXhr)
+            console.log('_textStatus', _textStatus)
+            console.log('_errorThrown',_errorThrown)
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
@@ -303,10 +308,7 @@ var onetimeStripeOrder = function (token) {
         ).fail(function (_xhr, _status, _error) {
             stopLoadingL();
             unlockStripeSubmit();
-            if(_status && _status == 401)
-                showLoginModal()
-            else
-                showUpgradeErrorModal();
+            showUpgradeErrorModal();
         });
     }
 };
