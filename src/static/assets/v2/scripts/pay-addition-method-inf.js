@@ -133,7 +133,8 @@ var showLoginModal = function () {
         $("#js-elsa-signup").modal("show");
     } else {
         $("#js-elsa-signup").modal('hide');
-        showModal();
+        afterLoginCallback();
+        // showModal();
     }
 }
 
@@ -163,7 +164,9 @@ async function callEntitlementApi() {
 
 async function getUserTier() {
     try {
+        setLoadingStatus(true);
         let entitlmentData = await callEntitlementApi();
+        setLoadingStatus(false);
         if (entitlmentData == null) return 'free';
         else return entitlmentData?.tier?.code;
     } catch (error) {
