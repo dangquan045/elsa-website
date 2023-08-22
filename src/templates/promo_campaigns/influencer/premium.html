@@ -375,6 +375,8 @@
     var LEAD_SOURCE = "{{lead_source|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'en'}}";
+    var pageId = "{{page_id|default:''}}";
 </script>
 <!-- Modal Login-->
 {% include "vn/payment/section/login_api_form.html" %}
@@ -691,5 +693,5 @@
     });
 </script>
 {% include "vn/payment/section/clog.html" %}
-{% include "promo_campaigns/section/stripe_section.html" %}
+{% include "promo_campaigns/section/stripe_section_inf_premium.html" %}
 {% endblock %}
