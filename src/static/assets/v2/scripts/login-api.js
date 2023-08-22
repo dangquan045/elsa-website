@@ -361,7 +361,14 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
         timestamp: new Date().getTime(),
         lead_source: LEAD_SOURCE,
         discount_code: DISCOUNT_CODE,
-        query_string: getQueryString()
+        query_string: getQueryString(),
+        page: {
+            pathname: location.pathname,
+            pageId: windown.pageId || '',
+            language: windown.LANGUAGE_CODE || '',
+        }
+
+
     }
     localStorage.setItem("session_token", JSON.stringify(object));
 }
