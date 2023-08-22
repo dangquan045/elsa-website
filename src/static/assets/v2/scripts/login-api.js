@@ -365,7 +365,7 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
         page: {
             pathname: location.pathname,
             pageId: window.pageId || '',
-            language: windown.LANGUAGE_CODE || '',
+            language: window.LANGUAGE_CODE || '',
         }
 
 
