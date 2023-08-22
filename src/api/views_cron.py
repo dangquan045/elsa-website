@@ -716,7 +716,7 @@ class CRMInsertLeadFake(View):
 
                             crm_insert_data = {
                                 "data": [{
-                                    "Package": lead[1],
+                                    "Package": lead[1][0:120],
                                     "Last_Name": lead[2],
                                     "Email": lead[3],
                                     "Phone": lead[4],
@@ -728,7 +728,7 @@ class CRMInsertLeadFake(View):
                                     "Discount_Code_Selling_Price": lead[10],
                                     "Amount": int(lead[11]),
                                     "Discount_Code": lead[12],
-                                    "Package_Name": lead[13],
+                                    "Package_Name": lead[13][0:120],
                                     **SUBFORM_DATA
                                 }]
                             }

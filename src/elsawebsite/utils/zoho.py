@@ -438,6 +438,8 @@ def cache_get_lead_by_lead_id(lead_id):
             return cache_lead_info
 
     lead_info = get_lead_by_lead_id(lead_id)
+    if not lead_info:
+        return None
     crm_lead_info = json.loads(lead_info).get("data", [])
     if not crm_lead_info:
         return None
