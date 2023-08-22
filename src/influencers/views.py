@@ -304,6 +304,7 @@ class InfluencerView(BaseLandingView):
                 'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
                 'catalog_json_paywall': catalog_json_paywall,
                 'available_langs': available_langs,
+                'page_id': influencer_id
             }
             # logging.info(f'Influencer context {context}')
             return render(request, template, context)
