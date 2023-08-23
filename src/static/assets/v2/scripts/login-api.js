@@ -366,7 +366,9 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
             pathname: location.pathname,
             pageId: window.pageId || '',
             language: window.LANGUAGE_CODE || '',
-            country: window.country || 'US',
+            country: window.country || '',
+            currency: window.currency || '',
+            prices: prices
         }
 
 
