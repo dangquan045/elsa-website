@@ -2,7 +2,7 @@
 @media (max-width: 768px) {
     .testimonials {
         font-size: 11.5px;
-        margin-top: 13em;
+        margin-top: 24vw;
     }
     .testimonials .slider-item .testimonial {
         max-width: unset !important;
