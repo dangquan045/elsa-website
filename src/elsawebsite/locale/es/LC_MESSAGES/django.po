@@ -13,25 +13,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
-msgstr "El servicio no está disponible. Lamentamos este inconveniente. Por favor, inténtelo de nuevo más tarde."
+msgstr "El servicio no está disponible. Lamentamos este inconveniente. Por favor, inténtalo de nuevo más tarde."
 
 #, fuzzy
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr "No podemos encontrar su cuenta. Por favor, inténtelo de nuevo más tarde."
 
-#, fuzzy
 msgid "Fail to login with facebook, please try again!"
-msgstr "Fallo en el inicio de sesión con facebook, por favor, inténtalo de nuevo."
+msgstr "Fallo en el inicio de sesión con Facebook, por favor, inténtalo de nuevo."
 
 msgid "Missing email or password"
 msgstr "Falta el correo electrónico o la contraseña"
 
-#, fuzzy
 msgid "Email already exists. Please sign in."
-msgstr "Este correo electrónico ya existe. Por favor, inicie sesión."
+msgstr "Este correo electrónico ya existe. Por favor, inicia sesión."
 
 msgid "Please try again without special characters in your password."
-msgstr "Por favor, inténtelo de nuevo sin caracteres especiales en su contraseña."
+msgstr "Por favor, inténtelo de nuevo sin caracteres especiales en la contraseña."
 
 msgid "Losing session, please login again!"
 msgstr "La sesión ha caducado, vuelva a conectarse."
@@ -914,7 +912,7 @@ msgid "Welcome! Sign up now to start learning!"
 msgstr "Bem-vindo. Regístrese ahora para aprender."
 
 msgid "Sign up with facebook"
-msgstr "Registrate con Facebook"
+msgstr "Regístrate con Facebook"
 
 msgid "Your name"
 msgstr "Su nombre"
@@ -944,7 +942,7 @@ msgid "Why do we ask for your payment now?"
 msgstr "¿Por qué pedimos esta información?"
 
 msgid "Select a payment method"
-msgstr "Seleccione un método de pago"
+msgstr "Selecciona un método de pago"
 
 msgid "Email (Add email address to receives invoices)"
 msgstr "Correo electrónico (Añadir la dirección de correo electrónico para recibir las facturas)"
@@ -965,8 +963,9 @@ msgid "Error"
 msgstr "Error"
 
 msgid "Please login and try again later."
-msgstr "Inicie sesión e inténtelo de nuevo más tarde."
+msgstr "Inicia sesión e inténtalo de nuevo más tarde."
 
+#, fuzzy
 msgid "Congratulations on your commitment to improve your English speaking skills!"
 msgstr "La mejor manera de mejorar tus habilidades para hablar inglés."
 
@@ -992,7 +991,7 @@ msgstr ""
 
 #, fuzzy
 msgid "CLICK TO<br>DOWNLOAD"
-msgstr ""
+msgstr "Haz clic para descargar"
 
 #, fuzzy
 msgid "ELSA - Redeem Your Voucher!"
@@ -1376,9 +1375,8 @@ msgstr ""
 msgid "Functions"
 msgstr ""
 
-#, fuzzy
 msgid "Free"
-msgstr ""
+msgstr "Gratis"
 
 #, fuzzy
 msgid "PRO"
@@ -1586,9 +1584,8 @@ msgstr ""
 msgid "Days"
 msgstr "Dias"
 
-#, fuzzy
 msgid "Mins"
-msgstr ""
+msgstr "Mins"
 
 msgid "Why ELSA Pro?"
 msgstr "¿Por qué ELSA Pro?"
@@ -1625,7 +1622,7 @@ msgstr "Hemos creado más de 7,100 lecciones que están organizadas en las 22 ha
 
 #, fuzzy
 msgid "Ad-Free"
-msgstr ""
+msgstr "Sin anuncios"
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Tu tiempo es valioso. La experiencia sin anuncios de ELSA Pro te ayudará a mantenerte concentrado y a completar las lecciones más rápidamente."
@@ -1704,7 +1701,7 @@ msgid "Tools to Track Your Progress and Achievements"
 msgstr "Herramientas para seguir tu progreso y tus logros"
 
 msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr "Más de %(elsa_info.number_of_lessons)s lecciones están organizadas en las 22 habilidades clave necesarias para dominar la pronunciación inglesa, con nuevas lecciones añadidas regularmente."
+msgstr "Más de %(elsa_info.number_of_lessons)s lecciones están organizadas en las 22 habilidades clave necesarias para dominar la pronunciación en inglés con nuevas lecciones añadidas regularmente."
 
 msgid "Ad-Free Experience"
 msgstr "Experiencia sin anuncios"
@@ -1812,45 +1809,36 @@ msgstr "Sí"
 msgid "Confirm"
 msgstr ""
 
-#, fuzzy
 msgid "This field is required."
-msgstr ""
+msgstr "Este campo es obligatorio"
 
-#, fuzzy
 msgid "Enter at least {0} characters"
-msgstr ""
+msgstr "Ingrese al menos {0} caracteres"
 
 #, fuzzy
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
 msgstr ""
 
-#, fuzzy
 msgid "The password can not contain any part of you provided email address."
-msgstr ""
+msgstr "La contraseña no tener ninguna parte de tu correo electrónico."
 
-#, fuzzy
 msgid "Please enter a valid email address."
-msgstr ""
+msgstr "Por favor, ingresa un correo electrónico válido."
 
-#, fuzzy
 msgid "Please enter the same value again."
-msgstr ""
+msgstr "Por favor, ingresa el mismo valor de nuevo."
 
-#, fuzzy
 msgid "CVC is invalid!"
-msgstr ""
+msgstr "EL CVC es inválido"
 
-#, fuzzy
 msgid "Credit card is invalid!"
-msgstr ""
+msgstr "Tarjeta de crédito inválida"
 
-#, fuzzy
 msgid "Card Expired!"
-msgstr ""
+msgstr "Tarjeta expirada"
 
-#, fuzzy
 msgid "ADD CREDIT OR DEBIT CARD"
-msgstr ""
+msgstr "AÑADIR CRÉDITO O DÉBITO"
 
 msgid "Start my 7-day Free Trial"
 msgstr "Comenzar prueba gratis de 7 días"
@@ -2266,7 +2254,7 @@ msgstr "¿Ya tienes una cuenta?"
 
 #, fuzzy
 msgid "OR"
-msgstr ""
+msgstr "O"
 
 msgid "Name"
 msgstr "Nombre"
@@ -2311,11 +2299,10 @@ msgid "Pay with xendit"
 msgstr ""
 
 msgid "Start your %(trial_days)s-day Free Trial"
-msgstr "Comience su prueba gratuita de %(trial_days)s días"
+msgstr "Comienza su prueba gratuita de %(trial_days)s días"
 
-#, fuzzy
 msgid "Next billing cycle price %(dprice)s"
-msgstr ""
+msgstr "El precio inicial con descuento es %(dprice)s"
 
 #, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
@@ -2397,10 +2384,10 @@ msgid "Having ELSA is like having one native friend, who’s willing to show you
 msgstr "Tener a ELSA es como tener un amigo nativo, que está dispuesto a mostrarte la forma correcta de pronunciar las palabras 24/7. ELSA me muestra hasta qué punto pronuncio bien, y puedo repetir las líneas una y otra vez tantas veces como quiera hasta que me sienta cómodo. Me da revisiones de pronunciación exhaustivas que me permiten saber en qué soy bueno y en qué áreas necesito trabajar. El feedback de pronunciación de ELSA es impresionante"
 
 msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
-msgstr "El principal problema de las personas que están aprendiendo inglés es la falta de práctica oral. ELSA es la herramienta ideal no sólo para que la gente hable, sino para que hable bien. Yo lo utilizo con todos mis alumnos."
+msgstr "El principal problema de las personas que están aprendiendo inglés es la falta de práctica oral. ELSA es la herramienta ideal no solo para que la gente hable, sino para que hable bien. Yo lo utilizo con todos mis alumnos."
 
 msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
-msgstr "Elsa Speak es excelente, me ayuda a aprender cómo pronunciar algunas palabras específicas con las que tengo dificultad."
+msgstr "ELSA Speak es excelente, me ayuda a aprender cómo pronunciar algunas palabras específicas con las que tengo dificultad."
 
 msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
 msgstr "La palabra que resume Elsa Speak es practicidad, puedo practicar en el momento y lugar que quiera."
@@ -2420,11 +2407,9 @@ msgstr "Podría decirse que ELSA es una aplicación que perfecciona lo que he es
 msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
 msgstr "Es la primera vez que uso una aplicación para aprender inglés en un smartphone y me ayuda mucho a practicar la pronunciación correcta del inglés, sobre todo en términos médicos, hay muchos términos muy variados, todos ellos los aprendo desde la palma de mi mano a un coste muy asequible."
 
-#, fuzzy
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr ""
 
-#, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Hoy se efectúa un pago de %(intro_price)s. Después se efectuará un pago recurrente de %(price)s en las siguientes fechas de facturación a partir del <span class=\"date\"></span>. Se puede cancelar en cualquier momento. Al hacer clic en 'Subscribirme' aceptas nuestras <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Condiciones del Servicio</a> y autorizas este cobro recurrente."
 
@@ -2778,7 +2763,6 @@ msgstr ""
 msgid "Start your free %(trial_days)s days"
 msgstr ""
 
-#, fuzzy
 msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
 msgstr ""
 
@@ -2846,7 +2830,6 @@ msgstr ""
 msgid "By Global Learners"
 msgstr ""
 
-#, fuzzy
 msgid "Why ELSA Premium?"
 msgstr ""
 
@@ -2857,3 +2840,176 @@ msgstr ""
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
 msgstr ""
+
+#, fuzzy
+msgid "Copyright ©%(year)s ELSA, All rights reserved"
+msgstr ""
+
+#, fuzzy
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgstr ""
+
+#, fuzzy
+msgid "What is ELSA <span>Premium?<span>"
+msgstr ""
+
+#, fuzzy
+msgid "New AI-powered feature plus all the benefits of Pro and Speech Analyzer Web."
+msgstr ""
+
+#, fuzzy
+msgid "Make rapid progress with <span>ELSA</span> <span>Premium?<span>"
+msgstr ""
+
+#, fuzzy
+msgid "<span>Pro</span> benefits to meet basic learning needs"
+msgstr ""
+
+msgid "Available on mobile app"
+msgstr "Disponible en la aplicación móvil"
+
+msgid "Real conversations, real progress"
+msgstr "Conversaciones reales, progresos reales"
+
+#, fuzzy
+msgid "Choose a scenario"
+msgstr ""
+
+#, fuzzy
+msgid "Practice recommended scenarios, or create your own by describing the context and the situation of the role play to ELSA AI."
+msgstr ""
+
+#, fuzzy
+msgid "Speak!"
+msgstr ""
+
+msgid "Have a realistic conversation with ELSA AI on a topic of your choice!"
+msgstr "¡Ten una conversación realista con ELSA AI sobre un tema de tu elección!"
+
+#, fuzzy
+msgid "Get feedback"
+msgstr ""
+
+msgid "Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
+msgstr "Una vez que termina el juego de roles, ELSA AI se convierte en un tutor de inglés y te brinda comentarios detallados sobre tu desempeño."
+
+#, fuzzy
+msgid "Develop your communication skills with <span>Speech Analyzer</span>"
+msgstr ""
+
+#, fuzzy
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
+msgstr ""
+
+msgid "Available on website"
+msgstr "Disponible en el sitio web"
+
+msgid "Download the ELSA Speak App"
+msgstr "Descarga la aplicación ELSA Speak"
+
+msgid "All your ELSA tools in one!"
+msgstr "Todas tus herramientas de ELSA en una."
+
+msgid "New generative AI tutor: ELSA AI"
+msgstr "Nuevo tutor de IA generativa: ELSA AI"
+
+msgid "All the benefits of ELSA Pro"
+msgstr "Todos los beneficios de ELSA Pro"
+
+msgid "Live Speech Analyzer"
+msgstr "Speech Analyzer en directo"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
+msgstr "¿Qué incluye <br><span>ELSA</span> <span>Premium?</span>"
+
+msgid "ELSA <span>Pro</span> features for everyday learning"
+msgstr "Funciones de ELSA <span>Pro</span> para el aprendizaje diario"
+
+msgid "<span>%(number)s+</span> lessons"
+msgstr "<span>%(number)s+</span> lecciones"
+
+msgid "Select a real-life scenario or situation"
+msgstr "Elige un escenario o situación de la vida real"
+
+msgid "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
+msgstr "Practica entrevistas de trabajo, charlas informales, o lo que quieras. Crea tu situación personalizada y juega un papel hoy con ELSA AI."
+
+msgid "Start speaking English in minutes"
+msgstr "Comienza a hablar en inglés en minutos"
+
+msgid "Keep getting better with live feedback"
+msgstr "Sigue mejorando con comentarios en vivo"
+
+msgid "Get feedback live or from a recording with <span>Speech Analyzer</span>"
+msgstr "Obtén comentarios en vivo o de una grabación con <span>Speech Analyzer</span>"
+
+msgid "This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation."
+msgstr "Esta herramienta potente monitorea y analiza tu habla durante videollamadas, presentaciones, entrevistas o simplemente en conversaciones."
+
+msgid "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence"
+msgstr "Identifica tus sonidos más desafiantes y aprende a hablar inglés con claridad y confianza"
+
+msgid "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease"
+msgstr "Toma conciencia de lo que interrumpe el flujo de tu discurso. Enfrenta tus desafíos y entrega tus ideas con facilidad"
+
+msgid "Make yourself understood in the way you intend to and build your credibility"
+msgstr "Hazte entender de la manera que pretendes y construye tu credibilidad"
+
+msgid "Expand your vocabulary and beyond"
+msgstr "Expande tu vocabulario y más allá"
+
+msgid "SAVE ON PREMIUM TODAY"
+msgstr "AHORRA EN PREMIUM HOY"
+
+msgid "Back to top"
+msgstr "Volver al inicio"
+
+#, fuzzy
+msgid "It"
+msgstr ""
+
+#, fuzzy
+msgid "New AI-powered feature"
+msgstr ""
+
+#, fuzzy
+msgid "All the benefits of Pro"
+msgstr ""
+
+#, fuzzy
+msgid "Speech Analyzer"
+msgstr ""
+
+#, fuzzy
+msgid "Over <span>%(number)s</span> lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr ""
+
+msgid "SAVE ON PREMIUM"
+msgstr "AHORRA EN PREMIUM"
+
+msgid "<span>22</span> key skill categories"
+msgstr "<span> 22 </span> categorías de habilidades clave"
+
+msgid "Pronunciation lessons"
+msgstr "Clases de pronunciación"
+
+msgid "<span>NEW</span> lessons regularly"
+msgstr "<span>NUEVAS</span> lecciones con regularidad"
+
+msgid "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
+msgstr "Ponle énfasis en las palabras importantes y exprésate de una manera que mantenga a tu audiencia comprometida"
+
+msgid "Speak English Confidently with Ease"
+msgstr "Habla inglés con confianza y facilidad"
+
+msgid "<span>%(number)s+</span> bite-sized lessons"
+msgstr "<span>%(number)s</span> lecciones breves"
+
+msgid "ELSA Pro is ad-free to keep you focused and save time."
+msgstr "ELSA Pro no tiene publicidad para que te mantengas concentrado y ahorrar tiempo"
+
+msgid "ELSA’s AI can assess your skill level to help focus your areas for improvement."
+msgstr "La IA de ELSA puede evaluar tu nivel de habilidad para ayudarte a centrarte en tus áreas de mejora."
+
+msgid "ELSA constantly reassesses your English to customize daily learning plans."
+msgstr "ELSA reevalúa constantemente tu nivel de inglés para personalizar los planes de aprendizaje diarios."

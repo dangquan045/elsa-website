@@ -21,7 +21,7 @@ class Influencer(models.Model):
     influencer_id = models.CharField(max_length=100, primary_key=True)
     paypal_id = models.CharField(max_length=100, null=True)
     gsheet_id = models.CharField(max_length=200, null=True)
-    default_discount_code = models.CharField(max_length=25)
+    default_discount_code = models.CharField(max_length=200)
     discount_code = models.CharField(max_length=300)
     influencer_name = models.CharField(max_length=100, null=True)
     template = models.CharField(max_length=200, default=None, null=True, blank=True)
