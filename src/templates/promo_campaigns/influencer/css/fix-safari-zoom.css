@@ -1,0 +1,61 @@
+@media (min-width: 769px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 5.33px);
+    }
+}
+
+@media (min-width: 800px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 5.55px);
+    }
+}
+
+@media (min-width: 900px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 6.25px);
+    }
+}
+@media (min-width: 1000px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 6.94px);
+    }
+}
+
+@media (min-width: 1100px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 7.63px);
+    }
+}
+
+@media (min-width: 1200px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 8.33px);
+    }
+}
+
+@media (min-width: 1300px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 9.02px);
+    }
+}
+
+@media (min-width: 1350px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: min(0.6944444444vw, 9.37px);
+    }
+}
+
+@media (min-width: 1440px) {
+    .section {
+        /*font-size: 10px;*/
+        font-size: 0.6944444444vw;
+    }
+}
