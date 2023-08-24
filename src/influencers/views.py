@@ -229,7 +229,7 @@ class InfluencerView(BaseLandingView):
             catalog_json_paywall = {}
             available_langs = ''
             if price_catalog or template == 'promo_campaigns/influencer/premium.html':
-                translated_lang = ['en', 'ja']
+                translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
                     set_lang(request, lang=user_language)
