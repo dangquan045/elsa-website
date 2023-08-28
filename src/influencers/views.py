@@ -97,10 +97,11 @@ class InfluencerView(BaseLandingView):
             user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
         catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
 
-    def get_prices_from_json_paywall(self, catalog_json_paywall):
+    def get_prices_from_json_paywall(self, catalog_json_paywall, lang='en', country='US'):
         prices = {
             "version": "catalog",
-            "lang": "en",
+            "lang": lang,
+            "country": country,
             "discount_code": "",
             "currency": "usd",
             "base_prices": {},
@@ -228,13 +229,14 @@ class InfluencerView(BaseLandingView):
             catalog_json_paywall = {}
             available_langs = ''
             if price_catalog or template == 'promo_campaigns/influencer/premium.html':
-                translated_lang = ['en', 'ja']
+                translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
                     set_lang(request, lang=user_language)
                 catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
-                prices = self.get_prices_from_json_paywall(catalog_json_paywall)
+                prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
+                self.currency = prices['currency']
                 # _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
                 # _available_langs = [l for l in _available_langs if l in translated_lang]
                 available_langs = ','.join(translated_lang)

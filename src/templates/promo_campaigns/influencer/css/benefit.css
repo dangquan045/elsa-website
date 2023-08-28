@@ -4,36 +4,49 @@
     margin-top: 10em;
     display: flex;
     justify-content: center;
+    width: 80vw;
+    flex-direction: column;
+    align-items: center;
 }
-.section-benefit .section__image {
+
+.section-benefit .section__image1 {
     position: absolute;
-    width: 115em;
+    width: 100%;
+    height: calc(100% + 50px);
     z-index: 1;
     left: 0;
-    top: 3em;
+    top: 1.4vw;
 }
 .section-benefit .section__image2 {
     position: absolute;
-    top: 213.6em;
+    top: calc(100% + 40px);
     z-index: 2;
+    width: 5vw;
 }
-.section-benefit .section__text h1 {
+
+/* @media (max-width: 1440px) {
+    .section-benefit .section__image2 {
+        top: 148vw;
+    }
+} */
+
+.section-benefit > .section__text h1 {
     text-align: center;
     position: relative;
     font-size: 3em;
     font-weight: 600;
     line-height: 1.33;
 }
-.section-benefit .section__text h1 br {
+.section-benefit > .section__text h1 br {
     display: none;
 }
-.section-benefit .section__text h1 span:first-child {
+.section-benefit > .section__text h1 span:first-child {
     font-weight: 300;
     letter-spacing: 0.1em;
     font-size: 1.2em;
     display: inline-block;
 }
-.section-benefit .section__text h1 span:last-child {
+.section-benefit > .section__text h1 span:last-child {
     background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
     font-weight: 500;
     padding: 0.15em 0.4em;

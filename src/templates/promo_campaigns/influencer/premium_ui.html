@@ -128,11 +128,20 @@
             font-size: 0.6944444444vw;
             z-index: 2;
             position: relative;
-            margin-left: var(--section-margin-dk, 14.4em);
-            margin-right: var(--section-margin-dk, 14.4em);
-            padding-left: var(--section-padding-dk, 8em);
-            padding-right: var(--section-padding-dk, 8em);
+            width: 80vw;
+            margin-left: auto;
+            margin-right: auto;
+            /* margin-left: var(--section-margin-dk, 14.4em);
+            margin-right: var(--section-margin-dk, 14.4em); */
+            /* padding-left: var(--section-padding-dk, 8em);
+            padding-right: var(--section-padding-dk, 8em); */
             color: white;
+        }
+        .section {
+            width: 68.9vw;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
         }
         section {
             color: white;
@@ -159,10 +168,7 @@
                 font-size: 2.415458937vw;
             }
             .section {
-                margin-left: var(--section-margin-mb, 1.6em);
-                margin-right: var(--section-margin-mb, 1.6em);
-                padding-left: var(--section-padding-mb, 0em);
-                padding-right: var(--section-padding-mb, 0em);
+                width: 92.27vw;
             }
             .mobile-only {
                 display: block;
@@ -247,6 +253,8 @@
         {% include "promo_campaigns/influencer/css/benefit-ai-mb.css" %}
         {% include "promo_campaigns/influencer/css/benefit-sa-mb.css" %}
         {% include "promo_campaigns/influencer/css/testimonial-mb.css" %}
+
+        {% include "promo_campaigns/influencer/css/fix-safari-zoom.css" %}
     </style>
     {% block payment_css %}{% endblock %}
     {% block with_image_css %}{% endblock %}
@@ -282,9 +290,6 @@
 {% include "promo_campaigns/influencer/section/premium_hero.html" %}
 {% include "promo_campaigns/influencer/section/new/what_is_premium.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit.html" %}
-{% include "promo_campaigns/influencer/section/new/benefit-pro.html" %}
-{% include "promo_campaigns/influencer/section/new/benefit-ai.html" %}
-{% include "promo_campaigns/influencer/section/new/benefit-sa.html" %}
 {% include "promo_campaigns/influencer/section/new/testimonial.html" %}
 {% include "promo_campaigns/influencer/section/new/footer.html" %}
 {% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
