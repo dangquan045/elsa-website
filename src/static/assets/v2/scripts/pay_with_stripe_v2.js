@@ -419,7 +419,10 @@ function makeOnetimeOrder() {
         ).fail(function (_xhr, _status, _error) {
             stopLoadingL();
             unlockStripeSubmit();
-            showUpgradeErrorModal();
+            if(_status && _status == 401)
+                showLoginModal()
+            else
+                showUpgradeErrorModal();
         });
     }
 
@@ -540,7 +543,10 @@ function makeSubscriptionOrder() {
                 });
             }
         }).fail(function (_xhr, _status, _error) {
-            showUpgradeErrorModal();
+            if(_status && _status == 401)
+                showLoginModal()
+            else
+                showUpgradeErrorModal();
         });
     }
 

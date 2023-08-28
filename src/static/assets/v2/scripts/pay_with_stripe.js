@@ -216,7 +216,7 @@ var payWithCardSubscription = function (token, json) {
             stopLoadingL();
             unlockStripeSubmit();
         },
-        error: function (jqXhr, _textStatus, _errorThrown) {
+        error: function (jqXhr, _textStatus, _errorThrown) {   
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
