@@ -726,7 +726,7 @@ class CRMInsertLeadFake(View):
                                     "UTM_Term": lead[8],
                                     "UTM_Content": lead[9],
                                     "Discount_Code_Selling_Price": lead[10],
-                                    "Amount": int(lead[11]),
+                                    "Amount": int(float(lead[11])),
                                     "Discount_Code": lead[12],
                                     "Package_Name": lead[13][0:120],
                                     **SUBFORM_DATA
