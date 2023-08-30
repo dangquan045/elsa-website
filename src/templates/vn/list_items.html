@@ -75,6 +75,33 @@
             </div>
             
         </div>
+        <div class="row">
+            {% if rows.has_other_pages %}
+            <div class="col-sm-7 col-md-offset-5 text-right">
+                <div class="dataTables_paginate paging_simple_numbers" id="datatable_paginate">
+                    <ul class="pagination">
+                        {% if rows.has_previous %}
+                            <li class="paginate_button previous"><a href="?page={{ rows.previous_page_number }}">Previous</a></li>
+                        {% else %}
+                            <li class="disabled paginate_button previous"><span>Previous</span></li>
+                        {% endif %}
+                        {% for i in rows.paginator.page_range %}
+                            {% if rows.number == i %}
+                                <li class="active paginate_button"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+                            {% else %}
+                                <li class="paginate_button"><a href="?page={{ i }}">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if rows.has_next %}
+                            <li class="paginate_button next"><a href="?page={{ rows.next_page_number }}">Next</a></li>
+                        {% else %}
+                            <li class="paginate_button next disabled"><span>Next</span></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+        </div>
         <div class='row'>
             <div class="col-md-12 table-responsive">
                 <table class="table table-striped table-bordered">
