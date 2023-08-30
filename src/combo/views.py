@@ -119,7 +119,7 @@ class Tool(View):
         today = timezone.now().date()
 
         page = request.GET.get('page', 1)
-        page_size = request.GET.get('page_size', 100)
+        page_size = request.GET.get('page_size', 50)
 
         rows = self.query().values('id', *self.keys).order_by('created')
         print(rows)
