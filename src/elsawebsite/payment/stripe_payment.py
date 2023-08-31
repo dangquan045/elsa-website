@@ -203,6 +203,7 @@ class StripeSubNotify(BaseStripePayment):
                             }
                         else:
                             package_dict[name]['vouchers'] += voucher_dict_bogo[name]
+                # TODO: send email success sub
                 voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
         elif event == 'Refunded':
             package_dict[membership]['amount'] = -amount

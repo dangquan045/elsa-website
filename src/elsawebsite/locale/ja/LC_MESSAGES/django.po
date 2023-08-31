@@ -2705,7 +2705,7 @@ msgid "New generative AI tutor: ELSA AI"
 msgstr "AIが英会話の先生に「ELSA AI」"
 
 msgid "All the benefits of ELSA Pro"
-msgstr "業界No1の発音矯正「ELSA PRO"
+msgstr "業界No1の発音矯正「ELSA PRO」"
 
 msgid "Live Speech Analyzer"
 msgstr "スピーチの分析に「スピーチアナライザー」"
