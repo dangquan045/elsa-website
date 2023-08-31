@@ -203,7 +203,6 @@ class StripeSubNotify(BaseStripePayment):
                             }
                         else:
                             package_dict[name]['vouchers'] += voucher_dict_bogo[name]
-                # TODO: send email success sub
                 voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
         elif event == 'Refunded':
             package_dict[membership]['amount'] = -amount
@@ -254,19 +253,27 @@ class StripeSubNotify(BaseStripePayment):
 
     def get_email_confirmation_template(self, event, product_type):
         subject, template = '', ''
+        mapp = {
+            'premium': 'Elsa Premium',
+            'elsa_pro': 'Elsa Pro',
+            'elsa_speak': 'Elsa Pro',
+            'speech_analyzer': 'Speech Analyzer',
+            'ai_role_play': 'AI Role Play',
+            'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
+        }
+        if event == 'TrialStarted':
+            subject = f'Your Free Trial to {mapp.get(product_type, "ELSA Pro")} starts now!'
+        elif event == 'NewSubscription':
+            subject = f'{mapp.get(product_type, "ELSA Pro")} Purchase Confirmation'
         if product_type == 'premium':
             if event == 'TrialStarted':
-                subject = 'Your Free Trial to Elsa Pro+Speech Analyzer starts now!'
                 template = 'sub-stripe-trial-premium'
             elif event == 'NewSubscription':
-                subject = 'Elsa Pro+Speech Analyzer Purchase Confirmation'
                 template = 'sub-stripe-new-premium'
         else:
             if event == 'TrialStarted':
-                subject = 'Your Free Trial to Elsa Pro starts now!'
                 template = 'sub-stripe-trial'
             elif event == 'NewSubscription':
-                subject = 'ELSA Pro Purchase Confirmation'
                 template = 'sub-stripe-new'
         return subject, template
 
@@ -331,18 +338,27 @@ class StripeSubNotify(BaseStripePayment):
                 # template = 'sub-stripe-trial'
                 alternative_start_date = datetime.datetime.utcnow()
                 alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
-                if membership.startswith('one_year'):
-                    membership_name = 'annual'
-                elif membership.startswith('two_years'):
-                    membership_name = '2-year'
-                elif membership.startswith('six_months'):
-                    membership_name = '6-month'
-                elif membership.startswith('three_months'):
-                    membership_name = '3-month'
-                elif membership.startswith('one_month'):
-                    membership_name = '1-month'
+
+                if data.get('interval_type') == 'year' and data.get('interval_count'):
+                    if data.get('interval_count') == 1:
+                        membership_name = 'annual'
+                    else:
+                        membership_name = f"{data.get('interval_count')}-year"
+                elif data.get('interval_type') == 'month' and data.get('interval_count'):
+                    membership_name = f"{data.get('interval_count')}-month"
                 else:
-                    membership_name = '1-day'
+                    if membership.startswith('one_year'):
+                        membership_name = 'annual'
+                    elif membership.startswith('two_years'):
+                        membership_name = '2-year'
+                    elif membership.startswith('six_months'):
+                        membership_name = '6-month'
+                    elif membership.startswith('three_months'):
+                        membership_name = '3-month'
+                    elif membership.startswith('one_month'):
+                        membership_name = '1-month'
+                    else:
+                        membership_name = '1-day'
 
                 self.send_email_sub_stripe(customer_name, customer_email, template, subject,
                                            **{'membership': membership, 'membership_name': membership_name,
@@ -352,18 +368,23 @@ class StripeSubNotify(BaseStripePayment):
                 # subject = 'ELSA Pro Purchase Confirmation'
                 # template = 'sub-stripe-new'
                 alternative_start_date = datetime.datetime.utcnow()
-                if membership.startswith('one_year'):
-                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
-                elif membership.startswith('two_years'):
-                    alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
-                elif membership.startswith('six_months'):
-                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
-                elif membership.startswith('three_months'):
-                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
-                elif membership.startswith('one_month'):
-                    alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
+                if data.get('interval_type') == 'year' and data.get('interval_count'):
+                    alternative_next_billing_date = alternative_start_date + relativedelta(years=data.get('interval_count'))
+                elif data.get('interval_type') == 'month' and data.get('interval_count'):
+                    alternative_next_billing_date = alternative_start_date + relativedelta(months=data.get('interval_count'))
                 else:
-                    alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
+                    if membership.startswith('one_year'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(years=+1)
+                    elif membership.startswith('two_years'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(years=+2)
+                    elif membership.startswith('six_months'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(months=+6)
+                    elif membership.startswith('three_months'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(months=+3)
+                    elif membership.startswith('one_month'):
+                        alternative_next_billing_date = alternative_start_date + relativedelta(months=+1)
+                    else:
+                        alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
 
                 self.send_email_sub_stripe(customer_name, customer_email, template, subject,
                                            **{'currency': currency,
