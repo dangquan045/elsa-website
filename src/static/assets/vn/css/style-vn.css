@@ -2368,6 +2368,12 @@ body {
     top: 10px;
 }
 
+@media (min-width:700px) {
+    .banner .bg {
+        min-height: 650px;
+    }
+}
+
 @media (max-width:700px) {
     .banner .content {
         text-align: center;
