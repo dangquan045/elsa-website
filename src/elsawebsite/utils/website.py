@@ -33,7 +33,7 @@ CURRENCY_BY_LANG = {
     'vi': 'vnd',
     'en': 'usd',
     'ja': 'jpy',
-    'id': 'Rp',
+    'id': 'idr',
     'en-us': 'usd',
     'en-ca': 'cad',
     'es': 'mxn',

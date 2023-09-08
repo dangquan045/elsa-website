@@ -330,7 +330,7 @@ class XenditUrl(BaseVoucherPayment):
     http_method_names = ['get']
     get_api = 'gen xendit payment url'
     prefix_default = 'INFID'
-    default_currency = 'Rp'
+    default_currency = 'IDR'
 
     def get(self, request):
         membership = request.GET.get('membership', '')
