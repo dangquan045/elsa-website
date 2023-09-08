@@ -2205,7 +2205,7 @@ class My2C2PReturnID(My2C2PReturn):
     _secret = settings.MY2C2P_INDO_SECRET
     _default_discount_code = 'IDTEL'
     _country_code = 'ID'
-    _default_currency = 'RP'
+    _default_currency = 'IDR'
     _agent = ''
     _currency_key = 'currencyCode'
     _amount_key = 'amount'
