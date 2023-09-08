@@ -229,41 +229,45 @@ function amplitudeEvent(email, event, label) {
 
 //amplitude event tracking through GTM dataLayer
 function productAmplitudeEvent(event, label, error=null, user_id) {
-    var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
-    var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
-    var eventProperties = {    
-        'session_id': session_id,
-        'URL': window.location.href,
-        login_option: null,
-        register_option: null,
-        event_time: null,
-        error: null,
-        user_id: null
-    };
-        
-    if (label == "fb")
-        amp_option = "FACEBOOK";
-    else
-        amp_option = "EMAIL"
+    try {
+        var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
+        var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
+        var eventProperties = {    
+            'session_id': session_id,
+            'URL': window.location.href,
+            login_option: null,
+            register_option: null,
+            event_time: null,
+            error: null,
+            user_id: null
+        };
+            
+        if (label == "fb")
+            amp_option = "FACEBOOK";
+        else
+            amp_option = "EMAIL"
 
-    if (event == "confirmed_signup") {
-        eventType = "[Web] Product Page :: On Signup" + (error!=null ? " Fail" : " Successed");
-        eventProperties['event_time'] = new Date().toISOString();
-        eventProperties['register_option'] = amp_option;
-    }
-    else {
-        eventType = "[Web] Product Page :: On Login"  + (error!=null ? " Fail" : " Successed");
-        eventProperties['login_option'] = amp_option;
-    }
+        if (event == "confirmed_signup") {
+            eventType = "[Web] Product Page :: On Signup" + (error!=null ? " Fail" : " Successed");
+            eventProperties['event_time'] = new Date().toISOString();
+            eventProperties['register_option'] = amp_option;
+        }
+        else {
+            eventType = "[Web] Product Page :: On Login"  + (error!=null ? " Fail" : " Successed");
+            eventProperties['login_option'] = amp_option;
+        }
 
-    if(error) {
-        eventProperties['error'] = error;
+        if(error) {
+            eventProperties['error'] = error;
+        }
+        else {
+            eventProperties['user_id'] = user_id;
+            dataLayer.push({'event': 'setUserId', 'userId': user_id});
+        }
+        dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
+    } catch (error) {
+        // Do nothing
     }
-    else {
-        eventProperties['user_id'] = user_id;
-        dataLayer.push({'event': 'setUserId', 'userId': user_id});
-    }
-    dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
 }
 
 function submitGetTokenRequest(type, url, data, email, event, label) {
