@@ -412,11 +412,11 @@
                         </div>
                     </div>
                     <div class="row product-page" style="display: none;">
-                        <div class="self-center col-md-12">
+                        <div class="self-center col-md-12" id="QRcode">
                             <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
                         </div>
                         <div class="self-center col-md-12">
-                            <a class="download-now" href="https://elsaspeak.onelink.me/rEuf/0lh4jn6n"
+                            <a class="download-now" id="download-now" href="https://elsaspeak.onelink.me/rEuf/0lh4jn6n"
                                target="_blank">
                                 Download Now
                             </a>
@@ -471,6 +471,42 @@
     {% include "pieces/loader.html" %}
     <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
     <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
+    <script>
+        var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        if(width >= 840) {
+            {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
+        }
+        //premium subscription QR code update function
+        function DynamicQRcodeGeneratorPremium() {
+            var app_download_CTA = document.getElementById("download-now");
+            var onelink = "https://elsaspeak.onelink.me/FgYJ";
+            if (width >= 840) {
+                app_download_CTA.removeAttribute("href");
+                app_download_CTA.addEventListener("click", function() {  
+                    document.getElementById('QRcode').innerHTML = "";
+                    var qrcode = new QRCode(document.getElementById("QRcode"), {
+                        width : 100,
+                        height : 100
+                    });
+                    if(media_source_app == ""){
+                        qrcode.makeCode(onelink + "?&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");
+                    }
+                    else if(media_source_app != ""){
+                        qrcode.makeCode(onelink + "?pid=" + media_source_app + "&&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");
+                    }
+                });
+            }
+            else {
+                if(media_source_app != ""){
+                    app_download_CTA.setAttribute("href", onelink + "?pid=" + media_source_app + "&&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");   
+                }
+                else {
+                    app_download_CTA.setAttribute("href", onelink + "?&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");   
+                }
+            }
+        }
+    </script>
+    
     <script type="text/javascript">
         function showProductPageContent() {
             source_url = localStorage.getItem('source_url');
@@ -789,6 +825,9 @@
             } else {
                 // subscription payment check success status on payment server
                 getSubPaymentDetail();
+            }
+            if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
+                DynamicQRcodeGeneratorPremium();
             }
         })
 
