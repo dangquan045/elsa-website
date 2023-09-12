@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" style="background:#F1F1F1!important">
+   <head>
+    <title>ELSA Premium Activated! - Welcome to the future of your English fluency!</title>
+    <!--[if !mso]><!-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!--<![endif]-->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type="text/css">
+        .pd-l-40 {
+            padding-left: 40px;
+        }
+        .pd-r-40 {
+            padding-right: 40px;
+        }
+        table, tr, th, td {
+            border:none;
+        }
+        table p {
+            color: var(--Dark, #121131);
+            text-align: center;
+            
+            /* Regular / 16 */
+            font-family: SF Pro Display;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.5; /* 150% */
+        }
+        table h1 {
+            font-family: SF Pro Display;
+            font-size: 24px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.33; /* 133.333% */"
+        }
+
+        table .button button {
+            width: 200px;height: 48px;border-radius: 123px; border:none;
+            color: #FFF;
+            text-align: center;
+            font-family: SF Pro Display;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.33; /* 133.333% */
+            text-decoration: none;
+            width: 240px;
+            height: 48px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .container {
+            width: 100%;
+            max-width: 650px;
+            /* margin: auto; */
+            padding-top: 24px;
+            padding-bottom: 24px;
+            padding-left: 40px;
+            padding-right: 40px;
+            border-radius: 2.4rem;
+            background: #FFF;
+        }
+        .desktop, .mobile {
+            display: none;
+            
+        }
+        .center {
+            text-align: center;
+        }
+        .left {
+            text-align: left;
+        }
+        .fullwidth {
+            width: 100%;
+        }
+        @media (max-width:649px) {
+            .mobile {
+                display: table;
+            }
+            .desktop {
+                display: none !important; 
+            }
+            table p {
+                font-size: 16px;
+            }
+            table h1 {
+                font-size: 2opx;
+            }
+
+            table button {
+                font-size: 16px;
+            }
+        }
+        @media (min-width:650px) {
+            .desktop {
+                display: table;
+            }
+            .mobile {
+                display: none !important;
+            }
+        }
+      </style>
+   </head>
+   <body style="background: #F1F1F1;">
+    <center>
+        <div class="container">
+            <table class="desktop fullwidth">
+                <tbody class="fullwidth">
+                    <tr class="layout">
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    
+                    <tr class="icon">
+                        <td class="center" colspan="3">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/logo.png" alt="ELSA">
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    <tr class="title">
+                        <td class="center" colspan="3">
+                            <span style="color: #7F2AFF;
+                            text-align: center;
+                            font-family: SF Pro Display;
+                            font-size: 40px;
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 1.2; /* 120% */">
+                            {% if product_type == 'premium' %} 
+                            Thank you for joining<br> ELSA Premium
+                            {% else %}
+                            ELSA AI is ready to speak with you!
+                            {% endif %}
+                        </span>
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    <tr class="greeting">
+                        <td colspan="3">
+                            <p class="left">Hi{% if name|length > 0 %}  <b>{{ name }}</b>{% endif %}, {% if product_type == 'premium' %} get the most out of ELSA AI and your Premium membership by using the features below.{% else %}get the most out of ELSA AI and your Conversation Bundle by using the features below.get the most out of ELSA AI and your Conversation Bundle by using the features below.get the most out of ELSA AI and your Conversation Bundle by using the features below.{% endif %}</p>
+                        </td>
+                        
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    {% if product_type == 'premium' %} 
+                    <tr class="pro">
+                        <td class="image center" style="width: 30%;">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-2-new.png" alt="ELSA PRO">
+                        </td>
+                        <td class="text pd-l-40" colspan="2">
+                            <h1 style="color: #FF9100;">Keep taking advantage of all ELSA's learning tools</h1>
+                            <ul>
+                                <li>7,100+ bite-sized lessons</li>
+                                <li>Detailed analysis of your speaking score</li>
+                                <li>Customized learning plans</li>
+                                <li>Personal progress tracking</li>
+                            </ul>
+                            <a class="button"  target="_blank" href="https://elsa.onelink.me/XqyY/OpenELSAApp"><button style="background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Learn with Ease</button></a>
+                        </td>
+                        
+                    </tr>
+                    <tr class="spacer" height="40"></tr>
+                    {% endif %}
+                    <tr class="ai">
+                        <td class="text center pd-r-40" colspan="2">
+                            <h1 style="color: #007DF7;">Keep taking advantage of all ELSA's learning tools</h1>
+                            <p>ELSA AI is your personal AI tutor. You can dive into real-life roleplaying scenarios or create your own to practice everyday conversations, just like with a real person.
+                            <br><br><br>Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8">a quick tutorial video here.</a></p>
+                            <a class="button"  target="_blank" href="https://elsa.onelink.me/XqyY/PREELSAAI"><button style="background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);">Meet ELSA AI</button></a>
+                        </td>
+                        <td class="image center" style="width: 30%;">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-1.png" alt="">
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="40"></tr>
+                    <tr class="sa">
+                        <td class="image fullwidth" colspan="3">
+                            <img class="fullwidth" src="https://d1t11jpd823i7r.cloudfront.net/email/sa-email-2.png" alt="">
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    <tr class="sa">
+                        <td class="text center" colspan="3">
+                            <h1 style="color: #007DF7;">Keep taking advantage of all ELSA's learning tools</h1>
+                            <p>Speech Analyzer will give you a full analysis of your speech in a live conversation or from a recording. Then you can walk through every word and pronunciation to see where you can improve. Try it on a call or for practicing for a presentation or interview. It's really amazing and so easy to use.
+                            <br><br><br><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g">Watch this quick tutorial</a> to learn how to use Speech Analyzer.</p>
+                            <a class="button"  target="_blank" href="https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_paid_confirmation"><button style="background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);">Try Speech Analyzer</button></a>
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="40"></tr>
+                    <tr class="footer">
+                        <td class="text" colspan="3">
+                            <p class="left">{% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>{% endif %}
+
+                                <br><br><br>Learning and perfecting your English should be fun. And we're here to help. If you have any questions, feel free to reach out to our dedicated support team at <a href='mailto:support@elsanow.io'>support@elsanow.io</a>.
+                                    
+                                <br><br><br>    Happy learning!
+                                <br><br><br>    ELSA team. 💙</p>
+                        </td>
+                
+                    </tr>
+                </tbody>
+                
+            </table>
+    
+            <table class="mobile fullwidth">
+                <tbody class="fullwidth">
+                    <tr class="layout">
+                        <th></th>
+                    </tr>
+                    
+                    <tr class="icon">
+                        <td class="center" colspan="1">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/logo.png" alt="ELSA">
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    <tr class="title">
+                        <td class="center" colspan="1">
+                            <span style="color: #7F2AFF;
+                            text-align: center;
+                            font-family: SF Pro Display;
+                            font-size: 24px;
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 1.2; /* 120% */">
+                            {% if product_type == 'premium' %} 
+                            Thank you for joining<br> ELSA Premium
+                            {% else %}
+                            ELSA AI is ready to speak with you!
+                            {% endif %}</span>
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    <tr class="greeting">
+                        <td colspan="3">
+                            <p class="left">Hi{% if name|length > 0 %}  <b>{{ name }}</b>{% endif %}, {% if product_type == 'premium' %} get the most out of ELSA AI and your Premium membership by using the features below.{% else %}get the most out of ELSA AI and your Conversation Bundle by using the features below.get the most out of ELSA AI and your Conversation Bundle by using the features below.get the most out of ELSA AI and your Conversation Bundle by using the features below.{% endif %}</p>
+                        </td>
+                        
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    {% if product_type == 'premium' %} 
+                    <tr class="pro">
+                        <td class="text center" colspan="1">
+                            <h1 style="color: #FF9100;">Keep taking advantage of all ELSA's learning tools</h1>
+                            <center>
+                                <ul style="width: 240px; text-align: center;">
+                                    <li style="width: 240px; text-align: left;">7,100+ bite-sized lessons</li>
+                                    <li style="width: 240px; text-align: left;">Detailed speech analysis</li>
+                                    <li style="width: 240px; text-align: left;">Customized learning plans</li>
+                                    <li style="width: 240px; text-align: left;">Personal progress tracking</li>
+                                </ul>
+                            </center>
+                        </td>
+                        
+                    </tr>
+                    <tr class="spacer" height="20"></tr>
+                    <tr class="pro">
+                        <td class="image center" style="width: 30%;">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-2-new.png" alt="ELSA PRO">
+                        </td>                        
+                    </tr>
+                    <tr class="spacer" height="20"></tr>
+                    <tr class="pro">
+                        <td class="image center" style="width: 30%;">
+                            <a class="button" target="_blank" href="https://elsa.onelink.me/XqyY/OpenELSAApp" ><button style="background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Learn with Ease</button></a>
+                        </td>                        
+                    </tr>
+                    <tr class="spacer" height="40"></tr>
+                    {% endif %}
+                    <tr class="ai">
+                        <td class="text center" colspan="1">
+                            <h1 style="color: #007DF7;">Keep taking advantage of all ELSA's learning tools</h1>
+                            <p>ELSA AI is your personal AI tutor. You can dive into real-life roleplaying scenarios or create your own to practice everyday conversations, just like with a real person.
+                            <br><br><br>Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8">a quick tutorial video here.</a></p>
+                        </td>
+                        
+                    </tr>
+                    <tr class="spacer" height="20"></tr>
+                    <tr class="ai">
+                        <td class="image center" style="width: 30%;">
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-1.png" alt="">
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="20"></tr>
+                    <tr class="ai">
+                        <td class="text center" colspan="1">
+                            <a class="button"  target="_blank" href="https://elsa.onelink.me/XqyY/PREELSAAI" ><button style="background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);">Meet ELSA AI</button></a>
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="24"></tr>
+                    <tr class="sa">
+                        <td class="text center" colspan="1">
+                            <h1 style="color: #007DF7;">Keep taking advantage of all ELSA's learning tools</h1>
+                            <p>Speech Analyzer will give you a full analysis of your speech in a live conversation or from a recording. Then you can walk through every word and pronunciation to see where you can improve. Try it on a call or for practicing for a presentation or interview. It's really amazing and so easy to use.
+                            <br><br><br><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g">Watch this quick tutorial</a> to learn how to use Speech Analyzer.</p>
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="40"></tr>
+                    <tr class="sa">
+                        <td class="image fullwidth" colspan="3">
+                            <img class="fullwidth" src="https://d1t11jpd823i7r.cloudfront.net/email/sa-email-2.png" alt="">
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="20"></tr>
+                    <tr class="sa">
+                        <td class="text center" colspan="1">
+                            <a class="button"  target="_blank" href="https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_paid_confirmation" ><button style="background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);">Try Speech Analyzer</button></a>
+                        </td>
+                    </tr>
+                    <tr class="spacer" height="40"></tr>
+                    <tr class="footer">
+                        <td class="text" colspan="3">
+                            <p class="left">{% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>{% endif %}>
+
+                                <br><br><br>Learning and perfecting your English should be fun. And we're here to help. If you have any questions, feel free to reach out to our dedicated support team at <a href='mailto:support@elsanow.io'>support@elsanow.io</a>.
+                                    
+                                <br><br><br>    Happy learning!
+                                <br><br><br>    ELSA team. 💙</p>
+                        </td>
+                
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <table>
+            <tr class="spacer" style="height: 50px;"></tr>
+        </table>
+        <table class="fullwidth">
+            <tr>
+                <td>
+                    <div class="share-button" style="text-align: center;">
+                        <a rel="noopener noreferrer" href="https://www.instagram.com/accounts/login/?next=/elsa_speak/" style="margin-right: 16px; text-decoration: none;" target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/instagram.png" style="width: 22px !important; height: 22px !important;" alt="">
+                        </a>
+                        <a rel="noopener noreferrer" href="https://www.facebook.com/elsaspeak/" style="margin-right: 16px; text-decoration: none;" target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/facebook.png" style="width: 24px !important; height: 24px !important;" alt="">
+                        </a>
+                        <a rel="noopener noreferrer" href="https://twitter.com/elsa_speak?lang=en" style="margin-right: 16px;" target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/twiter.png" style="width: 24px !important; height: 24px !important;" alt=""></a>
+                        <a rel="noopener noreferrer" href="https://www.linkedin.com/company/elsa-corp" style="margin-right: 16px;" target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/linkedin.png" style="width: 22px !important; height: 22px !important;" alt=""></a>
+                        <a rel="noopener noreferrer" href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ" style="margin-right: 16px; text-decoration: none;" target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/YouTube.png" style="width: 24px !important; height: 24px !important;" alt="">
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <center class="fullwidth">
+            <p class="center" style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:center" align="center">Sent with <b>&#9829;</b> from ELSA</p>
+        </center>
+    </center>
+        
+        
+   </body>
+</html>
