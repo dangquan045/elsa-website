@@ -286,7 +286,7 @@ class InfluencerView(BaseLandingView):
                 # ----
                 'extra_promotion': extra_promotion,
                 'deal_name': influencer.influencer_name,
-                'discount_code': self.prefix,
+                'discount_code': prices.get('discount_code') or self.prefix,
                 'online_code': self.prefix,
                 'lead_source': influencer.lead_source or '',
                 'web_tracking_lead_source': f"{influencer.lead_source}_{self.prefix}",
