@@ -6,6 +6,22 @@ function getSourceUrl() {
     }
     return window.location.href;
 }
+function getSiteId() {
+    try {
+        if (window.pageId ) return window.pageId;
+        var object = JSON.parse(localStorage.getItem("session_token"));
+        if (object && object.page && object.page.pageId) {
+            return object.page.pageId;
+        }
+        let url = getSourceUrl().split('?')[0];
+        let parts = url.split('/');
+        if (parts[parts.length - 1] == '') return parts[parts.length - 2];
+        else return parts[parts.length - 1]
+    } catch (e) {
+        trackingError({errorMessage: e.message});
+    }
+    
+}
 
 function trackingError(error) {
     if (typeof window.tracking_error === 'function') {
@@ -81,6 +97,7 @@ function stripePaymentMethodHandler(result) {
         } else {
             var json = {
                 "source_url": getSourceUrl(), // for tracking payment source
+                "site_code": getSiteId(),
                 'email': getSessionEmailOrEmailPaymentFormOrUserId(),
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': payment_method_id,
@@ -236,6 +253,7 @@ var prepareOnetimePayWithCard = function (order_no, token, product_id=null) {
     if (product_id === null) throw new Error('Missing product id')
     var json = {
         "source_url": getSourceUrl(), // for tracking payment source
+        "site_code": getSiteId(),
         'product_id': product_id,
         'order_id': order_no,
         'payment_method_id': payment_method_id,
