@@ -160,7 +160,7 @@ class BasePayment(View, Converter):
     def send_email_custom_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
             plaintext_file, htmly_file = kwargs['email_text_template_file'], kwargs['email_html_template_file']
-            subject = kwargs.get('subject') or 'Welcome to ELSA Pro'
+            subject = kwargs.get('subject') or 'Welcome to ELSA Speak'
             plaintext = get_template(plaintext_file)
             htmly = get_template(htmly_file)
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
@@ -183,7 +183,7 @@ class BasePayment(View, Converter):
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
                  **kwargs}
 
-            subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
+            subject, from_email = 'Welcome to ELSA Speak', settings.EMAIL_HOST_USER
             to_list = [parse.unquote(to_email), self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
@@ -204,7 +204,7 @@ class BasePayment(View, Converter):
                 'customer_email': to_email,
                 **kwargs
             }
-            subject, from_email = 'Welcome to ELSA Pro and Elsa Speech Analyzer', settings.EMAIL_HOST_USER
+            subject, from_email = 'Welcome to ELSA Premium', settings.EMAIL_HOST_USER
             to_list = [parse.unquote(to_email), self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
