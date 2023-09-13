@@ -269,7 +269,15 @@ class StripeSubNotify(BaseStripePayment):
             if event == 'TrialStarted':
                 template = 'sub-stripe-trial-premium'
             elif event == 'NewSubscription':
-                template = 'sub-stripe-new-premium'
+                # template = 'sub-stripe-new-premium'
+                template = 'premium/en'
+                subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
+        elif product_type == 'ai_role_play_sa':
+            #  TODO: template trial for ai_role_play_sa
+            if event == 'NewSubscription':
+                # template = 'sub-stripe-new-premium'
+                template = 'premium/en'
+                subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
         else:
             if event == 'TrialStarted':
                 template = 'sub-stripe-trial'
@@ -362,6 +370,7 @@ class StripeSubNotify(BaseStripePayment):
 
                 self.send_email_sub_stripe(customer_name, customer_email, template, subject,
                                            **{'membership': membership, 'membership_name': membership_name,
+                                              'product_type': product_type,
                                               'start_trial_date': alternative_start_date.strftime("%B %d, %Y"),
                                               'end_trial_date': alternative_next_billing_date.strftime("%B %d, %Y")})
             elif event == 'NewSubscription':
@@ -388,6 +397,7 @@ class StripeSubNotify(BaseStripePayment):
 
                 self.send_email_sub_stripe(customer_name, customer_email, template, subject,
                                            **{'currency': currency,
+                                              'product_type': product_type,
                                               'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
                                               'start_date': alternative_start_date.strftime("%B %d, %Y")})
 
@@ -555,6 +565,7 @@ class StripeNotify(BaseStripePayment):
         event = body.get('event', '')
         if event == 'Succeeded':
             data = body.get('data', {})
+            product_type = data.get('product_type', '')
             order_no = data.get('order_id', '')
             try:
                 # payment_info = self._tweak.get_user_info(order_no)
@@ -644,8 +655,15 @@ class StripeNotify(BaseStripePayment):
                 except:
                     logger.exception('get_package_name')
                 template = 'onetime-stripe-en'
+                if product_type == 'premium' or product_type == 'ai_role_play_sa':
+                    template = 'premium/en'
+                    if product_type == 'premium':
+                        subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
+                    else:
+                        subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
                 self.send_email_sub_stripe(name, c_email, template, subject,
                                            **{
+                                               'product_type': product_type,
                                                'package_name': package_name
                                            })
             except Exception as e:
