@@ -218,10 +218,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </nav>
 <div class="center-content-2">
     <p class="center-text">Chúc mừng {{name}}!</p>
+    {% if product_types and 'PREMIUM' in product_types %}
+    <p class="center-sub-text"><b>Bạn đã trở thành thành viên Premium của ELSA!</b></p>
+    {% else %}
     <p class="center-sub-text"><b>Bạn đã trở thành thành viên Pro của ELSA!</b></p>
+    {% endif %}
     <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
     {% if product_types and 'PREMIUM' in product_types %}
-    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro và <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
+    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Premium của bạn:</p>
     {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
     <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro và <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
     {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' %}
