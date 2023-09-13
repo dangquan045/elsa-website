@@ -7,6 +7,8 @@ function trackingError(error) {
 
 function selectInfPackage(package) {
     var membership = package;
+    localStorage.setItem("selected_package", membership);
+    sendAppsFlyerEvent('product_click', membership);
     if (getPackageType(package) == 'onetime') {
         $('.recurring-alert').hide();
         $('.modal-title').hide();
@@ -177,8 +179,14 @@ async function getUserTier() {
 
 var afterLoginCallback = async function () {
     let userTier = await getUserTier();
-    if (userTier == 'free') showModal();
-    else if (userTier == 'pro' || userTier == 'premium') redirectToProfilePage();
+    if (userTier == 'free') {
+        showModal();
+     } else if (userTier == 'pro' || userTier == 'premium') {
+        var profile = getSessionProfile();
+        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,userTier, profile.type);
+        redirectToProfilePage();
+    }
+
 }
 
 function redirectToProfilePage() {
@@ -298,7 +306,51 @@ var initAccount = function () {
     }
 }
 
+var getDeviceType = () => {
+    const ua = navigator.userAgent;
+    if (/(tablet|ipad|playbook|silk)|(android(?!.*mobi))/i.test(ua)) {
+      return "tablet";
+    }
+    if (
+      /Mobile|iP(hone|od)|Android|BlackBerry|IEMobile|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)/.test(
+        ua
+      )
+    ) {
+      return "mobile";
+    }
+    return "desktop";
+};
+
+var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null) => {
+    const device_type = getDeviceType();
+    const site_code = window.location.pathname.split("/")[2];
+    const event_properties = {
+        url: window.location.href,
+        device_category: device_type,
+        site_code: site_code,
+    };
+    if (productType) {
+        event_properties.product_type = productType;
+    }
+    if (userId) {   
+        event_properties.user_id = userId;
+        window.AF('pba', 'setCustomerUserId', userId);
+    }
+    if (userAccess) {
+        event_properties.user_access = userAccess;
+    }
+    if (loginOption) {
+        event_properties.login_option = loginOption;
+    }
+    if (window.AppsFlyerSdkObject) {
+        window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
+    }
+};
+
+
+
 $("document").ready(function () {
+    sendAppsFlyerEvent('landing_visit');
     initAccount();
     if (STRIPE_VERSION == 'v2') {
         if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
