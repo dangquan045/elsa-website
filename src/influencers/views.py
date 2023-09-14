@@ -136,7 +136,7 @@ class InfluencerView(BaseLandingView):
                     prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
                     prices['first_cycle_prices'][source_package] = v['first_cycle_price']
                     prices['trial_period_days'][source_package] = v['trial_period_days']
-                    prices['discount_code'] = v['code']
+                    prices['discount_code'] = v['code'].upper()
         # convert usd
         prices = s3.update_usd_to_product_data(prices)
         return prices
@@ -286,7 +286,7 @@ class InfluencerView(BaseLandingView):
                 # ----
                 'extra_promotion': extra_promotion,
                 'deal_name': influencer.influencer_name,
-                'discount_code': prices.get('discount_code') or self.prefix,
+                'discount_code':  self.prefix or prices.get('discount_code', ''),
                 'online_code': self.prefix,
                 'lead_source': influencer.lead_source or '',
                 'web_tracking_lead_source': f"{influencer.lead_source}_{self.prefix}",
