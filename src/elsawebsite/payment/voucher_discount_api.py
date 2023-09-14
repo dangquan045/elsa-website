@@ -741,7 +741,7 @@ class DiscountAPI2C2PVietnam(DiscountMultiAPI):
 
 
 class DiscountAPI2C2PIndo(DiscountMultiAPI):
-    default_currency = 'rp'  # idr
+    default_currency = 'idr'  # idr
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         amt = two_decimal_number(new_price)
@@ -963,7 +963,7 @@ class DiscountAPIMojo(DiscountMultiAPI):
 
 
 class DiscountAPIXendit(DiscountAPIMojo):
-    default_currency = 'Rp'  # TODO: using IDR instead of Rp
+    default_currency = 'IDR'  # TODO: using IDR instead of Rp
     prefix_default = 'INFID'
     return_key = 'pay_url'
 

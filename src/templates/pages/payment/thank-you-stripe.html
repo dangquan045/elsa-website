@@ -184,6 +184,10 @@
             margin: 8px auto 24px auto;
         }
 
+        .product-page-text .mobile {
+            display: none;
+        }
+
         .voucher-redeem a {
             color: #2F80ED;
         }
@@ -267,9 +271,9 @@
             margin: 0 24px;
         }
 
-        .QRcode {
-            display: inline-flex;
-        }  
+        .QRcode, #QRcode img {
+            display: inline-flex !important;
+        } 
 
         .download-now {
             display: none;
@@ -283,9 +287,9 @@
         }
 
         @media (max-width: 768px) {
-            .QRcode {
-                display: none;
-            }  
+            .QRcode, #QRcode img {
+                display: none !important;
+            } 
 
             .download-now {
                 width: 153px;
@@ -355,6 +359,16 @@
             .product-page-text {
                 font-size: 16px;
             }
+
+            .product-page-text .mobile {
+                display: unset;
+            }
+
+            .product-page-text .desktop {
+                display: none;
+            }
+
+
         }
     </style>
 {% endblock %}
@@ -381,7 +395,8 @@
         <img src="{% static "assets/v2/images/congrats-stripe.svg" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
             <div class="product-page-text" style="display: none;">
-                {% trans 'Scan the QR code with your phone to install ELSA Speak application and start improving your English speaking skills with us!' %}
+                <span class="desktop">{% trans 'Scan the QR code with your phone to install ELSA Speak application and start improving your English speaking skills with us!' %}</span>
+                <span class="mobile">{% trans 'Please click the button below to install ELSA Speak application and start improving your English speaking skills with us!' %}</span>
             </div>
             <div class="row voucher">
                 <div class="loadersmall" style="display: none;"></div>
@@ -412,11 +427,11 @@
                         </div>
                     </div>
                     <div class="row product-page" style="display: none;">
-                        <div class="self-center col-md-12">
+                        <div class="self-center col-md-12" id="QRcode">
                             <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
                         </div>
                         <div class="self-center col-md-12">
-                            <a class="download-now" href="https://elsaspeak.onelink.me/rEuf/0lh4jn6n"
+                            <a class="download-now" id="download-now" href="https://elsaspeak.onelink.me/rEuf/0lh4jn6n"
                                target="_blank">
                                 Download Now
                             </a>
@@ -471,6 +486,45 @@
     {% include "pieces/loader.html" %}
     <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
     <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
+    <script>
+        var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        if(width >= 840) {
+            {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
+        }
+        //premium subscription QR code update function
+        function DynamicQRcodeGeneratorPremium() {
+            var object = JSON.parse(localStorage.getItem('session_token'))
+            if(object) {
+                var media_source_app = object.page.media_source_app;
+            }
+            var app_download_CTA = document.getElementById("download-now");
+            var onelink = "https://elsaspeak.onelink.me/FgYJ";
+            var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+            if (width >= 840) {
+                app_download_CTA.removeAttribute("href");
+                document.getElementById('QRcode').innerHTML = "";
+                var qrcode = new QRCode(document.getElementById("QRcode"), {
+                    width : 160,
+                    height : 160
+                });
+                if(media_source_app == ""){
+                    qrcode.makeCode(onelink + "?&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");
+                }
+                else if(media_source_app != ""){
+                    qrcode.makeCode(onelink + "?pid=" + media_source_app + "&&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");
+                }
+            }
+            else {
+                if(media_source_app != ""){
+                    app_download_CTA.setAttribute("href", onelink + "?pid=" + media_source_app + "&&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");   
+                }
+                else {
+                    app_download_CTA.setAttribute("href", onelink + "?&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");   
+                }
+            }
+        }
+    </script>
+
     <script type="text/javascript">
         function showProductPageContent() {
             source_url = localStorage.getItem('source_url');
@@ -607,7 +661,10 @@
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
-                                $('#access-sa-section').show();
+                                if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) 
+                                    $('#access-sa-section').hide();
+                                else
+                                    $('#access-sa-section').show();
                             } else {
                                 $('.voucher-redeem').show();
                             }
@@ -721,7 +778,7 @@
             } else {
                 if (is_premium) {
                     $('.voucher-redeem-bogosa').show();
-                    $('#access-sa-section').show();
+                    // $('#access-sa-section').show();
                 } else {
                     $('.voucher-redeem').show();
                 }
@@ -789,6 +846,17 @@
             } else {
                 // subscription payment check success status on payment server
                 getSubPaymentDetail();
+            }
+            if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
+                $('.center-text').hide();
+                $('.voucher').hide();
+                $('.product-page-text').show();
+                $('.product-page').show();
+                $('.non-product-page').hide();
+                DynamicQRcodeGeneratorPremium();
+                $('.download-below-content').hide();
+                $('#QRcode img').css('border', '2px solid #3CADFF');
+                $('#QRcode img').css('border-radius', '8px');
             }
         })
 

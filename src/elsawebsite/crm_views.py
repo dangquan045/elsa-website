@@ -517,6 +517,9 @@ class BaseLeadView(BasePaymentMultiVN):
         Create CRM lead
         """
         return self.handle_registration_form(request)
+    
+    def get(self, request):
+        return HttpResponseRedirect("/")
 
     def get_first_discount_membership_info_dict(self, membership, discount_code='', currency=''):
         return self.get_first_discount_multiple_membership_info_dict(membership, discount_code=discount_code, currency=currency)
