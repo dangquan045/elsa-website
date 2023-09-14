@@ -184,6 +184,10 @@
             margin: 8px auto 24px auto;
         }
 
+        .product-page-text .mobile {
+            display: none;
+        }
+
         .voucher-redeem a {
             color: #2F80ED;
         }
@@ -355,6 +359,16 @@
             .product-page-text {
                 font-size: 16px;
             }
+
+            .product-page-text .mobile {
+                display: unset;
+            }
+
+            .product-page-text .desktop {
+                display: none;
+            }
+
+
         }
     </style>
 {% endblock %}
@@ -381,7 +395,8 @@
         <img src="{% static "assets/v2/images/congrats-stripe.svg" %}" class="center-image-1" alt="congrat stripe">
         <div class="container">
             <div class="product-page-text" style="display: none;">
-                {% trans 'Scan the QR code with your phone to install ELSA Speak application and start improving your English speaking skills with us!' %}
+                <span class="desktop">{% trans 'Scan the QR code with your phone to install ELSA Speak application and start improving your English speaking skills with us!' %}</span>
+                <span class="mobile">{% trans 'Please click the button below to install ELSA Speak application and start improving your English speaking skills with us!' %}</span>
             </div>
             <div class="row voucher">
                 <div class="loadersmall" style="display: none;"></div>
