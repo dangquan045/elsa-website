@@ -6,6 +6,24 @@ function getSourceUrl() {
     }
     return window.location.href;
 }
+
+function getSiteId() {
+    try {
+        if (window.pageId ) return window.pageId;
+        var object = JSON.parse(localStorage.getItem("session_token"));
+        if (object && object.page && object.page.pageId) {
+            return object.page.pageId;
+        }
+        let url = getSourceUrl().split('?')[0];
+        let parts = url.split('/');
+        if (parts[parts.length - 1] == '') return parts[parts.length - 2];
+        else return parts[parts.length - 1]
+    } catch (e) {
+        trackingError({errorMessage: e.message});
+    }
+    
+}
+
 function trackingError(error) {
     if (typeof window.tracking_error === 'function') {
         window.tracking_error(error)
@@ -126,6 +144,7 @@ function stripePaymentMethodHandler(result) {
         const type = PAY_WITH_ACCOUNT ? 'guest' : 'account';
         let json = {
             "source_url": getSourceUrl(), // for tracking payment source
+            "site_code": getSiteId(),
             'payment_method_id': PAYMENT_METHOD_ID,
             'token': token,
             'verify': {

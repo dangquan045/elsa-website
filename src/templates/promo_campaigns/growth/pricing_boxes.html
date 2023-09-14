@@ -40,9 +40,17 @@
                         {% endwith %}
                     {% else %} 
                       {% if info.display_type == "intro" %}
-                        <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
+                        {% if intro_percent > 0 %}
+                          <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
+                        {% else %} 
+                          <div style="height: 48px"></div>
+                        {% endif %} 
                       {% else %} 
+                        {% if discount_percent > 0 %}
                         <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
+                        {% else %} 
+                          <div style="height: 48px"></div>
+                        {% endif %} 
                       {% endif %} 
                     {% endif %} 
                     </div>
@@ -80,7 +88,10 @@
                   </div>
                   {% if distance_status == 1 and settings.show_discount and info.display_type != "comparing" and info.display_type != "intro" %}
                     <div class="col-lg-12 ">
+                      {% if intro_percent == 0 and discount_percent == 0 %}
+                      {% else %}
                       <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                      {% endif %} 
                     </div>
                   {% endif %}
                   <div class="col-lg-12 ">
