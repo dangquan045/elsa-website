@@ -543,6 +543,8 @@ class PayPal(NewPayPal):
             if voucher_created:
                 # TODO: inform user to check their email instead of render result
                 logger.warning(f'Rerun paypal {request.GET.dict()}')
+                if not paypal_data:
+                    paypal_data = request.GET.dict()
                 return self.rerun_success_case(request, tx, paypal_data)
         except Exception as e:
             raise
