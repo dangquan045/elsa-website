@@ -121,7 +121,7 @@ var afterLoginCallback = async function () {
 
 function redirectToProfilePage() {
     let url = `/profile/`;
-    if (window.LANGUAGE_CODE) url = `/${window.LANGUAGE_CODE}/profile/`;
+    url = `/${window.LANGUAGE_CODE||'en'}/profile/`;
     window.location.href = url;
 }
 

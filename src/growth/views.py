@@ -105,6 +105,7 @@ class GrowthLandingPage(BaseLandingView):
                 'package_count': len(packages),
                 'country': country,
                 'lang': user_language,
+                'LANGUAGE_CODE': user_language,
                 'distance_status': distance_status,
                 'content': config.info.get('content').get(user_language, {}),
                 'discount_code': self.prefix,
