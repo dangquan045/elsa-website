@@ -111,6 +111,7 @@ class GrowthLandingPage(BaseLandingView):
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
                 'stripe_version': 'v2',
+                'page_id': url_id
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:

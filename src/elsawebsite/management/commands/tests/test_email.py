@@ -1,7 +1,12 @@
+import datetime
+
+from dateutil.relativedelta import relativedelta
 from django.core.management.base import BaseCommand, CommandError
 import logging
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
+
+from elsawebsite.payment.stripe_payment import StripeSubNotify
 from elsawebsite.utils import gsheet, zoho, payment_portal, discount, interval
 from django.template.loader import get_template
 logger = logging.getLogger(__name__)
@@ -51,12 +56,20 @@ class Command(BaseCommand):
             logger.exception("Send Email failed")
 
     def handle(self, *args, **options):
-        name = "Tran Phi Hong"
-        voucher_list = ["TELVIMOBGB79R (Khóa học nói tiếng Anh ELSA 6 tháng)"]
-        to_email = 'hung.vu@elsanow.io'
-        discount_code = "TELVI"
-        country = "VN"
-        try:
-            self.send_email(name, to_email, voucher_list, discount_code, country)
-        except Exception as e:
-            print('--e', str(e))
+        # name = "Tran Phi Hong"
+        # voucher_list = ["TELVIMOBGB79R (Khóa học nói tiếng Anh ELSA 6 tháng)"]
+        # to_email = 'hung.vu@elsanow.io'
+        # discount_code = "TELVI"
+        # country = "VN"
+        # try:
+        #     self.send_email(name, to_email, voucher_list, discount_code, country)
+        # except Exception as e:
+        #     print('--e', str(e))
+        x = StripeSubNotify()
+        alternative_start_date = datetime.datetime.utcnow()
+        alternative_next_billing_date = alternative_start_date + relativedelta(days=+7)
+        x.send_email_sub_stripe('customer_name', 'viethungttbk@gmail.com', 'premium/en', 'subject',
+                              **{'currency': 'usd',
+                                 'product_type': 'premium',
+                                 'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
+                                 'start_date': alternative_start_date.strftime("%B %d, %Y")})

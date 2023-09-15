@@ -374,6 +374,7 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
             currency: window.currency || prices.currency || '',
             prices: prices,
             media_source_app: window.media_source_app || '',
+            source_url: window.location.href
         }
     }
     localStorage.setItem("session_token", JSON.stringify(object));

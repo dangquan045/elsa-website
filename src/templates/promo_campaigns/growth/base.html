@@ -304,21 +304,24 @@
     <input type="hidden" name="utm_source" value="{{ utm_source }}">
 
 {% include "pieces/loader.html" %}
-
+{{ prices|json_script:"json" }}
 <script type="text/javascript">
     const True = true;
     const False = false;
+    const prices = JSON.parse(document.getElementById('json').textContent);
     {% autoescape off %}
     const lang = "{{lang}}";
     const info = {{info}};
     const content = {{content}};
-    const prices = {{ prices }};
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     var DISCOUNT_CODE = "{{discount_code|default:''}}";
     var LEAD_SOURCE = "{{lead_source|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var pageId = "{{page_id|default:''}}";
+    var country = "{{country|default:'US'}}";
+    var media_source_app = "{{info.media_source_app|default_if_none:''}}";
 </script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
