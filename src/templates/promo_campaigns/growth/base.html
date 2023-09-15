@@ -329,6 +329,7 @@
     const prices = JSON.parse(document.getElementById('json').textContent);
     {% autoescape off %}
     const lang = "{{lang}}";
+    var LANGUAGE_CODE = "{{lang|default:'en'}}";
     const info = {{info}};
     const content = {{content}};
     const order_description = {{ order_description|default:'{}' }};

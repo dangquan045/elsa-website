@@ -121,7 +121,7 @@ var afterLoginCallback = async function () {
 
 function redirectToProfilePage() {
     let url = `/profile/`;
-    if (window.LANGUAGE_CODE) url = `/${window.LANGUAGE_CODE}/profile/`;
+    url = `/${window.LANGUAGE_CODE||'en'}/profile/`;
     window.location.href = url;
 }
 
@@ -252,29 +252,34 @@ var getDeviceType = () => {
 };
 
 var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null) => {
-    const device_type = getDeviceType();
-    const site_code = window.location.pathname.split("/")[2];
-    const event_properties = {
-        url: window.location.href,
-        device_category: device_type,
-        site_code: site_code,
-    };
-    if (productType) {
-        event_properties.product_type = productType;
+    try {
+        const device_type = getDeviceType();
+        const site_code = window.location.pathname.split("/")[2];
+        const event_properties = {
+            url: window.location.href,
+            device_category: device_type,
+            site_code: site_code,
+        };
+        if (productType) {
+            event_properties.product_type = productType;
+        }
+        if (userId) {   
+            event_properties.user_id = userId;
+            window.AF('pba', 'setCustomerUserId', userId);
+        }
+        if (userAccess) {
+            event_properties.user_access = userAccess;
+        }
+        if (loginOption) {
+            event_properties.login_option = loginOption;
+        }
+        if (window.AppsFlyerSdkObject) {
+            window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
+        }
+    } catch (e) {
+        console.error(e);
     }
-    if (userId) {   
-        event_properties.user_id = userId;
-        window.AF('pba', 'setCustomerUserId', userId);
-    }
-    if (userAccess) {
-        event_properties.user_access = userAccess;
-    }
-    if (loginOption) {
-        event_properties.login_option = loginOption;
-    }
-    if (window.AppsFlyerSdkObject) {
-        window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
-    }
+    
 };
 
 
