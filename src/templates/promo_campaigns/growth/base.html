@@ -117,6 +117,20 @@
         }
       {% endif %}
   </style>
+  <style>
+    /* fix newtheme css */
+    .plans-list {
+      position: relative!important;
+      padding-top: 2rem!important;
+      overflow-y: scroll;
+    }
+    /* #body-section {
+        height: auto!important;
+    } */
+    .plans-list > .col-12 > .row {
+        row-gap: 20px;
+    }
+  </style>
   {% block CustomStyle %}{% endblock %}
 </head>
 <body>
@@ -152,29 +166,8 @@
       {% block PricingBoxes %}{% endblock %}
       </div>
     </section>
-    {% if info.show_campaign_explain and content.campaign_explain %}
-      {% include "promo_campaigns/growth/campaign_explain.html" %}
-    {% endif %}
-
-    {% if info.show_premium_feature %}
-      {% include "promo_campaigns/growth/premium_feature.html" %}
-    {% endif %}
-
-    {% if info.show_elsa_pro_feature or not info.not_show_elsa_pro_feature%}
-      {% include "promo_campaigns/growth/elsa_pro_feature.html" %}
-    {% endif %}
-
-    {% if info.show_premium_pro_feature %}
-      {% include "promo_campaigns/growth/premium_pro_feature.html" %}
-    {% endif %}
-
-    {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
-      {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
-    {% endif %}
-
-    {% if info.show_sa_benefit %}
-      {% include "promo_campaigns/growth/sa_benefit.html" %}
-    {% endif %}
+    
+    {% include "promo_campaigns/growth/benefits.html" %}
 
     <section id="body-section-3" class="text-center d-none">
       <div class="body-section-3">

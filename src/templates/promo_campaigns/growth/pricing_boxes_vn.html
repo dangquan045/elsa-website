@@ -3,7 +3,7 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
-<div class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}" id="plans-list">
+<div id="pricing" class="row plans-list m-0{% if distance_status == 0 %} pt-3 {% endif %}">
     <div class="col-md-10 col-sm-12 {% if info.display_type != 'comparing' %} col-lg-10 col-12 {% else %} col-10 col-lg-8 {% endif %}">
       <div class="row">
         {% for membership in info.pricing_boxes_setting  %}

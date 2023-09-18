@@ -154,79 +154,10 @@
       {% block PricingBoxes %}{% endblock %}
     </section>
 
-    {% if info.show_campaign_explain and content.campaign_explain %}
-      {% include "promo_campaigns/growth/campaign_explain.html" %}
-    {% endif %}
+    {% include "promo_campaigns/growth/benefits.html" %}
+    
+    {% include "promo_campaigns/growth/testimonial.html" %}
 
-
-    {% if info.show_premium_feature %}
-      {% include "promo_campaigns/growth/premium_feature.html" %}
-    {% endif %}
-
-    {% if info.show_elsa_pro_feature or not info.not_show_elsa_pro_feature%}
-      {% include "promo_campaigns/growth/elsa_pro_feature.html" %}
-    {% endif %}
-
-    {% if info.show_premium_pro_feature %}
-      {% include "promo_campaigns/growth/premium_pro_feature.html" %}
-    {% endif %}
-
-    {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
-      {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
-    {% endif %}
-
-    {% if info.show_sa_benefit %}
-      {% include "promo_campaigns/growth/sa_benefit.html" %}
-    {% endif %}
-    <section id="body-section-3" class="text-center d-none">
-      <div class="body-section-3">
-      <h2>{% trans "Anybody can speak English confidently" %}</h2>
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-md-12">
-            <div id="testimonial-slider" class="owl-carousel">
-              <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech." %}</p>
-                  <p class="post-name">John</p>
-                </div>
-              </div>
-              <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% blocktrans with percentage='85%' %}I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly {{percentage}} of the time, which is much more than before.{% endblocktrans %}</p>
-                  <p class="post-name">Guany</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️" %}</p>
-                  <p class="post-name">My</p>
-                </div>
-              </div>
-               <div class="post-slide">
-                <div class="post-content">
-                  <div class="post-img">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
-                  </div>
-                  <p class="post-description">{% trans "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!" %}</p>
-                  <p class="post-name">Dun</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      </div>
-    </section>
     <section id="body-section-4" class="text-center">
         <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
         <div class="row text-center text-white join m-0">
