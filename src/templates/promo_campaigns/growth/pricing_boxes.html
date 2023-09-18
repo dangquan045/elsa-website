@@ -3,7 +3,7 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
-<div class="row plans-list m-0{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} pt-3 {% endif %}" id="plans-list">
+<div id="pricing" class="row plans-list m-0{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} pt-3 {% endif %}">
     {% if info.pricing_boxes_setting.free_trial %}
       <!-- free trial -->
       <div class="col-lg-8 col-md-10 col-sm-12">

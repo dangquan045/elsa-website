@@ -1,9 +1,30 @@
 {% load static %}
 {% load i18n %}
+<style>
+    {% if info and info.benefit_product_type and info.benefit_product_type == 'pro'%}
+    .section-benefit-pro {
+        margin-bottom: 40px;
+    }
+    @media (max-width: 768px) {
+        .section-benefit-pro .section__text {
+            position: relative;
+            left: 0;
+            top: -115px;
+            display: flex;
+            flex-direction: column;
+        }
+    } 
+    :root {
+        --button-gradient:  linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);
+    }
+    {% endif %}
+</style>
 <section id="section-benefit-pro" class="section section-benefit-pro text-center">
     <div class="section__text">
         <h1>
+            {% if not info or not info.benefit_product_type or info.benefit_product_type != 'pro'%}
             {% blocktrans trimmed %}ELSA <span>Pro</span> features for everyday learning{% endblocktrans %}
+            {% endif %}
         </h1>
         <div class="benefits" id="benefits">
             <div>
@@ -128,7 +149,7 @@
 </section>
 
 <script>
-    var trans = true;
+    var trans = false;
     //define showBenefits function
     function showBenefits(id) {
         //get all benefit items
