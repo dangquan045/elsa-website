@@ -21,9 +21,9 @@
         <p class="available"><img  loading="lazy" decoding="async" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/mobile-preview.png" width="24" height="24" alt="">{% trans 'Available on mobile app' %}</p>
     </div>
     <div class="section_carousel">
-        <div id="img-1" class="carousel-item active"><img  loading="lazy" decoding="async" alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-1.png"/></div>
-        <div id="img-2" class="carousel-item"><img  loading="lazy" decoding="async" alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-8.png"/></div>
-        <div id="img-3" class="carousel-item"><img  loading="lazy" decoding="async" alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-7.png"/></div>
+        <div id="img-1" class="carousel-item-1 active"><img  loading="lazy" decoding="async" alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-1.png"/></div>
+        <div id="img-2" class="carousel-item-1"><img  loading="lazy" decoding="async" alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-8.png"/></div>
+        <div id="img-3" class="carousel-item-1"><img  loading="lazy" decoding="async" alt="" class="" width="217" height="437" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/app-7.png"/></div>
     </div>
     <ol class="carousel-indicators mobile-only">
         <li onclick="elsaAI(0)" class="active" id="elsa-ai-box-nav-0"></li>
@@ -38,7 +38,7 @@
         //get all benefit items
         var elsaAIItems = document.getElementsByClassName('accordion__item');
         //get all benefit tabs
-        var elsaAITabs = document.getElementsByClassName('carousel-item');
+        var elsaAITabs = document.getElementsByClassName('carousel-item-1');
         //remove active class from all benefit items
         for (var i = 0; i < elsaAIItems.length; i++) {
             elsaAIItems[i].classList.remove('active');
