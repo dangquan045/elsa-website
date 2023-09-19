@@ -170,6 +170,17 @@
         background: linear-gradient(114deg, rgba(255, 110, 180, 0.16) 8.73%, rgba(255, 58, 94, 0.16) 100%) !important;
         color: #FD4AA9;
     }
+    .benefits p svg path {
+        stroke: #62617C !important;
+    }
+    .benefits p.active  svg path {
+        fill: rgba(255, 255, 255, 0) !important;
+        stroke: white !important;
+    }
+    .benefits p.svg-fill.active  svg path {
+        fill: white;
+        stroke: none;
+    }
     {% include "promo_campaigns/influencer/css/what-it-is.css" %}
     {% include "promo_campaigns/influencer/css/benefit.css" %}
     {% include "promo_campaigns/influencer/css/benefit-pro.css" %}
