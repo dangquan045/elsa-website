@@ -273,15 +273,17 @@
 
 {% include "pieces/loader.html" %}
 {{ prices|json_script:"json" }}
+{{ info|json_script:"json_info" }}
+{{ content|json_script:"json_content" }}
 <script type="text/javascript">
     const True = true;
     const False = false;
     const prices = JSON.parse(document.getElementById('json').textContent);
+    const info = JSON.parse(document.getElementById('json_info').textContent);
+    const content = JSON.parse(document.getElementById('json_content').textContent);
     {% autoescape off %}
     const lang = "{{lang}}";
     var LANGUAGE_CODE = "{{lang|default:'en'}}";
-    const info = {{info}};
-    const content = {{content}};
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     var DISCOUNT_CODE = "{{discount_code|default:''}}";
