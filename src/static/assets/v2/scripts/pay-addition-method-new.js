@@ -106,12 +106,30 @@ async function getUserTier() {
         return 'free';
     }
 }
-
+const pro_products = [
+    'lifetime_membership',
+    'one_month_credit',
+    'one_year_credit',
+    'six_months_credit',
+    'three_months_credit',
+    'two_years_credit'
+]
 var afterLoginCallback = async function () {
     let userTier = await getUserTier();
     if (userTier == 'free') {
         showModal();
      } else if (userTier == 'pro' || userTier == 'premium') {
+        try {
+            if (window.upgrade_rule && window.upgrade_rule == "premium_only") {
+                if (pro_products.includes(localStorage.getItem("selected_package"))) {
+                    showModal();
+                    return;
+                }
+            }
+        } catch (error) {
+            console.log(error.message)
+        }
+        
         var profile = getSessionProfile();
         sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,userTier, profile.type);
         redirectToProfilePage();
