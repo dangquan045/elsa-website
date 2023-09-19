@@ -55,7 +55,7 @@
         margin-right: auto;
         color: #1F1D44;
     }
-    .section-benefit > .section__text h1 span:last-child, .section-benefit-pro .section__text h1 span:first-child {
+    .section-benefit > .section__text h1 span:last-child, .section-benefit-pro .section__text h1 span:first-child, .section-benefit-sa .section__text h1 span {
         color: white
     }
     .benefit_details__item p {
@@ -64,10 +64,11 @@
     }
     .benefits p {
         border-radius: 1.6em;
-        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05));
+        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
     }
     .benefits p.active {
         background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%) !important;
+        color: white;
     }
     @media (min-width: 769px) {
         .mobile-only {
@@ -125,6 +126,49 @@
         padding: 2rem 0;
         margin: 0 !important;
     }
+    .accordion__item p {
+        color: #1F1D44 !important
+    }
+    .accordion__item {
+        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
+    }
+    .accordion .active {
+        border: 2px solid var(--dark-gradients-08, #29F4FF) !important;
+        background: linear-gradient(180deg, rgba(41, 244, 255, 0.16) -46.11%, rgba(82, 87, 255, 0.16) 151.97%) !important;
+    }
+    .section-text .available {
+        color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+    .carousel__tabs > div a {
+        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
+    }
+    .metrics-content__tab-pronunciation.active {
+        border: 2px solid #6EE8FF !important;
+        background: linear-gradient(114deg, rgba(110, 232, 255, 0.16) 8.73%, rgba(58, 135, 255, 0.16) 100%) !important;
+        color: #3A87FF;
+    }
+    .metrics-content__tab-Intonation.active {
+        border: 2px solid #FF576A !important;
+        background: linear-gradient(114deg, rgba(255, 110, 110, 0.16) 8.73%, rgba(255, 156, 58, 0.16) 100%) !important;
+        color: #FFB33A;
+    }
+    .metrics-content__tab-Fluency.active {
+        border: 2px solid #F07C33 !important;
+        background: linear-gradient(114deg, rgba(255, 216, 110, 0.16) 8.73%, rgba(255, 255, 58, 0.16) 100%) !important;
+        color: #FAC84E;
+    }
+    .metrics-content__tab-Grammar.active {
+        border: 2px solid #E558E7 !important;
+        background: linear-gradient(114deg, rgba(173, 110, 255, 0.16) 8.73%, rgba(239, 58, 255, 0.16) 100%) !important;
+        color: #6773F8;
+    }
+    .metrics-content__tab-pronunciation.active {
+        border: 2px solid #FF926E !important;
+        background: linear-gradient(114deg, rgba(255, 110, 180, 0.16) 8.73%, rgba(255, 58, 94, 0.16) 100%) !important;
+        color: #FD4AA9;
+    }
     {% include "promo_campaigns/influencer/css/what-it-is.css" %}
     {% include "promo_campaigns/influencer/css/benefit.css" %}
     {% include "promo_campaigns/influencer/css/benefit-pro.css" %}
@@ -167,11 +211,11 @@
     {% endif %}
   </div>
   {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' or info.benefit_product_type == 'pro' %}
-    {% include "promo_campaigns/influencer/section/new/benefit-pro.html" %}
+    {% include "promo_campaigns/growth/benefit-pro.html" %}
   {% endif %}
   {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' or info.benefit_product_type == 'conversation' %}
-    {% include "promo_campaigns/influencer/section/new/benefit-ai.html" %}
-    {% include "promo_campaigns/influencer/section/new/benefit-sa.html" %}
+    {% include "promo_campaigns/growth/benefit-ai.html" %}
+    {% include "promo_campaigns/growth/benefit-sa.html" %}
   {% endif %}
   {% if not content or not content.benefit_cta_button %}
   <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{% trans "SAVE ON PREMIUM TODAY" %}</button>
