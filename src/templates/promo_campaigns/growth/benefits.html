@@ -148,27 +148,38 @@
     .metrics-content__tab-pronunciation.active {
         border: 2px solid #6EE8FF !important;
         background: linear-gradient(114deg, rgba(110, 232, 255, 0.16) 8.73%, rgba(58, 135, 255, 0.16) 100%) !important;
-        color: #3A87FF;
+        color: #3A87FF !important;
     }
     .metrics-content__tab-intonation.active {
         border: 2px solid #FF576A !important;
         background: linear-gradient(114deg, rgba(255, 110, 110, 0.16) 8.73%, rgba(255, 156, 58, 0.16) 100%) !important;
-        color: #FFB33A;
+        color: #FFB33A !important;
     }
     .metrics-content__tab-fluency.active {
         border: 2px solid #F07C33 !important;
         background: linear-gradient(114deg, rgba(255, 216, 110, 0.16) 8.73%, rgba(255, 255, 58, 0.16) 100%) !important;
-        color: #FAC84E;
+        color: #FAC84E !important;
     }
     .metrics-content__tab-grammar.active {
         border: 2px solid #E558E7 !important;
         background: linear-gradient(114deg, rgba(173, 110, 255, 0.16) 8.73%, rgba(239, 58, 255, 0.16) 100%) !important;
-        color: #6773F8;
+        color: #6773F8 !important;
     }
     .metrics-content__tab-vocabulary.active {
         border: 2px solid #FF926E !important;
         background: linear-gradient(114deg, rgba(255, 110, 180, 0.16) 8.73%, rgba(255, 58, 94, 0.16) 100%) !important;
-        color: #FD4AA9;
+        color: #FD4AA9 !important;
+    }
+    .benefits p svg path {
+        stroke: #62617C !important;
+    }
+    .benefits p.active  svg path {
+        fill: rgba(255, 255, 255, 0) !important;
+        stroke: white !important;
+    }
+    .benefits p.svg-fill.active  svg path {
+        fill: white;
+        stroke: none;
     }
     {% include "promo_campaigns/influencer/css/what-it-is.css" %}
     {% include "promo_campaigns/influencer/css/benefit.css" %}
