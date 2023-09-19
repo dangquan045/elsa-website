@@ -48,10 +48,11 @@ body {
 
 #body-section-sa-bundle {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
+    background-color: white;
     background-size: cover;
     flex-direction: row;
     flex-wrap: wrap;
-    margin: 2rem 0;
+    padding: 2rem 0;
 }
 
 #body-section-2 {
