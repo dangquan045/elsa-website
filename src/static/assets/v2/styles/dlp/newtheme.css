@@ -847,12 +847,12 @@ tr:first-child {
     width: 100%;
     margin: auto;
     margin-top: 2rem;
-    margin-bottom: 4rem;
+    /*margin-bottom: 4rem;*/
 }
 
-.sa-bundle-images .sa-bundle-img1 { 
+/* .sa-bundle-images .sa-bundle-img1 { 
     margin-bottom: 4rem;
-}
+} */
 
 @media (min-width: 1500px) {
     .plans-list {
