@@ -28,8 +28,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230336" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230336"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230337" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20230337"></noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese"></noscript>
@@ -166,9 +166,29 @@
       {% block PricingBoxes %}{% endblock %}
       </div>
     </section>
-    {% include "promo_campaigns/growth/campaign_explain.html" %}
+    {% if info.show_campaign_explain and content.campaign_explain %}
+      {% include "promo_campaigns/growth/campaign_explain.html" %}
+    {% endif %}
 
-    {% include "promo_campaigns/growth/premium_pro_feature.html" %}
+    {% if info.show_premium_feature %}
+      {% include "promo_campaigns/growth/premium_feature.html" %}
+    {% endif %}
+
+    {% if info.show_elsa_pro_feature or not info.not_show_elsa_pro_feature%}
+      {% include "promo_campaigns/growth/elsa_pro_feature.html" %}
+    {% endif %}
+
+    {% if info.show_premium_pro_feature %}
+      {% include "promo_campaigns/growth/premium_pro_feature.html" %}
+    {% endif %}
+
+    {% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
+      {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
+    {% endif %}
+
+    {% if info.show_sa_benefit %}
+      {% include "promo_campaigns/growth/sa_benefit.html" %}
+    {% endif %}
     
     {% include "promo_campaigns/growth/benefits.html" %}
 
