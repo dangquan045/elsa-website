@@ -1,0 +1,23 @@
+{% if info.show_campaign_explain and content.campaign_explain %}
+    {% include "promo_campaigns/growth/campaign_explain.html" %}
+{% endif %}
+
+{% if info.show_premium_feature %}
+    {% include "promo_campaigns/growth/premium_feature.html" %}
+{% endif %}
+
+{% if info.show_elsa_pro_feature or not info.not_show_elsa_pro_feature%}
+    {% include "promo_campaigns/growth/elsa_pro_feature.html" %}
+{% endif %}
+
+{% if info.show_premium_pro_feature %}
+    {% include "promo_campaigns/growth/premium_pro_feature.html" %}
+{% endif %}
+
+{% if info.show_elsa_pro_benefit or not info.not_show_elsa_pro_benefit%}
+    {% include "promo_campaigns/growth/elsa_pro_benefit.html" %}
+{% endif %}
+
+{% if info.show_sa_benefit %}
+    {% include "promo_campaigns/growth/sa_benefit.html" %}
+{% endif %}
