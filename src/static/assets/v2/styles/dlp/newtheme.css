@@ -48,11 +48,10 @@ body {
 
 #body-section-sa-bundle {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/table-img.svg);
-    background-color: white;
     background-size: cover;
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 2rem 0;
+    margin: 2rem 0;
 }
 
 #body-section-2 {
@@ -847,12 +846,12 @@ tr:first-child {
     width: 100%;
     margin: auto;
     margin-top: 2rem;
-    /*margin-bottom: 4rem;*/
+    margin-bottom: 4rem;
 }
 
-/* .sa-bundle-images .sa-bundle-img1 { 
+.sa-bundle-images .sa-bundle-img1 { 
     margin-bottom: 4rem;
-} */
+}
 
 @media (min-width: 1500px) {
     .plans-list {
