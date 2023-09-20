@@ -124,6 +124,9 @@
             margin-bottom: 0;
             line-height: 1.5rem;
         }
+        .feature-table-1 table tbody tr th svg {
+            width: 60px;
+        }
     }
     @media (max-width: 768px) {
         .feature-table-1 h1 {
@@ -206,6 +209,12 @@
    .grey {
         color: #8F8EA1;
    }
+   tr:nth-child(even) {
+        background-color: #EDF4FF;
+    }
+    tr:nth-child(odd) {
+        background-color: unset !important;
+    }
 </style>
 <section class="text-center feature-table-1">
     {% if content.feature.premium_title %}

@@ -91,6 +91,18 @@
         .desktop-only {
             display: none!important;
         }
+        .benefits > div {
+            gap: 0.75rem;
+        }
+        .section-benefit-ai .section_carousel .carousel-item.active {
+            justify-content: center !important;
+        }
+        .section-benefit-ai .available {
+            top: 74em !important;
+        }
+        .accordion {
+            top: 78em !important;
+        }
     }
     .section-benefit {
         margin-bottom: 120px;
@@ -204,11 +216,11 @@
     if(width >= 840) {
         {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
     }
-    if(width <= 768) {
-        setTimeout(function() {
-            document.body.style.backgroundImage = 'url(https://d1t11jpd823i7r.cloudfront.net/new-inf/inf-bg-mb-2.png)'
-        }, 5000)
-    }
+    // if(width <= 768) {
+    //     setTimeout(function() {
+    //         document.body.style.backgroundImage = 'url(https://d1t11jpd823i7r.cloudfront.net/new-inf/inf-bg-mb-2.png)'
+    //     }, 5000)
+    // }
 </script>
 
 <!-- { include "promo_campaigns/influencer/section/new/benefit.html" } -->
