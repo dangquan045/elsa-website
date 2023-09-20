@@ -121,6 +121,10 @@ var afterLoginCallback = async function () {
      } else if (userTier == 'pro' || userTier == 'premium') {
         try {
             if (window.upgrade_rule && window.upgrade_rule == "premium_only") {
+                if (window.getProductType && window.getProductType(localStorage.getItem("selected_package"))!='premium') {
+                    showModal();
+                    return;
+                }
                 if (pro_products.includes(localStorage.getItem("selected_package"))) {
                     showModal();
                     return;

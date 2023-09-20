@@ -1,3 +1,9 @@
+function getProductType(package_code) {
+    if (prices.product_type && package_code in prices.product_type) return prices.product_type[package_code];
+    
+    if (package_code.includes('premium')) return 'premium';
+    return null;
+}
 function getPackageType(package_code) {
     if (prices.onetime && package_code in prices.onetime) return 'onetime';
     else return 'subscription'
