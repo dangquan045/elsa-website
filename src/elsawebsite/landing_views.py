@@ -42,6 +42,8 @@ def _inject_payment_prices(discount_code, products):
     # print(f'json_payment_products {json_data}')
     if json_data['status_code'] == 200:
         product_dict = json.loads(json_data['content'])
+        if 'product_type' not in products:
+            products['product_type'] = {}
         if len(product_dict) > 0:
             for product in product_dict:
                 if product['type'] == 'subscription':
@@ -63,6 +65,7 @@ def _inject_payment_prices(discount_code, products):
                         products['discount_prices'][package_name] = _format_number(product['price'])
                         products['subscription'].update({package_name: product['id']})
                         products['trial_period_days'].update({package_name: product['trial_period_days']})
+                        products['product_type'].update({package_name: product['product_type']})
                 elif product['type'] == 'onetime':
                     if 'onetime' not in products:
                         products['onetime'] = {}
@@ -83,6 +86,7 @@ def _inject_payment_prices(discount_code, products):
                         products['onetime'].update({
                             package_name: product['id']
                         })
+                        products['product_type'].update({package_name: product['product_type']})
             # convert usd
             products = s3.update_usd_to_product_data(products)
     # print(f'inject_payment_prices {discount_code} {products}')
