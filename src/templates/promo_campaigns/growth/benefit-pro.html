@@ -9,7 +9,7 @@
         .section-benefit-pro .section__text {
             position: relative;
             left: 0;
-            top: -115px;
+            top: -6em;
             display: flex;
             flex-direction: column;
         }
@@ -23,7 +23,7 @@
     <div class="section__text">
         <h1>
             {% if not info or not info.benefit_product_type or info.benefit_product_type != 'pro'%}
-            {% blocktrans trimmed %}<span>Pro</span>benefits to meet basic learning needs{% endblocktrans %}
+            {% blocktrans trimmed %}<span>Pro</span> benefits to meet basic learning needs{% endblocktrans %}
             {% endif %}
         </h1>
         <div class="benefits" id="benefits">
