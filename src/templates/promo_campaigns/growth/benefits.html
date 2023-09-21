@@ -276,40 +276,44 @@
 <!-- { include "promo_campaigns/influencer/section/new/benefit.html" } -->
 <section id="section-benefit" class="section section-benefit text-center">
   <div class="section__text text-center">
-    {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' %}
-    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium?</span>{% endblocktrans %}</h1>
-    {% elif info.benefit_product_type == 'pro' %}
-    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Pro?</span>{% endblocktrans %}</h1>
-    {% elif info.benefit_product_type == 'conversation' %}
+    {% if info and info.benefit_product_type == 'conversation' %}
     <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Conversation?</span>{% endblocktrans %}</h1>
+    {% elif benefit_product_type == 'premium' %}
+    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium?</span>{% endblocktrans %}</h1>
+    {% elif benefit_product_type == 'pro' %}
+    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Pro?</span>{% endblocktrans %}</h1>
     {% endif %}
   </div>
-  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' or info.benefit_product_type == 'pro' %}
+  {% if not info or info.benefit_product_type != 'conversation' %}
     {% include "promo_campaigns/growth/benefit-pro.html" %}
   {% endif %}
-  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' or info.benefit_product_type == 'conversation' %}
+  {% if benefit_product_type == 'premium' %}
+    {% include "promo_campaigns/growth/benefit-ai.html" %}
+    {% include "promo_campaigns/growth/benefit-sa.html" %}
+  {% elif info and info.benefit_product_type == 'conversation' %}
     {% include "promo_campaigns/growth/benefit-ai.html" %}
     {% include "promo_campaigns/growth/benefit-sa.html" %}
   {% endif %}
+
   {% if not content or not content.benefit_cta_button %}
   <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{% trans "SAVE ON PREMIUM TODAY" %}</button>
   {% else %}
   <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{{content.benefit_cta_button|safe}}</button>
   {% endif %}
-  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium'%}
+  {% if benefit_product_type == 'premium' %}
   <picture>
     <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame.svg" alt=""  width="1158" height="2155" >
     <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg" alt=""  width="347" height="3570" >
     <img alt="" class="section__image1" width="347" height="3570" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg"/>
   </picture>
-  {% elif info.benefit_product_type == 'pro' %}
+  {% elif benefit_product_type == 'pro' %}
   <picture>
     <source media="(min-width:769px)" srcset=" https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-dk.svg" alt=""  width="1158" height="794" >
     <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg" alt=""  width="347" height="1165" >
     <img alt="" class="section__image1" width="347" height="1165" src="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg"/>
   </picture>
   {% endif %}
-  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium'%}
+  {% if benefit_product_type == 'premium'%}
   <img class="section__image2" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/cai-no.svg" width="72" height="58" alt="">
   {% endif %}
 </section>

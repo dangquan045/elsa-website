@@ -96,9 +96,15 @@ class GrowthLandingPage(BaseLandingView):
                 self.prefix = config.info.get('default_discount_code')
             if not self.prefix:
                 raise ValueError('Missing price setting!')
+            benefit_product_type = 'pro'
+            prices = self.get_prices(request)
+            for _membership in config.info.get('pricing_boxes_setting', {}):
+                if prices.get('product_type', {}).get(_membership) == 'premium':
+                    benefit_product_type = 'premium'
+                    break
             context = {
                 'elsa_info': get_elsa_info(),
-                'prices': self.get_prices(request),
+                'prices': prices,
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
                 'info': config.info,
@@ -112,7 +118,8 @@ class GrowthLandingPage(BaseLandingView):
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
                 'stripe_version': 'v2',
-                'page_id': url_id
+                'page_id': url_id,
+                'benefit_product_type': benefit_product_type,
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:
