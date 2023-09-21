@@ -63,7 +63,8 @@
         background: linear-gradient(183deg, rgba(255, 179, 57, 0.16) 0.03%, rgba(255, 18, 142, 0.16) 243.66%) !important;
     }
     .benefits p {
-        border-radius: 1.6em;
+        border-radius: 0.8em;
+        margin-right: 0.8em;
         background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
     }
     .benefits p.active {
@@ -125,6 +126,44 @@
         font-weight: 600;
         line-height: 1.33;
         z-index: 2;
+    }
+    .mouse-up {
+        cursor: pointer;
+        margin:  auto;
+        margin-top: 5.0em;
+        padding: 1.2em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 1.6em;
+        /* background: rgba(255, 255, 255, 0.10); */
+        z-index: 1;
+    }
+    .mouse_text {
+        margin-top: 0.4em;
+        font-size: 1.8em;
+        line-height: 1.33;
+        letter-spacing: -0.013em;
+    }
+    .available img {
+        width: 1.33em;
+        height: auto;
+        padding: 0.4em;
+        border-radius: 1.33em;
+        /* background: #FFF; */
+        box-sizing: content-box;
+    }
+    .available {
+        font-size: 1.8em;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 1.33; /* 133.333% */
+        letter-spacing: -0.025em;
+        /* color: var(--gray-text-color); */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        column-gap: 0.66em;
     }
     .sa-bundle-images {
         margin-bottom: 4rem !important;
@@ -209,18 +248,21 @@
 
     {% include "promo_campaigns/influencer/css/fix-safari-zoom.css" %}
 </style>
+<style>
+    @media (max-width: 768px) {
+        .section-benefit-ai {
+            margin-bottom: 185vw;
+        }
+    }
+
+</style>
 <script>
     {% include "promo_campaigns/influencer/js/appsflyer.js" %}
-    {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
+    // {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
     var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
     if(width >= 840) {
         {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
     }
-    // if(width <= 768) {
-    //     setTimeout(function() {
-    //         document.body.style.backgroundImage = 'url(https://d1t11jpd823i7r.cloudfront.net/new-inf/inf-bg-mb-2.png)'
-    //     }, 5000)
-    // }
 </script>
 
 <!-- { include "promo_campaigns/influencer/section/new/benefit.html" } -->
