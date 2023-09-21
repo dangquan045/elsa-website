@@ -86,7 +86,7 @@
     }
     .section-benefit-ai .section_carousel .carousel-item.active {
         display: flex;
-        justify-content: end;
+        justify-content: center;
     }
 
     .section-benefit-ai .section_carousel .carousel-item img {

@@ -105,12 +105,14 @@ class GrowthLandingPage(BaseLandingView):
                 'package_count': len(packages),
                 'country': country,
                 'lang': user_language,
+                'LANGUAGE_CODE': user_language,
                 'distance_status': distance_status,
                 'content': config.info.get('content').get(user_language, {}),
                 'discount_code': self.prefix,
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
                 'stripe_version': 'v2',
+                'page_id': url_id
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:

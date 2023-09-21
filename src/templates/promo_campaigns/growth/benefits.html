@@ -1,0 +1,315 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<style type="text/css">
+    body {
+        font-family: 'SF Pro Display' !important;
+        font-style: normal;
+        font-weight: normal;
+        color: #121131;
+    }
+    .text-center {
+        text-align: center;
+    }
+
+    * {
+        margin: 0;
+        box-sizing: border-box;
+        font-family: 'SF Pro Display', sans-serif;
+        /* max-width: 100%; */
+        font-size: 1em;
+    }
+    img {
+        height: auto;
+        max-width: 100%;
+    }
+
+    :root {
+        --blue-bg: #59A0FF;
+        --title-gradient: linear-gradient(135.04deg, #22F8E9 -5.99%, #7F2AFF 117.17%);
+        --button-gradient:  linear-gradient(314deg, #713FF4 0%, #CD55FF 100%);
+        --button-hover-gradient: linear-gradient(1deg, #6EE8FF 0%, #3A87FF 100%);
+        --button-gradient-old:  linear-gradient(180.04deg, #6EE8FF 0.45%, #3A87FF 101.21%);
+        --button-hover-gradient-old: linear-gradient(1deg,#29f4ff -46.11%,#5257ff 151.97%);
+        --button-gradient-sa:  linear-gradient(314deg, #4E4AFE 0%, #0501B3 100%);
+        --highlight-text-color: #22F8E9;
+        --dark-gradients-07: linear-gradient(314deg, #713FF4 0%, #CD55FF 100%);
+        --section-margin-dk:  14.4em;
+        --section-padding-dk:  8em;
+        --section-margin-mb:  1.6em;
+        --section-padding-mb:  0;
+        --gray-text-color: #E3E3E3;
+        --alpha-white-10: rgba(255, 255, 255, 0.10);
+        --alpha-black-60: rgba(18, 17, 49, 0.60);
+    }
+    
+
+    .section {
+        /*font-size: 10px;*/
+        font-size: 0.6944444444vw;
+        z-index: 2;
+        position: relative;
+        width: 68.9vw;
+        margin-left: auto;
+        margin-right: auto;
+        color: #1F1D44;
+    }
+    .section-benefit > .section__text h1 span:last-child, .section-benefit-pro .section__text h1 span:first-child, .section-benefit-sa .section__text h1 span, .section-benefit-sa .swiper-slide div h2, .section-benefit-sa .swiper-slide div p {
+        color: white !important;
+    }
+    .benefit_details__item p {
+        border: 2px solid #FFB339;
+        background: linear-gradient(183deg, rgba(255, 179, 57, 0.16) 0.03%, rgba(255, 18, 142, 0.16) 243.66%) !important;
+    }
+    .benefits p {
+        border-radius: 0.8em;
+        margin-right: 0.8em;
+        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
+    }
+    .benefits p.active {
+        background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%) !important;
+        color: white;
+    }
+    @media (min-width: 769px) {
+        .mobile-only {
+            display: none!important;
+        }
+        .desktop-only {
+            display: block;
+        }
+    }
+    @media (max-width: 768px) {
+        .section-benefit .section__image2 {  
+            top: calc(100% + 38px) !important;
+        }
+        section, .section {
+            font-size: 2.415458937vw;
+        }
+        .section {
+            width: 92.27vw;
+        }
+        .mobile-only {
+            display: block;
+        }
+        .desktop-only {
+            display: none!important;
+        }
+        .section-benefit-ai .section_carousel .carousel-item.active {
+            justify-content: center !important;
+        }
+        .section-benefit-ai .available {
+            top: 74em !important;
+        }
+        .accordion {
+            top: 78em !important;
+        }
+        /* .section-benefit .section__image1 {
+            height: calc(100% + 113px) !important;
+            top:0 !important;
+        } */
+        .benefits {
+            max-width: 35em !important;
+            margin-left: -4em  !important;
+        }
+    }
+    .section-benefit {
+        margin-bottom: 120px;
+        width: auto !important;
+        background-image: url(https://d1t11jpd823i7r.cloudfront.net/dlp/benefits-bg-new.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    .btn-cta-benefit {
+        border-radius: 2.2em;
+        width:  fit-content;
+        margin: auto;
+        padding: 0.9em 3.1em;
+        border: none;
+        background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+        color: white;
+        font-size: 1.8em;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.33;
+        z-index: 2;
+    }
+    .mouse-up {
+        cursor: pointer;
+        margin:  auto;
+        margin-top: 5.0em;
+        padding: 1.2em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 1.6em;
+        /* background: rgba(255, 255, 255, 0.10); */
+        z-index: 1;
+    }
+    .mouse_text {
+        margin-top: 0.4em;
+        font-size: 1.8em;
+        line-height: 1.33;
+        letter-spacing: -0.013em;
+    }
+    .available img {
+        width: 1.33em;
+        height: auto;
+        padding: 0.4em;
+        border-radius: 1.33em;
+        /* background: #FFF; */
+        box-sizing: content-box;
+    }
+    .available {
+        font-size: 1.8em;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 1.33; /* 133.333% */
+        letter-spacing: -0.025em;
+        /* color: var(--gray-text-color); */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        column-gap: 0.66em;
+    }
+    .sa-bundle-images {
+        margin-bottom: 4rem !important;
+    }
+
+    .sa-bundle-images .sa-bundle-img1 { 
+        margin-bottom: 0rem !important;
+    }
+    #body-section-sa-bundle {
+        background-color: white;
+        padding: 2rem 0;
+        margin: 0 !important;
+    }
+    .accordion__item p {
+        color: #1F1D44 !important
+    }
+    .accordion__item {
+        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
+    }
+    .accordion .active {
+        border: 2px solid var(--dark-gradients-08, #29F4FF) !important;
+        background: linear-gradient(180deg, rgba(41, 244, 255, 0.16) -46.11%, rgba(82, 87, 255, 0.16) 151.97%) !important;
+    }
+    .section-text .available {
+        color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+    .carousel__tabs > div a {
+        background: var(--alpha-black-5, rgba(18, 17, 49, 0.05)) !important;
+        color: #1F1D44 !important;
+    }
+    .metrics-content__tab-pronunciation.active {
+        border: 2px solid #6EE8FF !important;
+        background: linear-gradient(114deg, rgba(110, 232, 255, 0.16) 8.73%, rgba(58, 135, 255, 0.16) 100%) !important;
+        color: #3A87FF !important;
+    }
+    .metrics-content__tab-intonation.active {
+        border: 2px solid #FF576A !important;
+        background: linear-gradient(114deg, rgba(255, 110, 110, 0.16) 8.73%, rgba(255, 156, 58, 0.16) 100%) !important;
+        color: #FFB33A !important;
+    }
+    .metrics-content__tab-fluency.active {
+        border: 2px solid #F07C33 !important;
+        background: linear-gradient(114deg, rgba(255, 216, 110, 0.16) 8.73%, rgba(255, 255, 58, 0.16) 100%) !important;
+        color: #FAC84E !important;
+    }
+    .metrics-content__tab-grammar.active {
+        border: 2px solid #E558E7 !important;
+        background: linear-gradient(114deg, rgba(173, 110, 255, 0.16) 8.73%, rgba(239, 58, 255, 0.16) 100%) !important;
+        color: #6773F8 !important;
+    }
+    .metrics-content__tab-vocabulary.active {
+        border: 2px solid #FF926E !important;
+        background: linear-gradient(114deg, rgba(255, 110, 180, 0.16) 8.73%, rgba(255, 58, 94, 0.16) 100%) !important;
+        color: #FD4AA9 !important;
+    }
+    .benefits p svg path {
+        stroke: #62617C !important;
+    }
+    .benefits p.active  svg path {
+        fill: rgba(255, 255, 255, 0) !important;
+        stroke: white !important;
+    }
+    .benefits p.svg-fill.active  svg path {
+        fill: white;
+        stroke: none;
+    }
+    {% include "promo_campaigns/influencer/css/what-it-is.css" %}
+    {% include "promo_campaigns/influencer/css/benefit.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-pro.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-ai.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-sa.css" %}
+</style>
+<style type="text/css">
+    {% include "promo_campaigns/influencer/css/what-it-is-mb.css" %}
+    {% include "promo_campaigns/influencer/css/carousel-indicator.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-mb.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-pro-mb.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-ai-mb.css" %}
+    {% include "promo_campaigns/influencer/css/benefit-sa-mb.css" %}
+
+    {% include "promo_campaigns/influencer/css/fix-safari-zoom.css" %}
+</style>
+<style>
+    @media (max-width: 768px) {
+        .section-benefit-ai {
+            margin-bottom: 185vw;
+        }
+    }
+
+</style>
+<script>
+    {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+    {% include "promo_campaigns/influencer/js/slide_indicator.js" %}
+    var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    if(width >= 840) {
+        {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
+    }
+</script>
+
+<!-- { include "promo_campaigns/influencer/section/new/benefit.html" } -->
+<section id="section-benefit" class="section section-benefit text-center">
+  <div class="section__text text-center">
+    {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' %}
+    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium?</span>{% endblocktrans %}</h1>
+    {% elif info.benefit_product_type == 'pro' %}
+    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Pro?</span>{% endblocktrans %}</h1>
+    {% elif info.benefit_product_type == 'conversation' %}
+    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Conversation?</span>{% endblocktrans %}</h1>
+    {% endif %}
+  </div>
+  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' or info.benefit_product_type == 'pro' %}
+    {% include "promo_campaigns/growth/benefit-pro.html" %}
+  {% endif %}
+  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium' or info.benefit_product_type == 'conversation' %}
+    {% include "promo_campaigns/growth/benefit-ai.html" %}
+    {% include "promo_campaigns/growth/benefit-sa.html" %}
+  {% endif %}
+  {% if not content or not content.benefit_cta_button %}
+  <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{% trans "SAVE ON PREMIUM TODAY" %}</button>
+  {% else %}
+  <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{{content.benefit_cta_button|safe}}</button>
+  {% endif %}
+  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium'%}
+  <picture>
+    <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame.svg" alt=""  width="1158" height="2155" >
+    <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg" alt=""  width="347" height="3570" >
+    <img alt="" class="section__image1" width="347" height="3570" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg"/>
+  </picture>
+  {% elif info.benefit_product_type == 'pro' %}
+  <picture>
+    <source media="(min-width:769px)" srcset=" https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-dk.svg" alt=""  width="1158" height="794" >
+    <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg" alt=""  width="347" height="1165" >
+    <img alt="" class="section__image1" width="347" height="1165" src="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg"/>
+  </picture>
+  {% endif %}
+  {% if not info or not info.benefit_product_type or info.benefit_product_type == 'premium'%}
+  <img class="section__image2" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/cai-no.svg" width="72" height="58" alt="">
+  {% endif %}
+</section>
