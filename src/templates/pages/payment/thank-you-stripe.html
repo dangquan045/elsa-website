@@ -527,9 +527,11 @@
 
     <script type="text/javascript">
         function showProductPageContent() {
-            source_url = localStorage.getItem('source_url');
+            let source_url = localStorage.getItem('source_url');
+            let _session = JSON.parse(localStorage.getItem("session_token"));
+            let lead_source =_session!=null?_session.lead_source:null;
             if(source_url != null) {
-                if (source_url.indexOf("/product") > -1) {
+                if (lead_source == 'PRODUCT' && source_url.indexOf("/product") > -1) {
                     $('.center-text').hide();
                     $('.voucher').hide();
                     $('.product-page-text').show();

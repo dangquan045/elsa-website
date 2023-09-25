@@ -316,8 +316,9 @@
         var renderPackageSelector = function() {
             packages_sorted = sortObjectEntries(prices.discount_prices)
             let _package_list = localStorage.getItem('package_list');
-            let source_url = localStorage.getItem('source_url') || '';
-            if (_package_list && !source_url.startsWith('https://elsaspeak.com/en/product')) {
+            let _session = JSON.parse(localStorage.getItem("session_token"));
+            let lead_source =_session!=null?_session.lead_source:null;
+            if (_package_list && lead_source != 'PRODUCT') {
                 _package_list = null;
             }
             let package_list = (_package_list || '').split(' ');

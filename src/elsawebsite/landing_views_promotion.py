@@ -601,6 +601,7 @@ class MainPro(ElsaProView):
         'IN': 'PROSUBEN',
         'ID': 'PROSUBEN'
     }
+    lead_source = 'PRODUCT'
     # specified_language = 'en'
     template = 'promo_campaigns/main/pro_sub.html'
 
