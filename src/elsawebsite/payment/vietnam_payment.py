@@ -1539,7 +1539,7 @@ class PayooNotify(BasePaymentMultiVN):
         if order_no == '':
             logger.warning('Thankyou payoo is missing order_no')
             return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": "Order can not be created. Please try again"})
         transaction_status = request.GET.get('status', '')
         total_amount = request.GET.get('totalAmount', '')
 
@@ -1572,8 +1572,11 @@ class PayooNotify(BasePaymentMultiVN):
             return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
                                 c_email=payer_email, c_phone=phone)
         else:
+            error_msg = "Your payment did not go through"
+            if request.GET.get('errormsg'):
+                error_msg = request.GET.get('errormsg')
             return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": f"{error_msg}. Please try again"})
 
     def make_payoo_hash(self, data, keyFields):
         keyFields = keyFields.split('|')
