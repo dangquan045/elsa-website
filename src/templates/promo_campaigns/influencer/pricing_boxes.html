@@ -50,6 +50,13 @@
                             <p class="price">
                                 {{ first_cycle_prices|intcomma:False|currency:prices.currency }}
                             </p>
+                        {% elif discount_percent and discount_percent != 0 %}
+                            <p class="discount inf-flex inf-align-center">
+                                <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                            </p>
+                            <p class="price">
+                                {{ discount_prices|intcomma:False|currency:prices.currency }}
+                            </p>
                         {% endif %}
                         <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
                             <p class="select-btn-text">{% trans 'SELECT' %}</p>
