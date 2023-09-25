@@ -102,7 +102,7 @@ function selectPackageGeneral(package) {
 }
 
 function selectInfPackage(package) {
-    selectPackageGeneral(package)
+    selectPackageGeneral(package);
 }
 
 function selectPackage(package) {
