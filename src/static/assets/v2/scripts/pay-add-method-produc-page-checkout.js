@@ -101,6 +101,10 @@ function selectPackageGeneral(package) {
     $('#stripe-form input[name="item_name"]').val(membership);
 }
 
+function selectInfPackage(package) {
+    selectPackageGeneral(package)
+}
+
 function selectPackage(package) {
     var membership = package;
     if (package === 'life_time') {
