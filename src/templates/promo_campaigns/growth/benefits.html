@@ -309,9 +309,15 @@
   </picture>
   {% elif benefit_product_type == 'pro' %}
   <picture>
-    <source media="(min-width:769px)" srcset=" https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-dk.svg" alt=""  width="1158" height="794" >
+    <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-dk.svg" alt=""  width="1158" height="794" >
     <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg" alt=""  width="347" height="1165" >
     <img alt="" class="section__image1" width="347" height="1165" src="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg"/>
+  </picture>
+  {% elif benefit_product_type == 'conversation' %}
+  <picture>
+    <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-conversation.svg" alt=""  width="1158" height="1480" >
+    <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-conversation-mb.svg" alt=""  width="347" height="2560" >
+    <img alt="" class="section__image1" width="347" height="2560" src="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-conversation-mb.svg"/>
   </picture>
   {% endif %}
   {% if benefit_product_type == 'premium'%}
