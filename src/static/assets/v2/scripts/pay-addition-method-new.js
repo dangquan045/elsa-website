@@ -125,7 +125,7 @@ var afterLoginCallback = async function () {
     } else if (userTier == 'pro' || userTier == 'premium') {
         try {
             if (window.upgrade_rule && window.upgrade_rule == "premium_only") {
-                let product_type = window.getProductType(localStorage.getItem("selected_package"))
+                let product_type = window.getProductType?window.getProductType(localStorage.getItem("selected_package")):''
                 if (window.getProductType && pro_product_types.includes(product_type)) {
                     showModal();
                     return;
