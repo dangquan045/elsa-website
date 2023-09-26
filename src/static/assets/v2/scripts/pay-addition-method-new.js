@@ -114,14 +114,19 @@ const pro_products = [
     'three_months_credit',
     'two_years_credit'
 ]
+const pro_product_types = [
+    'elsa_pro',
+    'elsa_speak'
+]
 var afterLoginCallback = async function () {
     let userTier = await getUserTier();
     if (userTier == 'free') {
         showModal();
-     } else if (userTier == 'pro' || userTier == 'premium') {
+    } else if (userTier == 'pro' || userTier == 'premium') {
         try {
             if (window.upgrade_rule && window.upgrade_rule == "premium_only") {
-                if (window.getProductType && window.getProductType(localStorage.getItem("selected_package"))!='premium') {
+                let product_type = window.getProductType?window.getProductType(localStorage.getItem("selected_package")):''
+                if (window.getProductType && pro_product_types.includes(product_type)) {
                     showModal();
                     return;
                 }
