@@ -301,7 +301,13 @@
   {% endif %}
 
   {% if not content or not content.benefit_cta_button %}
-  <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{% trans "SAVE ON PREMIUM TODAY" %}</button>
+  <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">
+    {% if benefit_product_type == 'premium' %}
+    {% trans "SAVE ON PREMIUM TODAY" %}
+    {% else %}
+    {% trans "SAVE ON PRO TODAY" %}
+    {% endif %}
+  </button>
   {% else %}
   <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{{content.benefit_cta_button|safe}}</button>
   {% endif %}
