@@ -245,7 +245,19 @@
   //localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit');
   localStorage.setItem('source_url', location.href);
   localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit one_year_credit_premium three_months_credit_premium');
-  
+  var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'en'}}";
+  var pageId = "{{page_id|default:'main-website-product'}}" ;
+  var country = "{{country|default:'US'}}";
+  const getQueryParams = ( params, url ) => { 
+      let href = url;
+      //this expression is to get the query strings
+      let reg = new RegExp( '[?&]' + params + '=([^&#]*)', 'i' );
+      let queryString = reg.exec(href);
+      return queryString ? queryString[1] : null;
+  };
+  var query_media_source_app = getQueryParams('media_source_app', window.location.href);
+  var default_media_source_app = "{{media_source_app|default:'main-website-product'}}";
+  var media_source_app = query_media_source_app?query_media_source_app:default_media_source_app;
 </script>
 
 <!-- Modal Login-->
