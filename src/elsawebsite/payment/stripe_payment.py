@@ -315,7 +315,7 @@ class StripeSubNotify(BaseStripePayment):
             payment_info = self._tweak.get_user_info(order_no)
             extra = {}
             order_data = {}
-        if order_data:  # new way
+        if order_data and order_data.get('crm_id'):  # new way (not work for renew cases - old data)
             name = order_data.get('name', '')
             crm_id = order_data.get('crm_id', '')
             membership = order_data.get('membership', '')
@@ -327,7 +327,7 @@ class StripeSubNotify(BaseStripePayment):
             data_type = order_data.get('data_type', '')
         elif len(payment_info) > 1:  # old way
             try:
-                crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source, *args = \
                     payment_info
             except:
                 raise ValueError(f'Unpack payment info fail:'
@@ -572,7 +572,7 @@ class StripeNotify(BaseStripePayment):
                 # payment_info = self._tweak.get_user_info(order_no)
                 all_data = self._tweak.get_all_data(order_no)
                 payment_info, extra, order_data = all_data['order_info'], all_data['extra'] or {}, all_data.get('data', {})
-                if order_data:  # new way
+                if order_data and order_data.get('crm_id'):  # new way
                     name = order_data.get('name', '')
                     crm_id = order_data.get('crm_id', '')
                     membership = order_data.get('membership', '')
