@@ -246,7 +246,8 @@ var showLoginModal = function () {
     } else {
         $("#js-elsa-signup").modal('hide');
         // showModal();
-        goToCheckoutPage()
+        // goToCheckoutPage()
+        afterLoginCallback();
     }
 }
 

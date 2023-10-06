@@ -89,6 +89,7 @@ async function callEntitlementApi() {
             return resp
         },
     }).fail(function (_xhr, _status, _error) {
+        console.log(_error)
         return null;
     });
     return res;
