@@ -1,0 +1,27 @@
+.back-to-top {
+    padding-bottom: 1.5rem;
+    position: relative;
+    margin-top: 5em;
+}
+.back-to-top div{
+    position: relative;
+    /* bottom: 7rem; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    border-radius: 16px;
+    border-radius: 16px;
+    background: var(--alpha-white-10, rgba(255, 255, 255, 0.10));
+    width: 8rem;
+    height: 6rem;
+    margin: auto;
+}
+
+@media (max-width: 576px) {
+    .back-to-top div{
+        bottom: 0; 
+    }
+}

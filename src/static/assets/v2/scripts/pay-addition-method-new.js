@@ -278,7 +278,7 @@ var getDeviceType = () => {
     return "desktop";
 };
 
-var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null) => {
+var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
@@ -299,6 +299,15 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
         }
         if (loginOption) {
             event_properties.login_option = loginOption;
+        }
+        if (amount) {
+            event_properties.amount = amount;
+        }
+        if (errorCode) {
+            event_properties.error_code = errorCode;
+        }
+        if (errorMessage) {
+            event_properties.error_message = errorMessage;
         }
         if (window.AppsFlyerSdkObject) {
             window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
