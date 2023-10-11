@@ -1,0 +1,14 @@
+@media (max-width: 768px) {
+    .section-hero .section__text h1 {
+        font-size: 1.5em;
+        line-height: 1.33; /* 133.333% */
+        letter-spacing: -0.02125em;
+        margin-bottom: 0.66em;
+    }
+    .section-hero .section__text p{
+        font-size: 1.125em;
+    }
+    .section-hero .section__image {
+        width: 20em;
+    }
+}

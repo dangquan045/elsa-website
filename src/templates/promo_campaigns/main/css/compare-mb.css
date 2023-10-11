@@ -1,0 +1,68 @@
+@media (max-width: 768px) {
+    .feature-table-1 {
+        padding-bottom: 0;
+        background: linear-gradient(246deg, #262072 -7.03%, #1A175A 101.18%);
+    }
+
+    .feature-table-1 table {
+        margin: 0 !important;
+    }
+
+    .feature-table-1 h1 {
+        font-size: 1.5rem;
+        line-height: 1.675rem;
+    }
+
+    .feature-table-1 h2 {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    .feature-table-1 .row {
+        width: 100%;
+    }
+
+    .feature-table-1 .table-inner-box-top {
+        min-width: 110px;
+        border: none;
+    }
+
+    .feature-table-1 th {
+        font-size: 1rem;
+        width: 100% !important;
+        border: none;
+    }
+
+    .feature-table-1 td {
+        font-size: 0.875rem;
+        margin-bottom: 0;
+        line-height: 1.5rem;
+        border:none !important;
+    }
+
+    .elsa-free.free,  .elsa-free.pro, .elsa-premium  {
+        font-size: 1rem;    
+    }
+
+    .elsa-free.free,  .elsa-free.pro  {
+        margin-top: 0 !important;    
+    }
+}
+@media (max-width: 576px) {  
+    .feature-table-1 tbody {
+        display: revert;
+    }
+    .feature-table-1 .table-inner-box-top {
+        min-width: 96px;
+        padding-top: 0 !important;
+    }
+    .elsa-premium {
+        top: 0px !important;
+    }
+}
+@media (max-width: 415px) {  
+    .feature-table-1 h2 {
+        font-size: 0.8rem;
+        line-height: 1rem;
+    }
+}

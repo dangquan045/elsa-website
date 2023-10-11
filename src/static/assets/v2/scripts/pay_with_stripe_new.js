@@ -85,6 +85,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('payment_fail', null, null, null, null, 0, '', result.error.message || '');  
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
         var token = result.token.id;
@@ -207,6 +208,7 @@ var payWithCard = function (json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('payment_fail', null, null, null, null, 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
                 $('#pay-conflict-error').show();
             }
@@ -241,6 +243,7 @@ var payWithCardSubscription = function (token, json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('payment_fail', null, null, null, null, 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
                 $('#pay-conflict-error').show();
             }

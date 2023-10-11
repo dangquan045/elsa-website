@@ -1,0 +1,16 @@
+{% load static %}
+{% load i18n %}
+<section id="section-benefit" class="section section-benefit text-center">
+  <div class="section__text text-center">
+    <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium</span>{% endblocktrans %}</h1>
+  </div>
+  {% include "promo_campaigns/main/section/benefit-pro.html" %}
+  {% include "promo_campaigns/main/section/benefit-ai.html" %}
+  {% include "promo_campaigns/main/section/benefit-sa.html" %}
+  <button class="btn-cta-benefit" onclick="document.getElementById('body-section-b').scrollIntoView({ behavior: 'smooth'});">{% trans "GO PREMIUM" %}</button>
+  <picture>
+    <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame.svg" alt=""  width="1158" height="2155" >
+    <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg" alt=""  width="347" height="3570" >
+    <img alt="" class="section__image1" width="347" height="3570" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg"/>
+  </picture>
+</section>
