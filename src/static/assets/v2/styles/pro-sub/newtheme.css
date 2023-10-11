@@ -104,20 +104,38 @@ body {
     color:#478DFF;
 }
 #body-section-9 {
-    height: 622px;
+    height: auto;
+    background: linear-gradient(246deg, #262072 -7.03%, #1A175A 101.18%);
+}
+#body-section-9 .section__text {
+    text-align: left;
+    color: white;
 }
 .elsa-pro-sec {
     width: 1110px;
     height: 442px;
-    margin: 5rem 0rem 0;
+    padding: 3em 5em;
+    margin: 5rem 1rem 2.5rem;
     justify-content: space-evenly;
-    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-bg.png');
+    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pre-banner.png');
     background-repeat: no-repeat;
     background-position: unset;
     background-size: 100%;
 }
 .elsa-pro-box {
-    padding: 2.5rem 0rem 0rem 0rem;
+    padding: 0;
+}
+#body-section-9 .section__text h1 {
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+}
+#body-section-9 .section__text p {
+    font-size: 1.5em;
+    margin-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
 }
 #body-section-9 h2 {
     font-size: 1.5rem;
@@ -129,6 +147,17 @@ body {
 #body-section-9 h2 span {
     font-weight: 700;
     color:#478DFF;
+}
+#body-section-9 .section__text .btn-cta {
+    border-radius: 123px;
+    background: var(--Blue, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    color: white;
+    width: 17em;
+    height: 3.5em;
+    font-size: 1.125em;
+    font-weight: 600;
+    margin-top: 0.65em;
+    border: none;
 }
 #countdown {
     position: absolute;
@@ -366,8 +395,8 @@ td {
     padding-top: 3rem;
 }
 #body-section-3 {
-    height: 690px;
-    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/testimonial-bg.png');
+    height: 855px;
+    background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/testimonial-bg-pre.png');
     background-repeat: no-repeat;
     background-size: 100% 100%;
 }
@@ -438,10 +467,11 @@ td {
 }
 #body-section-3 h2 {
     font-weight: 600;
-    font-size: 2.5rem;
+    font-size: 2rem;
     line-height: 3.75rem;
     padding-top: 3.4rem;
     position: absolute;
+    color: white;
 }
 #body-section-4 h2 {
     font-weight: 600;
@@ -587,15 +617,16 @@ tr:first-child {
     -moz-filter: none !important;
     -o-filter: none !important;
     -ms-filter: none !important;
-    background-color: white !important;
+    background-color: #ffffff00 !important;
     opacity: 1 !important;
 }
 .post-slide{
-    background: #fff;
     margin: 20px 15px 20px;
     border-radius: 1.5rem;
     padding-top: 1px;
-    border: 2px solid #F3F3F3;
+    border-radius: 24px;
+    border: 2px solid var(--dark-neutral-border-stroke-primary, #2D2851);
+    background: var(--alpha-black-60, rgba(18, 17, 49, 0.60));
 }
 .post-img {
     width: 100%;
@@ -603,10 +634,10 @@ tr:first-child {
     padding-bottom: 1.5rem;
 }
 .post-slide .post-content{
-    background:#fff;
     padding: 2rem 2.25rem;
     border-radius: 1.5rem;
     min-height: 415px;
+    color: white;
 }
 .post-name {
     font-size: 1.15rem;
@@ -771,9 +802,9 @@ tr:first-child {
     line-height: 0px;
     background: #fff;
     position: absolute;
-    right: 114px;
+    right: 170px;
     border: none;
-    bottom: 38px;
+    bottom: -70px;
     padding: 1.688rem 1.21rem;
     border-radius: 50px;
     filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.15));
@@ -792,8 +823,8 @@ tr:first-child {
     line-height: 0px;
     background: #fff;
     position: absolute;
-    right: 34px;
-    bottom: 38px;
+    right: 100px;
+    bottom: -70px;
 	padding: 1.688rem 1.21rem;
     border:none;
     border-radius: 50px;
@@ -908,7 +939,7 @@ tr:first-child {
         height: 900px;
     }
      #body-section-3 {
-        height: 665px;
+        height: 840px;
     }
 }
 @media (min-width: 1650px) {
@@ -919,7 +950,7 @@ tr:first-child {
         margin-left: 30%;
     }
     #body-section-3 {
-        height: 700px;
+        height: 880px;
     }
     .post-slide .post-description{
         min-height: 290px;
@@ -952,7 +983,7 @@ tr:first-child {
         height: 950px;
     }
     #body-section-3 {
-        height: 672px;
+        height: 840px;
     }
 }
 @media (min-width: 2100px) {
@@ -966,7 +997,7 @@ tr:first-child {
         height: 900px;
     }
     #body-section-3 {
-        height: 672px;
+        height: 800px;
     }
 }
 @media (min-width: 2400px) {
@@ -983,10 +1014,10 @@ tr:first-child {
         min-height: 370px;
     }
     .post-slide .post-description {
-        min-height: 162px;
+        min-height: 230px;
     }
     #body-section-3 {
-        height: 572px;
+        height: 800px;
     }
 }
 @media (max-width: 1400px) {
@@ -1006,7 +1037,7 @@ tr:first-child {
         height: 950px;
     }
     #body-section-3 {
-        height: 670px;
+        height: 840px;
     }
 }
 @media (max-width: 1300px) {
@@ -1014,7 +1045,7 @@ tr:first-child {
         margin: 0.5rem 2.25rem;
     }
     #body-section-3 {
-        height: 690px;
+        height: 840px;
     }
     .navbar {
         padding: 0.75rem 4rem !important;
@@ -1043,7 +1074,7 @@ tr:first-child {
         margin: 0.5rem 0rem;
     }
     #body-section-3 {
-        height: 730px;
+        height: 900px;
     }
     .navbar {
         padding: 0.75rem 0rem !important;
@@ -1072,7 +1103,7 @@ tr:first-child {
 }
 @media (max-width: 1100px) {
     #body-section-3 {
-        height: 800px;
+        height: 940px;
     }
     #body-section-10 .appstore {
         width: 139px;
@@ -1118,18 +1149,19 @@ tr:first-child {
     .elsa-pro-box {
         padding: 0;
     }
-    #body-section-9 {
-        height: 638px;
-    }
     .elsa-pro-sec {
-        margin: 2.5rem 0rem;
-        width: 343px;
-        height: 558px;
+        margin: 2.5rem 1rem;
+        padding: 2em 2em;
+        height: auto;
         justify-content: space-evenly;
-        background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-bg-m.png');
+        background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pre-banner-m.png');
         background-repeat: no-repeat;
         background-position: unset;
         background-size: 100%;
+        border-radius: 2em;
+    }
+    #body-section-9 .section__text .btn-cta {
+        display: none;
     }
     .one-year {
         margin-top:0;
@@ -1322,7 +1354,7 @@ tr:first-child {
         padding: 2.5rem 1rem;
     }
     #body-section-3 {
-        height: 615px;
+        height: 800px;
     }
     .elsa-pro-title {
         line-height: 2.25rem;
@@ -1355,6 +1387,18 @@ tr:first-child {
     }
 }
 @media (max-width: 767px) {
+    .elsa-pro-sec {
+        padding: 2em 2em;
+    }
+    #body-section-9 .section__text h1 {
+        font-size: 1.4em;
+        margin-bottom: 0.35em;
+    }
+    #body-section-9 .section__text p {
+        font-size: 1em;
+        margin-bottom: 0.35em;
+        gap: 0.35em;
+    }
     #menu-language-menu {
         display: block;
     }
@@ -1363,7 +1407,7 @@ tr:first-child {
         justify-content: center;
     }
     #body-section-3 {
-        height: 640px;
+        height: 720px;
     }
     .navbar-collapse {
         margin-top: 1rem;
@@ -1482,6 +1526,9 @@ tr:first-child {
     }
 }
 @media (max-width: 576px) {
+    .elsa-pro-sec {
+        padding: 1em 1em;
+    }
     .elsa-pro {
         width: 110px;
     }
@@ -1521,7 +1568,7 @@ tr:first-child {
         min-height: 190px;
     }
     #body-section-3 {
-        height: 590px;
+        height: 750px;
     }
     #body-section-3 picture {
         height: 810px;
@@ -1553,7 +1600,7 @@ tr:first-child {
         min-height: 220px;
     }
     #body-section-3 {
-        height: 618px;
+        height: 800px;
     }
     .table-img {
         height: 880px;
