@@ -13,25 +13,22 @@
     width: 450px;
     max-width: calc(100vw - 32px);
     height: 36px;
-    border: 1px solid var(--light-neutral-border-stroke-on-color, #3CADFF);
-    background: var(--alpha-black-70, rgba(18, 17, 49, 0.70));
+    background: #E9EEF6;
     border-radius: 100px;
   }
   #body-section-b .nav-link {
     border-radius: 100px;
-    height: 34px;
+    height: 36px;
     box-sizing: border-box;
     font-style: normal;
     font-weight: 600;
     font-size: 16px;
-    line-height: 21px;
+    line-height: 24px;
     color: #8692A7;
     padding: 6px!important;
   }
   #body-section-b .nav-link.active {
     color: #FFFFFF;
-    border: 2px solid #181644;
-    background: var(--dark-typography-content-icons-primary-blue, #3CADFF) !important;
   }
   #body-section-b .cancelable-text {
     font-style: normal;
@@ -42,35 +39,30 @@
     text-align: center;
 
     /* Colors | Graybase / Gray 1 */
-    color: #d7d7d7;
+    color: #8E8E93;
     width: 100%;
     margin-top: 12px;
   }
-  #body-section-b .plan-button-blue {
-    color: #ff8747;
-    border: none;
-    background: white;
-  }
   #body-section-b {
-    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pricing-bg-pre.png);
+    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/plans-bg.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
     padding-bottom: 80px;
     padding-top: 80px;
-    background-color: #262072;
   }
   .higlight-pricing-box {
-    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/best-plan-pre.png)  !important;
+    background-image: url(https://d1t11jpd823i7r.cloudfront.net/pro-subscription/best-plan.png);
     background-repeat: no-repeat;
     background-position: unset;
-    background-size: cover !important;
+    background-size: cover;
     color: #ffffff;
     border-radius: 36px;
-    border: none;
   }
   .higlight-pricing-box .plan-button-blue {
-    color: #d100ff !important;
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    color: white;
+    border: none;
   }
   .flex-section {
     display: flex;
@@ -168,16 +160,10 @@
     font-size: 36px;
   }
   #body-section-b h1 {
-    font-size: 2em;
-    font-weight: 600;
-    color: white;
-    margin-bottom: 1em;
+    font-size: 40px;
   }
   #body-section-b .plan-box {
     width: 300px;
-    border: 2px solid #322E61;
-    color: white;
-    background: var(--alpha-white-10, rgba(255, 255, 255, 0.10));
   }
   @media (max-width: 992px) {
     #body-section-1-b {
@@ -231,7 +217,7 @@
 </style>
 {% endblock %}
 {% block Compare %}
-  {% include "promo_campaigns/main/section/compare.html" %}
+  {% include "promo_campaigns/main/section_compare_pro_free_premium.html" %}
 {% endblock %}
 {% block Pricing %}
   {% include "promo_campaigns/main/section_pricing_pro_premium.html" %}
@@ -259,7 +245,7 @@
   //localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit');
   localStorage.setItem('source_url', location.href);
   localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit one_year_credit_premium three_months_credit_premium');
-
+  
 </script>
 
 <!-- Modal Login-->
