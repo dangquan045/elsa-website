@@ -39,7 +39,9 @@
                       {% endif %}
                   </p>
               {% endif %}
+              {% if extra_info and extra_info.premium_countdown %}
               {% include "pieces/countdown_inf.html" %}
+              {% endif %}
               {% include "promo_campaigns/influencer/pricing_boxes_premium.html" %}
             </div>
       </div>
