@@ -29,6 +29,11 @@ function _getParam(p) {
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
+    var _membership = button.attr('membership');
+    if (_membership) {
+        membership_ = _membership;
+    }
+
     var price = (prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership_] : prices.discount_prices[membership_];
     var _currency = (prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency;
     loadingL();
