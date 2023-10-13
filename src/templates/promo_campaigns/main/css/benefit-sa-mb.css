@@ -3,6 +3,10 @@
         margin-top: 0;
         width: 100%;
     }
+    .section-benefit-sa .section__text {
+        width: 20em;
+        margin: auto;
+    }
     .section-benefit-sa .section__text h1 {
         margin-bottom: 0.67em;
         padding: 0 0.25em;
@@ -71,6 +75,8 @@
         justify-content: space-between;
         margin-bottom: 0.5em;
         gap: 1.125em;
+        width: 20em;
+        margin: auto;
     }
     .section-benefit-sa .swiper-slide {
         display: none;

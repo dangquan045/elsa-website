@@ -35,9 +35,9 @@
     <noscript>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     </noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539185022" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=1539185016" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=15391845022">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=15391845016">
     </noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -53,23 +53,6 @@
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
           rel="stylesheet">
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184853"></script>
-    <style type="text/css">
-        {% include "promo_campaigns/main/css/compare.css" %}
-        {% include "promo_campaigns/main/css/hero-banner.css" %}
-        {% include "promo_campaigns/main/css/benefit.css" %}
-        {% include "promo_campaigns/main/css/benefit-pro.css" %}
-        {% include "promo_campaigns/main/css/benefit-ai.css" %}
-        {% include "promo_campaigns/main/css/benefit-sa.css" %}
-        {% include "promo_campaigns/main/css/back-to-top.css" %}
-    </style>
-    <style type="text/css">
-        {% include "promo_campaigns/main/css/compare-mb.css" %}
-        {% include "promo_campaigns/main/css/hero-banner-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-pro-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-ai-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-sa-mb.css" %}
-    </style>
     <style>
         /* .td {
             width: 655px;
@@ -115,36 +98,224 @@
 
 <body class="">
     {% include "promo_campaigns/main/nav.html" %}
-    {% include "promo_campaigns/main/section/hero_banner.html" %}
-
+<div class="header-bg">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/hero-banner.svg" class="desktop">
+    <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/hero-banner-m.svg" class="mobile">
+    <div class="row header-boxes m-0">
+        <div class="col-lg-6 col-md-12 col-sm-12 col-12">
+            <div class="header-box">
+                <div class="row">
+                    <div class="col-lg-12 p-0">
+                        <p class="header-title">{% trans 'ELSA Pro' %}</p>
+                    </div>
+                    <div class="col-lg-12 mb-2 p-0">
+                        <p class="header-description">{% trans 'Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!' %}</p>
+                    </div>
+                    <div class="col-lg-12 mt-4 p-0">
+                        <a class="elsa-pro-button plans-section" id="hero-CTA" href="#body-section-b">{% trans 'Start Free 7-Day Trial' %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-12 col-sm-12 col-12 p-0">
+            <embed src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/hero-img.png" class="float-left desktop" width="490" height="478" type="image/png">
+            <embed src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/hero-img-m.png" class="mobile-inline mt-5r" width="" height="" type="image/png">
+        </div>
+    </div>
+</div>
 {% block Compare %}{% endblock %}
 {% block Pricing %}{% endblock %}
-    {% include "promo_campaigns/main/section/benefit.html" %}
-
+<section id="body-section-2" class="text-center">
+    <h1>{% trans 'ELSA Pro Benefits' %}</h1>
+    <h2>{% trans 'Make faster progress with full access to the latest and greatest from ELSA' %}</h2>
+    <div class="row text-left desktop-flex slider-box">
+        <div class="col-lg-6 col-md-6">
+            <div class="row margin-left-side">
+                <div class="row item-slide-width item-0 back-ground-active" data-target="#slider" data-slide-to="0">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon.svg" class="icon-inactive none"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/instant_icon_active.svg" class="icon-active"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item title-active">{% trans 'Lessons' %}</p>
+                        <p class="slider-text" style="opacity:1;">{% blocktrans with number_format=elsa_info.number_of_lessons_format %}Over {{number_format}} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-1" data-target="#slider" data-slide-to="1">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/rec_icon_active.svg" class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
+                        <p class="slider-text">{% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-2" data-target="#slider" data-slide-to="2">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/explore_icon_active.svg" class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
+                        <p class="slider-text">{% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-3" data-target="#slider" data-slide-to="3">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/pronu_icon_active.svg" class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
+                        <p class="slider-text">{% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
+                    </div>
+                </div>
+                <div class="row item-slide-width item-4" data-target="#slider" data-slide-to="4">
+                    <div class="icon">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon.svg" class="icon-inactive"/>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/dic_icon_active.svg" class="icon-active none"/>
+                    </div>
+                    <div class="col-md-10">
+                        <p class="title-item">{% trans 'Progress Tracking' %}</p>
+                        <p class="slider-text">{% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 slider-block">
+            <div id="slider" class="carousel slide" data-ride="carousel">
+                <ol class="carousel-indicators none">
+                    <li data-target="#slider" data-slide-to="0" class="active"></li>
+                    <li data-target="#slider" data-slide-to="1"></li>
+                    <li data-target="#slider" data-slide-to="2"></li>
+                    <li data-target="#slider" data-slide-to="3"></li>
+                    <li data-target="#slider" data-slide-to="4"></li>
+                    <li data-target="#slider" data-slide-to="5"></li>
+                </ol>
+                <div class="carousel-inner m-auto">
+                    <div class="carousel-item active">
+                        <picture class="d-block w-image lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(min-width: 993px)">
+                            <img class="d-block w-image lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="carousel-item">
+                        <picture class="d-block w-image lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(min-width: 993px)">
+                            <img class="d-block w-image lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="carousel-item">
+                        <picture class="d-block w-image lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(min-width: 993px)">
+                            <img class="d-block w-image lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="carousel-item">
+                        <picture class="d-block w-image lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(min-width: 993px)">
+                            <img class="d-block w-image lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="carousel-item">
+                        <picture class="d-block w-image lazy lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(min-width: 993px)">
+                            <img class="d-block w-image lazyload" alt="">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="carouselBulletImage" class="carousel slide m-auto mobile-2" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#carouselBulletImage" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="1"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="2"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="3"></li>
+            <li data-target="#carouselBulletImage" data-slide-to="4"></li>
+        </ol>
+        <div class="carousel-inner m-auto">
+            <div class="carousel-item active">
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
+                        <picture class="d-block w-image slider-mob-img lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-1.png?v=1" media="(max-width: 992px)">
+                            <img class="d-block w-image slider-mob-img lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="col-lg-7 col-md-12 ">
+                        <p class="title-item">{% trans 'Lessons' %}</p>
+                        <p class="slider-text">{% blocktrans with number_format=elsa_info.number_of_lessons_format %}Over {{number_format}} lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly.{% endblocktrans %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
+                        <picture class="d-block w-image slider-mob-img lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-2.png?v=1" media="(max-width: 992px)">
+                            <img class="d-block w-image slider-mob-img lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="col-lg-7 col-md-12 ">
+                        <p class="title-item">{% trans 'Ad-Free Experience' %}</p>
+                        <p class="slider-text">{% trans 'Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster.' %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
+                        <picture class="d-block w-image slider-mob-img lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-3a.png?v=1" media="(max-width: 992px)">
+                            <img class="d-block w-image slider-mob-img lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="col-lg-7 col-md-12 ">
+                        <p class="title-item">{% trans 'Detailed Speech Analysis' %}</p>
+                        <p class="slider-text">{% trans 'Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement.' %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
+                        <picture class="d-block w-image slider-mob-img lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-4.png?v=1" media="(max-width: 992px)">
+                            <img class="d-block w-image slider-mob-img lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="col-lg-7 col-md-12 ">
+                        <p class="title-item">{% trans 'Customized Learning Plans' %}</p>
+                        <p class="slider-text">{% trans 'We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly.' %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 d-flex justify-content-center">
+                        <picture class="d-block w-image slider-mob-img lazyload">
+                            <source srcset="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/slider-5a.png?v=1" media="(max-width: 992px)">
+                            <img class="d-block w-image slider-mob-img lazyload" alt="">
+                        </picture>
+                    </div>
+                    <div class="col-lg-7 col-md-12 ">
+                        <p class="title-item">{% trans 'Progress Tracking' %}</p>
+                        <p class="slider-text">{% trans 'ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow.' %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 <section id="body-section-3" class="text-center">
     <h2>{% trans 'Anybody Can Speak English Confidently' %}</h2>
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-12">
                 <div id="testimonial-slider" class="owl-carousel">
-                    <div class="post-slide">
-                        <div class="post-content">
-                            <div class="post-img">
-                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
-                            </div>
-                            <p class="post-description">{% trans "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI." %}</p>
-                            <p class="post-name">Nhung Nguyen</p>
-                        </div>
-                    </div>
-                    <div class="post-slide">
-                        <div class="post-content">
-                            <div class="post-img">
-                                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/double-quote.svg" width="50" height="37" alt="quote" class="double-quote" />
-                            </div>
-                            <p class="post-description">{% trans "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations." %}</p>
-                            <p class="post-name">Paolo</p>
-                        </div>
-                    </div>
                     <div class="post-slide">
                         <div class="post-content">
                             <div class="post-img">
@@ -220,32 +391,20 @@
                 </div>
             </div>
         </div>
-        {% include "promo_campaigns/main/section/back-to-top.html" %}
     </div>
 </section>
 <section id="body-section-9" class="text-center">
     <div class="row elsa-pro-sec">
-        <div class="col-lg-12 col-md-12 col-sm-12 d-flex">
+        <div class="col-lg-12 col-md-12 col-sm-12 position-absolute pl-4 pr-4 d-flex justify-content-center">
             <div class="elsa-pro-box">
                 <div class="row justify-content-center">
-                    <div class="section__text">
-                        <h1>{% trans 'Upgrade to Premium' %}</h1>
-                        <p>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM11.8047 5.5286C12.0651 5.78895 12.0651 6.21106 11.8047 6.4714L7.13807 11.1381C6.87772 11.3984 6.45561 11.3984 6.19526 11.1381L3.5286 8.47141C3.26825 8.21106 3.26825 7.78895 3.5286 7.5286C3.78894 7.26825 4.21106 7.26825 4.4714 7.5286L6.66667 9.72386L10.8619 5.5286C11.1223 5.26825 11.5444 5.26825 11.8047 5.5286Z" fill="white"/>
-                            </svg> {% trans 'Unlimited access to ELSA AI' %}
-                        </p>
-                        <p>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM11.8047 5.5286C12.0651 5.78895 12.0651 6.21106 11.8047 6.4714L7.13807 11.1381C6.87772 11.3984 6.45561 11.3984 6.19526 11.1381L3.5286 8.47141C3.26825 8.21106 3.26825 7.78895 3.5286 7.5286C3.78894 7.26825 4.21106 7.26825 4.4714 7.5286L6.66667 9.72386L10.8619 5.5286C11.1223 5.26825 11.5444 5.26825 11.8047 5.5286Z" fill="white"/>
-                          </svg> {% trans 'Get access to Speech Analyzer' %}
-                        </p>
-                        <p>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM11.8047 5.5286C12.0651 5.78895 12.0651 6.21106 11.8047 6.4714L7.13807 11.1381C6.87772 11.3984 6.45561 11.3984 6.19526 11.1381L3.5286 8.47141C3.26825 8.21106 3.26825 7.78895 3.5286 7.5286C3.78894 7.26825 4.21106 7.26825 4.4714 7.5286L6.66667 9.72386L10.8619 5.5286C11.1223 5.26825 11.5444 5.26825 11.8047 5.5286Z" fill="white"/>
-                          </svg> {% trans 'Pro Benefits' %}
-                        </p>
-                        <button class="btn-cta" onclick="document.getElementById('body-section-b').scrollIntoView({ behavior: 'smooth'});">{% trans 'Start Free 7-Day Trial' %}</button>
+                    <div class="col-lg-12 col-xs-12">
+                        <img data-src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro.svg" class="lazy desktop-inline"/>
+                        <img data-src="https://d1t11jpd823i7r.cloudfront.net/pro-subscription/elsa-pro-m.svg" class="lazy mobile-inline"/>
+                    </div>
+                    <div class="col-lg-12 col-xs-12 elsa-pro-textbox">
+                        <p class="elsa-pro-title">{% trans 'Improve Your English skills with ELSA Pro' %}</p>
+                        <a class="elsa-pro-button plans-section" href="#body-section">{% trans 'Start Free 7-Day Trial' %}</a>
                     </div>
                 </div>
             </div>
@@ -393,6 +552,9 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
+        if (window.location.href.indexOf("/product") > -1) {
+            localStorage.setItem('source_url', location.href);
+        }
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
         });
