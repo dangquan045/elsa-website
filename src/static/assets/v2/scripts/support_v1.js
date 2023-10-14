@@ -101,4 +101,6 @@ function selectPackageGeneralNew(package) {
     $('.modal-title').hide();
     $('.payment-sub-button').hide();
     $(`.${package}-trial-days`).show();
+    $('#elsa-paypal').data('membership', package);
+    $('#elsa-paypal').attr('membership', package);
 }

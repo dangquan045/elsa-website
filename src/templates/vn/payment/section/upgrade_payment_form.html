@@ -233,7 +233,7 @@
                         {% for membership in prices.base_prices %}
                             {% if 'lifetime_membership' in membership %}
                                 {% with title=content.pricing_boxes|get_item:membership %}
-                                <div class="item item-success active plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
+                                <div class="item item-success plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
                                     <h4 class="subtitle font-weight-semibold mb-2">{{ title.payment_box_package_name|default:'ELSA PRO pack for lifetime' }}</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">
@@ -270,7 +270,7 @@
                                 </div>
                                 {% endwith %}
                             {% else %}
-                            <div class="item item-success active plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
+                            <div class="item item-success plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
                                 {% if content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' %}
                                 <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' }}</h4>
                                 {% elif content.pricing_boxes|get_item:membership|get_item:'discount_title' %}
@@ -353,7 +353,7 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
                             <div class="card elsa-card">
-                                <a class="card-header collapsed" data-membership="{{membership}}" href="javascript:;" id="elsa-paypal">
+                                <a class="card-header collapsed" data-membership="" href="javascript:;" id="elsa-paypal">
                                     <i class="elsa-svg icon-paypal mr-3"></i>
                                     <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
                                     <span class="toggle-icon"></span>

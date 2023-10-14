@@ -29,7 +29,7 @@ function _getParam(p) {
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
-    var _membership = button.attr('membership');
+    var _membership = button.attr('membership') || button.data('membership');
     if (_membership) {
         membership_ = _membership;
     }
