@@ -35,10 +35,14 @@ PACKAGE_POSTFIX_MAP = {
     'premium': '_premium',
     'speech_analyzer_pro': '_sa'
 }
+DISCOUNT_CODE_ISSUE = ['PROSUBEN', 'PROSUBJA']
 
 
 def _inject_payment_prices(discount_code, products):
-    json_data = get_payment_product(discount_code)
+    if discount_code in DISCOUNT_CODE_ISSUE:
+        json_data = get_payment_product(discount_code, product_types='premium,elsa_pro')
+    else:
+        json_data = get_payment_product(discount_code)
     # print(f'json_payment_products {json_data}')
     if json_data['status_code'] == 200:
         product_dict = json.loads(json_data['content'])

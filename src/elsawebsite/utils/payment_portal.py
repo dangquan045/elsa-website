@@ -1445,13 +1445,17 @@ def voucher_auto_redeem(prefix, membership, user_id, price):
     return data
 
 
-def get_payment_product(code):
+def get_payment_product(code, product_types=None):
     # TODO: using both event-base + time-base to reduce number of call -  cache the result for 15s
-    query = urllib.parse.urlencode({
+    data = {
         'ts': int(time.time()),
         'codes': code,
         # 'product_types': 'premium,elsa_pro'
-    })
+    }
+    if product_types:
+        data['product_types'] = product_types
+
+    query = urllib.parse.urlencode(data)
     signature = str(hmac.new(settings.VOUCHER_SECRET_KEY.encode(), str(query).encode(), hashlib.sha256).hexdigest())
     headers = {
         "Content-Type": "application/json",
