@@ -829,7 +829,7 @@ class Subscription(ElsaModel):
     email = models.CharField(max_length=200, null=True, blank=True)
     reason = models.TextField(null=True, blank=True)
     is_success = models.BooleanField(default=False)
-    membership = models.CharField(max_length=30, null=True, blank=True)
+    membership = models.CharField(max_length=80, null=True, blank=True)
 
     class Meta:
         indexes = [
