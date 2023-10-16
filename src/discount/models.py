@@ -73,23 +73,17 @@ class DiscountCode(models.Model):
     oxford_advanced_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     oxford_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
-    k12_book_1_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_2_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_3_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_4_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_5_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_6_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_7_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    k12_book_10_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    book_3_lifetime_ready_ielts_hpc_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    book_4_lifetime_speaking_ielts_hpc_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    book_2_lifetime_toefl_hpc_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    book_1_lifetime_toeic_hpc_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    hpc_all_books_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
-    k12_book_1_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_2_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_3_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_4_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_5_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_6_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_7_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    k12_book_10_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    book_3_lifetime_ready_ielts_hpc_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    book_4_lifetime_speaking_ielts_hpc_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    book_2_lifetime_toefl_hpc_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    book_1_lifetime_toeic_hpc_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    hpc_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     one_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     three_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
@@ -249,14 +243,11 @@ class DiscountCode(models.Model):
             "oxford_advanced": [self.oxford_advanced_percent, self.oxford_advanced_money],
             "oxford_all_books": [self.oxford_all_books_percent, self.oxford_all_books_money],
             # --------
-            "K12_BOOK_1": [self.k12_book_1_percent, self.k12_book_1_money],
-            "K12_BOOK_2": [self.k12_book_2_percent, self.k12_book_2_money],
-            "K12_BOOK_3": [self.k12_book_3_percent, self.k12_book_3_money],
-            "K12_BOOK_4": [self.k12_book_4_percent, self.k12_book_4_money],
-            "K12_BOOK_5": [self.k12_book_5_percent, self.k12_book_5_money],
-            "K12_BOOK_6": [self.k12_book_6_percent, self.k12_book_6_money],
-            "K12_BOOK_7": [self.k12_book_7_percent, self.k12_book_7_money],
-            "K12_BOOK_10": [self.k12_book_10_percent, self.k12_book_10_money],
+            "book_3_lifetime_ready_ielts_hpc": [self.book_3_lifetime_ready_ielts_hpc_percent, self.book_3_lifetime_ready_ielts_hpc_money],
+            "book_4_lifetime_speaking_ielts_hpc": [self.book_4_lifetime_speaking_ielts_hpc_percent, self.book_4_lifetime_speaking_ielts_hpc_money],
+            "book_2_lifetime_toefl_hpc": [self.book_2_lifetime_toefl_hpc_percent, self.book_2_lifetime_toefl_hpc_money],
+            "book_1_lifetime_toeic_hpc": [self.book_1_lifetime_toeic_hpc_percent, self.book_1_lifetime_toeic_hpc_money],
+            "hpc_all_books": [self.hpc_all_books_percent, self.hpc_all_books_money],
         }
 
     def apply_discount(self, price, memberships):
