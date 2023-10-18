@@ -376,10 +376,14 @@ class BaseVoucherPayment(BasePayment):
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
             if price_reducing_code:
-                DiscountCode.count_apply(price_reducing_code)
-            discount_second = DiscountSecond(price_reducing_code)
-            discount_second.mark_unique_code_used(membership=membership, method=method,
-                                                  price=amount, prefix=discount_code, lead_source=lead_source)
+                try:
+                    DiscountCode.count_apply(price_reducing_code)
+                    discount_second = DiscountSecond(price_reducing_code)
+                    discount_second.mark_unique_code_used(membership=membership, method=method,
+                                                          price=amount, prefix=discount_code, lead_source=lead_source)
+                except:
+                    # TODO: Monitoring dashboard (doc/sentry link/alert/inhouse log tool)
+                    logger.exception('Handle second discount')
 
             self.voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
                                                               usd_amount)
