@@ -56,6 +56,8 @@ function selectInfPackage(package) {
 
     $(".plan-summary").hide();
     $(`#${package}_summary`).show();
+    $('#elsa-paypal').data('membership', package);
+    $('#elsa-paypal').attr('membership', package);
     var e = $(this).data("type");
 
     $('#paypal-form input[name="item_name"]').val(membership);
