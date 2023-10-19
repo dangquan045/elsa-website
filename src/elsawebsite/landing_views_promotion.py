@@ -303,13 +303,14 @@ class ElsaProView(BaseLandingView):
     web_tracking_lead_source = 'homepage'
     hide_lifetime_membership = False
 
-    def get(self, request):
+    def _set_language(self, request):
         set_lang(request, self.specified_language)
+
+    def get(self, request, *args, **kwargs):
+
         path = request.path
         if '/for-elsa-check-only/' in path:
-            print('language')
             language = request.GET.get('_lang_', translation.get_language())
-            print(language)
             if language == 'vi':  # local currency (lang first)
                 self.country = 'VN'
             elif language == 'ja':
@@ -324,11 +325,14 @@ class ElsaProView(BaseLandingView):
                 self.country = 'BR'
             elif language == 'en-us':
                 self.country = 'US'
+            set_lang(request, language)
         else:
-            country = request.GET.get('_country_', get_ip(request))
-            self.country = country
-        if self.specified_country:
-            self.country = self.specified_country
+            if self.specified_country:
+                self.country = self.specified_country
+            else:
+                country = request.GET.get('_country_', get_ip(request))
+                self.country = country
+            self._set_language(request)
         return self._get(request)
 
     def _set_template(self, country, language):
@@ -603,12 +607,19 @@ class MainPro(ElsaProView):
     }
     lead_source = 'PRODUCT'
     # specified_language = 'en'
+    available_languages = ['en']
     template = 'promo_campaigns/main/pro_sub.html'
 
+    def _set_language(self, request):
+        if self.specified_language:
+            set_lang(request, self.specified_language)
+        elif translation.get_language() not in self.available_languages:
+            set_lang(request, 'en')
+
     def _set_template(self, country, language):
-        if country == 'JP':
-            # Still missing translation
-            self.template = 'pages/weblio_new_paypal-new.html'
+        # if country == 'JP':
+        #     # Still missing ja translation
+        #     self.template = 'pages/weblio_new_paypal-new.html'
         pass
 
 
