@@ -590,7 +590,7 @@ def get_membership_from_subform(data_crm: dict):
         return None
 
     if len(subform_data) == 1:
-        return subform_data[0]["Package_Name"]
+        return f'{subform_data[0]["Quantity"]} x {subform_data[0]["Package_Name"]}'
     else:
         result = ""
         for i, item in enumerate(subform_data):
