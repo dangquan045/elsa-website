@@ -28,7 +28,7 @@
     line-height: 2; /* 200% */
     margin-bottom: 0;
 }
-.section-what-is .section__text button.btn-cta{
+.section-what-is .section__text button.btn-cta-benefit{
     margin-top: 1.33em;
 }
 .section-what-is .section__image {
@@ -42,5 +42,11 @@
     }
     .section-what-is .section__text {
         position: relative;
+    }
+}
+
+@media (min-width:769px) {
+    .section-what-is .section__text h1 {
+        max-width: 35vw;
     }
 }
