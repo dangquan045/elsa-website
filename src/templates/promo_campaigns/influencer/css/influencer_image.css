@@ -53,7 +53,7 @@
     }
 
     .hero-section .content-container .content h1 {
-        margin-top: 0 !important;
+        margin-top: 18vw !important;
     }
 
     .hero-section .content-container .influencer-image .mobile {
@@ -78,7 +78,19 @@
         width: 100%;
     }
 }
-
+@media (max-width: 600px) {
+    .hero-section .content-container .content h1 {
+        margin-top: 21vw !important;
+    }
+    .hero-section .content-container .influencer-image {
+        margin-top: 8em;
+    }
+}
+@media (max-width: 480px) {
+    .hero-section .content-container .content h1 {
+        margin-top: 24vw !important;
+    }
+}
 {% with number_of_plans=package_of_discount_code|length %}
     {% if number_of_plans == 3 %}
     @media (min-width: 841px) {
