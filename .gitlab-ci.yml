@@ -36,10 +36,7 @@ image-updater:
         yq eval ".website.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.stag.yaml
       else
         yq eval ".variables.VERSION = \"$CI_COMMIT_TAG\"" -i deploy/values.prod.yaml
-
         yq eval ".website.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.prod.yaml
-
-        yq eval ".website.image.tag = \"${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}\"" -i deploy/values.stag.yaml
       fi
     - git commit -s --allow-empty -am "$PROJECT-${CI_COMMIT_BRANCH:-$CI_COMMIT_TAG}-$CI_COMMIT_SHORT_SHA"
     - git push
