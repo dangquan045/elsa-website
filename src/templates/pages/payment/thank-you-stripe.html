@@ -766,6 +766,7 @@
                             is_premium = data.product_type == 'premium';
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
                             amount = amt
+                            // need to check amount on upgrade cases
                             sendAppsFlyerEvent('payment_success', data.product_type, amount)
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
