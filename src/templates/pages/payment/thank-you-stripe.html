@@ -484,6 +484,51 @@
         </div>
     </div>
     {% include "pieces/loader.html" %}
+    {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+    <script>
+        var sendAppsFlyerEvent = (eventName, _product_type, _amount=null) => {
+            try {
+                const device_type = getDeviceType();
+                const event_properties = {
+                    device_category: device_type,
+                    product_type: _product_type,
+                    payment_method: 'stripe'
+                };
+                const object = localStorage?JSON.parse(localStorage.getItem("session_token")):null;
+                if (object != null) {
+                    event_properties.url = object.page?.source_url || window?.document?.referrer || '';
+                    event_properties.site_code = object.page?.pageId || '';
+                    const userId = object.profile?.userId || '';
+                    if (userId) {   
+                        event_properties.user_id = userId;
+                        if(window.AF) window.AF('pba', 'setCustomerUserId', userId);
+                    }
+                }
+                
+                if (_amount) {
+                    event_properties.amount = _amount;
+                }
+                if (window.AF) {
+                    window.AF('pba', 'event', { 
+                        eventType: 'EVENT', 
+                        eventName: eventName, 
+                        eventValue: event_properties 
+                    });
+                }
+            } catch (e) {
+                console.error(e);
+                setTimeout(function(){
+                    // allow sentry to load
+                    try {
+                        if (typeof window.sentryLogException === 'function') {
+                            window.sentryLogException(err)
+                        }
+                    } catch (error) {}
+                }, 2000)
+            }
+            
+        };
+    </script>
     <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
     <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
     <script>
@@ -657,6 +702,8 @@
                         if (data.status === 'active') {
                             var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
                             amount = amt;
+                            // need to check amount on upgrade cases
+                            sendAppsFlyerEvent('payment_success', data.product_type, amount)
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkLeadSourceByOrder(data.order_id, amt);
@@ -719,6 +766,7 @@
                             is_premium = data.product_type == 'premium';
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
                             amount = amt
+                            sendAppsFlyerEvent('payment_success', data.product_type, amount)
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
