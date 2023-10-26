@@ -484,8 +484,9 @@
         </div>
     </div>
     {% include "pieces/loader.html" %}
-    {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+    
     <script>
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
         var sendAppsFlyerEvent = (eventName, _product_type, _amount=null) => {
             try {
                 const device_type = getDeviceType();
