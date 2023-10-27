@@ -403,7 +403,7 @@ class StripeSubNotify(BaseStripePayment):
                                               'start_date': alternative_start_date.strftime("%B %d, %Y")})
 
         if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal", "Refunded"]:
-            if status == 'active':
+            if status == 'active' or  event in ["Refunded"]:
                 country = extra.get('country', '')
                 language = extra.get('language', '')
                 self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, country,
