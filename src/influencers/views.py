@@ -47,45 +47,45 @@ class InfluencerView(BaseLandingView):
             return {}
         return res.json()
 
-    def get_prices_new(self, request, page_id, country=''):
-        prices = {
-            "version": "catalog",
-            "lang": "en",
-            "discount_code": "",
-            "currency": "usd",
-            "base_prices": {},
-            "discount_percent": {},
-            "first_cycle_percent": {},
-            "discount_prices": {},
-            "first_cycle_prices": {},
-            "trial_period_days": {},
-            "usd": {},
-            "base_usd": {},
-            "onetime": {},
-            "subscription": {}
-        }
-        if not country:
-            country = request.GET.get('_country_', get_country(request))
-        catalog_json_paywall = self.get_catalog_json_paywall(page_id, country)
-        catalogs = catalog_json_paywall.get('catalogs', [])
-        for item in catalogs:
-            variants = item.get('variants')
-            if variants is not None:
-                for v in variants:
-                    source_package = v['extra']['source_package']
-                    _type = v['type']
-                    prices[_type][source_package] = v['id']
-                    prices['currency'] = v['currency']
-                    prices['base_prices'][source_package] = v['base_price']
-                    prices['discount_prices'][source_package] = v['price']
-                    prices['discount_percent'][source_package] = v['discount_percent']
-                    prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
-                    prices['first_cycle_prices'][source_package] = v['first_cycle_price']
-                    prices['trial_period_days'][source_package] = v['trial_period_days']
-                    prices['discount_code'] = v['code']
-        # convert usd
-        prices = s3.update_usd_to_product_data(prices)
-        return prices
+    # def get_prices_new(self, request, page_id, country=''):
+    #     prices = {
+    #         "version": "catalog",
+    #         "lang": "en",
+    #         "discount_code": "",
+    #         "currency": "usd",
+    #         "base_prices": {},
+    #         "discount_percent": {},
+    #         "first_cycle_percent": {},
+    #         "discount_prices": {},
+    #         "first_cycle_prices": {},
+    #         "trial_period_days": {},
+    #         "usd": {},
+    #         "base_usd": {},
+    #         "onetime": {},
+    #         "subscription": {}
+    #     }
+    #     if not country:
+    #         country = request.GET.get('_country_', get_country(request))
+    #     catalog_json_paywall = self.get_catalog_json_paywall(page_id, country)
+    #     catalogs = catalog_json_paywall.get('catalogs', [])
+    #     for item in catalogs:
+    #         variants = item.get('variants')
+    #         if variants is not None:
+    #             for v in variants:
+    #                 source_package = v['extra']['source_package']
+    #                 _type = v['type']
+    #                 prices[_type][source_package] = v['id']
+    #                 prices['currency'] = v['currency']
+    #                 prices['base_prices'][source_package] = v['base_price']
+    #                 prices['discount_prices'][source_package] = v['price']
+    #                 prices['discount_percent'][source_package] = v['discount_percent']
+    #                 prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
+    #                 prices['first_cycle_prices'][source_package] = v['first_cycle_price']
+    #                 prices['trial_period_days'][source_package] = v['trial_period_days']
+    #                 prices['discount_code'] = v['code']
+    #     # convert usd
+    #     prices = s3.update_usd_to_product_data(prices)
+    #     return prices
 
     def get_catalog_info(self, influencer_id):
         return {}
@@ -117,6 +117,18 @@ class InfluencerView(BaseLandingView):
             "interface": {
                 "onetime": {},
                 "subscription": {},
+            },
+            "product_type": {},
+            "interval": {
+                "onetime": {},
+                "subscription": {},
+            },
+            "extra": {
+                "onetime": {},
+                "subscription": {},
+            },
+            "product_type_count": {
+
             }
         }
 
@@ -129,6 +141,13 @@ class InfluencerView(BaseLandingView):
                     _type = v['type']
                     prices[_type][source_package] = v['id']
                     prices['interface'][_type][source_package] = v['interface']
+                    prices['product_type'][source_package] = v['product_type']
+                    if v['product_type'] not in prices['product_type_count']:
+                        prices['product_type_count'][v['product_type']] = 1
+                    else:
+                        prices['product_type_count'][v['product_type']] += 1
+                    prices['interval'][_type][source_package] = v['interval']
+                    prices['extra'][_type][source_package] = v['extra']
                     prices['currency'] = v['currency']
                     prices['base_prices'][source_package] = v['base_price']
                     prices['discount_prices'][source_package] = v['price']
@@ -141,7 +160,11 @@ class InfluencerView(BaseLandingView):
         prices = s3.update_usd_to_product_data(prices)
         return prices
 
+    def check_promo_code(self, promo_code):
+        return False
+
     def get(self, request, influencer_id):
+        promo_code = request.GET.get('promocode', '')
         try:
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id)
@@ -179,9 +202,10 @@ class InfluencerView(BaseLandingView):
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
                 self.prefix = influencer.discount_code_map.get(country, self.prefix)
-            template = influencer.template
-            if influencer.template_map:
-                template = influencer.template_map.get(country, influencer.template)
+            # template = influencer.template
+            # if influencer.template_map:
+            #     template = influencer.template_map.get(country, influencer.template)
+            template = 'promo_campaigns/promo_code/promo_template.html'
             extra_promotion = influencer.promotion
             if influencer.promotion_map:
                 extra_promotion = influencer.promotion_map.get(country, influencer.promotion)
@@ -228,7 +252,11 @@ class InfluencerView(BaseLandingView):
             price_catalog = request.GET.get('_price_catalog_', '')
             catalog_json_paywall = {}
             available_langs = ''
-            if price_catalog or template == 'promo_campaigns/influencer/premium.html':
+            if promo_code:
+                promo_code_check = self.check_promo_code(promo_code)
+                if promo_code_check:
+                    price_catalog = True
+            if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
                 translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
@@ -306,7 +334,8 @@ class InfluencerView(BaseLandingView):
                 'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
                 'catalog_json_paywall': catalog_json_paywall,
                 'available_langs': available_langs,
-                'page_id': influencer_id
+                'page_id': influencer_id,
+                'promo_code': promo_code
             }
             # logging.info(f'Influencer context {context}')
             return render(request, template, context)
