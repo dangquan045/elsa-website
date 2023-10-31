@@ -129,7 +129,11 @@ function check_paypal(is_pay, button) {
 $("document").ready(function () {
     $('#js-elsa-upgrade').on('shown.bs.modal', function () {
         if (!membership_) {
+            // TODO: revise this code to get membership_, it does not work 
             membership_ = $('.item.active').data('type');
+        }
+        if (!membership_) {
+            membership_ = $('#stripe-form input[name="item_name"]').val()
         }
     });
     $(".js-copy").on("click", function (e) {
