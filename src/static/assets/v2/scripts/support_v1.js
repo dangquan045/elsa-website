@@ -41,6 +41,12 @@ function getNextSubscriptionDate(package) {
 }
 function selectPackageGeneralNew(package) {
     var membership = package;
+    try {
+        window.membership_ = membership;
+        // Safe to redeclare membership_ later (JS)
+    } catch (e) {
+        
+    }
     if (getPackageType(package) == 'onetime') {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {

@@ -34,7 +34,7 @@
 </script>
 
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
-<script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.1.1"></script>
+<script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.1.2"></script>
 {% if stripe_version and stripe_version == 'v2' %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.2.9"></script>
 {% else %}
@@ -42,7 +42,7 @@
 {% endif %}
 <script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.3.9"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
-<script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.0.4"></script>
+<script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.0.5"></script>
 <script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=0.0.6"></script>
 <script defer src="{% static "assets/v2/scripts/pay-addition-method-growth.js" %}?v=0.0.1"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
