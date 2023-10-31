@@ -164,6 +164,10 @@ function stripePaymentMethodHandler(result) {
 
         // if (membership.startsWith('lifetime_membership') || membership.startsWith('two_year')) {
         if (getPackageType(membership) == 'onetime') {
+            if (prices.promo.onetime[membership] && prices.promo.onetime[membership].is_promotion_applied) {
+                json['promotion_code'] = prices.promo.onetime[membership].promotion_code
+                json['promotion_token'] = prices.promo.code.code || ''
+            }
             const onetime_json = Object.assign({}, json, {
                 'order_id': ONETIME_PAYMENT.order_id,
                 'product_id': ONETIME_PAYMENT.product_id,
@@ -173,6 +177,10 @@ function stripePaymentMethodHandler(result) {
             req.setData(type, ONETIME_PAYMENT.token, onetime_json);
             req.post();
         } else {
+            if (prices.promo.subscription[membership] && prices.promo.subscription[membership].is_promotion_applied) {
+                json['promotion_code'] = prices.promo.subscription[membership].promotion_code
+                json['promotion_token'] = prices.promo.code.code || ''
+            }
             const sub_json = Object.assign({}, json, {
                 'email': getSessionEmailOrEmailPaymentFormOrUserId(),
                 'order_id': SUBSCRIPTION_PAYMENT.order_id,
@@ -283,6 +291,7 @@ function checkStripe() {
         email: email,
         session_token: session_token,
         pay_with_account: PAY_WITH_ACCOUNT,
+        promo: prices.promo?.code?.code || ''
     }
 
     loadingL();
@@ -293,8 +302,10 @@ function checkStripe() {
     } else {
         // if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
         if (getPackageType(_package) == 'onetime') {
+            data.product_id = prices['onetime'][data.membership];
             stripeOnetimeOrder(data).then(stopLoadingL);
         } else {
+            data.product_id = prices['subscription'][data.membership];
             stripeSubscriptionOrder(data).then(stopLoadingL);
         }
     }
@@ -401,12 +412,14 @@ function makeOnetimeOrder() {
         'method': 'stripe',
         'session_token': null,
         'email': null,
+        'promo': ''
     };
 
     let payment = {
         'order_id': null,
         'product_id': null,
         'token': null,
+        'membership': null,
     };
 
     async function createOrder() {
@@ -416,6 +429,7 @@ function makeOnetimeOrder() {
             function (data, _status, _xhr) {
                 if (data['order_no']) {
                     payment.order_id = data['order_no'];
+                    payment.membership = order.membership;
 
                     if (data['user_token']) {
                         payment.token = data['user_token'];
@@ -526,12 +540,14 @@ function makeSubscriptionOrder() {
         'discount_code': DISCOUNT_CODE,
         'lead_source': LEAD_SOURCE,
         'method': 'stripe',
+        'promo': ''
     };
 
     let payment = {
         'order_id': null,
         'product_id': null,
         'token': null,
+        'membership': null
     };
 
     async function createOrder() {
@@ -542,7 +558,7 @@ function makeSubscriptionOrder() {
             dataType: 'json',
             success: function (data) {
                 payment.order_id = data.order_id;
-
+                payment.membership = order.membership;
                 if (PAY_WITH_ACCOUNT) {
                     const user_token = data.user_token || '';
                     if (user_token.length > 0) {

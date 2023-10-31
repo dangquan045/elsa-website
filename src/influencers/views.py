@@ -47,6 +47,16 @@ class InfluencerView(BaseLandingView):
             return {}
         return res.json()
 
+    @staticmethod
+    def get_catalog_json_paywall_promo_code(page_id, country, promo_code='', lang='en'):
+        url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}&promo_code={promo_code}'
+        if 1:
+            url += '&purge_cache=true'
+        res = requests.get(url)
+        if res.status_code != 200:
+            return {}
+        return res.json()
+
     # def get_prices_new(self, request, page_id, country=''):
     #     prices = {
     #         "version": "catalog",
@@ -127,12 +137,21 @@ class InfluencerView(BaseLandingView):
                 "onetime": {},
                 "subscription": {},
             },
-            "product_type_count": {
+            "product_type_count": {},
+            "variant": {
+                "onetime": {},
+                "subscription": {},
+            },
+            "promo": {
+                "onetime": {},
+                "subscription": {},
+                "code": {}
+            },
 
-            }
         }
 
         catalogs = catalog_json_paywall.get('catalogs', [])
+        prices['promo']['code'] = catalog_json_paywall.get('promo')
         for item in catalogs:
             variants = item.get('variants')
             if variants is not None:
@@ -141,6 +160,11 @@ class InfluencerView(BaseLandingView):
                     _type = v['type']
                     prices[_type][source_package] = v['id']
                     prices['interface'][_type][source_package] = v['interface']
+                    prices['variant'][_type][source_package] = v
+                    prices['promo'][_type][source_package] = {
+                        'promotion_token': v.get('promotion_token', ''),
+                        'is_promotion_applied': v.get('is_promotion_applied', False)
+                    }
                     prices['product_type'][source_package] = v['product_type']
                     if v['product_type'] not in prices['product_type_count']:
                         prices['product_type_count'][v['product_type']] = 1
@@ -202,10 +226,10 @@ class InfluencerView(BaseLandingView):
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
                 self.prefix = influencer.discount_code_map.get(country, self.prefix)
-            # template = influencer.template
-            # if influencer.template_map:
-            #     template = influencer.template_map.get(country, influencer.template)
-            template = 'promo_campaigns/promo_code/promo_template.html'
+            template = influencer.template
+            if influencer.template_map:
+                template = influencer.template_map.get(country, influencer.template)
+            # template = 'promo_campaigns/promo_code/promo_template.html'
             extra_promotion = influencer.promotion
             if influencer.promotion_map:
                 extra_promotion = influencer.promotion_map.get(country, influencer.promotion)
@@ -252,16 +276,20 @@ class InfluencerView(BaseLandingView):
             price_catalog = request.GET.get('_price_catalog_', '')
             catalog_json_paywall = {}
             available_langs = ''
-            if promo_code:
-                promo_code_check = self.check_promo_code(promo_code)
-                if promo_code_check:
-                    price_catalog = True
+            promo_code_check = {}
             if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
                 translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
                     set_lang(request, lang=user_language)
-                catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
+                if promo_code and template == 'promo_campaigns/promo_code/promo_template.html':
+                    catalog_json_paywall = self.get_catalog_json_paywall_promo_code(influencer_id, country, promo_code=promo_code, lang=user_language)
+                    if catalog_json_paywall and catalog_json_paywall.get('promo') and len(catalog_json_paywall.get('catalogs', [])) > 0:
+                        promo_code_check = catalog_json_paywall.get('promo')
+                        # TODO: check end_date and start_date
+                        # if promo_code_check.end_date and promo_code_check.start_date
+                if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
+                    catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
                 self.currency = prices['currency']
@@ -278,7 +306,7 @@ class InfluencerView(BaseLandingView):
             package_of_discount_code = []
             if 'discount_prices' in prices:
                 package_of_discount_code = list(prices['discount_prices'].keys())
-                if price_catalog or template == 'promo_campaigns/influencer/premium.html':
+                if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
                     memberships = package_of_discount_code
                 else:
                     if len(memberships) > 0:
@@ -335,7 +363,8 @@ class InfluencerView(BaseLandingView):
                 'catalog_json_paywall': catalog_json_paywall,
                 'available_langs': available_langs,
                 'page_id': influencer_id,
-                'promo_code': promo_code
+                'promo_code': promo_code,
+                'promo_code_check': promo_code_check
             }
             # logging.info(f'Influencer context {context}')
             return render(request, template, context)

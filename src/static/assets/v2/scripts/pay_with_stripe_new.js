@@ -110,7 +110,10 @@ function stripePaymentMethodHandler(result) {
                     'version': '3',
                 }
             };
-
+            if (prices.promo.subscription[_package] && prices.promo.subscription[_package].is_promotion_applied) {
+                json['promotion_code'] = prices.promo.subscription[_package].promotion_code
+                json['promotion_token'] = prices.promo.code.code || ''
+            }
             if (payment_method_id === '-1') {
                 delete json.payment_method_id;
             } else {
@@ -273,7 +276,11 @@ var prepareOnetimePayWithCard = function (order_no, token, product_id=null) {
     } else {
         delete json.token;
     }
-
+    var _package = $('#stripe-form input[name="item_name"]').val();
+    if (prices.promo.onetime[_package] && prices.promo.onetime[_package].is_promotion_applied) {
+        json['promotion_code'] = prices.promo.onetime[_package].promotion_code
+        json['promotion_token'] = prices.promo.code.code || ''
+    }
     payWithCard(json);
 };
 
@@ -307,7 +314,9 @@ var onetimeStripeOrder = function (token) {
                 'price': _price,
                 'method': 'stripe',
                 'session_token': sessionTokenOnPay,
-                'email': emailOnPay
+                'email': emailOnPay,
+                'promo': prices.promo?.code?.code || '',
+                'product_id': prices['onetime'][_package]
             },
             function (data, _status, _xhr) {
                 if (data['order_no']) {
@@ -348,7 +357,9 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
             'membership': _package,
             'price': _price,
             'method': 'stripe',
-            'email': getSessionEmailOrUserId()
+            'email': getSessionEmailOrUserId(),
+            'promo': prices.promo?.code?.code || '',
+            'product_id': prices['subscription'][_package]
         },
         dataType: 'json',
         success: function (data) {
