@@ -9,7 +9,9 @@ function trackingError(error) {
 var membership_, checked_membership;
 
 function paypal(_membership) {
-    membership_ = _membership;
+    if (_membership) {
+        membership_ = _membership;
+    }
     if (!membership_) {
         membership_ = 'lifetime_membership';
     }
