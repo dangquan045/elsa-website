@@ -252,7 +252,7 @@
                   <img src="https://d1t11jpd823i7r.cloudfront.net/promo/promo-code-icon.svg" alt="%" class="promo-code-inform__box-icon" width="33" height="32">
                   <span class="promo-code-inform__box-text">{{promo_code_check.code}}</span>
                 </div>
-                <svg class="promo-code-inform__box-close" onclick="close_promo_no_redirect()" xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                <svg class="promo-code-inform__box-close" onclick="close_promo()" xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
                   <g clip-path="url(#clip0_2336_21360)">
                   <path d="M5.60523 5.10571C1.80376 8.90718 1.80376 15.0928 5.60523 18.8943C9.4067 22.6958 15.5923 22.6958 19.3938 18.8943C23.1953 15.0928 23.1953 8.90718 19.3938 5.10571C15.5923 1.30424 9.4067 1.30424 5.60523 5.10571ZM15.6815 9.87868L13.5602 12L15.6815 14.1213C15.8222 14.262 15.9012 14.4527 15.9012 14.6517C15.9012 14.8506 15.8222 15.0413 15.6815 15.182C15.5408 15.3226 15.3501 15.4017 15.1512 15.4017C14.9523 15.4017 14.7615 15.3226 14.6208 15.182L12.4995 13.0607L10.3782 15.182C10.2375 15.3226 10.0468 15.4017 9.84787 15.4017C9.64896 15.4017 9.45819 15.3226 9.31754 15.182C9.17689 15.0413 9.09787 14.8506 9.09787 14.6517C9.09787 14.4527 9.17689 14.262 9.31754 14.1213L11.4389 12L9.31754 9.87868C9.17689 9.73803 9.09787 9.54726 9.09787 9.34835C9.09787 9.14944 9.17689 8.95867 9.31754 8.81802C9.45819 8.67737 9.64896 8.59835 9.84787 8.59835C10.0468 8.59835 10.2375 8.67737 10.3782 8.81802L12.4995 10.9393L14.6208 8.81802C14.7615 8.67737 14.9523 8.59835 15.1512 8.59835C15.3501 8.59835 15.5408 8.67737 15.6815 8.81802C15.8222 8.95867 15.9012 9.14944 15.9012 9.34835C15.9012 9.54726 15.8222 9.73803 15.6815 9.87868Z" fill="white" fill-opacity="0.47"/>
                   </g>
@@ -292,6 +292,7 @@
     
   }
   async function close_promo_no_redirect() {
+    // Issue: HTML contains Variables declaration so just rewrite it will create conflict
     if (window.loadingL) loadingL();
     try {
       let url = new URL(location.href);
