@@ -165,8 +165,8 @@ function stripePaymentMethodHandler(result) {
         // if (membership.startsWith('lifetime_membership') || membership.startsWith('two_year')) {
         if (getPackageType(membership) == 'onetime') {
             if (prices.promo.onetime[membership] && prices.promo.onetime[membership].is_promotion_applied) {
-                json['promotion_code'] = prices.promo.onetime[membership].promotion_code
-                json['promotion_token'] = prices.promo.code.code || ''
+                json['promotion_code'] =  prices.promo.code.code || ''
+                json['promotion_token'] = prices.promo.onetime[membership].promotion_token
             }
             const onetime_json = Object.assign({}, json, {
                 'order_id': ONETIME_PAYMENT.order_id,
@@ -178,8 +178,9 @@ function stripePaymentMethodHandler(result) {
             req.post();
         } else {
             if (prices.promo.subscription[membership] && prices.promo.subscription[membership].is_promotion_applied) {
-                json['promotion_code'] = prices.promo.subscription[membership].promotion_code
-                json['promotion_token'] = prices.promo.code.code || ''
+
+                json['promotion_code'] =  prices.promo.code.code || ''
+                json['promotion_token'] = prices.promo.subscription[membership].promotion_token
             }
             const sub_json = Object.assign({}, json, {
                 'email': getSessionEmailOrEmailPaymentFormOrUserId(),
