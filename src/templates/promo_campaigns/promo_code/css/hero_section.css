@@ -357,12 +357,20 @@
     font-weight: 700;
     line-height: 24px; /* 150% */
     letter-spacing: 0.2px;
+    text-decoration: none!important;
 }
+
+
 .higlight-pricing-box .select-plan-btn-cta {
     background: #FFF;
     color: var(--dark-neutral-background-surface-primary, #201B50);
 
 }
+.select-plan-btn-cta:hover {
+    background: rgba(255, 255, 255)!important;
+    color: black!important;
+}
+
 .higlight-pricing-box {
     border-radius: 16px;
     border: 3px solid var(--dark-neutral-typography-content-icons-primary, #FFF);
