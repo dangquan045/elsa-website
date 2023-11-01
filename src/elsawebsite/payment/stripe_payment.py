@@ -221,11 +221,15 @@ class StripeSubNotify(BaseStripePayment):
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
                                    package_dict=package_dict, country=customer_country, language=language, )
-
+        notification_data = kwargs.get('notification_data', {})
         self.save_payment(crm_id, lead_source, method.lower(),
                           user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country, 'language':language},
-                          payment_info={'data': payment_info},
+                          payment_info={'data': payment_info, 'notification_data': notification_data,
+                                        'web_order_no': order_no,
+                                        'event': event,
+                                        'stripe_payment_id': notification_data.get('data', {}).get('order_id', '')
+                                        },
                           discount_info={'voucher': voucher_list, 'membership': membership,
                                          'amount': amount, 'currency': currency,
                                          'discount_code': discount_code,
@@ -412,7 +416,8 @@ class StripeSubNotify(BaseStripePayment):
                                                 quantity,
                                                 amount, currency.lower(),
                                                 device, method, payment_info, event, language=language,
-                                                product_type=product_type)
+                                                product_type=product_type,
+                                                notification_data=body)
 
         return HttpResponse(json.dumps(body), content_type='application/json')
 
@@ -639,7 +644,12 @@ class StripeNotify(BaseStripePayment):
                                            country=country, language=language,)
                 self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
                                   user_info={'email': c_email, 'country': country, 'language': language},
-                                  payment_info={'data': payment_info},
+                                  payment_info={'data': payment_info,
+                                                'notification_data': body,
+                                                'web_order_no': order_no,
+                                                'event': event,
+                                                'stripe_payment_id': order_no
+                                                },
                                   discount_info={'voucher': voucher_list, 'membership': membership,
                                                  'amount': usd_amount, 'currency': 'USD',
                                                  'payment_amount': amount, 'payment_currency': currency,
