@@ -337,6 +337,7 @@
     font-weight: 700;
     line-height: normal;
     letter-spacing: 0.2px;
+    margin-top: 4px;
 }
 .select-plan-btn-cta {
     display: flex;
