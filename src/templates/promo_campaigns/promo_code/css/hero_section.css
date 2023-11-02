@@ -280,7 +280,7 @@
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    flex: 1 0 0;
+    /* flex: 1 0 0; */
     border-radius: 16px;
     border: 3px solid var(--gradient-07, #713FF4);
     background: #2C286E;
@@ -292,6 +292,7 @@
     flex-direction: column;
     align-self: flex-start;
     width: 80%;
+    gap: 4px;
 }
 
 .plan-duration, .plan-price, .plan-info, .normal-price {

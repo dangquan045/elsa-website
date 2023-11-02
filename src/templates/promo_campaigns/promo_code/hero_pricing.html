@@ -28,7 +28,7 @@
           <!-- Tab panes -->
           <div class="tab-content">
               <div id="menu-premium" class="tab-pane container active">
-                  <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: center;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
+                  <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
                     {% for membership in package_of_discount_code %}
                       {% if prices.product_type|get_item:membership == 'premium' %}
                       {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
@@ -137,7 +137,7 @@
                   </div>
               </div>
               <div id="menu-pro" class="tab-pane container fade">
-                <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: center;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
+                <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
                   {% for membership in package_of_discount_code %}
                     {% if prices.product_type|get_item:membership == 'elsa_pro' %}
                     {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
