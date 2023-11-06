@@ -671,7 +671,7 @@ class BaseLeadView(BasePaymentMultiVN):
         if data is not None:
             unused_money_req = data.get('total', None)
             if unused_money_req is not None:
-                return unused_money_req/10
+                return unused_money_req
         return 0
 
 class ExchangeCrm(View):

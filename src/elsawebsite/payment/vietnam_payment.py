@@ -1471,8 +1471,9 @@ class MomoReturn(BasePaymentMultiVN):
             return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
                                 c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
         else:
+            message = data_get.get("message", "")
             return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": f"{message} Your payment did not go through. Please try again."})
 
     def check_signature(self, data_post):
         partnerCode = data_post.get('partnerCode', '')
