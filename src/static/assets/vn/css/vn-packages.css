@@ -1,4 +1,9 @@
 /* Update new design */
+img {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .elsa-packages {
   /* background: #e5e5e5; */
   padding: 30px 0;
@@ -64,6 +69,11 @@
     background-image: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-semi-circle.png), url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-head-elsa-sa.png);
     background-position: left top, right -3% top 68%;
   }
+  .elsa-packages--premium .elsa-packages__header:before {
+    background-image: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-semi-circle.png), url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-head-elsa-premium.png);
+    background-position: left top, right top;
+    background-size: auto, contain;
+  }
 }
 
 .elsa-packages__header-title {
@@ -121,7 +131,8 @@ padding: 0 8px; */
 }
 
 @media (min-width: 768px) {
-  .elsa-packages--sa .elsa-packages__list {
+  .elsa-packages--sa .elsa-packages__list,
+  .elsa-packages--premium .elsa-packages__list {
     display: grid;
     grid-template-columns: repeat(3, calc(100% /3));
   }
@@ -230,7 +241,7 @@ padding: 0 8px; */
   top: 8px;
   color: yellow;
   text-transform: uppercase;
-  background: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg_label.png) no-repeat 0 0;
+  background: url("https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg_label_new.png") no-repeat 0 0;
   width: 155px;
   padding: 6px 5px 14px 18px;
   font-weight: bold;
@@ -247,9 +258,10 @@ padding: 0 8px; */
   font-size: 1.125rem;
   padding: 7px 10px 6px;
   line-height: 1.3333;
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 150px;
-  text-align: center;
   transition: opacity 0.5s;
   position: absolute;
   left: 50%;
@@ -322,5 +334,119 @@ padding: 0 8px; */
   .info__banner .btn-buy {
     left: 50%;
     bottom: -20px;
+  }
+}
+
+.about-premium {
+  padding: 30px 10px 50px;
+  background: linear-gradient(113deg, #4F41A9 0%, #302671 101.64%);
+  width: calc(100vw - 15px);
+  position: relative;
+  transform: translateX(-50%);
+  left: 50%;
+}
+
+.about-premium .title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.about-premium .title span {
+  background: linear-gradient(98deg, #55FFAD -10.96%, #14B9FF 105.47%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-premium__img {
+  text-align: center;
+}
+
+.about-premium .btn-buy {
+  width: 300px;
+  height: 56px;
+  margin-top: 30px;
+  margin: 0 auto;
+  font-size: 22px;
+  position: static;
+  transform: none;
+}
+
+.about-premium p {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #fff;
+}
+
+.about-premium__bg {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .input-item {
+    min-width: 150px;
+    min-width: 300px;
+  }
+  
+  .about-premium {
+    padding: 30px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-premium__container {
+    max-width: 1300px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-premium .title {
+    margin-bottom: 40px;
+    font-size: 50px;
+    text-align: left;
+  }
+
+  .about-premium__bg {
+    display: block;
+    pointer-events: none;
+  }
+
+  .about-premium .btn-buy {
+    margin-top: 50px;
+  }
+
+  .about-premium__bg .planet {
+    position: absolute;
+  }
+
+  .about-premium__bg .planet img {
+    width: 100%;
+  }
+
+  .about-premium__img {
+    margin-top: -60px;
+  }
+
+  .about-premium__bg .planet01 {
+    width: 146px;
+    left: -40px;
+    top: -40px;
+  }
+
+  .about-premium__bg .planet02 {
+    width: 194px;
+    right: -90px;
+    bottom: 30px;
+    opacity: 0.3;
+  }
+
+  .about-premium__bg .planet03 {
+    width: 386px;
+    top: 0;
+    left: 0;
   }
 }

@@ -27,7 +27,7 @@
                 </div>
             </div>
             <!-- <p class="promotion-text">Nhập mã <strong>JAN23LT</strong> giảm thêm <strong>250K</strong></p> -->
-            <a href="javascript:void(0)" data-value="lifetime_membership"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="lifetime_membership" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -48,7 +48,7 @@
                 </div>
             </div>
             <!-- <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p> -->
-            <a href="javascript:void(0)" data-value="one_year_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_year_credit" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -68,7 +68,7 @@
                     {% endif %}
                 </div>
             </div>
-            <a href="javascript:void(0)" data-value="two_years_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="two_years_credit" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -89,7 +89,7 @@
                 </div>
             </div>
             <!-- <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p> -->
-            <a href="javascript:void(0)" data-value="six_months_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="six_months_credit" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <span class="product-label">Tiết kiệm nhất</span>
@@ -111,6 +111,101 @@
             <!-- <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p> -->
             <a href="javascript:void(0)" data-value="three_months_credit" class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
+    </div>
+</section>
+
+<section class="elsa-packages elsa-packages--premium" id="elsa-packages-premium">
+    <div class="elsa-packages__header">
+        <h2 class="elsa-packages__header-title">Gói ELSA PREMIUM <small>LUYỆN NÓI TIẾNG ANH TOÀN DIỆN</small></h2>
+        <ul class="elsa-packages__header-desc">
+            <li><b>Bao gồm:</b></li>
+            <li><i class="fas fa-check"></i> ELSA Pro</li>
+            <li><i class="fas fa-check"></i> ELSA A.I.</li>
+            <li><i class="fas fa-check"></i> ELSA Speech Analyzer</li>
+        </ul>
+    </div>
+    <div class="elsa-packages__list">
+        <div class="elsa-packages__item"> <span class="product-label">Sản phẩm mới</span>
+            <figure class="elsa-packages__image"><img src="https://vn.elsaspeak.com/wp-content/uploads/2023/10/thumb-premium-1m.jpg" alt="ELSA Premium 1 Tháng"></figure>
+            <h3 class="elsa-packages__title">ELSA Premium 1 Tháng</h3>
+            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'one_month_credit_premium' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_month_credit_premium'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
+                <div class="price">
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_month_credit_premium'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_month_credit_premium' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_month_credit_premium'}}%</div>
+                    {% endif %}
+                </div>
+            </div><a href="javascript:void(0)" data-value="one_month_credit_premium" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+        </div>
+        <div class="elsa-packages__item"> <span class="product-label">Sản phẩm mới</span>
+            <figure class="elsa-packages__image"><img src="https://vn.elsaspeak.com/wp-content/uploads/2023/10/thumb-premium-6m.jpg" alt="ELSA Premium 3 Tháng"></figure>
+            <h3 class="elsa-packages__title">ELSA Premium 3 Tháng</h3>
+            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'three_months_credit_premium' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'three_months_credit_premium'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
+                <div class="price">
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'three_months_credit_premium'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'three_months_credit_premium' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'three_months_credit_premium'}}%</div>
+                    {% endif %}
+                </div>
+            </div><a href="javascript:void(0)" data-value="three_months_credit_premium" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+        </div>
+        <div class="elsa-packages__item"> <span class="product-label">Sản phẩm mới</span>
+            <figure class="elsa-packages__image"><img src="https://vn.elsaspeak.com/wp-content/uploads/2023/10/thumb-premium-1y.jpg" alt="ELSA Premium 1 Năm"></figure>
+            <h3 class="elsa-packages__title">ELSA Premium 1 Năm</h3>
+            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'one_year_credit_premium' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_year_credit_premium'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
+                <div class="price">
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_year_credit_premium'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_year_credit_premium' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_year_credit_premium'}}%</div>
+                    {% endif %}
+                </div>
+            </div><a href="javascript:void(0)" data-value="one_year_credit_premium" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+        </div>
+    </div>
+</section>
+
+<section class="about-premium">
+    <div class="about-premium__container">
+        <h2 class="title"><span>ELSA PREMIUM</span></h2>
+        <div class="row flex-md-row-reverse">
+            <div class="col-md-5">
+                <figure class="about-premium__img"><img src="{% static "assets/vn/images/lp1/img-premium.png" %}" alt="" width="553"></figure>
+            </div>
+            <div class="col-md-7">
+                <p>ELSA Premium chính là gói học tiếng Anh cao cấp nhất của ELSA.ELSA Premium được trang bị các tính năng hàng đầu như <strong>ELSA Pro, ELSA AI và ELSA Speech Analyzer.</strong></p>
+                <p>ELSA Pro sở hữu kho tàng <strong>40,000</strong> bài tập, <strong>7,000</strong> bài học & <strong>190</strong> chủ đề.</p>
+                <p>ELSA Speech Analyzer và ELSA AI, hỗ trợ người dùng tự do luyện tập giao tiếp không giới hạn bối cảnh và nội dung đối thoại.</p>
+                <a href="javascript:void(0)" class="scroll-to-form btn-buy" tabindex="0">Mua ngay</a>
+            </div>
+        </div>
+    </div>
+    <div class="about-premium__bg">
+        <span class="planet planet01"><img src="{% static "assets/img/word-event/planets/p4.svg" %}" alt=""></span>
+        <span class="planet planet02"><img src="{% static "assets/img/word-event/planets/p3.svg" %}" alt=""></span>
+        <span class="planet planet03"><svg xmlns="http://www.w3.org/2000/svg" width="489" height="387" viewBox="0 0 489 387" fill="none">
+            <path d="M100.957 387C314.879 387 488.342 213.977 488.889 0.333353L-1.69017e-05 0.333374L-5.80579e-07 373.718C32.1995 382.365 66.0382 387 100.957 387Z" fill="url(#paint0_radial_63_333)"/>
+            <defs>
+              <radialGradient id="paint0_radial_63_333" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(371 280) rotate(-132.309) scale(1159.52 3280.02)">
+                <stop stop-color="#2C77E8" stop-opacity="0"/>
+                <stop offset="1" stop-color="#2C77E8"/>
+              </radialGradient>
+            </defs>
+          </svg></span>
     </div>
 </section>
 
@@ -146,7 +241,7 @@
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
-            <a href="javascript:void(0)" data-value="one_month_credit_sa"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_month_credit_sa" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <span class="product-label">Sản phẩm mới</span>
@@ -168,7 +263,7 @@
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
-            <a href="javascript:void(0)" data-value="three_months_credit_sa"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="three_months_credit_sa" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <span class="product-label">Sản phẩm mới</span>
@@ -190,7 +285,7 @@
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
-            <a href="javascript:void(0)" data-value="one_year_credit_sa"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_year_credit_sa" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
     </div>
 </section>
@@ -226,7 +321,7 @@
                 <li><i class="far fa-check-circle"></i> 12 Units</li>
                 <li><i class="far fa-check-circle"></i> 247 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_all_books"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_all_books" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -250,7 +345,7 @@
                 <li><i class="far fa-check-circle"></i> 8 Units</li>
                 <li><i class="far fa-check-circle"></i> 176 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_starter"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_starter" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -274,7 +369,7 @@
                 <li><i class="far fa-check-circle"></i> 12 Units</li>
                 <li><i class="far fa-check-circle"></i> 247 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_elementary"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_elementary" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -298,7 +393,7 @@
                 <li><i class="far fa-check-circle"></i> 15 Units</li>
                 <li><i class="far fa-check-circle"></i> 328 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_pre_intermediate"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_pre_intermediate" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -322,7 +417,7 @@
                 <li><i class="far fa-check-circle"></i> 10 Units</li>
                 <li><i class="far fa-check-circle"></i> 117 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_intermediate"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_intermediate" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -346,7 +441,7 @@
                 <li><i class="far fa-check-circle"></i> 10 Units</li>
                 <li><i class="far fa-check-circle"></i> 105 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_upper_intermediate"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_upper_intermediate" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -370,7 +465,7 @@
                 <li><i class="far fa-check-circle"></i> 12 Units</li>
                 <li><i class="far fa-check-circle"></i> 180 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_advanced"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_advanced" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
     </div>
 </section>
