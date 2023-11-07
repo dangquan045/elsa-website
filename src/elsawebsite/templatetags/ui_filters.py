@@ -194,7 +194,7 @@ def division(value, arg):
 def divisionByMonth(value, arg):
     """Division the arg with the value."""
     try:
-        return float(round((value / arg), 2))
+        return float(round((float(value) / float(arg)), 2))
     except Exception:
         return ''
 

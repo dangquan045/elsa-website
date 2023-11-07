@@ -81,3 +81,7 @@ class ConfigEdit(View):
 
 class ConfigEditElsaInfo(ConfigEdit):
     allow_keys = ['app']
+
+
+class ConfigEditRelease(ConfigEdit):
+    allow_keys = ['release']
