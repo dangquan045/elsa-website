@@ -28,7 +28,7 @@
           <!-- Tab panes -->
           <div class="tab-content">
               <div id="menu-premium" class="tab-pane container active">
-                  <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
+                  <div class="row" style="display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
                     {% for membership in package_of_discount_code %}
                       {% if prices.product_type|get_item:membership == 'premium' %}
                       {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
@@ -56,7 +56,7 @@
                                 {% endif %}
                               </p>
                               <p class="plan-info">{% trans 'Billed' %}
-                                  {{ discount_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                                  {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                                   {% if interval == 'three_months' %}
                                   {% trans 'quarterly' %}
                                   {% elif interval == 'one_year' %}
@@ -69,24 +69,24 @@
                                   {{interval}}
                                   {% endif %}
                               </p>
-                              {% if discount_percent and discount_percent != 0 %}
+                              {% if first_cycle_percent and first_cycle_percent != 0 %}
                               <p class="normal-price ">
                                 {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                               </p>
                               {% endif %}
                               <p class="plan-price">
                                 {% if extra.interval == 'month' %}
-                                {{ discount_prices|divisionByMonth:extra.interval_count|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                                {{ first_cycle_prices|divisionByMonth:extra.interval_count|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
                                 {% elif extra.interval == 'year' %}
-                                {{ discount_prices|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                                {{ first_cycle_prices|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
                                 {% endif %}
                               </p>
                             </div>
                             <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
                             <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
-                            {% if discount_percent and discount_percent != 0 %}
+                            {% if first_cycle_percent  and first_cycle_percent  != 0 %}
                             <p class="discount inf-flex inf-align-center">
-                                <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                                <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                             </p>
                             {% endif %}
                           </div>
@@ -116,7 +116,7 @@
                               <p class="plan-info">{% trans 'Billed' %}
                                   {{ discount_prices|intcomma:False|currency:prices.currency }}
                               </p>
-                              {% if discount_percent and discount_percent != 0 %}
+                              {% if first_cycle_percent and first_cycle_percent != 0 %}
                               <p class="normal-price ">
                                 {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                                 </p>
@@ -136,8 +136,8 @@
                     {% endfor %}
                   </div>
               </div>
-              <div id="menu-pro" class="tab-pane container fade">
-                <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
+              <div id="menu-pro" class="tab-pane container {% if prices.product_type_count.premium %} fade {% else %} active{% endif %}">
+                <div class="row" style="display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
                   {% for membership in package_of_discount_code %}
                     {% if prices.product_type|get_item:membership == 'elsa_pro' %}
                     {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
@@ -165,7 +165,7 @@
                               {% endif %}
                             </p>
                             <p class="plan-info">{% trans 'Billed' %}
-                                {{ discount_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                                {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                                 {% if interval == 'three_months' %}
                                 {% trans 'quarterly' %}
                                 {% elif interval == 'one_year' %}
@@ -178,22 +178,24 @@
                                 {{interval}}
                                 {% endif %}
                             </p>
+                            {% if first_cycle_percent and first_cycle_percent != 0 %}
                             <p class="normal-price ">
                               {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                             </p>
+                            {% endif %}
                             <p class="plan-price">
                               {% if extra.interval == 'month' %}
-                              {{ discount_prices|divisionByMonth:extra.interval_count|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                              {{ first_cycle_prices|divisionByMonth:extra.interval_count|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
                               {% elif extra.interval == 'year' %}
-                              {{ discount_prices|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                              {{ first_cycle_prices|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
                               {% endif %}
                             </p>
                           </div>
                           <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
                           <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
-                          {% if discount_percent and discount_percent != 0 %}
+                          {% if first_cycle_percent and first_cycle_percent != 0 %}
                           <p class="discount inf-flex inf-align-center">
-                              <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                              <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                           </p>
                           {% endif %}
                         </div>
@@ -263,12 +265,12 @@
                   </defs>
                 </svg>
               </div>
-              <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> only{% endblocktrans %}</p>
+              <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
             </div>
           {% elif not configuration_global or not configuration_global.release or configuration_global.release.show_have_a_promo_code %}
           <div class="promo-code-asking">
             <a href="/{{LANGUAGE_CODE}}/redeem-promo-code/" id="HaveAPromoCode" class="promo-code-asking__link"><p class="promo-code-asking__message">{% trans 'Have a Promo Code?' %}</p></a>
-            <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> only{% endblocktrans %}</p>
+            <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
           </div>
           {% endif %}
         </div>

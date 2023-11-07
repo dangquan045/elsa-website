@@ -115,6 +115,7 @@
     font-weight: 700;
     line-height: 60px; /* 125% */
     width:19em;
+    margin: 0;
 }
 
 
@@ -255,23 +256,25 @@
 #pricing .nav-justified {
     width: 228px;
     max-width: calc(100vw - 32px);
-    height: 36px;
-    background: #E9EEF6;
+    height: 40px;
     border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.07);
 }
 #pricing .nav-link {
     border-radius: 100px;
-    height: 36px;
+    height: 40px;
     box-sizing: border-box;
     font-style: normal;
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
     color: #8692A7;
-    padding: 6px!important;
+    padding:7px !important;
 }
 #pricing .nav-link.active {
     color: #FFFFFF;
+    background: var(--dark-neutral-background-surface-on-colour, #3CADFF);
 }
 
 .plan-box {
@@ -279,12 +282,17 @@
     padding: 20px 16px 16px 16px;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
     /* flex: 1 0 0; */
     border-radius: 16px;
     border: 3px solid var(--gradient-07, #713FF4);
     background: #2C286E;
     position: relative;
+}
+
+.plan-box:hover {
+    border: 3px solid rgba(255, 255, 255, 0.70);
+    background: var(--gradient-07, linear-gradient(292deg, #713FF4 25.14%, #CD55FF 104.99%));
 }
 
 .plan-box .plan-box-info {
@@ -341,7 +349,7 @@
 }
 .select-plan-btn-cta {
     display: flex;
-    width: 271.5px;
+    width: 283.5px;
     padding: 8px 24px;
     justify-content: center;
     align-items: center;
@@ -360,6 +368,7 @@
     line-height: 24px; /* 150% */
     letter-spacing: 0.2px;
     text-decoration: none!important;
+    margin-top: 8px;
 }
 
 
