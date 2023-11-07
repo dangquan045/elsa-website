@@ -112,7 +112,7 @@ class BaseLeadView(BasePaymentMultiVN):
             self.not_allow_cod = True
             if self.unused_money > amount_order:
                 fail_template = self.get_fail_template('VN')
-                return render(request, fail_template, {'error_message': 'Số tài khoản còn lại vượt quá giá trị gói premium đang upgrade. Xin vui lòng quay trở lại sau hoặc liên hệ với bộ phận CSKH của chúng tối để được tư vấn!'})
+                return render(request, fail_template, {'error_message': 'Rất tiếc, hiện tại không có gói nâng cấp nào dành cho bạn. Vui lòng quay lại sau hoặc liên hệ tổng đài CSKH để được hỗ trợ.'})
 
         try:
             format_phone = utils.SMS.format_vn_phone(phone)
@@ -610,7 +610,7 @@ class BaseLeadView(BasePaymentMultiVN):
         order_info = {
             'Lead_source': lead_source,
             'Discount_Code': discount_code,
-            'Amount': amount_order - self.unused_money,
+            'Amount': int(amount_order - self.unused_money),
             'Package': membership,
             'quantity_package': membership,
             'amount_dict': amount_dict,
