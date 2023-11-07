@@ -302,6 +302,7 @@ class ElsaProView(BaseLandingView):
     specified_language = ''
     web_tracking_lead_source = 'homepage'
     hide_lifetime_membership = False
+    show_lang_filter = False
 
     def _set_language(self, request):
         set_lang(request, self.specified_language)
@@ -364,6 +365,7 @@ class ElsaProView(BaseLandingView):
             'environ': settings.ENVIRON,
             'branch_io_key': settings.BRANCH_IO_KEY,
             'hide_lifetime': None if not self.hide_lifetime_membership else hide_lifetime(self.country),
+            'show_lang_filter': self.show_lang_filter
         })
 
 
@@ -608,6 +610,7 @@ class MainPro(ElsaProView):
     lead_source = 'PRODUCT'
     # specified_language = 'en'
     available_languages = ['en']
+    show_lang_filter = False
     template = 'promo_campaigns/main/pro_sub.html'
 
     def _set_language(self, request):
@@ -623,23 +626,8 @@ class MainPro(ElsaProView):
         pass
 
 
-class MainProPremium(ElsaProView):
-    prefix = 'PROSUBEN'
-    prefix_map = {
-        'VN': 'PROSUBEN',
-        'US': 'PROSUBEN',
-        'JP': 'PROSUBJA',
-        'IN': 'PROSUBEN',
-        'ID': 'PROSUBEN'
-    }
-    # specified_language = 'en'
-    template = 'promo_campaigns/main/pro_sub.html'
-
-    def _set_template(self, country, language):
-        if country == 'JP':
-            # Still missing translation
-            self.template = 'pages/weblio_new_paypal-new.html'
-        pass
+class MainProPreRelease(ElsaProView):
+    pass
 
 
 class WelcomeEmail(ElsaProView):
