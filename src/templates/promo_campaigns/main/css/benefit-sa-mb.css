@@ -59,7 +59,7 @@
         flex-shrink: 0;
         display: inline-flex;
         position: relative;
-        left: 26em;
+        left: 23em;
     }
     .carousel__tabs > div a {
         padding: 1em;  
