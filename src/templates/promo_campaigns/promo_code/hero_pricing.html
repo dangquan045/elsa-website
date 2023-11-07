@@ -1,0 +1,310 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+{% with number_of_plans=package_of_discount_code|length %}
+  <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 and not extra_info.vimeo or number_of_plans == 2 and not extra_info.vimeo  %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
+      <div class="content-container inf-flex">
+        <div class="content">
+          {% with influencer_name=catalog_json_paywall.site.influencer.name|default:'ELSA'%}
+          {% blocktrans  asvar the_title %}Advance your spoken English with Exclusive offer from “{{influencer_name}}”{% endblocktrans %}
+            <h1>{{ catalog_json_paywall.site.title|default:the_title|safe}}</h1>
+          {% endwith %}
+          {% if extra_info and extra_info.premium_countdown %}
+          {% include "pieces/countdown_inf.html" %}
+          {% endif %}
+          {% if prices.product_type_count.premium and prices.product_type_count.elsa_pro %}
+          <ul class="nav nav-pills nav-justified">
+            
+              <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#menu-premium">{% trans 'Premium' %}</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#menu-pro">{% trans 'Pro' %}</a>
+              </li>
+            
+          </ul>
+          {% endif %}
+          <!-- Tab panes -->
+          <div class="tab-content">
+              <div id="menu-premium" class="tab-pane container active">
+                  <div class="row" style="display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
+                    {% for membership in package_of_discount_code %}
+                      {% if prices.product_type|get_item:membership == 'premium' %}
+                      {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
+                        {% if price %}
+                          {% if prices.subscription|get_item:membership %}
+                          {% with interface=prices.interface.subscription|get_item:membership interval=prices.interval.subscription|get_item:membership extra=prices.extra.subscription|get_item:membership%}
+                          <div class="plan-box {% if interface.is_featured %} higlight-pricing-box{% endif %}" {% if not interface.is_featured and interface.background_color %}style="background: {{interface.background_color}};"{% endif %}>
+                            {% if interface.is_featured %}
+                            <p class="plan-offer" style="margin-top: -2.4rem!important; margin-bottom: 0;">
+                              <span>{% trans 'Best Value' %}</span>
+                            </p>
+                            {% endif %}
+                            <div class="plan-box-info">
+                              <p class="plan-duration">
+                                {% if interface and interface.box_title %}
+                                    {{ interface.box_title }}
+                                {% elif  interface and interface.package_name %}
+                                    {{ interface.package_name }}
+                                {% else %}
+                                    {% if name and name|get_item:LANGUAGE_CODE %}
+                                        {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                    {% else %}
+                                        {{ order_description|get_item:membership|default:''|safe }}
+                                    {% endif %}
+                                {% endif %}
+                              </p>
+                              <p class="plan-info">{% trans 'Billed' %}
+                                  {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                                  {% if interval == 'three_months' %}
+                                  {% trans 'quarterly' %}
+                                  {% elif interval == 'one_year' %}
+                                  {% trans 'yearly' %}
+                                  {% elif interval == 'one_month' %}
+                                  {% trans 'monthly' %}
+                                  {% elif interval == 'six_months' %}
+                                  {% trans 'semiannually' %}
+                                  {% else %}
+                                  {{interval}}
+                                  {% endif %}
+                              </p>
+                              {% if first_cycle_percent and first_cycle_percent != 0 %}
+                              <p class="normal-price ">
+                                {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                              </p>
+                              {% endif %}
+                              <p class="plan-price">
+                                {% if extra.interval == 'month' %}
+                                {{ first_cycle_prices|divisionByMonth:extra.interval_count|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                                {% elif extra.interval == 'year' %}
+                                {{ first_cycle_prices|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                                {% endif %}
+                              </p>
+                            </div>
+                            <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
+                            <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
+                            {% if first_cycle_percent  and first_cycle_percent  != 0 %}
+                            <p class="discount inf-flex inf-align-center">
+                                <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                            </p>
+                            {% endif %}
+                          </div>
+                          {% endwith %}
+                          {% else %}
+                          {% with interface=prices.interface.onetime|get_item:membership %}
+                          <div class="plan-box {% if interface.is_featured %} higlight-pricing-box{% endif %}" {% if not interface.is_featured and interface.background_color %}style="background: {{interface.background_color}};"{% endif %}>
+                            {% if interface.is_featured %}
+                            <p class="plan-offer" style="margin-top: -2.4rem!important; margin-bottom: 0;">
+                              <span>{% trans 'Best Value' %}</span>
+                            </p>
+                            {% endif %}
+                            <div class="plan-box-info">
+                              <p class="plan-duration">
+                                {% if interface and interface.box_title %}
+                                    {{ interface.box_title }}
+                                {% elif  interface and interface.package_name %}
+                                    {{ interface.package_name }}
+                                {% else %}
+                                    {% if name and name|get_item:LANGUAGE_CODE %}
+                                        {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                    {% else %}
+                                        {{ order_description|get_item:membership|default:''|safe }}
+                                    {% endif %}
+                                {% endif %}
+                              </p>
+                              <p class="plan-info">{% trans 'Billed' %}
+                                  {{ discount_prices|intcomma:False|currency:prices.currency }}
+                              </p>
+                              {% if first_cycle_percent and first_cycle_percent != 0 %}
+                              <p class="normal-price ">
+                                {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                                </p>
+                              {% endif %}
+                              <p class="plan-price">
+                                
+                              </p>
+                            </div>
+                            <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
+                            <p class="cancelable-text"></p>
+                          </div>
+                          {% endwith %}
+                          {% endif %}
+                        {% endif %}
+                      {% endwith %}
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+              </div>
+              <div id="menu-pro" class="tab-pane container {% if prices.product_type_count.premium %} fade {% else %} active{% endif %}">
+                <div class="row" style="display: flex; column-gap: 40px; align-items: stretch;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
+                  {% for membership in package_of_discount_code %}
+                    {% if prices.product_type|get_item:membership == 'elsa_pro' %}
+                    {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
+                      {% if price %}
+                        {% if prices.subscription|get_item:membership %}
+                        {% with interface=prices.interface.subscription|get_item:membership interval=prices.interval.subscription|get_item:membership extra=prices.extra.subscription|get_item:membership%}
+                        <div class="plan-box {% if interface.is_featured %} higlight-pricing-box{% endif %}" {% if not interface.is_featured and interface.background_color %}style="background: {{interface.background_color}};"{% endif %}>
+                          {% if interface.is_featured %}
+                          <p class="plan-offer" style="margin-top: -2.4rem!important; margin-bottom: 0;">
+                            <span>{% trans 'Best Value' %}</span>
+                          </p>
+                          {% endif %}
+                          <div class="plan-box-info">
+                            <p class="plan-duration">
+                              {% if interface and interface.box_title %}
+                                  {{ interface.box_title }}
+                              {% elif  interface and interface.package_name %}
+                                  {{ interface.package_name }}
+                              {% else %}
+                                  {% if name and name|get_item:LANGUAGE_CODE %}
+                                      {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                  {% else %}
+                                      {{ order_description|get_item:membership|default:''|safe }}
+                                  {% endif %}
+                              {% endif %}
+                            </p>
+                            <p class="plan-info">{% trans 'Billed' %}
+                                {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                                {% if interval == 'three_months' %}
+                                {% trans 'quarterly' %}
+                                {% elif interval == 'one_year' %}
+                                {% trans 'yearly' %}
+                                {% elif interval == 'one_month' %}
+                                {% trans 'monthly' %}
+                                {% elif interval == 'six_months' %}
+                                {% trans 'semiannually' %}
+                                {% else %}
+                                {{interval}}
+                                {% endif %}
+                            </p>
+                            {% if first_cycle_percent and first_cycle_percent != 0 %}
+                            <p class="normal-price ">
+                              {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                            </p>
+                            {% endif %}
+                            <p class="plan-price">
+                              {% if extra.interval == 'month' %}
+                              {{ first_cycle_prices|divisionByMonth:extra.interval_count|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                              {% elif extra.interval == 'year' %}
+                              {{ first_cycle_prices|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}
+                              {% endif %}
+                            </p>
+                          </div>
+                          <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
+                          <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
+                          {% if first_cycle_percent and first_cycle_percent != 0 %}
+                          <p class="discount inf-flex inf-align-center">
+                              <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                          </p>
+                          {% endif %}
+                        </div>
+                        {% endwith %}
+                        {% else %}
+                        {% with interface=prices.interface.onetime|get_item:membership %}
+                        <div class="plan-box {% if interface.is_featured %} higlight-pricing-box{% endif %}" {% if not interface.is_featured and interface.background_color %}style="background: {{interface.background_color}};"{% endif %}>
+                          {% if interface.is_featured %}
+                          <p class="plan-offer" style="margin-top: -2.4rem!important; margin-bottom: 0;">
+                            <span>{% trans 'Best Value' %}</span>
+                          </p>
+                          {% endif %}
+                          <div class="plan-box-info">
+                            <p class="plan-duration">
+                              {% if interface and interface.box_title %}
+                                  {{ interface.box_title }}
+                              {% elif  interface and interface.package_name %}
+                                  {{ interface.package_name }}
+                              {% else %}
+                                  {% if name and name|get_item:LANGUAGE_CODE %}
+                                      {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                  {% else %}
+                                      {{ order_description|get_item:membership|default:''|safe }}
+                                  {% endif %}
+                              {% endif %}
+                            </p>
+                            <p class="plan-info">{% trans 'Billed' %}
+                                {{ discount_prices|intcomma:False|currency:prices.currency }}
+                            </p>
+                            <p class="normal-price ">
+                              {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                              </p>
+                            <p class="plan-price">
+                              
+                            </p>
+                          </div>
+                          <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
+                          <p class="cancelable-text"></p>
+                        </div>
+                        {% endwith %}
+                        {% endif %}
+                      {% endif %}
+                    {% endwith %}
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+          </div>
+
+          <!-- Promo code applied -->
+          {% if promo_code_check and promo_code_check.code %}
+            <div class="promo-code-inform">
+              <p class="promo-code-inform__message">{% trans 'Promo code applied' %}</p>
+              <div class="promo-code-inform__box">
+                <div  class="promo-code-inform__box_p1">
+                  <img src="https://d1t11jpd823i7r.cloudfront.net/promo/promo-code-icon.svg" alt="%" class="promo-code-inform__box-icon" width="33" height="32">
+                  <span class="promo-code-inform__box-text">{{promo_code_check.code}}</span>
+                </div>
+                <svg class="promo-code-inform__box-close" onclick="close_promo()" xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                  <g clip-path="url(#clip0_2336_21360)">
+                  <path d="M5.60523 5.10571C1.80376 8.90718 1.80376 15.0928 5.60523 18.8943C9.4067 22.6958 15.5923 22.6958 19.3938 18.8943C23.1953 15.0928 23.1953 8.90718 19.3938 5.10571C15.5923 1.30424 9.4067 1.30424 5.60523 5.10571ZM15.6815 9.87868L13.5602 12L15.6815 14.1213C15.8222 14.262 15.9012 14.4527 15.9012 14.6517C15.9012 14.8506 15.8222 15.0413 15.6815 15.182C15.5408 15.3226 15.3501 15.4017 15.1512 15.4017C14.9523 15.4017 14.7615 15.3226 14.6208 15.182L12.4995 13.0607L10.3782 15.182C10.2375 15.3226 10.0468 15.4017 9.84787 15.4017C9.64896 15.4017 9.45819 15.3226 9.31754 15.182C9.17689 15.0413 9.09787 14.8506 9.09787 14.6517C9.09787 14.4527 9.17689 14.262 9.31754 14.1213L11.4389 12L9.31754 9.87868C9.17689 9.73803 9.09787 9.54726 9.09787 9.34835C9.09787 9.14944 9.17689 8.95867 9.31754 8.81802C9.45819 8.67737 9.64896 8.59835 9.84787 8.59835C10.0468 8.59835 10.2375 8.67737 10.3782 8.81802L12.4995 10.9393L14.6208 8.81802C14.7615 8.67737 14.9523 8.59835 15.1512 8.59835C15.3501 8.59835 15.5408 8.67737 15.6815 8.81802C15.8222 8.95867 15.9012 9.14944 15.9012 9.34835C15.9012 9.54726 15.8222 9.73803 15.6815 9.87868Z" fill="white" fill-opacity="0.47"/>
+                  </g>
+                  <defs>
+                  <clipPath id="clip0_2336_21360">
+                  <rect width="24" height="24" fill="white" transform="translate(0.5)"/>
+                  </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
+            </div>
+          {% elif not configuration_global or not configuration_global.release or configuration_global.release.show_have_a_promo_code %}
+          <div class="promo-code-asking">
+            <a href="/{{LANGUAGE_CODE}}/redeem-promo-code/" id="HaveAPromoCode" class="promo-code-asking__link"><p class="promo-code-asking__message">{% trans 'Have a Promo Code?' %}</p></a>
+            <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+  </section>
+{% endwith %}
+<script>
+  try {
+    document.getElementById('HaveAPromoCode').href=`/{{LANGUAGE_CODE}}/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
+  } catch (error) {
+    
+  }
+   
+  function close_promo() {
+    try {
+      let url = new URL(location.href);
+      url.searchParams.delete('promocode');
+      location.href = url.href;
+    }catch(err) {
+    }
+    
+  }
+  async function close_promo_no_redirect() {
+    // Issue: HTML contains Variables declaration so just rewrite it will create conflict
+    if (window.loadingL) loadingL();
+    try {
+      let url = new URL(location.href);
+      url.searchParams.delete('promocode');
+      let response = await fetch(url);
+      let doc = await response.text();
+      document.write(doc);
+    }
+    catch(err) {
+      if (window.stopLoadingL) stopLoadingL();
+    }
+  }
+</script>

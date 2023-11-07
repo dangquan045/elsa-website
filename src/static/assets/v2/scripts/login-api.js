@@ -375,7 +375,8 @@ var saveSessionInfo = function (sessionToken, userId, email, type) {
             prices: prices,
             media_source_app: window.media_source_app || '',
             source_url: window.location.href
-        }
+        },
+        promo: prices.promo?.code || {}
     }
     localStorage.setItem("session_token", JSON.stringify(object));
 }

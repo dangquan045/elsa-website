@@ -1,0 +1,85 @@
+
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<div class="pricing-boxes inf-flex inf-justify-center {% if number_of_plans == 4 %} inf-flex-wrap {% endif %}">
+    {% for membership in package_of_discount_code %}
+        {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
+            {% if price %}
+                    {% if prices.onetime|get_item:membership %}
+                    <div class="order-{{prices.interface.onetime|get_item:membership|get_item:'sort'|default:'4'}} pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if discount_percent and discount_percent != 0 %}{% else %}no-offer-box{% endif %}" style="background: {{prices.interface.onetime|get_item:membership|get_item:'background_color'|default:'rgba(255, 255, 255, 0.1)'}};">
+                        <p class="package {% if discount_percent and discount_percent == 0 %} no-offer {% endif %}">
+                            {% if prices.interface and prices.interface.onetime|get_item:membership and prices.interface.onetime|get_item:membership|get_item:'box_title'%}
+                                {{ prices.interface.onetime|get_item:membership|get_item:'box_title'|default:''|safe }}
+                            {% else %}
+                                {% if name and name|get_item:LANGUAGE_CODE %}
+                                    {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                {% else %}
+                                    {{ order_description|get_item:membership|default:''|safe }}
+                                {% endif %}
+                            {% endif %}
+                        </p>
+                        <p class="{% if discount_percent and discount_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
+                            {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                        </p>
+                        {% if discount_percent and discount_percent != 0 %}
+                            <p class="discount inf-flex inf-align-center">
+                                <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                            </p>
+                            <p class="price">
+                                {{ discount_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                            </p>
+                        {% endif %}
+                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
+                            <p class="select-btn-text">
+                                {% if prices.interface and prices.interface.onetime|get_item:membership and prices.interface.onetime|get_item:membership|get_item:'button_text'%}
+                                    {{ prices.interface.onetime|get_item:membership|get_item:'button_text'|safe }}
+                                {% else %}
+                                    {% trans 'SELECT' %}
+                                {% endif %}
+                            </p>
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="order-{{prices.interface.subscription|get_item:membership|get_item:'sort'|default:'4'}} pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if first_cycle_percent and first_cycle_percent != 0 %}{% else %}no-offer-box{% endif %}"  style="background: {{prices.interface.subscription|get_item:membership|get_item:'background_color'|default:'rgba(255, 255, 255, 0.1)'}};">
+                        <p class="package {% if first_cycle_percent and first_cycle_percent == 0 %} no-offer {% endif %}">
+                            {% if prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'box_title' %}
+                                {{ prices.interface.subscription|get_item:membership|get_item:'box_title'|safe }}
+                            {% elif prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'package_name' %}
+                                {{ prices.interface.subscription|get_item:membership|get_item:'package_name'|safe }}
+                            {% else %}
+                                {% if name and name|get_item:LANGUAGE_CODE %}
+                                    {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
+                                {% else %}
+                                    {{ order_description|get_item:membership|default:''|safe }}
+                                {% endif %}
+                            {% endif %}
+                        </p>
+                        <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
+                            {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                        </p>
+                        {% if first_cycle_percent and first_cycle_percent != 0 %}
+                            <p class="discount inf-flex inf-align-center">
+                                <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                            </p>
+                            <p class="price">
+                                {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                            </p>
+                        {% endif %}
+                        <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
+                            <p class="select-btn-text">
+                                {% if prices.interface and prices.interface.subscription|get_item:membership and prices.interface.subscription|get_item:membership|get_item:'button_text'%}
+                                    {{ prices.interface.subscription|get_item:membership|get_item:'button_text'|safe }}
+                                {% else %}
+                                    {% trans 'SELECT' %}
+                                {% endif %}
+                            </p>
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+            {% endif %}
+        {% endwith %}
+    {% endfor %}
+</div>
