@@ -1,334 +1,7 @@
 {% load static %}
 {% load humanize %}
 {% load ui_filters %}
-<style>
-    /* Update new design */
-    .elsa-packages {
-        /* background: #e5e5e5; */
-        padding: 30px 0;
-        margin-top: 40px;
-    }
 
-    .elsa-packages img {
-        width: 100%;
-    }
-
-    .elsa-packages-oxford {
-        margin-top: -10px;
-    }
-
-    .elsa-packages__header {
-        position: relative;
-        border-radius: 15px 15px 0px 0px;
-        padding: 15px;
-        margin-bottom: 10px;
-        overflow: hidden;
-        background-repeat: no-repeat;
-        color: #fff;
-        background: linear-gradient(253.74deg, #A293EC 0.2%, #5F67EC 97.33%);
-    }
-
-    @media (min-width: 992px) {
-        .elsa-packages__header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            border-radius: 20px 20px 0px 0px;
-            padding: 20px;
-        }
-    }
-
-    @media (min-width: 992px) {
-        .elsa-packages__header:before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            background-repeat: no-repeat;
-        }
-
-        .elsa-packages--pro .elsa-packages__header:before {
-            background-image: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-semi-circle.png), url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-head-elsa-pro.png);
-            background-position: left top, right -50% top;
-        }
-
-        .elsa-packages--oxford .elsa-packages__header:before {
-            background-image: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-semi-circle.png), url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-head-elsa-oxford.png);
-            background-position: left top, right -12% top;
-        }
-
-        .elsa-packages--k12 .elsa-packages__header:before {
-            background-image: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-semi-circle.png), url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-head-elsa-k12.png);
-            background-position: left top, right -8% top;
-        }
-
-        .elsa-packages--sa .elsa-packages__header:before {
-            background-image: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-semi-circle.png), url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg-head-elsa-sa.png);
-            background-position: left top, right -3% top 68%;
-        }
-    }
-
-    .elsa-packages__header-title {
-        font-size: 1.625rem;
-        font-weight: 800;
-        position: relative;
-    }
-
-    @media (min-width: 992px) {
-        .elsa-packages__header-title {
-            margin-bottom: 0;
-            margin-right: 6%;
-            font-size: 3.125rem;
-        }
-    }
-
-    .elsa-packages__header-title small {
-        display: block;
-        font-size: 0.6em;
-    }
-
-    .elsa-packages__header-desc {
-        list-style: none;
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.4;
-        position: relative;
-    }
-
-    @media (min-width: 992px) {
-        .elsa-packages__header-desc {
-            max-width: 32%;
-        }
-
-        .elsa-packages--k12 .elsa-packages__header-desc {
-            max-width: 40%;
-        }
-    }
-
-    .elsa-packages__header-desc li+li {
-        margin-top: 4px;
-    }
-
-    .elsa-packages__header-desc .fa-check {
-        font-size: 10px;
-        margin-right: 2px;
-    }
-
-    .elsa-packages__list {
-        display: flex;
-        overflow-y: hidden;
-        overflow-x: auto;
-        /* margin: 0 -8px;
-  padding: 0 8px; */
-    }
-
-    @media (min-width: 768px) {
-        .elsa-packages--sa .elsa-packages__list {
-            display: grid;
-            grid-template-columns: repeat(3, calc(100% /3));
-        }
-    }
-
-    .elsa-packages__item {
-        flex: 0 0 200px;
-        background: #fff;
-        padding: 30px 10px 60px;
-        box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
-        position: relative;
-        margin-right: 10px;
-    }
-
-    .elsa-packages__item:last-child {
-        margin-right: 0;
-    }
-
-    @media (min-width: 768px) {
-        .elsa-packages__item {
-            flex: 0 0 200px;
-        }
-    }
-
-    @media (min-width: 992px) {
-        .elsa-packages__item {
-            flex: 0 0 214px;
-        }
-    }
-
-    @media (min-width: 1280px) {
-        .elsa-packages__item {
-            flex: 0 0 19.8%;
-        }
-    }
-
-    @media (min-width: 1400px) {
-        .elsa-packages__item {
-            flex: 0 0 19.9%;
-        }
-    }
-
-    .elsa-packages__image {
-        margin-bottom: 10px;
-    }
-
-    .elsa-packages__title {
-        font-size: 0.875rem;
-        font-weight: 800;
-    }
-
-    @media (min-width: 768px) {
-        .elsa-packages__title {
-            font-size: 1rem;
-        }
-    }
-
-    .elsa-packages__price .promotion {
-        color: #787885;
-        font-size: 14px;
-        text-decoration: line-through;
-        margin-bottom: 2px;
-    }
-
-    .elsa-packages__price .promotion.hidden {
-        opacity: 0;
-        visibility: hidden;
-    }
-
-    .elsa-packages__price .price {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .price .price-discount {
-        padding: 0.5em 0.8em;
-        color: #FF2B2B;
-        background: rgba(255, 43, 43, 0.1);
-    }
-
-    .elsa-packages__item .promotion-text {
-        margin-bottom: 0;
-        font-size: 12px;
-    }
-
-    .elsa-packages__item .promotion-text strong {
-        color: #7135fd;
-    }
-
-    .price .price-amount {
-        font-weight: 800;
-        font-size: 1.25rem;
-        color: #C81B0D;
-    }
-
-    @media (min-width: 768px) {
-        .price .price-amount {
-            font-size: 1.5rem;
-        }
-    }
-
-    .elsa-packages__item .product-label {
-        position: absolute;
-        left: -8px;
-        top: 8px;
-        color: yellow;
-        text-transform: uppercase;
-        background: url(https://vn.elsaspeak.com/wp-content/themes/theme-ELSA-SHOP/img/packages/bg_label.png) no-repeat 0 0;
-        width: 155px;
-        padding: 6px 5px 14px 18px;
-        font-weight: bold;
-        font-size: 0.875rem;
-        line-height: 1;
-    }
-
-    .btn-buy {
-        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
-        border-radius: 50px;
-        color: #fff;
-        text-transform: uppercase;
-        font-weight: 800;
-        font-size: 1.125rem;
-        padding: 7px 10px 6px;
-        line-height: 1.3333;
-        display: block;
-        width: 150px;
-        text-align: center;
-        transition: opacity 0.5s;
-        position: absolute;
-        left: 50%;
-        bottom: 15px;
-        transform: translateX(-50%);
-    }
-
-    .btn-buy:hover {
-        text-decoration: none;
-        color: #fff;
-        opacity: 0.8;
-    }
-
-    .elsa-packages__detail {
-        list-style: none;
-        display: flex;
-        margin-bottom: 0;
-        margin-top: 10px;
-        justify-content: space-between;
-    }
-
-    .elsa-packages__detail li {
-        color: #787878;
-        font-size: 0.8rem;
-    }
-
-    .info__banner {
-        padding-block: 50px;
-        background: url("https://vn.elsaspeak.com/wp-content/themes/theme-speechanalyzer/img/sa/bg-section-info-pc.jpg") no-repeat center/cover;
-    }
-
-    @media(max-width: 767px) {
-        .info__banner {
-            background-image: url("https://vn.elsaspeak.com/wp-content/themes/theme-speechanalyzer/img/sa/bg-section-info-mb.jpg");
-        }
-    }
-
-    @media(max-width: 767px) {
-        .info__banner .row {
-            flex-direction: column-reverse;
-        }
-    }
-
-    @media(max-width: 767px) {
-        .info__banner .row img {
-            width: 300px;
-            margin: 10px auto;
-        }
-
-        .info__banner .info__logo {
-            width: 164px !important;
-            margin: 10px 0 !important;
-        }
-    }
-
-    .info__banner p {
-        font-weight: 400;
-        font-size: 20px;
-        line-height: 180%;
-        color: #fff;
-    }
-
-    .info__banner .btn-buy {
-        width: 300px;
-        padding: 12px 32px;
-        left: 25%;
-    }
-
-    @media(max-width: 767px) {
-        .info__banner .btn-buy {
-            left: 50%;
-            bottom: -20px;
-        }
-    }
-</style>
 <section class="elsa-packages elsa-packages--pro" id="elsa-packages-pro">
     <div class="elsa-packages__header">
         <h2 class="elsa-packages__header-title">Gói ELSA PRO</h2>
@@ -354,7 +27,7 @@
                 </div>
             </div>
             <!-- <p class="promotion-text">Nhập mã <strong>JAN23LT</strong> giảm thêm <strong>250K</strong></p> -->
-            <a href="javascript:void(0)" data-value="lifetime_membership"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="lifetime_membership" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -375,7 +48,7 @@
                 </div>
             </div>
             <!-- <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p> -->
-            <a href="javascript:void(0)" data-value="one_year_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_year_credit" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -395,7 +68,7 @@
                     {% endif %}
                 </div>
             </div>
-            <a href="javascript:void(0)" data-value="two_years_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="two_years_credit" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -416,7 +89,7 @@
                 </div>
             </div>
             <!-- <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p> -->
-            <a href="javascript:void(0)" data-value="six_months_credit"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="six_months_credit" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <span class="product-label">Tiết kiệm nhất</span>
@@ -438,6 +111,101 @@
             <!-- <p class="promotion-text">Nhập mã <strong>OP30</strong> giảm thêm <strong>30K</strong></p> -->
             <a href="javascript:void(0)" data-value="three_months_credit" class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
+    </div>
+</section>
+
+<section class="elsa-packages elsa-packages--premium" id="elsa-packages-premium">
+    <div class="elsa-packages__header">
+        <h2 class="elsa-packages__header-title">Gói ELSA PREMIUM <small>LUYỆN NÓI TIẾNG ANH TOÀN DIỆN</small></h2>
+        <ul class="elsa-packages__header-desc">
+            <li><b>Bao gồm:</b></li>
+            <li><i class="fas fa-check"></i> ELSA Pro</li>
+            <li><i class="fas fa-check"></i> ELSA A.I.</li>
+            <li><i class="fas fa-check"></i> ELSA Speech Analyzer</li>
+        </ul>
+    </div>
+    <div class="elsa-packages__list">
+        <div class="elsa-packages__item"> <span class="product-label">Sản phẩm mới</span>
+            <figure class="elsa-packages__image"><img src="https://vn.elsaspeak.com/wp-content/uploads/2023/10/thumb-premium-1m.jpg" alt="ELSA Premium 1 Tháng"></figure>
+            <h3 class="elsa-packages__title">ELSA Premium 1 Tháng</h3>
+            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'one_month_credit_premium' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_month_credit_premium'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
+                <div class="price">
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_month_credit_premium'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_month_credit_premium' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_month_credit_premium'}}%</div>
+                    {% endif %}
+                </div>
+            </div><a href="javascript:void(0)" data-value="one_month_credit_premium" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+        </div>
+        <div class="elsa-packages__item"> <span class="product-label">Sản phẩm mới</span>
+            <figure class="elsa-packages__image"><img src="https://vn.elsaspeak.com/wp-content/uploads/2023/10/thumb-premium-6m.jpg" alt="ELSA Premium 3 Tháng"></figure>
+            <h3 class="elsa-packages__title">ELSA Premium 3 Tháng</h3>
+            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'three_months_credit_premium' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'three_months_credit_premium'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
+                <div class="price">
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'three_months_credit_premium'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'three_months_credit_premium' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'three_months_credit_premium'}}%</div>
+                    {% endif %}
+                </div>
+            </div><a href="javascript:void(0)" data-value="three_months_credit_premium" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+        </div>
+        <div class="elsa-packages__item"> <span class="product-label">Sản phẩm mới</span>
+            <figure class="elsa-packages__image"><img src="https://vn.elsaspeak.com/wp-content/uploads/2023/10/thumb-premium-1y.jpg" alt="ELSA Premium 1 Năm"></figure>
+            <h3 class="elsa-packages__title">ELSA Premium 1 Năm</h3>
+            <div class="elsa-packages__price">
+                {% if prices.discount_percent|get_item:'one_year_credit_premium' > 0 %}
+                <p class="promotion">{{ prices.base_prices|get_item:'one_year_credit_premium'|intcomma:False|currency:prices.currency }}</p>
+                {% else %}
+                <p class="promotion hidden">&nbsp;</p>
+                {% endif %}
+                <div class="price">
+                    <div class="price-amount">{{ prices.discount_prices|get_item:'one_year_credit_premium'|intcomma:False|currency:prices.currency }}</div>
+                    {% if prices.discount_percent|get_item:'one_year_credit_premium' > 0 %}
+                    <div class="price-discount badge">-{{prices.discount_percent|get_item:'one_year_credit_premium'}}%</div>
+                    {% endif %}
+                </div>
+            </div><a href="javascript:void(0)" data-value="one_year_credit_premium" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+        </div>
+    </div>
+</section>
+
+<section class="about-premium">
+    <div class="about-premium__container">
+        <h2 class="title"><span>ELSA PREMIUM</span></h2>
+        <div class="row flex-md-row-reverse">
+            <div class="col-md-5">
+                <figure class="about-premium__img"><img src="{% static "assets/vn/images/lp1/img-premium.png" %}" alt="" width="553"></figure>
+            </div>
+            <div class="col-md-7">
+                <p>ELSA Premium chính là gói học tiếng Anh cao cấp nhất của ELSA.ELSA Premium được trang bị các tính năng hàng đầu như <strong>ELSA Pro, ELSA AI và ELSA Speech Analyzer.</strong></p>
+                <p>ELSA Pro sở hữu kho tàng <strong>40,000</strong> bài tập, <strong>7,000</strong> bài học & <strong>190</strong> chủ đề.</p>
+                <p>ELSA Speech Analyzer và ELSA AI, hỗ trợ người dùng tự do luyện tập giao tiếp không giới hạn bối cảnh và nội dung đối thoại.</p>
+                <a href="javascript:void(0)" class="scroll-to-form btn-buy" tabindex="0">Mua ngay</a>
+            </div>
+        </div>
+    </div>
+    <div class="about-premium__bg">
+        <span class="planet planet01"><img src="{% static "assets/img/word-event/planets/p4.svg" %}" alt=""></span>
+        <span class="planet planet02"><img src="{% static "assets/img/word-event/planets/p3.svg" %}" alt=""></span>
+        <span class="planet planet03"><svg xmlns="http://www.w3.org/2000/svg" width="489" height="387" viewBox="0 0 489 387" fill="none">
+            <path d="M100.957 387C314.879 387 488.342 213.977 488.889 0.333353L-1.69017e-05 0.333374L-5.80579e-07 373.718C32.1995 382.365 66.0382 387 100.957 387Z" fill="url(#paint0_radial_63_333)"/>
+            <defs>
+              <radialGradient id="paint0_radial_63_333" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(371 280) rotate(-132.309) scale(1159.52 3280.02)">
+                <stop stop-color="#2C77E8" stop-opacity="0"/>
+                <stop offset="1" stop-color="#2C77E8"/>
+              </radialGradient>
+            </defs>
+          </svg></span>
     </div>
 </section>
 
@@ -473,7 +241,7 @@
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
-            <a href="javascript:void(0)" data-value="one_month_credit_sa"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_month_credit_sa" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <span class="product-label">Sản phẩm mới</span>
@@ -495,7 +263,7 @@
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
-            <a href="javascript:void(0)" data-value="three_months_credit_sa"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="three_months_credit_sa" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <span class="product-label">Sản phẩm mới</span>
@@ -517,7 +285,7 @@
                 </div>
             </div>
             <p class="promotion-text">Ra mắt giảm <strong>41%</strong></p>
-            <a href="javascript:void(0)" data-value="one_year_credit_sa"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="one_year_credit_sa" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
     </div>
 </section>
@@ -553,7 +321,7 @@
                 <li><i class="far fa-check-circle"></i> 12 Units</li>
                 <li><i class="far fa-check-circle"></i> 247 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_all_books"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_all_books" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -577,7 +345,7 @@
                 <li><i class="far fa-check-circle"></i> 8 Units</li>
                 <li><i class="far fa-check-circle"></i> 176 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_starter"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_starter" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -601,7 +369,7 @@
                 <li><i class="far fa-check-circle"></i> 12 Units</li>
                 <li><i class="far fa-check-circle"></i> 247 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_elementary"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_elementary" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -625,7 +393,7 @@
                 <li><i class="far fa-check-circle"></i> 15 Units</li>
                 <li><i class="far fa-check-circle"></i> 328 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_pre_intermediate"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_pre_intermediate" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -649,7 +417,7 @@
                 <li><i class="far fa-check-circle"></i> 10 Units</li>
                 <li><i class="far fa-check-circle"></i> 117 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_intermediate"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_intermediate" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -673,7 +441,7 @@
                 <li><i class="far fa-check-circle"></i> 10 Units</li>
                 <li><i class="far fa-check-circle"></i> 105 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_upper_intermediate"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_upper_intermediate" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
         <div class="elsa-packages__item">
             <figure class="elsa-packages__image"><img
@@ -697,7 +465,7 @@
                 <li><i class="far fa-check-circle"></i> 12 Units</li>
                 <li><i class="far fa-check-circle"></i> 180 bài học</li>
             </ul>
-            <a href="javascript:void(0)" data-value="oxford_advanced"  class=" scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
+            <a href="javascript:void(0)" data-value="oxford_advanced" class="scroll_09 scroll-to-form btn-buy" tabindex="0">MUA NGAY</a>
         </div>
     </div>
 </section>
