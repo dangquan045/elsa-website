@@ -1371,7 +1371,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         discount_code, customer_country,
                         membership=membership,
                         package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
-                        is_upgrade=True
+                        is_upgrade=True, product_type=product_type
         )
         
         if phone and customer_country == 'VN':
