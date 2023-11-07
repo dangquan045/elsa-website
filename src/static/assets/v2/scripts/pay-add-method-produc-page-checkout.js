@@ -246,7 +246,8 @@ var showLoginModal = function () {
     } else {
         $("#js-elsa-signup").modal('hide');
         // showModal();
-        goToCheckoutPage()
+        // goToCheckoutPage()
+        afterLoginCallback();
     }
 }
 
@@ -256,9 +257,28 @@ var logOut = function () {
     return false;
 }
 
-var afterLoginCallback = function () {
-    // showModal();
-    goToCheckoutPage()
+
+function redirectToProfilePage() {
+    let url = `/profile/`;
+    url = `/${window.LANGUAGE_CODE||'en'}/profile/`;
+    window.location.href = url;
+}
+
+// var afterLoginCallback = function () {
+//     // showModal();
+//     goToCheckoutPage()
+// }
+
+var afterLoginCallback = async function () {
+    let userTier = await getUserTier();
+    if (userTier == 'free') {
+        goToCheckoutPage();
+    } else if (userTier == 'pro' || userTier == 'premium') {
+        var profile = getSessionProfile();
+        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,userTier, profile.type);
+        redirectToProfilePage();
+    }
+
 }
 
 var setLoadingStatus = function (loading) {
