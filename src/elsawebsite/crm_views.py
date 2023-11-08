@@ -656,6 +656,7 @@ class BaseLeadView(BasePaymentMultiVN):
             "Content-Type": "application/json",
             "x-session-token": session_token
         }
+        data = None
         url = f"{settings.PAYMENT_URL}/account/get-unused-money?currency={currency}&site_code={site_code}"
         try:
             response = requests.get(url, headers=headers, timeout=(4, 6))
