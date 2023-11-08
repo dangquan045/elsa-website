@@ -16,6 +16,14 @@
         ]
     },
     "default": {
+        "django-money": {
+            "hashes": [
+                "sha256:09e6008a224a78911574ff82ffa3445d1d5fa3cd7a74955469b2f11ad175651a",
+                "sha256:d2719b0ed8f7f54d6310018b9906bc13ac05b397de576c763d9b0722097a4e04"
+            ],
+            "index": "pypi",
+            "version": "==3.4.0"
+        },
         "aiohttp": {
             "hashes": [
                 "sha256:01d7bdb774a9acc838e6b8f1d114f45303841b89b95984cbb7d80ea41172a9e3",
