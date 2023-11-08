@@ -105,5 +105,13 @@
     function stopLoadingL() {
         document.getElementById("loader-cover").style.display = "none";
     }
+
+    var setLoadingStatus = function (loading) {
+        if (loading) {
+            loadingL();
+        } else {
+            stopLoadingL();
+        }
+    }
 </script>
 
