@@ -128,6 +128,7 @@ INSTALLED_APPS = [
     'social_django',
     "django.contrib.humanize",
     "speech_analyzer.apps.SAConfig",
+    'djmoney',
 ]
 
 # MIDDLEWARE_CLASSES = [
