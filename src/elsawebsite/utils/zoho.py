@@ -213,6 +213,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Package_Name": order_info.get("Package_Name", "")[0:120],
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
+        "Claim_amount": kwargs.get("Amount"),
         "combo_id": order_info.get("combo"),
         "combo_name": order_info.get("combo_name"),
     }

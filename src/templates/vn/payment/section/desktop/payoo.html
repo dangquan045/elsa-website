@@ -7,7 +7,9 @@
         </div>
         <div class="description card-desc">
             <p class="title">Thanh toán bằng thẻ <b> ATM, Visa, Mastercard, JCB và tại cửa hàng tiện lợi</b></p>
+            {% if not is_upgrade %}
             <p class="sub-title-1"><b> Nhận mã ngay</b> khi thanh toán thành công</p>
+            {% endif %}
             {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
                 <p class="sub-title-2">
                     {% include "vn/payment/section/display_payoo_discount.html" %}

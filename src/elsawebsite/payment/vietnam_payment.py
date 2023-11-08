@@ -795,48 +795,57 @@ class BasePaymentViewVN(BaseVoucherPayment):
         )
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
-                country='VN'):
+                country='VN', is_upgrade=False, **kwargs):
         _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
 
-        try:
-            voucher_info = voucher_util.wait_for_voucher_info(order_id)
-        except:
-            logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
-            fail_template = 'pages/paypal-vn.html'
-            return render(request, fail_template,
-                          {"error_message": self.payment_error_timeout_msg, "currency": _currency})
-
-        if discount_code == 'SUBSCRIPT':
-            # wait for subsciption and show result if success, return voucher for manual redeem if false
-            try:
-                self.wait_for_auto_redeem(order_id)
-                # subscribes_template = 'vn/subscribes/thankyou.html'
-                subscribes_template = 'pages/payment/subscribe_vn.html'
-                return render(request, subscribes_template,
-                              {
-                                  "amt": vnd_amount, "currency": "VND",
-                                  "facebook_pixel": ["325175681738700"],
-                                  "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
-                                  "method": method,
-                                  "email": c_email,
-                                  "phone": c_phone,
-                                  "lead_source_config": {
-                                      "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
-                                  },
-                              })
-            except:
-                logger.exception('wait_for_auto_redeem on payoo thankyou api')
-
         page_template = self.get_template(country, discount_code, method)
+        elsa_voucher_list, external_codes = [], {}
+        package_dict = {}
+        if not is_upgrade:
+            try:
+                voucher_info = voucher_util.wait_for_voucher_info(order_id)
+            except:
+                logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
+                fail_template = 'pages/paypal-vn.html'
+                return render(request, fail_template,
+                            {"error_message": self.payment_error_timeout_msg, "currency": _currency})
+            
+            voucher_list = voucher_info['voucher'].split(', ')
+            package_dict = voucher_info.get('package_dict', {})
+            elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
 
-        voucher_list = voucher_info['voucher'].split(', ')
-        package_dict = voucher_info.get('package_dict', {})
-        product_types = self.get_product_types(package_dict)
-        elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
-        if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
-            page_template = settings.YOLA_TEMPLATE
+            if discount_code == 'SUBSCRIPT':
+                # wait for subsciption and show result if success, return voucher for manual redeem if false
+                try:
+                    self.wait_for_auto_redeem(order_id)
+                    # subscribes_template = 'vn/subscribes/thankyou.html'
+                    subscribes_template = 'pages/payment/subscribe_vn.html'
+                    return render(request, subscribes_template,
+                                {
+                                    "amt": vnd_amount, "currency": "VND",
+                                    "facebook_pixel": ["325175681738700"],
+                                    "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
+                                    "method": method,
+                                    "email": c_email,
+                                    "phone": c_phone,
+                                    "lead_source_config": {
+                                        "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                                    },
+                                })
+                except:
+                    logger.exception('wait_for_auto_redeem on payoo thankyou api')
+
+            if discount_code in settings.YOLA_DISCOUNT_CODES or settings.YOLA_KEY_NAME in external_codes:
+                page_template = settings.YOLA_TEMPLATE
+            product_types = self.get_product_types(package_dict)
+        else:
+            if kwargs.get('membership'):
+                membership = kwargs.get('membership')
+                product_types = product_code_to_product_type(membership, None)
+            else:
+                product_types = 'ELSA_SPEAK'
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
         return render(request, page_template,
@@ -855,6 +864,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "phone": c_phone,
                           "product_types": product_types,
                           "package_dict": package_dict,
+                          "is_upgrade": is_upgrade,
                       })
 
 
@@ -1288,6 +1298,126 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             return voucher_list_and_external_code
 
         return voucher_util.get_voucher_list(order_no)
+    
+
+    def success_payment_upgrade(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, currency, device, method, payment_info):
+
+        ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
+        currency_check = currency_mapping(currency).lower()
+        if currency_check == 'vnd':
+            vnd_amount = amount
+        elif currency_check == 'thb':
+            try:
+                _ratio = configuration().get('THBVND') or settings.CRM_THB_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert thb to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        elif currency_check == 'idr':
+            try:
+                _ratio = configuration().get('IDRVND') or settings.CRM_IDR_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert idr to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        else:
+            vnd_amount = self.convert_usd_to_vnd(usd_amount)
+
+        data_order = payment_info.get('data_order', {})
+        before_external_voucher_usd_amount = usd_amount
+        before_external_voucher_vnd_amount = vnd_amount
+        before_external_voucher_amount = amount
+
+
+        if not discount_code:
+            discount_code = 'VNTEL'
+        package_dict = {}
+        discount_percent = self.get_discount_percent(discount_code, currency, before_external_voucher_amount, membership)
+
+        lang = 'vi' if customer_country == 'VN' else 'en'
+        
+        user_id = data_order.get('user_id', '')
+        if not user_id:
+            return HttpResponse(content="Your session is expired, Please back to profile page and try again!")
+
+        memberships = self.break_memberships(membership)
+        membership_ = list(memberships.keys())[0]
+        product_type = product_code_to_product_type(membership_, None)
+        # auto redeem.
+        try:
+            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, vnd_amount, product_type)
+            logger.info(f"voucher info: {voucher_info}")
+            if voucher_info:
+                voucher_list = voucher_info.get('voucher', '').split(', ')
+            else:
+                logger.error("can not auto redeem")
+                voucher_list = ['']
+        except:
+            logger.error("can not auto redeem")
+            voucher_list = ['']
+
+        package_dict[membership_] = {
+                    'quantity': quantity,
+                    'price': int(int(amount)/quantity),
+                    'amount': before_external_voucher_amount,
+                    'currency': currency,
+                    'vouchers': voucher_list,
+                    'product_type': product_type,
+                    'usd': before_external_voucher_usd_amount,
+                    'usd_ratio': ratio
+                }
+
+        self.send_email(customer_name, customer_email, [],
+                        discount_code, customer_country,
+                        membership=membership,
+                        package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
+                        is_upgrade=True, product_type=product_type
+        )
+        
+        if phone and customer_country == 'VN':
+            try:
+                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
+            except:
+                pass
+
+        now = datetime.datetime.now()
+        formatted_date = now.strftime("%Y-%m-%d")
+        month = now.strftime("%m")
+        self.post_to_rev_tracking_vietnam(crm_id, discount_percent, [''], customer_email, discount_code,
+                                            membership, before_external_voucher_usd_amount, device, phone, method,
+                                            formatted_date=formatted_date, month=month,
+                                            price_reducing_code='', package_dict=package_dict,
+                                            lead_source=lead_source, order_id=order_no)
+        self.post_to_gsheet_vietnam(crm_id, discount_percent, [], customer_email, str(discount_code),
+                                    str(membership), before_external_voucher_usd_amount, device, phone, method,
+                                    formatted_date=formatted_date, month=month,
+                                    price_reducing_code='', package_dict=package_dict,
+                                    lead_source=lead_source, order_id=order_no)
+
+        self.save_payment(crm_id, lead_source, method.lower(),
+                            user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                        'type': _type, 'country': customer_country},
+                            payment_info=payment_info,
+                            discount_info={'voucher': [], 'membership': membership,
+                                            'external_codes': self.external_codes,
+                                            'amount': before_external_voucher_amount, 'currency': currency,
+                                            'discount_code': discount_code,
+                                            'price_reducing_code': '',
+                                            'vnd': before_external_voucher_vnd_amount,
+                                            'usd': before_external_voucher_usd_amount,
+                                            'usd_ratio': ratio,
+                                            'discount_percent': discount_percent,
+                                            },
+                            campaign_info={},
+                            package_dict=package_dict)
+
+        if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+            if _type == 'LEAD':
+                # CRM: using vnd_amount before reduce by external vouchers
+                zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
+                                            customer_name, voucher_list,
+                                            price_reducing_code='')
+        return voucher_list
 
 
 class Fundiin(BasePaymentMultiVN):
@@ -1334,15 +1464,16 @@ class MomoReturn(BasePaymentMultiVN):
         order_id = data_get.get('orderId', '')
         amount = data_get.get('amount', '')
         if str(errorCode) == '0':
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 self._tweak.get_user_info_v2(order_id)
             if lead_source == 'CB_Direct':
                 return redirect('https://m.me/elsaspeakvn?ref=thank-you')
             return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
-                                c_email=payer_email, c_phone=phone)
+                                c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
         else:
+            message = data_get.get("message", "")
             return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": f"{message} Your payment did not go through. Please try again."})
 
     def check_signature(self, data_post):
         partnerCode = data_post.get('partnerCode', '')
@@ -1391,7 +1522,7 @@ class MomoReturn(BasePaymentMultiVN):
 
         if not self.check_signature(data_post):
             return render(request, page_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": "Signature invalid! Please try again"})
         if str(errorCode) == '0':
             return self.process_successful_case(request, order_no, amount, data_post)
         else:
@@ -1407,7 +1538,7 @@ class MomoReturn(BasePaymentMultiVN):
             logger.exception("/notify_momo: check_voucher_created {}".format(order_no))
             voucher_list = False
         vnd_amount = amount
-        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
             self._tweak.get_user_info_v2(order_no)
         if not voucher_list:
             quantity = 1
@@ -1420,18 +1551,25 @@ class MomoReturn(BasePaymentMultiVN):
                 'data': data_post,
                 'data_order': self._tweak.get_data(order_no),
             }
-            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                vnd_amount, currency.lower(),
-                                                device, method, payment_info, check_voucher_created=False)
-            name = 'quý khách hàng'
-            customer_email = 'EMAIL'
-            return render(request, self.page_template,
-                          {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, "is_auto_redeem": False,
-                           "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
+            if is_upgrade:
+                vouchers = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                return render(request, self.page_template,
+                            {"vouchers": vouchers, "customer_email": customer_email, 'name': name,
+                            'discount_code': discount_code, "is_auto_redeem": True,
+                            "data_layer_id": crm_id, "data_layer_amount": vnd_amount, "is_upgrade": True})
+            else:
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    vnd_amount, currency.lower(),
+                                                    device, method, payment_info, check_voucher_created=False)
+                name = 'quý khách hàng'
+                customer_email = 'EMAIL'
+                return render(request, self.page_template,
+                            {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                            'discount_code': discount_code, "is_auto_redeem": False,
+                            "data_layer_id": crm_id, "data_layer_amount": vnd_amount})
         else:
             name = 'quý khách hàng'
             customer_email = 'EMAIL'
@@ -1567,10 +1705,10 @@ class PayooNotify(BasePaymentMultiVN):
             #     logger.info(f'Old payoo payment {_}')
             #     return render(request, fail_template,
             #                   {"error_message": "Your payment did not go through. Please try again"})
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 self._tweak.get_user_info_v2(order_no)
             return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
-                                c_email=payer_email, c_phone=phone)
+                                c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
         else:
             error_msg = "Your payment did not go through"
             if request.GET.get('errormsg'):
@@ -1701,7 +1839,7 @@ class PayooNotify(BasePaymentMultiVN):
                     # crm_id, session = self._tweak.get_crm_id_and_session(order_no)
                     # membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
                     #     self._tweak.break_info(session)
-                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                         self._tweak.get_user_info_v2(order_no)
                     if not discount_code:
                         discount_code = 'TELVI'
@@ -1711,12 +1849,15 @@ class PayooNotify(BasePaymentMultiVN):
                         'data': {'data': data, 'keyFields': keyFields, 'signature': signature},
                         'data_order': self._tweak.get_data(order_no),
                     }
-                    voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                        customer_email, phone,
-                                                        lead_source, discount_code, price_reducing_code, membership,
-                                                        quantity,
-                                                        vnd_amount, currency.lower(),
-                                                        device, method, payment_info, check_voucher_created=False)
+                    if is_upgrade:
+                        self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                    else:
+                        voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                            customer_email, phone,
+                                                            lead_source, discount_code, price_reducing_code, membership,
+                                                            quantity,
+                                                            vnd_amount, currency.lower(),
+                                                            device, method, payment_info, check_voucher_created=False)
 
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
@@ -1794,10 +1935,10 @@ class ShopeeNotify(BasePaymentMultiVN):
         if parse.unquote(signature) != check_signature:
             return render(request, fail_template,
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
-        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
             self._tweak.get_user_info_v2(order_id)
         return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
-                            c_email=payer_email, c_phone=phone)
+                            c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
 
     def process(self, request, data):
         data_post = json.loads(data)
@@ -1850,7 +1991,7 @@ class ShopeeNotify(BasePaymentMultiVN):
             currency = self._default_currency
             vnd_amount = int(data_post.get('amount')) / 100
             # amount = self.convert_to_usd(vnd_amount, 'vnd')
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 self._tweak.get_user_info_v2(order_no)
             if not discount_code:
                 discount_code = 'TELVI'
@@ -1860,12 +2001,15 @@ class ShopeeNotify(BasePaymentMultiVN):
                 'data': data_post,
                 'data_order': self._tweak.get_data(order_no),
             }
-            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                vnd_amount, currency.lower(),
-                                                device, method, payment_info, check_voucher_created=False)
+            if is_upgrade:
+                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+            else:
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    vnd_amount, currency.lower(),
+                                                    device, method, payment_info, check_voucher_created=False)
 
             return HttpResponse(json.dumps({
                 "errcode": 0,
@@ -1911,10 +2055,10 @@ class VNPayReturn(BasePaymentMultiVN):
             # vnp_CardType = input_data['vnp_CardType']
             if vnp.validate_response(settings.VNPAY_HASH_SECRET_KEY):
                 if vnp_response_code == "00":
-                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                    crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                         self._tweak.get_user_info_v2(order_id)
                     return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
-                                        c_email=payer_email, c_phone=phone)
+                                        c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
                 else:
                     logger.warning(f'VNPay return {input_data}')
                     return render(request, fail_template,
@@ -2005,7 +2149,7 @@ class VNPayNotify(BasePaymentMultiVN):
         amount = data['vnp_Amount']
         vnd_amount = int(amount) / 100
         # amount = self.convert_to_usd(vnd_amount, 'vnd')
-        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
             self._tweak.get_user_info_v2(order_no)
         if not discount_code:
             discount_code = 'TELVI'

@@ -44,38 +44,51 @@
         font-style: normal;
         src: url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
     }
+    *, *::after, *::before {
+        box-sizing: border-box;
+    }
 
     body {
-        font-family: "Nunito";
+        margin: 0;
+        font-family: "Open Sans", sans-serif;
         width: 100%;
         color: #222326;
         min-height: 100%;
     }
+    img {
+        max-width: 100%;
+        display: inline-block;
+    }
 
     .navbar {
         position: relative;
-        min-height: 90px;
-        border: 1px solid transparent;
-        border-bottom: 1px solid #C4C4C4;
+        min-height: 80px;
         margin-bottom: 32px;
         background-color: white;
-        text-align: center;
-        display: block;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1350px;
+        padding: 0 15px;
+        margin: 0 auto;
     }
 
     nav img {
         width: 150px;
-        height: 50px;
-        margin: 16px 0 16px 60px;
-        float: left;
     }
 
-    .header-text {
+    .navbar__link {
+        margin: 0;
         font-size: 16px;
-        line-height: 21px;
-        font-weight: 700;
-        float: right;
-        margin: 30px 60px 30px 0px;
+        color: #8F8EA1;
+    }
+
+    .navbar__link a {
+        display: inline-block;
+        color: inherit;
+        text-decoration: none;
+        background: url("/assets/v2/images/icon-close.svg") no-repeat right center;
+        padding-right: 24px;
     }
 
     .center-text {
@@ -136,7 +149,7 @@
 
     .center-content-2 {
         text-align: center;
-        margin-top: 64px;
+        padding: 64px 0;
     }
 
     .center-image {
@@ -157,14 +170,77 @@
         text-decoration: underline;
 
     }
+    a {
+        color: #3CADFF;
+    }
+    .welcome-title {
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+    .welcome-title span {
+        background: linear-gradient(292deg, #713FF4 25.14%, #CD55FF 104.99%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .group-box {
+        display: flex;
+        gap: 0 24px;
+        justify-content: center;
+    }
+    .box .btn {
+        display: inline-flex;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 25px;
+        margin-top: 15px;
+        border-radius: 123px;
+        background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none !important;
+    }
 
-    @media (max-width: 768px) {
+    .group-box .box {
+        padding: 24px 15px;
+        border-radius: 16px;
+        border: 1px solid #D7D6D6;
+        background: linear-gradient(180deg, rgba(229, 88, 231, 0.10) 1.25%, rgba(103, 115, 248, 0.10) 101.25%);
+        width: 445px;
+        margin-bottom: 20px;
+    }
 
+    .box .box-inner {
+        display: flex;
+    }
+    .box-inner .qr-code {
+        flex: 0 0 162px;
+        max-width: 162px;
+    }
+    .box ul {
+        margin: 0;
+        text-align: left;
+    }
+    .box ul li + li {
+        margin-top: 10px;
+    }
+    .box-inner ul {
+        flex: 1 0 0;
+        padding-right: 10px;
+    }
+    .note em {
+        color: #FA3;
+        font-size: 14px;
+    }
+
+    @media (max-width: 767px) {
+        .desktop {
+            display: none !important;
+        }
         nav img {
             width: 120px;
-            height: 40px;
-            margin: 12px 0 12px 20px;
-            float: left;
         }
 
         .header-text {
@@ -184,7 +260,7 @@
         }
 
         .center-content-2 {
-            margin-top: 32px;
+            padding: 0 15px 50px;
         }
 
         .center-text {
@@ -192,6 +268,26 @@
             margin-bottom: 32px;
             margin-left: 16px;
             margin-right: 16px;
+        }
+        .welcome-title {
+            font-size: 24px;
+        }
+        .group-box, .box .box-inner {
+            display: block;
+        }
+        .group-box .box {
+            padding: 15px;
+            max-width: 100%;
+            margin: 0 auto 20px;
+        }
+        .box-inner .qr-code {
+            margin: 0 auto;
+            margin-top: 15px;
+        }
+    }
+    @media (min-width: 768px) {
+        .mobile {
+            display: none !important;
         }
     }
 </style>
@@ -211,43 +307,101 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <nav class="navbar">
-    <div class="desktop">
-        <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.png" %}" alt=""></a>
-        <!-- <p class="header-text">Đăng xuất</p>-->
+    <div class="navbar__logo">
+        <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
     </div>
+    {% if is_upgrade %}
+    <p class="navbar__link"><a href="https://vn.elsaspeak.com/user">Back to Profile</a></p>
+    {% endif %}
 </nav>
 <div class="center-content-2">
-    <p class="center-text">Chúc mừng {{name}}!</p>
-    {% if product_types and 'PREMIUM' in product_types %}
-    <p class="center-sub-text"><b>Bạn đã trở thành thành viên Premium của ELSA!</b></p>
-    {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
-    <p class="center-sub-text"><b>Bạn đã trở thành thành viên Premium của ELSA!</b></p>
-    {% else %}
-    <p class="center-sub-text"><b>Bạn đã trở thành thành viên Pro của ELSA!</b></p>
-    {% endif %}
-    <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
-    {% if product_types and 'PREMIUM' in product_types %}
-    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Premium của bạn:</p>
-    {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
-    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Premium của bạn:</p>
-    {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' %}
-    <p class="center-sub-text">Mã kích hoạt tài khoản <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
-    {% else %}
-    <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro của bạn:</p>
-    {% endif %}
+    {% if error_message %}
+      <h5 style="color: red;">{{error_message}}</h5>
+      <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+    {% else  %}
+        {% if is_upgrade %}
+            {% if product_types and 'PREMIUM' in product_types %}
+            <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
+            <h1 class="welcome-title"><span>Cảm ơn bạn đã chọn ELSA Premium</span></h1>
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Để luyện tập với <strong>ELSA AI</strong>, hãy quét mã QR ngay</li>
+                            <li>Xem video hướng dẫn nhanh ngay <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">tại đây</a></a>.</li>
+                        </ul>
+                        <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <ul>
+                        <li>Để luyện tập với Speech Analyzer, hãy nhấn ngay vào nút bên dưới</li>
+                        <li><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">Xem hướng dẫn nhanh</a> để tìm hiểu cách sử dụng Speech Analyzer.</li>
+                    </ul>
+                    <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
+                </div>
+            </div>
+            <div class="note">
+                <p>Tài khoản đăng nhập của bạn sẽ giống với tài khoản bạn sử dụng để đăng kí ELSA. Nếu bạn chưa biết cách đăng nhập, vui lòng xem hướng dẫn <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">tại đây</a>.</p>
+                <p><em>Nếu tài khoản của bạn chưa nâng cấp thành công, vui lòng đăng xuất sau đó đăng nhập lại để được cập nhật</em></p>
+            </div>
+            {% else %}
+            <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
+            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Chúc mừng bạn đã là thành viên của ELSA Pro</span></h1>
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Để luyện tập với <strong>ELSA AI</strong>, hãy quét mã QR ngay</li>
+                            <li>Xem video hướng dẫn nhanh ngay <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">tại đây</a>.</li>
+                        </ul>
+                        <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <p>Tài khoản đăng nhập của bạn sẽ giống với tài khoản bạn sử dụng để đăng kí ELSA. Nếu bạn chưa biết cách đăng nhập, vui lòng xem hướng dẫn <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">tại đây</a>.</p>
+                <p><em>Nếu tài khoản của bạn chưa nâng cấp thành công, vui lòng đăng xuất sau đó đăng nhập lại để được cập nhật</em></p>
+            </div>
+            {% endif %}
 
-    {% for voucher in voucher_list %}
-        
-        <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
-        <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
-        <script type="text/javascript">
-            $('#tap-label-{{voucher|split_voucher}}').click(function () {
-                handle_copy('{{voucher|split_voucher}}');
-            });
-        </script>
-        <p>({{voucher|split_description}})</p>
-    {% endfor %}
-    <p class="center-sub-text">Copy mã và click vào <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> này để kích hoạt</p>
+            {% if vouchers and vouchers|length > 0 %}
+                <p>Auto redeem không thành công, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a> để được hỗ trợ</p>
+            {% endif %}
+        {% else %}
+            <p class="center-text">Chúc mừng {{name}}!</p>
+            {% if product_types and 'PREMIUM' in product_types %}
+            <p class="center-sub-text"><b>Bạn đã trở thành thành viên Premium của ELSA!</b></p>
+            {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
+            <p class="center-sub-text"><b>Bạn đã trở thành thành viên Premium của ELSA!</b></p>
+            {% else %}
+            <p class="center-sub-text"><b>Bạn đã trở thành thành viên Pro của ELSA!</b></p>
+            {% endif %}
+            <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
+            {% if product_types and 'PREMIUM' in product_types %}
+            <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Premium của bạn:</p>
+            {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
+            <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Premium của bạn:</p>
+            {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' %}
+            <p class="center-sub-text">Mã kích hoạt tài khoản <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</p>
+            {% else %}
+            <p class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro của bạn:</p>
+            {% endif %}
+
+            {% for voucher in voucher_list %}
+                
+                <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
+                <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
+                <script type="text/javascript">
+                    $('#tap-label-{{voucher|split_voucher}}').click(function () {
+                        handle_copy('{{voucher|split_voucher}}');
+                    });
+                </script>
+                <p>({{voucher|split_description}})</p>
+            {% endfor %}
+            <p class="center-sub-text">Copy mã và click vào <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> này để kích hoạt</p>
+        {% endif %}
+    {% endif %}
 </div>
 <script type="text/javascript">
     function handle_copy(id) {

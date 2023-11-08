@@ -5,6 +5,7 @@ import time
 from urllib import parse
 import uuid
 import re
+import requests
 
 from django.template import Template, RequestContext
 from django.utils import timezone
@@ -48,7 +49,9 @@ class BaseLeadView(BasePaymentMultiVN):
     not_allow_cod = False
     allow_payoo_qr = True
     allow_sms_viettel = False
+    is_upgrade = False
     tracking_lead = True
+    unused_money = 0
     check_discount_url = '/payment/check-discount-multi'
 
     @pf.run_async_in_thread
@@ -102,6 +105,15 @@ class BaseLeadView(BasePaymentMultiVN):
                 }]
         if 'six_months_credit' in membership and ' and ' not in membership:
             self.allow_sms_viettel = True
+
+        if self.check_is_upgrade(request):
+            self.is_upgrade = True
+            self.allow_discount = False
+            self.not_allow_cod = True
+            if self.unused_money > amount_order:
+                fail_template = self.get_fail_template('VN')
+                return render(request, fail_template, {'error_message': 'Rất tiếc, hiện tại không có gói nâng cấp nào dành cho bạn. Vui lòng quay lại sau hoặc liên hệ tổng đài CSKH để được hỗ trợ.'})
+
         try:
             format_phone = utils.SMS.format_vn_phone(phone)
         except:
@@ -134,6 +146,11 @@ class BaseLeadView(BasePaymentMultiVN):
                           'allow_sms_viettel': self.allow_sms_viettel,
                           'not_allow_cod': self.not_allow_cod,
                           'allow_payoo_qr': self.allow_payoo_qr,
+                          'is_upgrade': self.is_upgrade,
+                          'unused_money': self.unused_money,
+                          'site_code': request.POST.get('site_code', ''),
+                          'user_id': request.POST.get('user_id', ''),
+                          'session_token': request.POST.get('session_token', ''),
                           'display_discount': {
                                 'OL': {
                                     'can_apply': True,
@@ -556,6 +573,16 @@ class BaseLeadView(BasePaymentMultiVN):
                                                                             currency=currency)
             currency = _currency
             amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
+
+        self.unused_money = 0
+        if self.check_is_upgrade(request):
+            site_code = request.POST.get('site_code')
+            session_token = request.POST.get('session_token')
+            self.unused_money = self.get_unused_money(session_token, currency, site_code)
+            memberships = self.break_memberships(membership)
+            if len(memberships) == 1:
+                amount_dict = {list(memberships.keys())[0]: amount_order - self.unused_money}
+
         currency_check = currency_mapping(currency).lower()
         if currency_check != 'vnd':
             global_configuration = global_configuration or configuration()
@@ -583,7 +610,7 @@ class BaseLeadView(BasePaymentMultiVN):
         order_info = {
             'Lead_source': lead_source,
             'Discount_Code': discount_code,
-            'Amount': amount_order,
+            'Amount': int(amount_order - self.unused_money),
             'Package': membership,
             'quantity_package': membership,
             'amount_dict': amount_dict,
@@ -619,6 +646,33 @@ class BaseLeadView(BasePaymentMultiVN):
     def crm_response(self, crm_id):
         return {'record_id': crm_id}
 
+    def check_is_upgrade(self, request):
+        if request.POST.get('is_upgrade') and request.POST.get('session_token') and request.POST.get('unused_money') and request.POST.get('site_code'):
+            return True
+        return False
+    
+    def get_unused_money(self, session_token, currency, site_code):
+        headers = {
+            "Content-Type": "application/json",
+            "x-session-token": session_token
+        }
+        url = f"{settings.PAYMENT_URL}/account/get-unused-money?currency={currency}&site_code={site_code}"
+        try:
+            response = requests.get(url, headers=headers, timeout=(4, 6))
+            status_code = response.status_code
+            if status_code == 401:
+                logger.error(f"Unauthorized")
+            elif status_code != 200:
+                logger.error(f"Call payment server to get unused money {status_code} {response.text}")
+            data = json.loads(response.content)
+        except Exception as e:
+            logger.warning(f'Call payment server to get unused money: {str(e)}')
+
+        if data is not None:
+            unused_money_req = data.get('total', None)
+            if unused_money_req is not None:
+                return unused_money_req
+        return 0
 
 class ExchangeCrm(View):
     def get(self, request):

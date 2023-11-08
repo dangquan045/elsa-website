@@ -117,6 +117,9 @@ payment.orderInformation = {
     momo_url: '',
     currency: 'vnd',
     price: payment.price,
+    site_code: typeof site_code !== 'undefined' ? site_code : '',
+    session_token: localStorage.getItem('session_token'),
+    user_id: typeof user_id !== 'undefined' ? user_id : '',
 }
 if (DISCOUNT_FIRST.combo_id) payment.orderInformation['combo'] = DISCOUNT_FIRST.combo_id;
 payment.payWithMomo = function () {
@@ -238,9 +241,11 @@ payment.getPrice = function () {
     var price = payment.price;
     var pay_price = payment.price;
     var discount = 0;
+    var unused_money = $('#unused-money').val() || 0;
+    
 
-    payment.pay_price = pay_price
-    pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    payment.pay_price = pay_price - unused_money;
+    pay_price = payment.pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     price = price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     $('#price').html(price);
@@ -637,7 +642,7 @@ payment.handleSMSViettel = function () {
 
 function addVoucherToOrder() {
     // add voucher to check discount
-    payment.orderInformation['voucher'] = $('#discount-input').val();
-    payment.orderInformation['external_provider'] = $('#external-provider').val();
-    payment.orderInformation['external_vouchers'] = $('#external-input').val().split(",").map(item => item.trim());
+    payment.orderInformation['voucher'] = $('#discount-input').val() || '';
+    payment.orderInformation['external_provider'] = $('#external-provider').val() || '';
+    payment.orderInformation['external_vouchers'] = $('#external-input').length ? $('#external-input').val().split(",").map(item => item.trim()) : [''];
 }
