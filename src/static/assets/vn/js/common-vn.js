@@ -207,6 +207,7 @@ let spr = {
 		});
 	},
 	inView: function($el, isEffect){
+		if ($el.length === 0) return;
         let viewOffset = 100;
         let windowView =  $win.height() - $(".header").outerHeight();
         let offset = $el.offset().top;

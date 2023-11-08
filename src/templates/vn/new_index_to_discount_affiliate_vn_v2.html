@@ -1,4 +1,3 @@
-
 {% load static %}
 {% load i18n %} 
 {% load humanize %}
@@ -50,6 +49,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
     <link href="{% static "assets/vn/css/style-vn.css" %}?v=1.6.5.5" rel="stylesheet">
+    <link href="{% static "assets/vn/css/vn-packages.css" %}?v=1.6.5.5" rel="stylesheet">
     {% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
 
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
@@ -990,110 +990,121 @@
                                     <div class="input-wrap clr" style="display: grid;">
                                         <div class="container">
                                             <div class="row">
-                                                <div class="col-sm" style="column-gap: 10px;display: flex;flex-wrap: wrap;justify-content: space-between;">
-                                                    <style>
-                                                        .input-item {
-                                                            min-width: 150px; max-width: 300px;
-                                                        }
-                                                    </style>
-                                                    <div class="input-item" style="margin-bottom: 10px; min-width: 150px; max-width: 250 px">
-                                                        <input type="radio" class="input-option " data-index="1" id="bot_desk-option-1" name="membership" value="lifetime_membership" />
-                                                        <label for="bot_desk-option-1" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói trọn đời
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-2" name="membership" value="one_year_credit" />
-                                                        <label for="bot_desk-option-2" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói 1 năm
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-3" name="membership" value="six_months_credit" />
-                                                        <label for="bot_desk-option-3" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói 6 tháng
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-4" name="membership" value="three_months_credit" />
-                                                        <label for="bot_desk-option-4" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói 3 tháng
-                                                        </label>
-                                                    </div>
-                                                    <!-- <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-5" name="membership" value="one_month_credit" />
-                                                        <label for="bot_desk-option-5" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói 1 tháng
-                                                        </label>
-                                                    </div> -->
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-6" name="membership" value="two_years_credit" />
-                                                        <label for="bot_desk-option-6" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói 2 năm
-                                                        </label>
-                                                    </div>
-                                                    <!-- SA -->
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-21" name="membership" value="one_year_credit_sa" />
-                                                        <label for="bot_desk-option-21" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói Speech Analyzer 1 năm
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-22" name="membership" value="three_months_credit_sa" />
-                                                        <label for="bot_desk-option-22" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói Speech Analyzer 3 tháng
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-23" name="membership" value="one_month_credit_sa" />
-                                                        <label for="bot_desk-option-23" style="padding-left: 40px!important;text-align: left!important;">
-                                                                Gói Speech Analyzer 1 tháng
-                                                        </label>
-                                                    </div>
-                                                    <!-- Oxford -->
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-31" name="membership" value="oxford_all_books" />
-                                                        <label for="bot_desk-option-31" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford All Books
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-32" name="membership" value="oxford_starter" />
-                                                        <label for="bot_desk-option-32" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford Starter
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-33" name="membership" value="oxford_elementary" />
-                                                        <label for="bot_desk-option-33" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford Elementary
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-34" name="membership" value="oxford_pre_intermediate" />
-                                                        <label for="bot_desk-option-34" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford Pre Intermediate
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-35" name="membership" value="oxford_intermediate" />
-                                                        <label for="bot_desk-option-35" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford Intermediate
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-36" name="membership" value="oxford_upper_intermediate" />
-                                                        <label for="bot_desk-option-36" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford Upper Intermediate
-                                                        </label>
-                                                    </div>
-                                                    <div class="input-item" style="margin-bottom: 10px;">
-                                                        <input type="radio" class="input-option " data-index="2" id="bot_desk-option-37" name="membership" value="oxford_advanced" />
-                                                        <label for="bot_desk-option-37" style="padding-left: 40px!important;text-align: left!important;">
-                                                            Gói Oxford Advanced
-                                                        </label>
-                                                    </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="1" id="bot_desk-option-1" name="membership" value="lifetime_membership" />
+                                                    <label for="bot_desk-option-1" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói trọn đời
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-2" name="membership" value="one_year_credit" />
+                                                    <label for="bot_desk-option-2" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói 1 năm
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-3" name="membership" value="six_months_credit" />
+                                                    <label for="bot_desk-option-3" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói 6 tháng
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-4" name="membership" value="three_months_credit" />
+                                                    <label for="bot_desk-option-4" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói 3 tháng
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-6" name="membership" value="two_years_credit" />
+                                                    <label for="bot_desk-option-6" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói 2 năm
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-33" name="membership" value="one_month_credit_premium" />
+                                                    <label for="bot_desk-option-33" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói Premium 1 tháng
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-44" name="membership" value="three_months_credit_premium" />
+                                                    <label for="bot_desk-option-44" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói Premium 3 tháng
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-22" name="membership" value="one_year_credit_premium" />
+                                                    <label for="bot_desk-option-22" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói Premium 1 năm
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <!-- SA -->
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-21" name="membership" value="one_year_credit_sa" />
+                                                    <label for="bot_desk-option-21" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói Speech Analyzer 1 năm
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-22" name="membership" value="three_months_credit_sa" />
+                                                    <label for="bot_desk-option-22" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói Speech Analyzer 3 tháng
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-23" name="membership" value="one_month_credit_sa" />
+                                                    <label for="bot_desk-option-23" style="padding-left: 40px!important;text-align: left!important;">
+                                                            Gói Speech Analyzer 1 tháng
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <!-- Oxford -->
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-31" name="membership" value="oxford_all_books" />
+                                                    <label for="bot_desk-option-31" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford All Books
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-32" name="membership" value="oxford_starter" />
+                                                    <label for="bot_desk-option-32" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford Starter
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-33" name="membership" value="oxford_elementary" />
+                                                    <label for="bot_desk-option-33" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford Elementary
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-34" name="membership" value="oxford_pre_intermediate" />
+                                                    <label for="bot_desk-option-34" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford Pre Intermediate
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-35" name="membership" value="oxford_intermediate" />
+                                                    <label for="bot_desk-option-35" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford Intermediate
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-36" name="membership" value="oxford_upper_intermediate" />
+                                                    <label for="bot_desk-option-36" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford Upper Intermediate
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-6 col-md-4 col-lg-3" style="margin-bottom: 10px;">
+                                                    <input type="radio" class="input-option " data-index="2" id="bot_desk-option-37" name="membership" value="oxford_advanced" />
+                                                    <label for="bot_desk-option-37" style="padding-left: 40px!important;text-align: left!important;">
+                                                        Gói Oxford Advanced
+                                                    </label>
                                                 </div>
                                             </div>
                                         </div>
@@ -1366,7 +1377,6 @@
             'slow');
         $('.input-option').prop('checked', false);
         let x = $(this).data('value');
-        alert(`input.input-option[value=${x}]`)
         $(`input.input-option[value=${x}]`).prop('checked', true);
 
     });
@@ -1383,8 +1393,8 @@
 </script>
 
 
-<script src="{% static "assets/vn/js/libs.js" %}?v=0.0.9"></script>
-<script src="{% static "assets/vn/js/common-vn.js" %}?v=0.0.9" async></script>
+<script src="{% static "assets/vn/js/libs.js" %}?v=0.1.0"></script>
+<script src="{% static "assets/vn/js/common-vn.js" %}?v=0.1.0" async></script>
 {% include "vn/payment/section/integration_script.html" %}
 
 </html>
