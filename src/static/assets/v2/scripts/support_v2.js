@@ -21,11 +21,11 @@ async function getUserTier() {
         setLoadingStatus(true);
         let entitlmentData = await callEntitlementApi();
         setLoadingStatus(false);
-        if (entitlmentData == null) return 'free';
-        else return entitlmentData?.tier?.code;
+        if (entitlmentData == null) return null;
+        else return entitlmentData?.tier;
     } catch (error) {
         console.log(error);
-        return 'free';
+        return null;
     }
 }
 

@@ -269,16 +269,35 @@ function redirectToProfilePage() {
 //     goToCheckoutPage()
 // }
 
+var showProLtOnlyModal = function () {
+    $("#js-elsa-upgrade").modal("hide");
+    $("#js-elsa-signup").modal("hide");
+    $("#pro-lt-only-popup").modal("show");
+}
+
 var afterLoginCallback = async function () {
     let userTier = await getUserTier();
-    if (userTier == 'free') {
+    let code = 'free';
+    let expire_at = null;
+    let selected_package = localStorage.getItem("selected_package");
+    if(userTier) {
+        code = userTier.code || 'free';
+        expire_at=userTier.expire_at || null;
+    }
+  
+    if ((code !== 'pro' || (code == 'pro' && expire_at !== null)) && selected_package == 'lifetime_membership_ai_role_play_sa') {
+        console.log('showProLtOnlyModal')
+        showProLtOnlyModal();
+        return;
+    }
+    
+    if (code == 'free') {
         goToCheckoutPage();
-    } else if (userTier == 'pro' || userTier == 'premium') {
+    } else if (code == 'pro' || code == 'premium') {
         var profile = getSessionProfile();
-        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,userTier, profile.type);
+        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
         redirectToProfilePage();
     }
-
 }
 
 var setLoadingStatus = function (loading) {
