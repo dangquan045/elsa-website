@@ -1403,7 +1403,7 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         "allow_multiple": False,
         "allow_b2b_trial": False,
         "expire_at": "3000-01-01",
-        "price": int(price),
+        "price": float(price),
         "only_new_users": False,
         "only_free_users": False,
         "prevent_multiple_free": False,
