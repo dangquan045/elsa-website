@@ -640,6 +640,22 @@
         })
     }
 
+    async function proLTUserCheck() {
+        let userTier = await getUserTier();
+        let code = 'free';
+        let expire_at = null;
+        if(userTier) {
+            code = userTier.code || 'free';
+            expire_at=userTier.expire_at || null;
+        }
+        if (code !== 'pro' || (code == 'pro' && expire_at !== null)) {
+            return true
+        }
+        else {
+            return false
+        }
+    }
+
     $("document").ready(function () {
         $('body').on('click', '.dropdown-packages .package-info', function () {
             package_selected = $(this).data('package');
@@ -655,6 +671,9 @@
 
         $("#package-form .label-change").click(function (e) {
             e.preventDefault();
+            if(proLTUserCheck() && $('.lifetime_membership_ai_role_play_sa').length > 0) {
+                $('.lifetime_membership_ai_role_play_sa').hide();
+            }
             $('#package-form select').trigger('click');
             $('.dropdown-packages').toggleClass('d-none');
         });
