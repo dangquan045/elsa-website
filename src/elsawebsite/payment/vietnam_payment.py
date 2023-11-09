@@ -1345,7 +1345,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         product_type = product_code_to_product_type(membership_, None)
         # auto redeem.
         try:
-            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, vnd_amount, product_type)
+            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type)
             logger.info(f"voucher info: {voucher_info}")
             if voucher_info:
                 voucher_list = voucher_info.get('voucher', '').split(', ')
