@@ -305,6 +305,7 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
+        const promocode = window.location.search.split('promocode=')[1] ? window.location.search.split('promocode=')[1] : null;
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
@@ -332,19 +333,66 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
         if (errorMessage) {
             event_properties.error_message = errorMessage;
         }
+        if (promocode) {
+            event_properties.promocode = promocode;
+        }
         if (window.AppsFlyerSdkObject) {
             window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
         }
     } catch (e) {
         console.error(e);
-    }
-    
+    }  
+};
+
+var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
+    try {
+        const device_type = getDeviceType();
+        const site_code = window.location.pathname.split("/")[2];
+        const promocode = window.location.search.split('promocode=')[1] ? window.location.search.split('promocode=')[1] : null;
+        const event_properties = {
+            url: window.location.href,
+            device_category: device_type,
+            site_code: site_code,
+        };
+        if (productType) {
+            event_properties.product_type = productType;
+        }
+        if (userId) {   
+            event_properties.user_id = userId;
+        }
+        if (userAccess) {
+            event_properties.user_access = userAccess;
+        }
+        if (loginOption) {
+            event_properties.login_option = loginOption;
+        }
+        if (amount) {
+            event_properties.amount = amount;
+        }
+        if (errorCode) {
+            event_properties.error_code = errorCode;
+        }
+        if (errorMessage) {
+            event_properties.error_message = errorMessage;
+        }
+        if (promocode) {
+            event_properties.promocode = promocode;
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            'event': eventName,
+            'eventValue': event_properties,
+        });
+    } catch (e) {
+        console.error(e);
+    }  
 };
 
 
 
 $("document").ready(function () {
     sendAppsFlyerEvent('landing_visit');
+    sendGTMEvent('landing_visit');
     initAccount();
     if (STRIPE_VERSION == 'v2') {
         if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
