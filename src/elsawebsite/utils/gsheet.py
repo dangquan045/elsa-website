@@ -2,7 +2,8 @@ import datetime
 import json
 import logging
 import os
-from functools import wraps
+# from functools import wraps
+# from django.db.models import Q, F
 from urllib import parse
 import traceback
 import gspread
@@ -629,8 +630,16 @@ def special_sheets(tx, membership, voucher_list, customer_email, discount_code, 
             try:
                 # influencer = Influencer.objects.get(discount_code=discount_code)
                 if lead_source:
-                    influencers = Influencer.objects.filter(discount_code__contains=discount_code,
-                                                            lead_source=lead_source)
+                    # influencers = Influencer.objects.filter(discount_code__contains=discount_code,
+                    #                                         lead_source=lead_source)
+                    # influencers = Influencer.objects.filter(
+                    #     Q(discount_code__contains=discount_code) | Q(discount_code__isnull=True) | Q(discount_code=''),
+                    #     lead_source=lead_source)
+
+                    influencers = Influencer.objects.filter(lead_source=lead_source)
+                    if influencers.count() > 1:
+                        # influencers = influencers.filter(Q(discount_code__contains=discount_code)| Q(discount_code__isnull=True)|Q(discount_code=''))
+                        influencers = influencers.filter(discount_code__contains=discount_code)
                 else:
                     influencers = Influencer.objects.filter(discount_code__contains=discount_code)
                 influencer = influencers.get()  # https://docs.djangoproject.com/en/3.2/ref/models/querysets/#get
