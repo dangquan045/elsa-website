@@ -350,7 +350,8 @@ var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, l
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
-        const promocode = window.location.search.split('promocode=')[1] ? window.location.search.split('promocode=')[1] : null;
+        const url = new URL(window.location.href);
+        const promocode = url.searchParams.get('promocode');
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
