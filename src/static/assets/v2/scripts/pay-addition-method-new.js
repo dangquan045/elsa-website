@@ -63,6 +63,8 @@ var showLoginModal = function () {
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
+        sendAppsFlyerEvent('login_popup', localStorage.getItem("selected_package") || null );
+        sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
     } else {
         $("#js-elsa-signup").modal('hide');
         afterLoginCallback();
@@ -163,7 +165,13 @@ var afterLoginCallback = async function () {
         }
         
         var profile = getSessionProfile();
-        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+        if(profile && profile.type == 'login') {
+            sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+            sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+        } else {
+            sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+            sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+        }
         redirectToProfilePage();
     }
 
@@ -307,7 +315,7 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
         const url = new URL(window.location.href);
-        const promocode = url.searchParams.get('promocode');
+        const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
@@ -351,7 +359,7 @@ var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, l
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
         const url = new URL(window.location.href);
-        const promocode = url.searchParams.get('promocode');
+        const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
