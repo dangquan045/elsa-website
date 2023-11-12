@@ -2,6 +2,7 @@ function selectInfPackage(package) {
     var membership = package;
     localStorage.setItem("selected_package", membership);
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', membership);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', membership);
     if (getPackageType(package) == 'onetime') {
         $('.recurring-alert').hide();
         $('.modal-title').hide();

@@ -171,7 +171,7 @@
             </div>
           {% elif not configuration_global or not configuration_global.release or configuration_global.release.show_have_a_promo_code %}
           <div class="promo-code-asking">
-            <a href="/{{LANGUAGE_CODE}}/redeem-promo-code/" id="HaveAPromoCode" class="promo-code-asking__link"><p class="promo-code-asking__message">{% trans 'Have a Promo Code?' %}</p></a>
+            <a href="#0" id="HaveAPromoCode" onclick="gotoPromocodePage()" class="promo-code-asking__link"><p class="promo-code-asking__message">{% trans 'Have a Promo Code?' %}</p></a>
             <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
           </div>
           {% endif %}
@@ -185,9 +185,21 @@
   } catch (error) {
     
   }
-   
+
+  function gotoPromocodePage() {
+    try {
+      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('promo_option_click');
+      if (window.sendGTMEvent) sendGTMEvent('promo_option_click');
+      location.href = `/{{LANGUAGE_CODE}}/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
+    } catch (error) {
+      
+    }
+  }
+
   function close_promo() {
     try {
+      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('promo_remove');
+      if (window.sendGTMEvent) sendGTMEvent('promo_remove');
       let url = new URL(location.href);
       url.searchParams.delete('promocode');
       location.href = url.href;

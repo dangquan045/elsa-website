@@ -323,6 +323,8 @@ function fbSubmitSignupForm(captcha_token) {
 }
 
 function fbSubmitloginForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Facebook');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Facebook');
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
         password: '',
         username: '',
@@ -463,6 +465,8 @@ var showLoginMessageModal = function (type, message) {
 
 var onSubmitLogin = function (token) {
     const email = document.getElementById('login_email').value;
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Email');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Email');
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
         password: document.getElementById('login_password').value,
         username: '',
@@ -624,5 +628,7 @@ $("document").ready(function () {
         $('#js-elsa-signup-container').show(400, function () {
             $(this).trigger('show');
         });
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup');
+        if (window.sendGTMEvent) sendGTMEvent('start_signup');
     });
 });
