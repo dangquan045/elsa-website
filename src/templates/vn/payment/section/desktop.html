@@ -31,7 +31,9 @@
             {% if not not_allow_cod %}
                 {% include "vn/payment/section/desktop/cod.html" %}
             {% endif %}
+            {% if not is_upgrade %}
             {% include "vn/payment/section/desktop/fundiin.html" %}
+            {% endif %}
             {% if allow_sms_viettel %}
                 {% include "vn/payment/section/sms_viettel.html" %}
             {% endif %}
@@ -119,6 +121,19 @@
                         <p id="discount"></p>
                     </div>
                 </div>
+                {% if is_upgrade %}
+                <div class="row">
+                    <div class="col-xs-8">
+                        <div class="tooltip-wrapper">Số dư tài khoản: <span class="exclamation" data-toggle="tooltip" data-placement="top" title="Số dư còn lại của bạn sẽ được áp dụng cho việc nâng cấp Premium"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.9987 0.583008C3.45487 0.583008 0.582031 3.45585 0.582031 6.99967C0.582031 10.5435 3.45487 13.4163 6.9987 13.4163C10.5425 13.4163 13.4154 10.5435 13.4154 6.99967C13.4154 3.45585 10.5425 0.583008 6.9987 0.583008ZM6.9987 4.08301C6.67653 4.08301 6.41537 4.34418 6.41537 4.66634C6.41537 4.98851 6.67653 5.24967 6.9987 5.24967H7.00453C7.3267 5.24967 7.58787 4.98851 7.58787 4.66634C7.58787 4.34418 7.3267 4.08301 7.00453 4.08301H6.9987ZM7.58203 6.99967C7.58203 6.67751 7.32086 6.41634 6.9987 6.41634C6.67653 6.41634 6.41537 6.67751 6.41537 6.99967V9.33301C6.41537 9.65517 6.67653 9.91634 6.9987 9.91634C7.32086 9.91634 7.58203 9.65517 7.58203 9.33301V6.99967Z" fill="#8F8EA1"/>
+                          </svg></span></div>
+                    </div>
+                    <div class="col-xs-4 text-right">
+                        <p style="color: #EA001B;">-{{ unused_money|locale_format_price:"brl"}} {{ currency|upper }}</p>
+                    </div>
+                    <input type="hidden" value="{{unused_money}}" id="unused-money">
+                </div>
+                {% endif %}
                 <div class="row">
                     <div class="col-xs-8">
                         <p>Phí vận chuyển:</p>

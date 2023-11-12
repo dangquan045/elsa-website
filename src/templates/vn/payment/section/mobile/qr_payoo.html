@@ -7,7 +7,9 @@
         </div>
         <div class="description cod-desc">
             <p class="title">Thanh toán qua QR code</p>
+            {% if not is_upgrade %}
             <p class="sub-title-1"><b>Nhận mã ngay</b> khi thanh toán thành công.</p>
+            {% endif %}
         </div>
     </div>
 </label>

@@ -7,7 +7,9 @@
         </div>
         <div class="description momo-desc">
             <p class="title">Thanh toán qua MoMo</p>
+            {% if not is_upgrade %}
             <p class="sub-title-1">Bấm vào trang <a href="https://page.momoapp.vn/PKRW4w4Jjyf" target="_blank">ELSA</a> để mua voucher ưu đãi ELSA tại chợ deal Momo</p>
+            {% endif %}
             {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
                 <p class="sub-title-2">
                     {% include "vn/payment/section/display_momo_discount.html" %}

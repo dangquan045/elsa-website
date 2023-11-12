@@ -21,7 +21,7 @@ from elsawebsite.utils.voucher_util import product_code_to_product_type
 from helper import profile as pf
 
 from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment, Subscription
-from elsawebsite.utils import gsheet, voucher_util
+from elsawebsite.utils import gsheet, voucher_util, payment_portal
 from elsawebsite.utils import email as email_sender
 
 logger = logging.getLogger(__name__)
@@ -176,15 +176,18 @@ class BasePayment(View, Converter):
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
-            plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country,
-                                                                 **kwargs)
-            plaintext = get_template(plaintext_file)
-            htmly = get_template(htmly_file)
-            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
-                 **kwargs}
-
+            is_upgrade = kwargs.get('is_upgrade', False)
             subject, from_email = 'Welcome to ELSA Speak', settings.EMAIL_HOST_USER
             to_list = [parse.unquote(to_email), self.to_email]
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
+            else:
+                plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country, **kwargs)
+            plaintext = get_template(plaintext_file)
+            htmly = get_template(htmly_file)
+            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, **kwargs}
+
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
@@ -511,6 +514,34 @@ class BaseVoucherPayment(BasePayment):
         except Exception as e:
             email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
             logger.exception(f'auto redeem [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
+            return False
+        
+
+    def auto_redeem_upgrade(self, prefix, membership, user_id, price, product_type):
+        # {
+        #     "is_error": false,
+        #     "message": "Successfully",
+        #     "response": {
+        #         "message": "Subscription one_year_credit added to your account",
+        #         "voucher": "VNTELGNTDMNDBGA2Q"
+        #     }
+        # }
+        
+        try:
+            if "PREMIUM" in product_type:
+                membership = membership.split("_premium")[0]
+            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=True)
+            logger.info(f"auto redeem respones: {data}")
+            if not data['is_error']:
+                return data['response']
+            else:
+                logger.error(data['message'])
+                # email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Auto redeem upgrade flow for user {user_id} with {membership} package is not successful.')
+                return False
+            
+        except Exception as e:
+            email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
+            logger.exception(f'auto redeem [crm_id] {user_id} [membership] {membership} | {str(e)}')
             return False
 
     def wait_for_auto_redeem(self, order_id):

@@ -47,6 +47,7 @@ var showModal = function () {
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
+    paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 
     var email = getSessionEmail();
@@ -63,6 +64,8 @@ var showLoginModal = function () {
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
+        sendAppsFlyerEvent('login_popup', localStorage.getItem("selected_package") || null );
+        sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
     } else {
         $("#js-elsa-signup").modal('hide');
         afterLoginCallback();
@@ -129,9 +132,7 @@ var afterLoginCallback = async function () {
     let userTier = await getUserTier();
     let code = 'free';
     let expire_at = null;
-    console.log('userTier', userTier)
     let selected_package = localStorage.getItem("selected_package");
-    console.log('selected_package', selected_package)
 
     if(userTier) {
         code = userTier.code || 'free';
@@ -161,12 +162,16 @@ var afterLoginCallback = async function () {
         } catch (error) {
             console.log(error.message)
         }
-        
-        var profile = getSessionProfile();
-        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
         redirectToProfilePage();
     }
-
+    var profile = getSessionProfile();
+    if(profile.type == 'login') {
+        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+        sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+    } else {
+        sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+        sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+    }
 }
 
 function redirectToProfilePage() {
@@ -231,7 +236,7 @@ var showPayWithAccountModal = function () {
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
 
     $('#email').val(USER_EMAIL);
-
+    paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 };
 
@@ -301,10 +306,22 @@ var getDeviceType = () => {
     return "desktop";
 };
 
+var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null) {
+    let userTier = await getUserTier();
+    let profile = getSessionProfile();
+    let code = 'free';
+    let selected_package = localStorage.getItem("selected_package");
+    if(userTier) code = userTier.code || 'free';
+    sendAppsFlyerEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
+    sendGTMEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
+}
+
 var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
+        const url = new URL(window.location.href);
+        const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
@@ -332,19 +349,65 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
         if (errorMessage) {
             event_properties.error_message = errorMessage;
         }
+        if (promocode) {
+            event_properties.promocode = promocode;
+        }
         if (window.AppsFlyerSdkObject) {
             window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
         }
     } catch (e) {
         console.error(e);
-    }
-    
+    }  
 };
 
-
+var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
+    try {
+        const device_type = getDeviceType();
+        const site_code = window.location.pathname.split("/")[2];
+        const url = new URL(window.location.href);
+        const promocode = url.searchParams.get('promocode') || null;
+        const event_properties = {
+            url: window.location.href,
+            device_category: device_type,
+            site_code: site_code,
+        };
+        if (productType) {
+            event_properties.product_type = productType;
+        }
+        if (userId) {   
+            event_properties.user_id = userId;
+        }
+        if (userAccess) {
+            event_properties.user_access = userAccess;
+        }
+        if (loginOption) {
+            event_properties.login_option = loginOption;
+        }
+        if (amount) {
+            event_properties.amount = amount;
+        }
+        if (errorCode) {
+            event_properties.error_code = errorCode;
+        }
+        if (errorMessage) {
+            event_properties.error_message = errorMessage;
+        }
+        if (promocode) {
+            event_properties.promocode = promocode;
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            'event': eventName,
+            'eventValue': event_properties,
+        });
+    } catch (e) {
+        console.error(e);
+    }  
+};
 
 $("document").ready(function () {
     sendAppsFlyerEvent('landing_visit');
+    sendGTMEvent('landing_visit');
     initAccount();
     if (STRIPE_VERSION == 'v2') {
         if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {

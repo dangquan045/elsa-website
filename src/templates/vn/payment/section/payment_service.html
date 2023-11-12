@@ -15,6 +15,13 @@
     {% autoescape off %}
     const DISCOUNT_FIRST = {{discount_first}};
     {% endautoescape %}
+    {% if is_upgrade %}
+    var site_code = '{{site_code}}';
+    var user_id = '{{user_id}}';
+    localStorage.setItem('session_token', '{{session_token}}');
+    {% else %}
+    localStorage.removeItem('session_token', '{{session_token}}');
+    {% endif %}
 
 </script>
 <style>
@@ -22,10 +29,17 @@
         display: none;
     }
 </style>
-<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=2023052603"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20231102"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
+        if ($('.tooltip-wrapper').length) {
+            try {
+                $('[data-toggle="tooltip"]').tooltip();
+            } catch (e) {
+                console.log(e);
+            }
+        }
         $.ajax({
             url: "/payment/exchange_crm_id?id=" + RECORD_ID,
         }).done(function(response) {

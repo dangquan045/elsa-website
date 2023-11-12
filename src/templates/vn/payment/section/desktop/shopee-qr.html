@@ -7,8 +7,10 @@
         </div>
         <div class="description cod-desc">
             <p class="title">Thanh toán qua ShopeePay</p>
+            {% if not is_upgrade %}
             <p class="sub-title-1"><b>Nhận mã ngay</b> khi thanh toán thành công.</p>
             <p class="sub-title-2">Bấm vào trang <a href="https://shopee.vn/m/sppmerchant" target="_blank" rel="noopener">https://shopee.vn/m/sppmerchant</a> để mua voucher ưu đãi từ ShopeePay</p>
+            {% endif %}
         </div>
     </div>
 </label>
