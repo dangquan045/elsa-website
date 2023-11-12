@@ -163,18 +163,16 @@ var afterLoginCallback = async function () {
         } catch (error) {
             console.log(error.message)
         }
-        
-        var profile = getSessionProfile();
-        if(profile && profile.type == 'login') {
-            sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-            sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-        } else {
-            sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-            sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-        }
         redirectToProfilePage();
     }
-
+    var profile = getSessionProfile();
+    if(profile.type == 'login') {
+        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+        sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+    } else {
+        sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+        sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+    }
 }
 
 function redirectToProfilePage() {
