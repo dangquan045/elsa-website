@@ -47,6 +47,7 @@ var showModal = function () {
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
+    paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 
     var email = getSessionEmail();
@@ -131,9 +132,7 @@ var afterLoginCallback = async function () {
     let userTier = await getUserTier();
     let code = 'free';
     let expire_at = null;
-    console.log('userTier', userTier)
     let selected_package = localStorage.getItem("selected_package");
-    console.log('selected_package', selected_package)
 
     if(userTier) {
         code = userTier.code || 'free';
@@ -237,7 +236,7 @@ var showPayWithAccountModal = function () {
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
 
     $('#email').val(USER_EMAIL);
-
+    paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 };
 
@@ -307,6 +306,15 @@ var getDeviceType = () => {
     return "desktop";
 };
 
+var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null) {
+    let userTier = await getUserTier();
+    let profile = getSessionProfile();
+    let code = 'free';
+    let selected_package = localStorage.getItem("selected_package");
+    if(userTier) code = userTier.code || 'free';
+    sendAppsFlyerEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
+    sendGTMEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
+}
 
 var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
     try {
