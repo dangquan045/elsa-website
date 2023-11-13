@@ -242,7 +242,7 @@ function processResponse(response, type) {
     }
 }
 
-
+//apple login
 AppleID.auth.init({
     clientId : 'com.elsaspeak.speechanalyzer',
     scope : '',
@@ -267,8 +267,9 @@ async function handleLoginAppleSuccess(evt) {
     document.getElementById('apple_login_token').value = id_token;
     document.getElementById('apple_login_code').value = code;
     // document.getElementById('apple_signup_token').value = id_token;
-    document.getElementById("apple_login").submit();
+    // document.getElementById("apple_login").submit();
     // document.getElementById("apple_signup").submit();
+    grecaptcha.execute(widget7);
   } catch (error) {
     console.log('User cancelled login or did not fully authorize.');
   }
@@ -287,12 +288,7 @@ document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
 // Listen for authorization failures.
 document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 
-function onAppleLogin(token) {
-    signInWithApple()
-}
-function onAppleSignup(token) {
-    signInWithApple()
-}
+//apple login end
 
 function amplitudeEvent(email, event, label) {
     if (event == "confirmed_signup")
