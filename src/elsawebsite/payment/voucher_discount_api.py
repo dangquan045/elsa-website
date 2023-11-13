@@ -204,6 +204,9 @@ class DiscountAPI(BaseLeadView):
                                                                     check_external_vouchers=data['check_external_vouchers'],
                                                                     domain=data.get('domain', settings.DOMAIN),
                                                                     combo=data.get('combo'),
+                                                                    is_upgrade=data['is_upgrade'],
+                                                                    user_id=data.get('user_id', ''),
+                                                                    site_code=data.get('site_code', ''),
                                                                     )
             if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
@@ -216,6 +219,9 @@ class DiscountAPI(BaseLeadView):
                                                                  price_reducing_code=data['voucher'],
                                                                  check_external_vouchers=data['check_external_vouchers'],
                                                                  combo=data.get('combo'),
+                                                                 is_upgrade=data['is_upgrade'],
+                                                                 user_id=data.get('user_id', ''),
+                                                                 site_code=data.get('site_code', ''),
                                                                  )
                 }
             if data['method'] == 'momo':
@@ -227,6 +233,9 @@ class DiscountAPI(BaseLeadView):
                                                                  lead_source=data['lead_source'],
                                                                  check_external_vouchers=data['check_external_vouchers'],
                                                                  combo=data.get('combo'),
+                                                                 is_upgrade=data['is_upgrade'],
+                                                                 user_id=data.get('user_id', ''),
+                                                                 site_code=data.get('site_code', ''),
                                                                  )
                 }
             if data['method'] == 'shopee-qr':
@@ -239,6 +248,9 @@ class DiscountAPI(BaseLeadView):
                                                                       check_external_vouchers=data['check_external_vouchers'],
                                                                       combo=data.get('combo'),
                                                                       original_price=data.get('price', new_price),
+                                                                      is_upgrade=data['is_upgrade'],
+                                                                      user_id=data.get('user_id', ''),
+                                                                      site_code=data.get('site_code', ''),
                                                                       )
                 }
             if data['method'] == 'shopee-mobile':
@@ -250,7 +262,10 @@ class DiscountAPI(BaseLeadView):
                                                                           lead_source=data['lead_source'],
                                                                           check_external_vouchers=data['check_external_vouchers'],
                                                                           combo=data.get('combo'),
-                                                                          original_price=data.get('price', new_price)
+                                                                          original_price=data.get('price', new_price),
+                                                                          is_upgrade=data['is_upgrade'],
+                                                                          user_id=data.get('user_id', ''),
+                                                                          site_code=data.get('site_code', ''),
                                                                           )
                 }
             if data['method'] == settings.VNPAY_METHOD:
@@ -265,6 +280,9 @@ class DiscountAPI(BaseLeadView):
                                                      check_external_vouchers=data['check_external_vouchers'],
                                                      combo=data.get('combo'),
                                                      user_ip=data['user_ip'],
+                                                     is_upgrade=data['is_upgrade'],
+                                                     user_id=data.get('user_id', ''),
+                                                     site_code=data.get('site_code', ''),
                                                      )
                 }
             if data['method'] == settings.MOMO_POSTPAID_METHOD:
@@ -421,6 +439,7 @@ class DiscountAPI(BaseLeadView):
 
         discount_second = None
         data['new_price'] = data['price']
+        data['is_upgrade'] = False
         # allow second discount on combo (calculate reducing money on each product)
         # if data['voucher'] and not data['combo']:
         if data['voucher'] and (not data['combo'] or data['combo_obj'].allow_discount):  # CASE 1
@@ -473,6 +492,13 @@ class DiscountAPI(BaseLeadView):
                     self.update_crm(data)
                 if not (can_apply and is_valid):  # this code will not run (go to exception instead)
                     self._update_data_and_crm_no_discount(data)
+
+            # Handle upgrade flow
+            unused_money = 0
+            if data['site_code'] and data['session_token']:
+                data['is_upgrade'] = True
+                unused_money = self.get_unused_money(data['session_token'], data['currency'], data['site_code'])
+                new_price = new_price - unused_money
 
             # Step 2: handle new-price and external discount and generate payment params
             if new_price == 0 and data['membership'] in PACKAGES:  # free voucher
@@ -552,6 +578,8 @@ class DiscountAPI(BaseLeadView):
             'method': data_dict.get('method', '') or self.payment_method,
             'order_no': data_dict.get('order_no', ''),
             'session_token': data_dict.get('session_token', ''),
+            'user_id': data_dict.get('user_id', ''),
+            'site_code': data_dict.get('site_code', ''),
             'pay_with_account': data_dict.get('pay_with_account', ''),
             'web_tracking_lead_source': data_dict.get('web_tracking_lead_source', data_dict.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
