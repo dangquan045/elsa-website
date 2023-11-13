@@ -579,13 +579,15 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
 
 def generate_momo_url(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[],
-                      combo=False, is_upgrade=False, user_id=''):
+                      combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
-
+    is_upgrade = kwargs.get("is_upgrade", False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
     notify_url = f"{settings.DOMAIN}/notify_momo"
 
@@ -611,6 +613,7 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
                                              "method": settings.MOMO_METHOD,
                                              "is_upgrade": is_upgrade,
                                              "user_id": user_id,
+                                             "site_code": site_code,
                                          }
                                          )
 
@@ -678,6 +681,7 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
                                              "method": settings.MOMO_POSTPAID_METHOD,
                                              "is_upgrade": all_data.get('is_upgrade', False),
                                              "user_id": all_data.get('user_id'),
+                                             "site_code": all_data.get('site_code'),
                                          }
                                          )
     request_id = order_id
@@ -743,7 +747,7 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
 def generate_payoo_order(amount, order_description, membership, name, phone, email, crm_id,
                          discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
                          domain=settings.DOMAIN,
-                         check_external_vouchers=[], combo=False, is_upgrade=False, user_id=''):
+                         check_external_vouchers=[], combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
     order_description = urllib.parse.quote(order_description)
@@ -755,6 +759,9 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
     validity_time = next_day.strftime('%Y%m%d%H%M%S')
     session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
+    is_upgrade = kwargs.get("is_upgrade", False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
 
     order_no = PayooTweak.create_order_no(crm_id, session,
                                           data={
@@ -775,6 +782,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                               "method": settings.PAYOO_METHOD,
                                               "is_upgrade": is_upgrade,
                                               "user_id": user_id,
+                                              "site_code": site_code,
                                           })
 
     customer_info = '<customer>' \
@@ -828,9 +836,12 @@ def covert_time_delta(delta_minute='', delta_days=''):
 def generate_payoo_qr(amount, order_description, membership, name, phone, email, crm_id, discount_code,
                       price_reducing_code='', data_type='LEAD', lead_source='',
                       domain=settings.DOMAIN,
-                      check_external_vouchers=[], combo=False, is_upgrade=False, user_id=''):
+                      check_external_vouchers=[], combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
+    is_upgrade = kwargs.get("is_upgrade", False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
     message_code = {
         0: 'Thành công',
         -1: 'Tạo mã thất bại',
@@ -880,7 +891,8 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                                               "order_description": order_description,
                                               "method": settings.PAYOO_METHOD,
                                               "is_upgrade": is_upgrade,
-                                              "user_id": user_id
+                                              "user_id": user_id,
+                                              "site_code": site_code,
                                           })
 
     request_data = {
@@ -961,18 +973,18 @@ def generate_redirect_shopee_signature(queystring, key):
 
 def generate_shopee_qr(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                       check_external_vouchers=[], combo=False, is_upgrade=False, user_id='',  **kwargs):
+                       check_external_vouchers=[], combo=False,  **kwargs):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo, is_upgrade=is_upgrade, user_id=user_id, **kwargs)
+                                   method='qr', check_external_vouchers=check_external_vouchers, combo=combo, **kwargs)
 
 
 def generate_shopee_mobile(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='',
-                           check_external_vouchers=[], combo=False, is_upgrade=False, user_id='', **kwargs):
+                           check_external_vouchers=[], combo=False, **kwargs):
     return generate_shopee_payment(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
-                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo, is_upgrade=is_upgrade, user_id=user_id, **kwargs)
+                                   method='mobile', check_external_vouchers=check_external_vouchers, combo=combo, **kwargs)
 
 
 def get_shopee_pay_status(order_no, amount, method="qr"):
@@ -1013,10 +1025,13 @@ def get_shopee_pay_status(order_no, amount, method="qr"):
 
 def generate_shopee_payment(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                             data_type='LEAD', price_reducing_code='', lead_source='', method='qr',
-                            check_external_vouchers=[], combo=False, is_upgrade=False, user_id='', **kwargs):
+                            check_external_vouchers=[], combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     promo_ids = []
     original_price = kwargs.get('original_price', amount)
+    is_upgrade = kwargs.get("is_upgrade", False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
     amount_order = max(int(_amount), 0) * 100
     message_code = {
         0: 'Thành công',
@@ -1059,7 +1074,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
                                               "order_description": order_description,
                                               "method": settings.SHOPEE_METHOD,
                                               "is_upgrade": is_upgrade,
-                                              "user_id": user_id
+                                              "user_id": user_id,
+                                              "site_code": site_code,
                                           })
     mobile_params = {}
     if method == 'mobile':
@@ -1393,10 +1409,10 @@ def get_stripe_payment_detail(p_id):
     return data
 
 
-def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade):
+def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade, site_code):
     payload = {
         "quantity": 1,
-        "prefix": prefix,
+        "prefix": prefix.replace("-", "").replace("_", ""),
         "product_type": product_type,
         "item_id": membership,
         "usages": 1,
@@ -1411,7 +1427,8 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         "store": "elsa-voucher",
         "user_id": user_id,
         "upgrade": is_upgrade,
-        "ts": int(time.time())
+        "ts": int(time.time()),
+        "metadata": {"sale_channel": site_code}
     }
     if is_upgrade:
         payload['store'] = 'voucher'

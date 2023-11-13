@@ -206,6 +206,7 @@ class DiscountAPI(BaseLeadView):
                                                                     combo=data.get('combo'),
                                                                     is_upgrade=data['is_upgrade'],
                                                                     user_id=data.get('user_id', ''),
+                                                                    site_code=data.get('site_code', ''),
                                                                     )
             if data['method'] == 'qr-code' or data['method'] == 'qr':
                 payoo_qr = {
@@ -220,6 +221,7 @@ class DiscountAPI(BaseLeadView):
                                                                  combo=data.get('combo'),
                                                                  is_upgrade=data['is_upgrade'],
                                                                  user_id=data.get('user_id', ''),
+                                                                 site_code=data.get('site_code', ''),
                                                                  )
                 }
             if data['method'] == 'momo':
@@ -232,7 +234,8 @@ class DiscountAPI(BaseLeadView):
                                                                  check_external_vouchers=data['check_external_vouchers'],
                                                                  combo=data.get('combo'),
                                                                  is_upgrade=data['is_upgrade'],
-                                                                 user_id=data.get('user_id', '')
+                                                                 user_id=data.get('user_id', ''),
+                                                                 site_code=data.get('site_code', ''),
                                                                  )
                 }
             if data['method'] == 'shopee-qr':
@@ -247,6 +250,7 @@ class DiscountAPI(BaseLeadView):
                                                                       original_price=data.get('price', new_price),
                                                                       is_upgrade=data['is_upgrade'],
                                                                       user_id=data.get('user_id', ''),
+                                                                      site_code=data.get('site_code', ''),
                                                                       )
                 }
             if data['method'] == 'shopee-mobile':
@@ -261,6 +265,7 @@ class DiscountAPI(BaseLeadView):
                                                                           original_price=data.get('price', new_price),
                                                                           is_upgrade=data['is_upgrade'],
                                                                           user_id=data.get('user_id', ''),
+                                                                          site_code=data.get('site_code', ''),
                                                                           )
                 }
             if data['method'] == settings.VNPAY_METHOD:
@@ -277,6 +282,7 @@ class DiscountAPI(BaseLeadView):
                                                      user_ip=data['user_ip'],
                                                      is_upgrade=data['is_upgrade'],
                                                      user_id=data.get('user_id', ''),
+                                                     site_code=data.get('site_code', ''),
                                                      )
                 }
             if data['method'] == settings.MOMO_POSTPAID_METHOD:
