@@ -436,7 +436,7 @@ function googleSubmitSignupForm(captcha_token) {
     }), '', 'confirmed_signup', 'fb')
 }
 
-function googleSubmitloginForm(captcha_token) {
+function googleSubmitLoginForm(captcha_token) {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Google');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Google');
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
@@ -452,7 +452,7 @@ function googleSubmitloginForm(captcha_token) {
 }
 
 
-function appleSubmitloginForm(captcha_token) {
+function appleSubmitLoginForm(captcha_token) {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Apple');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Apple');
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
@@ -462,6 +462,7 @@ function appleSubmitloginForm(captcha_token) {
         type: 'apple_login',
         finish_onboard: false,
         apple_token: document.getElementById('apple_login_token').value,
+        apple_code: document.getElementById('apple_login_code').value,
         server: '',
         token: captcha_token,
     }), '', 'confirmed_login', 'fb')
@@ -475,6 +476,7 @@ function appleSubmitSignupForm(captcha_token) {
         type: 'apple_signup',
         finish_onboard: false,
         apple_token: document.getElementById('apple_signup_token').value,
+        apple_code: document.getElementById('apple_signup_code').value,
         server: '',
         token: captcha_token,
     }), '', 'confirmed_signup', 'fb')
