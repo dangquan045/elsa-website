@@ -1427,8 +1427,8 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         "store": "elsa-voucher",
         "user_id": user_id,
         "upgrade": is_upgrade,
-        "sale_channel": site_code,
-        "ts": int(time.time())
+        "ts": int(time.time()),
+        "metadata": {"sale_channel": site_code}
     }
     if is_upgrade:
         payload['store'] = 'voucher'
