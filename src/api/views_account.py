@@ -84,6 +84,7 @@ class LoginView(View):
         finish_onboard = data.get('finish_onboard', False)
         facebook_token = data.get('facebook_token', '')
         apple_token = data.get('apple_token', '')
+        google_token = data.get('google_token', '')
         server = data.get('server', '')
         user_ip = real_ip(request)
         country = get_ip(request)
@@ -121,6 +122,16 @@ class LoginView(View):
             body = {
                 'apple_token': apple_token,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
+            }
+        elif request_type == 'google_login':
+            if not google_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to login with google, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
+            body = {
+                'google_token': google_token
             }
         else:
             if not email or not password:
@@ -246,6 +257,7 @@ class SignUp(LoginView):
         finish_onboard = data.get('finish_onboard', False)
         facebook_token = data.get('facebook_token', '')
         apple_token = data.get('apple_token', '')
+        google_token = data.get('google_token', '')
         server = data.get('server', '')
         request_type = data.get('type')
 
@@ -290,6 +302,17 @@ class SignUp(LoginView):
             body = {
                 'apple_token': apple_token,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer',
+                "finish_onboard": finish_onboard
+            }
+        elif request_type == 'google_signup' or request_type == "google_login":
+            if not google_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to signup with google, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
+            body = {
+                'google_token': google_token,
                 "finish_onboard": finish_onboard
             }
         else:
