@@ -1337,6 +1337,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         lang = 'vi' if customer_country == 'VN' else 'en'
         
         user_id = data_order.get('user_id', '')
+        site_code = data_order.get('site_code', '')
         if not user_id:
             return HttpResponse(content="Your session is expired, Please back to profile page and try again!")
 
@@ -1345,7 +1346,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         product_type = product_code_to_product_type(membership_, None)
         # auto redeem.
         try:
-            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type)
+            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type, site_code)
             logger.info(f"voucher info: {voucher_info}")
             if voucher_info:
                 voucher_list = voucher_info.get('voucher', '').split(', ')
