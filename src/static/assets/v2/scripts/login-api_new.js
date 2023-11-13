@@ -246,7 +246,7 @@ function processResponse(response, type) {
 AppleID.auth.init({
     clientId : 'com.elsaspeak.speechanalyzer',
     scope : '',
-    redirectURI : window.location.href,
+    redirectURI : window.location.origin + '/app/login',
     state : '',
     nonce : '[NONCE]',
     usePopup : true
@@ -260,7 +260,6 @@ function signInWithApple() {
 };
 async function handleLoginAppleSuccess(evt) {
   try {
-    console.log(evt)
     const {
       authorization: { code, id_token },
     } = evt?.detail
@@ -270,7 +269,7 @@ async function handleLoginAppleSuccess(evt) {
     // document.getElementById('apple_signup_token').value = id_token;
     // document.getElementById("apple_login").submit();
     // document.getElementById("apple_signup").submit();
-    grecaptcha.execute(widget7);
+    grecaptcha.execute(widget8);
   } catch (error) {
     console.log('User cancelled login or did not fully authorize.');
   }
