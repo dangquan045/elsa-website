@@ -266,7 +266,8 @@ async function handleLoginAppleSuccess(evt) {
     console.log(id_token)
     document.getElementById('apple_login_token').value = id_token;
     document.getElementById('apple_login_code').value = code;
-    // document.getElementById('apple_signup_token').value = id_token;
+    document.getElementById('apple_signup_token').value = id_token;
+    document.getElementById('apple_signup_code').value = code;
     // document.getElementById("apple_login").submit();
     // document.getElementById("apple_signup").submit();
     grecaptcha.execute(widget8);
@@ -429,7 +430,7 @@ function googleSubmitSignupForm(captcha_token) {
         google_token: document.getElementById('google_signup_token').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_signup', 'fb')
+    }), '', 'confirmed_signup', 'google')
 }
 
 function googleSubmitLoginForm(captcha_token) {
@@ -444,7 +445,7 @@ function googleSubmitLoginForm(captcha_token) {
         google_token: document.getElementById('google_login_token').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_login', 'fb')
+    }), '', 'confirmed_login', 'google')
 }
 
 
@@ -461,7 +462,7 @@ function appleSubmitLoginForm(captcha_token) {
         apple_code: document.getElementById('apple_login_code').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_login', 'fb')
+    }), '', 'confirmed_login', 'apple')
 }
 
 function appleSubmitSignupForm(captcha_token) {
@@ -475,7 +476,7 @@ function appleSubmitSignupForm(captcha_token) {
         apple_code: document.getElementById('apple_signup_code').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_signup', 'fb')
+    }), '', 'confirmed_signup', 'apple')
 }
 
 function isUppercase(str) {
