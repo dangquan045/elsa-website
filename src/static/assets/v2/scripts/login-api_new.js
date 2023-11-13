@@ -1,0 +1,777 @@
+var widget1;
+var widget2;
+var widget3;
+var widget4;
+var widget5;
+var widget6;
+var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
+function slog(level, message) {
+    try {
+        if (!window.clog) return;
+        window.clog(level, message);
+    } catch (error) {
+        // Do nothing
+    }
+    
+}
+
+var onloadCallback = function () {
+    var element1 = document.getElementById('RecaptchaField1');
+    if (element1 != null) {
+        widget1 = grecaptcha.render('RecaptchaField1', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': onSubmitLogin
+        });
+    }
+    var element2 = document.getElementById('RecaptchaField2');
+    if (element2 != null) {
+        widget2 = grecaptcha.render('RecaptchaField2', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': onSubmitSignUp
+        });
+    }
+    var element3 = document.getElementById('RecaptchaField3');
+    if (element3 != null) {
+        try {
+            widget3 = grecaptcha.render('RecaptchaField3', {
+                'sitekey': sitekey,
+                'size': "invisible",
+                'callback': fbSubmitloginForm
+            });
+        } catch (err) {
+            slog('error', err.message);
+        }
+        
+    } else {
+        slog('error', 'RecaptchaField3 is null');
+    }
+    var element4 = document.getElementById('RecaptchaField4');
+    if (element4 != null) {
+        widget4 = grecaptcha.render('RecaptchaField4', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': fbSubmitSignupForm
+        });
+    }
+    var element5 = document.getElementById('RecaptchaField5');
+    if (element5 != null) {
+        widget5 = grecaptcha.render('RecaptchaField5', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': googleSubmitLoginForm
+        });
+    }
+    var element6 = document.getElementById('RecaptchaField6');
+    if (element6 != null) {
+        widget6 = grecaptcha.render('RecaptchaField6', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': googleSubmitSignupForm
+        });
+    }
+    var element7 = document.getElementById('RecaptchaField7');
+    if (element7 != null) {
+        widget7 = grecaptcha.render('RecaptchaField7', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': appleSubmitLoginForm
+        });
+    }
+    var element8 = document.getElementById('RecaptchaField8');
+    if (element8 != null) {
+        widget8 = grecaptcha.render('RecaptchaField8', {
+            'sitekey': sitekey,
+            'size': "invisible",
+            'callback': appleSubmitSignupForm
+        });
+    }
+};
+
+window.onload = function () {
+    if (window.jQuery) {
+        // jQuery is loaded
+        jQuery.validator.addMethod("special_password", function (value, element) {
+            return this.optional(element) || /^(?=.*[A-Z])(?=.*[0-9(@^!"#$%&'()*+,-./:;<=>?])(?=\S+$).{8,}$/.test(value);
+        }, special_password_validate_msg);
+
+        jQuery.validator.addMethod("notContainEmailPart", function (value, element, param) {
+            if (this.optional(element)) {
+                return this.optional(element);
+            }
+            var parts = [];
+            var length = param.length;
+            var target = $(param.target).val();
+            for (var startPos = 0; startPos <= target.length - length; startPos++) {
+                parts.push(target.substr(startPos, length));
+            }
+            var checked = true;
+            if (target.split("@").length > 0) {
+                if (value.includes(target.split("@")[0])) {
+                    checked = false;
+                }
+            }
+            for (var i = 0; i < parts.length && checked; i++) {
+                if (value.includes(parts[i])) {
+                    checked = false;
+                }
+            }
+            return checked;
+        }, "The password can not contain any part of you provided email address.");
+    }
+}
+
+window.fbAsyncInit = function () {
+    FB.init({
+        appId: '817185751731429',
+        cookie: true, // enable cookies to allow the server to access
+        // the session
+        xfbml: true, // parse social plugins on this page
+        version: 'v2.4' // use graph api version 2.5
+    });
+};
+
+window.isInstagram = function () {
+    try {
+        var ua = navigator.userAgent || navigator.vendor || window.opera;
+        return (ua.indexOf('Instagram') > -1) ? true : false;
+    } catch (error) {
+        // Do nothing
+    }
+    return false;
+}
+
+function manualFacebookLogin(type) {
+    let query_string_obj = getQueryString()
+    if (query_string_obj.access_token) {
+        response = {authResponse: {accessToken: query_string_obj.access_token}}
+        processResponse(response, type);
+    } else {
+        let app_id = '817185751731429';
+        let redirect_uri = window.location.href;  // facebook redirect uri must be set on Facebook app -> can not use this flow for now
+        window.location = `https://www.facebook.com/v15.0/dialog/oauth?client_id=${app_id}&redirect_uri=${redirect_uri}&response_type=token`;
+    }
+}
+var _try_insta = false;
+function checkLoginState(type) {
+    // prompt user to login via facebook
+    if (window.isInstagram()) {
+        // manualFacebookLogin(type)
+        FB.getLoginStatus(function (response) {
+            slog('critical', 'Check login status: ' + JSON.stringify(response));
+            if (response.status !== 'connected') {
+                FB.login(function (response) {
+                    _try_insta = true;
+                    slog('critical', 'Login response: ' + JSON.stringify(response));
+                    if (response.authResponse) {
+                        processResponse(response, type);
+                    } else {
+                        console.log('User cancelled login or did not fully authorize.');
+                        slog('error', 'User cancelled login or did not fully authorize: ' + JSON.stringify(response));
+                    }
+                }, {
+                    scope: 'email'
+                });
+                setTimeout(() => {
+                    if (!_try_insta) {
+                        let message = "Can not login? Instagram's in-app browser may not support Facebook signup/login. Please open this page on another browser (Chrome/Firefox/Safari/Edge ...).";
+                        showLoginMessageModal(type, message);
+                    } 
+                }, 5000);
+            } else {
+                _try_insta = true;
+                processResponse(response, type);
+            }
+        });
+    } else {
+        FB.getLoginStatus(function (response) {
+            if (response.status !== 'connected') {
+                FB.login(function (response) {
+                    if (response.authResponse) {
+                        processResponse(response, type);
+                    } else {
+                        console.log('User cancelled login or did not fully authorize.');
+                        slog('error', 'User cancelled login or did not fully authorize: ' + JSON.stringify(response));
+                    }
+                }, {
+                    scope: 'email'
+                });
+            } else {
+                processResponse(response, type);
+            }
+        });
+    }
+    
+    // FB.login(function (response) {
+    //     if (response.authResponse) {
+    //         processResponse(response, type);
+    //     } else {
+    //         console.log('User cancelled login or did not fully authorize.');
+    //         slog('error', 'User cancelled login or did not fully authorize: ' + JSON.stringify(response));
+    //     }
+    // }, {
+    //     scope: 'email'
+    // });
+}
+
+// Load the SDK asynchronously
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+
+// Add access token as hidden fields, submit forms to backend
+function processResponse(response, type) {
+
+    document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+    document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+    if (!response.authResponse.accessToken) {
+        slog('error', 'response.authResponse.accessToken: ' + response.authResponse.accessToken)
+    }
+    if (type === "login") {
+        grecaptcha.execute(widget3);
+        // fbSubmitloginForm(response.authResponse.accessToken);
+    } else if (type === "signup") {
+        grecaptcha.execute(widget4);
+        // fbSubmitSignupForm(response.authResponse.accessToken);
+    }
+}
+
+
+AppleID.auth.init({
+    clientId : 'com.elsaspeak.speechanalyzer',
+    scope : '',
+    redirectURI : window.location.origin + '/app/login',
+    state : '',
+    nonce : '[NONCE]',
+    usePopup : true
+});
+function signInWithApple() {
+  try {
+    window?.AppleID.auth && window.AppleID.auth.signIn()
+  } catch (error) {
+    handleLoginAppleFailed(error)
+  }
+};
+async function handleLoginAppleSuccess(evt) {
+  try {
+    const {
+      authorization: { code, id_token },
+    } = evt?.detail
+    console.log(id_token)
+    document.getElementById('apple_login_token').value = id_token;
+    document.getElementById('apple_login_code').value = code;
+    // document.getElementById('apple_signup_token').value = id_token;
+    document.getElementById("apple_login").submit();
+    // document.getElementById("apple_signup").submit();
+  } catch (error) {
+    console.log('User cancelled login or did not fully authorize.');
+  }
+};
+function handleLoginAppleFailed(evt) {
+  if (evt?.detail?.error === 'popup_closed_by_user') {
+    return
+  }
+  console.log('User cancelled login or did not fully authorize.');
+};
+
+// Listen for authorization success.
+document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
+
+
+// Listen for authorization failures.
+document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
+
+function onAppleLogin(token) {
+    signInWithApple()
+}
+function onAppleSignup(token) {
+    signInWithApple()
+}
+
+function amplitudeEvent(email, event, label) {
+    if (event == "confirmed_signup")
+        amp_event = "On Sign Up";
+    else
+        amp_event = "On Login";
+    if (label == "fb")
+        amp_user_type = "FACEBOOK_USER";
+    else
+        amp_user_type = "EMAIL_USER"
+    var userProperties = {
+        'Email': email,
+        'User Type': amp_user_type
+    };
+    if (window.amplitude) {
+        amplitude.getInstance().setUserProperties(userProperties);
+        amplitude.getInstance().logEvent(amp_event);
+    }
+}
+
+//amplitude event tracking through GTM dataLayer
+function productAmplitudeEvent(event, label, error=null, user_id) {
+    try {
+        var cookieContent = document.cookie.match(/SessionUser[^;]+/)[0];
+        var session_id = cookieContent.substring(cookieContent.indexOf("=") + 1);
+        var eventProperties = {    
+            'session_id': session_id,
+            'URL': window.location.href,
+            login_option: null,
+            register_option: null,
+            event_time: null,
+            error: null,
+            user_id: null
+        };
+            
+        if (label == "fb")
+            amp_option = "FACEBOOK";
+        else
+            amp_option = "EMAIL"
+
+        if (event == "confirmed_signup") {
+            eventType = "[Web] Product Page :: On Signup" + (error!=null ? " Fail" : " Successed");
+            eventProperties['event_time'] = new Date().toISOString();
+            eventProperties['register_option'] = amp_option;
+        }
+        else {
+            eventType = "[Web] Product Page :: On Login"  + (error!=null ? " Fail" : " Successed");
+            eventProperties['login_option'] = amp_option;
+        }
+
+        if(error) {
+            eventProperties['error'] = error;
+        }
+        else {
+            eventProperties['user_id'] = user_id;
+            dataLayer.push({'event': 'setUserId', 'userId': user_id});
+        }
+        dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
+    } catch (error) {
+        // Do nothing
+    }
+}
+
+function submitGetTokenRequest(type, url, data, email, event, label) {
+    setLoadingStatus(true);
+    $.ajax({
+        type: "POST",
+        url: url,
+        data: data,
+        success: function (response) {
+            try {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': event,
+                    'label': label
+                });
+                amplitudeEvent(email, event, label)
+                setLoadingStatus(false);
+                saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
+                productAmplitudeEvent(event, label, null, response.user_id)
+                afterLoginCallback();
+            } catch (err) {
+                slog('error', err.message);
+            } 
+        },
+        contentType: 'application/json',
+        error: function (jqXHR, textStatus, errorMessage) {
+            setLoadingStatus(false);
+            grecaptcha.reset(widget1);
+            grecaptcha.reset(widget2);
+            if (jqXHR.responseJSON && jqXHR.responseJSON.msg) {
+                var amp_error = textStatus + ':' + jqXHR.status + '-' + jqXHR.statusText + '-' + jqXHR.responseJSON.msg;
+                showLoginMessageModal(type, jqXHR.responseJSON.msg)
+            } else {
+                var amp_error = textStatus + ':' + errorMessage;
+                slog('error', 'textStatus: ' + textStatus + ' errorMessage: ' + errorMessage);
+            }
+            productAmplitudeEvent(event, label, amp_error, null)
+        }
+    });
+}
+
+function fbSubmitSignupForm(captcha_token) {
+    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+        password: '',
+        username: '',
+        email: '',
+        type: 'fb_signup',
+        finish_onboard: false,
+        facebook_token: document.getElementById('fb_signup_token').value,
+        server: '',
+        token: captcha_token,
+    }), '', 'confirmed_signup', 'fb')
+}
+
+function fbSubmitloginForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Facebook');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Facebook');
+    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+        password: '',
+        username: '',
+        email: '',
+        type: 'fb_login',
+        finish_onboard: false,
+        facebook_token: document.getElementById('fb_login_token').value,
+        server: '',
+        token: captcha_token,
+    }), '', 'confirmed_login', 'fb')
+}
+
+function googleSubmitSignupForm(captcha_token) {
+    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+        password: '',
+        username: '',
+        email: '',
+        type: 'google_signup',
+        finish_onboard: false,
+        google_token: document.getElementById('google_signup_token').value,
+        server: '',
+        token: captcha_token,
+    }), '', 'confirmed_signup', 'fb')
+}
+
+function googleSubmitloginForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Google');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Google');
+    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+        password: '',
+        username: '',
+        email: '',
+        type: 'google_login',
+        finish_onboard: false,
+        google_token: document.getElementById('google_login_token').value,
+        server: '',
+        token: captcha_token,
+    }), '', 'confirmed_login', 'fb')
+}
+
+
+function appleSubmitloginForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Apple');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Apple');
+    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+        password: '',
+        username: '',
+        email: '',
+        type: 'apple_login',
+        finish_onboard: false,
+        apple_token: document.getElementById('apple_login_token').value,
+        server: '',
+        token: captcha_token,
+    }), '', 'confirmed_login', 'fb')
+}
+
+function appleSubmitSignupForm(captcha_token) {
+    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+        password: '',
+        username: '',
+        email: '',
+        type: 'apple_signup',
+        finish_onboard: false,
+        apple_token: document.getElementById('apple_signup_token').value,
+        server: '',
+        token: captcha_token,
+    }), '', 'confirmed_signup', 'fb')
+}
+
+function isUppercase(str) {
+    return str == str.toLowerCase() && str != str.toUpperCase();
+}
+
+function isLowerCase(str) {
+    return str == str.toLowerCase() && str != str.toUpperCase();
+}
+
+function getQueryString() {
+    const uRLSearchParams = new URLSearchParams(window.location.search);
+    const entries = uRLSearchParams.entries();
+    let queryObject = {};
+    for(const entry of entries) {
+        queryObject[entry[0]] = entry[1];
+    }
+    return queryObject;
+}
+
+var saveSessionInfo = function (sessionToken, userId, email, type) {
+    window.session_token = sessionToken
+    const object = {
+        value: sessionToken,
+        profile: {
+            email: email,
+            userId: userId,
+            type: type
+        },
+        timestamp: new Date().getTime(),
+        lead_source: LEAD_SOURCE,
+        discount_code: DISCOUNT_CODE,
+        query_string: getQueryString(),
+        page: {
+            pathname: location.pathname,
+            pageId: window.pageId || '',
+            language: window.LANGUAGE_CODE || '',
+            country: window.country || '',
+            currency: window.currency || prices.currency || '',
+            prices: prices,
+            media_source_app: window.media_source_app || '',
+            source_url: window.location.href
+        },
+        promo: prices.promo?.code || {}
+    }
+    localStorage.setItem("session_token", JSON.stringify(object));
+}
+
+var removeSessionInfo = function () {
+    localStorage.removeItem("session_token");
+}
+
+var getActiveSession = function () {
+    var object = JSON.parse(localStorage.getItem("session_token"));
+    if (object) {
+        if (object.profile && object.profile.type && object.profile.type === 'guest') {
+            return null;
+        }
+        var dateString = object.timestamp;
+        var now = new Date().getTime();
+        if (now - dateString < 15 * 60000) {
+            return object;
+        }
+
+    }
+    return null;
+}
+
+var getSessionInfo = function () {
+    return getActiveSession();
+}
+
+var getSessionToken = function () {
+    var object = getActiveSession();
+    if (object && object.value) {
+        return object.value;
+    } else {
+        return '';
+    }
+}
+
+var getSessionProfile = function () {
+    var object = getActiveSession();
+    if (object && object.profile) {
+        return object.profile;
+    } else {
+        return '';
+    }
+}
+
+var getSessionEmail = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.email) {
+        return object.profile.email;
+    }
+    return '';
+}
+
+var getSessionEmailOrUserId = function () {
+    var profile = getSessionProfile();
+    if (profile) {
+        if (profile.email) {
+            return profile.email
+        } else if (profile.userId) {
+            return profile.userId
+        }
+    }
+    return '';
+}
+
+var showLoginMessageModal = function (type, message) {
+    if (type == "login") {
+        $('#login-error').removeClass('hidden');
+        $('#login-error').show();
+        $('#login-error').text(message);
+        setTimeout(function () {
+            $("#login-error").fadeOut(1500);
+        }, 4000);
+    } else if (type == "signup") {
+        $('#signup-error').removeClass('hidden');
+        $('#signup-error').show();
+        $('#signup-error').text(message);
+        setTimeout(function () {
+            $("#signup-error").fadeOut(1500);
+        }, 4000);
+    }
+}
+
+var onSubmitLogin = function (token) {
+    const email = document.getElementById('login_email').value;
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Email');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Email');
+    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+        password: document.getElementById('login_password').value,
+        username: '',
+        email: document.getElementById('login_email').value,
+        type: 'login',
+        finish_onboard: false,
+        facebook_token: '',
+        server: '',
+        token: token,
+    }), document.getElementById('login_email').value, 'confirmed_login', 'email');
+    $('#email').val(email);
+}
+
+var onSubmitSignUp = function (token) {
+    const email = document.getElementById('login_email').value;
+    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+        password: document.getElementById('signup_password').value,
+        username: document.getElementById('signup_username').value,
+        email: document.getElementById('signup_email').value,
+        type: 'signup',
+        finish_onboard: false,
+        facebook_token: '',
+        server: '',
+        token: token,
+    }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
+    $('#email').val(email);
+}
+
+$("document").ready(function () {
+    $("#signup-form").validate({
+        rules: {
+            username: {
+                required: true,
+                normalizer: function (value) {
+                    return $.trim(value);
+                }
+            },
+            password: {
+                required: true,
+                minlength: 8,
+                special_password: true,
+                // notContainEmailPart: {
+                //     target: "#signup_email",
+                //     length: 5
+                // },
+                normalizer: function (value) {
+                    return $.trim(value);
+                }
+            },
+            email: {
+                required: true,
+                email: true
+            },
+            confirm_password: {
+                equalTo: "#signup_password"
+            }
+        },
+        messages: {
+            username: {
+                required: required_validate_msg
+            },
+            password: {
+                required: required_validate_msg,
+                minlength: min_length_validate_msg,
+                special_password: special_password_validate_msg,
+                // notContainEmailPart: notContainEmailPart_validate_msg
+            },
+            email: {
+                required: required_validate_msg,
+                email: email_validate_msg
+            },
+            confirm_password: {
+                equalTo: equalTo_validate_msg
+            }
+        },
+        errorElement: "em",
+        errorPlacement: function (error, element) {
+            error.addClass("invalid-tooltip");
+            error.insertAfter(element);
+        },
+        success: function (label, element) {
+            $(element).addClass("is-valid").removeClass("is-invalid");
+            $(label).remove();
+        },
+        highlight: function (element, errorClass, validClass) {
+            $(element).addClass("is-invalid"); //.removeClass( "is-invalid" );
+        },
+        unhighlight: function (element, errorClass, validClass) {
+            $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
+        }
+    });
+
+    $("#login-form").validate({
+        rules: {
+            password: {
+                required: true,
+                minlength: 6,
+                normalizer: function (value) {
+                    return $.trim(value);
+                }
+            },
+            email: {
+                required: true,
+                email: true
+            },
+        },
+        messages: {
+            password: {
+                required: required_validate_msg,
+                minlength: min_length_validate_msg,
+            },
+            email: {
+                required: required_validate_msg,
+                email: email_validate_msg
+            }
+        },
+        errorElement: "em",
+        errorPlacement: function (error, element) {
+            error.addClass("invalid-tooltip");
+            error.insertAfter(element);
+        },
+        success: function (label, element) {
+            $(element).addClass("is-valid").removeClass("is-invalid");
+            $(label).remove();
+        },
+        highlight: function (element, errorClass, validClass) {
+            $(element).addClass("is-invalid"); //.removeClass( "is-invalid" );
+        },
+        unhighlight: function (element, errorClass, validClass) {
+            $(element).removeClass("is-invalid"); //addClass( "is-invalid" )
+        }
+    });
+
+    $('#signup-btn').click(function (event) {
+        event.preventDefault();
+        if ($("#signup-form").valid()) {
+            grecaptcha.execute(widget2);
+        }
+    });
+
+    $('#login-btn').click(function (event) {
+        event.preventDefault();
+        if ($("#login-form").valid()) {
+            grecaptcha.execute(widget1);
+        }
+    });
+
+    $('#change2-login-btn').click(function (event) {
+        event.preventDefault();
+        $('#js-elsa-signup-container').hide();
+        $('#js-elsa-login-container').show(400, function () {
+            $(this).trigger('show');
+        });
+    });
+
+    $('#change2-signup-btn').click(function (event) {
+        event.preventDefault();
+        $('#js-elsa-login-container').hide();
+        $('#js-elsa-signup-container').show(400, function () {
+            $(this).trigger('show');
+        });
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup');
+        if (window.sendGTMEvent) sendGTMEvent('start_signup');
+    });
+});
