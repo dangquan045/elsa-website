@@ -246,7 +246,7 @@ function processResponse(response, type) {
 AppleID.auth.init({
     clientId : 'com.elsaspeak.speechanalyzer',
     scope : '',
-    redirectURI : window.location.origin + '/app/login',
+    redirectURI : window.location.href,
     state : '',
     nonce : '[NONCE]',
     usePopup : true
@@ -260,6 +260,7 @@ function signInWithApple() {
 };
 async function handleLoginAppleSuccess(evt) {
   try {
+    console.log(evt)
     const {
       authorization: { code, id_token },
     } = evt?.detail
