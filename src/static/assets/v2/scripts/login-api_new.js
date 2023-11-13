@@ -291,6 +291,37 @@ document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 
 //apple login end
 
+//google login
+function onLibraryLoaded() {
+    gapi.load('auth2', function() {
+        gapi.auth2.init({
+            client_id: 'YOUR_CLIENT_ID.apps.googleusercontent.com',
+            scope: 'profile'
+        })
+    })
+}
+
+function onSignInClicked(type) {
+    gapi.load('auth2', function() {
+        gapi.auth2.signIn().then(function(googleUser) {
+            handleGoogleLoginSuccess(googleUser, type)
+        }, function(error) {
+            console.log('user failed to sign in')
+        })
+    })
+}
+
+function handleGoogleLoginSuccess(googleUser, type) {
+    document.getElementById('google_login_token').value = googleUser.getAuthResponse().id_token;
+    document.getElementById('google_signup_token').value = googleUser.getAuthResponse().id_token;
+    if (type === "login") {
+        grecaptcha.execute(widget5);
+    } else if (type === "signup") {
+        grecaptcha.execute(widget6);
+    }
+}
+//google login end
+
 function amplitudeEvent(email, event, label) {
     if (event == "confirmed_signup")
         amp_event = "On Sign Up";
