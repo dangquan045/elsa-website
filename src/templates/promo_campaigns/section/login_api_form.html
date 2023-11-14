@@ -27,7 +27,8 @@
 
                      <!-- google signup -->
                      <form action="/app/signup" method="post" id="google_signup">
-                        <input type="hidden" id="google_signup_token" name="google_token">
+                        <input type="hidden" id="google_signup_access_token" name="google_access_token">
+                        <input type="hidden" id="google_signup_id_token" name="google_id_token">
                         <div id="RecaptchaField6" class="g-recaptcha"></div>
                     </form>
                     <button id="google-signup-btn"
@@ -113,7 +114,8 @@
                     
                     <!-- google login -->
                     <form action="/app/signup" method="post" id="google_login">
-                        <input type="hidden" id="google_login_token" name="google_token">
+                        <input type="hidden" id="google_login_access_token" name="google_access_token">
+                        <input type="hidden" id="google_login_id_token" name="google_id_token">
                         <div id="RecaptchaField5" class="g-recaptcha"></div>
                     </form>
                     <button id="google-login-btn"
