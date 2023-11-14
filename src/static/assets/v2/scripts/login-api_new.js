@@ -321,7 +321,8 @@ firebase.auth()
     console.log(credential)
     // This gives you a Google Access Token. You can use it to access the Google API.
     var token = credential.accessToken;
-    handleGoogleLoginSuccess(token, type)
+    var id_token = credential.idToken;
+    handleGoogleLoginSuccess(token, id_token, type)
 
   }).catch((error) => {
     // Handle Errors here.
@@ -338,9 +339,11 @@ firebase.auth()
   });
 }
 
-function handleGoogleLoginSuccess(accessToken, type) {
-    document.getElementById('google_login_token').value = accessToken;
-    document.getElementById('google_signup_token').value = accessToken;
+function handleGoogleLoginSuccess(accessToken, idToken, type) {
+    document.getElementById('google_login_access_token').value = accessToken;
+    document.getElementById('google_signup_access_token').value = accessToken;
+    document.getElementById('google_login_id_token').value = idToken;
+    document.getElementById('google_signup_id_token').value = idToken;
     if (type === "login") {
         grecaptcha.execute(widget5);
     } else if (type === "signup") {
@@ -485,7 +488,8 @@ function googleSubmitSignupForm(captcha_token) {
         email: '',
         type: 'google_signup',
         finish_onboard: false,
-        google_token: document.getElementById('google_signup_token').value,
+        google_access_token: document.getElementById('google_signup_access_token').value,
+        google_id_token: document.getElementById('google_signup_id_token').value,
         server: '',
         token: captcha_token,
     }), '', 'confirmed_signup', 'google')
@@ -500,7 +504,8 @@ function googleSubmitLoginForm(captcha_token) {
         email: '',
         type: 'google_login',
         finish_onboard: false,
-        google_token: document.getElementById('google_login_token').value,
+        google_access_token: document.getElementById('google_login_access_token').value,
+        google_id_token: document.getElementById('google_login_id_token').value,
         server: '',
         token: captcha_token,
     }), '', 'confirmed_login', 'google')
