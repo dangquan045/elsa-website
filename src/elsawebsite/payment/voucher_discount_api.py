@@ -494,13 +494,11 @@ class DiscountAPI(BaseLeadView):
                     self._update_data_and_crm_no_discount(data)
 
             # Handle upgrade flow
-            print(f"new_price: {new_price}, {data['site_code']}, {data['session_token']}")
             unused_money = 0
             if data['site_code'] and data['session_token']:
                 data['is_upgrade'] = True
                 unused_money = self.get_unused_money(data['session_token'], data['currency'], data['site_code'])
                 new_price = new_price - unused_money
-                print(f"new_price after: {new_price}")
 
             # Step 2: handle new-price and external discount and generate payment params
             if new_price == 0 and data['membership'] in PACKAGES:  # free voucher
