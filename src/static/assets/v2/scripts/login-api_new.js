@@ -4,6 +4,8 @@ var widget3;
 var widget4;
 var widget5;
 var widget6;
+var widget7;
+var widget8;
 var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
 function slog(level, message) {
     try {
