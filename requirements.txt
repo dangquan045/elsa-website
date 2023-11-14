@@ -14,3 +14,4 @@ logdna
 django-cors-headers
 django-ratelimit
 httmock
+django-money==3.4.0

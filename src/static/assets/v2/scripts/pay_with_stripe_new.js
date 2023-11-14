@@ -110,7 +110,7 @@ function stripePaymentMethodHandler(result) {
                     'version': '3',
                 }
             };
-            if (prices.promo.subscription[_package] && prices.promo.subscription[_package].is_promotion_applied) {
+            if (prices.promo && prices.promo.subscription && prices.promo.subscription[_package] && prices.promo.subscription[_package].is_promotion_applied) {
                 json['promotion_code'] =  prices.promo.code.code || ''
                 json['promotion_token'] = prices.promo.subscription[_package].promotion_token
             }
@@ -277,7 +277,7 @@ var prepareOnetimePayWithCard = function (order_no, token, product_id=null) {
         delete json.token;
     }
     var _package = $('#stripe-form input[name="item_name"]').val();
-    if (prices.promo.onetime[_package] && prices.promo.onetime[_package].is_promotion_applied) {
+    if (prices.promo && prices.promo.onetime && prices.promo.onetime[_package] && prices.promo.onetime[_package].is_promotion_applied) {
         json['promotion_code'] =  prices.promo.code.code || ''
         json['promotion_token'] = prices.promo.onetime[_package].promotion_token
     }

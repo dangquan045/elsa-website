@@ -241,7 +241,7 @@ payment.getPrice = function () {
     var price = payment.price;
     var pay_price = payment.price;
     var discount = 0;
-    var unused_money = $('#unused-money').val() || 0;
+    var unused_money = $('#unused-money').val() ? parseInt($('#unused-money').val()) : 0;
     
 
     payment.pay_price = pay_price - unused_money;

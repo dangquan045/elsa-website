@@ -302,6 +302,7 @@ class ElsaProView(BaseLandingView):
     specified_language = ''
     web_tracking_lead_source = 'homepage'
     hide_lifetime_membership = False
+    page_id = ''
     show_lang_filter = False
 
     def _set_language(self, request):
@@ -358,6 +359,7 @@ class ElsaProView(BaseLandingView):
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'country': self.country,
+            'page_id': self.page_id,
             'device': 'iPhone',
             'elsa_info': get_elsa_info(),
             'prices': self.get_prices(request),  # base on self.prefix
@@ -612,6 +614,7 @@ class MainPro(ElsaProView):
     available_languages = ['en']
     show_lang_filter = False
     template = 'promo_campaigns/main/pro_sub.html'
+    page_id = 'main-website-product'
 
     def _set_language(self, request):
         if self.specified_language:

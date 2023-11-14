@@ -77,6 +77,12 @@ var logoutAndShowLoginModal = function () {
     $("#js-elsa-signup").modal("show");
 }
 
+var showProLtOnlyModal = function () {
+    $("#js-elsa-upgrade").modal("hide");
+    $("#js-elsa-signup").modal("hide");
+    $("#pro-lt-only-popup").modal("show");
+}
+
 async function callEntitlementApi() {
     let res = await $.ajax({
         url: `${be_api}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false`,
@@ -89,6 +95,7 @@ async function callEntitlementApi() {
             return resp
         },
     }).fail(function (_xhr, _status, _error) {
+        console.log(_error)
         return null;
     });
     return res;
@@ -99,11 +106,11 @@ async function getUserTier() {
         setLoadingStatus(true);
         let entitlmentData = await callEntitlementApi();
         setLoadingStatus(false);
-        if (entitlmentData == null) return 'free';
-        else return entitlmentData?.tier?.code;
+        if (entitlmentData == null) return null;
+        else return entitlmentData?.tier;
     } catch (error) {
         console.log(error);
-        return 'free';
+        return null;
     }
 }
 const pro_products = [
@@ -120,9 +127,25 @@ const pro_product_types = [
 ]
 var afterLoginCallback = async function () {
     let userTier = await getUserTier();
-    if (userTier == 'free') {
+    let code = 'free';
+    let expire_at = null;
+    console.log('userTier', userTier)
+    let selected_package = localStorage.getItem("selected_package");
+    console.log('selected_package', selected_package)
+
+    if(userTier) {
+        code = userTier.code || 'free';
+        expire_at=userTier.expire_at || null;
+    }
+  
+    if ((code !== 'pro' || (code == 'pro' && expire_at !== null)) && selected_package == 'lifetime_membership_ai_role_play_sa') {
+        console.log('showProLtOnlyModal')
+        showProLtOnlyModal();
+        return;
+    }
+    if (code == 'free') {
         showModal();
-    } else if (userTier == 'pro' || userTier == 'premium') {
+    } else if (code == 'pro' || code == 'premium') {
         try {
             if (window.upgrade_rule && window.upgrade_rule == "premium_only") {
                 let product_type = window.getProductType?window.getProductType(localStorage.getItem("selected_package")):''
@@ -140,7 +163,7 @@ var afterLoginCallback = async function () {
         }
         
         var profile = getSessionProfile();
-        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,userTier, profile.type);
+        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
         redirectToProfilePage();
     }
 

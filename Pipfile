@@ -48,6 +48,7 @@ importlib-metadata = "*"
 sentry-sdk = "*"
 python-magic = "==0.4.15"
 pylibmagic = "*"
+django-money = "==3.4.0"
 
 [dev-packages]
 
