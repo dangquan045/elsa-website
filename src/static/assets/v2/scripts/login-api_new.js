@@ -306,9 +306,11 @@ var firebaseConfig = {
     measurementId: 'G-QKD8S98M2B',
 };
 
-function SignInWithGoogle(type){
-const provider = new firebase.auth.GoogleAuthProvider();
+firebase.initializeApp(firebaseConfig); // Initialize Firebase
 
+function SignInWithGoogle(type){
+
+const provider = new firebase.auth.GoogleAuthProvider();
 firebase.auth()
   .signInWithPopup(provider)
   .then((result) => {
