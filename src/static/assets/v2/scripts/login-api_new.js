@@ -294,28 +294,46 @@ document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 //apple login end
 
 //google login
-function onLibraryLoaded() {
-    gapi.load('auth2', function() {
-        gapi.auth2.init({
-            client_id: 'YOUR_CLIENT_ID.apps.googleusercontent.com',
-            scope: 'profile'
-        })
-    })
+
+var firebaseConfig = {
+    apiKey: "your-api-key",
+    authDomain: "your-project-id.firebaseapp.com",
+    databaseURL: "https://your-project-id.firebaseio.com",
+    projectId: "your-project-id",
+    storageBucket: "your-project-id.appspot.com",
+    messagingSenderId: "the-sender-id",
+    appId: "the-app-id",
+    measurementId: "G-measurement-id",
+};
+
+function SignInWithGoogle(type){
+const provider = new firebase.auth.GoogleAuthProvider();
+
+firebase.auth()
+  .signInWithPopup(provider)
+  .then((result) => {
+    /** @type {firebase.auth.OAuthCredential} */
+    var credential = result.credential;
+
+    // This gives you a Google Access Token. You can use it to access the Google API.
+    var token = credential.accessToken;
+    handleGoogleLoginSuccess(token, type)
+    
+  }).catch((error) => {
+    // Handle Errors here.
+    var errorCode = error.code;
+    var errorMessage = error.message;
+    // The email of the user's account used.
+    var email = error.email;
+    // The firebase.auth.AuthCredential type that was used.
+    var credential = error.credential;
+    // ...
+  });
 }
 
-function onSignInClicked(type) {
-    gapi.load('auth2', function() {
-        gapi.auth2.signIn().then(function(googleUser) {
-            handleGoogleLoginSuccess(googleUser, type)
-        }, function(error) {
-            console.log('user failed to sign in')
-        })
-    })
-}
-
-function handleGoogleLoginSuccess(googleUser, type) {
-    document.getElementById('google_login_token').value = googleUser.getAuthResponse().id_token;
-    document.getElementById('google_signup_token').value = googleUser.getAuthResponse().id_token;
+function handleGoogleLoginSuccess(accessToken, type) {
+    document.getElementById('google_login_token').value = accessToken;
+    document.getElementById('google_signup_token').value = accessToken;
     if (type === "login") {
         grecaptcha.execute(widget5);
     } else if (type === "signup") {
