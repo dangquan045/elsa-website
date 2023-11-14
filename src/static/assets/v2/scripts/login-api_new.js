@@ -296,14 +296,14 @@ document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 //google login
 
 var firebaseConfig = {
-    apiKey: "your-api-key",
-    authDomain: "your-project-id.firebaseapp.com",
-    databaseURL: "https://your-project-id.firebaseio.com",
-    projectId: "your-project-id",
-    storageBucket: "your-project-id.appspot.com",
-    messagingSenderId: "the-sender-id",
-    appId: "the-app-id",
-    measurementId: "G-measurement-id",
+    apiKey: 'AIzaSyAL5KBZcTHro5PyD6pUxouywOHHgryKSwU',
+    authDomain: 'elsa-app-bd2f8.firebaseapp.com',
+    databaseURL: 'https://elsa-app-bd2f8.firebaseio.com',
+    projectId: 'elsa-app-bd2f8',
+    storageBucket: 'elsa-app-bd2f8.appspot.com',
+    messagingSenderId: '413683105247',
+    appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
+    measurementId: 'G-QKD8S98M2B',
 };
 
 function SignInWithGoogle(type){
@@ -318,7 +318,7 @@ firebase.auth()
     // This gives you a Google Access Token. You can use it to access the Google API.
     var token = credential.accessToken;
     handleGoogleLoginSuccess(token, type)
-    
+
   }).catch((error) => {
     // Handle Errors here.
     var errorCode = error.code;
