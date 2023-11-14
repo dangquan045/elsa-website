@@ -108,7 +108,7 @@ class BaseLeadView(BasePaymentMultiVN):
 
         if self.check_is_upgrade(request):
             self.is_upgrade = True
-            self.allow_discount = False
+            # self.allow_discount = False
             self.not_allow_cod = True
             if self.unused_money > amount_order:
                 fail_template = self.get_fail_template('VN')
@@ -481,9 +481,10 @@ class BaseLeadView(BasePaymentMultiVN):
             except:
                 pass
             try:
-                crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
-                                              membership=membership, post_data=post_data, query_dict=query_dict,
-                                              order_info=order_info, cookie=cookie, **kwargs)
+                crm_id = "337839439483948"
+                # crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
+                #                               membership=membership, post_data=post_data, query_dict=query_dict,
+                #                               order_info=order_info, cookie=cookie, **kwargs)
                 is_fake = False
             except Exception as e:
                 logger.exception(f'create crm lead fail - request_id {request_id}')
@@ -652,6 +653,7 @@ class BaseLeadView(BasePaymentMultiVN):
         return False
     
     def get_unused_money(self, session_token, currency, site_code):
+        return 100000
         headers = {
             "Content-Type": "application/json",
             "x-session-token": session_token

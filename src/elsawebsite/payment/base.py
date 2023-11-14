@@ -179,6 +179,7 @@ class BasePayment(View, Converter):
             is_upgrade = kwargs.get('is_upgrade', False)
             subject, from_email = 'Welcome to ELSA Speak', settings.EMAIL_HOST_USER
             to_list = [parse.unquote(to_email), self.to_email]
+            print(f"send email: product_type = {kwargs.get('product_type')}")
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
@@ -538,7 +539,7 @@ class BaseVoucherPayment(BasePayment):
                 return data['response']
             else:
                 logger.error(data['message'])
-                # email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Auto redeem upgrade flow for user {user_id} with {membership} package is not successful.')
+                email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Auto redeem upgrade flow for user {user_id} with {membership} package is not successful.')
                 return False
             
         except Exception as e:

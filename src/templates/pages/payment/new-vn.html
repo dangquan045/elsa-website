@@ -320,9 +320,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
     {% else  %}
         {% if is_upgrade %}
-            {% if product_types and 'PREMIUM' in product_types %}
+            {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
             <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
+            {% if 'PREMIUM' in product_types %}
             <h1 class="welcome-title"><span>Cảm ơn bạn đã chọn ELSA Premium</span></h1>
+            {% else %}
+            <h1 class="welcome-title"><span>Cảm ơn bạn đã chọn gói Conversation Bundle</span></h1>
+            {% endif %}
             <div class="group-box">
                 <div class="box">
                     <div class="box-inner">

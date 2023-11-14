@@ -184,7 +184,7 @@ payment.payWithPayoo = function () {
             success: function (result) {
                 $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(result.order_for_payoo);
                 $('form#frmPayByPayoo input[name=CheckSum]').val(result.payoo_checksum);
-                $('#frmPayByPayoo').submit();
+                // $('#frmPayByPayoo').submit();
             }
         });
     }
