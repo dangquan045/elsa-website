@@ -526,11 +526,13 @@ class BaseVoucherPayment(BasePayment):
         #         "voucher": "VNTELGNTDMNDBGA2Q"
         #     }
         # }
-        
+        is_upgrade = False
         try:
             if "PREMIUM" in product_type:
                 membership = membership.split("_premium")[0]
-            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=True, site_code=site_code)
+                is_upgrade = True
+
+            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code)
             logger.info(f"auto redeem respones: {data}")
             if not data['is_error']:
                 return data['response']
