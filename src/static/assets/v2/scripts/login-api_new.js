@@ -306,11 +306,11 @@ var firebaseConfig = {
     measurementId: 'G-QKD8S98M2B',
 };
 
-firebase.initializeApp(firebaseConfig); // Initialize Firebase
+firebase.initializeApp(firebaseConfig); 
+const provider = new firebase.auth.GoogleAuthProvider();
 
 function SignInWithGoogle(type){
 
-const provider = new firebase.auth.GoogleAuthProvider();
 firebase.auth()
   .signInWithPopup(provider)
   .then((result) => {
@@ -329,6 +329,9 @@ firebase.auth()
     var email = error.email;
     // The firebase.auth.AuthCredential type that was used.
     var credential = error.credential;
+    console.log('googlerror')
+    console.log(errorCode)
+    console.log(errorMessage)
     // ...
   });
 }
