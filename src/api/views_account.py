@@ -83,7 +83,9 @@ class LoginView(View):
         password = data.get('password')
         finish_onboard = data.get('finish_onboard', False)
         facebook_token = data.get('facebook_token', '')
-        apple_token = data.get('apple_token', '')
+        apple_token = data.get('apple_code', '')
+        google_access_token = data.get('google_access_token', '')
+        google_id_token = data.get('google_id_token', '')
         server = data.get('server', '')
         user_ip = real_ip(request)
         country = get_ip(request)
@@ -121,6 +123,18 @@ class LoginView(View):
             body = {
                 'apple_token': apple_token,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
+            }
+        elif request_type == 'google_login':
+            if not google_access_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to login with google, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
+            body = {
+                'google_token': google_id_token,
+                'oauth_access_token': google_access_token,
+                'oauth_id_token': google_id_token,
             }
         else:
             if not email or not password:
@@ -245,7 +259,9 @@ class SignUp(LoginView):
         password = data.get('password')
         finish_onboard = data.get('finish_onboard', False)
         facebook_token = data.get('facebook_token', '')
-        apple_token = data.get('apple_token', '')
+        apple_token = data.get('apple_code', '')
+        google_access_token = data.get('google_access_token', '')
+        google_id_token = data.get('google_id_token', '')
         server = data.get('server', '')
         request_type = data.get('type')
 
@@ -290,6 +306,19 @@ class SignUp(LoginView):
             body = {
                 'apple_token': apple_token,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer',
+                "finish_onboard": finish_onboard
+            }
+        elif request_type == 'google_signup' or request_type == "google_login":
+            if not google_access_token:
+                return HttpResponse(
+                    json.dumps({'msg': ugettext('Fail to signup with google, please try again!')}),
+                    content_type='application/json',
+                    status=400
+                )
+            body = {
+                'google_token': google_id_token,
+                'oauth_access_token': google_access_token,
+                'oauth_id_token': google_id_token,
                 "finish_onboard": finish_onboard
             }
         else:

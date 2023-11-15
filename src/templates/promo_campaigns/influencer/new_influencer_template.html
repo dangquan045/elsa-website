@@ -11,7 +11,7 @@
 
     <link rel="preload" href="{% static "assets/v2/styles/pro-sub/bootstrap.min.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
     <!-- <link rel="preload" href="{% static "assets/v2/styles/style.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;"> -->
-    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211925" as="style" onload="this.rel='stylesheet';this.onload=null;">
     <!-- <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;"> -->
     <link rel="preload" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.rel='stylesheet';this.onload=null;">
@@ -374,7 +374,7 @@
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
 <!-- Modal Login-->
-{% include "vn/payment/section/login_api_form.html" %}
+{% include "promo_campaigns/section/login_api_form.html" %}
 <!-- Modal -->
 <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
@@ -613,6 +613,7 @@
         var t = $("#js-elsa-plan");
         t.find(".item.active").removeClass("active");
         $(".item").filter('[data-type="' + e + '"]').addClass("active");
+        if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
         $("#js-elsa-upgrade").modal("show");
 
         var email = getSessionEmail();

@@ -138,7 +138,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('payment_fail', null, null, null, null, 0, '', result.error.message || ''); 
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, '', result.error.message || ''); 
     } else {
         const membership = $('#stripe-form input[name="item_name"]').val();
         const token = result.token.id;
@@ -231,6 +231,7 @@ function stripeReadyHandler() {
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
+        if(window.paymentEventsTracking) paymentEventsTracking('payment_click');
         grecaptcha.ready(function () {
             grecaptcha.execute(reCAPTCHA_v3_site_key, {action: 'submit'}).then(function (token) {
                 reCAPTCHA_response = token;
@@ -500,7 +501,7 @@ function makeOnetimeRequest() {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(jqXhr.responseJSON.detail);
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('payment_fail', null, null, null, null, 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
         if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
             $('#pay-conflict-error').show();
         }
@@ -626,7 +627,7 @@ function makeSubscriptionRequest() {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(jqXhr.responseJSON.detail);
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('payment_fail', null, null, null, null, 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
         if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
             $('#pay-conflict-error').show();
         }
