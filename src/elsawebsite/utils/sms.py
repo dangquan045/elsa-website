@@ -107,10 +107,11 @@ class SMS:
                 _ = FPT.send_sms(phone[1:], message)
                 return _.status_code == 200
             else:
-                if not SMS.twilio(phone, message):
-                    logger.error(f"Twilio send sms fail: phone {phone} message {message}")
-                    return SMS.backup(phone, message)
-                return True
+                # if not SMS.twilio(phone, message):
+                #     logger.error(f"Twilio send sms fail: phone {phone} message {message}")
+                #     return SMS.backup(phone, message)
+                # return True
+                return SMS.backup(phone, message)
         except TwilioRestException:
             logger.exception(f'Twilio send sms error : phone {phone} message {message}')
             return SMS.backup(phone, message)

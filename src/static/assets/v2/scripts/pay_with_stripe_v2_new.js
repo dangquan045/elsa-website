@@ -164,7 +164,7 @@ function stripePaymentMethodHandler(result) {
 
         // if (membership.startsWith('lifetime_membership') || membership.startsWith('two_year')) {
         if (getPackageType(membership) == 'onetime') {
-            if (prices.promo.onetime[membership] && prices.promo.onetime[membership].is_promotion_applied) {
+            if (prices.promo && prices.promo.onetime && prices.promo.onetime[membership] && prices.promo.onetime[membership].is_promotion_applied) {
                 json['promotion_code'] =  prices.promo.code.code || ''
                 json['promotion_token'] = prices.promo.onetime[membership].promotion_token
             }
@@ -177,7 +177,7 @@ function stripePaymentMethodHandler(result) {
             req.setData(type, ONETIME_PAYMENT.token, onetime_json);
             req.post();
         } else {
-            if (prices.promo.subscription[membership] && prices.promo.subscription[membership].is_promotion_applied) {
+            if (prices.promo && prices.promo.subscription && prices.promo.subscription[membership] && prices.promo.subscription[membership].is_promotion_applied) {
 
                 json['promotion_code'] =  prices.promo.code.code || ''
                 json['promotion_token'] = prices.promo.subscription[membership].promotion_token
