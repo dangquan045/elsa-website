@@ -1,0 +1,184 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+<script src= "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js"> </script> 
+<script src= "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js"> </script> 
+<style>
+    .grecaptcha-badge { visibility: hidden; }
+</style>
+<div class="elsa-modal modal fade" id="js-elsa-signup" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+                <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto" style="display: none;">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+                    <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Create a free account' %}</h4>
+                    <p class="decs" style="margin-top: 2px;">
+                        {% trans 'This is the same account you use for the ELSA app.' %}<br/>
+                        {% trans 'Already have an account?' %}&nbsp;
+                        <a href="#" id="change2-login-btn">{% trans 'Login' %}</a>
+                    </p>
+
+                     <!-- google signup -->
+                     <form action="/app/signup" method="post" id="google_signup">
+                        <input type="hidden" id="google_signup_access_token" name="google_access_token">
+                        <input type="hidden" id="google_signup_id_token" name="google_id_token">
+                        <div id="RecaptchaField6" class="g-recaptcha"></div>
+                    </form>
+                    <button id="google-signup-btn"
+                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                            onclick="SignInWithGoogle('signup');">
+                        <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
+                        {% trans 'Sign up with Google' %}
+                    </button>
+                    <!-- google signup -->
+
+                     <!-- apple signup -->
+                     <form action="/app/signup" method="post" id="apple_signup">
+                        <input type="hidden" id="apple_signup_token" name="apple_token">
+                        <input type="hidden" id="apple_signup_code" name="apple_code">
+                        <div id="RecaptchaField8" class="g-recaptcha"></div>
+                    </form>
+                    <button id="apple-signup-btn"
+                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                            onclick="signInWithApple();">
+                        <img src="{% static "assets/v2/images/apple-logo-new.png" %}" alt="" class="apple-logo mr-2"/>
+                        {% trans 'Sign up with Apple' %}
+                    </button>
+                    <!-- apple signup -->
+
+                    <!-- facebook signup -->
+                    <form action="/app/signup" method="post" id="fb_signup">
+                        <input type="hidden" id="fb_signup_token" name="facebook_token">
+                        <div id="RecaptchaField4" class="g-recaptcha"></div>
+                    </form>
+                    <button id="facebook-signup-btn"
+                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                            onclick="checkLoginState('signup');">
+                        <img src="{% static "assets/v2/images/fb-logo-new.png" %}" alt="" class="facebook-logo mr-2"/>
+                        {% trans 'Sign up with facebook' %}
+                    </button>
+                    <!-- facebook signup -->
+                    
+                    <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
+                    <!-- email signup -->
+                    <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
+                        <form id="signup-form" method="POST" style="width:100%;">
+                            <input type="hidden" name="finish_onboard" value="false">
+                            <input type="hidden" class="server" name="server">
+                            <div class="input-group">
+                                <input type="text" class="form-control my-2" id="signup_username"
+                                       placeholder="{% trans 'Name' %}" name="username" autofocus>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
+                                       name="email" id="signup_email" required="required">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control my-2 password"
+                                       placeholder="{% trans 'Your password' %}" required="required"
+                                       id="signup_password" name="password" minlength="8">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control my-2 password"
+                                       placeholder="{% trans 'Confirm your password' %}" required="required"
+                                       id="confirm_signup_password" name="confirm_password" minlength="8">
+                            </div>
+                            <div id="RecaptchaField2" class="g-recaptcha"></div>
+                        </form>
+                        <p class="footer-signup" style="width: 60%; margin:auto; font-size: 13px; margin-top:32px; text-align: center;">
+                            {% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}
+                        </p>
+                        <div class="alert alert-danger" role="alert" id="signup-error" style="margin-bottom:0px;display:none;"></div>
+                        <button type="submit" id="signup-btn" style="margin-top: 12px;"
+                                class="screen-btn btn btn-cta btn-info btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto">
+                            {% trans 'Create My Free Account' %}
+                        </button>
+                    </div>
+                    <!-- email signup -->
+                </div>
+                <!-- login container start -->
+                <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+                    <h4 class="font-weight-semibold title">{% trans 'Login to your account' %}</h4>
+                    <p class="decs" style="margin-top: 2px;">
+                        {% trans "Don't have an account?" %}&nbsp;
+                        <a href="#" id="change2-signup-btn">{% trans 'Sign Up' %}</a>
+                    </p>
+                    
+                    <!-- google login -->
+                    <form action="/app/signup" method="post" id="google_login">
+                        <input type="hidden" id="google_login_access_token" name="google_access_token">
+                        <input type="hidden" id="google_login_id_token" name="google_id_token">
+                        <div id="RecaptchaField5" class="g-recaptcha"></div>
+                    </form>
+                    <button id="google-login-btn"
+                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                            onclick="SignInWithGoogle('login');">
+                        <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
+                        {% trans 'Login with Google' %}
+                    </button>
+                     <!-- google login -->
+
+                    <!-- apple login -->
+                    <form action="/app/signup" method="post" id="apple_login">
+                        <input type="hidden" id="apple_login_token" name="apple_token">
+                        <input type="hidden" id="apple_login_code" name="apple_code">
+                        <div id="RecaptchaField7" class="g-recaptcha"></div>
+                    </form>
+                    <button id="apple-login-btn"
+                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                            onclick="signInWithApple();">
+                        <img src="{% static "assets/v2/images/apple-logo-new.png" %}" alt="" class="apple-logo mr-2"/>
+                        {% trans 'Login with Apple' %}
+                    </button>
+                    <!-- apple login -->
+
+                    <!-- facebook login -->
+                    <form action="/app/signup" method="post" id="facebook_login">
+                        <input type="hidden" id="fb_login_token" name="facebook_token">
+                        <div id="RecaptchaField3" class="g-recaptcha"></div>
+                    </form>
+                    <button id="facebook-login-btn"
+                            class="screen-btn social-btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
+                            onclick="checkLoginState('login');">
+                        <img src="{% static "assets/v2/images/fb-logo-new.png" %}" alt="" class="facebook-logo mr-2"/>
+                        {% trans 'Login with facebook' %}
+                    </button>
+                    <!-- facebook login -->
+
+                    <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
+                    <!-- email signup -->
+                    <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
+                        <form id="login-form" method="POST" name="login" style="width:100%;">
+                            <div class="input-group">
+                                <input type="email" class="form-control my-2" placeholder="{% trans 'Your email' %}"
+                                       name="email" id="login_email" required="required">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control my-2 password"
+                                       placeholder="{% trans 'Your password' %}" required="required"
+                                       id="login_password" name="password" minlength="6">
+                            </div>
+                            <div id="RecaptchaField1" class="g-recaptcha"></div>
+                        </form>
+                        <div class="alert alert-danger" role="alert" id="login-error" style="margin-top:1rem;display:none;"></div>
+                        <button type="submit" id="login-btn" style="margin-top: 12px;"
+                                class="screen-btn btn btn-cta btn-info btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto">
+                            {% trans 'Login' %}
+                        </button>
+                    </div>
+                    <!-- email signup -->
+                </div>
+                <!-- login container end -->
+            </div>
+        </div>
+    </div>
+    <div id="form-submited-current" data-name="form-submited-current" data-active=""></div>
+</div>
