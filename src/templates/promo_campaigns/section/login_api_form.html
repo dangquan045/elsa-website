@@ -3,7 +3,8 @@
 {% load humanize %}
 {% load ui_filters %}
 <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
-<script src="https://apis.google.com/js/api.js?onload=onLibraryLoaded" async defer></script>
+<script src= "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js"> </script> 
+<script src= "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js"> </script> 
 <style>
     .grecaptcha-badge { visibility: hidden; }
 </style>
@@ -26,12 +27,13 @@
 
                      <!-- google signup -->
                      <form action="/app/signup" method="post" id="google_signup">
-                        <input type="hidden" id="google_signup_token" name="google_token">
+                        <input type="hidden" id="google_signup_access_token" name="google_access_token">
+                        <input type="hidden" id="google_signup_id_token" name="google_id_token">
                         <div id="RecaptchaField6" class="g-recaptcha"></div>
                     </form>
                     <button id="google-signup-btn"
                             class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
-                            onclick="onSignInClicked('signup');">
+                            onclick="SignInWithGoogle('signup');">
                         <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
                         {% trans 'Sign up with Google' %}
                     </button>
@@ -112,12 +114,13 @@
                     
                     <!-- google login -->
                     <form action="/app/signup" method="post" id="google_login">
-                        <input type="hidden" id="google_login_token" name="google_token">
+                        <input type="hidden" id="google_login_access_token" name="google_access_token">
+                        <input type="hidden" id="google_login_id_token" name="google_id_token">
                         <div id="RecaptchaField5" class="g-recaptcha"></div>
                     </form>
                     <button id="google-login-btn"
                             class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
-                            onclick="onSignInClicked('login');">
+                            onclick="SignInWithGoogle('login');">
                         <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
                         {% trans 'Login with Google' %}
                     </button>

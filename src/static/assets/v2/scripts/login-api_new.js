@@ -4,6 +4,8 @@ var widget3;
 var widget4;
 var widget5;
 var widget6;
+var widget7;
+var widget8;
 var sitekey = '6LdEoIQbAAAAAK_VnAw-BhV3n6EF3oatoFcPgvTW';
 function slog(level, message) {
     try {
@@ -292,28 +294,56 @@ document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 //apple login end
 
 //google login
-function onLibraryLoaded() {
-    gapi.load('auth2', function() {
-        gapi.auth2.init({
-            client_id: 'YOUR_CLIENT_ID.apps.googleusercontent.com',
-            scope: 'profile'
-        })
-    })
+
+var firebaseConfig = {
+    apiKey: 'AIzaSyAL5KBZcTHro5PyD6pUxouywOHHgryKSwU',
+    authDomain: 'elsa-app-bd2f8.firebaseapp.com',
+    databaseURL: 'https://elsa-app-bd2f8.firebaseio.com',
+    projectId: 'elsa-app-bd2f8',
+    storageBucket: 'elsa-app-bd2f8.appspot.com',
+    messagingSenderId: '413683105247',
+    appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
+    measurementId: 'G-QKD8S98M2B',
+};
+
+firebase.initializeApp(firebaseConfig); 
+const provider = new firebase.auth.GoogleAuthProvider();
+
+function SignInWithGoogle(type){
+
+firebase.auth()
+  .signInWithPopup(provider)
+  .then((result) => {
+    /** @type {firebase.auth.OAuthCredential} */
+    var credential = result.credential;
+    console.log(result)
+    console.log('credential')
+    console.log(credential)
+    // This gives you a Google Access Token. You can use it to access the Google API.
+    var token = credential.accessToken;
+    var id_token = credential.idToken;
+    handleGoogleLoginSuccess(token, id_token, type)
+
+  }).catch((error) => {
+    // Handle Errors here.
+    var errorCode = error.code;
+    var errorMessage = error.message;
+    // The email of the user's account used.
+    var email = error.email;
+    // The firebase.auth.AuthCredential type that was used.
+    var credential = error.credential;
+    console.log('googlerror')
+    console.log(errorCode)
+    console.log(errorMessage)
+    // ...
+  });
 }
 
-function onSignInClicked(type) {
-    gapi.load('auth2', function() {
-        gapi.auth2.signIn().then(function(googleUser) {
-            handleGoogleLoginSuccess(googleUser, type)
-        }, function(error) {
-            console.log('user failed to sign in')
-        })
-    })
-}
-
-function handleGoogleLoginSuccess(googleUser, type) {
-    document.getElementById('google_login_token').value = googleUser.getAuthResponse().id_token;
-    document.getElementById('google_signup_token').value = googleUser.getAuthResponse().id_token;
+function handleGoogleLoginSuccess(accessToken, idToken, type) {
+    document.getElementById('google_login_access_token').value = accessToken;
+    document.getElementById('google_signup_access_token').value = accessToken;
+    document.getElementById('google_login_id_token').value = idToken;
+    document.getElementById('google_signup_id_token').value = idToken;
     if (type === "login") {
         grecaptcha.execute(widget5);
     } else if (type === "signup") {
@@ -458,7 +488,8 @@ function googleSubmitSignupForm(captcha_token) {
         email: '',
         type: 'google_signup',
         finish_onboard: false,
-        google_token: document.getElementById('google_signup_token').value,
+        google_access_token: document.getElementById('google_signup_access_token').value,
+        google_id_token: document.getElementById('google_signup_id_token').value,
         server: '',
         token: captcha_token,
     }), '', 'confirmed_signup', 'google')
@@ -473,7 +504,8 @@ function googleSubmitLoginForm(captcha_token) {
         email: '',
         type: 'google_login',
         finish_onboard: false,
-        google_token: document.getElementById('google_login_token').value,
+        google_access_token: document.getElementById('google_login_access_token').value,
+        google_id_token: document.getElementById('google_login_id_token').value,
         server: '',
         token: captcha_token,
     }), '', 'confirmed_login', 'google')
