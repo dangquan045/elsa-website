@@ -66,6 +66,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, '', result.error.message || ''); 
     } else {
         var _package = $('#stripe-form input[name="item_name"]').val();
         var token = result.token.id;
@@ -187,6 +188,7 @@ var payWithCard = function (json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
                 $('#pay-conflict-error').show();
             }
@@ -221,6 +223,7 @@ var payWithCardSubscription = function (token, json) {
             stopLoadingL();
             unlockStripeSubmit();
             showPayErrorAlert(jqXhr.responseJSON.detail);
+            if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, jqXhr.responseJSON.error_code || '', jqXhr.responseJSON.detail || '');
             if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
                 $('#pay-conflict-error').show();
             }
@@ -305,6 +308,7 @@ var onetimeStripeOrder = function (token) {
             stopLoadingL();
             unlockStripeSubmit();
             showUpgradeErrorModal();
+            if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, _xhr.responseJSON.error_code || '', _xhr.responseJSON.detail || '');
         });
     }
 };
@@ -332,6 +336,7 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
         }
     }).fail(function (_xhr, _status, _error) {
         showUpgradeErrorModal();
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, _xhr.responseJSON.error_code || '', _xhr.responseJSON.detail || '');
     });
 };
 
@@ -349,6 +354,7 @@ function getProducts(membership) {
         // console.log(prices.subscription, _membership);
         showUpgradeErrorModal();
         trackingError({errorMessage: "Package does not exist in subscription: " + _membership});
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0,  'DEFAULT', "Package does not exist in subscription: " + _membership);
     }
 }
 
@@ -382,6 +388,8 @@ function getPayments() {
         },
     }).fail(function (_xhr, _status, _error) {
         showUpgradeErrorModal();
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, _xhr.responseJSON.error_code || '', _xhr.responseJSON.detail || '');
+        
     });
 }
 
