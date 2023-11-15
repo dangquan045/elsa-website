@@ -214,6 +214,7 @@ var goToCheckoutPage = function() {
     //     return;
     // }
     // $("#js-elsa-signup").modal('hide');
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     var base_payment_url;
     if (ENVIRON != 'PROD') {
         base_payment_url = 'https://web-stag.elsanow.co'
@@ -262,6 +263,7 @@ var logOut = function () {
 
 
 function redirectToProfilePage() {
+    if(window.sendGTMEvent) sendGTMEvent('load_profile_page');
     let url = `/profile/`;
     url = `/${window.LANGUAGE_CODE||'en'}/profile/`;
     window.location.href = url;
