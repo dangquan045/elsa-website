@@ -149,7 +149,7 @@ class LoginView(View):
         except:
             print(f'Fail to request login server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        # print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 res = json.loads(response.text)
