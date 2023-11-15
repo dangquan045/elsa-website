@@ -136,6 +136,7 @@ var stripeReadyHandler = function () {
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
+        if(window.paymentEventsTracking) paymentEventsTracking('payment_click');
         grecaptcha.ready(function () {
             grecaptcha.execute(reCAPTCHA_v3_site_key, {action: 'submit'}).then(function (token) {
                 reCAPTCHA_response = token;
