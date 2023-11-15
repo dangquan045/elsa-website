@@ -125,7 +125,7 @@ class LoginView(View):
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
             }
         elif request_type == 'google_login':
-            if not google_access_token:
+            if not google_id_token:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to login with google, please try again!')}),
                     content_type='application/json',
@@ -133,8 +133,7 @@ class LoginView(View):
                 )
             body = {
                 'google_token': google_id_token,
-                'oauth_access_token': google_access_token,
-                'oauth_id_token': google_id_token,
+                "google_client_id": "111373558431945137776"
             }
         else:
             if not email or not password:
@@ -150,7 +149,7 @@ class LoginView(View):
         except:
             print(f'Fail to request login server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-        # print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 res = json.loads(response.text)
@@ -309,7 +308,7 @@ class SignUp(LoginView):
                 "finish_onboard": finish_onboard
             }
         elif request_type == 'google_signup' or request_type == "google_login":
-            if not google_access_token:
+            if not google_id_token:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to signup with google, please try again!')}),
                     content_type='application/json',
@@ -317,8 +316,7 @@ class SignUp(LoginView):
                 )
             body = {
                 'google_token': google_id_token,
-                'oauth_access_token': google_access_token,
-                'oauth_id_token': google_id_token,
+                "google_client_id": "111373558431945137776",
                 "finish_onboard": finish_onboard
             }
         else:
