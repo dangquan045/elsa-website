@@ -315,13 +315,10 @@ firebase.auth()
   .signInWithPopup(provider)
   .then((result) => {
     /** @type {firebase.auth.OAuthCredential} */
-    var credential = result.credential;
-    console.log(result)
-    console.log('credential')
-    console.log(credential)
+    var user = result.user.toJSON();
     // This gives you a Google Access Token. You can use it to access the Google API.
-    var token = credential.accessToken;
-    var id_token = credential.idToken;
+    var token = '';
+    var id_token = user.stsTokenManager.accessToken;
     handleGoogleLoginSuccess(token, id_token, type)
 
   }).catch((error) => {
@@ -329,9 +326,7 @@ firebase.auth()
     var errorCode = error.code;
     var errorMessage = error.message;
     // The email of the user's account used.
-    var email = error.email;
-    // The firebase.auth.AuthCredential type that was used.
-    var credential = error.credential;
+    // var email = error.email;
     console.log('googlerror')
     console.log(errorCode)
     console.log(errorMessage)
