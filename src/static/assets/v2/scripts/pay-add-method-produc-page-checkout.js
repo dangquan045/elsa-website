@@ -28,7 +28,7 @@ function selectOriginPackage(package) {
 
 function selectPackageGeneral(package) {
     var membership = package;
-    if(window.sendGTMEvent) sendGTMEvent(package+'selected');
+    if(window.sendGTMEvent) sendGTMEvent(package+'-selected');
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
@@ -304,7 +304,7 @@ var afterLoginCallback = async function () {
     if(profile.type == 'login') {
         if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
         if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-    else {
+    } else {
         if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
         if(window.sendGTMEvent) sendGTMEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
     }
