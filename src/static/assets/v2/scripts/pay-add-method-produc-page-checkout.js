@@ -28,6 +28,7 @@ function selectOriginPackage(package) {
 
 function selectPackageGeneral(package) {
     var membership = package;
+    if(window.sendGTMEvent) sendGTMEvent(package+'-selected');
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
@@ -196,6 +197,7 @@ var showModal = function () {
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 
     var email = getSessionEmail();
@@ -212,6 +214,7 @@ var goToCheckoutPage = function() {
     //     return;
     // }
     // $("#js-elsa-signup").modal('hide');
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     var base_payment_url;
     if (ENVIRON != 'PROD') {
         base_payment_url = 'https://web-stag.elsanow.co'
@@ -243,6 +246,7 @@ var showLoginModal = function () {
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
+        if(window.sendGTMEvent) sendGTMEvent('login_popup');
     } else {
         $("#js-elsa-signup").modal('hide');
         // showModal();
@@ -259,6 +263,7 @@ var logOut = function () {
 
 
 function redirectToProfilePage() {
+    if(window.sendGTMEvent) sendGTMEvent('load_profile_page');
     let url = `/profile/`;
     url = `/${window.LANGUAGE_CODE||'en'}/profile/`;
     window.location.href = url;
@@ -294,9 +299,16 @@ var afterLoginCallback = async function () {
     if (code == 'free') {
         goToCheckoutPage();
     } else if (code == 'pro' || code == 'premium') {
-        var profile = getSessionProfile();
-        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
         redirectToProfilePage();
+    }
+
+    var profile = getSessionProfile();
+    if(profile.type == 'login') {
+        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+        if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+    } else {
+        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
+        if(window.sendGTMEvent) sendGTMEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
     }
 }
 
@@ -341,3 +353,4 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
 $("document").ready(function () {
     $(".select-plan").on("click", showLoginModal);
 });
+
