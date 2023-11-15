@@ -179,7 +179,6 @@ class BasePayment(View, Converter):
             is_upgrade = kwargs.get('is_upgrade', False)
             subject, from_email = 'Welcome to ELSA Speak', settings.EMAIL_HOST_USER
             to_list = [parse.unquote(to_email), self.to_email]
-            print(f"send email: product_type = {kwargs.get('product_type')}")
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
@@ -531,6 +530,7 @@ class BaseVoucherPayment(BasePayment):
         try:
             if "PREMIUM" in product_type:
                 membership = membership.split("_premium")[0]
+            if "PREMIUM" in product_type or "ELSA_SPEAK" == product_type:
                 is_upgrade = True
 
             data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code)

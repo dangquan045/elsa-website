@@ -1345,28 +1345,28 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         membership_ = list(memberships.keys())[0]
         product_type = product_code_to_product_type(membership_, None)
         # auto redeem.
-        # try:
-        #     voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type, site_code)
-        #     logger.info(f"voucher info: {voucher_info}")
-        #     if voucher_info:
-        #         voucher_list = voucher_info.get('voucher', '').split(', ')
-        #     else:
-        #         logger.error("can not auto redeem")
-        #         voucher_list = ['']
-        # except:
-        #     logger.error("can not auto redeem")
-        #     voucher_list = ['']
+        try:
+            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type, site_code)
+            logger.info(f"voucher info: {voucher_info}")
+            if voucher_info:
+                voucher_list = voucher_info.get('voucher', '').split(', ')
+            else:
+                logger.error("can not auto redeem")
+                voucher_list = ['']
+        except:
+            logger.error("can not auto redeem")
+            voucher_list = ['']
 
-        # package_dict[membership_] = {
-        #             'quantity': quantity,
-        #             'price': int(int(amount)/quantity),
-        #             'amount': before_external_voucher_amount,
-        #             'currency': currency,
-        #             'vouchers': voucher_list,
-        #             'product_type': product_type,
-        #             'usd': before_external_voucher_usd_amount,
-        #             'usd_ratio': ratio
-        #         }
+        package_dict[membership_] = {
+                    'quantity': quantity,
+                    'price': int(int(amount)/quantity),
+                    'amount': before_external_voucher_amount,
+                    'currency': currency,
+                    'vouchers': voucher_list,
+                    'product_type': product_type,
+                    'usd': before_external_voucher_usd_amount,
+                    'usd_ratio': ratio
+                }
 
         self.send_email(customer_name, customer_email, [],
                         discount_code, customer_country,
@@ -1374,7 +1374,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
                         is_upgrade=True, product_type=product_type
         )
-        return None
         
         if phone and customer_country == 'VN':
             try:
@@ -1459,9 +1458,9 @@ class MomoReturn(BasePaymentMultiVN):
         # page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         data_get = request.GET.dict()
-        # if not self.check_signature(data_get):
-        #     return render(request, fail_template,
-        #                   {"error_message": "Your payment did not go through. Please try again"})
+        if not self.check_signature(data_get):
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
         errorCode = data_get.get(self.code_result_key, '')
         order_id = data_get.get('orderId', '')
         amount = data_get.get('amount', '')
@@ -1522,9 +1521,9 @@ class MomoReturn(BasePaymentMultiVN):
         order_no = data_post.get('orderId', '')
         amount = data_post.get('amount', '')
 
-        # if not self.check_signature(data_post):
-        #     return render(request, page_template,
-        #                   {"error_message": "Signature invalid! Please try again"})
+        if not self.check_signature(data_post):
+            return render(request, page_template,
+                          {"error_message": "Signature invalid! Please try again"})
         if str(errorCode) == '0':
             return self.process_successful_case(request, order_no, amount, data_post)
         else:
