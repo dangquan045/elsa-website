@@ -533,8 +533,7 @@ class BaseVoucherPayment(BasePayment):
             if "PREMIUM" in product_type or "ELSA_SPEAK" == product_type:
                 is_upgrade = True
             if "AI_ROLE_PLAY_SA" == product_type:
-                if "lifetime" in membership:
-                    membership = membership.split("lifetime_membership_")[1]
+                membership = membership.split("_ai_role_play_sa")[0]
 
             data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code)
             logger.info(f"auto redeem respones: {data}")
