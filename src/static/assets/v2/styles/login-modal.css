@@ -94,6 +94,7 @@
     margin-bottom: 1rem;
     border: 1px solid transparent;
     border-radius: .25rem;
+    width: 100%;
 }
 
 
@@ -107,7 +108,12 @@
     #js-elsa-signup .btn,
     #js-elsa-signin .btn {
         width: 80%;
-        height: 56px;
+        height: 38px;
+    }
+
+    .social-btn {
+        margin-top: 0.75rem;
+        font-size: 0.75rem;
     }
 
     #signup-btn {
