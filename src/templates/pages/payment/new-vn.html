@@ -334,7 +334,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <li>Để luyện tập với <strong>ELSA AI</strong>, hãy quét mã QR ngay</li>
                             <li>Xem video hướng dẫn nhanh ngay <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">tại đây</a></a>.</li>
                         </ul>
-                        <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
+                        <div class="qr-code">
+                            {% if 'PREMIUM' in product_types %}
+                            <img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162">
+                            {% else %}
+                            <img class="desktop" src="{% static 'assets/v2/images/conversation-qr-code.png' %}" alt="" width="162">
+                            {% endif %}
+                            <a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a>
+                        </div>
                     </div>
                 </div>
                 <div class="box">
