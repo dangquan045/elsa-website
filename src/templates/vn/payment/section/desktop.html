@@ -121,7 +121,7 @@
                         <p id="discount"></p>
                     </div>
                 </div>
-                {% if is_upgrade %}
+                {% if is_upgrade and unused_money > 0 %}
                 <div class="row">
                     <div class="col-xs-8">
                         <div class="tooltip-wrapper">Số dư tài khoản: <span class="exclamation" data-toggle="tooltip" data-placement="top" title="Số dư còn lại của bạn sẽ được áp dụng cho việc nâng cấp Premium"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">

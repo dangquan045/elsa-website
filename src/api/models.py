@@ -667,7 +667,7 @@ class FreeVoucherPhoneLimit(ElsaModel):
     unique_fields = ['phone', 'campaign', 'membership']
     phone = models.CharField(max_length=30)
     campaign = models.CharField(max_length=30)
-    membership = models.CharField(max_length=30)
+    membership = models.CharField(max_length=100)
     sms_number = models.CharField(max_length=8)
     voucher = models.CharField(max_length=60, null=True, blank=True)
 

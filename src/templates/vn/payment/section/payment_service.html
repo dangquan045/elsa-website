@@ -86,6 +86,8 @@
                 'phone': "{{phone}}",
                 'crm_id': RECORD_ID,
                 'name': "{{name}}",
+                'site_code': typeof site_code !== 'undefined' ? site_code : '',
+                'session_token': localStorage.getItem('session_token'),
                 'type': "{{type}}",
                 'method': method,
                 'external_provider': external_provider,
