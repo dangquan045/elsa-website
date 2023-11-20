@@ -308,6 +308,7 @@ var firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig); 
 const provider = new firebase.auth.GoogleAuthProvider();
+provider.addScope('https://www.googleapis.com/auth/userinfo.email');
 
 function SignInWithGoogle(type){
 
@@ -315,11 +316,13 @@ firebase.auth()
   .signInWithPopup(provider)
   .then((result) => {
     /** @type {firebase.auth.OAuthCredential} */
+    console.log(result)
     var user = result.user.toJSON();
     // This gives you a Google Access Token. You can use it to access the Google API.
-    var token = '';
+    var email = result.additionalUserInfo.profile.email || '';
     var id_token = user.stsTokenManager.accessToken;
-    handleGoogleLoginSuccess(token, id_token, type)
+    additionalUserInfo
+    handleGoogleLoginSuccess(email, id_token, type)
 
   }).catch((error) => {
     // Handle Errors here.
@@ -334,9 +337,9 @@ firebase.auth()
   });
 }
 
-function handleGoogleLoginSuccess(accessToken, idToken, type) {
-    document.getElementById('google_login_access_token').value = accessToken;
-    document.getElementById('google_signup_access_token').value = accessToken;
+function handleGoogleLoginSuccess(email, idToken, type) {
+    document.getElementById('google_login_access_token').value = email;
+    document.getElementById('google_signup_access_token').value = email;
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
     if (type === "login") {
@@ -480,10 +483,10 @@ function googleSubmitSignupForm(captcha_token) {
     submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
         password: '',
         username: '',
-        email: '',
+        // email: '',
         type: 'google_signup',
         finish_onboard: false,
-        google_access_token: document.getElementById('google_signup_access_token').value,
+        email: document.getElementById('google_signup_access_token').value,
         google_id_token: document.getElementById('google_signup_id_token').value,
         server: '',
         token: captcha_token,
@@ -496,10 +499,10 @@ function googleSubmitLoginForm(captcha_token) {
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
         password: '',
         username: '',
-        email: '',
+        // email: '',
         type: 'google_login',
         finish_onboard: false,
-        google_access_token: document.getElementById('google_login_access_token').value,
+        email: document.getElementById('google_login_access_token').value,
         google_id_token: document.getElementById('google_login_id_token').value,
         server: '',
         token: captcha_token,
