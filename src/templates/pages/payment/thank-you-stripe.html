@@ -722,7 +722,6 @@
 
     <script type="text/javascript">
         function showProductPageContent() {
-            console.log('showProductPageContent');
             let source_url = localStorage.getItem('source_url');
             let _session = JSON.parse(localStorage.getItem("session_token"));
             let lead_source =_session!=null?_session.lead_source:null;
@@ -742,7 +741,6 @@
             }
         }
         function shareASaleEvent(transaction_id, amount) {
-            console.log('shareASaleEvent')
             const img = document.createElement('img');
             img.src = "https://www.shareasale.com/sale.cfm?tracking=" + transaction_id + "&amount=" + amount + "&merchantID=121670&transtype=sale";
             img.width = 1;
@@ -835,7 +833,6 @@
         };
 
         var getSubPaymentDetail = function () {
-            console.log('getSubPaymentDetail');
             var subId = getParameterByName('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -852,7 +849,6 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
-                        localStorage.setItem('selected_package', data.product_type);
                         if (data.status === 'active') {
                             var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
                             amount = amt;
@@ -862,8 +858,6 @@
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkLeadSourceByOrder(data.order_id, amt);
-                            console.log('data',data);
-                            console.log('data.p',data.product_type);
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
@@ -899,7 +893,6 @@
 
         var getPaymentDetail = function () {
             // loadingL();
-            console.log('getPaymentDetail');
             var paymentId = getRawParams('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -915,7 +908,6 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
-                        localStorage.setItem('selected_package', data.product_type);
                         if (data.status == 'failed') {
                             $('.failed').show();
                             stopLoadingL();
@@ -932,7 +924,6 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
-                        console.log('data',data.product_type);
                         if(data.product_type == 'ai_role_play_sa') showConversationBundleThankYouPage();
                         // stopLoadingL();
                         
@@ -949,7 +940,6 @@
         };
 
         var checkVoucherCreated = function () {
-            console.log('checkVoucherCreated');
             var paymentId = getParameterByName('id');
             var orderId = getParameterByName('order_id');
             if (paymentId != '') {
@@ -985,7 +975,6 @@
         };
 
         var show_voucher = function (data) {
-            console.log('show_voucher');
             $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
