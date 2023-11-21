@@ -933,6 +933,7 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
+                        console.log('data',data.product_type);
                         if(data.product_type == 'ai_role_play_sa') showConversationBundleThankYouPage();
                         // stopLoadingL();
                         
