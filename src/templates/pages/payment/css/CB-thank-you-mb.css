@@ -1,4 +1,4 @@
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 840px) {
     .success-text {
         font-size: 24px;
     }
@@ -7,5 +7,24 @@
     }
     .flex-column-mb {
         flex-direction: column;
+    }
+    .px-title {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .justify-space-between-mb {
+        justify-content: space-between;
+    }
+    .center-mb {
+        text-align: center;
+    }
+    .success-img {
+        width: 290px;
+    }
+    .logo-mb {
+        width: 116px;
+    }
+    .download-app {
+        display: unset;
     }
 }
