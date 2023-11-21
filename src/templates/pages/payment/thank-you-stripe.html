@@ -367,10 +367,11 @@
             .product-page-text .desktop {
                 display: none;
             }
-
-
         }
+        {% include "pages/payment/css/CB-thank-you-mb.css" %}
+        {% include "pages/payment/css/CB-thank-you.css" %}
     </style>
+
 {% endblock %}
 {% block scriptGTM %}
 {% endblock %}
@@ -438,11 +439,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="row download-below-text" style="display: inline-block; align-items: center;">
+                <div class="row download-below-text" style="display: none; align-items: center;">
                     {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank" style="color:#3CADFF;text-decoration: none;"> see the instruction here.</a>{% endblocktrans %}
                 </div>
                 </br>
-                <div class="row download-below-sub-text" style="display: inline-block; align-items: center;">
+                <div class="row download-below-sub-text" style="display: none; align-items: center;">
                     {% trans 'If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %} 
                 </div>
             </div>
@@ -483,41 +484,53 @@
             </div>
         </div>
     </div>
-    <div id="cb_purchase_success">
-        <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success">
-        <h1>{% blocktrans %}Let's advance your English speaking skills</br> 
+    <div id="cb_purchase_success" class="flex flex-column align-center px-16 none">
+        <div class="flex w-100 justify-around justify-space-between-mb">
+            <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
+            <a href="/en/profile" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M18.7071 6.70711C19.0976 6.31658 19.0976 5.68342 18.7071 5.29289C18.3166 4.90237 17.6834 4.90237 17.2929 5.29289L12 10.5858L6.70711 5.29289C6.31658 4.90237 5.68342 4.90237 5.29289 5.29289C4.90237 5.68342 4.90237 6.31658 5.29289 6.70711L10.5858 12L5.29289 17.2929C4.90237 17.6834 4.90237 18.3166 5.29289 18.7071C5.68342 19.0976 6.31658 19.0976 6.70711 18.7071L12 13.4142L17.2929 18.7071C17.6834 19.0976 18.3166 19.0976 18.7071 18.7071C19.0976 18.3166 19.0976 17.6834 18.7071 17.2929L13.4142 12L18.7071 6.70711Z" fill="#8F8EA1"/>
+                </svg>
+            </a>
+        </div>
+        <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img">
+        <h1 class="success-text px-title">{% blocktrans %}Let's advance your English speaking skills
             with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
-        <div>
-            <div>
-                <div>
-                    <p>
-                        {% trans 'To practice with ELSA AI, scan the QR code.' %}
+        <div class="flex gap-24 max-912 flex-column-mb">
+            <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
+                <div class="flex flex-column gap-16">
+                    <p class="black text list-item m-0 mx-16">
+                        {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
                     </p>
-                    <p>
-                        {% blocktrans %}Get started with <a>a quick tutorial video here.</a>{% endblocktrans %}
+                    <p class="black text list-item m-0 mx-16">
+                        {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
                     </p>
                 </div>
-                <div class="self-center col-md-12" id="QRcode1">
-                    <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
+                <div id="QRcode1">
+                    <!--<img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">-->
+                    <a id="download-app" href="https://elsa.onelink.me/XqyY/DiscoverTab" target="_blank" class="none">
+                        <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple1" alt="apple" class="none">
+                        <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google1" alt="google" class="none">
+                    </a>
                 </div>
             </div>
-            <div>
-                <p>
-                    {% trans 'To practice with Speech Analyzer, click this button.' %}
+            <div class="flex justify-center align-stretch flex-column gap-16 success-box">
+                <p class="black text list-item m-0 mx-40 mx-28-mb">
+                    {% blocktrans %}To practice with <b>Speech Analyzer</b>, click this button.{% endblocktrans %}
                 </p>
-                <p>
-                    {% blocktrans %}<a>Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
+                <p class="black text list-item m-0 mx-40 mx-28-mb">
+                    {% blocktrans %}<a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank" class="blue underline">Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
                 </p>
-                <a>
+                <a href="" class="button decoration-none">
                     {% trans 'Open Speech Analyzer' %}
                 </a>
             </div>
         </div>
-        <p>
-            {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a>
+        <p class="light-black text m-0 mt-24 center-mb">
+            {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank" class="blue decoration-none">
                 see the instruction here.</a>{% endblocktrans %}
         </p>
-        <p>
+        <p class="orange text-small italic m-0 mt-8 center-mb">
             {% trans '*If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
         </p>
     </div>
@@ -663,11 +676,52 @@
                 }
             }
         }
+
+        function DynamicQRcodeGeneratorProLT() {
+            var object = JSON.parse(localStorage.getItem('session_token'))
+            if(object) {
+                var media_source_app = object.page.media_source_app;
+            }
+            var onelink = "https://elsa.onelink.me/XqyY/DiscoverTab";
+            var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+            if (width >= 840) {
+                document.getElementById('QRcode').innerHTML = "";
+                var qrcode = new QRCode(document.getElementById("QRcode1"), {
+                    width : 160,
+                    height : 160
+                });
+                qrcode.makeCode(onelink);
+            }
+            else {
+                $('#download-app').removeClass('none');
+            }
+        }
+
+        function getMobileOperatingSystem() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            if (/android/i.test(userAgent)) {
+                return "Android";
+            }
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                return "iOS";
+            }
+            return "unknown";
+        }
+        function showConversationBundleThankYouPage() {
+            $('#cb_purchase_success').removeClass('none');
+            $('.center-content-2').addClass('none');
+            $('.navig-bar').addClass('none');
+            DynamicQRcodeGeneratorProLT();
+            var OS = getMobileOperatingSystem();
+            if(OS == 'iOS') 
+                $('#apple1').removeClass('none');
+            else if(OS == 'Android')
+                $('#google1').removeClass('none');
+        }
     </script>
 
     <script type="text/javascript">
         function showProductPageContent() {
-            console.log('showProductPageContent');
             let source_url = localStorage.getItem('source_url');
             let _session = JSON.parse(localStorage.getItem("session_token"));
             let lead_source =_session!=null?_session.lead_source:null;
@@ -687,7 +741,6 @@
             }
         }
         function shareASaleEvent(transaction_id, amount) {
-            console.log('shareASaleEvent')
             const img = document.createElement('img');
             img.src = "https://www.shareasale.com/sale.cfm?tracking=" + transaction_id + "&amount=" + amount + "&merchantID=121670&transtype=sale";
             img.width = 1;
@@ -780,7 +833,6 @@
         };
 
         var getSubPaymentDetail = function () {
-            console.log('getSubPaymentDetail');
             var subId = getParameterByName('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -806,8 +858,6 @@
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkLeadSourceByOrder(data.order_id, amt);
-                            console.log('data',data);
-                            console.log('data.p',data.product_type);
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
@@ -843,7 +893,6 @@
 
         var getPaymentDetail = function () {
             // loadingL();
-            console.log('getPaymentDetail');
             var paymentId = getRawParams('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -875,7 +924,9 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
+                        if(data.product_type == 'ai_role_play_sa') showConversationBundleThankYouPage();
                         // stopLoadingL();
+                        
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);
@@ -889,7 +940,6 @@
         };
 
         var checkVoucherCreated = function () {
-            console.log('checkVoucherCreated');
             var paymentId = getParameterByName('id');
             var orderId = getParameterByName('order_id');
             if (paymentId != '') {
@@ -925,7 +975,6 @@
         };
 
         var show_voucher = function (data) {
-            console.log('show_voucher');
             $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
