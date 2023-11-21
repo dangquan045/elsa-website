@@ -483,6 +483,44 @@
             </div>
         </div>
     </div>
+    <div id="cb_purchase_success">
+        <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success">
+        <h1>{% blocktrans %}Let's advance your English speaking skills</br> 
+            with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
+        <div>
+            <div>
+                <div>
+                    <p>
+                        {% trans 'To practice with ELSA AI, scan the QR code.' %}
+                    </p>
+                    <p>
+                        {% blocktrans %}Get started with <a>a quick tutorial video here.</a>{% endblocktrans %}
+                    </p>
+                </div>
+                <div class="self-center col-md-12" id="QRcode1">
+                    <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
+                </div>
+            </div>
+            <div>
+                <p>
+                    {% trans 'To practice with Speech Analyzer, click this button.' %}
+                </p>
+                <p>
+                    {% blocktrans %}<a>Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
+                </p>
+                <a>
+                    {% trans 'Open Speech Analyzer' %}
+                </a>
+            </div>
+        </div>
+        <p>
+            {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a>
+                see the instruction here.</a>{% endblocktrans %}
+        </p>
+        <p>
+            {% trans '*If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
+        </p>
+    </div>
     {% include "pieces/loader.html" %}
     
     <script>
@@ -629,6 +667,7 @@
 
     <script type="text/javascript">
         function showProductPageContent() {
+            console.log('showProductPageContent');
             let source_url = localStorage.getItem('source_url');
             let _session = JSON.parse(localStorage.getItem("session_token"));
             let lead_source =_session!=null?_session.lead_source:null;
@@ -648,6 +687,7 @@
             }
         }
         function shareASaleEvent(transaction_id, amount) {
+            console.log('shareASaleEvent')
             const img = document.createElement('img');
             img.src = "https://www.shareasale.com/sale.cfm?tracking=" + transaction_id + "&amount=" + amount + "&merchantID=121670&transtype=sale";
             img.width = 1;
@@ -740,6 +780,7 @@
         };
 
         var getSubPaymentDetail = function () {
+            console.log('getSubPaymentDetail');
             var subId = getParameterByName('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -765,6 +806,8 @@
                             facebookEvent(amt, data.currency, data.is_trial, 'stripe');
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkLeadSourceByOrder(data.order_id, amt);
+                            console.log('data',data);
+                            console.log('data.p',data.product_type);
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
@@ -800,6 +843,7 @@
 
         var getPaymentDetail = function () {
             // loadingL();
+            console.log('getPaymentDetail');
             var paymentId = getRawParams('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -845,6 +889,7 @@
         };
 
         var checkVoucherCreated = function () {
+            console.log('checkVoucherCreated');
             var paymentId = getParameterByName('id');
             var orderId = getParameterByName('order_id');
             if (paymentId != '') {
@@ -880,6 +925,7 @@
         };
 
         var show_voucher = function (data) {
+            console.log('show_voucher');
             $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
