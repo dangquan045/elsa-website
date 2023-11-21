@@ -125,7 +125,7 @@ class LoginView(View):
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
             }
         elif request_type == 'google_login':
-            if not google_id_token:
+            if not google_id_token or not email:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to login with google, please try again!')}),
                     content_type='application/json',
@@ -133,6 +133,7 @@ class LoginView(View):
                 )
             body = {
                 'google_token': google_id_token,
+                'email': email,
                 "google_client_id": "111373558431945137776"
             }
         else:
@@ -308,7 +309,7 @@ class SignUp(LoginView):
                 "finish_onboard": finish_onboard
             }
         elif request_type == 'google_signup' or request_type == "google_login":
-            if not google_id_token:
+            if not google_id_token or not email:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to signup with google, please try again!')}),
                     content_type='application/json',
@@ -316,6 +317,7 @@ class SignUp(LoginView):
                 )
             body = {
                 'google_token': google_id_token,
+                'email': email,
                 "google_client_id": "111373558431945137776",
                 "finish_onboard": finish_onboard
             }

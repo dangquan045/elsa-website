@@ -679,7 +679,7 @@ class FreeVoucherPhoneLimit(ElsaModel):
     @classmethod
     def get_voucher(cls, phone, campaign, membership):
         try:
-            voucher = cls.objects.get(phone=phone, campaign=campaign, membership=membership).voucher
+            voucher = cls.objects.filter(phone=phone, campaign=campaign, membership=membership).order_by('created').first().voucher
             if voucher:
                 return voucher.split(',')
             else:
@@ -690,7 +690,7 @@ class FreeVoucherPhoneLimit(ElsaModel):
     @classmethod
     def get_sms_number(cls, phone, campaign, membership):
         try:
-            return cls.objects.get(phone=phone, campaign=campaign, membership=membership).sms_number
+            return cls.objects.filter(phone=phone, campaign=campaign, membership=membership).order_by('created').first().sms_number
         except cls.DoesNotExist:
             return ''
 
