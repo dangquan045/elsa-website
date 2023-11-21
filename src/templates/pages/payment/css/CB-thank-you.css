@@ -136,9 +136,6 @@
     padding-left: 310px;
     padding-right: 310px;
 }
-.download-app {
-    display: none;
-}
 .none {
-    display: none;
+    display: none !important;
 }
