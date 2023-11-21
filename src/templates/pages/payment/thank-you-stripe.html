@@ -484,7 +484,7 @@
             </div>
         </div>
     </div>
-    <div id="cb_purchase_success" class="flex flex-column align-center px-16">
+    <div id="cb_purchase_success" class="flex flex-column align-center px-16 none">
         <div class="flex w-100 justify-around justify-space-between-mb">
             <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
             <a href="/en/profile" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
@@ -494,10 +494,10 @@
             </a>
         </div>
         <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img">
-        <h1 class="success-text px-title">{% trans 'Let's advance your English speaking skills
-            with ELSA's Conversation Bundle now!' %}</h1>
+        <h1 class="success-text px-title">{% trans "Let's advance your English speaking skills
+            with ELSA's Conversation Bundle now!" %}</h1>
         <div class="flex gap-24 max-912 flex-column-mb">
-            <div class="flex align-center justify-center success-box gap-24">
+            <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
                     <p class="black text list-item m-0 mx-16">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
@@ -508,9 +508,9 @@
                 </div>
                 <div id="QRcode1">
                     <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
-                    <a id="download-app" href="https://elsa.onelink.me/XqyY/DiscoverTab" target="_blank">
-                        <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple" alt="apple">
-                        <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google" alt="google">
+                    <a id="download-app" href="https://elsa.onelink.me/XqyY/DiscoverTab" target="_blank" class="none">
+                        <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple1" alt="apple" class="none">
+                        <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google1" alt="google" class="none">
                     </a>
                 </div>
             </div>
@@ -692,6 +692,21 @@
                 });
                 qrcode.makeCode(onelink);
             }
+            else {
+                $('#download-app').removeClass('none');
+                $('#QRcode1').addClass('none');
+            }
+        }
+
+        function getMobileOperatingSystem() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            if (/android/i.test(userAgent)) {
+                return "Android";
+            }
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                return "iOS";
+            }
+            return "unknown";
         }
     </script>
 
@@ -827,6 +842,7 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
+                        localStorage.setItem('selected_package', data.product_type);
                         if (data.status === 'active') {
                             var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
                             amount = amt;
@@ -889,6 +905,7 @@
                         xhr.setRequestHeader('store', 'stripe');
                     },
                     success: function (data, textStatus, jQxhr) {
+                        localStorage.setItem('selected_package', data.product_type);
                         if (data.status == 'failed') {
                             $('.failed').show();
                             stopLoadingL();
@@ -906,8 +923,7 @@
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         // stopLoadingL();
-                        console.log('data',data);
-                        console.log('data.p',data.product_type);
+                        
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);
@@ -1045,6 +1061,17 @@
                 $('.download-below-content').hide();
                 $('#QRcode img').css('border', '2px solid #3CADFF');
                 $('#QRcode img').css('border-radius', '8px');
+            }
+            if(localStorage.getItem('selected_package')=='ai_role_paly_sa'){
+                $('#cb_purchase_success').removeClass('none');
+                $('.center-content-2').addClass('none');
+                $('.navig-bar').addClass('none');
+                DynamicQRcodeGeneratorProLT();
+                var OS = getMobileOperatingSystem();
+                if(OS == 'iOS') 
+                    $('#apple1').removeClass('none');
+                else if(OS == 'Android')
+                    $('#google1').removeClass('none');
             }
         })
 
