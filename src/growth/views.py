@@ -9,7 +9,7 @@ from django.views import View
 from django.http import HttpResponseNotFound, HttpResponse
 
 from api.models_cache import HtmlCacheKeys
-from configuration.data import get_elsa_info
+from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
 from elsawebsite.utils.template_cache import elsa_cache
@@ -120,6 +120,8 @@ class GrowthLandingPage(BaseLandingView):
                 'stripe_version': 'v2',
                 'page_id': url_id,
                 'benefit_product_type': benefit_product_type,
+                'configuration_global': configuration(),
+                'query_json': self.get_query_json(request)
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:

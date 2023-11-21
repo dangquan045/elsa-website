@@ -7,7 +7,7 @@ from django.utils import translation
 from django.views import View
 
 from api.models import Referral
-from configuration.data import get_elsa_info
+from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.utils import email
 from helper import profile as pf
@@ -367,7 +367,9 @@ class ElsaProView(BaseLandingView):
             'environ': settings.ENVIRON,
             'branch_io_key': settings.BRANCH_IO_KEY,
             'hide_lifetime': None if not self.hide_lifetime_membership else hide_lifetime(self.country),
-            'show_lang_filter': self.show_lang_filter
+            'show_lang_filter': self.show_lang_filter,
+            'configuration_global': configuration(),
+            'query_json': self.get_query_json(request)
         })
 
 
