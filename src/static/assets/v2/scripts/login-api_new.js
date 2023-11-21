@@ -321,7 +321,6 @@ firebase.auth()
     // This gives you a Google Access Token. You can use it to access the Google API.
     var email = result.additionalUserInfo.profile.email || '';
     var id_token = user.stsTokenManager.accessToken;
-    additionalUserInfo
     handleGoogleLoginSuccess(email, id_token, type)
 
   }).catch((error) => {
