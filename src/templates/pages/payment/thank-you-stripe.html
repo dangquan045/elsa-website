@@ -876,6 +876,8 @@
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         // stopLoadingL();
+                        console.log('data',data);
+                        console.log('data.p',data.product_type);
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);
