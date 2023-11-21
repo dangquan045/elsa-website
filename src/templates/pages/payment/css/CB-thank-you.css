@@ -129,8 +129,8 @@
     margin-right: 16px;
 }
 .px-16 {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
 }
 .px-title {
     padding-left: 310px;
