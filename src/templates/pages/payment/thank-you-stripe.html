@@ -371,6 +371,7 @@
 
         }
     </style>
+    {% include "pages/payment/css/CB-thank-you.css" %}
 {% endblock %}
 {% block scriptGTM %}
 {% endblock %}
@@ -483,41 +484,41 @@
             </div>
         </div>
     </div>
-    <div id="cb_purchase_success">
+    <div id="cb_purchase_success" class="flex flex-column align-center">
         <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success">
-        <h1>{% blocktrans %}Let's advance your English speaking skills</br> 
+        <h1 class="success-text">{% blocktrans %}Let's advance your English speaking skills</br> 
             with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
-        <div>
-            <div>
-                <div>
-                    <p>
-                        {% trans 'To practice with ELSA AI, scan the QR code.' %}
-                    </p>
-                    <p>
-                        {% blocktrans %}Get started with <a>a quick tutorial video here.</a>{% endblocktrans %}
-                    </p>
+        <div class="flex gap-24">
+            <div class="flex align-center justify-center success-box gap-24">
+                <div class="flex flex-column gap-16">
+                    <li class="black text">
+                        {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
+                    </li>
+                    <li class="black text">
+                        {% blocktrans %}Get started with <a href="" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
+                    </li>
                 </div>
                 <div class="self-center col-md-12" id="QRcode1">
                     <img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">
                 </div>
             </div>
-            <div>
-                <p>
-                    {% trans 'To practice with Speech Analyzer, click this button.' %}
-                </p>
-                <p>
-                    {% blocktrans %}<a>Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
-                </p>
-                <a>
+            <div class="flex align-center justify-center align-stretch flex-column gap-16 success-box">
+                <li class="black text">
+                    {% blocktrans %}To practice with <b>Speech Analyzer</b>, click this button.{% endblocktrans %}
+                </li>
+                <li class="black text">
+                    {% blocktrans %}<a href="" class="blue underline">Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
+                </li>
+                <a href="" class="button">
                     {% trans 'Open Speech Analyzer' %}
                 </a>
             </div>
         </div>
-        <p>
-            {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a>
+        <p class="light-black text m-0 mt-24">
+            {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="" class="blue">
                 see the instruction here.</a>{% endblocktrans %}
         </p>
-        <p>
+        <p class="orange text-small italic m-0 mt-8">
             {% trans '*If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
         </p>
     </div>
