@@ -9,8 +9,8 @@
         flex-direction: column;
     }
     .px-title {
-        padding-left: 0;
-        padding-right: 0;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
     .justify-space-between-mb {
         justify-content: space-between;
