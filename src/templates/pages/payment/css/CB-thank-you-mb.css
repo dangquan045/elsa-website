@@ -1,9 +1,10 @@
 @media screen and (max-width: 840px) {
     .success-text {
-        font-size: 24px;
+        font-size: 24px !important;
+        line-height: 32px !important;
     }
     .text {
-        font-size: 14px;
+        font-size: 14px !important;
     }
     .flex-column-mb {
         flex-direction: column;
@@ -13,7 +14,7 @@
         padding-right: 0 !important;
     }
     .justify-space-between-mb {
-        justify-content: space-between;
+        justify-content: space-between !important;
     }
     .center-mb {
         text-align: center;
@@ -26,5 +27,15 @@
     }
     .download-app {
         display: unset;
+    }
+    #cb_purchase_success {
+        padding: 12px 0 !important;
+    }
+    .success-box {
+        padding: 16px 8px 16px 8px;
+    }
+    .mx-28-mb {
+        margin-left: 28px !important;
+        margin-right: 28px !important;
     }
 }
