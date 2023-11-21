@@ -494,8 +494,8 @@
             </a>
         </div>
         <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img">
-        <h1 class="success-text px-title">{% trans "Let's advance your English speaking skills
-            with ELSA's Conversation Bundle now!" %}</h1>
+        <h1 class="success-text px-title">{% blocktrans %}Let's advance your English speaking skills
+            with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
         <div class="flex gap-24 max-912 flex-column-mb">
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
@@ -707,6 +707,17 @@
                 return "iOS";
             }
             return "unknown";
+        }
+        function showConversationBundleThankYouPage() {
+            $('#cb_purchase_success').removeClass('none');
+            $('.center-content-2').addClass('none');
+            $('.navig-bar').addClass('none');
+            DynamicQRcodeGeneratorProLT();
+            var OS = getMobileOperatingSystem();
+            if(OS == 'iOS') 
+                $('#apple1').removeClass('none');
+            else if(OS == 'Android')
+                $('#google1').removeClass('none');
         }
     </script>
 
@@ -922,6 +933,7 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
+                        if(data.product_type == 'ai_role_play_sa') showConversationBundleThankYouPage();
                         // stopLoadingL();
                         
                     },
@@ -1061,17 +1073,6 @@
                 $('.download-below-content').hide();
                 $('#QRcode img').css('border', '2px solid #3CADFF');
                 $('#QRcode img').css('border-radius', '8px');
-            }
-            if(localStorage.getItem('selected_package')=='ai_role_play_sa'){
-                $('#cb_purchase_success').removeClass('none');
-                $('.center-content-2').addClass('none');
-                $('.navig-bar').addClass('none');
-                DynamicQRcodeGeneratorProLT();
-                var OS = getMobileOperatingSystem();
-                if(OS == 'iOS') 
-                    $('#apple1').removeClass('none');
-                else if(OS == 'Android')
-                    $('#google1').removeClass('none');
             }
         })
 
