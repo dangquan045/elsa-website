@@ -121,6 +121,7 @@ class GrowthLandingPage(BaseLandingView):
                 'page_id': url_id,
                 'benefit_product_type': benefit_product_type,
                 'configuration_global': configuration(),
+                'query_json': self.get_query_json(request)
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:
