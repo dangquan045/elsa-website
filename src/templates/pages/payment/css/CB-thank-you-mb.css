@@ -1,0 +1,11 @@
+@media screen and (max-width: 768px) {
+    .success-text {
+        font-size: 24px;
+    }
+    .text {
+        font-size: 14px;
+    }
+    .flex-column-mb {
+        flex-direction: column;
+    }
+}
