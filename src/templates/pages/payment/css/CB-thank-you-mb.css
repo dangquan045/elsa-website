@@ -1,0 +1,41 @@
+@media screen and (max-width: 840px) {
+    .success-text {
+        font-size: 24px !important;
+        line-height: 32px !important;
+    }
+    .text {
+        font-size: 14px !important;
+    }
+    .flex-column-mb {
+        flex-direction: column;
+    }
+    .px-title {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .justify-space-between-mb {
+        justify-content: space-between !important;
+    }
+    .center-mb {
+        text-align: center;
+    }
+    .success-img {
+        width: 290px;
+    }
+    .logo-mb {
+        width: 116px;
+    }
+    .download-app {
+        display: unset;
+    }
+    #cb_purchase_success {
+        padding: 12px 16px !important;
+    }
+    .success-box {
+        padding: 16px 8px 16px 8px !important;
+    }
+    .mx-28-mb {
+        margin-left: 28px !important;
+        margin-right: 28px !important;
+    }
+}
