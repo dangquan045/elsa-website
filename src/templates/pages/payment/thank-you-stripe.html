@@ -499,8 +499,11 @@
         <div class="flex gap-24 max-912 flex-column-mb">
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
-                    <p class="black text list-item m-0 mx-16">
+                    <p class="black text list-item m-0 mx-16 qr-text">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
+                    </p>
+                    <p class="black text list-item m-0 mx-16 cta-text none">
+                        {% blocktrans %}To practice with <b>ELSA AI</b>, click this button.{% endblocktrans %}
                     </p>
                     <p class="black text list-item m-0 mx-16">
                         {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
@@ -521,7 +524,7 @@
                 <p class="black text list-item m-0 mx-40 mx-28-mb">
                     {% blocktrans %}<a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank" class="blue underline">Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
                 </p>
-                <a href="" class="button decoration-none">
+                <a href="https://speechanalyzer.elsaspeak.com" class="button decoration-none">
                     {% trans 'Open Speech Analyzer' %}
                 </a>
             </div>
@@ -694,6 +697,8 @@
             }
             else {
                 $('#download-app').removeClass('none');
+                $('#cta-text').removeClass('none');
+                $('#qr-text').addClass('none');
             }
         }
 
