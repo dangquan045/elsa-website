@@ -526,17 +526,22 @@ class BaseVoucherPayment(BasePayment):
         #         "voucher": "VNTELGNTDMNDBGA2Q"
         #     }
         # }
-        
+        is_upgrade = False
         try:
             if "PREMIUM" in product_type:
                 membership = membership.split("_premium")[0]
-            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=True, site_code=site_code)
+            if "PREMIUM" in product_type or "ELSA_SPEAK" == product_type:
+                is_upgrade = True
+            if "AI_ROLE_PLAY_SA" == product_type:
+                membership = membership.split("_ai_role_play_sa")[0]
+
+            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code)
             logger.info(f"auto redeem respones: {data}")
             if not data['is_error']:
                 return data['response']
             else:
                 logger.error(data['message'])
-                # email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Auto redeem upgrade flow for user {user_id} with {membership} package is not successful.')
+                email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Auto redeem upgrade flow for user {user_id} with {membership} package is not successful.')
                 return False
             
         except Exception as e:
