@@ -377,7 +377,15 @@ class SignUp(LoginView):
             )
 
         elif response.status_code == 409:
-            _error = ugettext('Email already exists. Please sign in.')
+            # check request type and customize error message
+            if request_type == 'fb_signup' or request_type == "fb_login":
+                _error = ugettext('You already have an ELSA account linked to this Facebook account. Please log in.')
+            elif request_type == 'apple_signup' or request_type == "apple_login":
+                _error = ugettext('You already have an ELSA account linked to this Apple account. Please log in.')
+            elif request_type == 'google_signup' or request_type == "google_login":
+                _error = ugettext('You already have an ELSA account linked to this Google account. Please log in.')
+            else:
+                _error = ugettext('Email already exists. Please sign in.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=409)
         elif response.status_code == 441:
             _error = ugettext('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
