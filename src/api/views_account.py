@@ -191,7 +191,7 @@ class LoginView(View):
             #     return x.post(request)
             # except:
             #     pass
-            if request_type == 'fb_login' or request_type == 'apple_login':
+            if request_type == 'fb_login' or request_type == 'apple_login' or request_type == 'google_login':
                 _error = ugettext("This account does not exist.")
             else:
                 _error = ugettext("Wrong email or password")
@@ -418,7 +418,7 @@ class SignUp(LoginView):
             try:
                 _error = response.json()['message']
             except:
-                if request_type == 'fb_login' or request_type == "fb_signup" or request_type == "apple_login" or request_type == 'apple_signup':
+                if request_type == 'fb_login' or request_type == "fb_signup" or request_type == "apple_login" or request_type == 'apple_signup' or request_type == "google_login" or request_type == 'google_signup':
                     _error = ugettext('Something goes wrong. Please try again.')
                 else:
                     _error = ugettext('Something goes wrong. Please try again.')
