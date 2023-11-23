@@ -347,6 +347,9 @@ class SignUp(LoginView):
         password = request.POST.get('password')
         finish_onboard = request.POST.get('finish_onboard').lower() == 'true' if request.POST.get('finish_onboard') else False
         facebook_token = request.POST.get('facebook_token')
+        apple_token = request.POST.get('apple_code', '')
+        google_access_token = request.POST.get('google_access_token', '')
+        google_id_token = request.POST.get('google_id_token', '')
         request_type = request.POST.get('type')
         server = request.POST.get('server')
         user_ip = real_ip(request)
@@ -365,8 +368,23 @@ class SignUp(LoginView):
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
-        if request_type == "fb_signup":
+        if request_type == "fb_signup" or request_type == "fb_login":
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
+
+        elif request_type == 'apple_signup' or request_type == "apple_login":
+            body = {
+                'apple_token': apple_token,
+                'apple_client_id': 'com.elsaspeak.speechanalyzer',
+                "finish_onboard": finish_onboard
+            }
+
+        elif request_type == 'google_signup' or request_type == "google_login":
+            body = {
+                'google_token': google_id_token,
+                "google_client_id": "111373558431945137776",
+                "finish_onboard": finish_onboard
+            }
+
         else:
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
@@ -405,7 +423,14 @@ class SignUp(LoginView):
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
         elif response.status_code == 409:
-            _error = ugettext_lazy('Email already exists. Please sign in.')
+            if request_type == 'fb_signup' or request_type == "fb_login":
+                _error = ugettext_lazy('You already have an ELSA account linked to this Facebook account. Please log in.')
+            elif request_type == 'apple_signup' or request_type == "apple_login":
+                _error = ugettext_lazy('You already have an ELSA account linked to this Apple account. Please log in.')
+            elif request_type == 'google_signup' or request_type == "google_login":
+                _error = ugettext_lazy('You already have an ELSA account linked to this Google account. Please log in.')
+            else:
+                _error = ugettext_lazy('Email already exists. Please sign in.')
             return self.error_case(request, _error)
         elif response.status_code == 441:
             _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
