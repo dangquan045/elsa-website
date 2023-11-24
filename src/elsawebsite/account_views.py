@@ -433,7 +433,12 @@ class SignUp(LoginView):
                 _error = ugettext_lazy('Email already exists. Please sign in.')
             return self.error_case(request, _error)
         elif response.status_code == 441:
-            _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account.')
+            if request_type == 'apple_signup' or request_type == "apple_login":
+                _error = ugettext_lazy('The email of this Apple account is already registered. Please sign in with the email account, or use a different Apple account.')
+            elif request_type == 'google_signup' or request_type == "google_login":
+                _error = ugettext_lazy('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
+            else:
+                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')
             return self.error_case(request, _error)
         elif response.status_code == 442:
             _error = ugettext_lazy('This email address is already linked to a Facebook account. Please login via Facebook.')
