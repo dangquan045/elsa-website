@@ -142,13 +142,14 @@
                       <td>
                         {% if 'PREMIUM' in product_type %}
                         <h1 style="font-size: 24px;font-weight: bold;color: #7F2AFF;text-align: center;">Cảm ơn bạn đã đăng ký gói ELSA Premium</h1>
+                        <p>Xin chào {{name}}, hãy tận hưởng tối đa tính năng ELSA AI với đặc quyền là thành viên Premium để trải nghiệm các tính năng dưới đây</p>
                         {% elif 'AI_ROLE_PLAY_SA' in product_type %}
                         <h1 style="font-size: 24px;font-weight: bold;color: #7F2AFF;text-align: center;">Cảm ơn bạn đã đăng ký gói Conversation bundle</h1>
+                        <p>Xin chào {{name}}, hãy tận hưởng tối đa tính năng ELSA AI & Speech Analyzer không giới hạn</p>
                         {% else %}
                         <h1 style="font-size: 24px;font-weight: bold;color: #7F2AFF;text-align: center;">Cảm ơn bạn đã đăng ký gói ELSA Pro</h1>
-                        
-
-                        <p>Xin chào {{name}}, hãy tận hưởng tối đa tính năng ELSA AI với đặc quyền là thành viên Premium để trải nghiệm các tính năng dưới đây</p>
+                        <p>Xin chào {{name}}, hãy tận hưởng tối đa tính năng ELSA Pro</p>
+                        {% endif %}
 
                         {% if 'AI_ROLE_PLAY_SA' not in product_type %}
                         <div class="row row-reverse">
