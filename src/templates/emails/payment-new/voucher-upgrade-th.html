@@ -149,6 +149,8 @@
                         {% endif %}
 
                         <p>สวัสดี {{name}} คุณสามารถใช้ทุกฟังค์ชันของ ELSA AI ได้อย่างเต็มที่พร้อมสิทธิพิเศษในการเป็นสมาชิก Premium เพื่อสัมผัสประสบการณ์ฟีเจอร์ด้านล่างนี้</p>
+
+                        {% if 'AI_ROLE_PLAY_SA' not in product_type %}
                         <div class="row row-reverse">
                           <div class="col-content">
                             <h3 style="font-size: 20px;font-weight: bold;color:#FF9100;">ใช้ประโยชน์ทุกฟังค์ชันจากเครื่องมือการเรียนรู้ของ ELSA</h3>
@@ -165,6 +167,7 @@
                           <p class="mobile" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">เริ่มเรียนรู้ได้เลย</span></a></p>
                         </div>
                         <div style="height: 20px;"></div>
+                        {% endif %}
                         <div class="row">
                           <div class="col-content">
                             <h3 style="font-size: 20px;font-weight: bold;color:#007DF7;">ฝึกสนทนากับ ELSA AI</h3>

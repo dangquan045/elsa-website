@@ -149,6 +149,8 @@
                         
 
                         <p>Xin chào {{name}}, hãy tận hưởng tối đa tính năng ELSA AI với đặc quyền là thành viên Premium để trải nghiệm các tính năng dưới đây</p>
+
+                        {% if 'AI_ROLE_PLAY_SA' not in product_type %}
                         <div class="row row-reverse">
                           <div class="col-content">
                             <h3 style="font-size: 20px;font-weight: bold;color:#FF9100;">Tận dụng tất cả các tiện ích từ công cụ học tập của ELSA</h3>
@@ -165,6 +167,7 @@
                           <p class="mobile" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">Bắt đầu học ngay</span></a></p>
                         </div>
                         <div style="height: 20px;"></div>
+                        {% endif %}
                         <div class="row">
                           <div class="col-content">
                             <h3 style="font-size: 20px;font-weight: bold;color:#007DF7;">Luyện tập hội thoại với ELSA AI</h3>
