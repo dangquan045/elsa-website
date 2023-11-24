@@ -423,17 +423,17 @@ class SignUp(LoginView):
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
         elif response.status_code == 409:
-            if request_type == 'fb_signup' or request_type == "fb_login":
-                _error = ugettext_lazy('You already have an ELSA account linked to this Facebook account. Please log in.')
-            elif request_type == 'apple_signup' or request_type == "apple_login":
-                _error = ugettext_lazy('You already have an ELSA account linked to this Apple account. Please log in.')
-            elif request_type == 'google_signup' or request_type == "google_login":
-                _error = ugettext_lazy('You already have an ELSA account linked to this Google account. Please log in.')
-            else:
-                _error = ugettext_lazy('There is an ELSA account with the same email address. Please log in or use a different account.')
+            _error = ugettext_lazy('There is an ELSA account with the same email address. Please log in or use a different account.')
             return self.error_case(request, _error)
         elif response.status_code == 441:
-            _error = ugettext_lazy('The email of this account is already registered. Please sign in with the email, or use a different account.')
+            if request_type == 'apple_signup' or request_type == "apple_login":
+                _error = ugettext_lazy('The email of this Apple account is already registered. Please sign in with the email account, or use a different Apple account.')
+            elif request_type == 'google_signup' or request_type == "google_login":
+                _error = ugettext_lazy('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
+            elif request_type == 'fb_signup' or request_type == "fb_login":
+                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')  
+            else:
+                _error = ugettext_lazy('The email of this account is already registered. Please sign in with the email, or use a different account.')
             return self.error_case(request, _error)
         elif response.status_code == 442:
             _error = ugettext_lazy('This email address is already linked to a Facebook account. Please login via Facebook.')
