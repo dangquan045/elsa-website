@@ -2,7 +2,7 @@
 import base64
 
 from django.conf import settings
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.utils import translation
 from django.views import View
 
@@ -15,6 +15,16 @@ from .utils import *
 from .landing_views import BaseLandingView
 
 logger = logging.getLogger(__name__)
+
+
+class ProductPageRedirectTo(View):
+    def get(self, request):
+        return redirect('product')
+
+
+class EmaPageRedirectTo(View):
+    def get(self, request):
+        return redirect('/ema/holiday-special/')
 
 
 class Mutsuo(View):
@@ -629,10 +639,6 @@ class MainPro(ElsaProView):
         #     # Still missing ja translation
         #     self.template = 'pages/weblio_new_paypal-new.html'
         pass
-
-
-class MainProPreRelease(ElsaProView):
-    pass
 
 
 class WelcomeEmail(ElsaProView):
