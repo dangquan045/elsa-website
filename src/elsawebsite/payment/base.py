@@ -143,12 +143,19 @@ class BasePayment(View, Converter):
             raise
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
+        is_upgrade = kwargs.get('is_upgrade', False)
         if country == 'VN':
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = f'{self.email_template_folder}/voucher-vn.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
         elif country == 'TH':
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-th.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-th.html'
         elif country == 'JP':
             plaintext_file = f'{self.email_template_folder}/voucher-jp.txt'
             htmly_file = f'{self.email_template_folder}/voucher-jp.html'
@@ -176,14 +183,9 @@ class BasePayment(View, Converter):
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
-            is_upgrade = kwargs.get('is_upgrade', False)
             subject, from_email = 'Welcome to ELSA Speak', settings.EMAIL_HOST_USER
             to_list = [parse.unquote(to_email), self.to_email]
-            if is_upgrade:
-                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
-                htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
-            else:
-                plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country, **kwargs)
+            plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country, **kwargs)
             plaintext = get_template(plaintext_file)
             htmly = get_template(htmly_file)
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, **kwargs}
