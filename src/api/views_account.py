@@ -409,7 +409,7 @@ class SignUp(LoginView):
             elif request_type == 'google_signup' or request_type == "google_login":
                 _error = ugettext('You already have an ELSA account linked to this Google account. Please log in.')
             else:
-                _error = ugettext('Email already exists. Please sign in.')
+                _error = ugettext('There is an ELSA account with the same email address. Please log in or use a different account.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=409)
         elif response.status_code == 441:
             if request_type == 'apple_signup' or request_type == "apple_login":
