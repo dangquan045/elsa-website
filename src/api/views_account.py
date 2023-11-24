@@ -4,6 +4,7 @@ from django.conf import settings
 from django.views import View
 # from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
+from configuration.data import CONFIGURATION_DATA, CONFIGURATION_DEV
 from elsawebsite.utils.throttling import real_ip
 from elsawebsite.utils.website import get_ip, set_lang
 from helper import profile as pf
@@ -125,7 +126,7 @@ class LoginView(View):
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
             }
         elif request_type == 'google_login':
-            if not google_id_token:
+            if not google_id_token or not email:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to login with google, please try again!')}),
                     content_type='application/json',
@@ -133,6 +134,7 @@ class LoginView(View):
                 )
             body = {
                 'google_token': google_id_token,
+                'email': email,
                 "google_client_id": "111373558431945137776"
             }
         else:
@@ -145,9 +147,15 @@ class LoginView(View):
             body = {"email": email, "password": password}
         # print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
+            try:
+                if CONFIGURATION_DATA[CONFIGURATION_DEV] and CONFIGURATION_DATA[CONFIGURATION_DEV].get('log_debug'):
+                    log_body = {**body, 'password': '********'}
+                    logger.warning(f"Login {LOGIN_URL}, headers {headers} body {log_body}")
+            except:
+                logger.exception(f'logging issue')
             response = requests.post(LOGIN_URL, headers=headers, json=body)
         except:
-            print(f'Fail to request login server')
+            logger.exception(f'Fail to request login server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         # print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
@@ -308,7 +316,7 @@ class SignUp(LoginView):
                 "finish_onboard": finish_onboard
             }
         elif request_type == 'google_signup' or request_type == "google_login":
-            if not google_id_token:
+            if not google_id_token or not email:
                 return HttpResponse(
                     json.dumps({'msg': ugettext('Fail to signup with google, please try again!')}),
                     content_type='application/json',
@@ -316,6 +324,7 @@ class SignUp(LoginView):
                 )
             body = {
                 'google_token': google_id_token,
+                'email': email,
                 "google_client_id": "111373558431945137776",
                 "finish_onboard": finish_onboard
             }
@@ -329,8 +338,14 @@ class SignUp(LoginView):
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
-        logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
+        # logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
+            try:
+                if CONFIGURATION_DATA[CONFIGURATION_DEV] and CONFIGURATION_DATA[CONFIGURATION_DEV].get('log_debug'):
+                    log_body = {**body, 'password': '********'}
+                    logger.warning(f"Signup {SIGNUP_URL}, headers {headers} body {log_body}")
+            except:
+                logger.exception(f'logging issue')
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
         except:
             logger.exception(f'Fail to request signup server')
@@ -341,7 +356,11 @@ class SignUp(LoginView):
         user_email = email
         if response.status_code == 201 or response.status_code in (200, 204):
             # sign users in after they have successfully signed up
-            logger.warning(f"Signup [{response.status_code}] {response.text}")
+            try:
+                if CONFIGURATION_DATA[CONFIGURATION_DEV] and CONFIGURATION_DATA[CONFIGURATION_DEV].get('log_debug'):
+                    logger.warning(f"Signup [{response.status_code}] {response.text}")
+            except:
+                logger.exception(f'logging issue')
             if len(response.text) > 0 and 'session' in response.json() and 'profile' in response.json():
                 res = json.loads(response.text)
                 session_token = res['session']

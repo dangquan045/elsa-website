@@ -364,7 +364,8 @@ class InfluencerView(BaseLandingView):
                 'available_langs': available_langs,
                 'page_id': influencer_id,
                 'promo_code': promo_code,
-                'promo_code_check': promo_code_check
+                'promo_code_check': promo_code_check,
+                'query_json': self.get_query_json(request)
             }
             # logging.info(f'Influencer context {context}')
             return render(request, template, context)

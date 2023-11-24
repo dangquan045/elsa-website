@@ -140,8 +140,17 @@
                   <table border="0" cellpadding="0" cellspacing="0">
                     <tr>
                       <td>
+                        {% if 'PREMIUM' in product_type %}
                         <h1 style="font-size: 24px;font-weight: bold;color: #7F2AFF;text-align: center;">Cảm ơn bạn đã đăng ký gói ELSA Premium</h1>
+                        {% elif 'AI_ROLE_PLAY_SA' in product_type %}
+                        <h1 style="font-size: 24px;font-weight: bold;color: #7F2AFF;text-align: center;">Cảm ơn bạn đã đăng ký gói Conversation bundle</h1>
+                        {% else %}
+                        <h1 style="font-size: 24px;font-weight: bold;color: #7F2AFF;text-align: center;">Cảm ơn bạn đã đăng ký gói ELSA Pro</h1>
+                        
+
                         <p>Xin chào {{name}}, hãy tận hưởng tối đa tính năng ELSA AI với đặc quyền là thành viên Premium để trải nghiệm các tính năng dưới đây</p>
+
+                        {% if 'AI_ROLE_PLAY_SA' not in product_type %}
                         <div class="row row-reverse">
                           <div class="col-content">
                             <h3 style="font-size: 20px;font-weight: bold;color:#FF9100;">Tận dụng tất cả các tiện ích từ công cụ học tập của ELSA</h3>
@@ -158,24 +167,25 @@
                           <p class="mobile" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">Bắt đầu học ngay</span></a></p>
                         </div>
                         <div style="height: 20px;"></div>
+                        {% endif %}
                         <div class="row">
                           <div class="col-content">
                             <h3 style="font-size: 20px;font-weight: bold;color:#007DF7;">Luyện tập hội thoại với ELSA AI</h3>
                             <p>ELSA AI là một gia sư tiếng Anh AI của riêng bạn. Bạn có thể đóng vai các tình huống thực tế hoặc tự tạo một tình huống dành riêng cho mình để luyện tập hằng ngày với gia sư AI như với người thật</p>
-                            <p>Bắt đầu với một <a href="#" target="_blank">video hướng dẫn nhanh tại đây</a></p>
-                            <p class="desktop" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Trải nghiệm ELSA AI ngay</a></span></p>
+                            <p>Bắt đầu với một <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video hướng dẫn nhanh tại đây</a></p>
+                            <p class="desktop" style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Trải nghiệm ELSA AI ngay</a></span></p>
                           </div>
                           <div class="col-gap"></div>
                           <div class="col-image"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-ai/slide-elsa-ai01.png" alt="ELSA"></div>
-                          <p class="mobile" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Trải nghiệm ELSA AI ngay</span></a></p>
+                          <p class="mobile" style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Trải nghiệm ELSA AI ngay</span></a></p>
                         </div>
                         <div style="height: 20px;"></div>
                         <h3 style="font-size: 20px;font-weight: bold;color:#0501B3;">Nhận phản hồi trực tiếp từ Speech Analyzer</h3>
                         <p>Speech Analyzer sẽ phân tích chi tiết bài phát biểu của bạn trong một cuộc trò chuyện hoặc từ một bản ghi âm. Sau đó, bạn có thể xem lại cách phát âm của những từ phát âm sai để cải thiện. Hãy dùng thử ELSA Speech Analyzer trong một cuộc họp, luyện tập cho một bài thuyết trình hoặc là mộ buổi phỏng vấn. Nó thật sự rất tuyệt vời và dễ sử dụng.</p>
-                        <p>Xem <a href="#" target="_blank">video hướng dẫn nhanh tại đây</a></p>
-                        <p class="desktop" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Try Speech Analyzer</span></a></p>
+                        <p>Xem <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">video hướng dẫn nhanh tại đây</a></p>
+                        <p class="desktop" style="text-align: center;"><a href="https://speechanalyzer.elsaspeak.com/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Try Speech Analyzer</span></a></p>
                         <figure style="margin: 0 0 20px;"><img src="https://vn.elsaspeak.com/wp-content/themes/theme-sa-tour/img/image-sa.png" alt=""></figure>
-                        <p class="mobile" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Try Speech Analyzer</span></a></p>
+                        <p class="mobile" style="text-align: center;"><a href="https://speechanalyzer.elsaspeak.com/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">Try Speech Analyzer</span></a></p>
                       </td>
                     </tr>
                   </table>

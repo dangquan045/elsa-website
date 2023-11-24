@@ -109,6 +109,9 @@ class BaseLandingView(View):
     extra_param = {}
     memberships = []
 
+    def get_query_json(self, request):
+        return request.GET.dict()
+
     def get_extra_param(self, request):
         return {}
 
@@ -194,6 +197,7 @@ class BaseLandingView(View):
                                   'value': '',
                               }
                           },
+                          'query_json': self.get_query_json(request)
                       })
 
 

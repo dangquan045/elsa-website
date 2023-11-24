@@ -2218,7 +2218,7 @@ class My2C2PReturn(BasePaymentMultiVN):
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
         else:
             # country = get_ip(request)
             country = self._country_code
@@ -2303,12 +2303,12 @@ class My2C2PNotify(My2C2PReturn):
                     "debug_msg": '`money` need to checked',
                 }), content_type='application/json')
 
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
                 payment_info['data_order']['phone'], payment_info['data_order']['email'], \
                 payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
                 payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
-                payment_info['data_order']['lead_source']
+                payment_info['data_order']['lead_source'], payment_info['data_order']['is_upgrade']
             if not discount_code:
                 discount_code = self._default_discount_code
             customer_email = payer_email
@@ -2317,7 +2317,10 @@ class My2C2PNotify(My2C2PReturn):
                 customer_country = data_post.get(self._country_key, self._country_code)
             else:
                 customer_country = self._country_code
-            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+            if is_upgrade:
+                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+            else:
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
