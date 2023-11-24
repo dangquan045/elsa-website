@@ -653,7 +653,6 @@ class BaseLeadView(BasePaymentMultiVN):
         return False
     
     def get_unused_money(self, session_token, currency, site_code):
-        return 1830
         headers = {
             "Content-Type": "application/json",
             "x-session-token": session_token
