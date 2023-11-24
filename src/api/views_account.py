@@ -178,14 +178,7 @@ class LoginView(View):
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         elif response.status_code == 441:
-            if request_type == 'apple_signup' or request_type == "apple_login":
-                _error = ugettext('The email of this Apple account is already registered. Please sign in with the email account, or use a different Apple account.')
-            elif request_type == 'google_signup' or request_type == "google_login":
-                _error = ugettext('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
-            elif request_type == 'fb_signup' or request_type == "fb_login":
-                _error = ugettext('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')  
-            else:
-                _error = ugettext('The email of this account is already registered. Please sign in with the email, or use a different account.')
+            _error = ugettext('The email of this account is already registered. Please sign in with the email, or use a different account.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=400)
         elif response.status_code == 442:
             _error = ugettext('This email address is already linked to a Facebook account. Please login via Facebook.')
@@ -414,14 +407,7 @@ class SignUp(LoginView):
                 _error = ugettext('There is an ELSA account with the same email address. Please log in or use a different account.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=409)
         elif response.status_code == 441:
-            if request_type == 'apple_signup' or request_type == "apple_login":
-                _error = ugettext('The email of this Apple account is already registered. Please sign in with the email account, or use a different Apple account.')
-            elif request_type == 'google_signup' or request_type == "google_login":
-                _error = ugettext('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
-            elif request_type == 'fb_signup' or request_type == "fb_login":
-                _error = ugettext('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')  
-            else:
-                _error = ugettext('The email of this account is already registered. Please sign in with the email, or use a different account.')
+            _error = ugettext('The email of this account is already registered. Please sign in with the email, or use a different account.')
             return HttpResponse(json.dumps({'msg': _error}), content_type='application/json', status=441)
         elif response.status_code == 442:
             _error = ugettext('This email address is already linked to a Facebook account. Please login via Facebook.')
