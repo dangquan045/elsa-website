@@ -331,7 +331,8 @@
 {% endcomment %}
 <script type="text/javascript">
     var w1, w2, w3, w4, w5, w6;
-	var CaptchaCallback = function() {
+	window.addEventListener('load', () => {
+  // Use JavaScript code here.
         {% if captcha %}
         if (document.getElementById('RecaptchaField1')) {
             w1 = grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
@@ -352,7 +353,7 @@
         if (document.getElementById('apple_signup_submit')) {
             w6 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
         }
-	};
+	});
 </script>
 
 
