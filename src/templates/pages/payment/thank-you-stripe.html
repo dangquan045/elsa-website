@@ -484,7 +484,7 @@
             </div>
         </div>
     </div>
-    <div id="cb_purchase_success" class="flex flex-column align-center px-16 none">
+    <div id="payment_redirect" class="flex flex-column align-center px-16 none">
         <div class="flex w-100 justify-around justify-space-between-mb">
             <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
             <a href="/en/profile" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
@@ -494,8 +494,9 @@
             </a>
         </div>
         <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img">
-        <h1 class="success-text px-title">{% blocktrans %}Let's advance your English speaking skills
+        <h1 id="proLT-CB" class="success-text px-title">{% blocktrans %}Let's advance your English speaking skills
             with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
+        <h1 id="free-pre" class="success-text px-title none">{% trans 'Thank you for joining ELSA Premium' %}</h1>
         <div class="flex gap-24 max-912 flex-column-mb">
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
@@ -680,11 +681,8 @@
             }
         }
 
-        function DynamicQRcodeGeneratorProLT() {
+        function DynamicQRcodeGeneratorNew() {
             var object = JSON.parse(localStorage.getItem('session_token'))
-            if(object) {
-                var media_source_app = object.page.media_source_app;
-            }
             var onelink = "https://elsa.onelink.me/XqyY/DiscoverTab";
             var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
             if (width >= 840) {
@@ -712,11 +710,26 @@
             }
             return "unknown";
         }
+
         function showConversationBundleThankYouPage() {
-            $('#cb_purchase_success').removeClass('none');
+            $('#payment_redirect').removeClass('none');
             $('.center-content-2').addClass('none');
             $('.navig-bar').addClass('none');
-            DynamicQRcodeGeneratorProLT();
+            DynamicQRcodeGeneratorNew();
+            var OS = getMobileOperatingSystem();
+            if(OS == 'iOS') 
+                $('#apple1').removeClass('none');
+            else if(OS == 'Android')
+                $('#google1').removeClass('none');
+        }
+
+        function showPremiumThankYouPage() {
+            $('#payment_redirect').removeClass('none');
+            $('.center-content-2').addClass('none');
+            $('.navig-bar').addClass('none');
+            $('#proLT-CB').addClass('none');
+            $('#free-pre').removeClass('none');
+            DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
@@ -929,7 +942,11 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
-                        if(data.product_type == 'ai_role_play_sa') showConversationBundleThankYouPage();
+                        if(data.product_type == 'ai_role_play_sa') 
+                            showConversationBundleThankYouPage();
+                        else if (data.product_type == 'premium') 
+                            showPremiumThankYouPage();
+
                         // stopLoadingL();
                         
                     },
