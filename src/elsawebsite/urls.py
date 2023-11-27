@@ -151,8 +151,8 @@ urlpatterns += i18n_patterns(
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
     url(_(r"^products/"), views.Products.as_view(), name="product"),
     # ----------------------------------------------------------------------------------------
-    url("^promembership/", landing_views_promotion.Promembership.as_view(), name="promembership"),  # a link on home page
-    url(r"^elsa-pro$", landing_views_promotion.ElsaProView.as_view(), name="elsa-pro"),
+    url("^promembership/",  RedirectView.as_view(pattern_name='product', permanent=True)),  # a link on home page
+    url(r"^elsa-pro$",  RedirectView.as_view(pattern_name='product', permanent=True)),
     url(r"^product$", landing_views_promotion.MainPro.as_view(), name="product"),
     # url(r"^elsa-pro/(?P<referral_id>.*)/$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
     url(r"^new-package$", landing_views_vn.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
