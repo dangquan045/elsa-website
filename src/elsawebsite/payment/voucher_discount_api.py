@@ -41,6 +41,8 @@ class DiscountAPI(BaseLeadView):
     payment_method = 'payoo'
 
     def update_crm(self, data):
+        unused_money = data.get('unused_money', 0)
+        data['new_price'] -= unused_money
         data['crm_amount'] = data['new_price']
         _dict_tmp = data.get('dict_package_price_data', {})
         data['amount_dict'] = {}
@@ -440,6 +442,11 @@ class DiscountAPI(BaseLeadView):
         discount_second = None
         data['new_price'] = data['price']
         data['is_upgrade'] = False
+        unused_money = 0
+        if data['site_code'] and data['session_token']:
+            data['is_upgrade'] = True
+            unused_money = self.get_unused_money(data['session_token'], data['currency'], data['site_code'])
+            data['unused_money'] = unused_money
         # allow second discount on combo (calculate reducing money on each product)
         # if data['voucher'] and not data['combo']:
         if data['voucher'] and (not data['combo'] or data['combo_obj'].allow_discount):  # CASE 1
@@ -494,10 +501,7 @@ class DiscountAPI(BaseLeadView):
                     self._update_data_and_crm_no_discount(data)
 
             # Handle upgrade flow
-            unused_money = 0
             if data['site_code'] and data['session_token']:
-                data['is_upgrade'] = True
-                unused_money = self.get_unused_money(data['session_token'], data['currency'], data['site_code'])
                 new_price = new_price - unused_money
 
             # Step 2: handle new-price and external discount and generate payment params

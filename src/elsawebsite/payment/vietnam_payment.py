@@ -1323,10 +1323,24 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
+        external_vouchers = []
         data_order = payment_info.get('data_order', {})
-        before_external_voucher_usd_amount = usd_amount
-        before_external_voucher_vnd_amount = vnd_amount
-        before_external_voucher_amount = amount
+        if currency.lower() == 'vnd':
+            external_vouchers = data_order.get('check_external_vouchers', [])
+
+        if len(external_vouchers) > 0:
+            self.mark_used_external_voucher(external_vouchers=external_vouchers, order_no=order_no,
+                                            amount=vnd_amount)
+            total_external_amount = sum([val['total_amount'] for val in external_vouchers])
+            # get amount before discount
+            before_external_voucher_vnd_amount = int(vnd_amount) + int(total_external_amount)
+            before_external_voucher_ratio, before_external_voucher_usd_amount = self.ratio_convert_to_usd(
+                before_external_voucher_vnd_amount, currency)
+            before_external_voucher_amount = before_external_voucher_vnd_amount
+        else:
+            before_external_voucher_usd_amount = usd_amount
+            before_external_voucher_vnd_amount = vnd_amount
+            before_external_voucher_amount = amount
 
 
         if not discount_code:
@@ -1367,6 +1381,18 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     'usd': before_external_voucher_usd_amount,
                     'usd_ratio': ratio
                 }
+        
+        added_external_voucher = False
+        if currency.lower() == 'vnd' and not added_external_voucher and len(external_vouchers) > 0:
+            format_external_vouchers = {}
+            for val in external_vouchers:
+                format_external_vouchers[val['provider']] = {
+                    "vouchers": val["valid_vouchers_str"],
+                    "amount": val["total_amount"],
+                }
+            package_dict[membership_]['external_vouchers'] = format_external_vouchers
+            added_external_voucher = True
+        
 
         self.send_email(customer_name, customer_email, [],
                         discount_code, customer_country,
