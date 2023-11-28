@@ -880,15 +880,17 @@
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
-                                if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) 
-                                    $('#access-sa-section').hide();
-                                else
-                                    $('#access-sa-section').show();
+                                // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) 
+                                //     $('#access-sa-section').hide();
+                                // else
+                                //     $('#access-sa-section').show();
                             } else {
                                 $('.voucher-redeem').show();
                             }
                         } else if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
+                            $('.center-image-1').hide();
+                            $('.download-below-content').hide();
                             if (data.detail) {
                                 $('.inactive').append(data.detail).show();
                             }
@@ -905,12 +907,16 @@
                     error: function (jqXhr, textStatus, errorThrown) {
                         stopLoadingL();
                         $('.not-create-yet').show();
+                        $('.center-image-1').hide();
+                        $('.download-below-content').hide();
                         console.log(errorThrown);
                         trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
                     }
                 });
             } else {
                 $('.not-create-yet').show();
+                $('.center-image-1').hide();
+                $('.download-below-content').hide();
             }
         };
 
@@ -934,6 +940,8 @@
                     success: function (data, textStatus, jQxhr) {
                         if (data.status == 'failed') {
                             $('.failed').show();
+                            $('.center-image-1').hide();
+                            $('.download-below-content').hide();
                             stopLoadingL();
                         } else {
                             $('.voucher-not-created').show();
@@ -964,6 +972,8 @@
                 });
             } else {
                 $('.not-create-yet').show();
+                $('.center-image-1').hide();
+                $('.download-below-content').hide();
             }
         };
 
@@ -1082,17 +1092,17 @@
                 // subscription payment check success status on payment server
                 getSubPaymentDetail();
             }
-            if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
-                $('.center-text').hide();
-                $('.voucher').hide();
-                $('.product-page-text').show();
-                $('.product-page').show();
-                $('.non-product-page').hide();
-                DynamicQRcodeGeneratorPremium();
-                $('.download-below-content').hide();
-                $('#QRcode img').css('border', '2px solid #3CADFF');
-                $('#QRcode img').css('border-radius', '8px');
-            }
+            // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
+            //     $('.center-text').hide();
+            //     $('.voucher').hide();
+            //     $('.product-page-text').show();
+            //     $('.product-page').show();
+            //     $('.non-product-page').hide();
+            //     DynamicQRcodeGeneratorPremium();
+            //     $('.download-below-content').hide();
+            //     $('#QRcode img').css('border', '2px solid #3CADFF');
+            //     $('#QRcode img').css('border-radius', '8px');
+            // }
         })
 
     </script>
