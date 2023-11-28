@@ -413,8 +413,11 @@ def generate_vnpay_params(crm_id, membership, amount, currency, order_descriptio
 def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,
                                    data_type='LEAD', price_reducing_code='', lead_source='',
-                                   check_external_vouchers=[], combo=False):
+                                   check_external_vouchers=[], combo=False, **kwargs):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    is_upgrade = kwargs.get("is_upgrade", False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
     session = My2C2PVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
@@ -436,6 +439,9 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
                                              "data_type": data_type,
                                              "order_description": order_description,
                                              "method": settings.MY2C2P_VIETNAM_METHOD,
+                                             "is_upgrade": is_upgrade,
+                                             "user_id": user_id,
+                                             "site_code": site_code,
                                          })
     header_data = {
       "alg": "HS256",

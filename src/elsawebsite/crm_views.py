@@ -584,6 +584,7 @@ class BaseLeadView(BasePaymentMultiVN):
                 amount_dict = {list(memberships.keys())[0]: amount_order - self.unused_money}
 
         currency_check = currency_mapping(currency).lower()
+        _ratio = 1
         if currency_check != 'vnd':
             global_configuration = global_configuration or configuration()
             if currency_check == 'thb':
@@ -610,7 +611,7 @@ class BaseLeadView(BasePaymentMultiVN):
         order_info = {
             'Lead_source': lead_source,
             'Discount_Code': discount_code,
-            'Amount': int(amount_order - self.unused_money),
+            'Amount': int(amount_order - self.unused_money * _ratio),
             'Package': membership,
             'quantity_package': membership,
             'amount_dict': amount_dict,
@@ -799,7 +800,7 @@ class AjaxPayment(BaseLeadView):
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=cookie)
+                                          cookie=cookie, **kwargs)
             self.web_tracking_handler(request, crm_id)
             lead.CRMID = crm_id
             try:
