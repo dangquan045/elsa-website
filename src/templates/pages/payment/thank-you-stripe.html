@@ -894,7 +894,11 @@
                         } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
-                        showProductPageContent();
+                        if(data.product_type == 'ai_role_play_sa') 
+                            showConversationBundleThankYouPage();
+                        else if (data.product_type == 'premium') 
+                            showPremiumThankYouPage();
+                        //showProductPageContent();
                         stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
@@ -911,6 +915,7 @@
 
         var getPaymentDetail = function () {
             // loadingL();
+            console.log('get payment detail');
             var paymentId = getRawParams('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -962,6 +967,7 @@
         };
 
         var checkVoucherCreated = function () {
+            console.log('check voucher created');
             var paymentId = getParameterByName('id');
             var orderId = getParameterByName('order_id');
             if (paymentId != '') {
@@ -997,6 +1003,7 @@
         };
 
         var show_voucher = function (data) {
+            console.log('show voucher');
             $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
