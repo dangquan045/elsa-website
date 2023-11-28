@@ -28,7 +28,7 @@
     .download-app {
         display: unset;
     }
-    #cb_purchase_success {
+    #payment_redirect {
         padding: 12px 16px !important;
     }
     .success-box {
