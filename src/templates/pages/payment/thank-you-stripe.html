@@ -851,6 +851,7 @@
         };
 
         var getSubPaymentDetail = function () {
+            console.log('get sub payment detail');
             var subId = getParameterByName('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
