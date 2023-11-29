@@ -897,6 +897,7 @@
                         } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
+                        console.log(data);
                         if(data.product_type == 'ai_role_play_sa') 
                             showConversationBundleThankYouPage();
                         else if (data.product_type == 'premium') 
@@ -956,6 +957,7 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
+                        console.log(data);
                         if(data.product_type == 'ai_role_play_sa') 
                             showConversationBundleThankYouPage();
                         else if (data.product_type == 'premium') 
