@@ -36,9 +36,9 @@
 }
 .gradient2 {
     background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%) !important;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
 }
 .success-box {
     border-radius: 16px;
@@ -144,4 +144,13 @@
 }
 .none {
     display: none !important;
+}
+#pro_payment_success {
+    margin-top: 32px;
+}
+#QRcode1 img {
+    border-radius: 12px;
+    border: 1px solid var(--light-neutral-border-stroke-primary, #D7D6D6);
+    padding: 12px;
+    background: white;
 }
