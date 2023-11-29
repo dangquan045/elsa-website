@@ -28,6 +28,7 @@ function selectOriginPackage(package) {
 
 function selectPackageGeneral(package) {
     var membership = package;
+    localStorage.setItem("selected_package", package);
     if(window.sendGTMEvent) sendGTMEvent(package+'-selected');
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
