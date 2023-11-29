@@ -499,8 +499,8 @@
         <img src="{% static "assets/v2/images/pro_payment_success.svg" %}" alt="success" class="success-img none" id="pro_payment_success">
         <h1 id="proLT-CB" class="success-text px-title none">{% blocktrans %}Let's advance your English speaking skills
             with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
-        <h1 id="free-pre" class="success-text px-title none">{% trans 'Thank you for joining ELSA Premium' %}</h1>
-        <h1 id="free-pro" class="success-text gradient2 px-title none">{% trans 'Thank you for joining ELSA Pro' %}</h1>
+        <h1 id="free-pre" class="success-text none">{% trans 'Thank you for joining ELSA Premium' %}</h1>
+        <h1 id="free-pro" class="success-text gradient2 none">{% trans 'Thank you for joining ELSA Pro' %}</h1>
         <div class="flex gap-24 max-912 flex-column-mb">
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
@@ -776,7 +776,7 @@
                 }
             }
         }
-        
+
         function trackingError(error) {
             if (typeof window.tracking_error === 'function') {
                 window.tracking_error(error)

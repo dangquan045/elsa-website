@@ -38,4 +38,10 @@
         margin-left: 28px !important;
         margin-right: 28px !important;
     }
+    #QRcode1 img {
+        border-radius: 0 !important;
+        border: none !important;
+        padding: 0 !important;
+        background: unset !important;
+    }
 }
