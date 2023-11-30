@@ -504,8 +504,11 @@
         <div class="flex gap-24 max-912 flex-column-mb">
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
-                    <p class="black text list-item m-0 mx-16 qr-text">
+                    <p class="black text list-item m-0 mx-16 qr-text none" id="premium-qr-text">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
+                    </p>
+                    <p class="black text list-item m-0 mx-16 qr-text none" id="pro-qr-text">
+                        {% blocktrans %}To practice English, scan the QR code.{% endblocktrans %}
                     </p>
                     <p class="black text list-item m-0 mx-16 cta-text none">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, click this button.{% endblocktrans %}
@@ -720,6 +723,7 @@
             $('.center-content-2').addClass('none');
             $('.navig-bar').addClass('none');
             $('#proLT-CB').removeClass('none');
+            $('#premium-qr-text').removeClass('none');
             $('title').html('Welcome To ELSA Premium')
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
@@ -734,6 +738,7 @@
             $('.center-content-2').addClass('none');
             $('.navig-bar').addClass('none');
             $('#free-pre').removeClass('none');
+            $('#premium-qr-text').removeClass('none');
             $('title').html('Welcome To ELSA Premium');
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
@@ -750,6 +755,7 @@
             $('#free-pro').removeClass('none');
             $('#speech-analyzer').addClass('none');
             $('#payment_success').addClass('none');
+            $('#pro-qr-text').removeClass('none');
             $('#pro_payment_success').removeClass('none');
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
