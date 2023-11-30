@@ -349,7 +349,7 @@ nav img {
     position: absolute;
     padding: 9px 20px;
     color: #fff;
-    width: 380px;
+    width: max-content;
     margin: auto;
     height: 40px;
     margin-left: auto;
