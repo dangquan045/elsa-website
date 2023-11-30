@@ -11,7 +11,7 @@ from api.models import TrackingLeadSource
 from api.views_payment_integration import BotCakeMomo
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment.paypal_payment import NewPayPal
-from elsawebsite.payment.vietnam_payment import MomoFix
+from elsawebsite.payment.vietnam_payment import MomoFix, My2C2PNotifyID
 from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho
 from elsawebsite.utils.payment_check import check_momo_order
 from payoo.models import MomoOrder
@@ -415,3 +415,41 @@ class RerunBotcakeMomo(View):
                     "------------------------------<br>"
                 template = Template(f'{_}{self.id_form}')
                 return HttpResponse(template.render(RequestContext(request)))
+
+
+class Rerun2c2pIndo(My2C2PNotifyID):
+    id_form = '<h3>Please make sure payment was successful then input 2c2p Order ID to re-run</h3>' \
+              '<form method="GET">' \
+              '<label for="order_id">Order ID</label><br>' \
+              '<input type="text" name="order_id"><br>' \
+              '<label for="amount">Amount</label><br>' \
+              '<input type="number" name="amount"><br>' \
+              '<label for="currency">Currency</label><br>' \
+              '<input type="text" name="currency" value="IDR"><br><br>' \
+              '<input type="submit" name="submit">' \
+              '</form>'
+
+    def get(self, request):
+        order_id = request.GET.get('order_id')
+        amount = request.GET.get('amount')
+        currency = request.GET.get('currency')
+        if not order_id or not amount:
+            template = Template(self.id_form)
+            return HttpResponse(template.render(RequestContext(request)))
+        # TODO: check order status (call 2c2p api)
+        amount = float(amount)
+        return self.handle(request, order_id, amount, currency)
+
+    def handle(self, request, order_id, amount, currency):
+        data_post = {
+            self._order_no_key: order_id,
+            self._status_key: self._expected_status[0],
+            self._merchant_key: self._merchant,
+            self._currency_key: currency,
+            self._amount_key: amount
+        }
+        result = self.process(request, data_post)
+        _ = f"{result.content}" \
+            "------------------------------<br>"
+        template = Template(f'{_}{self.id_form}')
+        return HttpResponse(template.render(RequestContext(request)))

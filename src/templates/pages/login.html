@@ -6,20 +6,20 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
-    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="description" content="Got an ELSA Voucher Code? Activate it here and start improving your conversational and English pronunciation. Start learning English with us TODAY!">
+    <meta name="keywords" content="Elsa Speak Activate Voucher Code, Elsa Speak your AI pronunciation English coach, Elsa Speak your AI conversational English coach, Elsa Speak verify voucher  code, Elsa Speak Learn conversational and English pronunciation">
     <meta name="author" content="ELSA Corporation">
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% trans 'ELSA - Your virtual pronunciation coach' %}</title>
+    <title>{% trans 'ELSA - Activate your AI conversational English coach with a voucher code' %}</title>
 
     <!-- CSS -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300" type="text/css">
     <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
     <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-    <link rel="stylesheet" href="{% static "assets/css/login.css" %}?v=1.1">
+    <link rel="stylesheet" href="{% static "assets/css/login.css" %}?v=1.2">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
     <!-- Google Analytics -->
@@ -333,6 +333,7 @@
     var w1, w2, w3, w4, w5, w6;
 	window.addEventListener('load', () => {
   // Use JavaScript code here.
+
         {% if captcha %}
         if (document.getElementById('RecaptchaField1')) {
             w1 = grecaptcha.render('RecaptchaField1', {'sitekey' : '{{GOOGLE_RECAPTCHA_SITE_KEY}}'});
