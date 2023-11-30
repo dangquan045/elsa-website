@@ -2244,7 +2244,7 @@ class My2C2PReturn(BasePaymentMultiVN):
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data.get('is_upgrade', False), membership=data['membership'])
         else:
             # country = get_ip(request)
             country = self._country_code
@@ -2334,7 +2334,7 @@ class My2C2PNotify(My2C2PReturn):
                 payment_info['data_order']['phone'], payment_info['data_order']['email'], \
                 payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
                 payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
-                payment_info['data_order']['lead_source'], payment_info['data_order']['is_upgrade']
+                payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
             if not discount_code:
                 discount_code = self._default_discount_code
             customer_email = payer_email
