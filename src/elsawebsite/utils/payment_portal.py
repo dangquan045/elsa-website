@@ -415,7 +415,7 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False, **kwargs):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-    is_upgrade = kwargs.get("is_upgrade", False)
+    is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
     session = My2C2PVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
@@ -483,7 +483,7 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False, **kwargs):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-    is_upgrade = kwargs.get("is_upgrade", False)
+    is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
     session = My2C2PIndoTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
@@ -597,7 +597,7 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
-    is_upgrade = kwargs.get("is_upgrade", False)
+    is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
@@ -771,7 +771,7 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
     validity_time = next_day.strftime('%Y%m%d%H%M%S')
     session = PayooTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
-    is_upgrade = kwargs.get("is_upgrade", False)
+    is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
 
@@ -851,7 +851,7 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                       check_external_vouchers=[], combo=False, **kwargs):
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     _amount = max(int(_amount), 0)
-    is_upgrade = kwargs.get("is_upgrade", False)
+    is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
     message_code = {
@@ -1041,7 +1041,7 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
     _amount = int(amount) - sum([_['total_amount'] for _ in check_external_vouchers])
     promo_ids = []
     original_price = kwargs.get('original_price', amount)
-    is_upgrade = kwargs.get("is_upgrade", False)
+    is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
     amount_order = max(int(_amount), 0) * 100
