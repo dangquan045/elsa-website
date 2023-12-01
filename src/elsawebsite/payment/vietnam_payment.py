@@ -517,6 +517,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         return page_template
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
+        is_upgrade = kwargs.get('is_upgrade', False)
         if discount_code in settings.YOLA_DISCOUNT_CODES:
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = 'emails/elsa-yola-combo-email/index.html'
@@ -529,6 +530,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'ID' or discount_code in ('IDTEL'):
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-id.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-id.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-id.html'
         else:
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             # htmly_file = f'{self.email_template_folder}/voucher-vn.html'
