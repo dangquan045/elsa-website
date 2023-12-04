@@ -28,7 +28,7 @@
     .download-app {
         display: unset;
     }
-    #cb_purchase_success {
+    #payment_redirect {
         padding: 12px 16px !important;
     }
     .success-box {
@@ -37,5 +37,11 @@
     .mx-28-mb {
         margin-left: 28px !important;
         margin-right: 28px !important;
+    }
+    #QRcode1 img {
+        border-radius: 0 !important;
+        border: none !important;
+        padding: 0 !important;
+        background: unset !important;
     }
 }

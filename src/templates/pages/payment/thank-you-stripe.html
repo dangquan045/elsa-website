@@ -484,7 +484,9 @@
             </div>
         </div>
     </div>
-    <div id="cb_purchase_success" class="flex flex-column align-center px-16 none">
+
+    <!--new thank you page-->
+    <div id="payment_redirect" class="flex flex-column align-center px-16 none">
         <div class="flex w-100 justify-around justify-space-between-mb">
             <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
             <a href="/en/profile" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
@@ -493,14 +495,20 @@
                 </svg>
             </a>
         </div>
-        <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img">
-        <h1 class="success-text px-title">{% blocktrans %}Let's advance your English speaking skills
+        <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img" id="payment_success">
+        <img src="{% static "assets/v2/images/pro_payment_success.svg" %}" alt="success" class="success-img none" id="pro_payment_success">
+        <h1 id="proLT-CB" class="success-text px-title none">{% blocktrans %}Let's advance your English speaking skills
             with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
+        <h1 id="free-pre" class="success-text none">{% trans 'Thank you for joining ELSA Premium' %}</h1>
+        <h1 id="free-pro" class="success-text gradient2 none">{% trans 'Thank you for joining ELSA Pro' %}</h1>
         <div class="flex gap-24 max-912 flex-column-mb">
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
-                    <p class="black text list-item m-0 mx-16 qr-text">
+                    <p class="black text list-item m-0 mx-16 qr-text none" id="premium-qr-text">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
+                    </p>
+                    <p class="black text list-item m-0 mx-16 qr-text none" id="pro-qr-text">
+                        {% blocktrans %}To practice English, scan the QR code.{% endblocktrans %}
                     </p>
                     <p class="black text list-item m-0 mx-16 cta-text none">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, click this button.{% endblocktrans %}
@@ -517,7 +525,7 @@
                     </a>
                 </div>
             </div>
-            <div class="flex justify-center align-stretch flex-column gap-16 success-box">
+            <div class="flex justify-center align-stretch flex-column gap-16 success-box" id="speech-analyzer">
                 <p class="black text list-item m-0 mx-40 mx-28-mb">
                     {% blocktrans %}To practice with <b>Speech Analyzer</b>, click this button.{% endblocktrans %}
                 </p>
@@ -680,15 +688,12 @@
             }
         }
 
-        function DynamicQRcodeGeneratorProLT() {
+        function DynamicQRcodeGeneratorNew() {
             var object = JSON.parse(localStorage.getItem('session_token'))
-            if(object) {
-                var media_source_app = object.page.media_source_app;
-            }
             var onelink = "https://elsa.onelink.me/XqyY/DiscoverTab";
             var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
             if (width >= 840) {
-                document.getElementById('QRcode').innerHTML = "";
+                document.getElementById('QRcode1').innerHTML = "";
                 var qrcode = new QRCode(document.getElementById("QRcode1"), {
                     width : 160,
                     height : 160
@@ -712,17 +717,54 @@
             }
             return "unknown";
         }
+
         function showConversationBundleThankYouPage() {
-            $('#cb_purchase_success').removeClass('none');
+            $('#payment_redirect').removeClass('none');
             $('.center-content-2').addClass('none');
             $('.navig-bar').addClass('none');
-            DynamicQRcodeGeneratorProLT();
+            $('#proLT-CB').removeClass('none');
+            $('#premium-qr-text').removeClass('none');
+            $('title').html('Welcome To ELSA Premium')
+            DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
                 $('#google1').removeClass('none');
         }
+
+        function showPremiumThankYouPage() {
+            $('#payment_redirect').removeClass('none');
+            $('.center-content-2').addClass('none');
+            $('.navig-bar').addClass('none');
+            $('#free-pre').removeClass('none');
+            $('#premium-qr-text').removeClass('none');
+            $('title').html('Welcome To ELSA Premium');
+            DynamicQRcodeGeneratorNew();
+            var OS = getMobileOperatingSystem();
+            if(OS == 'iOS') 
+                $('#apple1').removeClass('none');
+            else if(OS == 'Android')
+                $('#google1').removeClass('none');
+        }
+
+        function showProThankYouPage() {
+            $('#payment_redirect').removeClass('none');
+            $('.center-content-2').addClass('none');
+            $('.navig-bar').addClass('none');
+            $('#free-pro').removeClass('none');
+            $('#speech-analyzer').addClass('none');
+            $('#payment_success').addClass('none');
+            $('#pro-qr-text').removeClass('none');
+            $('#pro_payment_success').removeClass('none');
+            DynamicQRcodeGeneratorNew();
+            var OS = getMobileOperatingSystem();
+            if(OS == 'iOS') 
+                $('#apple1').removeClass('none');
+            else if(OS == 'Android')
+                $('#google1').removeClass('none');
+        }
+
     </script>
 
     <script type="text/javascript">
@@ -740,6 +782,7 @@
                 }
             }
         }
+
         function trackingError(error) {
             if (typeof window.tracking_error === 'function') {
                 window.tracking_error(error)
@@ -838,6 +881,7 @@
         };
 
         var getSubPaymentDetail = function () {
+            console.log('get sub payment detail');
             var subId = getParameterByName('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -866,38 +910,51 @@
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
-                                if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) 
-                                    $('#access-sa-section').hide();
-                                else
-                                    $('#access-sa-section').show();
+                                // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) 
+                                //     $('#access-sa-section').hide();
+                                // else
+                                //     $('#access-sa-section').show();
                             } else {
                                 $('.voucher-redeem').show();
                             }
                         } else if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
+                            $('.center-image-1').hide();
+                            $('.download-below-content').hide();
                             if (data.detail) {
                                 $('.inactive').append(data.detail).show();
                             }
                         } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
-                        showProductPageContent();
+                        if(data.product_type == 'ai_role_play_sa') 
+                            showConversationBundleThankYouPage();
+                        else if (data.product_type == 'premium') 
+                            showPremiumThankYouPage();
+                        else if (data.product_type == 'elsa_pro') 
+                            showProThankYouPage();
+                        //showProductPageContent();
                         stopLoadingL();
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         stopLoadingL();
                         $('.not-create-yet').show();
+                        $('.center-image-1').hide();
+                        $('.download-below-content').hide();
                         console.log(errorThrown);
                         trackingError({errorMessage: 'Thankyou check payment: ' + textStatus + ' ' + errorThrown});
                     }
                 });
             } else {
                 $('.not-create-yet').show();
+                $('.center-image-1').hide();
+                $('.download-below-content').hide();
             }
         };
 
         var getPaymentDetail = function () {
             // loadingL();
+            console.log('get payment detail');
             var paymentId = getRawParams('id');
             var type = getType();
             var token = (type === 'account') ? getSessionToken() : getUserToken();
@@ -915,6 +972,8 @@
                     success: function (data, textStatus, jQxhr) {
                         if (data.status == 'failed') {
                             $('.failed').show();
+                            $('.center-image-1').hide();
+                            $('.download-below-content').hide();
                             stopLoadingL();
                         } else {
                             $('.voucher-not-created').show();
@@ -929,7 +988,13 @@
                             gtagEvent(amt, data.currency, data.is_trial, 'stripe');
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
-                        if(data.product_type == 'ai_role_play_sa') showConversationBundleThankYouPage();
+                        if(data.product_type == 'ai_role_play_sa') 
+                            showConversationBundleThankYouPage();
+                        else if (data.product_type == 'premium') 
+                            showPremiumThankYouPage();
+                        else if (data.product_type == 'elsa_pro') 
+                            showProThankYouPage();
+
                         // stopLoadingL();
                         
                     },
@@ -941,10 +1006,13 @@
                 });
             } else {
                 $('.not-create-yet').show();
+                $('.center-image-1').hide();
+                $('.download-below-content').hide();
             }
         };
 
         var checkVoucherCreated = function () {
+            console.log('check voucher created');
             var paymentId = getParameterByName('id');
             var orderId = getParameterByName('order_id');
             if (paymentId != '') {
@@ -980,6 +1048,7 @@
         };
 
         var show_voucher = function (data) {
+            console.log('show voucher');
             $('.loadersmall').hide();
             $('.voucher-not-created').hide();
             $('.success').show();
@@ -1057,17 +1126,17 @@
                 // subscription payment check success status on payment server
                 getSubPaymentDetail();
             }
-            if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
-                $('.center-text').hide();
-                $('.voucher').hide();
-                $('.product-page-text').show();
-                $('.product-page').show();
-                $('.non-product-page').hide();
-                DynamicQRcodeGeneratorPremium();
-                $('.download-below-content').hide();
-                $('#QRcode img').css('border', '2px solid #3CADFF');
-                $('#QRcode img').css('border-radius', '8px');
-            }
+            // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
+            //     $('.center-text').hide();
+            //     $('.voucher').hide();
+            //     $('.product-page-text').show();
+            //     $('.product-page').show();
+            //     $('.non-product-page').hide();
+            //     DynamicQRcodeGeneratorPremium();
+            //     $('.download-below-content').hide();
+            //     $('#QRcode img').css('border', '2px solid #3CADFF');
+            //     $('#QRcode img').css('border-radius', '8px');
+            // }
         })
 
     </script>
