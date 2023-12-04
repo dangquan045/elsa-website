@@ -15,18 +15,14 @@
 {% endblock %}
 {% block style %}
 <style>
-    @font-face {
-        font-family: 'Nunito';
-        font-weight: normal;
-        font-style: normal;
-        src: url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
     *, *::after, *::before {
         box-sizing: border-box;
     }
 
     body {
-        font-family: "Nunito";
+        font-family: "Nunito", sans-serif;
         width: 100%;
         color: #222326;
         min-height: 100%;
