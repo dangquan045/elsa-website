@@ -636,7 +636,7 @@ class BaseLeadView(BasePaymentMultiVN):
                               facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                               post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
                               request_id=request_id,
-                              **new_param)
+                              **new_param, is_upgrade=self.check_is_upgrade(request))
 
     def validate_form_response(self, validate_info):
         return {
