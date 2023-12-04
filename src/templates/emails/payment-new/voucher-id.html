@@ -331,7 +331,11 @@
                                           <div componentbgcolor="transparent" style="background-color: transparent;">
                                             <p align="center"
                                               style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;">
+                                              {% if 'PREMIUM' in product_types %}
+                                              <font face="Arial, Helvetica" style="font-size: 14pt;"><b style>Kode aktivasi akun ELSA Premium Anda:</b></font>
+                                              {% else %}
                                               <font face="Arial, Helvetica" style="font-size: 14pt;"><b style>Kode aktivasi akun ELSA Pro Anda:</b></font>
+                                              {% endif %}
                                             </p>
                                           </div>
                                         </td>

@@ -15,44 +15,54 @@
 {% endblock %}
 {% block style %}
 <style>
-    @font-face {
-        font-family: 'Nunito';
-        font-weight: normal;
-        font-style: normal;
-        src: url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+    *, *::after, *::before {
+        box-sizing: border-box;
     }
 
     body {
-        font-family: "Nunito";
+        font-family: "Nunito", sans-serif;
         width: 100%;
         color: #222326;
         min-height: 100%;
+        margin: 0;
+    }
+
+    img {
+        max-width: 100%;
+        display: inline-block;
     }
 
     .navbar {
         position: relative;
-        min-height: 90px;
-        border: 1px solid transparent;
-        border-bottom: 1px solid #C4C4C4;
+        min-height: 80px;
         margin-bottom: 32px;
         background-color: white;
-        text-align: center;
-        display: block;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1350px;
+        padding: 0 15px;
+        margin: 0 auto;
     }
 
     nav img {
         width: 150px;
-        height: 50px;
-        margin: 16px 0 16px 60px;
-        float: left;
     }
 
-    .header-text {
+    .header__link {
         font-size: 16px;
-        line-height: 21px;
-        font-weight: 700;
-        float: right;
-        margin: 30px 60px 30px 0px;
+        margin: 0;
+        color: #8F8EA1;
+    }
+
+    .navbar__link a {
+        display: inline-block;
+        color: inherit;
+        text-decoration: none;
+        background: url("/assets/v2/images/icon-close.svg") no-repeat right center;
+        padding-right: 24px;
     }
 
     .center-text {
@@ -113,7 +123,7 @@
 
     .center-content-2 {
         text-align: center;
-        margin-top: 64px;
+        padding: 64px 0;
     }
 
     .center-image {
@@ -132,16 +142,80 @@
         line-height: 24px;
         color: #2F80ED;
         text-decoration: underline;
-
     }
 
-    @media (max-width: 768px) {
+    a {
+        color: #3CADFF;
+    }
+    .welcome-title {
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+    .welcome-title span {
+        background: linear-gradient(292deg, #713FF4 25.14%, #CD55FF 104.99%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .group-box {
+        display: flex;
+        gap: 0 24px;
+        justify-content: center;
+    }
+    .box .btn {
+        display: inline-flex;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 25px;
+        margin-top: 15px;
+        border-radius: 123px;
+        background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none !important;
+    }
+
+    .group-box .box {
+        padding: 24px 15px;
+        border-radius: 16px;
+        border: 1px solid #D7D6D6;
+        background: linear-gradient(180deg, rgba(229, 88, 231, 0.10) 1.25%, rgba(103, 115, 248, 0.10) 101.25%);
+        width: 445px;
+        margin-bottom: 20px;
+    }
+
+    .box .box-inner {
+        display: flex;
+    }
+    .box-inner .qr-code {
+        flex: 0 0 162px;
+        max-width: 162px;
+    }
+    .box ul {
+        margin: 0;
+        text-align: left;
+    }
+    .box ul li + li {
+        margin-top: 10px;
+    }
+    .box-inner ul {
+        flex: 1 0 0;
+        padding-right: 10px;
+    }
+    .note em {
+        color: #FA3;
+        font-size: 14px;
+    }
+
+    @media (max-width: 767px) {
+        .desktop {
+            display: none !important;
+        }
 
         nav img {
             width: 120px;
-            height: 40px;
-            margin: 12px 0 12px 20px;
-            float: left;
         }
 
         .header-text {
@@ -161,7 +235,7 @@
         }
 
         .center-content-2 {
-            margin-top: 32px;
+            padding: 0 15px 50px;
         }
 
         .center-text {
@@ -169,6 +243,27 @@
             margin-bottom: 32px;
             margin-left: 16px;
             margin-right: 16px;
+        }
+        
+        .welcome-title {
+            font-size: 24px;
+        }
+        .group-box, .box .box-inner {
+            display: block;
+        }
+        .group-box .box {
+            padding: 15px;
+            max-width: 100%;
+            margin: 0 auto 20px;
+        }
+        .box-inner .qr-code {
+            margin: 0 auto;
+            margin-top: 15px;
+        }
+    }
+    @media (min-width: 768px) {
+        .mobile {
+            display: none !important;
         }
     }
 </style>
@@ -188,29 +283,98 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <nav class="navbar">
-    <div class="desktop">
-        <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.png" %}" alt=""></a>
-        <!-- <p class="header-text">Đăng xuất</p>-->
+    <div class="navbar__logo">
+        <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
     </div>
+    {% if is_upgrade %}
+    <p class="navbar__link"><a href="https://id.elsaspeak.com/user">Back to Profile</a></p>
+    {% endif %}
 </nav>
 <div class="center-content-2">
-    <p class="center-text">Pelanggan yang terhormat</p>
-    <p class="center-sub-text"><b>Anda telah menjadi anggota Pro di ELSA!</b></p>
-    <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
-    <p class="center-sub-text">Kode aktivasi akun ELSA Anda:</p>
+    {% if error_message %}
+      <h5 style="color: red;">{{error_message}}</h5>
+      <p>Please contact with us to get more insight <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+    {% else  %}
+        {% if is_upgrade %}
+            {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
+            <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
+            {% if 'PREMIUM' in product_types %}
+            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket ELSA Premium</span></h1>
+            {% else %}
+            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket Conversation Bundle</span></h1>
+            {% endif %}
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
+                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                        </ul>
+                        <div class="qr-code">
+                            {% if 'PREMIUM' in product_types %}
+                            <img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162">
+                            {% else %}
+                            <img class="desktop" src="{% static 'assets/v2/images/conversation-qr-code.png' %}" alt="" width="162">
+                            {% endif %}
+                            <a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="box">
+                    <ul>
+                        <li>Untuk berlatih menggunakan Speech Analyzer, klik tombol ini.</li>
+                        <li>Tonton <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">tutorial singkat</a> ini untuk mempelajari cara menggunakan Speech Analyzer.</li>
+                    </ul>
+                    <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
+                </div>
+            </div>
+            <div class="note">
+                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
+                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+            </div>
+            {% else %}
+            <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
+            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Terima kasih sudah berlangganan paket ELSA Pro</span></h1>
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
+                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                        </ul>
+                        <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
+                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+            </div>
+            {% endif %}
 
-    {% for voucher in voucher_list %}
-        
-        <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
-        <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
-        <script type="text/javascript">
-            $('#tap-label-{{voucher|split_voucher}}').click(function () {
-                handle_copy('{{voucher|split_voucher}}');
-            });
-        </script>
-        <p>({{voucher|split_description}})</p>
-    {% endfor %}
-    <p class="center-sub-text">Salin kode dan klik <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> ini untuk mengaktifkannya</p>
+            {% if vouchers and vouchers|length > 0 %}
+                <p>Auto redeem not success. Please contact with us <a href="mailto:support@elsanow.io">support@elsanow.io</a> to get support</p>
+            {% endif %}
+        {% else %}
+            <p class="center-text">Pelanggan yang terhormat</p>
+            <p class="center-sub-text"><b>Anda telah menjadi anggota Pro di ELSA!</b></p>
+            <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
+            <p class="center-sub-text">Kode aktivasi akun ELSA Anda:</p>
+
+            {% for voucher in voucher_list %}
+                
+                <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
+                <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
+                <script type="text/javascript">
+                    $('#tap-label-{{voucher|split_voucher}}').click(function () {
+                        handle_copy('{{voucher|split_voucher}}');
+                    });
+                </script>
+                <p>({{voucher|split_description}})</p>
+            {% endfor %}
+            <p class="center-sub-text">Salin kode dan klik <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> ini untuk mengaktifkannya</p>
+        {% endif %}
+    {% endif %}
 </div>
 <script type="text/javascript">
     function handle_copy(id) {

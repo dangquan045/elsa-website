@@ -179,6 +179,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     quantity_check = is_quantity(QUANTITY_PACKAGE["quantity_package"])
     amount_dict = order_info.get('amount_dict', {})
     quantity_dict = break_quantity_memberships(membership)
+    is_upgrade = kwargs.get("is_upgrade", False)
 
     logger.info(f"amount_dict::: {amount_dict} >>> quantity_dict::: {quantity_dict}")
     for package_name, amount in amount_dict.items():
@@ -213,10 +214,11 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Package_Name": order_info.get("Package_Name", "")[0:120],
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
-        "Claim_amount": kwargs.get("Amount"),
         "combo_id": order_info.get("combo"),
         "combo_name": order_info.get("combo_name"),
     }
+    if is_upgrade:
+        LEAD_INFORMATION["Claim_amount"] = kwargs.get("Amount")
     user_agent = cookie.get("user_agent", "")
     if len(user_agent) > 255:
         user_agent = user_agent[0:255]
