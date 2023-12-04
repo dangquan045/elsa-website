@@ -1425,7 +1425,7 @@ def get_stripe_payment_detail(p_id):
     return data
 
 
-def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade, site_code):
+def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade, site_code, discount):
     payload = {
         "quantity": 1,
         "prefix": prefix.replace("-", "").replace("_", ""),
@@ -1436,6 +1436,7 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         "allow_b2b_trial": False,
         "expire_at": "3000-01-01",
         "price": float(price),
+        "discount": str(discount),
         "only_new_users": False,
         "only_free_users": False,
         "prevent_multiple_free": False,
@@ -1444,7 +1445,10 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         "user_id": user_id,
         "upgrade": is_upgrade,
         "ts": int(time.time()),
-        "metadata": {"sale_channel": site_code}
+        "metadata": {
+            "sale_channel": site_code,
+            "site_code": site_code,
+        }
     }
     if is_upgrade:
         payload['store'] = 'voucher'
