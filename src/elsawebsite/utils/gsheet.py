@@ -643,9 +643,9 @@ def special_sheets(tx, membership, voucher_list, customer_email, discount_code, 
                 else:
                     influencers = Influencer.objects.filter(discount_code__contains=discount_code)
                 influencer = influencers.get()  # https://docs.djangoproject.com/en/3.2/ref/models/querysets/#get
-                all_discount_codes = [x.strip() for x in influencer.discount_code.split(',')]
-                if discount_code not in all_discount_codes:
-                    return
+                # all_discount_codes = [x.strip() for x in influencer.discount_code.split(',')]
+                # if discount_code not in all_discount_codes:
+                #     return
                 if not influencer.gsheet_id or influencer.gsheet_id == 'need_updating':
                     # to handle manually later
                     gsheet_id = '1Hg48VC31w3MgpCX4AOICcAoOE8AHwkBr3y5HN9l7vJM'
