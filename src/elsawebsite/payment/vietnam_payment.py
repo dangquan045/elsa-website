@@ -524,9 +524,15 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-th.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-th.html'
         elif country == 'TH':
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-th.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-th.html'
         elif country == 'ID' or discount_code in ('IDTEL'):
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-id.html'
@@ -537,6 +543,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             # htmly_file = f'{self.email_template_folder}/voucher-vn.html'
             htmly_file = 'emails/vn-speech-analyzer/email-voucher-vn.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
 
         return plaintext_file, htmly_file
 
@@ -1356,6 +1365,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         
         user_id = data_order.get('user_id', '')
         site_code = data_order.get('site_code', '')
+        method = data_order.get('method', '')
         if not user_id:
             return HttpResponse(content="Your session is expired, Please back to profile page and try again!")
 
@@ -1364,12 +1374,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         product_type = product_code_to_product_type(membership_, None)
         # auto redeem.
         try:
-            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type, site_code, discount_percent)
+            voucher_info = self.auto_redeem_upgrade(discount_code, membership, user_id, before_external_voucher_usd_amount, product_type, site_code, discount_percent, payment_channel=method)
             logger.info(f"voucher info: {voucher_info}")
             if voucher_info:
                 voucher_list = voucher_info.get('voucher', '').split(', ')
             else:
-                logger.error("can not auto redeem")
+                logger.error("auto redeem incompleted!")
                 voucher_list = ['']
         except:
             logger.error("can not auto redeem")

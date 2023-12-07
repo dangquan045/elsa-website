@@ -1425,7 +1425,7 @@ def get_stripe_payment_detail(p_id):
     return data
 
 
-def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade, site_code, discount):
+def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade, site_code, discount, **kwargs):
     payload = {
         "quantity": 1,
         "prefix": prefix.replace("-", "").replace("_", ""),
@@ -1450,6 +1450,8 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
             "site_code": site_code,
         }
     }
+    if kwargs.get('payment_channel'):
+        payload['payment_channel'] = kwargs.get('payment_channel')
     if is_upgrade:
         payload['store'] = 'voucher'
 
