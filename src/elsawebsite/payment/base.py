@@ -143,19 +143,12 @@ class BasePayment(View, Converter):
             raise
 
     def get_email_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
-        is_upgrade = kwargs.get('is_upgrade', False)
         if country == 'VN':
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = f'{self.email_template_folder}/voucher-vn.html'
-            if is_upgrade:
-                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
-                htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
         elif country == 'TH':
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
-            if is_upgrade:
-                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-th.txt'
-                htmly_file = f'{self.email_template_folder}/voucher-upgrade-th.html'
         elif country == 'JP':
             plaintext_file = f'{self.email_template_folder}/voucher-jp.txt'
             htmly_file = f'{self.email_template_folder}/voucher-jp.html'
@@ -519,7 +512,7 @@ class BaseVoucherPayment(BasePayment):
             return False
         
 
-    def auto_redeem_upgrade(self, prefix, membership, user_id, price, product_type, site_code, discount):
+    def auto_redeem_upgrade(self, prefix, membership, user_id, price, product_type, site_code, discount, **kwargs):
         # {
         #     "is_error": false,
         #     "message": "Successfully",
@@ -537,7 +530,7 @@ class BaseVoucherPayment(BasePayment):
             if "AI_ROLE_PLAY_SA" == product_type:
                 membership = membership.split("_ai_role_play_sa")[0]
 
-            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code, discount=discount)
+            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code, discount=discount, **kwargs)
             logger.info(f"auto redeem respones: {data}")
             if not data['is_error']:
                 return data['response']
