@@ -519,7 +519,7 @@ class BaseVoucherPayment(BasePayment):
             return False
         
 
-    def auto_redeem_upgrade(self, prefix, membership, user_id, price, product_type, site_code):
+    def auto_redeem_upgrade(self, prefix, membership, user_id, price, product_type, site_code, discount):
         # {
         #     "is_error": false,
         #     "message": "Successfully",
@@ -537,7 +537,7 @@ class BaseVoucherPayment(BasePayment):
             if "AI_ROLE_PLAY_SA" == product_type:
                 membership = membership.split("_ai_role_play_sa")[0]
 
-            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code)
+            data = payment_portal.voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upgrade=is_upgrade, site_code=site_code, discount=discount)
             logger.info(f"auto redeem respones: {data}")
             if not data['is_error']:
                 return data['response']
