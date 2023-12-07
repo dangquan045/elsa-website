@@ -1892,6 +1892,7 @@ class PayooNotify(BasePaymentMultiVN):
                     }
                     if is_upgrade:
                         self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                        return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                     else:
                         voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                             customer_email, phone,
