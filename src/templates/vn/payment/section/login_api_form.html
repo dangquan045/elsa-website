@@ -56,12 +56,12 @@
                             <div class="input-group">
                                 <input type="password" class="form-control my-2 password"
                                        placeholder="{% trans 'Your password' %}" required="required"
-                                       id="signup_password" name="password" minlength="8">
+                                       id="signup_password" name="password" minlength="8" maxlength="16">
                             </div>
                             <div class="input-group">
                                 <input type="password" class="form-control my-2 password"
                                        placeholder="{% trans 'Confirm your password' %}" required="required"
-                                       id="confirm_signup_password" name="confirm_password" minlength="8">
+                                       id="confirm_signup_password" name="confirm_password" minlength="8" maxlength="16">
                             </div>
                             <div id="RecaptchaField2" class="g-recaptcha"></div>
                         </form>
@@ -107,7 +107,7 @@
                             <div class="input-group">
                                 <input type="password" class="form-control my-2 password"
                                        placeholder="{% trans 'Your password' %}" required="required"
-                                       id="login_password" name="password" minlength="6">
+                                       id="login_password" name="password" minlength="8">
                             </div>
                             <div id="RecaptchaField1" class="g-recaptcha"></div>
                         </form>
