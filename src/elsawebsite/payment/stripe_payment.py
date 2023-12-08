@@ -102,6 +102,28 @@ class StripeSubOrder(BaseStripePayment):
         return HttpResponse(json.dumps(obj), content_type='application/json')
 
 
+def get_sub_payment_type(event):
+    payment_type = ''
+    if event in ["1stPaymentAfterFreeTrial", "NewSubscription"]:
+        payment_type = '1stPayment'
+    elif event == 'Refunded':
+        payment_type = 'Refunded'
+    elif event == 'Renewal':
+        payment_type = 'Renewal'
+
+    return payment_type
+
+
+def get_onetime_payment_type(event):
+    payment_type = ''
+    if event == 'Succeeded':
+        payment_type = 'OnetimePayment'
+    elif event == 'Refunded':
+        payment_type = 'Refunded'
+
+    return payment_type
+
+
 # @log_api_method
 class StripeSubNotify(BaseStripePayment):
     _default_currency = 'usd'
@@ -216,7 +238,8 @@ class StripeSubNotify(BaseStripePayment):
                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
                                          price_reducing_code=price_reducing_code, method=method,
                                          lead_source=lead_source, package_dict=package_dict, worksheet=2,
-                                         country=customer_country, language=language, )
+                                         country=customer_country, language=language,
+                                         payment_type=get_sub_payment_type(event))
         self.post_to_gsheet_global(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
@@ -407,7 +430,7 @@ class StripeSubNotify(BaseStripePayment):
                                               'start_date': alternative_start_date.strftime("%B %d, %Y")})
 
         if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Renewal", "Refunded"]:
-            if status == 'active' or  event in ["Refunded"]:
+            if status == 'active' or event in ["Refunded"]:
                 country = extra.get('country', '')
                 language = extra.get('language', '')
                 self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, country,
@@ -569,7 +592,7 @@ class StripeNotify(BaseStripePayment):
         logger.info(f'[StripeNotify] {body}')
 
         event = body.get('event', '')
-        if event == 'Succeeded':
+        if event == 'Succeeded' or event == 'Refunded':
             data = body.get('data', {})
             product_type = data.get('product_type', '')
             order_no = data.get('order_id', '')
@@ -599,45 +622,61 @@ class StripeNotify(BaseStripePayment):
                 currency = data.get('currency')
                 discount_percent = self.get_discount_percent(discount_code, currency, amount, str(membership))
                 ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
-                voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
-                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-                if len(list(voucher_dict.keys())) > 0:
-                    if name == '':
-                        name = self.get_name('')
-                    self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
+                package_dict = {}
+                voucher_list = []
+                if event == 'Succeeded':
+                    voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    if len(list(voucher_dict.keys())) > 0:
+                        if name == '':
+                            name = self.get_name('')
+                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
 
-                package_dict = {
-                    membership: {
-                        'quantity': quantity,
-                        'amount': amount,
-                        'currency': currency,
-                        'vouchers': [f'{membership} onetime stripe payment'],
-                        'usd': usd_amount,
-                        'usd_ratio': ratio
-                    }
-                }
-                for name in voucher_dict:
-                    if name not in package_dict:
-                        package_dict[name] = {
-                            'quantity': 1,
-                            'price': 0,
-                            'amount': 0,
+                    package_dict = {
+                        membership: {
+                            'quantity': quantity,
+                            'amount': amount,
                             'currency': currency,
-                            'vouchers': voucher_dict[name],
-                            'usd': 0,
-                            'usd_ratio': 1
+                            'vouchers': [f'{membership} onetime stripe payment'],
+                            'usd': usd_amount,
+                            'usd_ratio': ratio
                         }
-                    else:
-                        package_dict[name]['vouchers'] += voucher_dict[name]
-                voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
+                    }
+                    for name in voucher_dict:
+                        if name not in package_dict:
+                            package_dict[name] = {
+                                'quantity': 1,
+                                'price': 0,
+                                'amount': 0,
+                                'currency': currency,
+                                'vouchers': voucher_dict[name],
+                                'usd': 0,
+                                'usd_ratio': 1
+                            }
+                        else:
+                            package_dict[name]['vouchers'] += voucher_dict[name]
+                    voucher_list = [f'{membership} onetime stripe payment'] + voucher_list
+                elif event == 'Refunded':
+                    package_dict = {
+                        membership: {
+                            'quantity': quantity,
+                            'amount': amount,
+                            'currency': currency,
+                            'vouchers': [f'{membership} onetime stripe refunded'],
+                            'usd': usd_amount,
+                            'usd_ratio': ratio
+                        }
+                    }
+                    voucher_list = [f'{membership} onetime stripe refunded']
                 country = extra.get('country', '')
                 language = extra.get('language', '')
                 self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                                  membership, usd_amount, formatted_date=formatted_date, device=device,
                                                  method=self._method, package_dict=package_dict,
                                                  lead_source=lead_source, worksheet=2,
-                                                 country=country, language=language,)
+                                                 country=country, language=language,
+                                                 payment_type=get_onetime_payment_type(event))
                 self.post_to_gsheet_global(order_no, discount_percent, voucher_list, c_email, discount_code,
                                            membership, usd_amount, formatted_date=formatted_date, device=device,
                                            method=self._method, package_dict=package_dict, lead_source=lead_source,
@@ -657,23 +696,23 @@ class StripeNotify(BaseStripePayment):
                                                  'price_reducing_code': price_reducing_code},
                                   campaign_info={},
                                   package_dict=package_dict)
-
-                subject = 'ELSA Pro+Speech Analyzer Purchase Confirmation'
-                package_name = 'ELSA Pro+Speech Analyzer'
-                try:
-                    package_name = self.get_package_name(membership)
-                    subject = f'{package_name} Purchase Confirmation'
-                except:
-                    logger.exception('get_package_name')
-                template = 'onetime-stripe-en'
-                if product_type == 'premium' or product_type == 'ai_role_play_sa':
-                    template = 'premium/en'
-                    if product_type == 'premium':
-                        subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
-                    else:
-                        subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
-                self.send_email_sub_stripe(name, c_email, template, subject,
-                                           **{
+                if event == 'Succeeded':
+                    subject = 'ELSA Pro+Speech Analyzer Purchase Confirmation'
+                    package_name = 'ELSA Pro+Speech Analyzer'
+                    try:
+                        package_name = self.get_package_name(membership)
+                        subject = f'{package_name} Purchase Confirmation'
+                    except:
+                        logger.exception('get_package_name')
+                    template = 'onetime-stripe-en'
+                    if product_type == 'premium' or product_type == 'ai_role_play_sa':
+                        template = 'premium/en'
+                        if product_type == 'premium':
+                            subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
+                        else:
+                            subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
+                    self.send_email_sub_stripe(name, c_email, template, subject,
+                                               **{
                                                'product_type': product_type,
                                                'package_name': package_name
                                            })
@@ -681,7 +720,6 @@ class StripeNotify(BaseStripePayment):
                 email_sender.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
                 logger.exception(f'StripeNotify {str(e)}')
                 pass
-
         return HttpResponse(json.dumps(body), content_type='application/json')
 
 

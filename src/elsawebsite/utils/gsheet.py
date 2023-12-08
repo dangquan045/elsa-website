@@ -378,10 +378,10 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
         save_to_db(rows, 'post_to_rev_tracking_payoo', customer_email)
     sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=1)
     _insert_rows(rows, sheet)
-
-    special_sheets(tx, membership, voucher_list, customer_email, discount_code, amt, discount_percent,
-                   formatted_date=formatted_date, method=method,
-                   price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
+    if influencer_gsheet_condition(**kwargs):
+        special_sheets(tx, membership, voucher_list, customer_email, discount_code, amt, discount_percent,
+                       formatted_date=formatted_date, method=method,
+                       price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source)
 
 
 def create_rows_post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
@@ -475,6 +475,16 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
     return rows
 
 
+def influencer_gsheet_condition(**kwargs):
+    try:
+        if kwargs.get('payment_type') in ('Renewal', 'Refunded') and \
+                configuration().get('release', {}).get('stop_influencer_gsheet_renewal_refund_records'):
+            return False
+        return True
+    except:
+        return True
+
+
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='', device='', price_reducing_code='', method='paypal',
@@ -489,9 +499,10 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
         save_to_db(rows, 'post_to_rev_tracking_paypal', customer_email)
     sheet = open_sheet_by_key(get_rev_tracking_id(), worksheet=worksheet)
     _insert_rows(rows, sheet)
-    special_sheets(tx, membership, voucher_list, customer_email, discount_code,
-                   amt, discount_percent, formatted_date=formatted_date, method=method,
-                   price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source, **kwargs)
+    if influencer_gsheet_condition(**kwargs):
+        special_sheets(tx, membership, voucher_list, customer_email, discount_code,
+                       amt, discount_percent, formatted_date=formatted_date, method=method,
+                       price_reducing_code=price_reducing_code, package_dict=package_dict, lead_source=lead_source, **kwargs)
 
 
 def create_rows_special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',

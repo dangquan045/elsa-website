@@ -87,3 +87,9 @@ class SpeechAPI(View):
                 if score < 0.4:
                     return False
         return True
+
+
+class ELSAAIAPI(SpeechAPI):
+    def post(self, request):
+        x = "03AFcWeA7We6KvFwo0tfxuyAIiNVJt4NDPG8mFJbHDbPOpRxavabwYIhJ2gdPq0j2c1pkxejTUpEf5kBvEZ-5ybSTPzRNPE4PADqXhzlEY5vNMuq8zFHQHLJIiBMk7IUjSjKw7xXf2v1UxzfaY9uKHcN7SSdxx_xWXrQmL0eKqZW2uJJcM0IDsx42kGXt1x2MPqWejtOVoE9DAvFax-NtJuzGRpE3NOsxTlQDAot9ny4-0mdfbBXzk0ZBmO4QzzZglvm9--JtBUM2qYiLY8aodEIcDxYWqU72MfJZ8c1GV9nsZhyNgbOpQK82ve8yFGPsH6ozDDgtOzd7T5l--icS64DByO0Y8rqFSluFgykUdQqejop0zogowyG0T95J0frPWih91PWEEyXEIzvp6owRD8VPVdgR_SQo9qlVNu5zv9yoo92sd7IaIomTLzM7Hiq6NRN12vOAO04XYWSMgEFI9WZS-OLDFPlWaY_lTV3cbc47oiiZL-toPCT096OjU_B6wlNtNMw0sLiQUgbbXJmwA6PFJE3quqe0fKqVdNwY5gICz34ZzB4FgJiwHbG3e307M1i-cfAoRAQUABLE5CQd-SlNjR82DBIDQM9WlEEAGtoeixOM9efv8x5yAmwEIU_Ib0tYJ_TNMm8DF"
+        return JsonResponse({'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]})
