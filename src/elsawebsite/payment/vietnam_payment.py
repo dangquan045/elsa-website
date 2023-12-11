@@ -1893,7 +1893,6 @@ class PayooNotify(BasePaymentMultiVN):
                     if is_upgrade:
                         voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
                         logger.warning(f"Handle after success_payment_upgrade: {voucher_list}")
-                        return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                     else:
                         voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                             customer_email, phone,
@@ -1901,7 +1900,7 @@ class PayooNotify(BasePaymentMultiVN):
                                                             quantity,
                                                             vnd_amount, currency.lower(),
                                                             device, method, payment_info, check_voucher_created=False)
-                voucher_created = True
+                    voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
                 logger.warning("/notify_payoo: Invalid signature")
