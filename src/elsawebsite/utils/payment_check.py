@@ -52,17 +52,20 @@ def check_payoo_order(order_id, purchase_date):
     string_request = json.dumps(request_data)
     payoo_key = settings.PAYOO_KEY.encode()
     signature = hashlib.sha512(payoo_key + string_request.encode()).hexdigest()
-    response = requests.post(
-        url=f"{settings.URL_PAYOO}/GetOrderInfo",
-        headers=headers,
-        json={
-            "RequestData": string_request,
-            "Signature": signature
-        },
-        verify=False
-    )
-    if response.status_code == 200:
-        return [order_id, response.json()]
+    try:
+        response = requests.post(
+            url=f"{settings.URL_PAYOO}/GetOrderInfo",
+            headers=headers,
+            json={
+                "RequestData": string_request,
+                "Signature": signature
+            },
+            verify=False
+        )
+        if response.status_code == 200:
+            return [order_id, response.json()]
+    except:
+        return None
     return None
 
 
