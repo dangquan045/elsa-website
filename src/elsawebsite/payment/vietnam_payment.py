@@ -1901,7 +1901,7 @@ class PayooNotify(BasePaymentMultiVN):
                                                             quantity,
                                                             vnd_amount, currency.lower(),
                                                             device, method, payment_info, check_voucher_created=False)
-
+                voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
                 logger.warning("/notify_payoo: Invalid signature")
