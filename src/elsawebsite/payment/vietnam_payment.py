@@ -32,7 +32,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -595,6 +595,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 except:
                     logger.exception('payment convert idr to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'twd':
+                try:
+                    _ratio = configuration().get('TWDVND') or settings.CRM_TWD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert twd to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
@@ -809,7 +816,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country =='TW' else 'VND'
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
 
@@ -1068,6 +1075,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert idr to vnd')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'twd':
+                try:
+                    _ratio = configuration().get('TWDVND') or settings.CRM_TWD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert twd to vnd')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
@@ -2500,6 +2514,50 @@ class PaypalVietnamNotify(My2C2PNotify):
     # 'transaction_subject': '',
     # 'payment_gross': '1.00',
     # 'ipn_track_id': 'a61ef43fc4cd1'}
+
+class PaypalTaiwanNotify(BasePaymentMultiVN):
+    _tweak = PaypalTaiwanTweak
+    _method = settings.PAYPAL_TAIWAN_METHOD
+    _country_code = 'TW'
+    _default_currency = 'TWD'
+    _agent = 'PayPal IPN ( https://www.paypal.com/ipn )'
+    _merchant = settings.TAIWAN_PAYPAL_ID
+    _default_discount_code = 'TWTEL'
+    _currency_key = 'mc_currency'
+    _amount_key = 'mc_gross'
+    _order_no_key = 'item_number'
+    _merchant_key = 'receiver_id'
+    # _country_key = 'residence_country'
+    _country_key = ''  # using default _country_code
+    _status_key = 'payment_status'
+    _expected_status = ["Completed"]
+
+    def get(self, request):
+        order_id = request.GET.get(self._order_no_key)
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
+        else:
+            # country = get_ip(request)
+            country = self._country_code
+            fail_template = self.get_fail_template(country)
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+    def process(self, request):
+        # Handle processing of payment
+        return 
+    
+    def post(self, request):
+        try:
+            return self.process(request, request.POST.dict() or json.loads(request.body))
+        except:
+            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
+            return HttpResponse(json.dumps({
+                "errcode": 1,
+                "debug_msg": 'exception',
+            }), content_type='application/json')
 
 
 class PaymentFix(BasePaymentMultiVN):
