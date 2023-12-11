@@ -1451,7 +1451,7 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         }
     }
     if kwargs.get('payment_channel'):
-        payload['payment_channel'] = kwargs.get('payment_channel')
+        payload['metadata']['payment_channel'] = kwargs.get('payment_channel')
     if is_upgrade:
         payload['store'] = 'voucher'
 
