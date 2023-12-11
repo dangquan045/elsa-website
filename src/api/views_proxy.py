@@ -4,6 +4,7 @@ import hmac
 import json
 import logging
 import time
+import uuid
 
 import requests
 from django.http import HttpResponse, JsonResponse
@@ -90,6 +91,66 @@ class SpeechAPI(View):
 
 
 class ELSAAIAPI(SpeechAPI):
+
+    def get_token(self, device_id=None):
+        url = settings.PRODUCTION_URL + "/api/v1/i/account/elsa-ai-experience"
+
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            url = settings.STAGING_URL + "/api/v1/i/account/elsa-ai-experience"
+
+        body = {
+            "device_id": device_id or str(uuid.uuid4()).replace('-', '')[:10],
+            "ts": int(time.time()) + 60
+        }
+        signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                             json.dumps(body).encode(), hashlib.sha256).hexdigest()
+
+        headers = {
+            'Content-Type': 'application/json',
+            'Accept-Charset': 'UTF-8',
+            'Elsa-Access': settings.VOUCHER_ELSA_ACCESS,
+            'Elsa-Signature': signature
+        }
+
+        try:
+            response = requests.post(url, headers=headers, json=body)
+            res = response.json()
+        except:
+            res = {}
+        return res
+
+    @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
-        x = "03AFcWeA7We6KvFwo0tfxuyAIiNVJt4NDPG8mFJbHDbPOpRxavabwYIhJ2gdPq0j2c1pkxejTUpEf5kBvEZ-5ybSTPzRNPE4PADqXhzlEY5vNMuq8zFHQHLJIiBMk7IUjSjKw7xXf2v1UxzfaY9uKHcN7SSdxx_xWXrQmL0eKqZW2uJJcM0IDsx42kGXt1x2MPqWejtOVoE9DAvFax-NtJuzGRpE3NOsxTlQDAot9ny4-0mdfbBXzk0ZBmO4QzzZglvm9--JtBUM2qYiLY8aodEIcDxYWqU72MfJZ8c1GV9nsZhyNgbOpQK82ve8yFGPsH6ozDDgtOzd7T5l--icS64DByO0Y8rqFSluFgykUdQqejop0zogowyG0T95J0frPWih91PWEEyXEIzvp6owRD8VPVdgR_SQo9qlVNu5zv9yoo92sd7IaIomTLzM7Hiq6NRN12vOAO04XYWSMgEFI9WZS-OLDFPlWaY_lTV3cbc47oiiZL-toPCT096OjU_B6wlNtNMw0sLiQUgbbXJmwA6PFJE3quqe0fKqVdNwY5gICz34ZzB4FgJiwHbG3e307M1i-cfAoRAQUABLE5CQd-SlNjR82DBIDQM9WlEEAGtoeixOM9efv8x5yAmwEIU_Ib0tYJ_TNMm8DF"
-        return JsonResponse({'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]})
+        captcha = request.POST.get('g-recaptcha-setting', 'True')
+        self.captcha = not captcha == 'False'
+        if "device_id" not in request.POST:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_DEVICE_INFO",
+                "msg": "Missing device_id"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+
+        res = self.get_token(device_id=request.POST.get('device_id'))
+        x = res.get('session')
+        if x:
+            try:
+                return JsonResponse({
+                    "success": True,
+                    'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]
+                })
+            except:
+                logger.exception('ELSAAIAPI')
+        return JsonResponse({
+            "success": False,
+            "error_code": "UNHANDLED",
+            "msg": json.dumps(res)
+        })
