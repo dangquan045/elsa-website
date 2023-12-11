@@ -1850,9 +1850,10 @@ class PayooNotify(BasePaymentMultiVN):
                                                           covert_time_delta(0, 0).strftime('%d/%m/%Y')).split('/')
                 order_ship_date.reverse()
                 check = check_payoo_order(order_no, ''.join(order_ship_date))
-                if json.loads(check[1]['ResponseData'])['ResponseCode'] not in (0, 2, 4):
-                    raise ValueError(f"ResponseCode {json.loads(check[1]['ResponseData'])['ResponseCode']}")
-                    # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+                if check is not None:
+                    if json.loads(check[1]['ResponseData'])['ResponseCode'] not in (0, 2, 4):
+                        raise ValueError(f"ResponseCode {json.loads(check[1]['ResponseData'])['ResponseCode']}")
+                        # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             except:
                 logger.exception(f'check payoo order fail {check}')
                 dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
