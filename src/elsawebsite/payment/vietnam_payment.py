@@ -1892,8 +1892,8 @@ class PayooNotify(BasePaymentMultiVN):
                         'data_order': self._tweak.get_data(order_no),
                     }
                     if is_upgrade:
-                        voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
-                        logger.warning(f"Handle after success_payment_upgrade: {voucher_list}")
+                        # voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                        logger.warning(f"Handle after success_payment_upgrade: {1}")
                     else:
                         voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                             customer_email, phone,
