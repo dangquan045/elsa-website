@@ -96,6 +96,10 @@ class ELSAAIAPI(SpeechAPI):
     cache_time = 24*60*60
     hour = 60*60
     number_of_game_per_ip_per_hour = 20
+    httponly = True
+    samesite = None
+    secure = False
+    domain = None
 
     def get_token(self, device_id=None):
         url = settings.PRODUCTION_URL + "/api/v1/i/account/elsa-ai-experience"
@@ -209,9 +213,12 @@ class ELSAAIAPI(SpeechAPI):
                 cookie_device_number = 0
             cookie_device_number += 1
             session = self.create_cookie_session_token(device_id, user_ip, cookie_device_number)
-            response.set_cookie('device_number_ai', cookie_device_number, max_age=self.cache_time)
-            response.set_cookie('device_id_ai', device_id, max_age=self.cache_time)
-            response.set_cookie('device_session_ai', session, max_age=self.cache_time)
+            response.set_cookie('device_number_ai', cookie_device_number, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_id_ai', device_id, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_session_ai', session, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
             self.set_redis(device_id, user_ip)
         return response
 
@@ -286,7 +293,10 @@ class ELSAAIAPICHECKIN(ELSAAIAPI):
                 'token': token
             })
             session = self.sign(f'{user_ip}_{device_id}_{ts}')
-            response.set_cookie('device_session_ai', session, max_age=max_age)
-            response.set_cookie('device_checkin_ai', ts, max_age=max_age)
-            response.set_cookie('device_id_ai', device_id, max_age=max_age)
+            response.set_cookie('device_session_ai', session, max_age=max_age,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_checkin_ai', ts, max_age=max_age,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_id_ai', device_id, max_age=max_age,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
         return response
