@@ -1,6 +1,6 @@
 # from .tests.test_gen_voucher_list import Command
 # from .tests.test_gsheet_functions import Command
-from .tests.test_crm_get_deal_info import Command
+# from .tests.test_crm_get_deal_info import Command
 # from .tests.test_get_sms_id_from_deal_id import Command
 # from .tests.test_paypal_api import Command
 # from .tests.test_convert_currency import Command
@@ -44,3 +44,4 @@ from .tests.test_crm_get_deal_info import Command
 # from .tests.test_voucher_amount import Command
 # from .tests.test_combo_json import Command
 # from .tests.test_2c2p import Command
+from .tests.test_get_elsa_ai_token import Command
