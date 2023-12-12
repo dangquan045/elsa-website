@@ -147,8 +147,9 @@ class ELSAAIAPI(SpeechAPI):
         set_cache_string(f'{user_ip}_elsa_ai_limitation', user_ip_count, ttl=ip_cache_time)
 
     def limit_number_of_game(self, request, max_game_per_day=1):
-        device_id = request.POST.get('device_id')
-        ts = request.POST.get('time')
+        # device_id = request.POST.get('device_id')
+        check_in = request.POST.get('token')
+        ts = request.COOKIES.get('device_checkin_ai')
         user_ip = real_ip(request)
         cookie_device_id = request.COOKIES.get('device_id_ai', '')
         try:
@@ -158,30 +159,23 @@ class ELSAAIAPI(SpeechAPI):
         cookie_device_session = request.COOKIES.get('device_session_ai', '')
         # check
         if cookie_device_number >= max_game_per_day:
-            print('f1')
             return False
-        if not cookie_device_session:
-            print('f2')
+        if not cookie_device_session or not cookie_device_id:
             return False
-        if cookie_device_id and cookie_device_id != device_id:
-            print('f3')
+        if self.sign(f'{cookie_device_id}_{ts}') != check_in:
             return False
         if int(time.time()) - int(ts) > 300:
-            print('f4')
             return False
         if int(time.time()) - int(ts) < 3:
-            print('f5')
             return False
         try:
-            assert self.sign(f'{user_ip}_{device_id}_{ts}') == cookie_device_session
+            assert self.sign(f'{user_ip}_{cookie_device_id}_{ts}') == cookie_device_session
         except:
-            print('f6')
             return False
-        if not self.check_redis(device_id, user_ip):
-            print('f7')
+        if not self.check_redis(cookie_device_id, user_ip):
             return False
 
-        return device_id
+        return cookie_device_id
 
     @staticmethod
     def sign(raw_sign):
@@ -273,26 +267,26 @@ class ELSAAIAPI(SpeechAPI):
 
 
 class ELSAAIAPICHECKIN(ELSAAIAPI):
-    def set_cookie(self, request, response, ts):
-        if json.loads(response.getvalue().decode())['success']:
-            max_age = 300  # 5 mins
-            user_ip = real_ip(request)
-            device_id = request.POST.get('device_id')
-            if not device_id:
-                # NOT set cookie
-                return response
-            session = self.sign(f'{user_ip}_{device_id}_{ts}')
-            response.set_cookie('device_session_ai', session, max_age=max_age)
-
-        return response
-
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
         ts = int(time.time())
+        max_age = 300  # 5 mins
+        user_ip = real_ip(request)
+        device_id = request.POST.get('device_id')
+        token = self.sign(f'{device_id}_{ts}')
+
         response = JsonResponse({
-            'success': True,
-            'status': 'limited',
-            'time': ts
+            'success': False,
+            'status': 'Missing param'
         })
-        self.set_cookie(request, response, ts)
+        if device_id:
+            response = JsonResponse({
+                'success': True,
+                'status': 'limited',
+                'token': token
+            })
+            session = self.sign(f'{user_ip}_{device_id}_{ts}')
+            response.set_cookie('device_session_ai', session, max_age=max_age)
+            response.set_cookie('device_checkin_ai', ts, max_age=max_age)
+            response.set_cookie('device_id_ai', device_id, max_age=max_age)
         return response
