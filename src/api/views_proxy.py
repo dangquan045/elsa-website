@@ -97,9 +97,9 @@ class ELSAAIAPI(SpeechAPI):
     hour = 60*60
     number_of_game_per_ip_per_hour = 20
     httponly = True
-    samesite = None
-    secure = False
-    domain = None
+    samesite = "strict"  #'samesite must be "lax" or "strict".'
+    secure = True
+    domain = settings.SESSION_COOKIE_DOMAIN
 
     def get_token(self, device_id=None):
         url = settings.PRODUCTION_URL + "/api/v1/i/account/elsa-ai-experience"
