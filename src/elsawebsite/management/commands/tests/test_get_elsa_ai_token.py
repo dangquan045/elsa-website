@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 import unittest
-
+from django.http import HttpResponse, JsonResponse
 
 # Write your test case here
 from api.views_proxy import ELSAAIAPI
@@ -11,6 +11,8 @@ class Test(unittest.TestCase):
         x = ELSAAIAPI().get_token()
         print(x)
         self.assertEqual('dummy', 'dummy')
+        x = JsonResponse({'1': 2})
+        print(x.getvalue())
 
 
 class Command(BaseCommand):
