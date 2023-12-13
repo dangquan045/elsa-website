@@ -44,6 +44,7 @@ from elsawebsite.utils import payment_portal
 from elsawebsite.utils import zoho
 from elsawebsite.utils.payment_check import check_payoo_order
 from elsawebsite.utils.currency_format import currency_mapping
+from elsawebsite.payment.paypal_payment import NewPayPal
 
 logger = logging.getLogger(__name__)
 
@@ -556,6 +557,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
+        elif country == 'TW' or method == settings.PAYPAL_TAIWAN_METHOD:
+            page_template = 'pages/payment/new-tw.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
             page_template = 'pages/payment/new-id.html'
         else:
@@ -825,7 +828,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         package_dict = {}
         if not is_upgrade:
             try:
-                voucher_info = voucher_util.wait_for_voucher_info(order_id)
+                voucher_info = {'voucher': 'odlfidlfkdlfkjdl', 'package_dict': {'package_name': 'one'}}#voucher_util.wait_for_voucher_info(order_id)
             except:
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
@@ -2371,15 +2374,15 @@ class My2C2PNotify(My2C2PReturn):
                 customer_country = data_post.get(self._country_key, self._country_code)
             else:
                 customer_country = self._country_code
-            if is_upgrade:
-                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
-            else:
-                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                amount, self._default_currency.lower(),
-                                                device, method, payment_info, check_voucher_created=False)
+            # if is_upgrade:
+            #     self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+            # else:
+            #     voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+            #                                     customer_email, phone,
+            #                                     lead_source, discount_code, price_reducing_code, membership,
+            #                                     quantity,
+            #                                     amount, self._default_currency.lower(),
+            #                                     device, method, payment_info, check_voucher_created=False)
 
             return HttpResponse(json.dumps({
                 "errcode": 0,
@@ -2545,13 +2548,90 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
             fail_template = self.get_fail_template(country)
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
-    def process(self, request):
-        # Handle processing of payment
-        return 
-    
-    def post(self, request):
+
+    def process(self, request, data_post):
+        if data_post[self._merchant_key] != self._merchant:
+            print(f'`{self._merchant_key}` need to checked')
+            return HttpResponse(status=200)
+        
+        if data_post[self._status_key] == 'Pending':
+            txd_id = data_post.get('txn_id', '')
+            NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
+            print(f"Paypal pending reason: {data_post['pending_reason']}")
+            return HttpResponse(status=200)
+        if float(data_post['mc_gross']) <= 0:
+            # refund case
+            print("Refund!")
+            return HttpResponse(status=200)
+        if data_post[self._status_key] != 'Completed':
+            print(f'Status is not accepted: {data_post[self._status_key]}')
+            return HttpResponse(status=200)
+
+        order_no = data_post[self._order_no_key]
+
         try:
-            return self.process(request, request.POST.dict() or json.loads(request.body))
+            voucher_list = voucher_util.get_voucher_list(order_no)
+        except Exception as e:
+            logger.exception(f"No voucher created for: {order_no}. Will create new one.")
+            voucher_list = False
+        if not voucher_list:
+            quantity = 1
+            device = ''
+            method = self._method
+            currency = data_post.get(self._currency_key)
+            amount = float(data_post.get(self._amount_key))
+
+            payment_info = {
+                'data': data_post,
+                'data_order': self._tweak.get_data(order_no),
+            }
+            if currency.lower() != payment_info['data_order']['currency'].lower() \
+                    or amount < int(float(payment_info['data_order']['actual_amount'])):
+                # TODO: save to check
+                logger.warning(f'paypal vietnam check money: {data_post}')
+                return HttpResponse(json.dumps({
+                    "errcode": 1,
+                    "debug_msg": '`money` need to checked',
+                }), content_type='application/json')
+
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
+                payment_info['data_order']['phone'], payment_info['data_order']['email'], \
+                payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
+                payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
+                payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
+            if not discount_code:
+                discount_code = self._default_discount_code
+            customer_email = payer_email
+            customer_name = name
+            if self._country_key:
+                customer_country = data_post.get(self._country_key, self._country_code)
+            else:
+                customer_country = self._country_code
+            # if is_upgrade:
+            #     self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+            # else:
+            #     voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+            #                                     customer_email, phone,
+            #                                     lead_source, discount_code, price_reducing_code, membership,
+            #                                     quantity,
+            #                                     amount, self._default_currency.lower(),
+            #                                     device, method, payment_info, check_voucher_created=False)
+
+        return HttpResponse(status=200)
+
+    def post(self, request):
+        data_request = request.POST.dict() or json.loads(request.body)
+        try:
+            if not NewPayPal.verify_paypal_notification(self, data=data_request):
+                print(f'Paypal verify notification fail - {data_request}')
+                return HttpResponse(status=200)
+        except:
+            raise  # so payal call this hook again, no need to saving_unverified_payment
+
+        try:
+            print(f"data_req: {data_request}")
+            return self.process(request, data_request)
         except:
             logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
             return HttpResponse(json.dumps({

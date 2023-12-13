@@ -800,9 +800,10 @@ class AjaxPayment(BaseLeadView):
                                          gclid_field, **{**kwargs, 'post_data': post_data, 'query_dict': query_dict,
                                          'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
         try:
-            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=cookie, **kwargs)
+            # crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+            #                               post_data=post_data, query_dict=query_dict, order_info=order_info,
+            #                               cookie=cookie, **kwargs)
+            crm_id = "3306108212398214989"
             self.web_tracking_handler(request, crm_id)
             lead.CRMID = crm_id
             try:
