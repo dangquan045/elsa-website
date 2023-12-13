@@ -34,7 +34,7 @@ def real_ip(request, log=False):
             except:
                 logger.exception('log api')
             try:
-                if request.META.get("RAW_URI") not in SENSITIVE_URLS:
+                if request.META.get("PATH_INFO") not in SENSITIVE_URLS:
                     logger.info(f''
                                 # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
                                 f'[RAW_URI: {request.META.get("RAW_URI")}] | '

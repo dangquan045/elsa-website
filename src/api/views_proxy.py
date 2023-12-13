@@ -4,7 +4,9 @@ import hmac
 import json
 import logging
 import time
+import uuid
 
+import jwt
 import requests
 from django.http import HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
@@ -12,6 +14,7 @@ from django.views import View
 from ratelimit.decorators import ratelimit
 
 from elsawebsite import settings
+from elsawebsite.utils.s3 import get_cache_string, set_cache_string, get_ttl
 from elsawebsite.utils.throttling import real_ip
 
 logger = logging.getLogger(__name__)
@@ -90,6 +93,210 @@ class SpeechAPI(View):
 
 
 class ELSAAIAPI(SpeechAPI):
+    cache_time = 24*60*60
+    hour = 60*60
+    number_of_game_per_ip_per_hour = 20
+    httponly = True
+    samesite = "strict"  #'samesite must be "lax" or "strict".'
+    secure = True
+    domain = settings.SESSION_COOKIE_DOMAIN
+
+    def get_token(self, device_id=None):
+        url = settings.PRODUCTION_URL + "/api/v1/i/account/elsa-ai-experience"
+
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            url = settings.STAGING_URL + "/api/v1/i/account/elsa-ai-experience"
+
+        body = {
+            "device_id": device_id or str(uuid.uuid4()).replace('-', '')[:10],
+            "ts": int(time.time()) + 60
+        }
+        signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                             json.dumps(body).encode(), hashlib.sha256).hexdigest()
+
+        headers = {
+            'Content-Type': 'application/json',
+            'Accept-Charset': 'UTF-8',
+            'Elsa-Access': settings.VOUCHER_ELSA_ACCESS,
+            'Elsa-Signature': signature
+        }
+
+        try:
+            response = requests.post(url, headers=headers, json=body)
+            res = response.json()
+        except:
+            res = {}
+        return res
+
+    def check_redis(self, device_id, user_ip):
+        device_id = get_cache_string(f'{device_id}_elsa_ai_limitation')
+        user_ip_count = int(get_cache_string(f'{user_ip}_elsa_ai_limitation') or 0)
+        if device_id:
+            return False
+        if user_ip_count > self.number_of_game_per_ip_per_hour:
+            return False
+        return True
+
+    def set_redis(self, device_id, user_ip):
+        set_cache_string(f'{device_id}_elsa_ai_limitation', 1, ttl=self.cache_time)
+        user_ip_count = get_cache_string(f'{user_ip}_elsa_ai_limitation')
+        ip_cache_time = self.hour
+        if user_ip_count:
+            user_ip_count = int(user_ip_count) + 1
+            ttl = get_ttl(f'{user_ip}_elsa_ai_limitation')
+            if ttl > 0:
+                ip_cache_time = ttl
+        else:
+            user_ip_count = 1
+        set_cache_string(f'{user_ip}_elsa_ai_limitation', user_ip_count, ttl=ip_cache_time)
+
+    def limit_number_of_game(self, request, max_game_per_day=1):
+        # device_id = request.POST.get('device_id')
+        check_in = request.POST.get('token')
+        ts = request.COOKIES.get('device_checkin_ai')
+        user_ip = real_ip(request)
+        cookie_device_id = request.COOKIES.get('device_id_ai', '')
+        try:
+            cookie_device_number = int(request.COOKIES.get('device_number_ai', 0))
+        except:
+            cookie_device_number = 0
+        cookie_device_session = request.COOKIES.get('device_session_ai', '')
+        # check
+        if cookie_device_number >= max_game_per_day:
+            return False
+        if not cookie_device_session or not cookie_device_id:
+            return False
+        if self.sign(f'{cookie_device_id}_{ts}') != check_in:
+            return False
+        if int(time.time()) - int(ts) > 300:
+            return False
+        if int(time.time()) - int(ts) < 3:
+            return False
+        try:
+            assert self.sign(f'{user_ip}_{cookie_device_id}_{ts}') == cookie_device_session
+        except:
+            return False
+        if not self.check_redis(cookie_device_id, user_ip):
+            return False
+
+        return cookie_device_id
+
+    @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
+    def create_cookie_session_token(self, device_id, user_ip, number):
+        # header_data = {
+        #     "alg": "HS256",
+        #     "typ": "JWT"
+        # }
+
+        payload_data = {
+            'device_id': device_id,
+            'user_ip': user_ip,
+            'session': self.sign(f'{device_id}__{number}'),
+            'number': number
+        }
+        # return jwt.encode(payload_data, settings.SECRET_KEY, algorithm="HS256", headers=header_data)
+        return payload_data['session']
+
+    def set_cookie(self, request, response):
+        if json.loads(response.getvalue().decode())['success']:
+            user_ip = real_ip(request)
+            device_id = request.COOKIES.get('device_id_ai', '') or request.POST.get('device_id')
+            try:
+                cookie_device_number = int(request.COOKIES.get('device_number_ai', 0))
+            except:
+                cookie_device_number = 0
+            cookie_device_number += 1
+            session = self.create_cookie_session_token(device_id, user_ip, cookie_device_number)
+            response.set_cookie('device_number_ai', cookie_device_number, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_id_ai', device_id, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_session_ai', session, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            self.set_redis(device_id, user_ip)
+        return response
+
+    def process(self, request):
+        captcha = request.POST.get('g-recaptcha-setting', 'True')
+        self.captcha = not captcha == 'False'
+        if "device_id" not in request.POST:
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_DEVICE_INFO",
+                "msg": "Missing device_id"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+
+        if not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+        device_id = self.limit_number_of_game(request)
+        if not device_id:
+            json_resp = {
+                "success": False,
+                "error_code": "GAME_LIMITED",
+                "msg": "The number of games has reach the limitation"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+        res = self.get_token(device_id=device_id)
+        x = res.get('session')
+        if x:
+            try:
+                return JsonResponse({
+                    "success": True,
+                    'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]
+                })
+            except:
+                logger.exception('ELSAAIAPI')
+        return JsonResponse({
+            "success": False,
+            "error_code": "UNHANDLED",
+            "msg": json.dumps(res)
+        })
+
+    @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
-        x = "03AFcWeA7We6KvFwo0tfxuyAIiNVJt4NDPG8mFJbHDbPOpRxavabwYIhJ2gdPq0j2c1pkxejTUpEf5kBvEZ-5ybSTPzRNPE4PADqXhzlEY5vNMuq8zFHQHLJIiBMk7IUjSjKw7xXf2v1UxzfaY9uKHcN7SSdxx_xWXrQmL0eKqZW2uJJcM0IDsx42kGXt1x2MPqWejtOVoE9DAvFax-NtJuzGRpE3NOsxTlQDAot9ny4-0mdfbBXzk0ZBmO4QzzZglvm9--JtBUM2qYiLY8aodEIcDxYWqU72MfJZ8c1GV9nsZhyNgbOpQK82ve8yFGPsH6ozDDgtOzd7T5l--icS64DByO0Y8rqFSluFgykUdQqejop0zogowyG0T95J0frPWih91PWEEyXEIzvp6owRD8VPVdgR_SQo9qlVNu5zv9yoo92sd7IaIomTLzM7Hiq6NRN12vOAO04XYWSMgEFI9WZS-OLDFPlWaY_lTV3cbc47oiiZL-toPCT096OjU_B6wlNtNMw0sLiQUgbbXJmwA6PFJE3quqe0fKqVdNwY5gICz34ZzB4FgJiwHbG3e307M1i-cfAoRAQUABLE5CQd-SlNjR82DBIDQM9WlEEAGtoeixOM9efv8x5yAmwEIU_Ib0tYJ_TNMm8DF"
-        return JsonResponse({'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]})
+        print(request.META)
+
+        response = self.process(request)
+        self.set_cookie(request, response)
+        return response
+
+
+class ELSAAIAPICHECKIN(ELSAAIAPI):
+    @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
+    def post(self, request):
+        ts = int(time.time())
+        max_age = 300  # 5 mins
+        user_ip = real_ip(request)
+        device_id = request.POST.get('device_id')
+        token = self.sign(f'{device_id}_{ts}')
+
+        response = JsonResponse({
+            'success': False,
+            'status': 'Missing param'
+        })
+        if device_id:
+            response = JsonResponse({
+                'success': True,
+                'status': 'limited',
+                'token': token
+            })
+            session = self.sign(f'{user_ip}_{device_id}_{ts}')
+            response.set_cookie('device_session_ai', session, max_age=max_age,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_checkin_ai', ts, max_age=max_age,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('device_id_ai', device_id, max_age=max_age,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+        return response
