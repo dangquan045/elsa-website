@@ -1850,10 +1850,9 @@ class PayooNotify(BasePaymentMultiVN):
                                                           covert_time_delta(0, 0).strftime('%d/%m/%Y')).split('/')
                 order_ship_date.reverse()
                 check = check_payoo_order(order_no, ''.join(order_ship_date))
-                if check is not None:
-                    if json.loads(check[1]['ResponseData'])['ResponseCode'] not in (0, 2, 4):
-                        raise ValueError(f"ResponseCode {json.loads(check[1]['ResponseData'])['ResponseCode']}")
-                        # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+                if json.loads(check[1]['ResponseData'])['ResponseCode'] not in (0, 2, 4):
+                    raise ValueError(f"ResponseCode {json.loads(check[1]['ResponseData'])['ResponseCode']}")
+                    # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             except:
                 logger.exception(f'check payoo order fail {check}')
                 dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
@@ -1894,14 +1893,15 @@ class PayooNotify(BasePaymentMultiVN):
                     if is_upgrade:
                         # voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
                         logger.warning(f"Handle after success_payment_upgrade: {1}")
-                        return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+                        return HttpResponse('NOTIFY_RECEIVED')
                     else:
-                        voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
-                                                            customer_email, phone,
-                                                            lead_source, discount_code, price_reducing_code, membership,
-                                                            quantity,
-                                                            vnd_amount, currency.lower(),
-                                                            device, method, payment_info, check_voucher_created=False)
+                        # voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                        #                                     customer_email, phone,
+                        #                                     lead_source, discount_code, price_reducing_code, membership,
+                        #                                     quantity,
+                        #                                     vnd_amount, currency.lower(),
+                        #                                     device, method, payment_info, check_voucher_created=False)
+                        print('Handle after success_payment')
                     voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
