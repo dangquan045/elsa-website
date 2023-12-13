@@ -2551,20 +2551,20 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
 
     def process(self, request, data_post):
         if data_post[self._merchant_key] != self._merchant:
-            print(f'`{self._merchant_key}` need to checked')
+            logger.warning(f'`{self._merchant_key}` need to checked')
             return HttpResponse(status=200)
         
         if data_post[self._status_key] == 'Pending':
             txd_id = data_post.get('txn_id', '')
             NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
-            print(f"Paypal pending reason: {data_post['pending_reason']}")
+            logger.warning(f"Paypal pending reason: {data_post['pending_reason']}")
             return HttpResponse(status=200)
         if float(data_post['mc_gross']) <= 0:
             # refund case
-            print("Refund!")
+            logger.warning("Refund!")
             return HttpResponse(status=200)
         if data_post[self._status_key] != 'Completed':
-            print(f'Status is not accepted: {data_post[self._status_key]}')
+            logger.warning(f'Status is not accepted: {data_post[self._status_key]}')
             return HttpResponse(status=200)
 
         order_no = data_post[self._order_no_key]
@@ -2624,20 +2624,16 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
             if not NewPayPal.verify_paypal_notification(self, data=data_request):
-                print(f'Paypal verify notification fail - {data_request}')
                 return HttpResponse(status=200)
         except:
-            raise  # so payal call this hook again, no need to saving_unverified_payment
+            logger.error('Paypal IPN verification failed')
+            return HttpResponse(status=400)
 
         try:
-            print(f"data_req: {data_request}")
             return self.process(request, data_request)
         except:
-            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
-            return HttpResponse(json.dumps({
-                "errcode": 1,
-                "debug_msg": 'exception',
-            }), content_type='application/json')
+            logger.exception(f'{self._method} Post :: {data_request}')
+            return HttpResponse(400)
 
 
 class PaymentFix(BasePaymentMultiVN):

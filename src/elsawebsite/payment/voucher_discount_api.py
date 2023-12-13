@@ -302,6 +302,7 @@ class DiscountAPI(BaseLeadView):
                                                               all_data=data
                                                          )
                 }
+
             self.mark_using_unique_internal_voucher(data['voucher'])
             self.mark_using_external_vouchers(email=data['email'], external_vouchers=data['check_external_vouchers'])
         return {
@@ -747,10 +748,13 @@ class DiscountAPIPaypalVietnam(DiscountMultiAPI):
                                                              combo=data.get('combo'),
                                                              )
 
+
 class DiscountAPIPaypalTaiwan(DiscountMultiAPI):
     default_currency = 'twd'
     prefix_default = 'TWTEL'
 
+
+class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         amt = int(new_price) # Decimal amounts are not supported for this currency. Passing a decimal amount will throw an error. (https://developer.paypal.com/api/nvp-soap/currency-codes/)
         crm_id = data["crm_id"]
