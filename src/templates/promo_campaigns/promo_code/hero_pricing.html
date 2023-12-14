@@ -134,6 +134,11 @@
                             </div>
                             <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
                             <p class="cancelable-text"></p>
+                            {% if discount_percent and discount_percent != 0 %}
+                            <p class="discount inf-flex inf-align-center">
+                              <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                            </p>
+                            {% endif %}
                           </div>
                           {% endwith %}
                           {% endif %}
