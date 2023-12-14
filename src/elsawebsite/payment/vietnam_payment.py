@@ -2537,15 +2537,19 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
 
     def get(self, request):
         order_id = request.GET.get(self._order_no_key)
+        country = self._country_code
+        fail_template = self.get_fail_template(country)
+
+        if request.GET.get(self._status_key) != 'Completed':
+            payment_status = request.GET.get('payment_status')
+            pending_reason = request.GET.get('pending_reason', '')
+            return render(request, fail_template, {"error_message": f"Your payment did not go through. Please try again. Status: {payment_status}, cause: {pending_reason}"})
         if order_id:
             data = self._tweak.get_data(order_id)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code)
         else:
-            # country = get_ip(request)
-            country = self._country_code
-            fail_template = self.get_fail_template(country)
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
