@@ -832,6 +832,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             except:
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
+                if country != 'VN':
+                    self.payment_error_timeout_msg = 'Sorry, the system is taking too long to process, please contact customer service for support!'
                 return render(request, fail_template,
                             {"error_message": self.payment_error_timeout_msg, "currency": _currency})
             
