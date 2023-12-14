@@ -758,14 +758,13 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         amt = int(new_price) # Decimal amounts are not supported for this currency. Passing a decimal amount will throw an error. (https://developer.paypal.com/api/nvp-soap/currency-codes/)
         crm_id = data["crm_id"]
-        if not crm_id or crm_id == 'false':  # somewhere, crm_id = false in javascript
+        if not crm_id or crm_id == 'false':
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
-        # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
         return payment_portal.generate_taiwant_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
                                                              order_description,
                                                              data['discount_code'], data['email'], data['phone'],

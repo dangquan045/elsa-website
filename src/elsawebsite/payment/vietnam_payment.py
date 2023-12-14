@@ -828,7 +828,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         package_dict = {}
         if not is_upgrade:
             try:
-                voucher_info = {'voucher': 'odlfidlfkdlfkjdl', 'package_dict': {'package_name': 'one'}}#voucher_util.wait_for_voucher_info(order_id)
+                voucher_info = voucher_util.wait_for_voucher_info(order_id)
             except:
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
@@ -2588,11 +2588,8 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
             if currency.lower() != payment_info['data_order']['currency'].lower() \
                     or amount < int(float(payment_info['data_order']['actual_amount'])):
                 # TODO: save to check
-                logger.warning(f'paypal vietnam check money: {data_post}')
-                return HttpResponse(json.dumps({
-                    "errcode": 1,
-                    "debug_msg": '`money` need to checked',
-                }), content_type='application/json')
+                logger.warning(f'paypal vietnam need to check money: {data_post}')
+                return HttpResponse(status=200)
 
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
@@ -2608,15 +2605,15 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
                 customer_country = data_post.get(self._country_key, self._country_code)
             else:
                 customer_country = self._country_code
-            # if is_upgrade:
-            #     self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
-            # else:
-            #     voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
-            #                                     customer_email, phone,
-            #                                     lead_source, discount_code, price_reducing_code, membership,
-            #                                     quantity,
-            #                                     amount, self._default_currency.lower(),
-            #                                     device, method, payment_info, check_voucher_created=False)
+            if is_upgrade:
+                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+            else:
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, self._default_currency.lower(),
+                                                device, method, payment_info, check_voucher_created=False)
 
         return HttpResponse(status=200)
 
@@ -2624,6 +2621,7 @@ class PaypalTaiwanNotify(BasePaymentMultiVN):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
             if not NewPayPal.verify_paypal_notification(self, data=data_request):
+                logger.warning("Could not verify paypal notify data")
                 return HttpResponse(status=200)
         except:
             logger.error('Paypal IPN verification failed')
