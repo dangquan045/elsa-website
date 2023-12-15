@@ -260,7 +260,7 @@
   localStorage.setItem('source_url', location.href);
   localStorage.setItem('package_list', 'one_year_credit three_months_credit one_month_credit one_year_credit_premium three_months_credit_premium');
   var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'en'}}";
-  var pageId = "{{page_id|default:'main-website-product'}}" ;
+  var pageId = "{{page_id|default:'main-website-product'|safe}}" ;
   var country = "{{country|default:'US'}}";
   const getQueryParams = ( params, url ) => { 
       let href = url;
