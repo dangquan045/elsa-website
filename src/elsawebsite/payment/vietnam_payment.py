@@ -32,7 +32,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -44,6 +44,7 @@ from elsawebsite.utils import payment_portal
 from elsawebsite.utils import zoho
 from elsawebsite.utils.payment_check import check_payoo_order
 from elsawebsite.utils.currency_format import currency_mapping
+from elsawebsite.payment.paypal_payment import NewPayPal
 
 logger = logging.getLogger(__name__)
 
@@ -556,6 +557,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
+        elif country == 'TW' or method == settings.PAYPAL_TAIWAN_METHOD:
+            page_template = 'pages/payment/new-tw.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
             page_template = 'pages/payment/new-id.html'
         else:
@@ -594,6 +597,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert idr to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'twd':
+                try:
+                    _ratio = configuration().get('TWDVND') or settings.CRM_TWD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert twd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
@@ -809,7 +819,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'VND'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country =='TW' else 'VND'
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
 
@@ -822,6 +832,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             except:
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
+                if country != 'VN':
+                    self.payment_error_timeout_msg = 'Sorry, the system is taking too long to process, please contact customer service for support!'
                 return render(request, fail_template,
                             {"error_message": self.payment_error_timeout_msg, "currency": _currency})
             
@@ -1068,6 +1080,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert idr to vnd')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'twd':
+                try:
+                    _ratio = configuration().get('TWDVND') or settings.CRM_TWD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert twd to vnd')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
@@ -2501,6 +2520,125 @@ class PaypalVietnamNotify(My2C2PNotify):
     # 'transaction_subject': '',
     # 'payment_gross': '1.00',
     # 'ipn_track_id': 'a61ef43fc4cd1'}
+
+class PaypalTaiwanNotify(BasePaymentMultiVN):
+    _tweak = PaypalTaiwanTweak
+    _method = settings.PAYPAL_TAIWAN_METHOD
+    _country_code = 'TW'
+    _default_currency = 'TWD'
+    _agent = 'PayPal IPN ( https://www.paypal.com/ipn )'
+    _merchant = settings.TAIWAN_PAYPAL_ID
+    _default_discount_code = 'TWTEL'
+    _currency_key = 'mc_currency'
+    _amount_key = 'mc_gross'
+    _order_no_key = 'item_number'
+    _merchant_key = 'receiver_id'
+    # _country_key = 'residence_country'
+    _country_key = ''  # using default _country_code
+    _status_key = 'payment_status'
+    _expected_status = ["Completed"]
+
+    def get(self, request):
+        order_id = request.GET.get(self._order_no_key)
+        country = self._country_code
+        fail_template = self.get_fail_template(country)
+
+        if request.GET.get(self._status_key) != 'Completed':
+            payment_status = request.GET.get('payment_status')
+            pending_reason = request.GET.get('pending_reason', '')
+            return render(request, fail_template, {"error_message": f"Your payment did not go through. Please try again. Status: {payment_status}, cause: {pending_reason}"})
+
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            if data:
+                return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
+        return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
+
+    def process(self, request, data_post):
+        if data_post[self._merchant_key] != self._merchant:
+            logger.warning(f'`{self._merchant_key}` need to checked')
+            return HttpResponse(status=200)
+        
+        if data_post[self._status_key] == 'Pending':
+            txd_id = data_post.get('txn_id', '')
+            NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
+            logger.warning(f"Paypal pending reason: {data_post['pending_reason']}")
+            return HttpResponse(status=200)
+        if float(data_post['mc_gross']) <= 0:
+            # refund case
+            logger.warning("Refund!")
+            return HttpResponse(status=200)
+        if data_post[self._status_key] != 'Completed':
+            logger.warning(f'Status is not accepted: {data_post[self._status_key]}')
+            return HttpResponse(status=200)
+
+        order_no = data_post[self._order_no_key]
+
+        try:
+            voucher_list = voucher_util.get_voucher_list(order_no)
+        except Exception as e:
+            logger.exception(f"No voucher created for: {order_no}. Will create new one.")
+            voucher_list = False
+        if not voucher_list:
+            quantity = 1
+            device = ''
+            method = self._method
+            currency = data_post.get(self._currency_key)
+            amount = float(data_post.get(self._amount_key))
+
+            payment_info = {
+                'data': data_post,
+                'data_order': self._tweak.get_data(order_no),
+            }
+            if currency.lower() != payment_info['data_order']['currency'].lower() \
+                    or amount < int(float(payment_info['data_order']['actual_amount'])):
+                # TODO: save to check
+                logger.warning(f'paypal vietnam need to check money: {data_post}')
+                return HttpResponse(status=200)
+
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
+                payment_info['data_order']['phone'], payment_info['data_order']['email'], \
+                payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
+                payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
+                payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
+            if not discount_code:
+                discount_code = self._default_discount_code
+            customer_email = payer_email
+            customer_name = name
+            if self._country_key:
+                customer_country = data_post.get(self._country_key, self._country_code)
+            else:
+                customer_country = self._country_code
+            if is_upgrade:
+                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+            else:
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, self._default_currency.lower(),
+                                                device, method, payment_info, check_voucher_created=False)
+
+        return HttpResponse(status=200)
+
+    def post(self, request):
+        data_request = request.POST.dict() or json.loads(request.body)
+        try:
+            if not NewPayPal.verify_paypal_notification(self, data=data_request):
+                logger.warning("Could not verify paypal notify data")
+                return HttpResponse(status=200)
+        except:
+            logger.error('Paypal IPN verification failed')
+            return HttpResponse(status=400)
+
+        try:
+            return self.process(request, data_request)
+        except:
+            logger.exception(f'{self._method} Post :: {data_request}')
+            return HttpResponse(400)
 
 
 class PaymentFix(BasePaymentMultiVN):
