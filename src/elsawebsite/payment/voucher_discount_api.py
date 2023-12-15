@@ -773,6 +773,9 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
                                                              lead_source=data['lead_source'],
                                                              check_external_vouchers=data['check_external_vouchers'],
                                                              combo=data.get('combo'),
+                                                             is_upgrade=data['is_upgrade'],
+                                                             user_id=data.get('user_id', ''),
+                                                             site_code=data.get('site_code', ''),
                                                              )
 
 
