@@ -164,6 +164,7 @@ CORS_ORIGIN_WHITELIST = [
     "http://cms-elsa.elsanow.io",
     "https://vn-stag.elsaspeak.com",
     "https://id-stag.elsaspeak.com",
+    "https://tw-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://phuhuynhcongnghe.com",
     "https://stag.elsaspeak.shop",
