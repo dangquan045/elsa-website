@@ -1,12 +1,39 @@
 {% extends "pages/base_payment.html" %}
 {% load static %}
 {% load i18n %}
-{%block style%}
-<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans"
-    rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
+{% load ui_filters %}
+{% block scriptFB %}
+<script>
+    fbq('init', '325175681738700');
+    {% if method and currency %}
+    fbq('track', 'CompleteOnlinePayment', {
+        content_name: '{{ method }}',
+        currency: '{{ currency|upper }}',
+    });
+    {% endif %}
+</script>
+{% endblock %}
+{% block style %}
 <style>
-    {% if is_upgrade %}
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+    *, *::after, *::before {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Nunito", sans-serif;
+        width: 100%;
+        color: #222326;
+        min-height: 100%;
+        margin: 0;
+    }
+
+    img {
+        max-width: 100%;
+        display: inline-block;
+    }
+
     .navbar {
         position: relative;
         min-height: 80px;
@@ -24,9 +51,9 @@
         width: 150px;
     }
 
-    .navbar__link {
-        margin: 0;
+    .header__link {
         font-size: 16px;
+        margin: 0;
         color: #8F8EA1;
     }
 
@@ -34,13 +61,89 @@
         display: inline-block;
         color: inherit;
         text-decoration: none;
-        background: url("/static/assets/v2/images/icon-close.svg") no-repeat right center;
+        background: url("/assets/v2/images/icon-close.svg") no-repeat right center;
         padding-right: 24px;
     }
+
+    .center-text {
+        font-size: 30px;
+        line-height: 23px;
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .center-sub-text {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .center-sub-text-1 {
+        font-size: 16px;
+        line-height: 21px;
+    }
+
+    .center-button {
+        text-align: center;
+        font-size: 24px;
+        line-height: 28px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+        width: 360px;
+        display: inline-block;
+        border-radius: 50px;
+        padding: 22px 0px;
+        margin-top: 30px;
+    }
+
+    .center-button-1 {
+        border: 1px solid #cfcfcf;
+        text-align: center;
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 700;
+        color: #2F80ED;
+        width: 346px;
+        display: inline-block;
+        border-radius: 16px;
+        padding: 11px 0px;
+        margin-bottom: 8px;
+    }
+
+    .center-content {
+        text-align: center;
+        margin-top: 250px;
+    }
+
+    .center-content-1 {
+        text-align: center;
+        margin-top: 94px;
+    }
+
     .center-content-2 {
         text-align: center;
         padding: 64px 0;
     }
+
+    .center-image {
+        width: 320px;
+        margin-bottom: 32px;
+    }
+
+    .center-image-1 {
+        margin-top: 22px;
+        width: 320px;
+        margin-bottom: 16px;
+    }
+
+    .center-sub-link {
+        /* font-size: 13px; */
+        line-height: 24px;
+        color: #2F80ED;
+        text-decoration: underline;
+    }
+
     a {
         color: #3CADFF;
     }
@@ -110,9 +213,38 @@
         .desktop {
             display: none !important;
         }
+
         nav img {
             width: 120px;
         }
+
+        .header-text {
+            margin: 20px 20px 20px 0px;
+        }
+
+        .center-button {
+            width: 340px;
+        }
+
+        .center-content {
+            margin-top: 200px;
+        }
+
+        .center-content-1 {
+            margin-top: 25px;
+        }
+
+        .center-content-2 {
+            padding: 0 15px 50px;
+        }
+
+        .center-text {
+            line-height: 32px;
+            margin-bottom: 32px;
+            margin-left: 16px;
+            margin-right: 16px;
+        }
+        
         .welcome-title {
             font-size: 24px;
         }
@@ -134,131 +266,134 @@
             display: none !important;
         }
     }
-    {% else %}
-    body {
-        font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif';
-        background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg);
-        background-attachment: fixed;
-        background-size: cover;
-    }
-    {% endif %}
 </style>
 {%endblock%}
+{%block scriptGTM%}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-T96GNZT');</script>
+	<!-- End Google Tag Manager -->
+{%endblock%}
 {%block content%}
-<div class="card" style="padding: 20px; margin: 20px auto;">
-    <div class="navbar">
-        <div class="navbar__logo">
-            <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
-        </div>
-        {% if is_upgrade %}
-        <p class="navbar__link"><a href="https://th.elsaspeak.com/user">Back to Profile</a></p>
-        {% endif %}
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T96GNZT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="navbar">
+    <div class="navbar__logo">
+        <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
     </div>
+    {% if is_upgrade %}
+    <p class="navbar__link"><a href="https://id.elsaspeak.com/user">Back to Profile</a></p>
+    {% endif %}
+</nav>
+<div class="center-content-2">
     {% if error_message %}
-    <h5 style="color: red;">{{ error_message }}</h5>
-    <p>Email <a href="mailto:support@elsanow.io">support@elsanow.io</a> | Line ID: 1657791093</p>
-    {% else %}
+      <h5 style="color: red;">{{error_message}}</h5>
+      <p>Please contact with us to get more insight <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+    {% else  %}
         {% if is_upgrade %}
-            <div class="center-content-2">
-                {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
-                <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
-                {% if 'PREMIUM' in product_types %}
-                <h1 class="welcome-title"><span>ขอขอบคุณที่เข้าร่วม ELSA Premium</span></h1>
-                {% else %}
-                <h1 class="welcome-title"><span>ขอขอบคุณที่เข้าร่วม Conversation Bundle</span></h1>
-                {% endif %}
-                <div class="group-box">
-                    <div class="box">
-                        <div class="box-inner">
-                            <ul>
-                                <li>หากต้องการฝึกฝนกับ ELSA AI ให้สแกนโค้ด QR</li>
-                                <li>ในการเริ่มต้น โปรดดูวิดีโอบทแนะนำสั้นๆ <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">ที่นี่</a></a>.</li>
-                            </ul>
-                            <div class="qr-code">
-                                {% if 'PREMIUM' in product_types %}
-                                <img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162">
-                                {% else %}
-                                <img class="desktop" src="{% static 'assets/v2/images/conversation-qr-code.png' %}" alt="" width="162">
-                                {% endif %}
-                                <a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <ul>
-                            <li>หากต้องการฝึกฝนการใช้ ELSA Speech Analyzer ให้คลิกปุ่มด้านล่าง</li>
-                            <li><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">ดูบทแนะนำสั้นๆ</a> เพื่อเรียนรู้วิธีใช้ Speech Analyzer</li>
-                        </ul>
-                        <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
-                    </div>
-                </div>
-                <div class="note">
-                    <p>Tบัญชีเข้าสู่ระบบของคุณจะเหมือนกับบัญชีที่คุณใช้ลงทะเบียนสำหรับ ELSA หากคุณไม่ทราบวิธีการเข้าสู่ระบบ <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank"> โปรดดูคำแนะนำที่นี่</a>.</p>
-                    <p><em>* หากบัญชีของคุณยังไม่ได้รับการอัปเกรดให้ลองออกจากระบบและกลับเข้าสู่ระบบใหม่เพื่อืทำเนื้อหาเป็นใหม่</em></p>
-                </div>
-                {% else %}
-                <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
-                <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">ขอขอบคุณที่เข้าร่วม ELSA Pro</span></h1>
-                <div class="group-box">
-                    <div class="box">
-                        <div class="box-inner">
-                            <ul>
-                                <li>หากต้องการฝึกฝนการใช้ ELSA Speech Analyzer ให้คลิกปุ่มด้านล่าง</li>
-                                <li><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">ดูบทแนะนำสั้นๆ</a> เพื่อเรียนรู้วิธีใช้ Speech Analyzer</li>
-                            </ul>
-                            <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="note">
-                    <p>Tบัญชีเข้าสู่ระบบของคุณจะเหมือนกับบัญชีที่คุณใช้ลงทะเบียนสำหรับ ELSA หากคุณไม่ทราบวิธีการเข้าสู่ระบบ <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank"> โปรดดูคำแนะนำที่นี่</a>.</p>
-                    <p><em>* หากบัญชีของคุณยังไม่ได้รับการอัปเกรดให้ลองออกจากระบบและกลับเข้าสู่ระบบใหม่เพื่อืทำเนื้อหาเป็นใหม่</em></p>
-                </div>
-                {% endif %}
-    
-                {% if vouchers and vouchers|length > 0 %}
-                    <p>Auto redeem không thành công, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a> để được hỗ trợ</p>
-                {% endif %}
-            </div>
-        {% else %}
-        <div class="container">
-            <p>Nihao!</p>
-            <p>ขอบคุณสำหรับการชำระเงินของท่าน การดำเนินการของคุณเสร็จสมบูรณ์ และใบเสร็จการสั่งซื้อนี้ได้ถูกส่งเข้าอีเมลของคุณแล้ว คุณสามารถเข้าสู่ระบบบัญชีของคุณที่ www.paypal.com เพื่อดูรายละเอียดการชำระเงิน</p>
-            <p>ขอขอบคุณที่สมัคร ELSA Pro membership จาก <span style="color: #efbe04">{{discount_code}}</span></p>
-            <p>ด้านล่างคือ activation code ของท่าน เพื่อเข้าใช้งาน Pro membership</p>
-            <div class="container">
-                <ol>
-                    {% for voucher in voucher_list %}
-                    <li>
-                        <h5 style="text-align: center;"><strong style="color: green;">{{voucher}}</strong></h5>
-                    </li>
-                    {%endfor%}
-                </ol>
-            </div>
-            <p><small><em><strong>คำเตือน:</strong> Code 1 Code สามารถ redeem ได้เพียงครั้งเดียวสำหรับ1 บัญชีผู้ใช้งานเท่านั้น คุณสามารถใช้บัญชีสมาชิก ELSA Pro ของคุณเข้าสู่ระบบได้ทุกอุปกรณ์ของคุณ (Android phone/iPhone/iPad). ELSA จะไม่ให้ code ใหม่ในกรณีที่คุณลืมบัญชีผู้ใช้งานของคุณ (กรณีฉุกเฉิน ติดต่อ: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
-            <p>วิธีการใช้งานหลังซื้อผ่านเว็บไซต์</p>
-            <p>
-                1. ดาวน์โหลด Application: ELSA Speak บนมือถือ หรือ Tablet ระบบ iOS หรือ Android <br>
-                2. สมัครบัญชีผู้ใช้งาน (Account) ในแอป ด้วย e-mail / Facebook <br>
-                3. นำ Activation Code ที่ได้รับทาง E-mail นี้ ไป Redeem ตามวิธีการดังต่อไปนี้ <br>
-                สำหรับผู้ใช้งาน จำเป็นต้อง redeem บนเว็บไซต์ ไปที่ <a href="https://elsaspeak.com/redeem">https://elsaspeak.com/redeem</a>
-            </p>
-            <ul>
-                <li>ล็อกอินด้วยบัญชีผู้ใช้งาน ELSA</li>
-                <li>กรอกโค้ดที่ได้รับแล้วกด "Redeem" – คุณจะเห็นหน้าจอคอนเฟิร์มในเว็บไซต์เมื่อ redeem สำเร็จ</li>
-                <li>ไปที่แอปและเช็คที่หน้า Profile (ด้านล่างรูป) จะขึ้นวันที่คงเหลือตามแพ็คเก็จที่ซื้อ: X Days Remaining
-                </li>
-                <li>หากยังไม่แสดงผล ลองล็อกเอ้าท์และล็อกอินอีกครั้งเพื่อให้โค้ดมีผล</li>
-            </ul>
-
-            <p>ขอขอบคุณอีกครั้งที่เป็นสมาชิก VIP ของ ELSA หากท่านมีข้อสงสัยหรือต้องการความช่วยเหลือเพิ่มเติม ติดต่อ <a href="mailto:support@elsanow.io">support@elsanow.io</a> (English ) หรือ <a  href="elsasupport@seasiacenter.com">elsasupport@seasiacenter.com</a> (Thai).</p>
-
-            <p>ขอให้สนุกกับการเรียนรู้กับ ELSA!</p>
-
+            {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
+            <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
+            {% if 'PREMIUM' in product_types %}
+            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket ELSA Premium</span></h1>
+            {% else %}
+            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket Conversation Bundle</span></h1>
             {% endif %}
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
+                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                        </ul>
+                        <div class="qr-code">
+                            {% if 'PREMIUM' in product_types %}
+                            <img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162">
+                            {% else %}
+                            <img class="desktop" src="{% static 'assets/v2/images/conversation-qr-code.png' %}" alt="" width="162">
+                            {% endif %}
+                            <a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="box">
+                    <ul>
+                        <li>Untuk berlatih menggunakan Speech Analyzer, klik tombol ini.</li>
+                        <li>Tonton <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">tutorial singkat</a> ini untuk mempelajari cara menggunakan Speech Analyzer.</li>
+                    </ul>
+                    <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
+                </div>
+            </div>
+            <div class="note">
+                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
+                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+            </div>
+            {% else %}
+            <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
+            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Terima kasih sudah berlangganan paket ELSA Pro</span></h1>
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
+                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                        </ul>
+                        <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
+                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+            </div>
+            {% endif %}
+
+            {% if vouchers and vouchers|length > 0 %}
+                <p>Auto redeem not success. Please contact with us <a href="mailto:support@elsanow.io">support@elsanow.io</a> to get support</p>
+            {% endif %}
+        {% else %}
+           <p class="center-text">祝賀貴客戶</p>
+            {% if product_types and 'PREMIUM' in product_types %}
+            <p class="center-sub-text"><b>您已成為 ELSA 的 PREMIUM 會員</b></p>
+            {% else %}
+            <p class="center-sub-text"><b>您已成為 ELSA 的 PRO 會員</b></p>
+            {% endif %}
+            <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
+            <p class="center-sub-text">您 ELSA 的啟動代碼</p>
+
+            {% for voucher in voucher_list %}
+                
+                <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
+                <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
+                <script type="text/javascript">
+                    $('#tap-label-{{voucher|split_voucher}}').click(function () {
+                        handle_copy('{{voucher|split_voucher}}');
+                    });
+                </script>
+                <p>({{voucher|split_description}})</p>
+            {% endfor %}
+            <p class="center-sub-text">複製代碼並點擊這<a target="_blank" href="https://www.elsaspeak.com/redeem" class="center-sub-link">鏈接</a>而啟動</p>
         {% endif %}
-    </div>
+    {% endif %}
 </div>
-<!-- Compiled and minified JavaScript -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+<script type="text/javascript">
+    function handle_copy(id) {
+        let copyLink = document.querySelector('#code-detail-' + id);
+         copyLink.setAttribute('type', 'text');
+         copyLink.select();
+         try {
+             var successful = document.execCommand('copy');
+             var msg = successful ? 'successful' : 'unsuccessful';
+             alert('Copied ' + msg)
+         } catch (err) {
+             console.log(err)
+         }
+         copyLink.setAttribute('type', 'hidden');
+         window.getSelection().removeAllRanges()
+    }
+</script>
 {%endblock%}
