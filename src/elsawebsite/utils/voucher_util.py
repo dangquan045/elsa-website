@@ -375,7 +375,6 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
         save_reserved_voucher(convert_membership, quantity, discount_percent, convert_discount_code, amt,
                               prevent_multiple_free=prevent_multiple_free, product_type=convert_product_type)
         # Note: keep membership as the return key
-        logger.warning(f"voucher product_type: {convert_product_type}")
         return {
             membership: get_voucher_new(convert_membership,
                                         quantity,
