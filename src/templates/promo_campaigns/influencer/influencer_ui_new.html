@@ -2093,7 +2093,15 @@
             {% block with_image %}{% endblock %}
             <div class="content">
                 <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img ga-track" id="ELSA-logo">
-                    <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt=""/>
+                    {% if extra_info and extra_info.partner_logo_link %}
+                    <img src="{{extra_info.partner_logo_link}}" alt=""/>
+                        {% if extra_info.show_elsa_logo %}
+                        <br><br><br>
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA"/>
+                        {% endif %}
+                    {% else %}
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA"/>
+                    {% endif %}
                 </a>
                 {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
                     <h1>{{ banner_title|get_item:LANGUAGE_CODE|default:''|safe }}</h1>
