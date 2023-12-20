@@ -765,7 +765,7 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
-        return payment_portal.generate_taiwant_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
+        return payment_portal.generate_taiwan_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
                                                              order_description,
                                                              data['discount_code'], data['email'], data['phone'],
                                                              data['name'],

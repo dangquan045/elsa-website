@@ -605,7 +605,7 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
         'item_name': order_description
     }
 
-def generate_taiwant_paypal_params(crm_id, membership, amount, currency, order_description,
+def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,
                                    data_type='LEAD', price_reducing_code='', lead_source='',
                                    check_external_vouchers=[], combo=False, **kwargs):
