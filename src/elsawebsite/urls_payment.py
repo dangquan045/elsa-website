@@ -53,7 +53,7 @@ urlpatterns = [
     # paypal
     url(r"^notify_paypal$", paypal_payment.PaypalNotify.as_view(), name="notify_paypal_post"),
     url(r"^paypal1$", paypal_payment.PayPal.as_view(), name="paypal1"),
-    url(r"^new-payment/thank-you/paypal-tw", vietnam_payment.PaypalTaiwanNotify.as_view(), name="paypal_tw_get"),
+    url(r"^new-payment/thank-you/paypal-tw", vietnam_payment.PaypalTaiwanReturn.as_view(), name="paypal_tw_post"),
     url(r"^new-payment/thank-you/paypal", paypal_payment.PayPal.as_view(), name="paypal1"),
 
     # Fundiin
