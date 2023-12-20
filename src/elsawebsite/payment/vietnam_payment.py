@@ -822,7 +822,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country =='TW' else 'VND'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'VND'
         if c_phone and country == 'VN':
             c_phone = utils.SMS.format_vn_phone(c_phone)
 
@@ -2612,10 +2612,7 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
                 discount_code = self._default_discount_code
             customer_email = payer_email
             customer_name = name
-            if self._country_key:
-                customer_country = data_post.get(self._country_key, self._country_code)
-            else:
-                customer_country = self._country_code
+            customer_country = self._country_code
             if is_upgrade:
                 self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
             else:

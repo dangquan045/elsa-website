@@ -188,6 +188,15 @@ var stripeReadyHandler = function () {
 
 // call after pay stripe
 var payWithCard = function (json) {
+    if (!sessionTokenOnPay) {
+        try {
+            if (typeof window.sentryLogMessage === 'function') {
+                window.sentryLogMessage('Missing token on payment', {...json, ...getActiveSession()})
+            }
+        } catch (error) {}
+        return showSigninRequiredModal();
+    }
+
     $.ajax({
         url: `${base_payment_url}/account/payment`,
         dataType: 'json',
@@ -221,6 +230,15 @@ var payWithCard = function (json) {
 };
 
 var payWithCardSubscription = function (token, json) {
+    if (!token) {
+        try {
+            if (typeof window.sentryLogMessage === 'function') {
+                window.sentryLogMessage('Missing token on payment', {...json, ...getActiveSession()})
+            }
+        } catch (error) {}
+        
+        return showSigninRequiredModal();
+    }
     $.ajax({
         url: `${base_payment_url}/account/subscription`,
         dataType: 'json',
