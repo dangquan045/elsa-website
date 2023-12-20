@@ -22,7 +22,7 @@ from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
-    My2P2CIndoOrder
+    My2P2CIndoOrder, PaypalTaiwanOrder
 
 logger = logging.getLogger(__name__)
 
@@ -324,6 +324,17 @@ class PaypalVietnamTweak(VNTweak):
         signature = h.hexdigest()
         return signature
 
+class PaypalTaiwanTweak(VNTweak):
+    _model = PaypalTaiwanOrder
+    _prefix = settings.PAYPAL_TAIWAN_METHOD
+
+    @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
 
 class My2C2PVietnamTweak(VNTweak):
     _model = My2P2CVietnamOrder
@@ -549,8 +560,11 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
 def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,
                                    data_type='LEAD', price_reducing_code='', lead_source='',
-                                   check_external_vouchers=[], combo=False):
+                                   check_external_vouchers=[], combo=False, **kwargs):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    is_upgrade = kwargs.get('is_upgrade', False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
     session = PaypalVietnamTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
@@ -572,6 +586,9 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
                                              "data_type": data_type,
                                              "order_description": order_description,
                                              "method": settings.PAYPAL_VIETNAM_METHOD,
+                                             "is_upgrade": is_upgrade,
+                                             "user_id": user_id,
+                                             "site_code": site_code,
                                          }
                                          )
     signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
@@ -586,6 +603,54 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
         'amount': amount,
         'currency_code': currency.upper(),
         'item_name': order_description
+    }
+
+def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False, **kwargs):
+    # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    is_upgrade = kwargs.get('is_upgrade', False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
+    session = PaypalTaiwanTweak.combine_info(crm_id, membership, name, phone, email, data_type,
+                                              discount_code, price_reducing_code,
+                                              lead_source)
+    order_no = PaypalTaiwanTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.PAYPAL_TAIWAN_METHOD,
+                                             "is_upgrade": is_upgrade,
+                                             "user_id": user_id,
+                                             "site_code": site_code,
+                                         }
+                                         )
+    signature = PaypalTaiwanTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
+    return_url = f"{settings.DOMAIN}/payment/thank-you/taiwan-paypal?order_no={order_no}"
+    notify_url = f"{settings.DOMAIN}/payment/notify_paypal_taiwan"
+    return {
+        'custom': signature,
+        'return_url': return_url,
+        'notify_url': notify_url,
+        'order_no': order_no,
+        'item_number': order_no,
+        'amount': amount,
+        'currency_code': currency.upper(),
+        'item_name': order_description[:127]
     }
 
 

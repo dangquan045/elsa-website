@@ -80,6 +80,10 @@ class PaypalVietnamOrder(PaymentOrder):
     pass
 
 
+class PaypalTaiwanOrder(PaymentOrder):
+    pass
+
+
 class My2P2CVietnamOrder(PaymentOrder):
     pass
 

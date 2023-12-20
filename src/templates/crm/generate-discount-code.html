@@ -31,8 +31,8 @@
           <div class="form-group col-md-12" style="text-align: left;">
             <label for="discountCode">Discount Code</label>
             <select class="form-control" name="discount_code" placeholder="Discount Code">
-              {% for item in discounts%}
               <option value="">Select discount code</option>
+              {% for item in discounts%}
               <option value="{{item.code}}">{{item.code}}</option>
               {%endfor%}
             </select>
