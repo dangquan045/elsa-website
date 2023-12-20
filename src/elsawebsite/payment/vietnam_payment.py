@@ -2540,15 +2540,14 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
     _status_key = 'payment_status'
     _expected_status = ["Completed"]
 
-    def post(self, request):
-        data_request = request.POST.dict() or json.loads(request.body)
-        order_id = data_request.get(self._order_no_key)
+    def get(self, request):
+        order_id = request.GET.get(self._order_no_key)
         country = self._country_code
         fail_template = self.get_fail_template(country)
 
-        if data_request.get(self._status_key) != self._expected_status[0]:
-            payment_status = data_request.get('payment_status', '')
-            pending_reason = data_request.get('pending_reason', '')
+        if request.GET.get(self._status_key) != self._expected_status[0]:
+            payment_status = request.GET.get('payment_status', '')
+            pending_reason = request.GET.get('pending_reason', '')
             return render(request, fail_template, {"error_message": f"Your payment did not go through. Please try again. Status: {payment_status}, cause: {pending_reason}"})
 
         if order_id:
@@ -2624,7 +2623,6 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
 
         return HttpResponse(status=200)
 
-class PaypalTaiwanNotify(PaypalTaiwanReturn):
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
