@@ -87,23 +87,26 @@
       box-sizing: border-box;
       padding: 20px;
     }
+    .col-image {
+      text-align: center;
+    }
+    .col-image img {
+      max-width: 200px;
+    }
 
     @media (max-width: 767px) {
       .desktop {
         display: none !important;
+      }
+      .col-image, .col-gap, .col-content {
+        display: block;
+        width: 100%;
       }
     }
 
     @media (min-width: 768px) {
       .mobile {
         display: none !important;
-      }
-      .row {
-        display: flex;
-        flex-wrap: wrap;
-      }
-      .row-reverse {
-        flex-direction: row-reverse;
       }
       .col-image {
         width: 38%;
@@ -151,34 +154,43 @@
                         <p>สวัสดี {{name}} คุณสามารถใช้ทุกฟังค์ชันของ ELSA AI ได้อย่างเต็มที่พร้อมสิทธิพิเศษในการเป็นสมาชิก Premium เพื่อสัมผัสประสบการณ์ฟีเจอร์ด้านล่างนี้</p>
 
                         {% if 'AI_ROLE_PLAY_SA' not in product_type %}
-                        <div class="row row-reverse">
-                          <div class="col-content">
-                            <h3 style="font-size: 20px;font-weight: bold;color:#FF9100;">ใช้ประโยชน์ทุกฟังค์ชันจากเครื่องมือการเรียนรู้ของ ELSA</h3>
-                            <ul style="padding-left:1em;">
-                              <li>บทเรียนสำคัญ 7,100 บทเรียน</li>
-                              <li>การวิเคราะห์คะแนนการออกเสียงโดยละเอียด</li>
-                              <li>กำหนดเส้นทางการเรียนรู้ส่วนบุคคล</li>
-                              <li>ติดตามความก้าวหน้าในการเรียนรู้ส่วนบุคคล</li>
-                            </ul>
-                            <p class="desktop" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">เริ่มเรียนรู้ได้เลย</span></a></p>
-                          </div>
-                          <div class="col-gap"></div>
-                          <div class="col-image"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-pro/elsa-pro-slide01.png" alt="ELSA"></div>
-                          <p class="mobile" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">เริ่มเรียนรู้ได้เลย</span></a></p>
-                        </div>
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td class="col-image desktop"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-pro/elsa-pro-slide01.png" alt="ELSA"></td>
+                            <td class="col-gap"></td>
+                            <td class="col-content">
+                              <h3 style="font-size: 20px;font-weight: bold;color:#FF9100;">ใช้ประโยชน์ทุกฟังค์ชันจากเครื่องมือการเรียนรู้ของ ELSA</h3>
+                              <ul style="padding-left:1em;">
+                                <li>บทเรียนสำคัญ 7,100 บทเรียน</li>
+                                <li>การวิเคราะห์คะแนนการออกเสียงโดยละเอียด</li>
+                                <li>กำหนดเส้นทางการเรียนรู้ส่วนบุคคล</li>
+                                <li>ติดตามความก้าวหน้าในการเรียนรู้ส่วนบุคคล</li>
+                              </ul>
+                              <p class="desktop" style="text-align: center;"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">เริ่มเรียนรู้ได้เลย</span></a></p>
+                            </td>
+                            <td class="col-image mobile"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-pro/elsa-pro-slide01.png" alt="ELSA"></td>
+                          </tr>
+                          <tr style="height: 15px;">&nbsp;</tr>
+                          <tr class="mobile" style="text-align: center;">
+                            <td colspan="4"><a href="#" style="display: table;min-width:180px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">เริ่มเรียนรู้ได้เลย</span></a></td></tr>
+                        </table>
                         <div style="height: 20px;"></div>
                         {% endif %}
-                        <div class="row">
-                          <div class="col-content">
-                            <h3 style="font-size: 20px;font-weight: bold;color:#007DF7;">ฝึกสนทนากับ ELSA AI</h3>
-                            <p>ELSA AI เป็นครู  AI  สอนพิเศษภาษาอังกฤษของคุณเอง โดยคุณสามารถสวมบทบาทเป็นสถานการณ์ในชีวิตจริงหรือสร้างสถานการณ์ของคุณเองเพื่อฝึกฝนทุกวันกับผู้สอน AI เสมือนจริงได้</p>
-                            <p><a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">เริ่มต้นด้วยวิดีโอแนะนำสั้นๆ ที่นี่</a></p>
-                            <p class="desktop" style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">สัมผัส ELSA AI ทันที</a></span></p>
-                          </div>
-                          <div class="col-gap"></div>
-                          <div class="col-image"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-ai/slide-elsa-ai01.png" alt="ELSA"></div>
-                          <p class="mobile" style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">สัมผัส ELSA AI ทันที</span></a></p>
-                        </div>
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td class="col-content">
+                              <h3 style="font-size: 20px;font-weight: bold;color:#007DF7;">ฝึกสนทนากับ ELSA AI</h3>
+                              <p>ELSA AI เป็นครู  AI  สอนพิเศษภาษาอังกฤษของคุณเอง โดยคุณสามารถสวมบทบาทเป็นสถานการณ์ในชีวิตจริงหรือสร้างสถานการณ์ของคุณเองเพื่อฝึกฝนทุกวันกับผู้สอน AI เสมือนจริงได้</p>
+                              <p><a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">เริ่มต้นด้วยวิดีโอแนะนำสั้นๆ ที่นี่</a></p>
+                              <p class="desktop" style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">สัมผัส ELSA AI ทันที</a></span></p>
+                            </td>
+                            <td class="col-gap"></td>
+                            <td class="col-image"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-ai/slide-elsa-ai01.png" alt="ELSA"></td>
+                          </tr>
+                          <tr>
+                            <td colspan="3"><p class="mobile" style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:180px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(165deg, #22F8E9 -74.2%, #7F2AFF 151.63%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">สัมผัส ELSA AI ทันที</span></a></p></td>
+                          </tr>
+                        </table>
                         <div style="height: 20px;"></div>
                         <h3 style="font-size: 20px;font-weight: bold;color:#0501B3;">รับผลตอบรับโดยตรงจากเครื่องมือวิเคราะห์คำพูด</h3>
                         <p>Speech Analyzer จะวิเคราะห์คำพูดของคุณโดยละเอียดระหว่างการสนทนาหรือจากการบันทึกเสียง จากนั้นคุณสามารถตรวจสอบการออกเสียงคำที่ออกเสียงผิดเพื่อปรับปรุงได้ ลองใช้ ELSA Speech Analyzer ในการประชุม ฝึกซ้อมการนำเสนอหรือการสัมภาษณ์ มันยอดเยี่ยมและใช้งานง่ายมาก</p>
