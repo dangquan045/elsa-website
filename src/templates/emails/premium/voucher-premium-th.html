@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="description"
+    content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+  <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+  <meta name="author" content="ELSA Corporation">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to ELSA PRO</title>
+  <style>
+    /* -------------------------------------
+          GLOBAL RESETS
+      ------------------------------------- */
+    img {
+      border: none;
+      max-width: 100%;
+    }
+
+    body {
+      background-color: #f6f6f6;
+      font-family: sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.4;
+      margin: 0;
+      padding: 0;
+      -ms-text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    table {
+      border-collapse: separate;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+      width: 100%;
+    }
+
+    table td {
+      font-family: sans-serif;
+      font-size: 1em;
+      vertical-align: top;
+    }
+
+    /* -------------------------------------
+          BODY & CONTAINER
+      ------------------------------------- */
+
+    .body {
+      background-color: #f6f6f6;
+      width: 100%;
+    }
+
+    a {
+      color: #3CADFF;
+    }
+
+    /* Set a max-width, and make it display as block so it will automatically stretch to that width, but will also shrink down on a phone or something */
+    .container {
+      display: block;
+      margin: 0 auto !important;
+      max-width: 640px;
+      padding: 10px;
+    }
+
+    /* This should also be a block element, so that it will fill 100% of the .container */
+    .content {
+      box-sizing: border-box;
+      display: block;
+      padding: 10px;
+    }
+
+    /* -------------------------------------
+          HEADER, FOOTER, MAIN
+      ------------------------------------- */
+    .main {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .wrapper {
+      box-sizing: border-box;
+      padding: 20px;
+    }
+    .col-image {
+      text-align: center;
+    }
+    .col-image img {
+      max-width: 200px;
+    }
+
+    @media (max-width: 767px) {
+      .desktop {
+        display: none !important;
+      }
+      .col-image, .col-gap, .col-content {
+        display: block;
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile {
+        display: none !important;
+      }
+      .col-image {
+        width: 38%;
+      }
+      .col-gap {
+        width: 7%;
+      }
+      .col-content {
+        width: 55%;
+        vertical-align: middle;
+      }
+    }
+  </style>
+</head>
+
+<body style="background: white;">
+  <table border="0" cellpadding="0" cellspacing="0" class="body">
+    <tr>
+      <td>&nbsp;</td>
+      <td class="container">
+        <div class="content">
+
+          <!-- START CENTERED WHITE CONTAINER -->
+          <div class="main">
+            <table border="0" cellpadding="0" cellspacing="0">
+              <!-- START MAIN CONTENT AREA -->
+              <tr>
+                <td class="wrapper">
+                  <!-- Header -->
+                  <table border="0" cellpadding="0" cellspacing="0">
+                    <tr><td>&nbsp;</td></tr>
+                    <tr><td align="center"><img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" alt="ELSA" width="120"></td></tr>
+                    <tr><td>&nbsp;</td></tr>
+                  </table>
+                  <table border="0" cellpadding="0" cellspacing="0">
+                    <tr><img src="https://bi-loader.s3.ap-southeast-1.amazonaws.com/bi_images/email_attached/premium-email-banner.jpg" alt="Banner" style="display: block; width: 100%;"></tr>
+                    <tr>
+                      <td>
+                        <h1 style="font-size: 30px;font-weight: bold;color: #5041AA;text-align: center;">ELSA Speakรหัสเปิดการใช้งานคอร์สเรียน</h1>
+
+                        <p style="font-size:16px;">สวัสดีค่ะ{{name}}<br>ขอแสดงความยินดีด้วยค่ะ ตอนนี้ท่านได้ชำระเงินเรียบร้อยแล้ว และกำลังจะได้พบกับเส้นทางการเรียนรู้ภาษาอังกฤษกับผู้สอนชาวต่างชาติจากเทคโนโลยี AI กับ ELSA แอปพลิเคชันฝึกภาษาอังกฤษยอดนิยมอันดับที่ 5 ของโลก</p>
+
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td>
+                              <h3 style="margin:0;font-size: 24px;font-weight: bold; text-align: center;color: #3CADFF;">รหัสเปิดใช้งานของคุณ</h3>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height:10px;"></td>
+                          </tr>
+                          {% for elsa_voucher in voucher_list %}
+                          <tr>
+                            <td>
+                              <div style="background: linear-gradient(292deg, #713FF4 25.14%, #CD55FF 104.99%);padding:8px 15px;text-align: center;width: fit-content;margin: 0 auto;"><strong style="font-size: 24px;color:#fff;">{{elsa_voucher}}</strong></div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height:7px;"></td>
+                          </tr>
+                          {%endfor%}
+                          <tr>
+                            <td style="height:15px;"></td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <h3 style="margin:0;font-size: 24px;font-weight: bold; text-align: center;color: #3CADFF;">คู่มือการใช้งานดังน</h3>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height: 8px;"></td>
+                          </tr>
+                          <tr>
+                            <td style="text-align: center;"><img alt="" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_3_1659434987026_12.10.33.png" style="width:421px;height:312px;max-width:100% !important;border:0px;text-align:center;" width="421"></td>
+                          </tr>
+                          <tr>
+                            <td style="height: 10px;"></td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div style="text-align: center;">
+                                <div style="display: inline-block; text-align: left;">
+                                  <h4 style="font-size: 18px;margin: 0;">คู่มือแนะนำวิธีเปิดการใช้งานจากรหัสของ ELSA Speak</h4>
+                                  <div style="font-size: 14px;">*ใช้ได้กับทุกหลักสูตรการเรียน</div>
+                                  <ol style="font-size: 14px;padding-left: 10px;margin: 0;line-height:1.6;">
+                                    <li>คลิกปุ่มด้านบนเพื่อเข้าถึงลิงก์แลกรหัส</li>
+                                    <li>เข้าสู่ระบบหรือลงทะเบียนใหม่</li>
+                                    <li>กด redeem Code และใส่รหัส</li>
+                                  </ol>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height: 20px;"></td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <h3 style="margin:0;font-size: 24px;font-weight: bold; text-align: center;color: #3CADFF;"><a style="color: inherit;text-decoration: none;" href="https://vnelsaspeak.onelink.me/CAwv/9fwxx7rd">ดาวน์โหลดแอป ELSA Speak ที่นี่</a></h3>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height: 10px;"></td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <a align="center" href="https://elsaspeak.com/app/activate-voucher-code" style="display: table;min-width:280px;height:40px;margin:0 auto;font-size:18px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">เปิดการใช้งานที่นี่</span></a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height: 30px;"></td>
+                          </tr>
+                        </table>
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td>
+                              <h2 style="margin:0;font-size: 30px;font-weight: bold;color: #5041AA;text-align: center;">Thank you for joining ELSA Premium</h2>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="height:15px;"></td>
+                          </tr>
+                          <tr>
+                            <td style="text-align: center;font-size: 14px;">สวัสดีผู้ใช้งาน เข้าใช้งาน ELSA AI และฟีเจอร์พิเศษสำหรับสมาชิกพรีเมียม ด้านล่างนี้ได้เลย</td>
+                          </tr>
+                          <tr>
+                            <td style="height:15px"></td>
+                          </tr>
+                        </table>
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td class="col-image mobile"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-ai/slide-elsa-ai01.png" alt="ELSA"></td>
+                            <td class="col-content">
+                              <h3 style="font-size: 22px;font-weight: bold;color:#3CADFF;text-align: center;">ฝึกฝนการพูดภาษาอังกฤษกับ ELSA AI</h3>
+                              <p style="font-size:16px;">ELSA AI คือโค้ชส่วนตัวของคุณ คุณสามารถเล่นบทบาทสมมติหรือออกแบบการฝึกของคุณได้เอง เสมือนกับพูดคุยกับคนจริงๆ</p>
+                              <p style="font-size:16px;"><a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">เเริ่มรับการแนะนำวิธีใช้งานจากวิดีโอนี้เลย</a></p>
+                              <p style="text-align: center;"><a href="https://elsaspeak.com/en/ai/" style="display: table;min-width:220px;max-width:100%;height:40px;margin:0 auto;font-size:18px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">สัมผัส ELSA AI ทันที</a></span></p>
+                            </td>
+                            <td class="col-gap"></td>
+                            <td class="col-image desktop"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-ai/slide-elsa-ai01.png" alt="ELSA"></td>
+                          </tr>
+                        </table>
+                        <table border="0" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td class="col-image"><img src="https://vn.elsaspeak.com/wp-content/themes/elsa-tot/pages/premium/images/elsa-pro/elsa-pro-slide01.png" alt="ELSA"></td>
+                            <td class="col-gap"></td>
+                            <td class="col-content">
+                              <h3 style="font-size: 22px;font-weight: bold;color:#FF9100;">ใช้ประโยชน์ทุกฟังค์ชันจากเครื่องมือการเรียนรู้ของ ELSA</h3>
+                              <ul style="padding-left:1em;font-size: 16px;">
+                                <li>บทเรียนสำคัญ 7,100 บทเรียน</li>
+                                <li>การวิเคราะห์คะแนนการออกเสียงโดยละเอียด</li>
+                                <li>กำหนดเส้นทางการเรียนรู้ส่วนบุคคล</li>
+                                <li>ติดตามความก้าวหน้าในการเรียนรู้ส่วนบุคคล</li>
+                              </ul>
+                              <p style="text-align: center;"><a href="#" style="display: table;min-width:280px;max-width:100%;font-size:18px;height:40px;margin:0 auto;padding: 5px 20px;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);text-decoration: none;"><span style="display: table-cell;vertical-align: middle;">เริ่มเรียนรู้ได้เลย</span></a></p>
+                            </td>
+                          </tr>
+                          <tr style="height: 15px;">&nbsp;</tr>
+                        </table>
+                        <div style="height: 20px;"></div>
+                        <figure style="margin: 0 0 20px;"><img src="https://vn.elsaspeak.com/wp-content/themes/theme-sa-tour/img/image-sa.png" alt=""></figure>
+                        <h3 style="font-size: 22px;font-weight: bold;text-align: center;color:#4743F7;">รับผลตอบรับโดยตรงจากเครื่องมือวิเคราะห์คำพูด</h3>
+                        <p style="line-height: 1.6;font-size: 16px;">Speech Analyzer จะวิเคราะห์คำพูดของคุณโดยละเอียดระหว่างการสนทนาหรือจากการบันทึกเสียง จากนั้นคุณสามารถตรวจสอบการออกเสียงคำที่ออกเสียงผิดเพื่อปรับปรุงได้ ลองใช้ ELSA Speech Analyzer ในการประชุม ฝึกซ้อมการนำเสนอหรือการสัมภาษณ์ มันยอดเยี่ยมและใช้งานง่ายมาก</p>
+                        <p><a style="font-size:16px;" href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">ชมวิดีโอแนะนำสั้นๆ ที่นี่</a></p>
+                        <p style="text-align: center;"><a href="https://speechanalyzer.elsaspeak.com/" style="display: table;min-width:280px;height:40px;margin:0 auto;font-weight: bold;color:#fff;border-radius: 123px;background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);text-decoration: none;padding: 5px 20px;"><span style="display: table-cell;vertical-align: middle;">เปิด Speech Analyzer</span></a></p>
+                      </td>
+                    </tr>
+                  </table>
+                  <table border="0" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td>
+                        <p style="font-size:15px;">อย่าลืมว่าการเข้าถึง ELSA Premium ของคุณถูกตั้งค่าให้ต่ออายุในวันที่ Month DD, YYYY เรียนรู้และพัฒนาภาษาอังกฤษของคุณให้สมบูรณ์แบบอย่างสนุกสนาน และเรามาช่วยคุณแล้ว หากคุณมีข้อสงสัย สามารถสอบถามทีมสนับสนุนของเราได้ผ่านอีเมล<br><a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+                        <p style="font-size:15px;">Happy learning!<br>ELSA team 💙</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <table style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%;">
+            <tbody>
+              <tr>
+                <td>&nbsp;</td>
+              </tr>
+              <tr style="padding:0;text-align:left;vertical-align:top">
+                <td class="small-12 large-12 columns first last"
+                  style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:12px;padding-left:24px;padding-right:24px;text-align:left;width:556px">
+                  <div class="share-button" style="text-align: center;">
+                    <a rel="noopener noreferrer" href="https://www.instagram.com/accounts/login/?next=/elsa_speak/" style="margin-right: 16px; text-decoration: none;" target="_blank">
+                      <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/instagram.png" style="width: 22px !important; height: 22px !important;" alt="">
+                    </a>
+                    <a rel="noopener noreferrer" href="https://www.facebook.com/elsaspeak/" style="margin-right: 16px; text-decoration: none;" target="_blank">
+                      <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/facebook.png" style="width: 24px !important; height: 24px !important;" alt="">
+                    </a>
+                    <a rel="noopener noreferrer" href="https://twitter.com/elsa_speak?lang=en" style="margin-right: 16px;" target="_blank">
+                      <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/twiter.png" style="width: 24px !important; height: 24px !important;" alt=""></a>
+                    <a rel="noopener noreferrer" href="https://www.linkedin.com/company/elsa-corp" style="margin-right: 16px;" target="_blank">
+                      <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/linkedin.png" style="width: 22px !important; height: 22px !important;" alt=""></a>
+                    <a rel="noopener noreferrer" href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ" style="margin-right: 16px; text-decoration: none;" target="_blank">
+                      <img src="https://elsaspeak.com/wp-content/themes/elsatheme/b2b/img/YouTube.png" style="width: 24px !important; height: 24px !important;" alt="">
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <center style="width:100%">
+            <p class="text-center float-center" style="color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:center" align="center">Sent with <b>♥</b> from ELSA</p>
+          </center>
+        </div>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>
