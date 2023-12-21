@@ -363,7 +363,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="center-sub-text"><b>您已成為 ELSA 的 PRO 會員</b></p>
             {% endif %}
             <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
-            <p class="center-sub-text">您 ELSA 的啟動代碼</p>
+            {% if product_types and 'PREMIUM' in product_types %}
+            <p class="center-sub-text">您的 ELSA Premium 啟動代碼</p>
+            {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
+            <p class="center-sub-text">您的 ELSA Premium 啟動代碼</p>
+            {% else %}
+            <p class="center-sub-text">您的 ELSA Pro 啟動代碼</p>
+            {% endif %}
 
             {% for voucher in voucher_list %}
                 

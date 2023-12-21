@@ -522,15 +522,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
         if discount_code in settings.YOLA_DISCOUNT_CODES:
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             htmly_file = 'emails/elsa-yola-combo-email/index.html'
-        elif discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
+        elif country == 'TH' or discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
+            product_types = kwargs.get('product_types', 'ELSA_SPEAK')
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
-            if is_upgrade:
-                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-th.txt'
-                htmly_file = f'{self.email_template_folder}/voucher-upgrade-th.html'
-        elif country == 'TH':
-            plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
-            htmly_file = f'{self.email_template_folder}/voucher-th.html'
+            if 'PREMIUM' in product_types:
+                htmly_file = 'emails/premium/voucher-premium-th.html'
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-th.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-th.html'
