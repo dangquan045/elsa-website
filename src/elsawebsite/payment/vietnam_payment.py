@@ -526,7 +526,6 @@ class BasePaymentViewVN(BaseVoucherPayment):
             product_types = kwargs.get('product_types', 'ELSA_SPEAK')
             plaintext_file = f'{self.email_template_folder}/voucher-th.txt'
             htmly_file = f'{self.email_template_folder}/voucher-th.html'
-            print("vietname")
             if 'PREMIUM' in product_types:
                 htmly_file = 'emails/premium/voucher-premium-th.html'
             if is_upgrade:
