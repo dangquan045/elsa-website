@@ -147,7 +147,7 @@ class BaseLandingView(View):
         return self.currency
 
     def get_prices(self, request, is_prefix_2nd=False):
-        if is_prefix_2nd != '':
+        if is_prefix_2nd:
             discount_code = self.prefix_2nd
         else:
             discount_code = self.get_discount_code(request)
