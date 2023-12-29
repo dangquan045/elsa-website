@@ -584,7 +584,39 @@
         </div>
     </div>
 </div>
-
+{% if prefix_2nd != '' %}
+<div class="elsa-modal modal fade" id="modal-registration" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-registration">
+                    <form action="https://tw-stag.elsaspeak.com/payment" method="post" class="needs-validation" novalidate>
+                        <div class="form-group"><label for="f-fullname">Your name</label><input type="text" name="fullname" value="" class="form-control" id="f-fullname" required></div>
+                        <div class="form-group"><label for="f-phone">Phone</label><input type="text" name="phone" value="" class="form-control" id="f-phone" required></div>
+                        <div class="form-group"><label for="f-email">Email</label><input type="text" name="email" value="" class="form-control" id="f-email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"></div>
+                        <div class="hidden">
+                            {% for membership in package_of_discount_code %}
+                            <input type="radio" name="membership" value="{{membership}}">
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" name="lead_source" value="{{lead_source}}">
+                        <input type="hidden" name="discount_code" value="{{prefix_2nd}}">
+                        <input type="hidden" name="search" value="">
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">{% trans 'Register now' %}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
 <script type="text/javascript">
     var LEAD_SOURCE = "{{lead_source|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
@@ -696,6 +728,12 @@
             $('.cta .sub').addClass('disable');
             $(this).removeClass('disable');
         });
+
+        $('[data-target="#modal-registration"]').on('click', function () {
+            var membership = $(this).prev().attr('id');
+            $('input[value='+membership+']').prop('checked', true);
+            console.log(membership)
+        });
     });
 
     $(document).ready(function () {
@@ -718,6 +756,21 @@
             selected.find('.icon-inactive').hide();
         });
     });
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var forms = document.getElementsByClassName('needs-validation');
+            var validation = Array.prototype.filter.call(forms, function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
 </script>
 {% include "vn/payment/section/clog.html" %}
 {% include "promo_campaigns/section/stripe_section_new.html" %}
