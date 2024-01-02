@@ -101,6 +101,12 @@ button.submit-btn:hover {
 	font-size: 100%;
 }
 
+.google-btn {
+	background: white !important;
+    color: black !important;
+    text-shadow: 0 0 black !important;
+}
+
 .or-line { margin: 30px 0 20px 0; }
 #forgot-password:hover { color: white; }
 /******************************************/
