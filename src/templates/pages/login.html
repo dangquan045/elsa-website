@@ -259,6 +259,18 @@
                         <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
                         <p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
+                        <!-- Google signup -->
+                        <form action="/app/signup" method="post" id="google_signup">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="google_signup_token" name="google_token">
+                            <input type="hidden" name="type" value="google_signup">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" name="finish_onboard" value="false">
+                            <button class="screen-btn google-btn g-recaptcha" id="google_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleSignup'>{% trans 'Sign up with Google' %}</button>
+                        </form>
+                        <br>
+                        <!-- Google signup -->
+
                         <!-- facebook signup -->
                         <form action="/app/signup" method="post" id="fb_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
@@ -270,6 +282,20 @@
                         </form>
                         <br>
                         <!-- facebook signup -->
+
+                        <!-- Apple signup -->
+                        <form action="/app/signup" method="post" id="apple_signup">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="apple_voucher" name="voucher">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" id="apple_login_token" name="apple_token">
+                            <input type="hidden" id="apple_login_code" name="apple_code">
+                            <input type="hidden" name="type" value="apple_login">
+                            <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
+                        </form>
+                        <br>
+                        <!-- Apple signup -->
+
 
                         <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"/>
                         <!-- email signup -->
