@@ -1425,7 +1425,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 }
             package_dict[membership_]['external_vouchers'] = format_external_vouchers
             added_external_voucher = True
-        
+        voucher_util.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email,
+                                          str(discount_code),
+                                          str(membership), package_dict=package_dict)
 
         self.send_email(customer_name, customer_email, [],
                         discount_code, customer_country,
