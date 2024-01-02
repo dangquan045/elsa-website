@@ -139,7 +139,7 @@
         nonce : '[NONCE]',
         usePopup : true
     });
-    function signInWithApple() {
+    function signInWithApple(token) {
       try {
         window?.AppleID.auth && window.AppleID.auth.signIn()
       } catch (error) {
@@ -234,11 +234,18 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     document.getElementById('google_signup_access_token').value = email;
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
-    // if (type === "login") {
-    //     grecaptcha.execute(widget5);
-    // } else if (type === "signup") {
-    //     grecaptcha.execute(widget6);
-    // }
+    if (type === "login") {
+        grecaptcha.execute(w7);
+    } else if (type === "signup") {
+        grecaptcha.execute(w8);
+    }
+}
+
+function onGoogleLogin(token) {
+    SignInWithGoogle('login')
+}
+function onGoogleSignup(token) {
+    SignInWithGoogle('signup')
 }
 //google login end
 </script>
@@ -262,7 +269,7 @@ function handleGoogleLoginSuccess(email, idToken, type) {
                             <input type="hidden" id="google_login_access_token" name="google_access_token">
                             <input type="hidden" id="google_login_id_token" name="google_id_token">
                             <input type="hidden" name="type" value="google_login">
-                            <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='SignInWithGoogle("login")'>{% trans 'Login with Google' %}</button>
+                            <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleLogin'>{% trans 'Login with Google' %}</button>
                         </form>
                         <br>
                         <!-- google login -->
@@ -328,7 +335,7 @@ function handleGoogleLoginSuccess(email, idToken, type) {
                             <input type="hidden" name="type" value="google_signup">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" name="finish_onboard" value="false">
-                            <button class="screen-btn google-btn g-recaptcha" id="google_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='SignInWithGoogle("signup")'>{% trans 'Sign up with Google' %}</button>
+                            <button class="screen-btn google-btn g-recaptcha" id="google_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleSignup'>{% trans 'Sign up with Google' %}</button>
                         </form>
                         <br>
                         <!-- Google signup -->
@@ -453,6 +460,12 @@ function handleGoogleLoginSuccess(email, idToken, type) {
         }
         if (document.getElementById('apple_signup_submit')) {
             w6 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('google_login_submit')) {
+            w7 = grecaptcha.render('google_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('google_signup_submit')) {
+            w8 = grecaptcha.render('google_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
         }
 	});
 </script>
