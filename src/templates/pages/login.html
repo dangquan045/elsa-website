@@ -194,6 +194,18 @@
                     <div id="login-screen">
                         <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
 
+                        <!-- google login -->
+                        <form action="/app/login" method="post" id="google_login">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="google_voucher" name="voucher">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" id="google_login_token" name="google_token">
+                            <input type="hidden" name="type" value="google_login">
+                            <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onFbLogin'>{% trans 'Login with Google' %}</button>
+                        </form>
+                        <br>
+                        <!-- google login -->
+
                         <!-- facebook login -->
                         <form action="/app/login" method="post" id="fb_login">
                             <input type="hidden" name="g-recaptcha-version" value="2">
