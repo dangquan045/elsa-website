@@ -204,7 +204,6 @@ const provider = new firebase.auth.GoogleAuthProvider();
 provider.addScope('https://www.googleapis.com/auth/userinfo.email');
 
 function SignInWithGoogle(type){
-preventDefault()
 firebase.auth()
   .signInWithPopup(provider)
   .then((result) => {
