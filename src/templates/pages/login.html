@@ -139,7 +139,7 @@
         nonce : '[NONCE]',
         usePopup : true
     });
-    function signInWithApple(token) {
+    function signInWithApple() {
       try {
         window?.AppleID.auth && window.AppleID.auth.signIn()
       } catch (error) {
