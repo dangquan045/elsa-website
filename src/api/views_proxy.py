@@ -5,6 +5,7 @@ import json
 import logging
 import time
 import uuid
+from configuration.data import configuration
 
 import jwt
 import requests
@@ -267,7 +268,12 @@ class ELSAAIAPI(SpeechAPI):
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
         print(request.META)
-
+        if not configuration().get('release', {}).get('open_elsa_ai_api'):
+            return JsonResponse({
+                "success": False,
+                "error_code": "STOP",
+                "msg": "Service is under maintenance"
+            })
         response = self.process(request)
         self.set_cookie(request, response)
         return response
