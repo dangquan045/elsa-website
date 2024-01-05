@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
     <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-    <link rel="stylesheet" href="{% static "assets/css/login.css" %}?v=1.2">
+    <link rel="stylesheet" href="{% static "assets/css/login.css" %}?v=1.3">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
     <!-- Google Analytics -->
@@ -182,6 +182,73 @@
         signInWithApple()
     }
 </script>
+<script src= "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js"> </script> 
+<script src= "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js"> </script>
+<script>
+    
+//google login
+
+var firebaseConfig = {
+    apiKey: 'AIzaSyAL5KBZcTHro5PyD6pUxouywOHHgryKSwU',
+    authDomain: 'elsa-app-bd2f8.firebaseapp.com',
+    databaseURL: 'https://elsa-app-bd2f8.firebaseio.com',
+    projectId: 'elsa-app-bd2f8',
+    storageBucket: 'elsa-app-bd2f8.appspot.com',
+    messagingSenderId: '413683105247',
+    appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
+    measurementId: 'G-QKD8S98M2B',
+};
+
+firebase.initializeApp(firebaseConfig); 
+const provider = new firebase.auth.GoogleAuthProvider();
+provider.addScope('https://www.googleapis.com/auth/userinfo.email');
+
+function SignInWithGoogle(type){
+firebase.auth()
+  .signInWithPopup(provider)
+  .then((result) => {
+    /** @type {firebase.auth.OAuthCredential} */
+    console.log(result)
+    var user = result.user.toJSON();
+    // This gives you a Google Access Token. You can use it to access the Google API.
+    var email = result.additionalUserInfo.profile.email || '';
+    var id_token = user.stsTokenManager.accessToken;
+    handleGoogleLoginSuccess(email, id_token, type)
+
+  }).catch((error) => {
+    // Handle Errors here.
+    var errorCode = error.code;
+    var errorMessage = error.message;
+    // The email of the user's account used.
+    // var email = error.email;
+    console.log('googlerror')
+    console.log(errorCode)
+    console.log(errorMessage)
+    // ...
+  });
+}
+
+function handleGoogleLoginSuccess(email, idToken, type) {
+    document.getElementById('google_login_access_token').value = email;
+    document.getElementById('google_signup_access_token').value = email;
+    document.getElementById('google_login_id_token').value = idToken;
+    document.getElementById('google_signup_id_token').value = idToken;
+    if (type === "login") {
+        grecaptcha.execute(w7);
+    } else if (type === "signup") {
+        grecaptcha.execute(w8);
+    }
+}
+
+function onGoogleLogin(token) {
+    SignInWithGoogle('login')
+}
+function onGoogleSignup(token) {
+    SignInWithGoogle('signup')
+}
+//google login end
+</script>
+
 {% include "pages/lang/app_menu.html" %}
 <!-- Top content -->
 <div class="top-content">
@@ -193,6 +260,19 @@
                     <!-- login screen   -->
                     <div id="login-screen">
                         <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
+
+                        <!-- google login -->
+                        <!--<form action="/app/login" method="post" id="google_login">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="google_voucher" name="voucher">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" id="google_login_access_token" name="google_access_token">
+                            <input type="hidden" id="google_login_id_token" name="google_id_token">
+                            <input type="hidden" name="type" value="google_login">
+                            <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleLogin'>{% trans 'Login with Google' %}</button>
+                        </form>
+                        <br>-->
+                        <!-- google login -->
 
                         <!-- facebook login -->
                         <form action="/app/login" method="post" id="fb_login">
@@ -247,6 +327,19 @@
                         <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
                         <p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
+                        <!-- Google signup -->
+                        <!--<form action="/app/signup" method="post" id="google_signup">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="google_signup_access_token" name="google_access_token">
+                            <input type="hidden" id="google_signup_id_token" name="google_id_token">
+                            <input type="hidden" name="type" value="google_signup">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" name="finish_onboard" value="false">
+                            <button class="screen-btn google-btn g-recaptcha" id="google_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleSignup'>{% trans 'Sign up with Google' %}</button>
+                        </form>
+                        <br>-->
+                        <!-- Google signup -->
+
                         <!-- facebook signup -->
                         <form action="/app/signup" method="post" id="fb_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
@@ -258,6 +351,19 @@
                         </form>
                         <br>
                         <!-- facebook signup -->
+
+                        <!-- Apple signup -->
+                        <form action="/app/signup" method="post" id="apple_signup">
+                            <input type="hidden" name="g-recaptcha-version" value="2">
+                            <input type="hidden" id="apple_voucher" name="voucher">
+                            <input type="hidden" class="server" name="server">
+                            <input type="hidden" id="apple_login_token" name="apple_token">
+                            <input type="hidden" id="apple_login_code" name="apple_code">
+                            <input type="hidden" name="type" value="apple_login">
+                            <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
+                        </form>
+                        <br>
+                        <!-- Apple signup -->
 
                         <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"/>
                         <!-- email signup -->
@@ -353,6 +459,12 @@
         }
         if (document.getElementById('apple_signup_submit')) {
             w6 = grecaptcha.render('apple_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('google_login_submit')) {
+            w7 = grecaptcha.render('google_login_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
+        }
+        if (document.getElementById('google_signup_submit')) {
+            w8 = grecaptcha.render('google_signup_submit', {'sitekey' : '{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}'});
         }
 	});
 </script>

@@ -40,6 +40,7 @@ CURRENCY_BY_LANG = {
     'es-mx': 'mxn',
     'br': 'brl',
     'th': 'thb',
+    'tw': 'twd',
     'fr': 'eur',
 }
 COUNTRY_LANGUAGE_MAP = {

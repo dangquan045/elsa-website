@@ -146,6 +146,8 @@ class Converter:
                 return 23250
             elif currency == 'THB':
                 return 30.26
+            elif currency == 'TWD':
+                return 31.48
             elif currency == 'JPY':
                 return 105.53
             elif currency == 'BRL':
