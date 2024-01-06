@@ -234,9 +234,9 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
     if (type === "login") {
-        grecaptcha.execute(w7);
+        document.getElementById("google_login").submit();
     } else if (type === "signup") {
-        grecaptcha.execute(w8);
+        document.getElementById("google_signup").submit();
     }
 }
 
@@ -359,7 +359,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" id="apple_login_token" name="apple_token">
                             <input type="hidden" id="apple_login_code" name="apple_code">
                             <input type="hidden" name="type" value="apple_login">
-                            <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
+                            <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-color="black" data-border="true" data-type="sign in" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
                         </form>
                         <br>
                         <!-- Apple signup -->
@@ -436,7 +436,7 @@ function onGoogleSignup(token) {
     <script src={% static "assets/js/scripts.js" %}></script>
 {% endcomment %}
 <script type="text/javascript">
-    var w1, w2, w3, w4, w5, w6;
+    var w1, w2, w3, w4, w5, w6, w7, w8;
 	window.addEventListener('load', () => {
   // Use JavaScript code here.
 
