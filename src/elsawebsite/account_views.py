@@ -290,7 +290,7 @@ class LoginView(View):
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
-                    return redirect('login')
+                    # return redirect('login')
                 session_context = {"server": server, "session_token": session_token,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
                 if voucher != "":
@@ -299,7 +299,7 @@ class LoginView(View):
                 return render(request, template_redeem, {**session_context, **self.captcha_context})
             except:
                 logger.exception('Login return empty session')
-                return redirect('login')
+                # return redirect('login')
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code, message=response.text)
             return self.error_case(request, sorry_message)
@@ -419,7 +419,7 @@ class SignUp(LoginView):
                 session_token = json.loads(login_response.text)['session']
                 if session_token.strip() == '':
                     logger.warning('Login signed-up-user return empty session')
-                    return redirect('login')
+                    # return redirect('login')
                 session_context = {"server": server, "session_token": session_token,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
                 # if country == 'VN':
@@ -430,7 +430,7 @@ class SignUp(LoginView):
                 return render(request, template_redeem, {**session_context, **self.captcha_context})
             except:
                 logger.warning('Login signed-up-user return empty session')
-                return redirect('login')
+                # return redirect('login')
         elif response.status_code == 409:
             _error = ugettext_lazy('There is an ELSA account with the same email address. Please log in or use a different account.')
             return self.error_case(request, _error)
@@ -446,6 +446,12 @@ class SignUp(LoginView):
             return self.error_case(request, _error)
         elif response.status_code == 442:
             _error = ugettext_lazy('This email address is already linked to a Facebook account. Please login via Facebook.')
+            return self.error_case(request, _error)
+        elif response.status_code == 443:
+            _error = ugettext_lazy('This email address is already linked to a Google account. Please login via Google.')
+            return self.error_case(request, _error)
+        elif response.status_code == 444:
+            _error = ugettext_lazy("This email address is already linked to a Apple account. Please login via Apple.")
             return self.error_case(request, _error)
         elif response.status_code == 422:
             _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
