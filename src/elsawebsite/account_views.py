@@ -264,6 +264,14 @@ class LoginView(View):
                 'apple_token': apple_code,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
             }
+        elif request_type == 'google_login':
+            google_access_token = request.POST.get('google_access_token', '')
+            google_id_token = request.POST.get('google_id_token', '')
+            body = {
+                'google_token': google_id_token,
+                'email': email,
+                "google_client_id": "111373558431945137776"
+            }
         else:
             if not email or not password:
                 return self.error_case(request, ugettext_lazy('Missing email or password'))
@@ -381,6 +389,7 @@ class SignUp(LoginView):
         elif request_type == 'google_signup' or request_type == "google_login":
             body = {
                 'google_token': google_id_token,
+                'email': email,
                 "google_client_id": "111373558431945137776",
                 "finish_onboard": finish_onboard
             }
