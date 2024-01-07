@@ -300,17 +300,52 @@ class LoginView(View):
             except:
                 logger.exception('Login return empty session')
                 return redirect('login')
+        elif response.status_code == 441:
+            if request_type == 'apple_signup' or request_type == "apple_login":
+                _error = ugettext_lazy('The email of this Apple account is already registered. Please sign in with the email account, or use a different Apple account.')
+            elif request_type == 'google_signup' or request_type == "google_login":
+                _error = ugettext_lazy('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
+            elif request_type == 'fb_signup' or request_type == "fb_login":
+                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')  
+            else:
+                _error = ugettext_lazy('The email of this account is already registered. Please sign in with the email, or use a different account.')
+            return self.error_case(request, _error)
+        elif response.status_code == 442:
+            _error = ugettext_lazy('This email address is already linked to a Facebook account. Please login via Facebook.')
+            return self.error_case(request, _error)
+        elif response.status_code == 443:
+            _error = ugettext_lazy('This email address is already linked to a Google account. Please login via Google.')
+            return self.error_case(request, _error)
+        elif response.status_code == 444:
+            _error = ugettext_lazy("This email address is already linked to a Apple account. Please login via Apple.")
+            return self.error_case(request, _error)
+        elif response.status_code == 422:
+            _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
+            return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code, message=response.text)
             return self.error_case(request, sorry_message)
-
-        else:  # or response.status_code == 404
+        elif response.status_code == 404:
+            # try:
+            #     x = SignUp()
+            #     x.captcha = False
+            #     return x.post(request)
+            # except:
+            #     pass
+            if not request_type or request_type == 'login': 
+                _error = ugettext_lazy("Wrong email or password")
+            else:
+                _error = ugettext_lazy("This account does not exist.")
+        # else:  # or response.status_code == 404
             # if country == 'VN':
             #     error = 'Không đúng email hoặc mật khẩu đăng nhập'
             # else:
             #     error = 'Invalid email/password'
-            error = ugettext_lazy('Invalid email/password')
-            return self.error_case(request, error)
+            # error = ugettext_lazy('Invalid email/password')
+            return self.error_case(request, _error)
+        else:  # unknown cases
+            _error = ugettext_lazy('Something goes wrong. Please try again.')
+            return self.error_case(request, _error)
 
 
 @captcha_decorator()
@@ -447,6 +482,12 @@ class SignUp(LoginView):
         elif response.status_code == 442:
             _error = ugettext_lazy('This email address is already linked to a Facebook account. Please login via Facebook.')
             return self.error_case(request, _error)
+        elif response.status_code == 443:
+            _error = ugettext_lazy('This email address is already linked to a Google account. Please login via Google.')
+            return self.error_case(request, _error)
+        elif response.status_code == 444:
+            _error = ugettext_lazy("This email address is already linked to a Apple account. Please login via Apple.")
+            return self.error_case(request, _error)
         elif response.status_code == 422:
             _error = ugettext_lazy("Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?")
             return self.error_case(request, _error)
@@ -455,7 +496,7 @@ class SignUp(LoginView):
             return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
-            _error = ugettext_lazy('Please try again without special characters in your password.')
+            _error = ugettext_lazy('Something goes wrong. Please try again.')
             return self.error_case(request, _error)
 
 
