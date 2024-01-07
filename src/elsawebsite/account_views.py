@@ -345,7 +345,7 @@ class LoginView(View):
             return self.error_case(request, _error)
         else:  # unknown cases
             _error = ugettext_lazy('Something goes wrong. Please try again.')
-            # return self.error_case(request, _error)
+            return self.error_case(request, _error)
 
 
 @captcha_decorator()
@@ -497,7 +497,7 @@ class SignUp(LoginView):
         else:  # or response.status_code == 404
             # _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
             _error = ugettext_lazy('Something goes wrong. Please try again.')
-            # return self.error_case(request, _error)
+            return self.error_case(request, _error)
 
 
 def resetPassword(request):
