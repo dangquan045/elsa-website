@@ -262,7 +262,7 @@ function onGoogleSignup(token) {
                         <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
 
                         <!-- google login -->
-                        <form action="/app/login" method="post" style="display: none;" id="google_login">
+                        <form action="/app/login" method="post" id="google_login">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -328,7 +328,7 @@ function onGoogleSignup(token) {
                         <p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
                         <!-- Google signup -->
-                        <form action="/app/signup" style="display: none;" method="post" id="google_signup">
+                        <form action="/app/signup" method="post" id="google_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_signup_access_token" name="google_access_token">
                             <input type="hidden" id="google_signup_id_token" name="google_id_token">
@@ -353,7 +353,7 @@ function onGoogleSignup(token) {
                         <!-- facebook signup -->
 
                         <!-- Apple signup -->
-                        <form action="/app/signup" method="post" style="display: none;" id="apple_signup">
+                        <form action="/app/signup" method="post" id="apple_login">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="apple_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
