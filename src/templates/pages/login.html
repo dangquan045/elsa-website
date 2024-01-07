@@ -234,9 +234,9 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
     if (type === "login") {
-        grecaptcha.execute(w7);
+        document.getElementById("google_login").submit();
     } else if (type === "signup") {
-        grecaptcha.execute(w8);
+        document.getElementById("google_signup").submit();
     }
 }
 
@@ -262,7 +262,7 @@ function onGoogleSignup(token) {
                         <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
 
                         <!-- google login -->
-                        <!--<form action="/app/login" method="post" id="google_login">
+                        <form action="/app/login" method="post" style="display: none;" id="google_login">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -271,7 +271,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" name="type" value="google_login">
                             <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleLogin'>{% trans 'Login with Google' %}</button>
                         </form>
-                        <br>-->
+                        <br>
                         <!-- google login -->
 
                         <!-- facebook login -->
@@ -328,7 +328,7 @@ function onGoogleSignup(token) {
                         <p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
                         <!-- Google signup -->
-                        <!--<form action="/app/signup" method="post" id="google_signup">
+                        <form action="/app/signup" style="display: none;" method="post" id="google_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_signup_access_token" name="google_access_token">
                             <input type="hidden" id="google_signup_id_token" name="google_id_token">
@@ -337,7 +337,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" name="finish_onboard" value="false">
                             <button class="screen-btn google-btn g-recaptcha" id="google_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleSignup'>{% trans 'Sign up with Google' %}</button>
                         </form>
-                        <br>-->
+                        <br>
                         <!-- Google signup -->
 
                         <!-- facebook signup -->
@@ -353,16 +353,16 @@ function onGoogleSignup(token) {
                         <!-- facebook signup -->
 
                         <!-- Apple signup -->
-                        <!--<form action="/app/signup" method="post" id="apple_signup">
+                        <form action="/app/signup" method="post" id="apple_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="apple_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="apple_login_token" name="apple_token">
                             <input type="hidden" id="apple_login_code" name="apple_code">
                             <input type="hidden" name="type" value="apple_login">
-                            <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
+                            <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-color="black" data-border="true" data-type="sign in" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
                         </form>
-                        <br>-->
+                        <br>
                         <!-- Apple signup -->
 
                         <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"/>
@@ -436,7 +436,7 @@ function onGoogleSignup(token) {
     <script src={% static "assets/js/scripts.js" %}></script>
 {% endcomment %}
 <script type="text/javascript">
-    var w1, w2, w3, w4, w5, w6;
+    var w1, w2, w3, w4, w5, w6, w7, w8;
 	window.addEventListener('load', () => {
   // Use JavaScript code here.
 
