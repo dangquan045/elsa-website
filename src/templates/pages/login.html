@@ -152,11 +152,18 @@
           authorization: { code, id_token },
         } = evt?.detail
         console.log(id_token)
-        document.getElementById('apple_login_token').value = id_token;
-        document.getElementById('apple_login_code').value = code;
-        // document.getElementById('apple_signup_token').value = id_token;
-        document.getElementById("apple_login").submit();
-        document.getElementById("apple_signup").submit();
+        if(localStorage.getItem('authType') == 'signup') {
+            document.getElementById('apple_signup_token').value = id_token;
+            document.getElementById('apple_signup_code').value = code;
+            document.getElementById("apple_signup").submit();
+            return
+        }
+        else {
+            document.getElementById('apple_login_token').value = id_token;
+            document.getElementById('apple_login_code').value = code;
+            document.getElementById("apple_login").submit();
+            return
+        }
       } catch (error) {
         console.log('User cancelled login or did not fully authorize.');
       }
@@ -357,9 +364,9 @@ function onGoogleSignup(token) {
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="apple_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
-                            <input type="hidden" id="apple_login_token" name="apple_token">
-                            <input type="hidden" id="apple_login_code" name="apple_code">
-                            <input type="hidden" name="type" value="apple_login">
+                            <input type="hidden" id="apple_signup_token" name="apple_token">
+                            <input type="hidden" id="apple_signup_code" name="apple_code">
+                            <input type="hidden" name="type" value="apple_signup">
                             <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-color="black" data-border="true" data-type="sign in" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
                         </form>
                         <br>
@@ -426,7 +433,7 @@ function onGoogleSignup(token) {
 <script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
 <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
 <script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
-<script src={% static "assets/js/signup.js" %}></script>
+<script src={% static "assets/js/signup.js" %}?v=1.0.4></script>
 {% comment %}
     <script src=
             {% static "/js/jquery.backstretch.min.js"></script> <script src={% static "assets/js/wow.min.js" %}></script>
