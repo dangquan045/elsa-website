@@ -253,7 +253,7 @@ class NewPayPal(BaseVoucherPayment):
         first_name = paypal_data['first_name']
         last_name = paypal_data['last_name']
         customer_email = 'EMAIL'  # paypal_data['payer_email'].replace('%40', '@') can not expose user info
-        customer_country = paypal_data['residence_country']
+        customer_country = paypal_data.get('residence_country', '')
         # No need to check auto_redeem
         try:
             first_name = urllib.parse.unquote(first_name)

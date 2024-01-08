@@ -2,6 +2,7 @@ import requests
 from django.conf import settings
 from django.shortcuts import render, redirect
 from django.http import HttpResponseNotFound
+from django.utils import timezone
 
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION, ORDER_DESCRIPTION_SHORT
@@ -193,7 +194,8 @@ class InfluencerView(BaseLandingView):
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id)
             )
-            if not influencer.active:
+            today = timezone.now().date()
+            if today < influencer.effective.date() or today > influencer.expire.date() or not influencer.active:
                 if influencer.inactive_redirect_link:
                     return redirect(
                         influencer.inactive_redirect_link, permanent=True
