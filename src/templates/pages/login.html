@@ -262,7 +262,7 @@ function onGoogleSignup(token) {
                         <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
 
                         <!-- google login -->
-                        <!--<form action="/app/login" method="post" id="google_login">
+                        <form action="/app/login" method="post" id="google_login">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -271,7 +271,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" name="type" value="google_login">
                             <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleLogin'>{% trans 'Login with Google' %}</button>
                         </form>
-                        <br>-->
+                        <br>
                         <!-- google login -->
 
                         <!-- facebook login -->
@@ -328,7 +328,7 @@ function onGoogleSignup(token) {
                         <p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
                         <!-- Google signup -->
-                        <!--<form action="/app/signup" method="post" id="google_signup">
+                        <form action="/app/signup" method="post" id="google_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_signup_access_token" name="google_access_token">
                             <input type="hidden" id="google_signup_id_token" name="google_id_token">
@@ -337,7 +337,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" name="finish_onboard" value="false">
                             <button class="screen-btn google-btn g-recaptcha" id="google_signup_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleSignup'>{% trans 'Sign up with Google' %}</button>
                         </form>
-                        <br>-->
+                        <br>
                         <!-- Google signup -->
 
                         <!-- facebook signup -->
