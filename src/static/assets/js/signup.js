@@ -3,10 +3,12 @@
 function showSignUp() {
 	$('#login-screen').hide();
 	$('#sign-up-screen').show();
+	localStorage.setItem("authType", "signup");
 }
 function showLogIn() {
 	$('#sign-up-screen').hide();
 	$('#login-screen').show();
+	localStorage.setItem("authType", "login");
 }
 
 function back(currentDivId, prevDivId) {
