@@ -434,8 +434,10 @@ class SignUp(LoginView):
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
         logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
+        logger.warning(f"Samah response:  {SIGNUP_URL}")
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
+            logger.warning(f"Samah response:  {response}, {response.text}")
         except:
             logger.exception(f'Fail to request signup server')
             return self.error_case(request, sorry_message)
@@ -445,6 +447,7 @@ class SignUp(LoginView):
             logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
             try:
                 login_response = requests.post(LOGIN_URL, headers=headers, json=body)
+                logger.warning(f"Samah response:  {login_response}, {response.text}")
             except:
                 logger.exception(f'Fail to request signup server')
                 return self.error_case(request, sorry_message)
