@@ -151,7 +151,7 @@
         const {
           authorization: { code, id_token },
         } = evt?.detail
-        console.log(id_token)
+        console.log('dfd',evt.detail)
         if(localStorage.getItem('authType') == 'signup') {
             document.getElementById('apple_signup_token').value = id_token;
             document.getElementById('apple_signup_code').value = code;
