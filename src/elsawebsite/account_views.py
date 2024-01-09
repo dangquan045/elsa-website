@@ -442,6 +442,7 @@ class SignUp(LoginView):
             logger.exception(f'Fail to request signup server')
             return self.error_case(request, sorry_message)
         logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+        logger.warning(f"Samah response:  {response}, {response.text}")
         if response.status_code == 201 or response.status_code in (200, 204):
             # sign users in after they have successfully signed up
             logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
@@ -452,6 +453,7 @@ class SignUp(LoginView):
                 logger.exception(f'Fail to request signup server')
                 return self.error_case(request, sorry_message)
             logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
+            logger.warning(f"Samah response:  {response}, {response.text}")
             # get session token to pass to voucher
             try:
                 session_token = json.loads(login_response.text)['session']
