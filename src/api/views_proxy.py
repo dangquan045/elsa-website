@@ -232,13 +232,13 @@ class ELSAAIAPI(SpeechAPI):
     def process(self, request):
         captcha = request.POST.get('g-recaptcha-setting', 'True')
         self.captcha = not captcha == 'False'
-        if "device_id" not in request.POST:
-            json_resp = {
-                "success": False,
-                "error_code": "MISSING_DEVICE_INFO",
-                "msg": "Missing device_id"
-            }
-            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+        # if "device_id" not in request.POST:
+        #     json_resp = {
+        #         "success": False,
+        #         "error_code": "MISSING_DEVICE_INFO",
+        #         "msg": "Missing device_id"
+        #     }
+        #     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
 
         if not self.check_captcha(request):
             json_resp = {
