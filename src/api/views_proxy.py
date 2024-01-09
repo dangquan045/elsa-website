@@ -6,6 +6,7 @@ import logging
 import time
 import uuid
 from configuration.data import configuration
+import sentry_sdk
 
 import jwt
 import requests
@@ -102,6 +103,7 @@ class ELSAAIAPI(SpeechAPI):
     secure = True
     domain = settings.SESSION_COOKIE_DOMAIN
 
+    # @sentry_sdk.trace
     def get_token(self, device_id=None):
         url = settings.PRODUCTION_URL + "/api/v1/i/account/elsa-ai-experience"
 
@@ -129,6 +131,7 @@ class ELSAAIAPI(SpeechAPI):
             res = {}
         return res
 
+    # @sentry_sdk.trace
     def check_redis(self, device_id, user_ip):
         device_id = get_cache_string(f'{device_id}_elsa_ai_limitation')
         user_ip_count = int(get_cache_string(f'{user_ip}_elsa_ai_limitation') or 0)
@@ -138,6 +141,7 @@ class ELSAAIAPI(SpeechAPI):
             return False
         return True
 
+    # @sentry_sdk.trace
     def set_redis(self, device_id, user_ip):
         set_cache_string(f'{device_id}_elsa_ai_limitation', 1, ttl=self.cache_time)
         user_ip_count = get_cache_string(f'{user_ip}_elsa_ai_limitation')
@@ -151,6 +155,7 @@ class ELSAAIAPI(SpeechAPI):
             user_ip_count = 1
         set_cache_string(f'{user_ip}_elsa_ai_limitation', user_ip_count, ttl=ip_cache_time)
 
+    # @sentry_sdk.trace
     def limit_number_of_game(self, request, max_game_per_day=1):
         # device_id = request.POST.get('device_id')
         check_in = request.POST.get('token')
@@ -223,16 +228,17 @@ class ELSAAIAPI(SpeechAPI):
             self.set_redis(device_id, user_ip)
         return response
 
+    # @sentry_sdk.trace
     def process(self, request):
         captcha = request.POST.get('g-recaptcha-setting', 'True')
         self.captcha = not captcha == 'False'
-        if "device_id" not in request.POST:
-            json_resp = {
-                "success": False,
-                "error_code": "MISSING_DEVICE_INFO",
-                "msg": "Missing device_id"
-            }
-            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+        # if "device_id" not in request.POST:
+        #     json_resp = {
+        #         "success": False,
+        #         "error_code": "MISSING_DEVICE_INFO",
+        #         "msg": "Missing device_id"
+        #     }
+        #     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
 
         if not self.check_captcha(request):
             json_resp = {
@@ -253,11 +259,18 @@ class ELSAAIAPI(SpeechAPI):
         x = res.get('session')
         if x:
             try:
+                mess = f'ELSA AI SUCCESS: User IP: {real_ip(request)}'
+                # mess = 'ELSA AI SUCCESS CASE'
+                sentry_sdk.capture_message(mess)
+            except:
+                pass
+            try:
                 return JsonResponse({
                     "success": True,
                     'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]
                 })
-            except:
+            except Exception as e:
+                sentry_sdk.capture_exception(e)
                 logger.exception('ELSAAIAPI')
         return JsonResponse({
             "success": False,
@@ -265,18 +278,19 @@ class ELSAAIAPI(SpeechAPI):
             "msg": json.dumps(res)
         })
 
+    # @sentry_sdk.trace
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
-        print(request.META)
         if not configuration().get('release', {}).get('open_elsa_ai_api'):
             return JsonResponse({
                 "success": False,
                 "error_code": "STOP",
                 "msg": "Service is under maintenance"
             })
-        response = self.process(request)
-        self.set_cookie(request, response)
-        return response
+        with sentry_sdk.start_transaction(op="task", name="ELSA AI"):
+            response = self.process(request)
+            self.set_cookie(request, response)
+            return response
 
 
 class ELSAAIAPICHECKIN(ELSAAIAPI):
