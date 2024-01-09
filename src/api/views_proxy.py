@@ -103,7 +103,7 @@ class ELSAAIAPI(SpeechAPI):
     secure = True
     domain = settings.SESSION_COOKIE_DOMAIN
 
-    @sentry_sdk.trace
+    # @sentry_sdk.trace
     def get_token(self, device_id=None):
         url = settings.PRODUCTION_URL + "/api/v1/i/account/elsa-ai-experience"
 
@@ -131,7 +131,7 @@ class ELSAAIAPI(SpeechAPI):
             res = {}
         return res
 
-    @sentry_sdk.trace
+    # @sentry_sdk.trace
     def check_redis(self, device_id, user_ip):
         device_id = get_cache_string(f'{device_id}_elsa_ai_limitation')
         user_ip_count = int(get_cache_string(f'{user_ip}_elsa_ai_limitation') or 0)
@@ -141,7 +141,7 @@ class ELSAAIAPI(SpeechAPI):
             return False
         return True
 
-    @sentry_sdk.trace
+    # @sentry_sdk.trace
     def set_redis(self, device_id, user_ip):
         set_cache_string(f'{device_id}_elsa_ai_limitation', 1, ttl=self.cache_time)
         user_ip_count = get_cache_string(f'{user_ip}_elsa_ai_limitation')
@@ -155,7 +155,7 @@ class ELSAAIAPI(SpeechAPI):
             user_ip_count = 1
         set_cache_string(f'{user_ip}_elsa_ai_limitation', user_ip_count, ttl=ip_cache_time)
 
-    @sentry_sdk.trace
+    # @sentry_sdk.trace
     def limit_number_of_game(self, request, max_game_per_day=1):
         # device_id = request.POST.get('device_id')
         check_in = request.POST.get('token')
@@ -228,7 +228,7 @@ class ELSAAIAPI(SpeechAPI):
             self.set_redis(device_id, user_ip)
         return response
 
-    @sentry_sdk.trace
+    # @sentry_sdk.trace
     def process(self, request):
         captcha = request.POST.get('g-recaptcha-setting', 'True')
         self.captcha = not captcha == 'False'
@@ -278,7 +278,7 @@ class ELSAAIAPI(SpeechAPI):
             "msg": json.dumps(res)
         })
 
-    @sentry_sdk.trace
+    # @sentry_sdk.trace
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
         if not configuration().get('release', {}).get('open_elsa_ai_api'):

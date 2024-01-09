@@ -1274,7 +1274,7 @@
                 "sha256:38fd16a92b5ef94203db3ece10e03bdaa291481dd7e00e77a148aa0302267d47"
             ],
             "index": "pypi",
-            "version": "==1.39.1"
+            "version": "==1.5.8"
         },
         "six": {
             "hashes": [
