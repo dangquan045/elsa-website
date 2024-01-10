@@ -434,26 +434,24 @@ class SignUp(LoginView):
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
         logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
-        logger.warning(f"Samah response:  {SIGNUP_URL}{headers}{body}")
+        logger.warning(f"Samah request:  {SIGNUP_URL}{headers}{body}")
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
-            logger.warning(f"Samah response:  {response}, {response.text}")
+            logger.warning(f"Samah response:  {response.status_code}, {response.text}")
         except:
             logger.exception(f'Fail to request signup server')
             return self.error_case(request, sorry_message)
         logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
-        logger.warning(f"Samah response:  {response}, {response.text}")
         if response.status_code == 201 or response.status_code in (200, 204):
             # sign users in after they have successfully signed up
             logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
             try:
                 login_response = requests.post(LOGIN_URL, headers=headers, json=body)
-                logger.warning(f"Samah response:  {login_response}, {response.text}")
+                logger.warning(f"Samah response:  {login_response.status_code}, {response.text}")
             except:
                 logger.exception(f'Fail to request signup server')
                 return self.error_case(request, sorry_message)
             logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
-            logger.warning(f"Samah response:  {login_response}, {login_response.text}")
             # get session token to pass to voucher
             try:
                 session_token = json.loads(login_response.text)['session']
