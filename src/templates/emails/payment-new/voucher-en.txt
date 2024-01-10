@@ -15,13 +15,13 @@ WARNING: One code can be redeemed once - in one account only. You can use that P
 
 To redeem the code:
 
-- Go to >https://elsaspeak.com/redeem
+- Go to https://elsaspeak.com/app/activate-voucher-code
 - Log in using your correct ELSA account
 - Insert your code into the text box and click "Redeem"
 - You will see a confirmation page once your code has been successfully redeemed
 - Go to your app and check on your ELSA Pro status. It should show Account: X Days Remaining
 - If your profile does not display that status, try re-logging in and restoring your purchase
-- See more detail here [https://youtu.be/FKdSGneXikU]
+- See more detail here [https://www.youtube.com/watch?v=Dot6ihyk7l8]
 
 For more instructions on how to redeem a code, please watch this video tutorial: https://youtu.be/BXlVwYhdrdE</a>.
 
