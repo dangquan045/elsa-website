@@ -100,7 +100,7 @@
                         <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
                         <h3 style="color: black;"><strong>{% trans 'Have a voucher? Redeem it here!' %}</strong></h3>
                         <p style="color: red; font-weight: bold;">{{ error }}</p>
-                        <form action="/app/redeem" method="post" id="frm">
+                        <form action="/app/activate-voucher-code" method="post" id="frm">
                             <div class="input-group">
                                 <input type="hidden" name="g-recaptcha-version" value="2">
                                 <input type="hidden" name="server" value={{ server }}>
