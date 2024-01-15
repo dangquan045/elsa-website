@@ -133,7 +133,7 @@
 <script>
     AppleID.auth.init({
         clientId : 'com.elsaspeak.speechanalyzer',
-        scope : '',
+        scope : 'email',
         redirectURI : window.location.origin + '/app/login',
         state : '',
         nonce : '[NONCE]',
@@ -149,18 +149,20 @@
     async function handleLoginAppleSuccess(evt) {
       try {
         const {
-          authorization: { code, id_token },
+          authorization: { code, id_token, email },
         } = evt?.detail
         console.log('dfd',evt.detail)
         if(localStorage.getItem('authType') == 'signup') {
             document.getElementById('apple_signup_token').value = id_token;
             document.getElementById('apple_signup_code').value = code;
+            document.getElementById('apple_signup_email').value = email;
             document.getElementById("apple_signup").submit();
             return
         }
         else {
             document.getElementById('apple_login_token').value = id_token;
             document.getElementById('apple_login_code').value = code;
+            document.getElementById('apple_login_email').value = email;
             document.getElementById("apple_login").submit();
             return
         }
@@ -300,6 +302,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="apple_login_token" name="apple_token">
                             <input type="hidden" id="apple_login_code" name="apple_code">
+                            <input type="hidden" id="apple_login_email" name="email">
                             <input type="hidden" name="type" value="apple_login">
                             <button class="screen-btn apple-btn g-recaptcha" id="apple_login_submit" data-color="black" data-border="true" data-type="sign in" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleLogin'>{% trans 'Login with Apple' %}</button>
                         </form>
@@ -366,6 +369,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="apple_signup_token" name="apple_token">
                             <input type="hidden" id="apple_signup_code" name="apple_code">
+                            <input type="hidden" id="apple_signup_email" name="email">
                             <input type="hidden" name="type" value="apple_signup">
                             <button class="screen-btn apple-btn g-recaptcha" id="apple_signup_submit" data-color="black" data-border="true" data-type="sign in" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onAppleSignup'>{% trans 'Sign up with Apple' %}</button>
                         </form>

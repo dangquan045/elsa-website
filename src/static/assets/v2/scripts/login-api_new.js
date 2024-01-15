@@ -247,7 +247,7 @@ function processResponse(response, type) {
 //apple login
 AppleID.auth.init({
     clientId : 'com.elsaspeak.speechanalyzer',
-    scope : '',
+    scope : 'email',
     redirectURI : window.location.origin + '/app/login',
     state : '',
     nonce : '[NONCE]',
@@ -263,13 +263,15 @@ function signInWithApple() {
 async function handleLoginAppleSuccess(evt) {
   try {
     const {
-      authorization: { code, id_token },
+      authorization: { code, id_token, email },
     } = evt?.detail
     console.log(id_token)
     document.getElementById('apple_login_token').value = id_token;
     document.getElementById('apple_login_code').value = code;
+    document.getElementById('apple_login_email').value = email;
     document.getElementById('apple_signup_token').value = id_token;
     document.getElementById('apple_signup_code').value = code;
+    document.getElementById('apple_signup_email').value = email;
     // document.getElementById("apple_login").submit();
     // document.getElementById("apple_signup").submit();
     grecaptcha.execute(widget8);

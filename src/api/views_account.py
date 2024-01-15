@@ -123,6 +123,7 @@ class LoginView(View):
                 )
             body = {
                 'apple_token': apple_token,
+                'email': email,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer'
             }
         elif request_type == 'google_login':
@@ -320,6 +321,7 @@ class SignUp(LoginView):
             body = {
                 'apple_token': apple_token,
                 'apple_client_id': 'com.elsaspeak.speechanalyzer',
+                'email': email,
                 "finish_onboard": finish_onboard
             }
         elif request_type == 'google_signup' or request_type == "google_login":
