@@ -84,6 +84,7 @@ class DiscountCode(models.Model):
     book_2_lifetime_toefl_hpc_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     book_1_lifetime_toeic_hpc_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     hpc_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    combo_ielts_band_6_7_9_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     three_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
@@ -110,7 +111,6 @@ class DiscountCode(models.Model):
     lifetime_membership_ai_role_play_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     combo_ielts_band_6_7_9_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    combo_ielts_band_6_7_9_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
     # IF YOU WANT TO SET NOT ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD not_allow_methods
