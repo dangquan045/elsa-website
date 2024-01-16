@@ -252,7 +252,7 @@ class ELSAAIAPI(SpeechAPI):
             json_resp = {
                 "success": False,
                 "error_code": "GAME_LIMITED",
-                "msg": "The number of games has reach the limitation"
+                "msg": "The number of games has reached the limitation"
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
         res = self.get_token(device_id=device_id)

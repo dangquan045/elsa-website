@@ -54,6 +54,7 @@
                     <!-- google signup -->
                     {% endif %}
                      <!-- apple signup -->
+                     {% if configuration_global and configuration_global.release and configuration_global.release.show_apple_login%}
                      <form action="/app/signup" method="post" id="apple_signup">
                         <input type="hidden" id="apple_signup_token" name="apple_token">
                         <input type="hidden" id="apple_signup_code" name="apple_code">
@@ -67,7 +68,7 @@
                         {% trans 'Sign up with Apple' %}
                     </button>
                     <!-- apple signup -->
-
+                    {% endif %}
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="fb_signup">
                         <input type="hidden" id="fb_signup_token" name="facebook_token">
@@ -155,6 +156,7 @@
                     </button>
                      <!-- google login -->
                     {% endif %}
+                    {% if configuration_global and configuration_global.release and configuration_global.release.show_apple_login%}
                     <!-- apple login -->
                     <form action="/app/signup" method="post" id="apple_login">
                         <input type="hidden" id="apple_login_token" name="apple_token">
@@ -168,6 +170,7 @@
                         <img src="{% static "assets/v2/images/apple-logo-new.png" %}" alt="" class="apple-logo mr-2"/>
                         {% trans 'Login with Apple' %}
                     </button>
+                    {% endif %}
                     <!-- apple login -->
 
                     <!-- facebook login -->

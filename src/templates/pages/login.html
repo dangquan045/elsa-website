@@ -239,7 +239,9 @@ firebase.auth()
 
 function handleGoogleLoginSuccess(email, idToken, type) {
     document.getElementById('google_login_access_token').value = email;
+    document.getElementById('google_login_email').value = email;
     document.getElementById('google_signup_access_token').value = email;
+    document.getElementById('google_signup_email').value = email;
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
     if (type === "login") {
@@ -275,6 +277,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" id="google_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="google_login_access_token" name="google_access_token">
+                            <input type="hidden" id="google_login_email" name="email">
                             <input type="hidden" id="google_login_id_token" name="google_id_token">
                             <input type="hidden" name="type" value="google_login">
                             <button class="screen-btn google-btn g-recaptcha" id="google_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onGoogleLogin'>{% trans 'Login with Google' %}</button>
@@ -340,6 +343,7 @@ function onGoogleSignup(token) {
                         <form action="/app/signup" method="post" id="google_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_signup_access_token" name="google_access_token">
+                            <input type="hidden" id="google_signup_email" name="email">
                             <input type="hidden" id="google_signup_id_token" name="google_id_token">
                             <input type="hidden" name="type" value="google_signup">
                             <input type="hidden" class="server" name="server">
@@ -362,11 +366,12 @@ function onGoogleSignup(token) {
                         <!-- facebook signup -->
 
                         <!-- Apple signup -->
-                        <form action="/app/signup" method="post" style="display:none" id="apple_signup">
+                        <form action="/app/signup" method="post" id="apple_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="apple_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="apple_signup_token" name="apple_token">
+                            <!-- <input type="hidden" id="apple_signup_email" name="email"> -->
                             <input type="hidden" id="apple_signup_code" name="apple_code">
                             <input type="hidden" id="apple_signup_email" name="email">
                             <input type="hidden" name="type" value="apple_signup">

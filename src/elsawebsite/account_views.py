@@ -434,29 +434,45 @@ class SignUp(LoginView):
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
         logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
-        logger.warning(f"Samah response:  {SIGNUP_URL}{headers}{body}")
+        logger.warning(f"Samah request:  {SIGNUP_URL}{headers}{body}")
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
-            logger.warning(f"Samah response:  {response}, {response.text}")
+            logger.warning(f"Samah response:  {response.status_code}, {response.text}")
         except:
             logger.exception(f'Fail to request signup server')
             return self.error_case(request, sorry_message)
         logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
-        logger.warning(f"Samah response:  {response}, {response.text}")
-        if response.status_code == 201 or response.status_code in (200, 204):
+        if response.status_code == 201:
             # sign users in after they have successfully signed up
             logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
             try:
                 login_response = requests.post(LOGIN_URL, headers=headers, json=body)
-                logger.warning(f"Samah response:  {login_response}, {response.text}")
+                logger.warning(f"Samah response:  {login_response.status_code}, {login_response.text}")
             except:
                 logger.exception(f'Fail to request signup server')
                 return self.error_case(request, sorry_message)
             logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
-            logger.warning(f"Samah response:  {login_response}, {login_response.text}")
             # get session token to pass to voucher
             try:
                 session_token = json.loads(login_response.text)['session']
+                if session_token.strip() == '':
+                    logger.warning('Login signed-up-user return empty session')
+                    return redirect('login')
+                session_context = {"server": server, "session_token": session_token,
+                                   'captcha_invalid': ugettext_lazy('Invalid captcha')}
+                # if country == 'VN':
+                #     session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
+                # else:
+                #     session_context['welcome_message'] = 'Welcome to Elsa!'
+                session_context['welcome_message'] = ugettext_lazy('Welcome to Elsa!')
+                return render(request, template_redeem, {**session_context, **self.captcha_context})
+            except:
+                logger.warning('Login signed-up-user return empty session')
+                return redirect('login')
+        elif response.status_code in (200, 204):
+             # get session token to pass to voucher
+            try:
+                session_token = json.loads(response.text)['session']
                 if session_token.strip() == '':
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')

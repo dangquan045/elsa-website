@@ -30,6 +30,7 @@ from django.views.generic.base import RedirectView
 from django.contrib.auth import views as auth_views
 
 from elsawebsite.payment import vietnam_payment
+from elsawebsite.urls_account import RedeemPromoCodeRedirectTo
 
 logger = logging.getLogger('django.request')
 
@@ -98,6 +99,10 @@ urlpatterns = [
     # -------
     url(r"^student", landing_views_aff.LandingPageStudent.as_view(), name="student"),
     url(r"^shareasale", landing_views_aff.LandingPageShareASale.as_view(), name="shareasale"),
+
+    # ---- redirect
+    url(r"^redeem$", RedeemPromoCodeRedirectTo.as_view(), name="redeem"),
+
 ]
 
 
@@ -206,7 +211,8 @@ all_current_influencer = r"^aesla$|^maxip$|^cleversun$|^apc$|^asemlink$|^america
 all_current_promo = r"^seac$|^yournextu$|^appspecialnpl$|^appspecialnph$|^testappspecial$|^xmasspecial$|^appspecial$|^appspecial-cd3$|^appspecial-cd4$|^ceospecial$|^day7special$|^emailspecial$|^erg$|^holidayspecial$|^fbspecial$|^press$|^welcomespecial$|^welcomespecial-en$|^fbinbox|^appspecial-vn$|^ceospecial-vn$|^day7special-vn$|^elsasupersale-vn$|^emailspecial-vn$|^fbspecial-vn$|^holidaySpecial-vn$|^vipdeal-vn$|^e-e-learning$|^appspecial-en$|^ceospecial-en$|^day7special-en$|^emailspecial-en$|^falldeal$|^fbspecial-en$|^holidaySpecial-en$|^vipdeal$|^specialdeal$"
 all_current_payment = r"^momo-fix$|^payoo-fix$|^get-momo-url$|^get-payoo-form|^get-payoo-form-discount|^get-payoo-discount|^new-payment/thank-you/momo|^paypal1$|^new-payment/thank-you/paypal|^new-payment/thank-you/payoo|^quantity-payment|^payment$|^new-payment$|^new-payment-sendo$|^payment-noncod$|^payment-lead/(.*)$|^payment-deal/(.*)$|^ajax-payment|^ajax-global-lead|^ajax-check-lead|^check-payment|^validate-payment|^new-payment-discount$|^check-discount$|^check-discount-multi$|^check-discount-paypal$"
 all_current_internal = r"^zoho$|^giaohang$|^statistics|^check-lead|^ajax-filters|^redirect-view|^logit|^googlec7e62fe3a5ce64c9.html$|^googlec54ae7914c848522$"
-all_app_related = r"^account$|^login$|^passwordReset$|^reset-password$|^redeem$|^kichhoat$|^signup$"
+# all_app_related = r"^account$|^login$|^passwordReset$|^reset-password$|^redeem$|^kichhoat$|^signup$"
+all_app_related = r"^account$|^login$|^passwordReset$|^reset-password$|^kichhoat$|^signup$"
 
 urlpatterns += [
     # INFLUENCERS  -----------------------------------------------------------------------------------------------------

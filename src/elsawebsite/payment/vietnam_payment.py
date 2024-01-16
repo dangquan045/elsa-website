@@ -551,13 +551,11 @@ class BasePaymentViewVN(BaseVoucherPayment):
         return plaintext_file, htmly_file
 
     def get_template(self, country, discount_code=None, method=None):
-        if method in (settings.MY2C2P_VIETNAM_METHOD, settings.PAYPAL_VIETNAM_METHOD):
-            page_template = 'pages/payment/new-th.html'
-        elif discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
+        if discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
-        elif country == 'TW' or method == settings.PAYPAL_TAIWAN_METHOD:
+        elif country == 'TW':
             page_template = 'pages/payment/new-tw.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
             page_template = 'pages/payment/new-id.html'
@@ -2448,107 +2446,24 @@ class My2C2PNotifyID(My2C2PNotify):
     _expected_status = ["0000"]
 
 
-class PaypalVietnamNotify(My2C2PNotify):
+class PaypalVietnamReturn(BasePaymentMultiVN):
     _tweak = PaypalVietnamTweak
     _method = settings.PAYPAL_VIETNAM_METHOD
     _country_code = 'TH'
     _default_currency = 'THB'
-    _agent = 'PayPal IPN ( https://www.paypal.com/ipn )'
-    _merchant = settings.VIETNAM_PAYPAL_ID
     _default_discount_code = 'THTEL'
-    _currency_key = 'mc_currency'
-    _amount_key = 'mc_gross'
-    _order_no_key = 'item_number'
-    _merchant_key = 'receiver_id'
-    # _country_key = 'residence_country'
-    _country_key = ''  # using default _country_code
-    _status_key = 'payment_status'
-    _expected_status = ["Completed"]
-
-    def get(self, request):
-        order_id = request.GET.get(self._order_no_key)
-        if order_id:
-            data = self._tweak.get_data(order_id)
-            return self._render(request, order_id, data['discount_code'],
-                                data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
-        else:
-            # country = get_ip(request)
-            country = self._country_code
-            fail_template = self.get_fail_template(country)
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
-
-    def post(self, request):
-        try:
-            return self.process(request, request.POST.dict() or json.loads(request.body))
-        except:
-            logger.exception(f'{self._method} Post :: {dict(request.POST.dict())} {request.body}')
-            return HttpResponse(json.dumps({
-                "errcode": 1,
-                "debug_msg": 'exception',
-            }), content_type='application/json')
-    # {'mc_gross': '1.00',
-    # 'protection_eligibility': 'Ineligible',
-    # 'payer_id': 'TNYDJNJDWJPPG',
-    # 'payment_date': '02:04:13 Jul 22, 2022 PDT',
-    # 'payment_status': 'Completed',
-    # 'charset': 'windows-1252',
-    # 'first_name': 'Hung',
-    # 'mc_fee': '0.34',
-    # 'notify_version': '3.9',
-    # 'custom': '',
-    # 'payer_status': 'unverified',
-    # 'business': 'phongnda@gmail.com',
-    # 'quantity': '1',
-    # 'verify_sign': 'AGzpFr-n8jCcY9xFEW0XLY6pF8xUAE5ev4tHNYRM-f.O54otsdB81LL9',
-    # 'payer_email': 'hung.vu@elsanow.io',
-    # 'txn_id': '9WH07075R46693611',
-    # 'payment_type': 'instant',
-    # 'last_name': 'Vu',
-    # 'receiver_email': 'phongnda@gmail.com',
-    # 'payment_fee': '0.34',
-    # 'shipping_discount': '0.00',
-    # 'receiver_id': 'Q9VSRSDWANVEG',
-    # 'insurance_amount': '0.00',
-    # 'txn_type': 'web_accept',
-    # 'item_name': 'test-elsa',
-    # 'discount': '0.00',
-    # 'mc_currency': 'USD',
-    # 'item_number': 'test-elsa-1',
-    # 'residence_country': 'VN',
-    # 'receipt_id': '4964-0877-1023-8190',
-    # 'shipping_method': 'Default',
-    # 'transaction_subject': '',
-    # 'payment_gross': '1.00',
-    # 'ipn_track_id': 'a61ef43fc4cd1'}
-
-class PaypalTaiwanReturn(BasePaymentMultiVN):
-    _tweak = PaypalTaiwanTweak
-    _method = settings.PAYPAL_TAIWAN_METHOD
-    _country_code = 'TW'
-    _default_currency = 'TWD'
-    _agent = 'PayPal IPN ( https://www.paypal.com/ipn )'
-    _merchant = settings.TAIWAN_PAYPAL_ID
-    _default_discount_code = 'TWTEL'
-    _currency_key = 'mc_currency'
-    _amount_key = 'mc_gross'
-    _order_no_key = 'item_number'
-    _merchant_key = 'receiver_id'
-    # _country_key = 'residence_country'
-    _country_key = ''  # using default _country_code
-    _status_key = 'payment_status'
-    _expected_status = ["Completed"]
+    _currency_key = 'currency_code'
+    _amount_key = 'value'
+    _order_no_key = 'order_no'
+    _status_key = 'status'
+    _expected_status = ["COMPLETED"]
+    _thank_you_slug = 'vietnam-paypal'
 
     def get(self, request):
         order_id = request.GET.get(self._order_no_key)
         country = self._country_code
+        print(country)
         fail_template = self.get_fail_template(country)
-
-        if request.GET.get(self._status_key) != self._expected_status[0]:
-            payment_status = request.GET.get('payment_status', '')
-            pending_reason = request.GET.get('pending_reason', '')
-            return render(request, fail_template, {"error_message": f"Your payment did not go through. Please try again. Status: {payment_status}, cause: {pending_reason}"})
 
         if order_id:
             data = self._tweak.get_data(order_id)
@@ -2559,24 +2474,30 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
     def process(self, request, data_post):
-        if data_post[self._merchant_key] != self._merchant:
-            logger.warning(f'[PayPal Taiwan]: `{self._merchant_key}` invalid!')
-            return HttpResponse(status=200)
-        
-        if data_post[self._status_key] == 'Pending':
-            txd_id = data_post.get('txn_id', '')
-            NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
-            logger.warning(f"Paypal pending reason: {data_post['pending_reason']}")
-            return HttpResponse(status=200)
-        if float(data_post['mc_gross']) <= 0:
-            # refund case
-            logger.warning("Refund!")
-            return HttpResponse(status=200)
-        if data_post[self._status_key] != 'Completed':
-            logger.warning(f'Status is not accepted: {data_post[self._status_key]}')
-            return HttpResponse(status=200)
+        error_detail = data_post.get("details")[0] if data_post.get("details") else None
+        if error_detail:
+            if error_detail.get("issue") == "INSTRUMENT_DECLINED":
+                return {}
+            elif error_detail:
+                print(f"{error_detail.get('description')} {data_post.get('debug_id')}")
+                return {}
+            elif data_post.get("purchase_units", None) is None:
+                print(f"The order information is invalid. {data_post}")
+                return {}
 
-        order_no = data_post[self._order_no_key]
+        _status = data_post.get(self._status_key, "")
+        print(f"_status: {_status}")
+        if _status == "PENDING":
+            txd_id = data_post.get("id", "")
+            NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
+            print(f"Paypal pending reason: {data_post.get('status_details', {})}")
+            return {}
+        if _status != self._expected_status[0]:
+            print(f'Status is not accepted: {_status}')
+            return {}
+
+        order_capture = data_post["purchase_units"][0]["payments"]["captures"][0]
+        order_no = order_capture["invoice_id"]
 
         try:
             voucher_list = voucher_util.get_voucher_list(order_no)
@@ -2587,8 +2508,8 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
             quantity = 1
             device = ''
             method = self._method
-            currency = data_post.get(self._currency_key)
-            amount = float(data_post.get(self._amount_key))
+            currency = order_capture["amount"].get(self._currency_key)
+            amount = float(order_capture["amount"].get(self._amount_key))
 
             payment_info = {
                 'data': data_post,
@@ -2597,8 +2518,8 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
             if currency.lower() != payment_info['data_order']['currency'].lower() \
                     or amount < int(float(payment_info['data_order']['actual_amount'])):
                 # TODO: save to check
-                logger.warning(f'paypal vietnam need to check money: {data_post}')
-                return HttpResponse(status=200)
+                print(f'PayPal SEA need to check currency/amount: {data_post}')
+                return {}
 
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
@@ -2621,24 +2542,27 @@ class PaypalTaiwanReturn(BasePaymentMultiVN):
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
 
-        return HttpResponse(status=200)
+        return {"return_url": f"{settings.DOMAIN}/payment/thank-you/{self._thank_you_slug}?order_no={order_no}"}
 
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
+        print(data_request)
         try:
-            if not NewPayPal.verify_paypal_notification(self, data=data_request):
-                logger.warning("Could not verify paypal notify data")
-                return HttpResponse(status=200)
-        except:
-            logger.error('Paypal IPN verification failed')
-            return HttpResponse(status=400)
-
-        try:
-            return self.process(request, data_request)
+            response = payment_portal.paypal_capture_order(data_request.get("order_id"))
+            print(f"response: {response}")
+            extend_obj = self.process(request, response)
+            response.update(extend_obj)
+            return JsonResponse(data=response)
         except:
             logger.exception(f'{self._method} Post :: {data_request}')
             return HttpResponse(400)
 
+class PaypalTaiwanReturn(PaypalVietnamReturn):
+    _tweak = PaypalTaiwanTweak
+    _country_code = 'TW'
+    _default_currency = 'TWD'
+    _default_discount_code = 'TWTELTW'
+    _thank_you_slug = 'paypal-tw'
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,
