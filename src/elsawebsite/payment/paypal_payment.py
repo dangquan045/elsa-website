@@ -114,8 +114,12 @@ class NewPayPal(BaseVoucherPayment):
 
     @pf.run_async_in_thread
     def saving_pending_payment(self, tx, url, paypal_data):
-        customer_email = paypal_data.get('payer_email').replace('%40', '@')
-        PaypalPending.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
+        customer_email = paypal_data.get('payer_email', None)
+        if customer_email is None:
+            customer_email = paypal_data.get("payer", {}).get("email_address", "")
+        if customer_email:
+            email_address = customer_email.replace('%40', '@')
+            PaypalPending.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
 
     def is_match(self, paypal_data, amt, order_no, membership, currency, signature):
         """
