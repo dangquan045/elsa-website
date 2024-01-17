@@ -42,12 +42,12 @@ def pass_constant_interval(key=CONFIGURATION_GLOBAL_KEY):
     return False
 
 
-def configuration(key=CONFIGURATION_GLOBAL_KEY, ignore_contant_interval=False):
+def configuration(key=CONFIGURATION_GLOBAL_KEY, ignore_constant_interval=False):
     # TODO: using socket to listen new change
     global CONFIGURATION_CACHE_LAST_TIME
     global CONFIGURATION_DATA
     global _CACHE_LAST_TIME
-    if ignore_contant_interval or pass_constant_interval(key):
+    if ignore_constant_interval or pass_constant_interval(key):
         # more than CONSTANT_INTERVAL seconds has passed since the last redis accessing
         _configuration_cache_last_time = s3.get_cache_string(cache_last_time_key(key))
         if _configuration_cache_last_time > CONFIGURATION_CACHE_LAST_TIME[key]:
@@ -78,7 +78,7 @@ def get_elsa_info():
 try:
     if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         try:
-            configuration(ignore_contant_interval=True)
+            configuration(ignore_constant_interval=True)
         except:
             pass
         if not CONFIGURATION_DATA[CONFIGURATION_GLOBAL_KEY]:
@@ -93,7 +93,7 @@ except:  # avoid error in ci
 try:
     if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         try:
-            configuration(key=CONFIGURATION_DEV, ignore_contant_interval=True)
+            configuration(key=CONFIGURATION_DEV, ignore_constant_interval=True)
         except:
             pass
         if not CONFIGURATION_DATA[CONFIGURATION_DEV]:
