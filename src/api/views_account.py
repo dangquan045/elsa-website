@@ -347,7 +347,8 @@ class SignUp(LoginView):
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
-        # logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
+        logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
+        logger.warning(f"Samah request:  {SIGNUP_URL}{headers}{body}")
         try:
             try:
                 if CONFIGURATION_DATA[CONFIGURATION_DEV] and CONFIGURATION_DATA[CONFIGURATION_DEV].get('log_debug'):
@@ -356,6 +357,7 @@ class SignUp(LoginView):
             except:
                 logger.exception(f'logging issue')
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
+            logger.warning(f"Samah response:  {response.status_code}, {response.text}")
         except:
             logger.exception(f'Fail to request signup server')
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
@@ -368,11 +370,14 @@ class SignUp(LoginView):
             try:
                 if CONFIGURATION_DATA[CONFIGURATION_DEV] and CONFIGURATION_DATA[CONFIGURATION_DEV].get('log_debug'):
                     logger.warning(f"Signup [{response.status_code}] {response.text}")
+                    logger.warning(f"Samah response:  {response.status_code}, {response.text}")
             except:
                 logger.exception(f'logging issue')
             if len(response.text) > 0 and 'session' in response.json() and 'profile' in response.json():
                 res = json.loads(response.text)
                 session_token = res['session']
+                if session_token.strip() == '':
+                    logger.warning('SAMAH Login signed-up-user return empty session')
                 external_id = res['profile']['external_id']
                 if not user_email:
                     user_email = res['profile'].get('email', '')
@@ -385,6 +390,7 @@ class SignUp(LoginView):
                     return HttpResponse(json.dumps({'msg': 'Your account was created. Please login to continue!'}), content_type='application/json', status=201)
                 logger.warning(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
                 # print(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
+                logger.warning(f"Samah response:  {login_response.status_code}, {login_response.text}")
                 if login_response.status_code == 200:
                     res = json.loads(login_response.text)
                     session_token = res['session']
