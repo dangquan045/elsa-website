@@ -260,23 +260,48 @@ class ELSAAIAPI(SpeechAPI):
         cookie_device_session = request.COOKIES.get('device_session_ai', '')
         # check
         if cookie_device_number >= limit.get('no_game_per_day', max_game_per_day):
-            return False
+            return {
+                'status': False,
+                'reason': 'limit!'
+            }
         if not cookie_device_session or not cookie_device_id:
-            return False
+            return {
+                'status': False,
+                'reason': 'unfollow'
+            }
         if self.sign(f'{cookie_device_id}_{ts}') != check_in:
-            return False
+            return {
+                'status': False,
+                'reason': 'suspicious!'
+            }
         if int(time.time()) - int(ts) > 300:
-            return False
-        if int(time.time()) - int(ts) < 3:
-            return False
+            return {
+                'status': False,
+                'reason': 'expired'
+            }
+        if int(time.time()) - int(ts) < 0.5:
+            return {
+                'status': False,
+                'reason': 'too quick'
+            }
         try:
             assert self.sign(f'{user_ip}_{cookie_device_id}_{ts}') == cookie_device_session
         except:
-            return False
+            return {
+                'status': False,
+                'reason': 'suspicious'
+            }
         if not self.check_redis(cookie_device_id, user_ip, limit):
-            return False
+            return {
+                'status': False,
+                'reason': 'limit'
+            }
 
-        return cookie_device_id
+        return {
+                'status': False,
+                'value': cookie_device_id
+            }
+
 
     @staticmethod
     def sign(raw_sign):
@@ -339,14 +364,15 @@ class ELSAAIAPI(SpeechAPI):
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
         device_id = self.limit_number_of_game(request, limit)
-        if not device_id:
+        if not device_id['status']:
             json_resp = {
                 "success": False,
                 "error_code": "GAME_LIMITED",
-                "msg": "The number of games has reached the limitation"
+                "msg": "The number of games has reached the limitation",
+                "reason": device_id['reason']
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
-        res = self.get_token(device_id=device_id)
+        res = self.get_token(device_id=device_id['value'])
         x = res.get('session')
         if x:
             try:
