@@ -298,7 +298,7 @@ class ELSAAIAPI(SpeechAPI):
             }
 
         return {
-                'status': False,
+                'status': True,
                 'value': cookie_device_id
             }
 
