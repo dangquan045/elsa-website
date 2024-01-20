@@ -384,7 +384,8 @@ class ELSAAIAPI(SpeechAPI):
             try:
                 return JsonResponse({
                     "success": True,
-                    'xt': x[: 10], 'ok': base64.b64encode(x[10:20].encode()).decode(), 'en': x[20:]
+                    'xt': x[: 10], 'ok': x[10:20], 'en': x[20:],
+                    'ko': base64.b64encode(x[10:20].encode()).decode()
                 })
             except Exception as e:
                 sentry_sdk.capture_exception(e)
