@@ -573,10 +573,10 @@ def create_paypal_order(data):
             order_id = response.json().get("id")
             return order_id
         else:
-            print(f"Order creation failed. Error: {response.text}")
+            logger.error(f"Order creation failed. Error: {response.text}")
             return None
     except Exception as e:
-        print(e)
+        logger.error(e)
         return None
 
 def paypal_capture_order(order_id):
@@ -595,7 +595,7 @@ def paypal_capture_order(order_id):
             fail_data = json.loads(response.text)
             return fail_data
     except Exception as e:
-        print(e)
+        logger.error(e)
         return None
 
 def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_description,
