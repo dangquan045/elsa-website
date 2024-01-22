@@ -392,8 +392,11 @@ TELESALE_LOGIN_EMAIL = os.getenv('TELESALE_LOGIN_EMAIL')
 TELESALE_LOGIN_PASSWORD = os.getenv('TELESALE_LOGIN_PASSWORD')
 
 PAYPAL_URL = os.getenv('PAYPAL_URL') or os.getenv('SANDBOX_PAYPAL_URL')
+PAYPAL_BASE_URL = os.getenv('PAYPAL_BASE_URL')
 PAYPAL_IDENTITY_TOKEN = os.getenv('PAYPAL_IDENTITY_TOKEN') or os.getenv('SANDBOX_PAYPAL_IDENTITY_TOKEN')
 PAYPAY_CLIENT_ID = os.getenv('PAYPAY_CLIENT_ID')
+SEA_PAYPAL_CLIENT_ID = os.getenv('SEA_PAYPAL_CLIENT_ID')
+SEA_PAYPAL_SECRET_KEY = os.getenv('SEA_PAYPAL_SECRET_KEY')
 PAYPAL_METHOD = 'paypal'
 
 INSTAMOJO_METHOD = 'instamojo'
@@ -595,7 +598,6 @@ if ELSA_STAGE == 'production':
 SHOPEE_METHOD = 'shopee'
 SHOPEE_PROMO_PACKAGES_ALLOWED = ['lifetime_membership', 'three_months_credit_sa', 'one_month_credit_premium', 'one_year_credit_premium']
 PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
-PAYPAL_TAIWAN_METHOD = 'paypal-tw'
 MY2C2P_VIETNAM_METHOD = '2cp2'
 MY2C2P_ENDPOINT = os.getenv('MY2C2P_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
 MY2C2P_ID_ENDPOINT = os.getenv('MY2C2P_ID_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
