@@ -668,7 +668,7 @@ $("document").ready(function () {
 //function to update email when email input field focus is out and email is not empty and email is not equal to current email the curl will be curl -X PATCH "$URL/api/v1/account" -H "accept: application/json" -H "x-session-token: $SESSION" -H "Content-Type: application/json" -d "{\"email\":\"SangmmmmX+s$TS@elsanow.io\"}"[2:51 PM] export URL='https://staging.elsanow.co/user'
 function updateEmail(email) {
     var session = getActiveSessionV2();
-    if (session && session.token) {
+    if (session && session.value) {
         var url = API_URL + '/account';
         var data = {
             email: email
@@ -677,7 +677,7 @@ function updateEmail(email) {
             url: url,
             type: 'PATCH',
             headers: {
-                'x-session-token': session.token
+                'x-session-token': session.value
             },
             data: JSON.stringify(data),
             contentType: 'application/json',
