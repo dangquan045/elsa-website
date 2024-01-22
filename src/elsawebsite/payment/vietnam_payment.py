@@ -2461,7 +2461,6 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     def get(self, request):
         order_id = request.GET.get(self._order_no_key)
         country = self._country_code
-        print(country)
         fail_template = self.get_fail_template(country)
 
         if order_id:
@@ -2478,21 +2477,20 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             if error_detail.get("issue") == "INSTRUMENT_DECLINED":
                 return {}
             elif error_detail:
-                print(f"{error_detail.get('description')} {data_post.get('debug_id')}")
+                logger.warning(f"{error_detail.get('description')} {data_post.get('debug_id')}")
                 return {}
             elif data_post.get("purchase_units", None) is None:
-                print(f"The order information is invalid. {data_post}")
+                logger.warning(f"The order information is invalid. {data_post}")
                 return {}
 
         _status = data_post.get(self._status_key, "")
-        print(f"_status: {_status}")
         if _status == "PENDING":
             txd_id = data_post.get("id", "")
             NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
-            print(f"Paypal pending reason: {data_post.get('status_details', {})}")
+            logger.warning(f"Paypal pending reason: {data_post.get('status_details', {})}")
             return {}
         if _status != self._expected_status[0]:
-            print(f'Status is not accepted: {_status}')
+            logger.warning(f'Status is not accepted: {_status}')
             return {}
 
         order_capture = data_post["purchase_units"][0]["payments"]["captures"][0]
@@ -2517,7 +2515,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             if currency.lower() != payment_info['data_order']['currency'].lower() \
                     or amount < int(float(payment_info['data_order']['actual_amount'])):
                 # TODO: save to check
-                print(f'PayPal SEA need to check currency/amount: {data_post}')
+                logger.warning(f'PayPal SEA need to check currency/amount: {data_post}')
                 return {}
 
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
@@ -2545,10 +2543,8 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
 
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
-        print(data_request)
         try:
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
-            print(f"response: {response}")
             extend_obj = self.process(request, response)
             response.update(extend_obj)
             return JsonResponse(data=response)
