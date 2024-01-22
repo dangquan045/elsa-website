@@ -53,7 +53,7 @@ var showModal = function () {
     var email = getSessionEmail();
     if (email) {
         $("#js-elsa-upgrade #email").val(email)
-        $("#email-form-group").show()
+        $("#email-form-group").hide()
     } else {
         $("#email-form-group").show()
     }
