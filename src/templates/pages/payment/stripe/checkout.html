@@ -374,7 +374,7 @@
         function updateEmail(email) {
             var session = getActiveSession();
             if (session && session.value) {
-                var url = API_URL + '/account';
+                var url = be_api + 'user/api/v1/account';
                 var data = {
                     email: email
                 };

@@ -669,7 +669,7 @@ $("document").ready(function () {
 function updateEmail(email) {
     var session = getActiveSessionV2();
     if (session && session.value) {
-        var url = API_URL + '/account';
+        var url = be_api + 'user/api/v1/account';
         var data = {
             email: email
         };
