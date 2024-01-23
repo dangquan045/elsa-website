@@ -141,7 +141,7 @@ var afterLoginCallback = async function () {
   
     if (selected_package == 'lifetime_membership_ai_role_play_sa') {
         if(code == 'pro' && !expire_at) {
-            return;
+            console.log('lifetime_membership_ai_role_play_sa');
         } else {
             showProLtOnlyModal();
         }
