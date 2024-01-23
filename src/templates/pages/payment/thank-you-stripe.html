@@ -1139,5 +1139,9 @@
             // }
         })
 
+        window.addEventListener('beforeunload', function (event) {
+            localStorage.removeItem('session_token');
+        });
+
     </script>
 {% endblock %}
