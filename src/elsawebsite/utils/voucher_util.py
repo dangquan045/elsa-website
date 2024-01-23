@@ -280,7 +280,7 @@ def get_session_token():
 
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
-                    prevent_multiple_free=False, product_type='ELSA_SPEAK'):
+                    prevent_multiple_free=False, product_type='ELSA_SPEAK', site_code=''):
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
@@ -294,7 +294,11 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         "prefix": str(discount_code).replace(" ", "_")[:15],
         "price": float(amt),
         "only_new_users": is_new,
-        "product_type": product_type
+        "product_type": product_type,
+        "metadata": {
+            "sale_channel": site_code,
+            "site_code": site_code,
+        }
     }
     if prevent_multiple_free:
         payload['prevent_multiple_free'] = True
@@ -368,7 +372,7 @@ def product_code_to_product_type(membership, product_type):
 
 
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
-                     prevent_multiple_free=False, product_type=None):
+                     prevent_multiple_free=False, product_type=None, site_code=''):
     convert_membership, convert_discount_code = prefix_convert(membership, discount_code)
     convert_membership, convert_product_type = product_code_convert(membership, product_type)
     try:
@@ -384,7 +388,8 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
                                         expire_at=expire_at,
                                         is_new=is_new,
                                         prevent_multiple_free=prevent_multiple_free,
-                                        product_type=convert_product_type)
+                                        product_type=convert_product_type,
+                                        site_code=site_code)
         }
     except Exception as e:
         logger.warning('Voucher service unavailable, try to get reserved vouchers')

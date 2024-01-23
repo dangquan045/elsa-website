@@ -344,12 +344,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     @staticmethod
     def _gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
-                          discount_second=None, lead_source=''):
+                          discount_second=None, lead_source='', site_code=''):
         prefix = discount_code
         if method == settings.STRIPE_METHOD:
             voucher_dict = {}
         else:
-            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
+            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt, site_code=site_code)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
         # prefix = gsheet.modify_prefix(prefix, method=method)
         for item in buy1get1:
@@ -1012,7 +1012,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code=''):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1039,7 +1039,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
                                                        price_reducing_code=price_reducing_code,
-                                                       discount_second=discount_second))
+                                                       discount_second=discount_second, site_code=site_code))
         try:
             if self.convert_to_usd(total_amt, 'vnd') > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
@@ -1091,6 +1091,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             external_vouchers = []
             data_order = payment_info.get('data_order', {})
+            site_code = data_order.get('site_code', '')
             if currency.lower() == 'vnd':
                 external_vouchers = data_order.get('check_external_vouchers', [])
 
@@ -1128,7 +1129,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second)
+                                                          discount_second=discount_second, site_code=site_code)
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
@@ -1196,7 +1197,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         voucher_dict = voucher_util.gen_voucher_list(product, int(_[product]['quantity']),
                                                                      _[product]['discount_percent'],
                                                                      combo.combo_prefix or 'TELVI',
-                                                                     usd_amount_order)
+                                                                     usd_amount_order, site_code=site_code)
                         self.voucher_dict.update(voucher_dict)
                         package_dict[product] = {
                             'quantity': int(_[product]['quantity']),
