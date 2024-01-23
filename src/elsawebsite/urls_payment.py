@@ -105,6 +105,8 @@ urlpatterns = [
     url(r"^check-paypal-thailand-paynow$", voucher_discount_api.DiscountAPIPaypalThailandOrder.as_view(), name="check-discount-paypal-taiwan"),
     url(r"^check-discount-paypal-taiwan$", voucher_discount_api.DiscountAPIPaypalTaiwan.as_view(), name="check-discount-paypal-taiwan"),
     url(r"^check-paypal-taiwan-paynow$", voucher_discount_api.DiscountAPIPaypalTaiwanOrder.as_view(), name="check-discount-paypal-taiwan"),
+    url(r"^check-discount-paypal-indo$", voucher_discount_api.DiscountAPIPaypalIndo.as_view(), name="check-discount-paypal-taiwan"),
+    url(r"^check-paypal-indo-paynow$", voucher_discount_api.DiscountAPIPaypalIndoOrder.as_view(), name="check-discount-paypal-taiwan"),
     url(r"^check-discount-2c2p-vietnam$", voucher_discount_api.DiscountAPI2C2PVietnam.as_view(),
         name="check-discount-2c2p-vietnam"),
     url(r"^check-discount-2c2p-indo$", voucher_discount_api.DiscountAPI2C2PIndo.as_view(),
