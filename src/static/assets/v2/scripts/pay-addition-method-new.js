@@ -144,6 +144,7 @@ var afterLoginCallback = async function () {
             console.log('lifetime_membership_ai_role_play_sa');
         } else {
             showProLtOnlyModal();
+            return;
         }
     }
     if (code == 'free') {
