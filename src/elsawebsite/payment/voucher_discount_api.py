@@ -787,7 +787,8 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
 
 class DiscountAPIPaypalIndoOrder(DiscountAPIPaypalIndo):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
-        amt = int(new_price) # Decimal amounts are not supported for this currency. Passing a decimal amount will throw an error. (https://developer.paypal.com/api/nvp-soap/currency-codes/)
+        # PayPal do not support IDR currency -> used USD
+        amt = two_decimal_number(new_price)
         crm_id = data["crm_id"]
         if not crm_id or crm_id == 'false':
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
