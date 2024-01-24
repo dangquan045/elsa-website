@@ -103,7 +103,7 @@ def get_reserved_voucher(prefix, credit, price, quantity, product_type='ELSA_SPE
 
 @pf.run_async_in_thread
 def save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt, reserve_amount=20,
-                          prevent_multiple_free=False, product_type='ELSA_SPEAK'):
+                          prevent_multiple_free=False, product_type='ELSA_SPEAK', site_code=''):
     try:
         voucher_type = product_type_to_voucher_type(product_type)
         rows_count = Voucher.get(discount_code, membership, amt, voucher_type).count()
@@ -111,7 +111,7 @@ def save_reserved_voucher(membership, quantity, discount_percent, discount_code,
         #     reserve_amount = 50
         if rows_count < reserve_amount:
             code = get_voucher_new(membership, 1, discount_percent, discount_code, amt,
-                                   prevent_multiple_free=prevent_multiple_free, product_type=product_type)
+                                   prevent_multiple_free=prevent_multiple_free, product_type=product_type, site_code=site_code)
 
             return Voucher.new(voucher_type, code[0], membership, discount_code, amt)  # auto duplicate
     except:
@@ -377,7 +377,7 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
     convert_membership, convert_product_type = product_code_convert(membership, product_type)
     try:
         save_reserved_voucher(convert_membership, quantity, discount_percent, convert_discount_code, amt,
-                              prevent_multiple_free=prevent_multiple_free, product_type=convert_product_type)
+                              prevent_multiple_free=prevent_multiple_free, product_type=convert_product_type, site_code=site_code)
         # Note: keep membership as the return key
         return {
             membership: get_voucher_new(convert_membership,
