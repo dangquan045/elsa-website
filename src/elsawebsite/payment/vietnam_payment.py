@@ -723,8 +723,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     for _membership, _voucher_list in self.external_codes.items():
                         if _membership == settings.YOLA_KEY_NAME:
                             try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                format_phone = utils.SMS.format_vn_phone(phone)
+                                if format_phone:
+                                    utils.SMS.send_sms(format_phone,
+                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
                             except:
                                 pass
 
@@ -818,8 +820,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
         _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'VND'
+        extra_error_message = ''
         if c_phone and country == 'VN':
-            c_phone = utils.SMS.format_vn_phone(c_phone)
+            format_phone = utils.SMS.format_vn_phone(c_phone)
+            if format_phone:
+                c_phone = format_phone
+            else:
+                extra_error_message = "Số điện thoại của bạn không hợp lệ, chúng tôi không thể gửi mã kích hoạt qua số điện thoại bạn đã cung cấp!"
 
         page_template = self.get_template(country, discount_code, method)
         elsa_voucher_list, external_codes = [], {}
@@ -852,6 +859,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                     "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                                     "method": method,
                                     "email": c_email,
+                                    "message": extra_error_message,
                                     "phone": c_phone,
                                     "lead_source_config": {
                                         "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
@@ -883,6 +891,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "lead_source_config": {
                               "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
                           },
+                          "message": extra_error_message,
                           "email": c_email,
                           "phone": c_phone,
                           "product_types": product_types,
@@ -1265,8 +1274,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     for _membership, _voucher_list in self.external_codes.items():
                         if _membership == settings.YOLA_KEY_NAME:
                             try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                format_phone = utils.SMS.format_vn_phone(phone)
+                                if format_phone:
+                                    utils.SMS.send_sms(format_phone,
+                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
                             except:
                                 pass
                         # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
@@ -1437,7 +1448,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         
         if phone and customer_country == 'VN':
             try:
-                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if format_phone:
+                    utils.SMS.send_sms(format_phone, f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
             except:
                 pass
 

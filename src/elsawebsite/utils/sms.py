@@ -22,14 +22,16 @@ class SMS:
         while _[0] == '0':
             _ = _[1:]
         if len(_) <= 8:
-            raise ValueError(f'Invalid phone {phone}')
+            logger.error(f'Invalid phone {phone}')
+            return ''
         if _[0] == '+':
             return _
         elif len(_) < 11:
             return f'+84{_}'
         elif _[:2] == '84':
             return f'+{_}'
-        raise ValueError(f'Invalid phone {phone}')
+        logger.error(f'Invalid phone {phone}')
+        return ''
 
     @staticmethod
     def check_format_e164(phone):

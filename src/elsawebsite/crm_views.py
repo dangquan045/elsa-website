@@ -116,6 +116,11 @@ class BaseLeadView(BasePaymentMultiVN):
 
         try:
             format_phone = utils.SMS.format_vn_phone(phone)
+            if not format_phone:
+                return HttpResponse(f"Số điện thoại {phone} của bạn chưa đúng định dạng. "
+                                    f"Vui lòng đăng ký lại thông tin hoặc liên hệ "
+                                    f"EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a>"
+                                    f" hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
         except:
             logger.exception(f'format_vn_phone {phone}')
             return HttpResponse(f"Số điện thoại {phone} của bạn chưa đúng định dạng. "
@@ -944,7 +949,9 @@ class PaymentCOD(BaseLeadView):
             email = request.GET.get('email', '')
             phone = request.GET.get('phone', '')
             if phone and country == 'VN':
-                phone = utils.SMS.format_vn_phone(phone)
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if format_phone:
+                    phone = format_phone
             # if not amt and not email and not phone:
             #     try:
             #         lead_info = zoho.get_lead_by_lead_id(lead_id)
