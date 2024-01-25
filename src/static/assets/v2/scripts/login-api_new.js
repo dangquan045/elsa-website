@@ -245,7 +245,7 @@ function checkLoginState(type) {
     js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js";
     js.onload = firebaseJSLoaded;
     fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'apple-jssdk'));
+}(document, 'script', 'firebase-jssdk'));
 ;
 
 // Add access token as hidden fields, submit forms to backend
