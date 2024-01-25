@@ -699,11 +699,7 @@ function validateEmail(email) {
 }
 
 function updateEmailBeforePayment() {
-    let _email;
-    let _profile = getSessionProfileV2();
-    if (_profile && _profile.email) {
-        _email = _profile.email;
-    }
+    let _email = getSessionEmail();
     let input_email = $('#email').val();
     if (_email && input_email == _email) return; // email does not change, do nothing
     if (input_email && validateEmail(input_email)) {
