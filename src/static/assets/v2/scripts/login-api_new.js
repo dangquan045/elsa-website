@@ -218,6 +218,29 @@ function checkLoginState(type) {
 }
 
 // Load the SDK asynchronously
+
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js";
+    js.onload = loadFirebaseAuth;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'firebase-app-jssdk'));
+;
+var loadFirebaseAuth = function () {
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js";
+        js.onload = firebaseJSLoaded;
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'firebase-auth-jssdk'));
+    ;
+}
 (function (d, s, id) {
     var js, fjs = d.getElementsByTagName(s)[0];
     if (d.getElementById(id)) return;
@@ -236,18 +259,6 @@ function checkLoginState(type) {
     js.onload = appleJSLoaded;
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'apple-jssdk'));
-
-(function (d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s);
-    js.id = id;
-    js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js";
-    js.onload = firebaseJSLoaded;
-    fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'firebase-jssdk'));
-;
-
 // Add access token as hidden fields, submit forms to backend
 function processResponse(response, type) {
 
