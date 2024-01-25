@@ -18,6 +18,7 @@ import xendit
 import time
 
 from elsawebsite.utils.vnpay import VNPAY
+from elsawebsite.elsa_dw.paypal.auth import token_handler
 from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
@@ -326,7 +327,7 @@ class PaypalVietnamTweak(VNTweak):
 
 class PaypalTaiwanTweak(VNTweak):
     _model = PaypalTaiwanOrder
-    _prefix = settings.PAYPAL_TAIWAN_METHOD
+    _prefix = settings.PAYPAL_VIETNAM_METHOD
 
     @staticmethod
     def sign(raw_sign):
@@ -557,6 +558,46 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
     }
 
 
+def create_paypal_order(data):
+    paypal_api_url = f"{settings.PAYPAL_BASE_URL}/v2/checkout/orders"
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token_handler.get_cached_paypal_access_token()}",
+    }
+
+    try:
+        response = requests.post(paypal_api_url, headers=headers, json=data)
+
+        if response.status_code == 200:
+            order_id = response.json().get("id")
+            return order_id
+        else:
+            logger.error(f"Order creation failed. Error: {response.text}")
+            return None
+    except Exception as e:
+        logger.error(e)
+        return None
+
+def paypal_capture_order(order_id):
+    paypal_api_url = f"{settings.PAYPAL_BASE_URL}/v2/checkout/orders/{order_id}/capture"
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token_handler.get_cached_paypal_access_token()}",
+    }
+
+    try:
+        response = requests.post(paypal_api_url, headers=headers)
+        if response.status_code == 201:
+            return response.json()
+        else:
+            fail_data = json.loads(response.text)
+            return fail_data
+    except Exception as e:
+        logger.error(e)
+        return None
+
 def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,
                                    data_type='LEAD', price_reducing_code='', lead_source='',
@@ -591,18 +632,36 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
                                              "site_code": site_code,
                                          }
                                          )
-    signature = PaypalVietnamTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
     return_url = f"{settings.DOMAIN}/payment/thank-you/vietnam-paypal?order_no={order_no}"
-    notify_url = f"{settings.DOMAIN}/payment/notify_paypal_vietnam"
+    
+    payload = {
+        "intent": "CAPTURE",
+        "purchase_units": [
+            {
+                "amount": {
+                    "currency_code": currency,
+                    "value": amount
+                },
+                "invoice_id": order_no
+            }
+        ],
+        "payment_source": {
+            "paypal": {
+                "experience_context": {
+                    "payment_method_preference": "IMMEDIATE_PAYMENT_REQUIRED",
+                    "brand_name": "ELSA Company Limited",
+                    "locale": "vi-VN",
+                    "landing_page": "LOGIN",
+                    "user_action": "PAY_NOW",
+                    "return_url": return_url,
+                }
+            }
+        }
+    }
+    paypal_order_id = create_paypal_order(data=payload)
+
     return {
-        'custom': signature,
-        'return_url': return_url,
-        'notify_url': notify_url,
-        'order_no': order_no,
-        'item_number': order_no,
-        'amount': amount,
-        'currency_code': currency.upper(),
-        'item_name': order_description
+        'id': paypal_order_id
     }
 
 def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -633,24 +692,42 @@ def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_de
                                              "combo": combo,
                                              "data_type": data_type,
                                              "order_description": order_description,
-                                             "method": settings.PAYPAL_TAIWAN_METHOD,
+                                             "method": settings.PAYPAL_VIETNAM_METHOD,
                                              "is_upgrade": is_upgrade,
                                              "user_id": user_id,
                                              "site_code": site_code,
                                          }
                                          )
-    signature = PaypalTaiwanTweak.sign(f'{amount}_{order_no}_{membership}_{currency}')
     return_url = f"{settings.DOMAIN}/payment/thank-you/taiwan-paypal?order_no={order_no}"
-    notify_url = f"{settings.DOMAIN}/payment/notify_paypal_taiwan"
+
+    payload = {
+        "intent": "CAPTURE",
+        "purchase_units": [
+            {
+                "amount": {
+                    "currency_code": currency,
+                    "value": amount
+                },
+                "invoice_id": order_no
+            }
+        ],
+        "payment_source": {
+            "paypal": {
+                "experience_context": {
+                    "payment_method_preference": "IMMEDIATE_PAYMENT_REQUIRED",
+                    "brand_name": "ELSA Company Limited",
+                    "locale": "vi-VN",
+                    "landing_page": "LOGIN",
+                    "user_action": "PAY_NOW",
+                    "return_url": return_url,
+                }
+            }
+        }
+    }
+    paypal_order_id = create_paypal_order(data=payload)
+
     return {
-        'custom': signature,
-        'return_url': return_url,
-        'notify_url': notify_url,
-        'order_no': order_no,
-        'item_number': order_no,
-        'amount': amount,
-        'currency_code': currency.upper(),
-        'item_name': order_description[:127]
+        'id': paypal_order_id
     }
 
 

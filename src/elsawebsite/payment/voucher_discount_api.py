@@ -723,10 +723,15 @@ class DiscountAPIPaypal(DiscountMultiAPI):
         }
 
 
-class DiscountAPIPaypalVietnam(DiscountMultiAPI):
+class DiscountAPIPaypalTaiwan(DiscountMultiAPI):
+    default_currency = 'twd'
+    prefix_default = 'TWTELTW'
+
+class DiscountAPIPaypalThailand(DiscountMultiAPI):
     default_currency = 'thb'
     prefix_default = 'THTEL'
 
+class DiscountAPIPaypalThailandOrder(DiscountAPIPaypalThailand):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         amt = two_decimal_number(new_price)
         crm_id = data["crm_id"]
@@ -746,12 +751,10 @@ class DiscountAPIPaypalVietnam(DiscountMultiAPI):
                                                              lead_source=data['lead_source'],
                                                              check_external_vouchers=data['check_external_vouchers'],
                                                              combo=data.get('combo'),
+                                                             is_upgrade=data['is_upgrade'],
+                                                             user_id=data.get('user_id', ''),
+                                                             site_code=data.get('site_code', ''),
                                                              )
-
-
-class DiscountAPIPaypalTaiwan(DiscountMultiAPI):
-    default_currency = 'twd'
-    prefix_default = 'TWTEL'
 
 
 class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):

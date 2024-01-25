@@ -15,8 +15,8 @@
     {% autoescape off %}
     const DISCOUNT_FIRST = {{discount_first}};
     {% endautoescape %}
-    {% if is_upgrade %}
     var site_code = '{{site_code}}';
+    {% if is_upgrade %}
     var user_id = '{{user_id}}';
     localStorage.setItem('session_token', '{{session_token}}');
     {% else %}

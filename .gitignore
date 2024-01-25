@@ -128,6 +128,7 @@ debug.log
 /src/elsawebsite/elsa_dw/zohocrm_oauthtokens.json
 /src/elsawebsite/elsa_dw/zoho/auth/zohocrm_oauthtokens.json
 /src/elsawebsite/elsa_dw/misc/zohocrm_oauthtokens.json
+/src/elsawebsite/elsa_dw/misc/paypal_oauthtokens.json
 */elsawebsite/redis.db.settings
 # Helm release package
 *.tgz

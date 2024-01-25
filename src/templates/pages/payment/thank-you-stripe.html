@@ -1126,6 +1126,7 @@
                 // subscription payment check success status on payment server
                 getSubPaymentDetail();
             }
+            localStorage.removeItem('session_token');
             // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
             //     $('.center-text').hide();
             //     $('.voucher').hide();

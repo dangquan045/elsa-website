@@ -291,11 +291,15 @@ var afterLoginCallback = async function () {
         expire_at=userTier.expire_at || null;
     }
   
-    if ((code !== 'pro' || (code == 'pro' && expire_at !== null)) && selected_package == 'lifetime_membership_ai_role_play_sa') {
-        console.log('showProLtOnlyModal')
-        showProLtOnlyModal();
-        return;
+    if (selected_package == 'lifetime_membership_ai_role_play_sa') {
+        if(code == 'pro' && !expire_at) {
+            console.log('lifetime_membership_ai_role_play_sa');
+        } else {
+            showProLtOnlyModal();
+            return;
+        }
     }
+
     
     if (code == 'free') {
         goToCheckoutPage();
