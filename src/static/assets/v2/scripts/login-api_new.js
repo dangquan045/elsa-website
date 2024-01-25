@@ -227,6 +227,27 @@ function checkLoginState(type) {
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'facebook-jssdk'));
 
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
+    js.onload = appleJSLoaded;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'apple-jssdk'));
+
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js";
+    js.onload = firebaseJSLoaded;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'apple-jssdk'));
+;
+
 // Add access token as hidden fields, submit forms to backend
 function processResponse(response, type) {
 
@@ -256,14 +277,16 @@ function processResponse(response, type) {
 }
 
 //apple login
-AppleID.auth.init({
-    clientId : 'com.elsaspeak.speechanalyzer',
-    scope : 'email',
-    redirectURI : window.location.origin + '/app/login',
-    state : '',
-    nonce : '[NONCE]',
-    usePopup : true
-});
+var appleJSLoaded = function() {
+    window?.AppleID.auth.init({
+        clientId : 'com.elsaspeak.speechanalyzer',
+        scope : 'email',
+        redirectURI : window.location.origin + '/app/login',
+        state : '',
+        nonce : '[NONCE]',
+        usePopup : true
+    });
+}
 function signInWithApple() {
   try {
     window?.AppleID.auth && window.AppleID.auth.signIn()
@@ -318,35 +341,38 @@ var firebaseConfig = {
     appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
     measurementId: 'G-QKD8S98M2B',
 };
+var provider;
+var firebaseJSLoaded = function () {
+    firebase.initializeApp(firebaseConfig); 
+    provider = new firebase.auth.GoogleAuthProvider();
+    provider.addScope('https://www.googleapis.com/auth/userinfo.email');
+}
 
-firebase.initializeApp(firebaseConfig); 
-const provider = new firebase.auth.GoogleAuthProvider();
-provider.addScope('https://www.googleapis.com/auth/userinfo.email');
 
 function SignInWithGoogle(type){
 
-firebase.auth()
-  .signInWithPopup(provider)
-  .then((result) => {
-    /** @type {firebase.auth.OAuthCredential} */
-    console.log(result)
-    var user = result.user.toJSON();
-    // This gives you a Google Access Token. You can use it to access the Google API.
-    var email = result.additionalUserInfo.profile.email || '';
-    var id_token = user.stsTokenManager.accessToken;
-    handleGoogleLoginSuccess(email, id_token, type)
+    firebase.auth()
+    .signInWithPopup(provider)
+    .then((result) => {
+        /** @type {firebase.auth.OAuthCredential} */
+        console.log(result)
+        var user = result.user.toJSON();
+        // This gives you a Google Access Token. You can use it to access the Google API.
+        var email = result.additionalUserInfo.profile.email || '';
+        var id_token = user.stsTokenManager.accessToken;
+        handleGoogleLoginSuccess(email, id_token, type)
 
-  }).catch((error) => {
-    // Handle Errors here.
-    var errorCode = error.code;
-    var errorMessage = error.message;
-    // The email of the user's account used.
-    // var email = error.email;
-    console.log('googlerror')
-    console.log(errorCode)
-    console.log(errorMessage)
-    // ...
-  });
+    }).catch((error) => {
+        // Handle Errors here.
+        var errorCode = error.code;
+        var errorMessage = error.message;
+        // The email of the user's account used.
+        // var email = error.email;
+        console.log('googlerror')
+        console.log(errorCode)
+        console.log(errorMessage)
+        // ...
+    });
 }
 
 function handleGoogleLoginSuccess(email, idToken, type) {
