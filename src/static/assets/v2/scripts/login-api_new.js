@@ -234,14 +234,25 @@ function processResponse(response, type) {
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
     if (!response.authResponse.accessToken) {
         slog('error', 'response.authResponse.accessToken: ' + response.authResponse.accessToken)
+    } else {
+        FB.api('/me', function (response2) {
+            if (type === "login") {
+                if (response2.email) document.getElementById('fb_login_email').value = response2.email;
+                grecaptcha.execute(widget3);
+            } else if (type === "signup") {
+                if (response2.email) document.getElementById('fb_signup_email').value = response2.email;
+                grecaptcha.execute(widget4);
+            }
+        });
     }
-    if (type === "login") {
-        grecaptcha.execute(widget3);
-        // fbSubmitloginForm(response.authResponse.accessToken);
-    } else if (type === "signup") {
-        grecaptcha.execute(widget4);
-        // fbSubmitSignupForm(response.authResponse.accessToken);
-    }
+    
+    // if (type === "login") {
+    //     grecaptcha.execute(widget3);
+    //     // fbSubmitloginForm(response.authResponse.accessToken);
+    // } else if (type === "signup") {
+    //     grecaptcha.execute(widget4);
+    //     // fbSubmitSignupForm(response.authResponse.accessToken);
+    // }
 }
 
 //apple login
@@ -343,6 +354,8 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     document.getElementById('google_signup_access_token').value = email;
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
+    document.getElementById('google_login_email').value = email;
+    document.getElementById('google_signup_email').value = email;
     if (type === "login") {
         grecaptcha.execute(widget5);
     } else if (type === "signup") {
@@ -413,6 +426,28 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
     }
 }
 
+async function update_email(response, email) {
+    $.ajax({
+        url: `${be_api}/user/api/v1/account'`,
+        dataType: 'json',
+        type: 'PATCH',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            email
+        }),
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader('x-session-token', response.session_token);
+        },
+        success: function (data, _textStatus, _jQxhr) {
+            console.log('success')
+        },
+        error: function (jqXhr, _textStatus, _errorThrown) {
+            console.log('failed')
+            slog('error', `update email failed: ${jqXhr.responseText}`);
+        }
+    });
+}
+
 function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
     $.ajax({
@@ -426,9 +461,15 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                     'event': event,
                     'label': label
                 });
-                amplitudeEvent(email, event, label)
+                let _email = response.user_email;
+                if (email && !response.user_email) {
+                    update_email(response, email)
+                    _email = email
+                }
+                if(_email) $('#email').val(_email);
+                amplitudeEvent(_email, event, label)
                 setLoadingStatus(false);
-                saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
+                saveSessionInfo(response.session_token, response.user_id, _email, type);
                 productAmplitudeEvent(event, label, null, response.user_id)
                 afterLoginCallback();
             } catch (err) {
@@ -668,7 +709,7 @@ var showLoginMessageModal = function (type, message) {
 }
 
 var onSubmitLogin = function (token) {
-    const email = document.getElementById('login_email').value;
+    // const email = document.getElementById('login_email').value;
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Email');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Email');
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
@@ -681,11 +722,11 @@ var onSubmitLogin = function (token) {
         server: '',
         token: token,
     }), document.getElementById('login_email').value, 'confirmed_login', 'email');
-    $('#email').val(email);
+    // $('#email').val(email);
 }
 
 var onSubmitSignUp = function (token) {
-    const email = document.getElementById('login_email').value;
+    // const email = document.getElementById('login_email').value;
     submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
         password: document.getElementById('signup_password').value,
         username: document.getElementById('signup_username').value,
@@ -696,7 +737,7 @@ var onSubmitSignUp = function (token) {
         server: '',
         token: token,
     }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
-    $('#email').val(email);
+    // $('#email').val(email);
 }
 
 $("document").ready(function () {

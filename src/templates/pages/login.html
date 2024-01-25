@@ -120,10 +120,12 @@
         document.getElementById('fb_login_token').value = response.authResponse.accessToken;
         document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
 
-        FB.api('/me', function (response) {
+        FB.api('/me', function (response2) {
             if (type === "login") {
+                if (response2.email) document.getElementById('fb_login_email').value = response2.email;
                 document.getElementById("fb_login").submit();
             } else if (type === "signup") {
+                if (response2.email) document.getElementById('fb_signup_email').value = response2.email;
                 document.getElementById("fb_signup").submit();
             }
         });
@@ -291,6 +293,7 @@ function onGoogleSignup(token) {
                             <input type="hidden" id="fb_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" id="fb_login_token" name="facebook_token">
+                            <input type="hidden" id="fb_login_email" name="email">
                             <input type="hidden" name="type" value="fb_login">
                             <button class="screen-btn facebook-btn g-recaptcha" id="fb_login_submit" data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onFbLogin'>{% trans 'Login with facebook' %}</button>
                         </form>
@@ -357,6 +360,7 @@ function onGoogleSignup(token) {
                         <form action="/app/signup" method="post" id="fb_signup">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="fb_signup_token" name="facebook_token">
+                            <input type="hidden" id="fb_signup_email" name="email">
                             <input type="hidden" name="type" value="fb_signup">
                             <input type="hidden" class="server" name="server">
                             <input type="hidden" name="finish_onboard" value="false">

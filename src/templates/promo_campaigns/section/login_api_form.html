@@ -29,19 +29,7 @@
                     {% if configuration_global and configuration_global.release and configuration_global.release.show_google_login %}
                     <form action="/app/signup" method="post" id="google_signup">
                         <input type="hidden" id="google_signup_access_token" name="google_access_token">
-                        <input type="hidden" id="google_signup_id_token" name="google_id_token">
-                        <div id="RecaptchaField6" class="g-recaptcha"></div>
-                    </form>
-                    <button id="google-signup-btn"
-                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
-                            onclick="SignInWithGoogle('signup');">
-                        <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
-                        {% trans 'Sign up with Google' %}
-                    </button>
-                    <!-- google signup -->
-                    {% elif query_json and query_json.for_qa_only %}
-                    <form action="/app/signup" method="post" id="google_signup">
-                        <input type="hidden" id="google_signup_access_token" name="google_access_token">
+                        <input type="hidden" id="google_signup_email" name="email">
                         <input type="hidden" id="google_signup_id_token" name="google_id_token">
                         <div id="RecaptchaField6" class="g-recaptcha"></div>
                     </form>
@@ -72,6 +60,7 @@
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="fb_signup">
                         <input type="hidden" id="fb_signup_token" name="facebook_token">
+                        <input type="hidden" id="fb_signup_email" name="email">
                         <div id="RecaptchaField4" class="g-recaptcha"></div>
                     </form>
                     <button id="facebook-signup-btn"
@@ -129,22 +118,9 @@
                     </p>
                     {% if configuration_global and configuration_global.release and configuration_global.release.show_google_login%}
                     <!-- google login -->
-                    <form action="/app/signup" method="post" id="google_login">
+                    <form action="/app/login" method="post" id="google_login">
                         <input type="hidden" id="google_login_access_token" name="google_access_token">
-                        <input type="hidden" id="google_login_id_token" name="google_id_token">
-                        <div id="RecaptchaField5" class="g-recaptcha"></div>
-                    </form>
-                    <button id="google-login-btn"
-                            class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
-                            onclick="SignInWithGoogle('login');">
-                        <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
-                        {% trans 'Login with Google' %}
-                    </button>
-                     <!-- google login -->
-                    {% elif query_json and query_json.for_qa_only %}
-                    <!-- google login -->
-                    <form action="/app/signup" method="post" id="google_login">
-                        <input type="hidden" id="google_login_access_token" name="google_access_token">
+                        <input type="hidden" id="google_login_email" name="email">
                         <input type="hidden" id="google_login_id_token" name="google_id_token">
                         <div id="RecaptchaField5" class="g-recaptcha"></div>
                     </form>
@@ -158,7 +134,7 @@
                     {% endif %}
                     {% if configuration_global and configuration_global.release and configuration_global.release.show_apple_login%}
                     <!-- apple login -->
-                    <form action="/app/signup" method="post" id="apple_login">
+                    <form action="/app/login" method="post" id="apple_login">
                         <input type="hidden" id="apple_login_token" name="apple_token">
                         <input type="hidden" id="apple_login_code" name="apple_code">
                         <input type="hidden" id="apple_login_email" name="email">
@@ -174,8 +150,9 @@
                     <!-- apple login -->
 
                     <!-- facebook login -->
-                    <form action="/app/signup" method="post" id="facebook_login">
+                    <form action="/app/login" method="post" id="facebook_login">
                         <input type="hidden" id="fb_login_token" name="facebook_token">
+                        <input type="hidden" id="fb_login_email" name="email">
                         <div id="RecaptchaField3" class="g-recaptcha"></div>
                     </form>
                     <button id="facebook-login-btn"

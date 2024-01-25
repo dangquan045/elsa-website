@@ -212,6 +212,7 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
+                    if (!window.PAY_WITH_ACCOUNT) updateEmailBeforePayment();
                     if (PAYMENT_METHOD_ID === '-1') {
                         stripe.createToken(cardElement, {
                             name: $('#name').val()
@@ -660,11 +661,16 @@ function validateEmail(email) {
     return re.test(email);
 }
 
-//call updateEmail function when email input field is updated with valid email
-$('#email').on('input', function () {
-    var email = $(this).val();
-    if (email && validateEmail(email)) {
-        updateEmail(email);
+function updateEmailBeforePayment() {
+    let _email;
+    let _profile = getSessionProfileV2();
+    if (_profile && _profile.email) {
+        _email = _profile.email;
+    }
+    let input_email = $('#email').val();
+    if (_email && input_email == _email) return; // email does not change, do nothing
+    if (input_email && validateEmail(input_email)) {
+        updateEmail(input_email);
         $('#submit-stripe').attr('disabled', false);
     }
     else {
@@ -676,4 +682,4 @@ $('#email').on('input', function () {
         $('#email').css('border', '1px solid red');
     }
     
-});
+}

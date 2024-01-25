@@ -169,12 +169,13 @@ class LoginView(View):
                     user = self._get_elsa_user_by_id(external_id)
                     if user and user['email']:
                         user_email = user['email']
-
+                if not user_email:
+                    logger.warning(f'No available email: {external_id}')
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
                     return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
-                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email': user_email, 'server': server}), content_type='application/json', status=201)
+                return HttpResponse(json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email': user_email}), content_type='application/json', status=201)
             except:
                 logger.exception('Login return empty session')
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
@@ -403,9 +404,11 @@ class SignUp(LoginView):
                 user = self._get_elsa_user_by_id(external_id)
                 if user and user['email']:
                     user_email = user['email']
+            if not user_email:
+                logger.warning(f'No available email: {external_id}')
             # get session token to pass to voucher
             return HttpResponse(
-                json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email': user_email, 'server': server}),
+                json.dumps({'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'user_id': external_id, 'user_email': user_email}),
                 content_type='application/json',
                 status=201
             )

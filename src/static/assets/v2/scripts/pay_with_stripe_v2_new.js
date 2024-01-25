@@ -244,6 +244,8 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
+                    if (!window.PAY_WITH_ACCOUNT) updateEmailBeforePayment();
+
                     if (PAYMENT_METHOD_ID === '-1') {
                         stripe.createToken(cardElement, {
                             name: $('#name').val()
@@ -665,7 +667,6 @@ $("document").ready(function () {
     });
 });
 
-//function to update email when email input field focus is out and email is not empty and email is not equal to current email the curl will be curl -X PATCH "$URL/api/v1/account" -H "accept: application/json" -H "x-session-token: $SESSION" -H "Content-Type: application/json" -d "{\"email\":\"SangmmmmX+s$TS@elsanow.io\"}"[2:51 PM] export URL='https://staging.elsanow.co/user'
 function updateEmail(email) {
     var session = getActiveSessionV2();
     if (session && session.value) {
@@ -697,11 +698,16 @@ function validateEmail(email) {
     return re.test(email);
 }
 
-//call updateEmail function when email input field is updated with valid email
-$('#email').on('input', function () {
-    var email = $(this).val();
-    if (email && validateEmail(email)) {
-        updateEmail(email);
+function updateEmailBeforePayment() {
+    let _email;
+    let _profile = getSessionProfileV2();
+    if (_profile && _profile.email) {
+        _email = _profile.email;
+    }
+    let input_email = $('#email').val();
+    if (_email && input_email == _email) return; // email does not change, do nothing
+    if (input_email && validateEmail(input_email)) {
+        updateEmail(input_email);
         $('#submit-stripe').attr('disabled', false);
     }
     else {
@@ -713,4 +719,4 @@ $('#email').on('input', function () {
         $('#email').css('border', '1px solid red');
     }
     
-});
+}
