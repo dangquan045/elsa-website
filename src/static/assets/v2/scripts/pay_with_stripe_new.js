@@ -557,3 +557,53 @@ $("document").ready(function () {
         resetError();
     });
 });
+
+//function to update email when email input field focus is out and email is not empty and email is not equal to current email the curl will be curl -X PATCH "$URL/api/v1/account" -H "accept: application/json" -H "x-session-token: $SESSION" -H "Content-Type: application/json" -d "{\"email\":\"SangmmmmX+s$TS@elsanow.io\"}"[2:51 PM] export URL='https://staging.elsanow.co/user'
+function updateEmail(email) {
+    var session = getActiveSession();
+    if (session && session.value) {
+        var url = be_api + '/user/api/v1/account';
+        var data = {
+            email: email
+        };
+        $.ajax({
+            url: url,
+            type: 'PATCH',
+            headers: {
+                'x-session-token': session.value
+            },
+            data: JSON.stringify(data),
+            contentType: 'application/json',
+            success: function (data) {
+                console.log(data);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+}
+
+//function to validate email
+function validateEmail(email) {
+    var re = /\S+@\S+\.\S+/;
+    return re.test(email);
+}
+
+//call updateEmail function when email input field is updated with valid email
+$('#email').on('input', function () {
+    var email = $(this).val();
+    if (email && validateEmail(email)) {
+        updateEmail(email);
+        $('#submit-stripe').attr('disabled', false);
+    }
+    else {
+        $('#submit-stripe').attr('disabled', true);
+        //append error message if email is not in correct format to input element
+        $('#email').addClass('error');
+        $('#email').attr('placeholder', 'Please enter a valid email');
+        //append css through jquery to input element
+        $('#email').css('border', '1px solid red');
+    }
+    
+});

@@ -248,6 +248,7 @@ class InfluencerView(BaseLandingView):
             if influencer.extra_info:
                 memberships = influencer.extra_info.get('memberships', self.memberships)
                 partner_logo = influencer.extra_info.get('partner_logo', '')
+                self.prefix_2nd = influencer.extra_info.get('discount_code_2nd', '')
                 campaign_text = influencer.extra_info.get('campaign_text', {}).get(user_language.lower(), {})
 
                 countdown = influencer.extra_info.get('countdown', False)
@@ -279,6 +280,7 @@ class InfluencerView(BaseLandingView):
             catalog_json_paywall = {}
             available_langs = ''
             promo_code_check = {}
+            prices_2nd = {}
             if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
                 translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
@@ -300,6 +302,8 @@ class InfluencerView(BaseLandingView):
                 available_langs = ','.join(translated_lang)
             else:
                 prices = self.get_prices(request)
+                if self.prefix_2nd != '':
+                    prices_2nd = self.get_prices(request, True)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
                 user_language = 'en'
                 set_lang(request, lang=user_language)
@@ -335,6 +339,8 @@ class InfluencerView(BaseLandingView):
                 'elsa_info': get_elsa_info(),
                 'configuration_global': configuration(),
                 'prices': prices,
+                'prices_2nd': prices_2nd,
+                'prefix_2nd': self.prefix_2nd,
                 'order_description': order_description,
                 'order_description_short': order_description_short,
                 'environ': settings.ENVIRON,
