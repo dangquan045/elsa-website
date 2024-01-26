@@ -216,25 +216,26 @@ var firebaseConfig = {
     measurementId: 'G-QKD8S98M2B',
 };
 var provider;
-var firebaseJSLoaded = function () {
-    setLoadingStatus(false);
+function firebaseJSLoaded() {
     console.log('firebaseJSLoaded')
+    if(!window?.firebase) return setTimeout(firebaseJSLoaded, 500);
+    setLoadingStatus(false);
     firebaseInit = true;
     window?.firebase.initializeApp(firebaseConfig); 
     provider = new window.firebase.auth.GoogleAuthProvider();
     provider.addScope('https://www.googleapis.com/auth/userinfo.email');
 }
-var loadFirebaseAuth = function () {
+function loadFirebaseAuth() {
     (function (d, s, id) {
         var js, fjs = d.getElementsByTagName(s)[0];
         if (d.getElementById(id)) return;
         js = d.createElement(s);
         js.id = id;
         js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js";
-        js.onload = firebaseJSLoaded;
+        js.addEventListener ("load", firebaseJSLoaded, false);
+        // js.onload = firebaseJSLoaded;
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'firebase-auth-jssdk'));
-    ;
 }
 (function (d, s, id) {
     var js, fjs = d.getElementsByTagName(s)[0];
@@ -246,7 +247,6 @@ var loadFirebaseAuth = function () {
     // js.onload = loadFirebaseAuth;
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'firebase-app-jssdk'));
-;
 
 (function (d, s, id) {
     var js, fjs = d.getElementsByTagName(s)[0];
@@ -289,11 +289,12 @@ function processResponse(response, type) {
     }
 }
 //apple login
-var appleJSLoaded = function() {
-    setLoadingStatus(false);
+function appleJSLoaded(){
     console.log('appleJSLoaded')
+    if(!window?.AppleID) return setTimeout(appleJSLoaded, 500);
+    setLoadingStatus(false);
     appleInit = true;
-    window?.AppleID.auth.init({
+    AppleID.auth.init({
         clientId : 'com.elsaspeak.speechanalyzer',
         scope : 'email',
         redirectURI : window.location.origin + '/app/login',
