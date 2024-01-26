@@ -124,16 +124,7 @@ window.onload = function () {
     }
 }
 
-window.fbAsyncInit = function () {
-    FB.init({
-        appId: '817185751731429',
-        cookie: true, // enable cookies to allow the server to access
-        // the session
-        xfbml: true, // parse social plugins on this page
-        version: 'v2.4' // use graph api version 2.5
-    });
-};
-
+/* Try to handle Instagram Inapp issue: facebook popup can not be opened */
 window.isInstagram = function () {
     try {
         var ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -158,6 +149,7 @@ function manualFacebookLogin(type) {
 var _try_insta = false;
 function checkLoginState(type) {
     // prompt user to login via facebook
+    if(!fbInit) fbAsyncInit();
     if (window.isInstagram()) {
         // manualFacebookLogin(type)
         FB.getLoginStatus(function (response) {
@@ -204,21 +196,15 @@ function checkLoginState(type) {
             }
         });
     }
-    
-    // FB.login(function (response) {
-    //     if (response.authResponse) {
-    //         processResponse(response, type);
-    //     } else {
-    //         console.log('User cancelled login or did not fully authorize.');
-    //         slog('error', 'User cancelled login or did not fully authorize: ' + JSON.stringify(response));
-    //     }
-    // }, {
-    //     scope: 'email'
-    // });
 }
+/* End: Try to handle Instagram Inapp issue: facebook popup can not be opened */
 
 // Load the SDK asynchronously
-
+setLoadingStatus(true);
+var firebaseInit = false;
+var fbInit = false;
+var appleInit = false;
+var allInit = false;
 (function (d, s, id) {
     var js, fjs = d.getElementsByTagName(s)[0];
     if (d.getElementById(id)) return;
@@ -250,23 +236,25 @@ var loadFirebaseAuth = function () {
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'facebook-jssdk'));
 
-(function (d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s);
-    js.id = id;
-    js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
-    js.onload = appleJSLoaded;
-    fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'apple-jssdk'));
+window.fbAsyncInit = function () {
+    console.log('fbAsyncInit')
+    fbInit = true;
+    FB.init({
+        appId: '817185751731429',
+        cookie: true, // enable cookies to allow the server to access
+        // the session
+        xfbml: true, // parse social plugins on this page
+        version: 'v2.4' // use graph api version 2.5
+    });
+};
 // Add access token as hidden fields, submit forms to backend
 function processResponse(response, type) {
-
     document.getElementById('fb_login_token').value = response.authResponse.accessToken;
     document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
     if (!response.authResponse.accessToken) {
         slog('error', 'response.authResponse.accessToken: ' + response.authResponse.accessToken)
     } else {
+        // Get Email
         FB.api('/me', function (response2) {
             if (type === "login") {
                 if (response2.email) document.getElementById('fb_login_email').value = response2.email;
@@ -277,18 +265,23 @@ function processResponse(response, type) {
             }
         });
     }
-    
-    // if (type === "login") {
-    //     grecaptcha.execute(widget3);
-    //     // fbSubmitloginForm(response.authResponse.accessToken);
-    // } else if (type === "signup") {
-    //     grecaptcha.execute(widget4);
-    //     // fbSubmitSignupForm(response.authResponse.accessToken);
-    // }
 }
+
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
+    js.onload = appleJSLoaded;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'apple-jssdk'));
+
 
 //apple login
 var appleJSLoaded = function() {
+    console.log('appleJSLoaded')
+    appleInit = true;
     window?.AppleID.auth.init({
         clientId : 'com.elsaspeak.speechanalyzer',
         scope : 'email',
@@ -299,36 +292,44 @@ var appleJSLoaded = function() {
     });
 }
 function signInWithApple() {
-  try {
-    window?.AppleID.auth && window.AppleID.auth.signIn()
-  } catch (error) {
-    handleLoginAppleFailed(error)
-  }
+    setLoadingStatus(true);
+    if(!appleInit) appleJSLoaded();
+    try {
+        window?.AppleID.auth && window.AppleID.auth.signIn()
+    } catch (error) {
+        handleLoginAppleFailed(error)
+    }
 };
 async function handleLoginAppleSuccess(evt) {
-  try {
-    const {
-      authorization: { code, id_token, email },
-    } = evt?.detail
-    console.log(id_token)
-    document.getElementById('apple_login_token').value = id_token;
-    document.getElementById('apple_login_code').value = code;
-    document.getElementById('apple_login_email').value = email;
-    document.getElementById('apple_signup_token').value = id_token;
-    document.getElementById('apple_signup_code').value = code;
-    document.getElementById('apple_signup_email').value = email;
-    // document.getElementById("apple_login").submit();
-    // document.getElementById("apple_signup").submit();
-    grecaptcha.execute(widget8);
-  } catch (error) {
-    console.log('User cancelled login or did not fully authorize.');
-  }
+    setLoadingStatus(false);
+    try {
+        const {
+        authorization: { code, id_token, email },
+        } = evt?.detail
+        console.log(id_token)
+        document.getElementById('apple_login_token').value = id_token;
+        document.getElementById('apple_login_code').value = code;
+        document.getElementById('apple_login_email').value = email;
+        document.getElementById('apple_signup_token').value = id_token;
+        document.getElementById('apple_signup_code').value = code;
+        document.getElementById('apple_signup_email').value = email;
+        // document.getElementById("apple_login").submit();
+        // document.getElementById("apple_signup").submit();
+        grecaptcha.execute(widget8);
+    } catch (error) {
+        console.log('Apple login success', error);
+        alertSomethingWentWrong(`handleLoginAppleSuccess ${error?.message}`)
+    }
 };
 function handleLoginAppleFailed(evt) {
-  if (evt?.detail?.error === 'popup_closed_by_user') {
-    return
-  }
-  console.log('User cancelled login or did not fully authorize.');
+    setLoadingStatus(false);
+    console.log('Apple login failed.', evt?.detail?.error);
+    if (evt?.detail?.error === 'popup_closed_by_user') {
+        return
+    } else {
+        alertSomethingWentWrong(`handleLoginAppleFailed ${evt?.detail?.error}`)
+    }
+
 };
 
 // Listen for authorization success.
@@ -354,17 +355,21 @@ var firebaseConfig = {
 };
 var provider;
 var firebaseJSLoaded = function () {
-    firebase.initializeApp(firebaseConfig); 
-    provider = new firebase.auth.GoogleAuthProvider();
+    console('firebaseJSLoaded')
+    firebaseInit = true;
+    window?.firebase.initializeApp(firebaseConfig); 
+    provider = new window.firebase.auth.GoogleAuthProvider();
     provider.addScope('https://www.googleapis.com/auth/userinfo.email');
 }
 
 
 function SignInWithGoogle(type){
-
-    firebase.auth()
+    setLoadingStatus(true);
+    if(!provider) firebaseJSLoaded();
+    window?.firebase.auth()
     .signInWithPopup(provider)
     .then((result) => {
+        setLoadingStatus(false);
         /** @type {firebase.auth.OAuthCredential} */
         console.log(result)
         var user = result.user.toJSON();
@@ -374,6 +379,7 @@ function SignInWithGoogle(type){
         handleGoogleLoginSuccess(email, id_token, type)
 
     }).catch((error) => {
+        setLoadingStatus(false);
         // Handle Errors here.
         var errorCode = error.code;
         var errorMessage = error.message;
@@ -383,6 +389,7 @@ function SignInWithGoogle(type){
         console.log(errorCode)
         console.log(errorMessage)
         // ...
+        alertSomethingWentWrong(`google error ${error.message}`)
     });
 }
 
@@ -400,6 +407,12 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     }
 }
 //google login end
+
+
+function alertSomethingWentWrong(error=null) {
+    if (error) slog('error', error)
+    alert('Something went wrong. Please refresh your browser and try again!')
+}
 
 function amplitudeEvent(email, event, label) {
     if (event == "confirmed_signup")
