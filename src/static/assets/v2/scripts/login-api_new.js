@@ -211,7 +211,8 @@ var allInit = false;
     js = d.createElement(s);
     js.id = id;
     js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js";
-    js.onload = loadFirebaseAuth;
+    js.addEventListener ("load", loadFirebaseAuth, false);
+    // js.onload = loadFirebaseAuth;
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'firebase-app-jssdk'));
 ;
@@ -273,7 +274,8 @@ function processResponse(response, type) {
     js = d.createElement(s);
     js.id = id;
     js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
-    js.onload = appleJSLoaded;
+    js.addEventListener ("load", appleJSLoaded, false);
+    // js.onload = appleJSLoaded;
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'apple-jssdk'));
 
