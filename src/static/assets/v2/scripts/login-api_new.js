@@ -239,6 +239,7 @@ var loadFirebaseAuth = function () {
 
 window.fbAsyncInit = function () {
     console.log('fbAsyncInit')
+    setLoadingStatus(false);
     fbInit = true;
     FB.init({
         appId: '817185751731429',
@@ -282,6 +283,7 @@ function processResponse(response, type) {
 
 //apple login
 var appleJSLoaded = function() {
+    setLoadingStatus(false);
     console.log('appleJSLoaded')
     appleInit = true;
     window?.AppleID.auth.init({
@@ -357,6 +359,7 @@ var firebaseConfig = {
 };
 var provider;
 var firebaseJSLoaded = function () {
+    setLoadingStatus(false);
     console('firebaseJSLoaded')
     firebaseInit = true;
     window?.firebase.initializeApp(firebaseConfig); 
