@@ -205,17 +205,25 @@ var firebaseInit = false;
 var fbInit = false;
 var appleInit = false;
 var allInit = false;
-(function (d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s);
-    js.id = id;
-    js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js";
-    js.addEventListener ("load", loadFirebaseAuth, false);
-    // js.onload = loadFirebaseAuth;
-    fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'firebase-app-jssdk'));
-;
+var firebaseConfig = {
+    apiKey: 'AIzaSyAL5KBZcTHro5PyD6pUxouywOHHgryKSwU',
+    authDomain: 'elsa-app-bd2f8.firebaseapp.com',
+    databaseURL: 'https://elsa-app-bd2f8.firebaseio.com',
+    projectId: 'elsa-app-bd2f8',
+    storageBucket: 'elsa-app-bd2f8.appspot.com',
+    messagingSenderId: '413683105247',
+    appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
+    measurementId: 'G-QKD8S98M2B',
+};
+var provider;
+var firebaseJSLoaded = function () {
+    setLoadingStatus(false);
+    console.log('firebaseJSLoaded')
+    firebaseInit = true;
+    window?.firebase.initializeApp(firebaseConfig); 
+    provider = new window.firebase.auth.GoogleAuthProvider();
+    provider.addScope('https://www.googleapis.com/auth/userinfo.email');
+}
 var loadFirebaseAuth = function () {
     (function (d, s, id) {
         var js, fjs = d.getElementsByTagName(s)[0];
@@ -228,6 +236,18 @@ var loadFirebaseAuth = function () {
     }(document, 'script', 'firebase-auth-jssdk'));
     ;
 }
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js";
+    js.addEventListener ("load", loadFirebaseAuth, false);
+    // js.onload = loadFirebaseAuth;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'firebase-app-jssdk'));
+;
+
 (function (d, s, id) {
     var js, fjs = d.getElementsByTagName(s)[0];
     if (d.getElementById(id)) return;
@@ -268,19 +288,6 @@ function processResponse(response, type) {
         });
     }
 }
-
-(function (d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s);
-    js.id = id;
-    js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
-    js.addEventListener ("load", appleJSLoaded, false);
-    // js.onload = appleJSLoaded;
-    fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'apple-jssdk'));
-
-
 //apple login
 var appleJSLoaded = function() {
     setLoadingStatus(false);
@@ -295,6 +302,17 @@ var appleJSLoaded = function() {
         usePopup : true
     });
 }
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
+    js.addEventListener ("load", appleJSLoaded, false);
+    // js.onload = appleJSLoaded;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'apple-jssdk'));
+
 function signInWithApple() {
     setLoadingStatus(true);
     if(!appleInit) appleJSLoaded();
@@ -346,28 +364,6 @@ document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 //apple login end
 
 //google login
-
-var firebaseConfig = {
-    apiKey: 'AIzaSyAL5KBZcTHro5PyD6pUxouywOHHgryKSwU',
-    authDomain: 'elsa-app-bd2f8.firebaseapp.com',
-    databaseURL: 'https://elsa-app-bd2f8.firebaseio.com',
-    projectId: 'elsa-app-bd2f8',
-    storageBucket: 'elsa-app-bd2f8.appspot.com',
-    messagingSenderId: '413683105247',
-    appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
-    measurementId: 'G-QKD8S98M2B',
-};
-var provider;
-var firebaseJSLoaded = function () {
-    setLoadingStatus(false);
-    console('firebaseJSLoaded')
-    firebaseInit = true;
-    window?.firebase.initializeApp(firebaseConfig); 
-    provider = new window.firebase.auth.GoogleAuthProvider();
-    provider.addScope('https://www.googleapis.com/auth/userinfo.email');
-}
-
-
 function SignInWithGoogle(type){
     setLoadingStatus(true);
     if(!provider) firebaseJSLoaded();
