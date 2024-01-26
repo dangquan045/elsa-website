@@ -266,7 +266,8 @@ window.fbAsyncInit = function () {
         cookie: true, // enable cookies to allow the server to access
         // the session
         xfbml: true, // parse social plugins on this page
-        version: 'v2.4' // use graph api version 2.5
+        // version: 'v2.4' // use graph api version 2.5
+        version          : 'v19.0'
     });
 };
 // Add access token as hidden fields, submit forms to backend
