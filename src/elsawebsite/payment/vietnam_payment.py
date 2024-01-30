@@ -1012,7 +1012,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code=''):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd'):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1022,10 +1022,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         total_quantity = 0
         remaining_amt = amt
         for name in memberships:
-            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
+            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=currency)
             if discount_second and discount_second.calculating_code:
                 vn_amount_order = discount_second.price(discount_code, self.currency, name)
-            usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
+            usd_amount_order = self.convert_to_usd(vn_amount_order, currency)
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
                 # case 0: 1 package
@@ -1034,14 +1034,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 remaining_amt = max(0, remaining_amt - usd_amount_order)
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
-            _discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vn_amount_order), name)
+            _discount_percent = self.get_discount_percent(discount_code, currency, float(vn_amount_order), name)
             voucher_list.update(self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
                                                        price_reducing_code=price_reducing_code,
                                                        discount_second=discount_second, site_code=site_code))
         try:
-            if self.convert_to_usd(total_amt, 'vnd') > float(amt):
+            if self.convert_to_usd(total_amt, currency) > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
                                f'{discount_code} {price_reducing_code}')
             if total_quantity > 1:
@@ -1111,7 +1111,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
 
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = 'VNTEL'
             combo = None
             if data_order.get('combo'):
                 combo = Combo.get_combo_by_id(data_order.get('combo'))
@@ -1129,7 +1129,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second, site_code=site_code)
+                                                          discount_second=discount_second, site_code=site_code, currency=currency)
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
