@@ -235,6 +235,12 @@
         font-size: 14px;
     }
 
+    .text-warning {
+        color: #ec8103;
+        font-size: 14px;
+        font-style: italic;
+    }
+
     @media (max-width: 767px) {
         .desktop {
             display: none !important;
@@ -411,6 +417,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <p>({{voucher|split_description}})</p>
             {% endfor %}
             <p class="center-sub-text">Copy mã và click vào <a target="_blank" href="https://www.elsaspeak.com/kichhoat" class="center-sub-link">link</a> này để kích hoạt</p>
+            {% if message %}
+            <p class="text-warning">{{ message }}</p>
+            {% endif %}
         {% endif %}
     {% endif %}
 </div>

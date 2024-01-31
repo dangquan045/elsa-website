@@ -78,8 +78,8 @@ def login_to_fpt(retry=0):
         login_attempts.clear()
         logger.info('login sms server finish')
 
-
-_fpt_token = login_to_fpt()
+if settings.ELSA_STAGE != 'development':
+    _fpt_token = login_to_fpt()
 
 
 def cal_fpt_sms_api(api_path, body, retry=0):
