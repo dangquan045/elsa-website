@@ -315,15 +315,7 @@ function appleJSLoaded(){
     fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'apple-jssdk'));
 
-function signInWithApple() {
-    setLoadingStatus(true);
-    if(!appleInit) appleJSLoaded();
-    try {
-        window?.AppleID.auth && window.AppleID.auth.signIn()
-    } catch (error) {
-        handleLoginAppleFailed(error)
-    }
-};
+var apple_event = 'login';
 async function handleLoginAppleSuccess(evt) {
     setLoadingStatus(false);
     try {
@@ -339,7 +331,11 @@ async function handleLoginAppleSuccess(evt) {
         document.getElementById('apple_signup_email').value = email;
         // document.getElementById("apple_login").submit();
         // document.getElementById("apple_signup").submit();
-        grecaptcha.execute(widget8);
+        if (apple_event === "login") {
+            grecaptcha.execute(widget7);
+        } else if (apple_event === "signup") {
+            grecaptcha.execute(widget8);
+        }
     } catch (error) {
         console.log('Apple login success', error);
         alertSomethingWentWrong(`handleLoginAppleSuccess ${error?.message}`)
@@ -363,6 +359,29 @@ document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
 // Listen for authorization failures.
 document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
 
+function authWithApple() {
+    if(!appleInit) appleJSLoaded();
+    try {
+        // Listen for authorization success.
+        document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
+
+        // Listen for authorization failures.
+        document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
+        window?.AppleID.auth && window.AppleID.auth.signIn()
+    } catch (error) {
+        handleLoginAppleFailed(error)
+    }
+}
+function signInWithApple() {
+    setLoadingStatus(true);
+    apple_event = 'login';
+    authWithApple();
+};
+function signUpWithApple() {
+    setLoadingStatus(true);
+    apple_event = 'signup';
+    authWithApple();
+}
 //apple login end
 
 //google login
