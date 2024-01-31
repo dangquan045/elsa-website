@@ -32,7 +32,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak, PaypalTaiwanTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -2572,6 +2572,13 @@ class PaypalTaiwanReturn(PaypalVietnamReturn):
     _default_currency = 'TWD'
     _default_discount_code = 'TWTELTW'
     _thank_you_slug = 'paypal-tw'
+
+class PaypalIndoReturn(PaypalVietnamReturn):
+    _tweak = PaypalIndoTweak
+    _country_code = 'ID'
+    _default_currency = 'USD'
+    _default_discount_code = 'IDTEL'
+    _thank_you_slug = 'paypal-indo'
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,
