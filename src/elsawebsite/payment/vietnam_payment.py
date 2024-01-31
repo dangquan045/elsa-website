@@ -344,12 +344,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     @staticmethod
     def _gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
-                          discount_second=None, lead_source=''):
+                          discount_second=None, lead_source='', site_code=''):
         prefix = discount_code
         if method == settings.STRIPE_METHOD:
             voucher_dict = {}
         else:
-            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
+            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt, site_code=site_code)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
         # prefix = gsheet.modify_prefix(prefix, method=method)
         for item in buy1get1:
@@ -723,8 +723,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     for _membership, _voucher_list in self.external_codes.items():
                         if _membership == settings.YOLA_KEY_NAME:
                             try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                format_phone = utils.SMS.format_vn_phone(phone)
+                                if format_phone:
+                                    utils.SMS.send_sms(format_phone,
+                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
                             except:
                                 pass
 
@@ -818,8 +820,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
         _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'VND'
+        extra_error_message = ''
         if c_phone and country == 'VN':
-            c_phone = utils.SMS.format_vn_phone(c_phone)
+            format_phone = utils.SMS.format_vn_phone(c_phone)
+            if format_phone:
+                c_phone = format_phone
+            else:
+                extra_error_message = "Số điện thoại của bạn không hợp lệ, chúng tôi không thể gửi mã kích hoạt qua số điện thoại bạn đã cung cấp!"
 
         page_template = self.get_template(country, discount_code, method)
         elsa_voucher_list, external_codes = [], {}
@@ -852,6 +859,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                     "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                                     "method": method,
                                     "email": c_email,
+                                    "message": extra_error_message,
                                     "phone": c_phone,
                                     "lead_source_config": {
                                         "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
@@ -883,6 +891,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "lead_source_config": {
                               "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
                           },
+                          "message": extra_error_message,
                           "email": c_email,
                           "phone": c_phone,
                           "product_types": product_types,
@@ -1012,7 +1021,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd'):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1022,10 +1031,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         total_quantity = 0
         remaining_amt = amt
         for name in memberships:
-            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
+            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=currency)
             if discount_second and discount_second.calculating_code:
                 vn_amount_order = discount_second.price(discount_code, self.currency, name)
-            usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
+            usd_amount_order = self.convert_to_usd(vn_amount_order, currency)
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
                 # case 0: 1 package
@@ -1034,14 +1043,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 remaining_amt = max(0, remaining_amt - usd_amount_order)
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
-            _discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vn_amount_order), name)
+            _discount_percent = self.get_discount_percent(discount_code, currency, float(vn_amount_order), name)
             voucher_list.update(self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
                                                        price_reducing_code=price_reducing_code,
-                                                       discount_second=discount_second))
+                                                       discount_second=discount_second, site_code=site_code))
         try:
-            if self.convert_to_usd(total_amt, 'vnd') > float(amt):
+            if self.convert_to_usd(total_amt, currency) > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
                                f'{discount_code} {price_reducing_code}')
             if total_quantity > 1:
@@ -1091,6 +1100,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             external_vouchers = []
             data_order = payment_info.get('data_order', {})
+            site_code = data_order.get('site_code', '')
             if currency.lower() == 'vnd':
                 external_vouchers = data_order.get('check_external_vouchers', [])
 
@@ -1110,7 +1120,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
 
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = 'VNTEL'
             combo = None
             if data_order.get('combo'):
                 combo = Combo.get_combo_by_id(data_order.get('combo'))
@@ -1128,7 +1138,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second)
+                                                          discount_second=discount_second, site_code=site_code, currency=currency)
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
@@ -1196,7 +1206,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         voucher_dict = voucher_util.gen_voucher_list(product, int(_[product]['quantity']),
                                                                      _[product]['discount_percent'],
                                                                      combo.combo_prefix or 'TELVI',
-                                                                     usd_amount_order)
+                                                                     usd_amount_order, site_code=site_code)
                         self.voucher_dict.update(voucher_dict)
                         package_dict[product] = {
                             'quantity': int(_[product]['quantity']),
@@ -1264,8 +1274,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     for _membership, _voucher_list in self.external_codes.items():
                         if _membership == settings.YOLA_KEY_NAME:
                             try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                format_phone = utils.SMS.format_vn_phone(phone)
+                                if format_phone:
+                                    utils.SMS.send_sms(format_phone,
+                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
                             except:
                                 pass
                         # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
@@ -1436,7 +1448,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         
         if phone and customer_country == 'VN':
             try:
-                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if format_phone:
+                    utils.SMS.send_sms(format_phone, f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
             except:
                 pass
 

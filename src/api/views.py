@@ -1472,7 +1472,9 @@ class PhoneVerification(BasePaymentMultiVN):
         if not sms_number:
             sms_number = random.randint(10000, 100000)
             try:
-                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"ELSA verification number {sms_number}")
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if format_phone:
+                    utils.SMS.send_sms(format_phone, f"ELSA verification number {sms_number}")
             except:
                 logger.exception('send sms error')
             FreeVoucherPhoneLimit.new(phone=phone, campaign=campaign, membership=membership, sms_number=sms_number)
@@ -1534,7 +1536,9 @@ class PhoneVerificationExternalVoucher(PhoneVerification):
         if not sms_number:
             sms_number = random.randint(10000, 100000)
             try:
-                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"ELSA verification number {sms_number}")
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if format_phone:
+                    utils.SMS.send_sms(format_phone, f"ELSA verification number {sms_number}")
             except:
                 logger.exception('send sms error')
             FreeVoucherPhoneLimit.new(campaign=discount_code,
