@@ -481,9 +481,9 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
 
 async function update_email(response, email) {
     $.ajax({
-        url: `${be_api}/user/api/v1/account'`,
+        url: `${be_api}/user/api/v1/account/email'`,
         dataType: 'json',
-        type: 'PATCH',
+        type: 'POST',
         contentType: 'application/json',
         data: JSON.stringify({
             email

@@ -516,13 +516,13 @@ $("document").ready(function () {
 function updateEmail(email) {
     var session = getActiveSession();
     if (session && session.value) {
-        var url = be_api + '/user/api/v1/account';
+        var url = be_api + '/user/api/v1/account/email';
         var data = {
             email: email
         };
         $.ajax({
             url: url,
-            type: 'PATCH',
+            type: 'POST',
             headers: {
                 'x-session-token': session.value
             },
