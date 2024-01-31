@@ -32,7 +32,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak, PaypalTaiwanTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -723,8 +723,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     for _membership, _voucher_list in self.external_codes.items():
                         if _membership == settings.YOLA_KEY_NAME:
                             try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                format_phone = utils.SMS.format_vn_phone(phone)
+                                if format_phone:
+                                    utils.SMS.send_sms(format_phone,
+                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
                             except:
                                 pass
 
@@ -818,8 +820,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
         _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'VND'
+        extra_error_message = ''
         if c_phone and country == 'VN':
-            c_phone = utils.SMS.format_vn_phone(c_phone)
+            format_phone = utils.SMS.format_vn_phone(c_phone)
+            if format_phone:
+                c_phone = format_phone
+            else:
+                extra_error_message = "Số điện thoại của bạn không hợp lệ, chúng tôi không thể gửi mã kích hoạt qua số điện thoại bạn đã cung cấp!"
 
         page_template = self.get_template(country, discount_code, method)
         elsa_voucher_list, external_codes = [], {}
@@ -852,6 +859,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                     "data_layer_id": crm_id, "data_layer_amount": vnd_amount,
                                     "method": method,
                                     "email": c_email,
+                                    "message": extra_error_message,
                                     "phone": c_phone,
                                     "lead_source_config": {
                                         "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
@@ -883,6 +891,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "lead_source_config": {
                               "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
                           },
+                          "message": extra_error_message,
                           "email": c_email,
                           "phone": c_phone,
                           "product_types": product_types,
@@ -1012,7 +1021,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code=''):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd'):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1022,10 +1031,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         total_quantity = 0
         remaining_amt = amt
         for name in memberships:
-            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=self.currency)
+            _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=currency)
             if discount_second and discount_second.calculating_code:
                 vn_amount_order = discount_second.price(discount_code, self.currency, name)
-            usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
+            usd_amount_order = self.convert_to_usd(vn_amount_order, currency)
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
                 # case 0: 1 package
@@ -1034,14 +1043,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 remaining_amt = max(0, remaining_amt - usd_amount_order)
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
-            _discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vn_amount_order), name)
+            _discount_percent = self.get_discount_percent(discount_code, currency, float(vn_amount_order), name)
             voucher_list.update(self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
                                                        price_reducing_code=price_reducing_code,
                                                        discount_second=discount_second, site_code=site_code))
         try:
-            if self.convert_to_usd(total_amt, 'vnd') > float(amt):
+            if self.convert_to_usd(total_amt, currency) > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
                                f'{discount_code} {price_reducing_code}')
             if total_quantity > 1:
@@ -1063,6 +1072,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         if not voucher_created:
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             currency_check = currency_mapping(currency).lower()
+            _ratio = 1
             if currency_check == 'vnd':
                 vnd_amount = amount
             elif currency_check == 'thb':
@@ -1111,7 +1121,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
 
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = 'VNTEL'
             combo = None
             if data_order.get('combo'):
                 combo = Combo.get_combo_by_id(data_order.get('combo'))
@@ -1129,7 +1139,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second, site_code=site_code)
+                                                          discount_second=discount_second, site_code=site_code, currency=currency)
+                # self.voucher_dict = {'lifetime_membership': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
@@ -1265,8 +1276,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     for _membership, _voucher_list in self.external_codes.items():
                         if _membership == settings.YOLA_KEY_NAME:
                             try:
-                                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone),
-                                                   f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                format_phone = utils.SMS.format_vn_phone(phone)
+                                if format_phone:
+                                    utils.SMS.send_sms(format_phone,
+                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
                             except:
                                 pass
                         # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
@@ -1320,12 +1333,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
-                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount)
+                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount, amount, order_no, currency_check, _ratio)
                 else:
                     # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list_and_external_code,
-                                              price_reducing_code=price_reducing_code)
+                                              price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
             return voucher_list_and_external_code
 
         return voucher_util.get_voucher_list(order_no)
@@ -1335,6 +1348,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
         currency_check = currency_mapping(currency).lower()
+        _ratio = 1
         if currency_check == 'vnd':
             vnd_amount = amount
         elif currency_check == 'thb':
@@ -1437,7 +1451,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         
         if phone and customer_country == 'VN':
             try:
-                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if format_phone:
+                    utils.SMS.send_sms(format_phone, f"Tai khoan cua ban da duoc nang cap, vui long dang nhap lai tren app de trai nghiem.")
             except:
                 pass
 
@@ -1477,7 +1493,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 # CRM: using vnd_amount before reduce by external vouchers
                 zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                             customer_name, voucher_list,
-                                            price_reducing_code='')
+                                            price_reducing_code='', country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
         return voucher_list
 
 
@@ -1911,7 +1927,8 @@ class PayooNotify(BasePaymentMultiVN):
                         'data_order': self._tweak.get_data(order_no),
                     }
                     if is_upgrade:
-                        self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                        voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                        logger.warning(f"Handle after success_payment_upgrade: {voucher_list}")
                     else:
                         voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                             customer_email, phone,
@@ -1919,7 +1936,7 @@ class PayooNotify(BasePaymentMultiVN):
                                                             quantity,
                                                             vnd_amount, currency.lower(),
                                                             device, method, payment_info, check_voucher_created=False)
-
+                voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
                 logger.warning("/notify_payoo: Invalid signature")
@@ -2559,6 +2576,13 @@ class PaypalTaiwanReturn(PaypalVietnamReturn):
     _default_currency = 'TWD'
     _default_discount_code = 'TWTELTW'
     _thank_you_slug = 'paypal-tw'
+
+class PaypalIndoReturn(PaypalVietnamReturn):
+    _tweak = PaypalIndoTweak
+    _country_code = 'ID'
+    _default_currency = 'USD'
+    _default_discount_code = 'IDTEL'
+    _thank_you_slug = 'paypal-indo'
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,

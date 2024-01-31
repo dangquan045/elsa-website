@@ -842,11 +842,11 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             crm_client = crm_client_handler(refresh=True)
             response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
             deal_id = json.loads(response.text)['data'][0]['Deals']
-            update_deal_on_zoho(deal_id, voucher_list)
+            update_deal_on_zoho(deal_id, voucher_list, **kwargs)
 
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['Deals']
-            update_deal_on_zoho(deal_id, voucher_list)
+            update_deal_on_zoho(deal_id, voucher_list, **kwargs)
             logger.info(f"lead record {record_id} is converted.")
 
         elif response.status_code == 202:
@@ -875,7 +875,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     if deal_response.status_code == 201:
                         deal_id = json.loads(deal_response.text)['data'][0]["details"]["id"]
                         logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
-                        update_deal_on_zoho(deal_id, voucher_list)
+                        update_deal_on_zoho(deal_id, voucher_list, **kwargs)
                     else:
                         logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal "
                                      f"{deal_response.text}")
@@ -909,7 +909,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
 
 
 @fake_zoho
-def update_deal_on_zoho(record_id, voucher_list, method='online'):
+def update_deal_on_zoho(record_id, voucher_list, method='online', **kwargs):
     """
     Close Won a deal
     """
@@ -925,6 +925,14 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
             }
         ]
     }
+    if "country_amount" in kwargs:
+        data["data"][0]["Country_Amount"] = kwargs["country_amount"]
+    if "invoice_id" in kwargs:
+        data["data"][0]["Invoice_ID"] = kwargs["invoice_id"]
+    if "currency" in kwargs:
+        data["data"][0]["Deal_Currency"] = kwargs["currency"].upper()
+    if "exchange_rate" in kwargs:
+        data["data"][0]["Deal_Exchange_Rate"] = kwargs["exchange_rate"]
 
     if method == 'cod':
         # Deal COD only closed manually since
@@ -946,7 +954,7 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
 
 
 @fake_zoho
-def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None):
+def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None, country_amount=0.00, invoice_id='', currency='VND', exchange_rate=1.0):
     """
         Close Won a deal
         """
@@ -959,6 +967,10 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None):
                 "Stage": 'Closed Won',
                 "Code": str(code),
                 "Payment_method": method,
+                "Country_Amount": round(float(country_amount), 2),
+                "Invoice_ID": invoice_id,
+                "Deal_Currency": currency.upper(),
+                "Deal_Exchange_Rate": exchange_rate,
             }
         ]
     }
