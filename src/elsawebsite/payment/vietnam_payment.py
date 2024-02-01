@@ -1072,6 +1072,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         if not voucher_created:
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
             currency_check = currency_mapping(currency).lower()
+            _ratio = 1
             if currency_check == 'vnd':
                 vnd_amount = amount
             elif currency_check == 'thb':
@@ -1139,6 +1140,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
                                                           discount_second=discount_second, site_code=site_code, currency=currency)
+                # self.voucher_dict = {'lifetime_membership': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
@@ -1331,12 +1333,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
-                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount)
+                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount, amount, order_no, currency_check, _ratio)
                 else:
                     # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list_and_external_code,
-                                              price_reducing_code=price_reducing_code)
+                                              price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
             return voucher_list_and_external_code
 
         return voucher_util.get_voucher_list(order_no)
@@ -1346,6 +1348,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
         currency_check = currency_mapping(currency).lower()
+        _ratio = 1
         if currency_check == 'vnd':
             vnd_amount = amount
         elif currency_check == 'thb':
@@ -1490,7 +1493,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 # CRM: using vnd_amount before reduce by external vouchers
                 zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                             customer_name, voucher_list,
-                                            price_reducing_code='')
+                                            price_reducing_code='', country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
         return voucher_list
 
 
@@ -1924,7 +1927,8 @@ class PayooNotify(BasePaymentMultiVN):
                         'data_order': self._tweak.get_data(order_no),
                     }
                     if is_upgrade:
-                        self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                        voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                        logger.warning(f"Handle after success_payment_upgrade: {voucher_list}")
                     else:
                         voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                             customer_email, phone,
@@ -1932,7 +1936,7 @@ class PayooNotify(BasePaymentMultiVN):
                                                             quantity,
                                                             vnd_amount, currency.lower(),
                                                             device, method, payment_info, check_voucher_created=False)
-
+                voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
                 logger.warning("/notify_payoo: Invalid signature")
