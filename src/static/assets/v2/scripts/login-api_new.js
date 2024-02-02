@@ -124,16 +124,7 @@ window.onload = function () {
     }
 }
 
-window.fbAsyncInit = function () {
-    FB.init({
-        appId: '817185751731429',
-        cookie: true, // enable cookies to allow the server to access
-        // the session
-        xfbml: true, // parse social plugins on this page
-        version: 'v2.4' // use graph api version 2.5
-    });
-};
-
+/* Try to handle Instagram Inapp issue: facebook popup can not be opened */
 window.isInstagram = function () {
     try {
         var ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -158,6 +149,7 @@ function manualFacebookLogin(type) {
 var _try_insta = false;
 function checkLoginState(type) {
     // prompt user to login via facebook
+    if(!fbInit) fbAsyncInit();
     if (window.isInstagram()) {
         // manualFacebookLogin(type)
         FB.getLoginStatus(function (response) {
@@ -204,97 +196,15 @@ function checkLoginState(type) {
             }
         });
     }
-    
-    // FB.login(function (response) {
-    //     if (response.authResponse) {
-    //         processResponse(response, type);
-    //     } else {
-    //         console.log('User cancelled login or did not fully authorize.');
-    //         slog('error', 'User cancelled login or did not fully authorize: ' + JSON.stringify(response));
-    //     }
-    // }, {
-    //     scope: 'email'
-    // });
 }
+/* End: Try to handle Instagram Inapp issue: facebook popup can not be opened */
 
 // Load the SDK asynchronously
-(function (d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s);
-    js.id = id;
-    js.src = "//connect.facebook.net/en_US/sdk.js";
-    fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'facebook-jssdk'));
-
-// Add access token as hidden fields, submit forms to backend
-function processResponse(response, type) {
-
-    document.getElementById('fb_login_token').value = response.authResponse.accessToken;
-    document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
-    if (!response.authResponse.accessToken) {
-        slog('error', 'response.authResponse.accessToken: ' + response.authResponse.accessToken)
-    }
-    if (type === "login") {
-        grecaptcha.execute(widget3);
-        // fbSubmitloginForm(response.authResponse.accessToken);
-    } else if (type === "signup") {
-        grecaptcha.execute(widget4);
-        // fbSubmitSignupForm(response.authResponse.accessToken);
-    }
-}
-
-//apple login
-AppleID.auth.init({
-    clientId : 'com.elsaspeak.speechanalyzer',
-    scope : '',
-    redirectURI : window.location.origin + '/app/login',
-    state : '',
-    nonce : '[NONCE]',
-    usePopup : true
-});
-function signInWithApple() {
-  try {
-    window?.AppleID.auth && window.AppleID.auth.signIn()
-  } catch (error) {
-    handleLoginAppleFailed(error)
-  }
-};
-async function handleLoginAppleSuccess(evt) {
-  try {
-    const {
-      authorization: { code, id_token },
-    } = evt?.detail
-    console.log(id_token)
-    document.getElementById('apple_login_token').value = id_token;
-    document.getElementById('apple_login_code').value = code;
-    document.getElementById('apple_signup_token').value = id_token;
-    document.getElementById('apple_signup_code').value = code;
-    // document.getElementById("apple_login").submit();
-    // document.getElementById("apple_signup").submit();
-    grecaptcha.execute(widget8);
-  } catch (error) {
-    console.log('User cancelled login or did not fully authorize.');
-  }
-};
-function handleLoginAppleFailed(evt) {
-  if (evt?.detail?.error === 'popup_closed_by_user') {
-    return
-  }
-  console.log('User cancelled login or did not fully authorize.');
-};
-
-// Listen for authorization success.
-document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
-
-
-// Listen for authorization failures.
-document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
-
-//apple login end
-
-//google login
-
+setLoadingStatus(true);
+var firebaseInit = false;
+var fbInit = false;
+var appleInit = false;
+var allInit = false;
 var firebaseConfig = {
     apiKey: 'AIzaSyAL5KBZcTHro5PyD6pUxouywOHHgryKSwU',
     authDomain: 'elsa-app-bd2f8.firebaseapp.com',
@@ -305,35 +215,204 @@ var firebaseConfig = {
     appId: '1:413683105247:web:9cf0e50e40c199e0df586a',
     measurementId: 'G-QKD8S98M2B',
 };
+var provider;
+function firebaseJSLoaded() {
+    console.log('firebaseJSLoaded')
+    if(!window?.firebase) return setTimeout(firebaseJSLoaded, 500);
+    setLoadingStatus(false);
+    firebaseInit = true;
+    window?.firebase.initializeApp(firebaseConfig); 
+    provider = new window.firebase.auth.GoogleAuthProvider();
+    provider.addScope('https://www.googleapis.com/auth/userinfo.email');
+}
+function loadFirebaseAuth() {
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js";
+        js.addEventListener ("load", firebaseJSLoaded, false);
+        // js.onload = firebaseJSLoaded;
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'firebase-auth-jssdk'));
+}
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js";
+    js.addEventListener ("load", loadFirebaseAuth, false);
+    // js.onload = loadFirebaseAuth;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'firebase-app-jssdk'));
 
-firebase.initializeApp(firebaseConfig); 
-const provider = new firebase.auth.GoogleAuthProvider();
-provider.addScope('https://www.googleapis.com/auth/userinfo.email');
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
 
+window.fbAsyncInit = function () {
+    console.log('fbAsyncInit')
+    setLoadingStatus(false);
+    fbInit = true;
+    FB.init({
+        appId: '817185751731429',
+        cookie: true, // enable cookies to allow the server to access
+        // the session
+        xfbml: true, // parse social plugins on this page
+        // version: 'v2.4' // use graph api version 2.5
+        version          : 'v19.0'
+    });
+};
+// Add access token as hidden fields, submit forms to backend
+function processResponse(response, type) {
+    document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+    document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+    if (!response.authResponse.accessToken) {
+        slog('error', 'response.authResponse.accessToken: ' + response.authResponse.accessToken)
+    } else {
+        // Get Email
+        FB.api('/me', function (response2) {
+            if (type === "login") {
+                if (response2.email) document.getElementById('fb_login_email').value = response2.email;
+                grecaptcha.execute(widget3);
+            } else if (type === "signup") {
+                if (response2.email) document.getElementById('fb_signup_email').value = response2.email;
+                grecaptcha.execute(widget4);
+            }
+        });
+    }
+}
+//apple login
+function appleJSLoaded(){
+    console.log('appleJSLoaded')
+    if(!window?.AppleID) return setTimeout(appleJSLoaded, 500);
+    setLoadingStatus(false);
+    appleInit = true;
+    AppleID.auth.init({
+        clientId : 'com.elsaspeak.speechanalyzer',
+        scope : 'email',
+        redirectURI : window.location.origin + '/app/login',
+        state : '',
+        nonce : '[NONCE]',
+        usePopup : true
+    });
+}
+(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";
+    js.addEventListener ("load", appleJSLoaded, false);
+    // js.onload = appleJSLoaded;
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'apple-jssdk'));
+
+var apple_event = 'login';
+async function handleLoginAppleSuccess(evt) {
+    setLoadingStatus(false);
+    try {
+        const {
+        authorization: { code, id_token, email },
+        } = evt?.detail
+        console.log(id_token)
+        document.getElementById('apple_login_token').value = id_token;
+        document.getElementById('apple_login_code').value = code;
+        document.getElementById('apple_login_email').value = email;
+        document.getElementById('apple_signup_token').value = id_token;
+        document.getElementById('apple_signup_code').value = code;
+        document.getElementById('apple_signup_email').value = email;
+        // document.getElementById("apple_login").submit();
+        // document.getElementById("apple_signup").submit();
+        if (apple_event === "login") {
+            grecaptcha.execute(widget7);
+        } else if (apple_event === "signup") {
+            grecaptcha.execute(widget8);
+        }
+    } catch (error) {
+        console.log('Apple login success', error);
+        alertSomethingWentWrong(`handleLoginAppleSuccess ${error?.message}`)
+    }
+};
+function handleLoginAppleFailed(evt) {
+    setLoadingStatus(false);
+    console.log('Apple login failed.', evt?.detail?.error);
+    if (evt?.detail?.error === 'popup_closed_by_user') {
+        return
+    } else {
+        alertSomethingWentWrong(`handleLoginAppleFailed ${evt?.detail?.error}`)
+    }
+
+};
+
+// Listen for authorization success.
+document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
+
+
+// Listen for authorization failures.
+document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
+
+function authWithApple() {
+    if(!appleInit) appleJSLoaded();
+    try {
+        // Listen for authorization success.
+        document.addEventListener('AppleIDSignInOnSuccess', handleLoginAppleSuccess);
+
+        // Listen for authorization failures.
+        document.addEventListener('AppleIDSignInOnFailure', handleLoginAppleFailed);
+        window?.AppleID.auth && window.AppleID.auth.signIn()
+    } catch (error) {
+        handleLoginAppleFailed(error)
+    }
+}
+function signInWithApple() {
+    setLoadingStatus(true);
+    apple_event = 'login';
+    authWithApple();
+};
+function signUpWithApple() {
+    setLoadingStatus(true);
+    apple_event = 'signup';
+    authWithApple();
+}
+//apple login end
+
+//google login
 function SignInWithGoogle(type){
+    setLoadingStatus(true);
+    if(!provider) firebaseJSLoaded();
+    window?.firebase.auth()
+    .signInWithPopup(provider)
+    .then((result) => {
+        setLoadingStatus(false);
+        /** @type {firebase.auth.OAuthCredential} */
+        console.log(result)
+        var user = result.user.toJSON();
+        // This gives you a Google Access Token. You can use it to access the Google API.
+        var email = result.additionalUserInfo.profile.email || '';
+        var id_token = user.stsTokenManager.accessToken;
+        handleGoogleLoginSuccess(email, id_token, type)
 
-firebase.auth()
-  .signInWithPopup(provider)
-  .then((result) => {
-    /** @type {firebase.auth.OAuthCredential} */
-    console.log(result)
-    var user = result.user.toJSON();
-    // This gives you a Google Access Token. You can use it to access the Google API.
-    var email = result.additionalUserInfo.profile.email || '';
-    var id_token = user.stsTokenManager.accessToken;
-    handleGoogleLoginSuccess(email, id_token, type)
-
-  }).catch((error) => {
-    // Handle Errors here.
-    var errorCode = error.code;
-    var errorMessage = error.message;
-    // The email of the user's account used.
-    // var email = error.email;
-    console.log('googlerror')
-    console.log(errorCode)
-    console.log(errorMessage)
-    // ...
-  });
+    }).catch((error) => {
+        setLoadingStatus(false);
+        // Handle Errors here.
+        var errorCode = error.code;
+        var errorMessage = error.message;
+        // The email of the user's account used.
+        // var email = error.email;
+        console.log('googlerror')
+        console.log(errorCode)
+        console.log(errorMessage)
+        // ...
+        alertSomethingWentWrong(`google error ${error.message}`)
+    });
 }
 
 function handleGoogleLoginSuccess(email, idToken, type) {
@@ -341,6 +420,8 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     document.getElementById('google_signup_access_token').value = email;
     document.getElementById('google_login_id_token').value = idToken;
     document.getElementById('google_signup_id_token').value = idToken;
+    document.getElementById('google_login_email').value = email;
+    document.getElementById('google_signup_email').value = email;
     if (type === "login") {
         grecaptcha.execute(widget5);
     } else if (type === "signup") {
@@ -348,6 +429,12 @@ function handleGoogleLoginSuccess(email, idToken, type) {
     }
 }
 //google login end
+
+
+function alertSomethingWentWrong(error=null) {
+    if (error) slog('error', error)
+    alert('Something went wrong. Please refresh your browser and try again!')
+}
 
 function amplitudeEvent(email, event, label) {
     if (event == "confirmed_signup")
@@ -411,6 +498,28 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
     }
 }
 
+async function update_email(response, email) {
+    $.ajax({
+        url: `${be_api}/user/api/v1/account/email'`,
+        dataType: 'json',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            email
+        }),
+        beforeSend: function (xhr) {
+            xhr.setRequestHeader('x-session-token', response.session_token);
+        },
+        success: function (data, _textStatus, _jQxhr) {
+            console.log('success')
+        },
+        error: function (jqXhr, _textStatus, _errorThrown) {
+            console.log('failed')
+            slog('error', `update email failed: ${jqXhr.responseText}`);
+        }
+    });
+}
+
 function submitGetTokenRequest(type, url, data, email, event, label) {
     setLoadingStatus(true);
     $.ajax({
@@ -424,9 +533,15 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                     'event': event,
                     'label': label
                 });
-                amplitudeEvent(email, event, label)
+                let _email = response.user_email;
+                if (email && !response.user_email) {
+                    update_email(response, email)
+                    _email = email
+                }
+                if(_email) $('#email').val(_email);
+                amplitudeEvent(_email, event, label)
                 setLoadingStatus(false);
-                saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
+                saveSessionInfo(response.session_token, response.user_id, _email, type);
                 productAmplitudeEvent(event, label, null, response.user_id)
                 afterLoginCallback();
             } catch (err) {
@@ -666,7 +781,7 @@ var showLoginMessageModal = function (type, message) {
 }
 
 var onSubmitLogin = function (token) {
-    const email = document.getElementById('login_email').value;
+    // const email = document.getElementById('login_email').value;
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Email');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Email');
     submitGetTokenRequest("login", "/api/login", JSON.stringify({
@@ -679,11 +794,11 @@ var onSubmitLogin = function (token) {
         server: '',
         token: token,
     }), document.getElementById('login_email').value, 'confirmed_login', 'email');
-    $('#email').val(email);
+    // $('#email').val(email);
 }
 
 var onSubmitSignUp = function (token) {
-    const email = document.getElementById('login_email').value;
+    // const email = document.getElementById('login_email').value;
     submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
         password: document.getElementById('signup_password').value,
         username: document.getElementById('signup_username').value,
@@ -694,7 +809,7 @@ var onSubmitSignUp = function (token) {
         server: '',
         token: token,
     }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
-    $('#email').val(email);
+    // $('#email').val(email);
 }
 
 $("document").ready(function () {

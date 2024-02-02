@@ -1666,7 +1666,7 @@ def voucher_auto_redeem(prefix, membership, user_id, price, product_type, is_upg
         "message": "",
         "response": {}
     }
-    logger.info(f"auto redeem payload: {payload}")
+    print(f"auto redeem payload: {payload}")
 
     url = settings.NEW_VOUCHER_CREATION_URL + '/auto-redeem'
 

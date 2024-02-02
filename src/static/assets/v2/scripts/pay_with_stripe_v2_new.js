@@ -244,6 +244,8 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
+                    if (!window.PAY_WITH_ACCOUNT) updateEmailBeforePayment();
+
                     if (PAYMENT_METHOD_ID === '-1') {
                         stripe.createToken(cardElement, {
                             name: $('#name').val()
@@ -664,3 +666,53 @@ $("document").ready(function () {
         resetError();
     });
 });
+
+function updateEmail(email) {
+    var session = getActiveSessionV2();
+    if (session && session.value) {
+        var url = be_api + '/user/api/v1/account/email';
+        var data = {
+            email: email
+        };
+        $.ajax({
+            url: url,
+            type: 'POST',
+            headers: {
+                'x-session-token': session.value
+            },
+            data: JSON.stringify(data),
+            contentType: 'application/json',
+            success: function (data) {
+                console.log(data);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+}
+
+//function to validate email
+function validateEmail(email) {
+    var re = /\S+@\S+\.\S+/;
+    return re.test(email);
+}
+
+function updateEmailBeforePayment() {
+    let _email = getSessionEmail();
+    let input_email = $('#email').val();
+    if (_email && input_email == _email) return; // email does not change, do nothing
+    if (input_email && validateEmail(input_email)) {
+        updateEmail(input_email);
+        $('#submit-stripe').attr('disabled', false);
+    }
+    else {
+        $('#submit-stripe').attr('disabled', true);
+        //append error message if email is not in correct format to input element
+        $('#email').addClass('error');
+        $('#email').attr('placeholder', 'Please enter a valid email');
+        //append css through jquery to input element
+        $('#email').css('border', '1px solid red');
+    }
+    
+}

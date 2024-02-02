@@ -30,6 +30,7 @@
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="fb_signup">
                         <input type="hidden" id="fb_signup_token" name="facebook_token">
+                        <input type="hidden" id="fb_signup_email" name="email">
                         <div id="RecaptchaField4" class="g-recaptcha"></div>
                     </form>
                     <button id="facebook-signup-btn"
@@ -87,6 +88,7 @@
                     <!-- facebook signup -->
                     <form action="/app/signup" method="post" id="login">
                         <input type="hidden" id="fb_login_token" name="facebook_token">
+                        <input type="hidden" id="fb_login_email" name="email">
                         <div id="RecaptchaField3" class="g-recaptcha"></div>
                     </form>
                     <button id="facebook-login-btn"

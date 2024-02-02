@@ -103,6 +103,7 @@ class BaseLandingView(View):
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
     prefix = DEFAULT_PREFIX
+    prefix_2nd = ''
     currency = 'usd'
     lang = ''  # no specific language
     url = ''
@@ -145,8 +146,11 @@ class BaseLandingView(View):
         # return CURRENCY_BY_LANG.get(request.LANGUAGE_CODE, self.currency)
         return self.currency
 
-    def get_prices(self, request):
-        discount_code = self.get_discount_code(request)
+    def get_prices(self, request, is_prefix_2nd=False):
+        if is_prefix_2nd:
+            discount_code = self.prefix_2nd
+        else:
+            discount_code = self.get_discount_code(request)
         discount_first = DiscountFirst.get_instance(discount_code)
         if not discount_first:
             currency = self._get_default_currency(request)

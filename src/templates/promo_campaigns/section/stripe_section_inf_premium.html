@@ -36,21 +36,15 @@
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if stripe_version and stripe_version == 'v2' %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.5.0"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.5.8"></script>
 {% else %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.1"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.8"></script>
 {% endif %}
-{% if configuration_global and configuration_global.release and configuration_global.release.show_google_and_apple_login %}
-    <script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.0.3"></script>
-{% elif query_json and query_json.for_qa_only %}
-    <script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.0.3"></script>
-{% else %}
-    <script defer src="{% static "assets/v2/scripts/login-api.js" %}?v=0.5.0"></script>
-{% endif %}
+<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.1.2"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
 <script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.5.0"></script>
-<script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=0.5.1"></script>
-<script defer src="{% static "assets/v2/scripts/pay-addition-method-inf.js" %}?v=0.5.0"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=0.5.3"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method-inf.js" %}?v=0.5.1"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
 <script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
 {% if environ != 'DEV' %}

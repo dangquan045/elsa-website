@@ -253,8 +253,8 @@
             margin: 0;
             letter-spacing: 0.2px;
             font-weight: 700;
-            flex: 0 0 61%;
-            max-width: 61%;
+            flex: 0 0 58%;
+            max-width: 58%;
             text-align: left;
             text-transform: uppercase;
         }
@@ -273,10 +273,14 @@
             text-decoration-line: line-through;
             color: rgba(255, 255, 255, 0.7);
             letter-spacing: 0.2px;
-            flex: 0 0 39%;
-            max-width: 39%;
+            flex: 0 0 42%;
+            max-width: 42%;
             text-align: right;
             padding-top: 0.18em;
+        }
+
+        .elsa-registration .form-control {
+            box-sizing: border-box;
         }
 
         .hero-section .content-container .content .pricing-boxes .pricing-box .price {
@@ -309,9 +313,34 @@
             margin-top: 1.72em;
         }
 
-        .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn p {
+        .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn .select-btn-text {
+            display: block;
             margin: 0;
             padding: 0.68em 0;
+        }
+        .pricing-boxes .dropdown {
+            width: 100%;
+        }
+        .pricing-boxes .dropdown .select-btn {
+            border: 0;
+            outline: none;
+            width: 100%;
+        }
+        .pricing-box .dropdown .dropdown-menu {
+            width: 100%;
+            background: #4b4883;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .pricing-box .dropdown .dropdown-menu .dropdown-item {
+            box-sizing: border-box;
+            color: #fff !important;
+            font-size: 1.125rem;
+        }
+        .pricing-box .dropdown .dropdown-menu .dropdown-item:hover {
+            background-color: rgba(255 255 255 / 10%);
+            opacity: 0.8;
+            border-radius: 10px;
         }
 
         .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn:hover {
@@ -860,6 +889,9 @@
 
     .show {
         display: none;
+    }
+    .pricing-boxes .dropdown.show {
+        display: block;
     }
     .back-ground-active .title-item, .item-slide-width:hover .title-item {
         color: #478DFF;
@@ -2116,6 +2148,9 @@
                                         </p>
                                         <p class="{% if discount_percent and discount_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
                                             {{ price|intcomma:False|currency:prices.currency }}
+                                            {% if prefix_2nd and prices_2nd|length %}
+                                                <small>({{ prices_2nd.base_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})</small>
+                                            {% endif %}
                                         </p>
                                         {% if discount_percent and discount_percent != 0 %}
                                             <p class="discount inf-flex inf-align-center">
@@ -2123,11 +2158,26 @@
                                             </p>
                                             <p class="price">
                                                 {{ discount_prices|intcomma:False|currency:prices.currency }}
+                                                {% if prefix_2nd and prices_2nd|length %}
+                                                    <small>({{ prices_2nd.discount_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})</small>
+                                                {% endif %}
                                             </p>
                                         {% endif %}
+                                        {% if prefix_2nd != '' %}
+                                        <div class="dropdown">
+                                            <button class="select-btn" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <span class="select-btn-text">{% trans 'SELECT' %}</span>
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                              <a class="dropdown-item select-plan select-package ga-pricing-track" href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}">Pay with USD</a>
+                                              <a class="dropdown-item" href="javascript:;" data-toggle="modal" data-target="#modal-registration">Pay with TWD</a>
+                                            </div>
+                                          </div>
+                                        {% else %}
                                         <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
                                             <p class="select-btn-text">{% trans 'SELECT' %}</p>
                                         </a>
+                                        {% endif %}
                                     </div>
                                     {% else %}
                                     <div class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if first_cycle_percent and first_cycle_percent != 0 %}{% else %}no-offer-box{% endif %}">
@@ -2140,6 +2190,9 @@
                                         </p>
                                         <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
                                             {{ discount_prices|intcomma:False|currency:prices.currency }}
+                                            {% if prefix_2nd and prices_2nd|length %}
+                                                <small>({{ prices_2nd.discount_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})</small>
+                                            {% endif %}
                                         </p>
                                         {% if first_cycle_percent and first_cycle_percent != 0 %}
                                             <p class="discount inf-flex inf-align-center">
@@ -2147,6 +2200,9 @@
                                             </p>
                                             <p class="price">
                                                 {{ first_cycle_prices|intcomma:False|currency:prices.currency }}
+                                                {% if prefix_2nd and prices_2nd|length and prices_2nd.first_cycle_prices|get_item:membership == 0 %}
+                                                    <small>({{ prices_2nd.discount_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})</small>
+                                                {% endif %}
                                             </p>
                                         {% elif discount_percent and discount_percent != 0 %}
                                             <p class="discount inf-flex inf-align-center">
@@ -2154,11 +2210,26 @@
                                             </p>
                                             <p class="price">
                                                 {{ discount_prices|intcomma:False|currency:prices.currency }}
+                                                {% if prefix_2nd and prices_2nd|length %}
+                                                    ({{ prices_2nd.discount_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})
+                                                {% endif %}
                                             </p>
                                         {% endif %}
+                                        {% if prefix_2nd != '' %}
+                                        <div class="dropdown">
+                                            <button class="select-btn" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <span class="select-btn-text">{% trans 'SELECT' %}</span>
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                              <a class="dropdown-item select-plan select-package ga-pricing-track" href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}">Pay with USD</a>
+                                              <a class="dropdown-item" href="javascript:;" data-toggle="modal" data-target="#modal-registration">Pay with TWD</a>
+                                            </div>
+                                          </div>
+                                        {% else %}
                                         <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
                                             <p class="select-btn-text">{% trans 'SELECT' %}</p>
                                         </a>
+                                        {% endif %}
                                     </div>
                                     {% endif %}
                                     
@@ -2170,8 +2241,8 @@
             </div>
             {% if extra_info and extra_info.vimeo %}
             <iframe class="vimeo-video" 
-                frameborder=“0"
-                allow=“autoplay;fullscreen;picture-in-picture” 
+                frameborder="0"
+                allow="autoplay;fullscreen;picture-in-picture"
                 allowfullscreen
                 src="{{extra_info.vimeo}}">
             </iframe>
