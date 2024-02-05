@@ -270,12 +270,20 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGDNA_ENABLED = True
 LOGDNA_INGESTION_KEY = os.getenv('LOGDNA_INGESTION_KEY')
 LOG_SLACK_WEBHOOK_URL = os.getenv('LOG_SLACK_WEBHOOK_URL')
-LOG_SLACK_WEBHOOK_URLS = {
-    'server': LOG_SLACK_WEBHOOK_URL,
-    'client': LOG_SLACK_WEBHOOK_URL,
-    'payment': LOG_SLACK_WEBHOOK_URL,
-    'payment-client': LOG_SLACK_WEBHOOK_URL,
-}
+if ELSA_STAGE == 'production':
+    LOG_SLACK_WEBHOOK_URLS = {
+        'server': 'https://hooks.slack.com/services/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',
+        'client': 'https://hooks.slack.com/services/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',
+        'payment': 'https://hooks.slack.com/services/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',
+        'payment-client': 'https://hooks.slack.com/services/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',
+    }
+else:
+    LOG_SLACK_WEBHOOK_URLS = {
+        'server': LOG_SLACK_WEBHOOK_URL,
+        'client': LOG_SLACK_WEBHOOK_URL,
+        'payment': LOG_SLACK_WEBHOOK_URL,
+        'payment-client': LOG_SLACK_WEBHOOK_URL,
+    }
 
 LOGGING = {
     'version': 1,
