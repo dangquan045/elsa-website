@@ -11,7 +11,7 @@ import os
 from ..commons.scheduler import sched
 from .token_handler import TokenHandler
 
-logging.basicConfig()
+# logging.basicConfig()
 logging.getLogger('apscheduler').setLevel(logging.WARNING)
 
 

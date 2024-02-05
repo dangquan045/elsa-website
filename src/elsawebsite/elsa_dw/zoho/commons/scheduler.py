@@ -2,7 +2,7 @@ import logging
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
-logging.basicConfig()
+# logging.basicConfig()
 logging.getLogger('apscheduler').setLevel(logging.WARNING)
 
 
