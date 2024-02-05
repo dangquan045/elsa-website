@@ -100,7 +100,7 @@ level_string = {
 
 
 class ELSALog:
-    def log(self, level, message, extra={}, db=False, console=True, sentry=True, slack=False):
+    def log(self, level, message, extra={}, db=False, console=True, sentry=False, slack=False):
         print('slack', slack)
         try:
             cl, exc, tb = sys.exc_info()

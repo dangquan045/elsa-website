@@ -22,7 +22,7 @@ def trigger_error(request):
 @create_log_context_decorator_for_class(scope='api', logger=__name__, slack_channel='server')
 class Error(View):
     def get(self, request):
-        self.set_user('hung.vu')
+        self.set_user({'email': 'hung.vu@elsanow.io', 'id': 'hung.vu', 'username': 'hung vu'})
         try:
             division_by_zero = 1 / 0
         except:
@@ -30,8 +30,8 @@ class Error(View):
                 'purpose': 'test'
             }
             # Move json context to decorator, call it extra data here
-            msg = build_message('warning', function_name='division_by_zero', step_purpose='test exception')
-            ELSALog().warning(msg, extra=extra_info, slack=True)
+            msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception')
+            ELSALog().critical(msg, extra=extra_info, slack=True, db=True)
 
 
 urlpatterns = [
