@@ -89,8 +89,8 @@ def create_log_context_decorator_for_class(scope='all', logger='', slack_channel
 
             @staticmethod
             def set_user(user):
-                ctx_user.set(user)
-                set_user({'user': user})
+                ctx_user.set(user.get('email') or user.get('id') or user.get('username'))
+                set_user(user)
 
             def set_request_context(self, request):
                 ctx_request.set(get_request_data(request))
