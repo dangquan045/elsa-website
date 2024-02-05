@@ -79,6 +79,9 @@ class ShopeeOrder(PaymentOrder):
 class PaypalVietnamOrder(PaymentOrder):
     pass
 
+class PaypalIndoOrder(PaymentOrder):
+    pass
+
 
 class PaypalTaiwanOrder(PaymentOrder):
     pass

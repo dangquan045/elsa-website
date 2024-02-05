@@ -302,6 +302,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
     }
     if prevent_multiple_free:
         payload['prevent_multiple_free'] = True
+    logger.info(f"[create_new_voucher() -- payload {payload}]")
     signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
                          json.dumps(payload).encode(), hashlib.sha256).hexdigest()
     url = settings.NEW_VOUCHER_CREATION_URL
