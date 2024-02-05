@@ -415,6 +415,15 @@ class ELSAAIAPI(SpeechAPI):
 class ELSAAIAPICHECKIN(ELSAAIAPI):
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
+        limit = self.get_limit()
+        if not limit.get('open_elsa_ai_api'):
+            return JsonResponse({
+                "success": False,
+                'status': 'stop',
+                "error_code": "STOP",
+                "msg": "Service is under maintenance"
+            })
+        # with sentry_sdk.start_transaction(op="task", name="ELSA AI"):
         ts = int(time.time())
         max_age = 300  # 5 mins
         user_ip = real_ip(request)

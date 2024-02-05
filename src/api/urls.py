@@ -1,19 +1,42 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
+from django.views import View
 from ratelimit.decorators import ratelimit
 
 from api import views, views_assessment_test, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, \
     views_proxy, views_payment_integration, views_payment_check, views_crm
 from api.views_test import aff_test
+from logs.context import create_log_context_decorator_for_class
+from logs.logger import ELSALog
+from logs.message import build_message
 
 
 def trigger_error(request):
-    division_by_zero = 1 / 0
+    try:
+        division_by_zero = 1 / 0
+    except:
+        ELSALog().critical('trigger_error')
+
+
+@create_log_context_decorator_for_class(scope='api', logger=__name__, slack_channel='server')
+class Error(View):
+    def get(self, request):
+        self.set_user('hung.vu')
+        try:
+            division_by_zero = 1 / 0
+        except:
+            extra_info = {
+                'purpose': 'test'
+            }
+            # Move json context to decorator, call it extra data here
+            msg = build_message('warning', function_name='division_by_zero', step_purpose='test exception')
+            ELSALog().warning(msg, extra=extra_info, slack=True)
 
 
 urlpatterns = [
-    url('sentry-debug/', trigger_error),
+    # url('sentry-debug/', trigger_error),
+    url('sentry-debug/', Error.as_view(), name="error"),
     url('aff-test', aff_test),
     # url(r"^ss/query/(?P<job_id>.*)/$", ai_api.SilentListener.as_view(), name="ss-get"),
     # url(r"^ss/submit$", ai_api.SilentListener.as_view(), name="ss-post"),

@@ -129,6 +129,7 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     "speech_analyzer.apps.SAConfig",
     'djmoney',
+    "logs.apps.LogsConfig",
 ]
 
 # MIDDLEWARE_CLASSES = [
@@ -269,6 +270,12 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGDNA_ENABLED = True
 LOGDNA_INGESTION_KEY = os.getenv('LOGDNA_INGESTION_KEY')
 LOG_SLACK_WEBHOOK_URL = os.getenv('LOG_SLACK_WEBHOOK_URL')
+LOG_SLACK_WEBHOOK_URLS = {
+    'server': LOG_SLACK_WEBHOOK_URL,
+    'client': LOG_SLACK_WEBHOOK_URL,
+    'payment': LOG_SLACK_WEBHOOK_URL,
+    'payment-client': LOG_SLACK_WEBHOOK_URL,
+}
 
 LOGGING = {
     'version': 1,
@@ -286,15 +293,6 @@ LOGGING = {
                     'level': 'ERROR',
                     'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
                 },
-            # 'logdna': {
-            # 	'level': logging.DEBUG,
-            # 	'class': 'logging.handlers.LogDNAHandler',
-            # 	'key': LOGDNA_INGESTION_KEY,
-            # 	'options': {
-            # 		'app': 'website',
-            # 		'index_meta': True,
-            # 	},
-            # },
             "console": {
                 "level": "DEBUG",
                 "class": "logging.StreamHandler",
@@ -317,12 +315,23 @@ LOGGING = {
             # 	'level': 'DEBUG',
             # 	'handlers': ['console'],
             # }
+            "elsawebsite": {
+                "handlers": ["console"],
+                "level": "DEBUG",
+                'propagate': False,
+            },
+            "api": {
+                "handlers": ["console"],
+                "level": "DEBUG",
+                'propagate': False,
+            },
         },
 }  # if not DEBUG else {}
 
 # if not DEBUG and not LOGDNA_ENABLED:
 # 	LOGGING['handlers'].pop('logdna')
 # 	LOGGING['loggers'].pop('')
+ALLOW_LOGGING_SCOPES = ['payment', 'client-payment', 'login', 'api']
 
 sentry_sdk.init(
     dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
