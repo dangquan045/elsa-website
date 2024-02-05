@@ -31,7 +31,7 @@ class Error(View):
             }
             # Move json context to decorator, call it extra data here
             msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception')
-            ELSALog().critical(msg, extra=extra_info, slack=True, db=True)
+            ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
 
 
 urlpatterns = [
