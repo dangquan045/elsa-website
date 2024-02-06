@@ -18,11 +18,13 @@ with open(settings.PRICE_FILE, 'r') as _data:
     except:
         raise
 
-s3 = boto3.client(
-    "s3", region_name="us-west-2",
-    aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-    aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
-)
+s3 = None
+if settings.AWS_SECRET_ACCESS_KEY:
+    s3 = boto3.client(
+        "s3", region_name="us-west-2",
+        aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+        aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+    )
 
 
 def is_exist(key):
@@ -268,7 +270,8 @@ def update_price_data():
 
 def get_file(filename, bucket, key):
     try:
-        s3.download_file(bucket, key, filename)
+        if s3:
+            s3.download_file(bucket, key, filename)
     except:
         logger.exception('download s3 file')
     with open(filename, 'r') as data:

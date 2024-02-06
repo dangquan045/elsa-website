@@ -165,7 +165,7 @@ class Logit(View):
             'payload': json.dumps({'main_text': message, 'attachments': attachments}),
         }
 
-        webhook_url = settings.LOG_SLACK_WEBHOOK_URL
+        webhook_url = settings.LOG_SLACK_WEBHOOK_URLS['client']
         if webhook_url:
             r = requests.post(webhook_url, data=data)
 
