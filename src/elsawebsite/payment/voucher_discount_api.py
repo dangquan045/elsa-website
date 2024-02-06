@@ -58,9 +58,9 @@ class DiscountAPI(BaseLeadView):
             else:
                 _ratio = self.get_cc_ration(data['currency'], 'VND')
             data['crm_amount'] = int(data['new_price'] * _ratio)
-            data['amount_dict'] = {name: int(_dict_tmp[name][1] * _ratio) for name in _dict_tmp}
+            data['amount_dict'] = {name: int((_dict_tmp[name][1] - unused_money) * _ratio) for name in _dict_tmp}
         else:
-            data['amount_dict'] = {name: int(round(_dict_tmp[name][1], -3)) for name in _dict_tmp}
+            data['amount_dict'] = {name: int(round(_dict_tmp[name][1], -3) - unused_money) for name in _dict_tmp}
 
         if data['type'] == 'LEAD':
             self.update_crm_lead(data)
