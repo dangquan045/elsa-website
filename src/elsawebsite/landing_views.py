@@ -2,6 +2,7 @@ import json
 import logging
 
 from django.conf import settings
+from django.http import HttpResponseNotFound
 from django.shortcuts import render
 from django.views import View
 
@@ -176,6 +177,7 @@ class BaseLandingView(View):
         prices = self.get_prices(request)
         currency = self.currency
         memberships = self._get_memberships(request)
+        # return HttpResponseNotFound('<h1>Promotion stopped</h1>')
         return render(request,
                       self._get_template(request),
                       {
