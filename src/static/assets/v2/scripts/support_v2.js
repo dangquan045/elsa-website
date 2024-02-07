@@ -54,10 +54,12 @@ var paymentEventsTracking = async function (eventName, amount=null, errorCode=nu
     sendGTMEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
 }
 
-var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null) => {
+var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
+        const url = new URL(window.location.href);
+        const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
@@ -76,19 +78,32 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
         if (loginOption) {
             event_properties.login_option = loginOption;
         }
+        if (amount) {
+            event_properties.amount = amount;
+        }
+        if (errorCode) {
+            event_properties.error_code = errorCode;
+        }
+        if (errorMessage) {
+            event_properties.error_message = errorMessage;
+        }
+        if (promocode) {
+            event_properties.promocode = promocode;
+        }
         if (window.AppsFlyerSdkObject) {
             window.AF('pba', 'event', { eventType: 'EVENT', eventName: eventName, eventValue: event_properties });
         }
     } catch (e) {
         console.error(e);
-    }
-    
+    }  
 };
 
 var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
+        const url = new URL(window.location.href);
+        const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {
             url: window.location.href,
             device_category: device_type,
@@ -115,7 +130,9 @@ var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, l
         if (errorMessage) {
             event_properties.error_message = errorMessage;
         }
-
+        if (promocode) {
+            event_properties.promocode = promocode;
+        }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
             'event': eventName,
