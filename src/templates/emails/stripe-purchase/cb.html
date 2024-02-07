@@ -92,7 +92,7 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{{ name }}</b>,
+                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
                                             <br>
                                             <br>
                                             Get the most out of your Conversation Bundle by using the features below:
@@ -366,9 +366,9 @@
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
                                         Prefer not to receive these updates? 
-                                        <a href="{{${set_user_to_unsubscribed_url}}}" style="color: #B3B3B3;
+                                        <a href="#0" style="color: #B3B3B3;
                                         text-decoration-line: underline;">
-                                            Unsubscribe here
+                                            Unsubscribe
                                         </a> 
                                     </p>
                                 </td>
@@ -424,7 +424,7 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{{ name }}</b>,
+                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
                                             <br>
                                             <br>
                                             Get the most out of your Conversation Bundle by using the features below:
@@ -702,9 +702,9 @@
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
                                         Prefer not to receive these updates? 
-                                        <a href="{{${set_user_to_unsubscribed_url}}}" style="color: #B3B3B3;
+                                        <a href="#0" style="color: #B3B3B3;
                                         text-decoration-line: underline;">
-                                            Unsubscribe here
+                                            Unsubscribe
                                         </a> 
                                     </p>
                                 </td>

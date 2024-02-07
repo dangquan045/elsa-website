@@ -92,13 +92,13 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{{ name }}</b>,
+                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
                                             <br>
                                             <br>
                                             Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
                                             <br>
                                             <br>
-                                            Your free 7-day trial of ELSA Premium starts on MMMM DD, YYYY and will allow you to access special features on ELSA Premium including:
+                                            Your free 7-day trial of ELSA Premium starts on {{ start_trial_date }} and will allow you to access special features on ELSA Premium including:
                                             </p>
                                     </td>
                                 </tr>
@@ -278,7 +278,7 @@
                                         line-height: 22px;
                                         padding: 16px 48px;
                                         margin: 0;">
-                                            Your annual subscription will start on <b>MMMM DD, YYYY.</b> If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>MMMM DD, YYYY</b> to ensure you are not charged.
+                                            Your annual subscription will start on <b>{{end_trial_date}}</b> If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
                                             <br>
                                             <br>
                                             For more details on how to cancel the subscriptions, click 
@@ -434,9 +434,9 @@
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
                                         Prefer not to receive these updates? 
-                                        <a href="{{${set_user_to_unsubscribed_url}}}" style="color: #B3B3B3;
+                                        <a href="#0" style="color: #B3B3B3;
                                         text-decoration-line: underline;">
-                                            Unsubscribe here
+                                            Unsubscribe
                                         </a> 
                                     </p>
                                 </td>
@@ -492,13 +492,13 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{{ name }}</b>,
+                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
                                             <br>
                                             <br>
                                             Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
                                             <br>
                                             <br>
-                                            Your free 7-day trial of ELSA Premium starts on MMMM DD, YYYY and will allow you to access special features on ELSA Premium including:
+                                            Your free 7-day trial of ELSA Premium starts on {{ start_trial_date }} and will allow you to access special features on ELSA Premium including:
                                         </p>
                                     </td>
                                     
@@ -624,7 +624,7 @@
                                         line-height: 18px;
                                         padding: 8px 16px;
                                         margin: 0;">
-                                            Your annual subscription will start on <b>MMMM DD, YYYY.</b> If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>MMMM DD, YYYY</b> to ensure you are not charged.
+                                            Your annual subscription will start on <b>{{end_trial_date}}</b> If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
                                             <br>
                                             <br>
                                             For more details on how to cancel the subscriptions, click 
@@ -783,9 +783,9 @@
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
                                         Prefer not to receive these updates? 
-                                        <a href="{{${set_user_to_unsubscribed_url}}}" style="color: #B3B3B3;
+                                        <a href="#0" style="color: #B3B3B3;
                                         text-decoration-line: underline;">
-                                            Unsubscribe here
+                                            Unsubscribe
                                         </a> 
                                     </p>
                                 </td>
