@@ -295,22 +295,27 @@ class StripeSubNotify(BaseStripePayment):
             subject = f'{mapp.get(product_type, "ELSA Pro")} Purchase Confirmation'
         if product_type == 'premium':
             if event == 'TrialStarted':
-                template = 'sub-stripe-trial-premium'
+                # template = 'sub-stripe-trial-premium'
+                template = 'stripe-purchase/premium-trial'
             elif event == 'NewSubscription':
                 # template = 'sub-stripe-new-premium'
-                template = 'premium/en'
+                # template = 'premium/en'
+                template = 'stripe-purchase/premium-sub'
                 subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
         elif product_type == 'ai_role_play_sa':
             #  TODO: template trial for ai_role_play_sa
             if event == 'NewSubscription':
                 # template = 'sub-stripe-new-premium'
-                template = 'premium/en'
+                # template = 'premium/en'
+                template = 'stripe-purchase/cb'
                 subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
         else:
             if event == 'TrialStarted':
-                template = 'sub-stripe-trial'
+                # template = 'sub-stripe-trial'
+                template = 'stripe-purchase/pro-trial'
             elif event == 'NewSubscription':
-                template = 'sub-stripe-new'
+                # template = 'sub-stripe-new'
+                template = 'stripe-purchase/pro-sub'
         return subject, template
 
     def post(self, request):
@@ -704,13 +709,16 @@ class StripeNotify(BaseStripePayment):
                         subject = f'{package_name} Purchase Confirmation'
                     except:
                         logger.exception('get_package_name')
-                    template = 'onetime-stripe-en'
-                    if product_type == 'premium' or product_type == 'ai_role_play_sa':
-                        template = 'premium/en'
-                        if product_type == 'premium':
-                            subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
-                        else:
-                            subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
+                    # template = 'onetime-stripe-en'
+                    template = 'stripe-purchase/pro-lifetime'
+                    # if product_type == 'premium' or product_type == 'ai_role_play_sa':
+                        # template = 'premium/en'
+                    if product_type == 'premium':
+                        template =  'stripe-purchase/premium-sub'
+                        subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
+                    elif product_type == 'ai_role_play_sa':
+                        template = 'stripe-purchase/cb'
+                        subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
                     self.send_email_sub_stripe(name, c_email, template, subject,
                                                **{
                                                'product_type': product_type,
