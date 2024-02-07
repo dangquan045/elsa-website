@@ -600,7 +600,7 @@
                     // allow sentry to load
                     try {
                         if (typeof window.sentryLogException === 'function') {
-                            window.sentryLogException(err)
+                            window.sentryLogException(e)
                         }
                     } catch (error) {}
                 }, 2000)
@@ -640,7 +640,7 @@
                     // allow sentry to load
                     try {
                         if (typeof window.sentryLogException === 'function') {
-                            window.sentryLogException(err)
+                            window.sentryLogException(e)
                         }
                     } catch (error) {}
                 }, 2000)
@@ -649,7 +649,7 @@
         };
     </script>
     <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
-    <script src="{% static "assets/js/tool/sentry.js" %}?t=1539184856"></script>
+    <script src="{% static "assets/js/tool/sentry.js" %}?v=1.0"></script>
     <script>
         var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
         if(width >= 840) {
