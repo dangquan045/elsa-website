@@ -276,7 +276,7 @@
                                         line-height: 22px;
                                         padding: 16px 48px;
                                         margin: 0;">
-                                            Keep in mind, your ELSA Premium access is set to renew on <b>{{ next_bill_date }}</b>
+                                            {% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>{% endif %}
                                             <br>
                                             <br>
                                             If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
@@ -311,12 +311,11 @@
                                     font-size: 14px;
                                     font-style: normal;
                                     font-weight: 400;
-                                    line-height: 22px;margin: 0;text-align:left">
-                                        Sent with 
+                                    line-height: 22px;margin: 0;text-align:left">Sent with 
                                         <span style="color:red">♥</span> 
                                         from ELSA
                                         <br>
-                                        📍121 Day Street, San Francisco, CA 94131, USA
+                                        <span style="color:#B3B3B3">📍121 Day Street, San Francisco, CA 94131</span>
                                     </p>
                                 </td>
                                 <td>
@@ -434,11 +433,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? 
-                                        <a href={{unsubscribe}} style="color: #B3B3B3;
-                                        text-decoration-line: underline;">
-                                            Unsubscribe here
-                                        </a> 
+                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>
@@ -680,7 +676,7 @@
                                         line-height: 18px;
                                         padding: 8px 16px;
                                         margin: 0;">
-                                            Keep in mind, your ELSA Premium access is set to renew on <b>{{ next_bill_date }}</b>
+                                            {% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>{% endif %}
                                             <br>
                                             <br>
                                             If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
@@ -715,12 +711,11 @@
                                     font-size: 12px;
                                     font-style: normal;
                                     font-weight: 400;
-                                    line-height: 18px;margin: 0;text-align:center">
-                                        Sent with 
+                                    line-height: 18px;margin: 0;text-align:center">Sent with 
                                         <span style="color:red">♥</span> 
                                         from ELSA
                                         <br>
-                                        📍121 Day Street, San Francisco, CA 94131, USA
+                                        <span style="color:#B3B3B3">📍121 Day Street, San Francisco, CA 94131</span>
                                     </p>
                                 </td>
                             </tr>
@@ -841,11 +836,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? 
-                                        <a href={{unsubscribe}} style="color: #B3B3B3;
-                                        text-decoration-line: underline;">
-                                            Unsubscribe
-                                        </a> 
+                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>
