@@ -5,7 +5,7 @@ from ratelimit.decorators import ratelimit
 
 from api import views, views_assessment_test, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, \
-    views_proxy, views_payment_integration, views_payment_check, views_crm
+    views_proxy, views_payment_integration, views_payment_check, views_crm, monitoring
 from api.views_test import aff_test
 from logs.context import create_log_context_decorator_for_class
 from logs.logger import ELSALog
@@ -38,6 +38,9 @@ urlpatterns = [
     # url('sentry-debug/', trigger_error),
     url('sentry-debug/', Error.as_view(), name="error"),
     url('aff-test', aff_test),
+    # ---- Availability
+    url('cron/available', monitoring.AvailableAPI.as_view(), name="available"),
+    # -------------------------------
     # url(r"^ss/query/(?P<job_id>.*)/$", ai_api.SilentListener.as_view(), name="ss-get"),
     # url(r"^ss/submit$", ai_api.SilentListener.as_view(), name="ss-post"),
     # url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
