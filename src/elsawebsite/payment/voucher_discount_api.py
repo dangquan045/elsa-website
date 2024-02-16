@@ -28,7 +28,7 @@ from elsawebsite.utils.gotit_api import GotItAPI
 from elsawebsite.utils.sodexo_api import SodexoAPI
 from elsawebsite.crm_views import PaymentCOD, BaseLeadView
 
-DEFAULT_PREFIX = 'TELVI'
+DEFAULT_PREFIX = 'VNTEL'
 
 
 logger = logging.getLogger(__name__)
@@ -1167,7 +1167,7 @@ class ChatbotPayment(DiscountAPI):
         data = {
             'messenger_user_id': messenger_user_id,  # Thís one is key id
             'voucher': request.GET.get('voucher', ''),
-            'discount_code': request.GET.get('discount_code', 'TELVI'),
+            'discount_code': request.GET.get('discount_code', 'VNTEL'),
             'lead_source': 'CB_Direct',  # Default is `CB_Direct`
             'membership': request.GET.get('membership') or 'lifetime_membership',
             'price': int(request.GET.get('price', 1995000)),

@@ -262,7 +262,7 @@ class FPTGetCode(ZohoCODStageChange):
         #     subprefix = '2Y'
 
         # prefix = 'TELVI01%s' % subprefix
-        prefix = 'TELVI'
+        prefix = 'VNTEL'
         quantity = 1
         # discount_percent = discount[membership_param]
         discount_percent = 0
