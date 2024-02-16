@@ -71,7 +71,7 @@ class Gsheet(models.Model):
 
     @classmethod
     def get_by_email(cls, email):
-        return cls.objects.filter(id=email, flag=False)
+        return cls.objects.filter(email=email, flag=False)
 
     @classmethod
     def get_fail_cases(cls):

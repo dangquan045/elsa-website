@@ -22,7 +22,7 @@ NON_COD_PAYMENT = '/payment/payment-noncod'
 VN_AFFILIATE_PAYMENT = '/payment/new-payment-vn-aff'
 # NO_ONLINE_PAYMENT = '/payment/new-payment-no-online'
 NO_TRACKING_PAYMENT = '/payment/new-payment-discount'
-DEFAULT_PREFIX = 'TELVI'
+DEFAULT_PREFIX = 'VNTEL'
 
 
 def _format_number(num):
