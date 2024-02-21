@@ -27,10 +27,11 @@ class Error(View):
             division_by_zero = 1 / 0
         except:
             extra_info = {
-                'purpose': 'test'
+                'anything': 'useful'
             }
             # Move json context to decorator, call it extra data here
-            msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception')
+            msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception',
+                                message='it may be a typo error')
             ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
 
 
