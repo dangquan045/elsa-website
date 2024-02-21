@@ -2562,7 +2562,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
-            logger.info(f"PayPal-Vietnam capture order_id: {data_request.get("order_id")}")
+            logger.info(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
             extend_obj = self.process(request, response)
             response.update(extend_obj)
