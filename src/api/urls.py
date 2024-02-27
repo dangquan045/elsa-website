@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.views import View
 from ratelimit.decorators import ratelimit
 
-from api import views, views_assessment_test, views_fundiin, views_cron, views_campaign, views_report, \
+from api import views, views_internal, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, \
     views_proxy, views_payment_integration, views_payment_check, views_crm, monitoring
 from api.views_test import aff_test
@@ -140,4 +140,5 @@ urlpatterns = [
     url(r"^crm-reason-v2-change$", views_crm.WebhookZohoCrmReasonV2Change.as_view(), name="crm-reason-v2-change"),
     url(r"^get-combo-by-ids$", views.GetComboByIds.as_view(), name="get-combo-by-ids"),
     url(r"^clear-record-cache$", views.ClearMemCache.as_view(), name="clear-record-cache"),
+    url(r"^get-order-info$", views_internal.GetOrderInfo.as_view(), name="get-order-info"),
 ]

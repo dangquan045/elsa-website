@@ -1,12 +1,12 @@
 import hashlib
 import hmac
-
+import json
 import requests
 from django.conf import settings
 from django.http import HttpResponse
 from django.template import Template, RequestContext
 from django.views import View
-
+from elsawebsite.utils import payment_portal
 from elsawebsite.utils import voucher_util
 from payoo.models import MomoOrder
 
@@ -154,3 +154,50 @@ class CheckMomo(View):
                             f'{self.post_form.format(transaction_id=tx)}'
                             )
         return HttpResponse(template.render(RequestContext(request)))
+
+class GetOrderInfo(View):
+    _model = None
+    id_form = '<h3>Please make sure payment was successful then input 2c2p Order ID to re-run</h3>' \
+              '<form method="GET">' \
+              '<p><label for="order_id">Order ID</label>: ' \
+              '<input type="text" name="order_id"></p>' \
+              '<div><label for="method">Payment method</label>: ' \
+              '<select name="method">' \
+                '<option value="">Method...</option>' \
+                '<option value="payoo">Payoo</option>' \
+                '<option value="momo">Momo</option>' \
+                '<option value="Shopee">Shopee</option>' \
+                '<option value="th2c2p">2C2P Thailand</option>' \
+                '<option value="id2c2p">2C2P Indonesia</option>' \
+                '<option value="paypal_th">Paypal Thailand</option>' \
+                '<option value="paypal_id">Paypal Indonesia</option>' \
+                '<option value="paypal_tw">Paypal Taiwan</option>' \
+              '</select></div>' \
+              '<input type="submit" name="submit">' \
+              '</form>'
+
+    def get(self, request):
+        order_id = request.GET.get('order_id')
+        method = request.GET.get('method')
+        if not order_id or not method:
+            template = Template(self.id_form)
+            return HttpResponse(template.render(RequestContext(request)))
+        # TODO: check order status (call 2c2p api)
+        if method == "paypal_th":
+            self._model = payment_portal.PaypalVietnamTweak
+        elif method == "paypal_id":
+            self._model = payment_portal.PaypalIndoTweak
+        elif method == "paypal_tw":
+            self._model = payment_portal.PaypalTaiwanTweak
+        elif method == "momo":
+            self._model = payment_portal.MomoTweak
+        elif method == "payoo":
+            self._model = payment_portal.PayooTweak
+        elif method == "shopee":
+            self._model = payment_portal.ShopeeTweak
+        elif method == "th2c2p":
+            self._model = payment_portal.My2C2PVietnamTweak
+        elif method == "id2c2p":
+            self._model = payment_portal.My2C2PIndoTweak
+        order_data = self._model.get_data(order_id)
+        return HttpResponse(json.dumps(order_data), content_type="application/json")
