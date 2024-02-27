@@ -2562,12 +2562,14 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
+            logger.info(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
             extend_obj = self.process(request, response)
             response.update(extend_obj)
+            logger.info(f"Paypal-Vietnam capture result: {response}")
             return JsonResponse(data=response)
-        except:
-            logger.exception(f'{self._method} Post :: {data_request}')
+        except Exception as e:
+            logger.exception(f'{self._method}. Post :: {data_request}. Exception: {str(e)}')
             return HttpResponse(400)
 
 class PaypalTaiwanReturn(PaypalVietnamReturn):
