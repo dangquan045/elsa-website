@@ -92,7 +92,7 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             Get the most out of ELSA AI and your Premium membership by using the features below:
@@ -276,7 +276,7 @@
                                         line-height: 22px;
                                         padding: 16px 48px;
                                         margin: 0;">
-                                            {% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>{% endif %}
+                                            {% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>.{% endif %}
                                             <br>
                                             <br>
                                             If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
@@ -433,7 +433,7 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
                                         text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
@@ -489,7 +489,7 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             Get the most out of ELSA AI and your Premium membership by using the features below:
@@ -646,7 +646,7 @@
                                             color: #FFF;
                                             text-align: center;
                                             font-family: 'SF Pro Rounded';
-                                            font-size: 20px;
+                                            font-size: 18px;
                                             font-style: normal;
                                             font-weight: 700;
                                             line-height: normal;
@@ -676,7 +676,7 @@
                                         line-height: 18px;
                                         padding: 8px 16px;
                                         margin: 0;">
-                                            {% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>{% endif %}
+                                            {% if next_bill_date %}  Keep in mind, <b>your ELSA Premium access is set to renew on {{ next_bill_date }}</b>.{% endif %}
                                             <br>
                                             <br>
                                             If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
@@ -836,8 +836,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                            text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>

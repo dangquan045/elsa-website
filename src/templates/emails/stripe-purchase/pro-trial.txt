@@ -1,7 +1,7 @@
 
 Thank you for joining ELSA Pro!
 
-Hi {% if name|length > 0 %} {{ name }} {% else %} there {% endif %},
+Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
 
 Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
 

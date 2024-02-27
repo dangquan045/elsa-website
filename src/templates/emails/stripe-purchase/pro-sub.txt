@@ -1,7 +1,7 @@
 
 Thank you for joining ELSA Pro!
 
-Hi {% if name|length > 0 %} {{ name }} {% else %} there {% endif %},
+Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
 
 We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey. Our aim is to support you in making the most of your ELSA Pro subscription, set to renew on {{ next_bill_date }}.
 

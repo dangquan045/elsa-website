@@ -1,7 +1,7 @@
 
 Thank you for joining ELSA Premium!
 
-Hi {% if name|length > 0 %} {{ name }} {% else %} there {% endif %},
+Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
 
 Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
 
@@ -32,7 +32,7 @@ Get Live Feedback With Speech Analyzer
 
     TRY SPEECH ANALYZER [https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_trial_confirmation]
 
-Your annual subscription will start on {{end_trial_date}} If you wish to stop your recurring payment, you can cancel your subscription anytime before {{end_trial_date}} to ensure you are not charged.
+Your annual subscription will start on {{end_trial_date}}. If you wish to stop your recurring payment, you can cancel your subscription anytime before {{end_trial_date}} to ensure you are not charged.
 
 For more details on how to cancel the subscriptions, click here [https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid]
 for Android and here [https://support.apple.com/en-vn/HT202039] for Apple.

@@ -1,7 +1,7 @@
 
 Thank you for joining ELSA Premium!
 
-Hi {% if name|length > 0 %} {{ name }} {% else %} there {% endif %},
+Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
 
 Get the most out of ELSA AI and your Premium membership by using the features below:
 

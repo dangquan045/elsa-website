@@ -92,7 +92,7 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             Get the most out of your Conversation Bundle by using the features below:
@@ -364,8 +364,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                            text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>
@@ -420,7 +420,7 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             Get the most out of your Conversation Bundle by using the features below:
@@ -519,7 +519,7 @@
                                             color: #FFF;
                                             text-align: center;
                                             font-family: 'SF Pro Rounded';
-                                            font-size: 20px;
+                                            font-size: 18px;
                                             font-style: normal;
                                             font-weight: 700;
                                             line-height: normal;
@@ -696,8 +696,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                            text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>

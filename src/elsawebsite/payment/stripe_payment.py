@@ -455,7 +455,6 @@ class StripeSubNotify(BaseStripePayment):
                                                 product_type=product_type,
                                                 notification_data=body)
         logger.info(f'SAMAH2 product_type: {product_type}')
-        logger.info(f'SAMAH2 package_name: {membership_name}')
         logger.info(f'SAMAH2 membership: {membership}')
         return HttpResponse(json.dumps(body), content_type='application/json')
 
@@ -716,18 +715,15 @@ class StripeNotify(BaseStripePayment):
                     package_name = 'ELSA Pro+Speech Analyzer'
                     try:
                         package_name = self.get_package_name(membership)
-                        subject = f'{package_name} Purchase Confirmation'
                     except:
                         logger.exception('get_package_name')
                     # template = 'onetime-stripe-en'
-                    logger.info(f'SAMAH1 product_type: {product_type}')
-                    logger.info(f'SAMAH1 package_name: {package_name}')
-                    if product_type == 'pro' and package_name == 'Lifetime membership':
-                        template = 'stripe-purchase/pro-lifetime'
+                    # write code if string package_name includes Lifetime string change subject to Lifetime Access Granted
+                    if 'Lifetime' in package_name:
                         subject = 'Lifetime Access Granted: Welcome to ELSA Pro family!'
                     else:
-                        template = 'stripe-purchase/pro-sub'
-                        subject = 'Welcome to the ELSA Pro family!'
+                        subject = 'Welcome to ELSA Pro family!'
+                    template = 'stripe-purchase/pro-onetime'
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
                     if product_type == 'premium':

@@ -76,7 +76,7 @@
                                         <span style="color: #008CFF;text-align: center;font-family: 'SF Pro Rounded';font-size: 40px;font-style: normal;font-weight: 700;line-height: normal;">
                                             Thank you for joining
                                             <br>
-                                            ELSA Pro Lifetime!
+                                            ELSA Pro{% if 'Lifetime' in package_name %} Lifetime! {% endif %}
                                         </span>
                                     </td>
                                 </tr>
@@ -92,7 +92,7 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey.
@@ -382,7 +382,7 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
                                         text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
@@ -422,7 +422,7 @@
                                         <span style="color: #008CFF;text-align: center;font-family: 'SF Pro Rounded';font-size: 24px;font-style: normal;font-weight: 700;line-height: normal;">
                                             Thank you for joining
                                             <br>
-                                            ELSA Pro Lifetime!
+                                            ELSA Pro{% if 'Lifetime' in package_name %} Lifetime!{% endif %}
                                         </span>
                                     </td>
                                 </tr>
@@ -438,7 +438,7 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            <b>{% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey.
@@ -732,7 +732,7 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
                                         text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>

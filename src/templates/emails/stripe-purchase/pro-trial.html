@@ -92,7 +92,7 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
@@ -228,7 +228,7 @@
                                         line-height: 22px;
                                         padding: 16px 48px;
                                         margin: 0;">
-                                            Your annual subscription will start on <b>{{end_trial_date}}</b> If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
+                                            Your annual subscription will start on <b>{{end_trial_date}}</b>. If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
                                             <br>
                                             <br>
                                             For more details on how to cancel the subscriptions, click 
@@ -382,8 +382,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                            text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>
@@ -438,7 +438,7 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
                                             Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
@@ -575,7 +575,7 @@
                                         line-height: 18px;
                                         padding: 8px 16px;
                                         margin: 0;">
-                                            Your annual subscription will start on <b>{{end_trial_date}}</b> If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
+                                            Your annual subscription will start on <b>{{end_trial_date}}</b>. If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
                                             <br>
                                             <br>
                                             For more details on how to cancel the subscriptions, click 
@@ -732,8 +732,8 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                            text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
                             </tr>

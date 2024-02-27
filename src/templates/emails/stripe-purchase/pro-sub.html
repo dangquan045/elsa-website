@@ -92,10 +92,10 @@
                                         margin: 0;
                                         padding: 0 48px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
-                                            We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey. Our aim is to support you in making the most of your ELSA Pro subscription, set to renew on <b>{{ next_bill_date }}</b>
+                                            We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey. Our aim is to support you in making the most of your ELSA Pro subscription{% if next_bill_date %}, set to renew on <b>{{ next_bill_date }}</b>{% endif %}.
                                             <br>
                                             <br>
                                             To get started, explore some of the fantastic features now fully available to you on ELSA Pro:
@@ -382,7 +382,7 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
                                         text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
@@ -438,10 +438,10 @@
                                         margin: 0;
                                         padding: 0 16px;">
                                             Hi 
-                                            <b>{% if name|length > 0 %} {{ name }} {% else %} there {% endif %}</b>,
+                                            {% if name|length > 0 %} <b>{{ name }}</b> {% else %} there{% endif %},
                                             <br>
                                             <br>
-                                            We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey. Our aim is to support you in making the most of your ELSA Pro subscription, set to renew on <b>{{ next_bill_date }}</b>
+                                            We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey. Our aim is to support you in making the most of your ELSA Pro subscription{% if next_bill_date %}, set to renew on <b>{{ next_bill_date }}</b>{% endif %}.
                                             <br>
                                             <br>
                                             To get started, explore some of the fantastic features now fully available to you on ELSA Pro:
@@ -732,7 +732,7 @@
                                     margin: 0;">
                                         You've received this email as a valued user of the ELSA app.
                                         <br>
-                                        Prefer not to receive these updates? <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
                                         text-decoration-line: underline;"></a> 
                                     </p>
                                 </td>
