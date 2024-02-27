@@ -345,15 +345,12 @@ class StripeSubNotify(BaseStripePayment):
         product_type = data.get('product_type')
         try:
             payment_info, extra, order_data = all_data['order_info'], all_data['extra'] or {}, all_data.get('data', {})
-            logger.info(f'samah3: {order_data}')
         except:
             logger.warning(f're-new cases: order_no {order_no} missing country, language request body: {body}')
             payment_info = self._tweak.get_user_info(order_no)
-            logger.info(f'samah2: {payment_info}')
             extra = {}
             order_data = {}
         if order_data and order_data.get('crm_id'):  # new way (not work for renew cases - old data)
-            logger.info(f'samah1: {order_data}')
             name = order_data.get('name', '')
             crm_id = order_data.get('crm_id', '')
             membership = order_data.get('membership', '')
@@ -367,9 +364,7 @@ class StripeSubNotify(BaseStripePayment):
             try:
                 crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source, *args = \
                     payment_info
-                logger.info(f'samah4: {name}')
             except:
-                logger.info(f'samah5: {body}')
                 raise ValueError(f'Unpack payment info fail:'
                                  f' crm_id, membership, phone, c_email, discount_code, price_reducing_code, '
                                  f'data_type, name, lead_source = {payment_info} \n'
@@ -454,8 +449,6 @@ class StripeSubNotify(BaseStripePayment):
                                                 device, method, payment_info, event, language=language,
                                                 product_type=product_type,
                                                 notification_data=body)
-        logger.info(f'SAMAH2 product_type: {product_type}')
-        logger.info(f'SAMAH2 membership: {membership}')
         return HttpResponse(json.dumps(body), content_type='application/json')
 
 
