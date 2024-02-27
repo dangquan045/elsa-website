@@ -276,22 +276,26 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-            price_catalog = request.GET.get('_price_catalog_', '')
+            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', '')
             catalog_json_paywall = {}
             available_langs = ''
             promo_code_check = {}
             prices_2nd = {}
-            if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
+
+            if template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
+                price_catalog = True
                 translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
                     set_lang(request, lang=user_language)
-                if promo_code and template == 'promo_campaigns/promo_code/promo_template.html':
-                    catalog_json_paywall = self.get_catalog_json_paywall_promo_code(influencer_id, country, promo_code=promo_code, lang=user_language)
-                    if catalog_json_paywall and catalog_json_paywall.get('promo') and len(catalog_json_paywall.get('catalogs', [])) > 0:
-                        promo_code_check = catalog_json_paywall.get('promo')
-                        # TODO: check end_date and start_date
-                        # if promo_code_check.end_date and promo_code_check.start_date
+                available_langs = ','.join(translated_lang)
+            if promo_code and template == 'promo_campaigns/promo_code/promo_template.html':
+                catalog_json_paywall = self.get_catalog_json_paywall_promo_code(influencer_id, country, promo_code=promo_code, lang=user_language)
+                if catalog_json_paywall and catalog_json_paywall.get('promo') and len(catalog_json_paywall.get('catalogs', [])) > 0:
+                    promo_code_check = catalog_json_paywall.get('promo')
+                    # TODO: check end_date and start_date
+                    # if promo_code_check.end_date and promo_code_check.start_date
+            if price_catalog:
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
                     catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
@@ -299,11 +303,10 @@ class InfluencerView(BaseLandingView):
                 self.currency = prices['currency']
                 # _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
                 # _available_langs = [l for l in _available_langs if l in translated_lang]
-                available_langs = ','.join(translated_lang)
             else:
                 prices = self.get_prices(request)
-                if self.prefix_2nd != '':
-                    prices_2nd = self.get_prices(request, True)
+            if self.prefix_2nd != '':
+                prices_2nd = self.get_prices(request, True)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
                 user_language = 'en'
                 set_lang(request, lang=user_language)
