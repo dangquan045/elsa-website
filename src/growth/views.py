@@ -97,7 +97,14 @@ class GrowthLandingPage(BaseLandingView):
             if not self.prefix:
                 raise ValueError('Missing price setting!')
             benefit_product_type = 'pro'
-            prices = self.get_prices(request)
+            catalog_json_paywall = {}
+            if config.info.get('price_catalog'):
+                if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
+                    catalog_json_paywall = self.get_catalog_json_paywall(url_id, country, lang=user_language)
+                # prices = self.get_prices_new(request, influencer_id)
+                prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
+            else:
+                prices = self.get_prices(request)
             for _membership in config.info.get('pricing_boxes_setting', {}):
                 if prices.get('product_type', {}).get(_membership) == 'premium':
                     benefit_product_type = 'premium'
