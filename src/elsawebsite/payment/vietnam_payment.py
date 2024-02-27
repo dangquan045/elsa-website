@@ -2524,6 +2524,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             device = ''
             method = self._method
             currency = order_capture["amount"].get(self._currency_key)
+            self._default_currency = currency
             amount = float(order_capture["amount"].get(self._amount_key))
 
             payment_info = {
@@ -2569,8 +2570,8 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             logger.info(f"Paypal-Vietnam capture result: {response}")
             return JsonResponse(data=response)
         except Exception as e:
-            logger.exception(f'{self._method}. Post :: {data_request}. Exception: {str(e)}')
-            return HttpResponse(400)
+            logger.exception(f'{self._method} Post :: {data_request}')
+            return HttpResponse(content=str(e), status=400)
 
 class PaypalTaiwanReturn(PaypalVietnamReturn):
     _tweak = PaypalTaiwanTweak

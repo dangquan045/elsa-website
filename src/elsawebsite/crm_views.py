@@ -78,6 +78,8 @@ class BaseLeadView(BasePaymentMultiVN):
 
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD', combo_obj=None, global_configuration=None):
         list_packages = []
+        if "0 x" in membership:
+            membership = membership.replace("0 x ", "")
         if combo_obj is not None:
             # discount_first = combo_obj.get_dict_info()
             order_description, amount_order = combo_obj.get_total_info()
