@@ -22,18 +22,27 @@
 			<img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
 
 				<p>Dear {{name}} </p>
+				{% if product_types %}
+					{% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types %}
+					<p>Thanks a lot for your subscription to ELSA Premium membership from <span style="color: #efbe04">{{discount_code}}</span></p>
+					{% else %}
+					<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
+					{% endif %}
+				{% else %}
+				<p>Thanks a lot for your subscription to ELSA membership from <span style="color: #efbe04">{{discount_code}}</span></p>
+				{% endif %}
 
-				<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
+				{% if is_auto_redeem %}
+				<p style="color: blue;"><b>Your account has been upgraded successfully.</b> Please try to log out and log back into your account to complete the upgrade process.</p>
 
-				<p style="color: blue;"><b>Your account has been upgraded successfully to ELSA Pro membership.</b> Please try to log out and log back into your account to complete the upgrade process.</p>
-
-				<p>Go to your profile and check your ELSA Pro status. It should show Account: 365 Days Remaining (for one-year membership) or ELSA Pro Lifetime Member.</p>
-
+				<p>Go to your profile and check your status. It should show Account: 365 Days Remaining (for one-year membership) or Lifetime Member.</p>
+				
+				<p>In case your account has not been upgraded successfully, please follow the instruction below to redeem the voucher code below manually.</p>
+				{% else %}
+				<p>Please follow the instruction below to redeem the voucher code below manually.</p>
+				{% endif %}
 				<p>Note: If you have subscribed to a different subscription or to free trial of ELSA Pro from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewals. For more details on how to cancel the subscriptions, click <a href="https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid" target="_blank">here</a> for Android and <a target="_blank" href="https://support.apple.com/en-vn/HT202039">here</a> for Apple.</p>
-				
-				<p>In case your account has not been upgraded successfully to ELSA Pro membership, please follow the instruction below to redeem the voucher code below manually.<br>
-				
-				Below is your activation code:</p>
+				<p>Below is your activation code:</p>
 				
 				<div class="container" style="text-align: center;">
 

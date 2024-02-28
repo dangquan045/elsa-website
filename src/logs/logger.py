@@ -100,8 +100,9 @@ level_string = {
 
 
 class ELSALog:
-    def log(self, level, message, extra={}, db=False, console=True, sentry=False, slack=False):
+    def log(self, level, message, extra={}, db=False, console=True, sentry=True, slack=False):
         print('slack', slack)
+        message = f'[{level}] {message}'
         try:
             cl, exc, tb = sys.exc_info()
             extra['errorline'] = tb.tb_lineno
@@ -111,7 +112,11 @@ class ELSALog:
         with sentry_sdk.push_scope() as scope:
             scope.set_tag('scope', ctx_scope.get())
             scope.set_tag('ip', ctx_ip.get())
-            scope.set_tag('user', ctx_user.get())
+            try:
+                scope.set_tag('user', ctx_user.get())
+            except:
+                # No user
+                pass
             scope.set_tag('logger', ctx_logger.get())
             scope.set_extra("extra", extra)
             scope.set_level(level_string.get(level, 'info'))

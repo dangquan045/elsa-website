@@ -300,6 +300,7 @@ class BaseVoucherPayment(BasePayment):
     voucher_dict_discount_bogo = {}
     voucher_list = []
     external_codes = {}
+    package_dict = {}
 
     @staticmethod
     def post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, discount_code,
@@ -315,6 +316,7 @@ class BaseVoucherPayment(BasePayment):
         self.voucher_dict_discount_bogo = {}
         self.voucher_list = []
         self.external_codes = {}
+        self.package_dict = {}
 
     def free_voucher(self, membership_param='three_months_credit', prefix='COVID', is_new=False):
         """
@@ -418,6 +420,7 @@ class BaseVoucherPayment(BasePayment):
                     package_dict[name]['vouchers'] += self.voucher_dict_bogo[name]
 
             self.voucher_list = voucher_list + voucher_list_bogo
+            self.package_dict = package_dict
             voucher_util.post_to_dynamodb(order_no, discount_percent, self.voucher_list, customer_email, str(discount_code),
                                           str(membership), package_dict=package_dict)
 

@@ -38,65 +38,11 @@ class InfluencerView(BaseLandingView):
             lang = 'br'
         return lang
 
-    @staticmethod
-    def get_catalog_json_paywall(page_id, country, lang='en'):
-        url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}'
-        if 1:
-            url += '&purge_cache=true'
-        res = requests.get(url)
-        if res.status_code != 200:
-            return {}
-        return res.json()
-
-    @staticmethod
-    def get_catalog_json_paywall_promo_code(page_id, country, promo_code='', lang='en'):
-        url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}&promo_code={promo_code}'
-        if 1:
-            url += '&purge_cache=true'
-        res = requests.get(url)
-        if res.status_code != 200:
-            return {}
-        return res.json()
-
     # def get_prices_new(self, request, page_id, country=''):
-    #     prices = {
-    #         "version": "catalog",
-    #         "lang": "en",
-    #         "discount_code": "",
-    #         "currency": "usd",
-    #         "base_prices": {},
-    #         "discount_percent": {},
-    #         "first_cycle_percent": {},
-    #         "discount_prices": {},
-    #         "first_cycle_prices": {},
-    #         "trial_period_days": {},
-    #         "usd": {},
-    #         "base_usd": {},
-    #         "onetime": {},
-    #         "subscription": {}
-    #     }
     #     if not country:
     #         country = request.GET.get('_country_', get_country(request))
     #     catalog_json_paywall = self.get_catalog_json_paywall(page_id, country)
-    #     catalogs = catalog_json_paywall.get('catalogs', [])
-    #     for item in catalogs:
-    #         variants = item.get('variants')
-    #         if variants is not None:
-    #             for v in variants:
-    #                 source_package = v['extra']['source_package']
-    #                 _type = v['type']
-    #                 prices[_type][source_package] = v['id']
-    #                 prices['currency'] = v['currency']
-    #                 prices['base_prices'][source_package] = v['base_price']
-    #                 prices['discount_prices'][source_package] = v['price']
-    #                 prices['discount_percent'][source_package] = v['discount_percent']
-    #                 prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
-    #                 prices['first_cycle_prices'][source_package] = v['first_cycle_price']
-    #                 prices['trial_period_days'][source_package] = v['trial_period_days']
-    #                 prices['discount_code'] = v['code']
-    #     # convert usd
-    #     prices = s3.update_usd_to_product_data(prices)
-    #     return prices
+    #     return self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
 
     def get_catalog_info(self, influencer_id):
         return {}
@@ -107,83 +53,6 @@ class InfluencerView(BaseLandingView):
         if not user_language:
             user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
         catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
-
-    def get_prices_from_json_paywall(self, catalog_json_paywall, lang='en', country='US'):
-        prices = {
-            "version": "catalog",
-            "lang": lang,
-            "country": country,
-            "discount_code": "",
-            "currency": "usd",
-            "base_prices": {},
-            "discount_percent": {},
-            "first_cycle_percent": {},
-            "discount_prices": {},
-            "first_cycle_prices": {},
-            "trial_period_days": {},
-            "usd": {},
-            "base_usd": {},
-            "onetime": {},
-            "subscription": {},
-            "interface": {
-                "onetime": {},
-                "subscription": {},
-            },
-            "product_type": {},
-            "interval": {
-                "onetime": {},
-                "subscription": {},
-            },
-            "extra": {
-                "onetime": {},
-                "subscription": {},
-            },
-            "product_type_count": {},
-            "variant": {
-                "onetime": {},
-                "subscription": {},
-            },
-            "promo": {
-                "onetime": {},
-                "subscription": {},
-                "code": {}
-            },
-
-        }
-
-        catalogs = catalog_json_paywall.get('catalogs', [])
-        prices['promo']['code'] = catalog_json_paywall.get('promo')
-        for item in catalogs:
-            variants = item.get('variants')
-            if variants is not None:
-                for v in variants:
-                    source_package = v['extra']['source_package']
-                    _type = v['type']
-                    prices[_type][source_package] = v['id']
-                    prices['interface'][_type][source_package] = v['interface']
-                    prices['variant'][_type][source_package] = v
-                    prices['promo'][_type][source_package] = {
-                        'promotion_token': v.get('promotion_token', ''),
-                        'is_promotion_applied': v.get('is_promotion_applied', False)
-                    }
-                    prices['product_type'][source_package] = v['product_type']
-                    if v['product_type'] not in prices['product_type_count']:
-                        prices['product_type_count'][v['product_type']] = 1
-                    else:
-                        prices['product_type_count'][v['product_type']] += 1
-                    prices['interval'][_type][source_package] = v['interval']
-                    prices['extra'][_type][source_package] = v['extra']
-                    prices['currency'] = v['currency']
-                    prices['base_prices'][source_package] = v['base_price']
-                    prices['discount_prices'][source_package] = v['price']
-                    prices['discount_percent'][source_package] = v['discount_percent']
-                    prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
-                    prices['first_cycle_prices'][source_package] = v['first_cycle_price']
-                    prices['trial_period_days'][source_package] = v['trial_period_days']
-                    prices['discount_code'] = v['code'].upper()
-        # convert usd
-        prices = s3.update_usd_to_product_data(prices)
-        return prices
 
     def check_promo_code(self, promo_code):
         return False
@@ -276,22 +145,26 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-            price_catalog = request.GET.get('_price_catalog_', '')
+            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', '')
             catalog_json_paywall = {}
             available_langs = ''
             promo_code_check = {}
             prices_2nd = {}
-            if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
+
+            if template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
+                price_catalog = True
                 translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
                     set_lang(request, lang=user_language)
-                if promo_code and template == 'promo_campaigns/promo_code/promo_template.html':
-                    catalog_json_paywall = self.get_catalog_json_paywall_promo_code(influencer_id, country, promo_code=promo_code, lang=user_language)
-                    if catalog_json_paywall and catalog_json_paywall.get('promo') and len(catalog_json_paywall.get('catalogs', [])) > 0:
-                        promo_code_check = catalog_json_paywall.get('promo')
-                        # TODO: check end_date and start_date
-                        # if promo_code_check.end_date and promo_code_check.start_date
+                available_langs = ','.join(translated_lang)
+            if promo_code and template == 'promo_campaigns/promo_code/promo_template.html':
+                catalog_json_paywall = self.get_catalog_json_paywall_promo_code(influencer_id, country, promo_code=promo_code, lang=user_language)
+                if catalog_json_paywall and catalog_json_paywall.get('promo') and len(catalog_json_paywall.get('catalogs', [])) > 0:
+                    promo_code_check = catalog_json_paywall.get('promo')
+                    # TODO: check end_date and start_date
+                    # if promo_code_check.end_date and promo_code_check.start_date
+            if price_catalog:
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
                     catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
@@ -299,11 +172,10 @@ class InfluencerView(BaseLandingView):
                 self.currency = prices['currency']
                 # _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
                 # _available_langs = [l for l in _available_langs if l in translated_lang]
-                available_langs = ','.join(translated_lang)
             else:
                 prices = self.get_prices(request)
-                if self.prefix_2nd != '':
-                    prices_2nd = self.get_prices(request, True)
+            if self.prefix_2nd != '':
+                prices_2nd = self.get_prices(request, True)
             if (prices.get('currency') != 'vnd' and user_language == 'vi') or (template == 'promo_campaigns/influencer/new_influencer_template.html' and user_language not in ['es', 'pt', 'ja', 'id']):
                 user_language = 'en'
                 set_lang(request, lang=user_language)

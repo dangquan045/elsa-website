@@ -323,7 +323,7 @@ class NewPayPal(BaseVoucherPayment):
             page_template = 'vn/subscribes/thankyou.html'
 
         self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
-                        is_auto_redeem=is_auto_redeem)
+                        is_auto_redeem=is_auto_redeem, product_types=self.get_product_types(self.package_dict))
 
         # Get utm_medium from LeadsGlobal
         data_lead_global = {}
@@ -653,7 +653,8 @@ class PayPal(NewPayPal):
         self.post_to_gsheet_global(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
                             package_dict=package_dict, country=customer_country, language=language)
-        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        self.send_email(name, customer_email, voucher_list, discount_code, customer_country,
+                        product_types=self.get_product_types(package_dict))
         self.save_payment(f'HOSTED_PAYPAL_BUTTON_{tx}', '', 'hosted_paypal_button',
                           user_info={'name': name, 'email': customer_email, 'country': customer_country,
                                      'language': language},
