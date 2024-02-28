@@ -147,7 +147,7 @@ class StripeSubNotify(BaseStripePayment):
     def get_bogo_email_template(self, product_type):
         if product_type == 'premium':
             # TODO: update premium template
-            subject = 'Welcome to ELSA Pro and Elsa Speech Analyzer'
+            subject = 'Welcome to ELSA Premium'
             template = 'voucher-en-premium'
         else:
             subject = 'Welcome to ELSA Pro'
