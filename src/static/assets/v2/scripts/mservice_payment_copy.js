@@ -420,6 +420,10 @@ payment.checkShopeeQR = function (order_no, amount) {
 }
 
 payment.payWithQRCode = function () {
+    if(!payment.qr_method) {
+        return alert("Vui lòng chọn ngân hàng.");
+    }
+
     if (payment.linkQR) {
         showPayooQR();
     } else {
