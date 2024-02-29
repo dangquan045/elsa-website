@@ -579,6 +579,7 @@ def paypal_capture_order(order_id):
 
     try:
         response = requests.post(paypal_api_url, headers=headers)
+        logger.info(f"PayPal capture order id: {order_id}")
         if response.status_code == 201:
             return response.json()
         else:

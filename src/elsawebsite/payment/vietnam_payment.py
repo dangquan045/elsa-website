@@ -627,7 +627,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             discount_percent = self.get_discount_percent(discount_code, currency, before_external_voucher_amount,
                                                          membership)
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = 'VNTEL'
             if price_reducing_code:
                 DiscountCode.count_apply(price_reducing_code)
             discount_second = DiscountSecond(price_reducing_code)
@@ -1207,7 +1207,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                                             combo.combo_currency)
                         voucher_dict = voucher_util.gen_voucher_list(product, int(_[product]['quantity']),
                                                                      _[product]['discount_percent'],
-                                                                     combo.combo_prefix or 'TELVI',
+                                                                     combo.combo_prefix or 'VNTEL',
                                                                      usd_amount_order, site_code=site_code)
                         self.voucher_dict.update(voucher_dict)
                         package_dict[product] = {
@@ -1919,7 +1919,7 @@ class PayooNotify(BasePaymentMultiVN):
                     crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                         self._tweak.get_user_info_v2(order_no)
                     if not discount_code:
-                        discount_code = 'TELVI'
+                        discount_code = 'VNTEL'
                     customer_email = payer_email
                     customer_name = name
                     payment_info = {
@@ -2072,7 +2072,7 @@ class ShopeeNotify(BasePaymentMultiVN):
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 self._tweak.get_user_info_v2(order_no)
             if not discount_code:
-                discount_code = 'TELVI'
+                discount_code = 'VNTEL'
             customer_email = payer_email
             customer_name = name
             payment_info = {
@@ -2230,7 +2230,7 @@ class VNPayNotify(BasePaymentMultiVN):
         crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
             self._tweak.get_user_info_v2(order_no)
         if not discount_code:
-            discount_code = 'TELVI'
+            discount_code = 'VNTEL'
         customer_email = payer_email
         customer_name = name
         payment_info = {
@@ -2524,6 +2524,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             device = ''
             method = self._method
             currency = order_capture["amount"].get(self._currency_key)
+            self._default_currency = currency
             amount = float(order_capture["amount"].get(self._amount_key))
 
             payment_info = {
@@ -2562,13 +2563,15 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
+            logger.info(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
             extend_obj = self.process(request, response)
             response.update(extend_obj)
+            logger.info(f"Paypal-Vietnam capture result: {response}")
             return JsonResponse(data=response)
-        except:
+        except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
-            return HttpResponse(400)
+            return HttpResponse(content=str(e), status=400)
 
 class PaypalTaiwanReturn(PaypalVietnamReturn):
     _tweak = PaypalTaiwanTweak
@@ -2588,7 +2591,7 @@ class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,
                        total_amount, vnd_amount,
                        customer_name, customer_email, phone, _type, order_id, crm_id, method='MOMO', lead_source=''):
-        discount_code = 'TELVI'
+        discount_code = 'VNTEL'
 
         if count_discount_code_applied:
             if price_reducing_code:
@@ -2618,7 +2621,7 @@ class PaymentFix(BasePaymentMultiVN):
 
     def base_zoho(self, request, order_id, crm_id, method='MOMO', lead_source=''):  # TODO get lead_source from CRM
         _type = request.GET.get('lead_or_deal', 'LEAD')
-        discount_code = request.GET.get('discount_code', 'TELVI')
+        discount_code = request.GET.get('discount_code', 'VNTEL')
         # TODO: discount_code can get from zoho
         count_discount_code_applied = True
         flag = 1
@@ -2802,7 +2805,7 @@ class PayooFix(PaymentFix):
         phone = data.get('phone')
         membership = data.get('membership')
         _type = data.get('type', _type)
-        discount_code = data.get('discount_code', 'TELVI')
+        discount_code = data.get('discount_code', 'VNTEL')
         currency = 'vnd'
         if session:
             _ = payment_portal.PayooTweak.break_info(session)
@@ -2905,7 +2908,7 @@ class ShopeeFix(ShopeeNotify):
 @validate_membership_decorator
 class PayooForm(BasePaymentMultiVN):
     http_method_names = ['get']
-    prefix_default = 'TELVI'
+    prefix_default = 'VNTEL'
 
     def get(self, request):
         membership = request.GET.get('membership', '')
@@ -2946,7 +2949,7 @@ class MomoUrl(BasePaymentMultiVN):
     GET: api to get momo_url
     """
     http_method_names = ['get']
-    prefix_default = 'TELVI'
+    prefix_default = 'VNTEL'
 
     def get_momo_pay_url(self, request):
         membership = request.GET.get('membership', '')

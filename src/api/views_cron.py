@@ -337,7 +337,7 @@ class PaypalCron(PayPal):
 
         is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
         self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
-                        is_auto_redeem=is_auto_redeem)
+                        is_auto_redeem=is_auto_redeem, product_types=self.get_product_types(self.package_dict))
         return HttpResponse('[done]')
 
 

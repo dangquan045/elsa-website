@@ -6,6 +6,7 @@ function handleFetchElsaInfoResponse(data) {
     }
     updateElsaInfo();
     updateFloatingCTA();
+    updateRibbonContent();
 }
 
 function updateElsaInfo() {
@@ -42,6 +43,54 @@ function updateFloatingCTA() {
     });
 }
 
+function updateRibbonContent() {
+    if (!window.elsa_info) return;
+    Object.entries(window.elsa_info).forEach(([key, value]) => {
+        if(key == 'home_ribbon_setting') {
+
+            // Get the current date
+            const currentDate = new Date();
+            let countryCode = getCountry() || 'US';
+            // Find the applicable ribbon settings
+            const applicableSettings = value.filter(setting => {
+                const startDate = new Date(setting.start);
+                const endDate = new Date(setting.end);
+
+                // Check if the current date is within the range
+                return currentDate >= startDate && currentDate <= endDate;
+            });
+
+            // Filter settings based on location
+            const filteredSettings = applicableSettings.filter(setting => {
+                return setting.locations.includes(countryCode) || setting.locations.length === 0;
+            });
+
+            // If there are applicable settings
+            if (filteredSettings.length > 0) {
+                // Choose the first setting (can be modified to handle multiple)
+                const ribbonSetting = applicableSettings[0];
+
+                // Set text and URL
+                const ribbonTextElement = document.getElementById('ribbon-text');
+                const ribbonCTAElement = document.getElementById('ribbon-CTA');
+
+                // Check if it's a mobile device
+                const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+                if (isMobile && ribbonSetting.mobile_web_text) 
+                    ribbonTextElement.textContent = ribbonSetting.mobile_web_text;
+                else
+                    ribbonTextElement.textContent = ribbonSetting.web_text;
+
+                if(ribbonSetting.cta_url && ribbonCTAElement)
+                    ribbonCTAElement.href = ribbonSetting.cta_url;
+                if(ribbonSetting.cta_text && ribbonCTAElement)
+                    ribbonCTAElement.textContent = ribbonSetting.cta_text;
+            } 
+        }
+    });
+}
+
 function fetchElsaInfo() {
     fetch('/api/elsa-config')
     .then(response => {
@@ -53,9 +102,27 @@ function fetchElsaInfo() {
     .then(json => handleFetchElsaInfoResponse(json))
     .catch(err => console.error(err));
 }
+
+function getCountry() {
+    fetch('https://elsaspeak.com/api/get-ip')
+    .then(response => {
+        if (!response.ok) {
+        throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Assuming `data` is an object with a `country` property
+        return data.country;
+    })
+    .catch(error => {
+        console.error('There was a problem with the fetch operation:', error);
+    });
+}
 if (!elsa_info){
     fetchElsaInfo();
 } else {
     updateElsaInfo();
+    updateRibbonContent();
     updateFloatingCTA();
 }

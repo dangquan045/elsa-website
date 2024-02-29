@@ -110,7 +110,7 @@ class ELSAAIAPI(SpeechAPI):
     samesite = "strict"  #'samesite must be "lax" or "strict".'
     secure = True
     domain = settings.SESSION_COOKIE_DOMAIN
-    captcha = True
+    captcha = False
 
     def get_limit(self):
         config = configuration().get('release', {})
@@ -125,6 +125,7 @@ class ELSAAIAPI(SpeechAPI):
             'total_game_per_hour': limit.get('total_game_per_day', 0),
             'total_game_per_min': limit.get('total_game_per_day', 0),
             'captcha': limit.get('captcha', self.captcha),
+            'captcha_checkin': limit.get('captcha_checkin', self.captcha),
         }
 
     # @sentry_sdk.trace
@@ -346,8 +347,6 @@ class ELSAAIAPI(SpeechAPI):
 
     # @sentry_sdk.trace
     def process(self, request, limit):
-        captcha = request.POST.get('g-recaptcha-setting', 'True')
-        self.captcha = not captcha == 'False'
         # if "device_id" not in request.POST:
         #     json_resp = {
         #         "success": False,
@@ -413,6 +412,8 @@ class ELSAAIAPI(SpeechAPI):
 
 
 class ELSAAIAPICHECKIN(ELSAAIAPI):
+    captcha = False
+
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
         limit = self.get_limit()
@@ -423,7 +424,14 @@ class ELSAAIAPICHECKIN(ELSAAIAPI):
                 "error_code": "STOP",
                 "msg": "Service is under maintenance"
             })
-        # with sentry_sdk.start_transaction(op="task", name="ELSA AI"):
+        if limit.get('captcha_checkin') and not self.check_captcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha",
+                "status": "Invalid captcha"
+            }
+            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
         ts = int(time.time())
         max_age = 300  # 5 mins
         user_ip = real_ip(request)

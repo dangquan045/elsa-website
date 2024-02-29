@@ -3,9 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.views import View
 from ratelimit.decorators import ratelimit
 
-from api import views, views_assessment_test, views_fundiin, views_cron, views_campaign, views_report, \
+from api import views, views_internal, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, \
-    views_proxy, views_payment_integration, views_payment_check, views_crm
+    views_proxy, views_payment_integration, views_payment_check, views_crm, monitoring
 from api.views_test import aff_test
 from logs.context import create_log_context_decorator_for_class
 from logs.logger import ELSALog
@@ -27,10 +27,11 @@ class Error(View):
             division_by_zero = 1 / 0
         except:
             extra_info = {
-                'purpose': 'test'
+                'anything': 'useful'
             }
             # Move json context to decorator, call it extra data here
-            msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception')
+            msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception',
+                                message='it may be a typo error')
             ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
 
 
@@ -38,6 +39,9 @@ urlpatterns = [
     # url('sentry-debug/', trigger_error),
     url('sentry-debug/', Error.as_view(), name="error"),
     url('aff-test', aff_test),
+    # ---- Availability
+    url('cron/available', monitoring.AvailableAPI.as_view(), name="available"),
+    # -------------------------------
     # url(r"^ss/query/(?P<job_id>.*)/$", ai_api.SilentListener.as_view(), name="ss-get"),
     # url(r"^ss/submit$", ai_api.SilentListener.as_view(), name="ss-post"),
     # url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
@@ -136,4 +140,5 @@ urlpatterns = [
     url(r"^crm-reason-v2-change$", views_crm.WebhookZohoCrmReasonV2Change.as_view(), name="crm-reason-v2-change"),
     url(r"^get-combo-by-ids$", views.GetComboByIds.as_view(), name="get-combo-by-ids"),
     url(r"^clear-record-cache$", views.ClearMemCache.as_view(), name="clear-record-cache"),
+    url(r"^get-order-info$", views_internal.GetOrderInfo.as_view(), name="get-order-info"),
 ]

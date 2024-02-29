@@ -35,7 +35,7 @@ from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
 from .utils.website import get_time
 
-DEFAULT_PREFIX = 'TELVI'
+DEFAULT_PREFIX = 'VNTEL'
 logger = logging.getLogger(__name__)
 
 
@@ -43,7 +43,7 @@ class BaseLeadView(BasePaymentMultiVN):
     post_template = 'vn/pay_now_payment.html'
     add_payoo_param = True
     lead_source_default = ''
-    prefix_default = 'TELVI'
+    prefix_default = 'VNTEL'
     allow_discount = True
     allow_paypal = False
     not_allow_cod = False
@@ -78,6 +78,8 @@ class BaseLeadView(BasePaymentMultiVN):
 
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD', combo_obj=None, global_configuration=None):
         list_packages = []
+        if "0 x" in membership:
+            membership = membership.replace("0 x ", "")
         if combo_obj is not None:
             # discount_first = combo_obj.get_dict_info()
             order_description, amount_order = combo_obj.get_total_info()
@@ -993,7 +995,7 @@ class PaymentDeal(BaseLeadView):
         return redirect_url
 
     def get(self, request, deal_id):
-        discount_code = request.GET.get('prefix', 'TELVI').upper()
+        discount_code = request.GET.get('prefix', 'VNTEL').upper()
         redirect_url = self.redirect_url(request)
         if not deal_id:
             return HttpResponseRedirect(redirect_url)
@@ -1045,7 +1047,7 @@ class PaymentLead(BaseLeadView):
         return redirect_url
 
     def get(self, request, lead_id):
-        discount_code = request.GET.get('prefix', 'TELVI').upper()
+        discount_code = request.GET.get('prefix', 'VNTEL').upper()
         redirect_url = self.redirect_url(request)
 
         if not lead_id:
