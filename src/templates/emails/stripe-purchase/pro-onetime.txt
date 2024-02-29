@@ -18,7 +18,7 @@ To get started, explore some of the fantastic features now fully available to yo
 
     Practice Now [https://elsa.onelink.me/XqyY/OpenELSAApp]
 
-{% if next_bill_date %} Keep in mind, your ELSA Premium access is set to renew on {{ next_bill_date }}.{% endif %}
+{% if end_date %} Keep in mind, your ELSA Pro access will expire on {{ end_date }}.{% endif %}
 
 If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
 

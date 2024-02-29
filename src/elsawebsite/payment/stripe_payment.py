@@ -724,7 +724,7 @@ class StripeNotify(BaseStripePayment):
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
                     if product_type == 'premium':
-                        template =  'stripe-purchase/premium-sub'
+                        template =  'stripe-purchase/premium-onetime'
                         subject = 'Welcome to the ELSA Premium family!'
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'
@@ -734,7 +734,7 @@ class StripeNotify(BaseStripePayment):
                                                'product_type': product_type,
                                                'package_name': package_name,
                                                'start_date': alternative_start_date.strftime("%B %d, %Y"),
-                                               'next_bill_date': alternative_end_date.strftime("%B %d, %Y")
+                                               'end_date': alternative_end_date.strftime("%B %d, %Y")
                                            })
             except Exception as e:
                 email_sender.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
