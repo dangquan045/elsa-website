@@ -291,13 +291,13 @@ class StripeSubNotify(BaseStripePayment):
         }
         product_title = product_type.replace('_', ' ').title()
         if event == 'TrialStarted':
-            subject = f'Welcome to ELSA {mapp.get(product_title, "ELSA Pro")} 7-Day Trial!'
+            subject = f'Welcome to ELSA {mapp.get(product_title, "Pro")} 7-Day Trial!'
             if product_type == 'premium':
                 template = 'stripe-purchase/premium-trial'
             else:
                 template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
-            subject = f'Welcome to ELSA {mapp.get(product_title, "ELSA Pro")} family!'
+            subject = f'Welcome to ELSA {mapp.get(product_title, "Pro")} family!'
             if product_type == 'premium':
                 template = 'stripe-purchase/premium-sub'
             elif product_type == 'ai_role_play_sa':
