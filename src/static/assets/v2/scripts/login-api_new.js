@@ -543,7 +543,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
     $.ajax({
         type: "POST",
         url: url,
-        data: {login_url, signup_url, ...data},
+        data: JSON.stringify({login_url, signup_url, ...data}),
         success: function (response) {
             try {
                 window.dataLayer = window.dataLayer || [];
