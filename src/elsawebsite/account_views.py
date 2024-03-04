@@ -250,7 +250,7 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        LOGIN_URL = request.POST.get('login_url', LOGIN_URL)
+        LOGIN_URL = request.POST.get('login_url') or LOGIN_URL
         headers = {
             "x-access-token": TOKEN,
             "X-Forwarded-For": user_ip,
@@ -419,8 +419,8 @@ class SignUp(LoginView):
             LOGIN_URL = settings.APP_LOGIN_URL
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        LOGIN_URL = request.POST.get('login_url', LOGIN_URL)
-        SIGNUP_URL = request.POST.get('signup_url', SIGNUP_URL)
+        LOGIN_URL = request.POST.get('login_url') or LOGIN_URL
+        SIGNUP_URL = request.POST.get('signup_url') or SIGNUP_URL
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
         if request_type == "fb_signup" or request_type == "fb_login":
@@ -685,7 +685,7 @@ class Dashboard(View):
             DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
             TOKEN = settings.PRODUCTION_TOKEN
             DELETE_URL = settings.DELETE_URL
-        LOGIN_URL = request.POST.get('login_url', LOGIN_URL)
+        LOGIN_URL = request.POST.get('login_url') or LOGIN_URL
         user_ip = real_ip(request)
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # Check if it is a fb login
