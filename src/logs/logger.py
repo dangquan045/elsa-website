@@ -74,6 +74,8 @@ def log_db(level, message, extra):
 
 
 def log_console(level, message, extra):
+    if 'message' in extra:
+        del extra['message']
     if ctx_logger.get():
         logger = get_logger(ctx_logger.get(), extra)
         logger.log(level, message, extra=extra)

@@ -572,6 +572,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
               alert( "Server disconnected. Please try again!" );
               window.location.reload();
             }
+            // TODO: POST https://web-stag.elsanow.co/api/login 502 (Bad Gateway)
         },
         error: function (jqXHR, textStatus, errorMessage) {
             if(jqXHR.status == 403) return;
