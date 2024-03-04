@@ -33,6 +33,7 @@ def to_date(s):
 
 @elsa_cache
 class GrowthLandingPage(BaseLandingView):
+    http_method_names = ['get']
     lang_by_country = {
         'VN': 'vi',
         'JP': 'ja',

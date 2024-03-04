@@ -107,7 +107,8 @@ class ELSALog:
         message = f'[{level}] {message}'
         try:
             cl, exc, tb = sys.exc_info()
-            extra['errorline'] = tb.tb_lineno
+            if tb:
+                extra['errorline'] = tb.tb_lineno
             extra['errormessage'] = str(exc)
         except:
             logging.exception('ELSALog add error lineno')

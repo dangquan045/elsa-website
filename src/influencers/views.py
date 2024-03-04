@@ -19,6 +19,7 @@ import pytz
 
 
 class InfluencerView(BaseLandingView):
+    http_method_names = ['get']
     influencers_by_country_templates = {
         'VN': 'pages/misslan_template.html',
         'VI': 'pages/misslan_template.html',
