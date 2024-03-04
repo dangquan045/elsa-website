@@ -186,10 +186,22 @@ class ClearUsingCronCOD(View):
 
 
 class CleanCron(View):
+    def drop_inactive_replica(self):
+        with connection.cursor() as cursor:
+            cursor.execute('select pg_drop_replication_slot(slot_name) from pg_replication_slots where active = false;')
+            row = cursor.fetchall()
+        return row
+
     def get(self, request):
         logger.info('Start cronjob: clearsessions')
         _ = Session.objects.filter(expire_date__lt=timezone.now()).delete()
-        logger.info(f'Finish cronjob: clearsessions {_}')
+        try:
+            if configuration(key=CONFIGURATION_DEV).get('drop_inactive_replica', '') == 'true':
+                self.drop_inactive_replica()
+        except:
+            # TODO: monitor
+            logger.exception(f'Cronjob: drop_inactive_replica')
+        # logger.info(f'Finish cronjob: clearsessions {_}')
         return HttpResponse(json.dumps(_), content_type='application/json', status=200)
 
 

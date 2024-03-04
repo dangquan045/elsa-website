@@ -12,6 +12,7 @@ from api.models_cache import HtmlCacheKeys
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
+from elsawebsite.utils.security import login_api, signup_api
 from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip, get_browser_lang
 from .models import PageConfig
@@ -32,6 +33,7 @@ def to_date(s):
 
 @elsa_cache
 class GrowthLandingPage(BaseLandingView):
+    http_method_names = ['get']
     lang_by_country = {
         'VN': 'vi',
         'JP': 'ja',
@@ -128,7 +130,9 @@ class GrowthLandingPage(BaseLandingView):
                 'page_id': url_id,
                 'benefit_product_type': benefit_product_type,
                 'configuration_global': configuration(),
-                'query_json': self.get_query_json(request)
+                'query_json': self.get_query_json(request),
+                'login_url': login_api(),
+                'signup_url': signup_api(),
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:

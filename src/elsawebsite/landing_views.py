@@ -14,6 +14,7 @@ from elsawebsite.utils.currency_format import currency_mapping
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.payment_portal import get_payment_product
 from elsawebsite.utils import s3
+from elsawebsite.utils.security import login_api, signup_api
 from elsawebsite.utils.website import CURRENCY_BY_LANG, get_country
 
 logger = logging.getLogger(__name__)
@@ -301,7 +302,9 @@ class BaseLandingView(View):
                                   'value': '',
                               }
                           },
-                          'query_json': self.get_query_json(request)
+                          'query_json': self.get_query_json(request),
+                          'login_url': login_api(),
+                          'signup_url': signup_api(),
                       })
 
 

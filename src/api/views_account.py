@@ -1,24 +1,13 @@
-# from django.http import HttpResponse
-# from django.shortcuts import render,   redirect
-# from django.conf import settings
-# from django.views import View
-# from zohoelsa.models import Leads
-# from api.config import voucher_json, prices, discount
-from configuration.data import CONFIGURATION_DATA, CONFIGURATION_DEV
 from elsawebsite.utils.throttling import real_ip
 from elsawebsite.utils.website import get_ip, set_lang
-# from helper import profile as pf
 
 import json
 import logging
 import requests
 
 from django.conf import settings
-# from django.shortcuts import (redirect, render)
-from django.views import View, defaults
-from django.http import (
-    HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
-from ratelimit.decorators import ratelimit
+from django.views import View
+from django.http import HttpResponse
 from elsawebsite.utils.notification import backend_notification, notify_stakeholder
 from django.utils.translation import ugettext
 import hashlib
@@ -114,6 +103,7 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
+        LOGIN_URL = data.get('login_url') or LOGIN_URL
         headers = {
             "x-access-token": TOKEN,
             "X-Forwarded-For": user_ip,
@@ -229,6 +219,14 @@ class LoginView(View):
                                     step_purpose='handle BE API 200 response')
                 ELSALog().critical(msg, extra={'message': 'Exception'}, slack=True)
                 return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
+        elif response.status_code == 403:
+            msg = build_message(function_name='login_api_post', step_purpose='check BE API response')
+            ELSALog().warning(msg, extra={
+                'status_code': response.status_code,
+                'text': 'Sorry, you have been blocked',
+                request_type: request_type
+            })
+            return HttpResponse(json.dumps({'msg': 'blocked'}), content_type='application/json', status=403)
         elif response.status_code == 441:
             msg = build_message(function_name='login_api_post', step_purpose='check BE API response')
             ELSALog().debug(msg, extra={
@@ -400,6 +398,8 @@ class SignUp(LoginView):
             LOGIN_URL = settings.APP_LOGIN_URL
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
+        LOGIN_URL = data.get('login_url') or LOGIN_URL
+        SIGNUP_URL = data.get('signup_url') or SIGNUP_URL
         headers = {"x-access-token": TOKEN,
                    "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
@@ -529,7 +529,14 @@ class SignUp(LoginView):
                 content_type='application/json',
                 status=201
             )
-
+        elif response.status_code == 403:
+            msg = build_message(function_name='signup_api_post', step_purpose='check BE API response')
+            ELSALog().warning(msg, extra={
+                'status_code': response.status_code,
+                'text': 'Sorry, you have been blocked',
+                request_type: request_type
+            })
+            return HttpResponse(json.dumps({'msg': 'blocked'}), content_type='application/json', status=403)
         elif response.status_code == 409:
             msg = build_message(function_name='signup_api_post', step_purpose='check BE API response')
             ELSALog().debug(msg, extra={
