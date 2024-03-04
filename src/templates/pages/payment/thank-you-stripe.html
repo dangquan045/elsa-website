@@ -574,6 +574,8 @@
                     payment_method: 'stripe'
                 };
                 const object = localStorage?JSON.parse(localStorage.getItem("session_token")):null;
+                const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
+                const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
                 if (object != null) {
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
                     event_properties.site_code = object.page?.pageId || '';
@@ -583,7 +585,12 @@
                         if(window.AF) window.AF('pba', 'setCustomerUserId', userId);
                     }
                 }
-                
+                if(profile_tier != null) {
+                    event_properties.current_membership = profile_tier?.tier?.code || '';
+                }
+                if(selected_plan != null) {
+                    event_properties.selected_plan = selected_plan || '';
+                }
                 if (_amount) {
                     event_properties.amount = _amount;
                 }
@@ -902,10 +909,13 @@
                             var amt = data.first_cycle_amount ? data.first_cycle_amount : (data.amount ? data.amount : data.price);
                             amount = amt;
                             // need to check amount on upgrade cases
-                            sendAppsFlyerEvent('payment_success', data.product_type, amount)
-                            sendGTMEvent('payment_success', data.product_type, amount)
-                            facebookEvent(amt, data.currency, data.is_trial, 'stripe');
-                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            if(localStorage.getItem('event_fired') == null) {
+                                localStorage.setItem('event_fired', true);
+                                sendAppsFlyerEvent('payment_success', data.product_type, amount)
+                                sendGTMEvent('payment_success', data.product_type, amount)
+                                facebookEvent(amt, data.currency, data.is_trial, 'stripe');
+                                gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            }
                             checkLeadSourceByOrder(data.order_id, amt);
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
@@ -982,10 +992,13 @@
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
                             amount = amt
                             // need to check amount on upgrade cases
-                            sendAppsFlyerEvent('payment_success', data.product_type, amount)
-                            sendGTMEvent('payment_success', data.product_type, amount)
-                            facebookEvent(amt, data.currency, data.is_trial, 'stripe');
-                            gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            if(!localStorage.getItem('event_fired') == null) {
+                                localStorage.setItem('event_fired', true);
+                                sendAppsFlyerEvent('payment_success', data.product_type, amount)
+                                sendGTMEvent('payment_success', data.product_type, amount)
+                                facebookEvent(amt, data.currency, data.is_trial, 'stripe');
+                                gtagEvent(amt, data.currency, data.is_trial, 'stripe');
+                            }
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
                         if(data.product_type == 'ai_role_play_sa') 
@@ -1126,7 +1139,7 @@
                 // subscription payment check success status on payment server
                 getSubPaymentDetail();
             }
-            localStorage.removeItem('session_token');
+            // localStorage.removeItem('session_token');
             // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
             //     $('.center-text').hide();
             //     $('.voucher').hide();
