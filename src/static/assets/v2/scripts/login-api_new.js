@@ -538,12 +538,18 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
     } catch (error) {
         slog('error', `get login url: ${error.message}`);
     }
-    
+
+    if (login_url) {
+        data['login_url'] = login_url;
+    }
+    if (signup_url) {
+        data['signup_url'] = signup_url;
+    }
 
     $.ajax({
         type: "POST",
         url: url,
-        data: JSON.stringify({login_url, signup_url, ...data}),
+        data: JSON.stringify(data),
         success: function (response) {
             try {
                 window.dataLayer = window.dataLayer || [];
