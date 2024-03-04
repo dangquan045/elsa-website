@@ -992,7 +992,7 @@
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
                             amount = amt
                             // need to check amount on upgrade cases
-                            if(!localStorage.getItem('event_fired') == null) {
+                            if(localStorage.getItem('event_fired') == null) {
                                 localStorage.setItem('event_fired', true);
                                 sendAppsFlyerEvent('payment_success', data.product_type, amount)
                                 sendGTMEvent('payment_success', data.product_type, amount)
