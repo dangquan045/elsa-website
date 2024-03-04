@@ -1,5 +1,8 @@
+import json
+
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.views import View
 from ratelimit.decorators import ratelimit
 
@@ -29,16 +32,22 @@ class Error(View):
             extra_info = {
                 'anything': 'useful'
             }
-            # Move json context to decorator, call it extra data here
-            msg = build_message('critical', function_name='division_by_zero', step_purpose='test exception',
+            msg = build_message(function_name='division_by_zero', step_purpose='test exception',
                                 message='it may be a typo error')
             ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
+
+
+# class TestAjax(View):
+#     def post(self, request):
+#         return HttpResponse(json.dumps({'msg': 'blocked'}), content_type='application/json', status=403)
 
 
 urlpatterns = [
     # url('sentry-debug/', trigger_error),
     url('sentry-debug/', Error.as_view(), name="error"),
-    url('aff-test', aff_test),
+
+    # url('aff-test', aff_test),
+    # url('ajax-handler/', TestAjax.as_view(), name="TestAjax"),
     # ---- Availability
     url('cron/available', monitoring.AvailableAPI.as_view(), name="available"),
     # -------------------------------

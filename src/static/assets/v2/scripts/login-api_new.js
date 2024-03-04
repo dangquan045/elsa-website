@@ -567,7 +567,14 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             } 
         },
         contentType: 'application/json',
+        statusCode: {
+            403: function() {
+              alert( "Server disconnected. Please try again!" );
+              window.location.reload();
+            }
+        },
         error: function (jqXHR, textStatus, errorMessage) {
+            if(jqXHR.status == 403) return;
             setLoadingStatus(false);
             grecaptcha.reset(widget1);
             grecaptcha.reset(widget2);
@@ -580,6 +587,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             }
             productAmplitudeEvent(event, label, amp_error, null)
         }
+
     });
 }
 
