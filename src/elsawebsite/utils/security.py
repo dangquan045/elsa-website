@@ -10,6 +10,25 @@ from logs.logger import ELSALog
 from logs.message import build_message
 
 
+def cf_hmac_sign_token(api_endpoint, secret=settings.CF_HMAC_SECRET):
+    try:
+        # api_endpoint = "/user/api/v2/account/login" # if we use http.request.uri in Cloudflare expression
+        separator = "?verify="
+        timestamp = str(int(time.time()))
+
+        digest = hmac.new(secret.encode('utf8'), "{}{}".format(api_endpoint, timestamp).encode('utf8'), sha256)
+        token = urllib.parse.quote_plus(base64.b64encode(digest.digest()))
+
+        return token
+    except:
+        msg = build_message(function_name='cf_hmac_sign', step_purpose='return full path')
+        ELSALog().critical(msg, extra={
+            'is_empty_secret': not secret,
+            'is_empty_endpoint': not api_endpoint
+        })
+        return ''
+
+
 def cf_hmac_sign(api_endpoint, secret=settings.CF_HMAC_SECRET):
     try:
         # api_endpoint = "/user/api/v2/account/login" # if we use http.request.uri in Cloudflare expression
@@ -26,6 +45,7 @@ def cf_hmac_sign(api_endpoint, secret=settings.CF_HMAC_SECRET):
             'is_empty_secret': not secret,
             'is_empty_endpoint': not api_endpoint
         })
+        return api_endpoint
 
 
 def login_api():

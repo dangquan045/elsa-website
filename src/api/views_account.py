@@ -93,8 +93,7 @@ class LoginView(View):
         google_access_token = data.get('google_access_token', '')
         google_id_token = data.get('google_id_token', '')
         server = data.get('server', '')
-        user_ip = real_ip(request)
-        country = get_ip(request)
+
 
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
@@ -103,13 +102,18 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        LOGIN_URL = data.get('login_url') or LOGIN_URL
-        headers = {
-            "x-access-token": TOKEN,
-            "X-Forwarded-For": user_ip,
-            "cf-connecting-ip": user_ip,
-            "elsa-app": 'website'
-        }
+        if data.get('login_url'):
+            LOGIN_URL = data.get('login_url')
+            headers = {}
+        else:
+            user_ip = real_ip(request)
+            # country = get_ip(request)
+            headers = {
+                "x-access-token": TOKEN,
+                "X-Forwarded-For": user_ip,
+                "cf-connecting-ip": user_ip,
+                "elsa-app": 'website'
+            }
 
         # Check if it is a fb login
         if request_type == 'fb_login':
@@ -398,10 +402,15 @@ class SignUp(LoginView):
             LOGIN_URL = settings.APP_LOGIN_URL
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        LOGIN_URL = data.get('login_url') or LOGIN_URL
-        SIGNUP_URL = data.get('signup_url') or SIGNUP_URL
-        headers = {"x-access-token": TOKEN,
-                   "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        if data.get('login_url'):
+            LOGIN_URL = data.get('login_url')
+            headers = {}
+        if data.get('signup_url'):
+            SIGNUP_URL = data.get('signup_url')
+            headers = {}
+        else:
+            headers = {"x-access-token": TOKEN,
+                    "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
         if request_type == "fb_signup" or request_type == "fb_login":
             if not facebook_token:

@@ -9,6 +9,7 @@ from ratelimit.decorators import ratelimit
 from api import views, views_internal, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, \
     views_proxy, views_payment_integration, views_payment_check, views_crm, monitoring
+from api.views_assets import HMACJS
 from api.views_test import aff_test
 from logs.context import create_log_context_decorator_for_class
 from logs.logger import ELSALog
@@ -45,6 +46,7 @@ class Error(View):
 urlpatterns = [
     # url('sentry-debug/', trigger_error),
     url('sentry-debug/', Error.as_view(), name="error"),
+    url('^hmacapi.js', HMACJS.as_view(), name="error"),
 
     # url('aff-test', aff_test),
     # url('ajax-handler/', TestAjax.as_view(), name="TestAjax"),
