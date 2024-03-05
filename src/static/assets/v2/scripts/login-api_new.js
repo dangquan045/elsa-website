@@ -581,15 +581,15 @@ function callWebApi(type, url, data, email, event, label) {
 }
 
 function callBackendApi(type, url, data, email, event, label) {
-    if (data.request_type == 'fb_login' || data.request_type == 'fb_signup')
+    if (data.type == 'fb_login' || data.type == 'fb_signup')
         body = {"facebook_token": data.facebook_token, 'email': email}
-    else if (data.request_type == 'apple_login' || data.request_type ==  'apple_signup')
+    else if (data.type == 'apple_login' || data.type ==  'apple_signup')
         body = {
             'apple_token': data.apple_token,
             'email': email,
             'apple_client_id': 'com.elsaspeak.speechanalyzer'
         }
-    else if (data.request_type == 'google_login' || data.request_type ==  'google_signup')
+    else if (data.type == 'google_login' || data.type ==  'google_signup')
         body = {
             'google_token': data.google_id_token,
             'email': email,
