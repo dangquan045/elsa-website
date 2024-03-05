@@ -508,7 +508,7 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
 
 async function update_email(session_token, email) {
     $.ajax({
-        url: `${be_api}/user/api/v1/account/email'`,
+        url: `${be_api}/user/api/v1/account/email`,
         dataType: 'json',
         type: 'POST',
         contentType: 'application/json',
@@ -607,14 +607,16 @@ function callBackendApi(type, url, data, email, event, label) {
         contentType: 'application/json',
         statusCode: {
             200: function(response) {
-                // alert('handleBE200')
-                handleBE2xx(response, type, email, event, label)
+                // login will return 200
+                handleBE2xx(response, type, data, email, event, label)
             },
             201: function(response) {
-                handleBE2xx(response, type, email, event, label)
+                // signup will return 201: {"message": "The user was successful created.","user_id": ""}
+                handleBE2xx(response, type, data, email, event, label)
             },
             204: function(response) {
-                handleBE2xx(response, type, email, event, label)
+                // related signup?
+                handleBE2xx(response, type, data, email, event, label)
             },
             403: function() {
               alert( "Server disconnected. Please try again!" );
@@ -650,7 +652,8 @@ function callBackendApi(type, url, data, email, event, label) {
 
     });
 }
-function handleBE2xx(response, type, email, event, label) {
+function handleBE2xx(response, type, data, email, event, label) {
+    if (type=='signup') return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
     setLoadingStatus(false);
     try {
         window.dataLayer = window.dataLayer || [];
@@ -658,6 +661,7 @@ function handleBE2xx(response, type, email, event, label) {
             'event': event,
             'label': label
         });
+        // console.log(response);
         let _email = response.profile?.email || '';
         let user_id = response.profile?.external_id || '';
         if (email && !_email) {
