@@ -585,7 +585,7 @@ function callBackendApi(type, url, data, email, event, label) {
         body = {"facebook_token": data.facebook_token, 'email': email}
     else if (data.type == 'apple_login' || data.type ==  'apple_signup')
         body = {
-            'apple_token': data.apple_token,
+            'apple_token': data.apple_code,
             'email': email,
             'apple_client_id': 'com.elsaspeak.speechanalyzer'
         }
