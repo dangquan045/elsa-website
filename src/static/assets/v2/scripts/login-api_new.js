@@ -690,8 +690,23 @@ function handleBE5xxError(jqXHR, textStatus, errorMessage, type, email, event, l
 
 function handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label) {
     setLoadingStatus(false);
-    grecaptcha.reset(widget1);
-    grecaptcha.reset(widget2);
+    if (data.type == 'fb_login' || data.type == 'fb_signup') {
+        grecaptcha.reset(widget3);
+        grecaptcha.reset(widget4);
+    }  
+    else if (data.type == 'apple_login' || data.type ==  'apple_signup'){
+        grecaptcha.reset(widget7);
+        grecaptcha.reset(widget8);
+    }
+    else if (data.type == 'google_login' || data.type ==  'google_signup'){
+        grecaptcha.reset(widget5);
+        grecaptcha.reset(widget6);
+    }
+    else {
+        grecaptcha.reset(widget1);
+        grecaptcha.reset(widget2);
+    }
+    
     // console.log(jqXHR.responseJSON)
     if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
         var amp_error = textStatus + ':' + jqXHR.status + '-' + jqXHR.statusText + '-' + jqXHR.responseJSON.message;
