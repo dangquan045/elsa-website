@@ -8,6 +8,8 @@ def currency_mapping(currency):
     c = currency.upper()
     if c == 'RP':
         return 'IDR'
+    elif c == 'Đ':
+        return 'VND'
     return c
 
 
