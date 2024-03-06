@@ -624,6 +624,8 @@
                     payment_method: 'stripe'
                 };
                 const object = localStorage?JSON.parse(localStorage.getItem("session_token")):null;
+                const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
+                const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
                 if (object != null) {
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
                     event_properties.site_code = object.page?.pageId || '';
@@ -632,7 +634,12 @@
                         event_properties.user_id = userId;
                     }
                 }
-                
+                if(profile_tier != null) {
+                    event_properties.current_membership = profile_tier?.tier?.code || '';
+                }
+                if(selected_plan != null) {
+                    event_properties.selected_plan = selected_plan || '';
+                }
                 if (_amount) {
                     event_properties.amount = _amount;
                 }
