@@ -289,15 +289,14 @@ class StripeSubNotify(BaseStripePayment):
             'ai_role_play': 'AI Role Play',
             'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
         }
-        product_title = product_type.replace('_', ' ').title()
         if event == 'TrialStarted':
-            subject = f'Welcome to ELSA {mapp.get(product_title, "Pro")} 7-Day Trial!'
+            subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
             if product_type == 'premium':
                 template = 'stripe-purchase/premium-trial'
             else:
                 template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
-            subject = f'Welcome to ELSA {mapp.get(product_title, "Pro")} family!'
+            subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
             if product_type == 'premium':
                 template = 'stripe-purchase/premium-sub'
             elif product_type == 'ai_role_play_sa':
@@ -716,16 +715,23 @@ class StripeNotify(BaseStripePayment):
                         logger.exception('get_package_name')
                     # template = 'onetime-stripe-en'
                     # write code if string package_name includes Lifetime string change subject to Lifetime Access Granted
+                    mapp = {
+                        'premium': 'Elsa Premium',
+                        'elsa_pro': 'Elsa Pro',
+                        'elsa_speak': 'Elsa Pro',
+                        'speech_analyzer': 'Speech Analyzer',
+                        'ai_role_play': 'AI Role Play',
+                        'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
+                    }
                     if 'lifetime' in package_name.lower():
                         subject = 'Lifetime Access Granted: Welcome to ELSA Pro family!'
                     else:
-                        subject = 'Welcome to ELSA Pro family!'
+                        subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
                     template = 'stripe-purchase/pro-onetime'
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
                     if product_type == 'premium':
                         template =  'stripe-purchase/premium-onetime'
-                        subject = 'Welcome to the ELSA Premium family!'
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'
                         subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
