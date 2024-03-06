@@ -25,6 +25,11 @@ function slog(level, message) {
     
 }
 
+var resetCaptchaWidget = (widget) => {
+    grecaptcha.reset(widget);
+    alert('Checking your connection. Please try again!')
+}
+
 var onloadCallback = function () {
     var element1 = document.getElementById('RecaptchaField1');
     if (element1 != null) {
@@ -32,8 +37,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': onSubmitLogin,
-            'error-callback': () => grecaptcha.reset(widget1),
-            'expired-callback': () => grecaptcha.reset(widget1)
+            'error-callback': () => resetCaptchaWidget(widget1),
+            'expired-callback': () => resetCaptchaWidget(widget1)
         });
     }
     var element2 = document.getElementById('RecaptchaField2');
@@ -42,8 +47,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': onSubmitSignUp,
-            'error-callback': () => grecaptcha.reset(widget2),
-            'expired-callback': () => grecaptcha.reset(widget2)
+            'error-callback': () => resetCaptchaWidget(widget2),
+            'expired-callback': () => resetCaptchaWidget(widget2)
         });
     }
     var element3 = document.getElementById('RecaptchaField3');
@@ -53,8 +58,8 @@ var onloadCallback = function () {
                 'sitekey': sitekey,
                 'size': "invisible",
                 'callback': fbSubmitloginForm,
-                'error-callback': () => grecaptcha.reset(widget3),
-                'expired-callback': () => grecaptcha.reset(widget3)
+                'error-callback': () => resetCaptchaWidget(widget3),
+                'expired-callback': () => resetCaptchaWidget(widget3)
             });
         } catch (err) {
             slog('error', err.message);
@@ -69,8 +74,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': fbSubmitSignupForm,
-            'error-callback': () => grecaptcha.reset(widget4),
-            'expired-callback': () => grecaptcha.reset(widget4)
+            'error-callback': () => resetCaptchaWidget(widget4),
+            'expired-callback': () => resetCaptchaWidget(widget4)
         });
     }
     var element5 = document.getElementById('RecaptchaField5');
@@ -79,8 +84,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': googleSubmitLoginForm,
-            'error-callback': () => grecaptcha.reset(widget5),
-            'expired-callback': () => grecaptcha.reset(widget5)
+            'error-callback': () => resetCaptchaWidget(widget5),
+            'expired-callback': () => resetCaptchaWidget(widget5)
         });
     }
     var element6 = document.getElementById('RecaptchaField6');
@@ -89,8 +94,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': googleSubmitSignupForm,
-            'error-callback': () => grecaptcha.reset(widget6),
-            'expired-callback': () => grecaptcha.reset(widget6)
+            'error-callback': () => resetCaptchaWidget(widget6),
+            'expired-callback': () => resetCaptchaWidget(widget6)
         });
     }
     var element7 = document.getElementById('RecaptchaField7');
@@ -99,8 +104,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': appleSubmitLoginForm,
-            'error-callback': () => grecaptcha.reset(widget7),
-            'expired-callback': () => grecaptcha.reset(widget7)
+            'error-callback': () => resetCaptchaWidget(widget7),
+            'expired-callback': () => resetCaptchaWidget(widget7)
         });
     }
     var element8 = document.getElementById('RecaptchaField8');
@@ -109,8 +114,8 @@ var onloadCallback = function () {
             'sitekey': sitekey,
             'size': "invisible",
             'callback': appleSubmitSignupForm,
-            'error-callback': () => grecaptcha.reset(widget8),
-            'expired-callback': () => grecaptcha.reset(widget8)
+            'error-callback': () => resetCaptchaWidget(widget8),
+            'expired-callback': () => resetCaptchaWidget(widget8)
         });
     }
 };
