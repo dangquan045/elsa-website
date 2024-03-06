@@ -638,6 +638,9 @@ function callBackendApi(type, url, data, email, event, label) {
               alert( "Server disconnected. Please try again!" );
               window.location.reload();
             },
+            400: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
+            },
             404: function(jqXHR, textStatus, errorMessage) {
                 handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
@@ -669,7 +672,7 @@ function callBackendApi(type, url, data, email, event, label) {
     });
 }
 function handleBE2xx(response, type, data, email, event, label) {
-    if (type=='signup') return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
+    if (!response.session) return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
     setLoadingStatus(false);
     try {
         window.dataLayer = window.dataLayer || [];
