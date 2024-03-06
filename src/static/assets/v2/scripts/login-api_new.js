@@ -672,7 +672,7 @@ function callBackendApi(type, url, data, email, event, label) {
     });
 }
 function handleBE2xx(response, type, data, email, event, label) {
-    if (!response.session) return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
+    if (type=='signup' && !response.session) return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
     setLoadingStatus(false);
     try {
         window.dataLayer = window.dataLayer || [];
