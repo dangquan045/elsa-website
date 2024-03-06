@@ -13,6 +13,7 @@ from elsawebsite.utils import email
 from helper import profile as pf
 from .utils import *
 from .landing_views import BaseLandingView
+from .utils.security import login_api, signup_api
 
 logger = logging.getLogger(__name__)
 
@@ -379,7 +380,9 @@ class ElsaProView(BaseLandingView):
             'hide_lifetime': None if not self.hide_lifetime_membership else hide_lifetime(self.country),
             'show_lang_filter': self.show_lang_filter,
             'configuration_global': configuration(),
-            'query_json': self.get_query_json(request)
+            'query_json': self.get_query_json(request),
+            'login_url': login_api(),
+            'signup_url': signup_api(),
         })
 
 

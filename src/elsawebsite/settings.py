@@ -91,7 +91,10 @@ SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
 DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
-
+CF_HMAC_SECRET = os.getenv('CF_HMAC_SECRET', '')
+ELSA_BE_HOST = os.getenv('ELSA_BE_HOST', PRODUCTION_URL)
+ELSA_LOGIN_URL_V2 = '/user/api/v2/account/login'
+ELSA_SIGNUP_URL_V2 = "/user/api/v1/account/register"
 BE_HOST = os.getenv('BE_HOST', 'https://staging.elsanow.co')
 # VOUCHER PRODUCTION URL
 VOUCHER_LOGIN_URL = os.getenv('VOUCHER_LOGIN_URL')
@@ -153,7 +156,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware'
 ]
 
-SESSION_COOKIE_AGE = 1209600  # 2 weeks
+SESSION_COOKIE_AGE = 604800  # 1 weeks
 # SESSION_COOKIE_SAMESITE = 'Strict'
 SESSION_COOKIE_SECURE = True
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'

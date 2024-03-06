@@ -45,7 +45,7 @@ class InjectingFilter(logging.Filter):
     def filter(self, record):
         record.request_data = ctx_request.get()
         record.ip = ctx_ip.get()
-        record.user = ctx_user.get()
+        record.user = ctx_user.get('unknown')
         record.scope = ctx_scope.get()
         return record.scope in ALLOW_SCOPES
 

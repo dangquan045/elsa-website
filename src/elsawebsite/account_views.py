@@ -5,6 +5,7 @@ from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFoun
 from ratelimit.decorators import ratelimit
 from elsawebsite.utils.notification import backend_notification
 from .utils.captcha import captcha_decorator
+from .utils.security import login_api, signup_api
 from .utils.throttling import real_ip
 
 from .utils import *
@@ -41,6 +42,13 @@ def handle_redeem(voucher, user_ip, session_token):
         return None
 
 
+def render_login_template(request, context={}, status=200):
+    template_login = 'pages/login.html'
+    return render(request, template_name=template_login, context={**context,
+                                                      'login_url': login_api(),
+                                                      'signup_url': signup_api()}, status=status)
+
+
 def redeem(request, voucher, user_ip, session_token, country=''):
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
@@ -51,11 +59,10 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     # template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
     template_redeem = 'pages/redeem.html'
     # template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
-    template_login = 'pages/login.html'
+    # template_login = 'pages/login.html'
     server = request.POST.get('server')
     if not session_token:
-        return render(request, template_login,
-                      {'error': ugettext_lazy('Session expired, please login again!'),
+        return render_login_template(request, {'error': ugettext_lazy('Session expired, please login again!'),
                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
     session_context = {"server": server, "session_token": session_token,
                        'captcha_invalid': ugettext_lazy('Invalid captcha'),
@@ -107,12 +114,12 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         except:
             error = response.text
             if 'Guest user are not allowed to perform this action' in error:
-                return render(request, template_login,
+                return render_login_template(request,
                               {'error': ugettext_lazy('Guest user are not allowed to perform '
                                                       'this action, please login again!'),
                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
             elif 'Invalid elsa auth credentials' in error:
-                return render(request, template_login,
+                return render_login_template(request,
                               {'error': ugettext_lazy('Session expired, please login again!'),
                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
             else:
@@ -141,13 +148,13 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         session_context['error'] = error
         return render(request, template_redeem, session_context)
     elif response.status_code == 401:
-        try:
-            error = json.loads(response.text)['message']
-        except:
-            error = response.text
-            return render(request, template_login,
-                        {'error': ugettext_lazy('Invalid Session, please login again!'),
-                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
+        # try:
+        #     error = json.loads(response.text)['message']
+        # except:
+        #     error = response.text
+        return render_login_template(request,
+                    {'error': ugettext_lazy('Invalid Session, please login again!'),
+                    'captcha_invalid': ugettext_lazy('Invalid captcha')})
     elif 500 <= response.status_code < 600:  # 5xx
         backend_notification(VOUCHER_URL, response.status_code, message=response.text)
         session_context['error'] = sorry_message
@@ -194,8 +201,8 @@ class LoginView(View):
         self.captcha = self.captcha_context['captcha']
         set_lang(request, self.lang)
         self.country = get_ip(request)
-        template_login, _ = self.get_template()
-        return render(request, template_login, {**self.captcha_context,
+        # template_login, _ = self.get_template()
+        return render_login_template(request, {**self.captcha_context,
                                                 'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
     def get_template(self):
@@ -206,14 +213,12 @@ class LoginView(View):
         return template_login, template_redeem
 
     def error_case(self, request, message=sorry_message):
-        template_login, _ = self.get_template()
-        return render(request, template_login, {'error': message, **self.captcha_context,
+        return render_login_template(request, {'error': message, **self.captcha_context,
                                                 'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
     def captcha_invalid_response(self, request):
-        template_login, _ = self.get_template()
         message = ugettext_lazy('Invalid captcha')
-        return render(request, template_login, {'error': message, **self.captcha_context,
+        return render_login_template(request, {'error': message, **self.captcha_context,
                                                 'captcha_invalid': message})
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
@@ -245,12 +250,16 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {
-            "x-access-token": TOKEN,
-            "X-Forwarded-For": user_ip,
-            "cf-connecting-ip": user_ip,
-            "elsa-app": 'website'
-        }
+        if request.POST.get('login_url'):
+            LOGIN_URL = request.POST.get('login_url')
+            headers = {}
+        else:
+            headers = {
+                "x-access-token": TOKEN,
+                "X-Forwarded-For": user_ip,
+                "cf-connecting-ip": user_ip,
+                "elsa-app": 'website'
+            }
 
         # Check if it is a fb login
         if request_type == 'fb_login':
@@ -300,6 +309,10 @@ class LoginView(View):
             except:
                 logger.exception('Login return empty session')
                 return redirect('login')
+        elif response.status_code == 403:
+            _error = ugettext_lazy(
+                'Rquest timeout. Please try again.')
+            return self.error_case(request, _error)
         elif response.status_code == 441:
             if request_type == 'apple_signup' or request_type == "apple_login":
                 _error = ugettext_lazy('The email of this Apple account is already registered. Please sign in with the email account, or use a different Apple account.')
@@ -409,7 +422,14 @@ class SignUp(LoginView):
             LOGIN_URL = settings.APP_LOGIN_URL
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        if request.POST.get('login_url'):
+            LOGIN_URL = request.POST.get('login_url')
+            headers = {}
+        if request.POST.get('signup_url'):
+            SIGNUP_URL = request.POST.get('signup_url')
+            headers = {}
+        else:
+            headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
         if request_type == "fb_signup" or request_type == "fb_login":
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
@@ -487,6 +507,10 @@ class SignUp(LoginView):
             except:
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
+        elif response.status_code == 403:
+            _error = ugettext_lazy(
+                'Rquest timeout. Please try again.')
+            return self.error_case(request, _error)
         elif response.status_code == 409:
             _error = ugettext_lazy('There is an ELSA account with the same email address. Please log in or use a different account.')
             return self.error_case(request, _error)
@@ -531,10 +555,10 @@ def resetPassword(request):
         server = request.POST.get('pw-server')
         # country = get_ip(request)
 
-        template_login = 'pages/login.html'
+        # template_login = 'pages/login.html'
 
         if not email:
-            return render(request, template_login, {'error': ugettext_lazy('Missing email'),
+            return render_login_template(request, {'error': ugettext_lazy('Missing email'),
                                                     'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
         if settings.ELSA_STAGE in ('development', 'staging'):
@@ -550,18 +574,18 @@ def resetPassword(request):
         # message = json.loads(response.text)['message'] + ""
         message = "A link was sent to {} to change your password. Please check your email and the Spam folder.".format(email)
         if response.status_code == 200:
-            return render(request, template_login, {"error": message,
+            return render_login_template(request, {"error": message,
                                                     'captcha_invalid': ugettext_lazy('Invalid captcha')})
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(PASSWORD_RESET_URL, response.status_code, message=response.text)
             # return defaults.server_error(request, template_name='500.html')
-            return render(request, template_login,
+            return render_login_template(request,
                           {"error": sorry_message,
                            'captcha_invalid': ugettext_lazy('Invalid captcha')})
         else:  # or response.status_code == 404
             # error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
             error = ugettext_lazy('Invalid Email Address')
-            return render(request, template_login, {"error": error,
+            return render_login_template(request, {"error": error,
                                                     'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
 
@@ -599,10 +623,10 @@ class ResetPassView(View):
         response = requests.post(LOGIN_URL, headers=headers, json=data)
         print(f'reset pass: {LOGIN_URL} headers={headers} json={data} status_code={response.status_code} text={response.text}')
         # country = get_ip(request)
-        template_login = 'pages/login.html'
+        # template_login = 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code, message=response.text)
-            return render(request, template_login,
+            return render_login_template(request,
                           {"error": sorry_message,
                            'captcha_invalid': ugettext_lazy('Invalid captcha')}, status=200)
         if 400 <= response.status_code < 500:
@@ -619,7 +643,8 @@ class Dashboard(View):
         login_context = {
             'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
             'captcha': self.captcha,
-            'captcha_invalid': ugettext_lazy('Invalid captcha')
+            'captcha_invalid': ugettext_lazy('Invalid captcha'),
+            'login_url': login_api(),
         }
         return render(request, 'pages/user-dash.html', login_context)
 
@@ -636,7 +661,8 @@ class Dashboard(View):
             'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
             'captcha': self.captcha,
             'server': server,
-            'captcha_invalid': ugettext_lazy('Invalid captcha')
+            'captcha_invalid': ugettext_lazy('Invalid captcha'),
+            'login_url': login_api(),
         }
         # get google captcha
         result = True
@@ -668,7 +694,11 @@ class Dashboard(View):
             TOKEN = settings.PRODUCTION_TOKEN
             DELETE_URL = settings.DELETE_URL
         user_ip = real_ip(request)
-        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        if request.POST.get('login_url'):
+            LOGIN_URL = request.POST.get('login_url')
+            headers = {}
+        else:
+            headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # Check if it is a fb login
         if request_type == 'fb_login':
             body = {"facebook_token": facebook_token}
@@ -741,7 +771,7 @@ class Dashboard(View):
             logger.info(f"Delete Body:  {body} delete_headers {delete_headers} Response from delete: {response.text}, {response.status_code}")
             success_msg = ugettext_lazy("Your account was successfully deleted. If you changed your mind, please sign up again.")
             if response.status_code == 200:
-                return render(request, 'pages/login.html', {"error": success_msg,
+                return render_login_template(request, {"error": success_msg,
                                                             'captcha_invalid': ugettext_lazy('Invalid captcha')})
             if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code, message=response.text)

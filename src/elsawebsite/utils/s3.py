@@ -137,9 +137,6 @@ class Converter:
             return 1/float(_currency_ratio['quotes'][f"{c2}{c1}"])
 
     def get_usd_ratio(self, currency='usd'):
-        # currency = currency.upper()
-        # if currency == 'RP':
-        #     currency = 'IDR'
         currency = currency_mapping(currency)
         _currency_ratio = currency_ratio()
         if (

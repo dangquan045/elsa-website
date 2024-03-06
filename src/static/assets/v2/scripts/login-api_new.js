@@ -506,9 +506,9 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
     }
 }
 
-async function update_email(response, email) {
+async function update_email(session_token, email) {
     $.ajax({
-        url: `${be_api}/user/api/v1/account/email'`,
+        url: `${be_api}/user/api/v1/account/email`,
         dataType: 'json',
         type: 'POST',
         contentType: 'application/json',
@@ -516,7 +516,7 @@ async function update_email(response, email) {
             email
         }),
         beforeSend: function (xhr) {
-            xhr.setRequestHeader('x-session-token', response.session_token);
+            xhr.setRequestHeader('x-session-token', session_token);
         },
         success: function (data, _textStatus, _jQxhr) {
             console.log('success')
@@ -527,13 +527,11 @@ async function update_email(response, email) {
         }
     });
 }
-
-function submitGetTokenRequest(type, url, data, email, event, label) {
-    setLoadingStatus(true);
+function callWebApi(type, url, data, email, event, label) {
     $.ajax({
         type: "POST",
         url: url,
-        data: data,
+        data: JSON.stringify(data),
         success: function (response) {
             try {
                 window.dataLayer = window.dataLayer || [];
@@ -543,7 +541,7 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 });
                 let _email = response.user_email;
                 if (email && !response.user_email) {
-                    update_email(response, email)
+                    update_email(response.session_token, email)
                     _email = email
                 }
                 if(_email) $('#email').val(_email);
@@ -557,7 +555,15 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             } 
         },
         contentType: 'application/json',
+        statusCode: {
+            403: function() {
+              alert( "Server disconnected. Please try again!" );
+              window.location.reload();
+            }
+            // TODO: POST https://web-stag.elsanow.co/api/login 502 (Bad Gateway)
+        },
         error: function (jqXHR, textStatus, errorMessage) {
+            if(jqXHR.status == 403) return;
             setLoadingStatus(false);
             grecaptcha.reset(widget1);
             grecaptcha.reset(widget2);
@@ -570,11 +576,178 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
             }
             productAmplitudeEvent(event, label, amp_error, null)
         }
+
     });
 }
 
+function callBackendApi(type, url, data, email, event, label) {
+    if (data.type == 'fb_login' || data.type == 'fb_signup')
+        body = {"facebook_token": data.facebook_token, 'email': email}
+    else if (data.type == 'apple_login' || data.type ==  'apple_signup')
+        body = {
+            'apple_token': data.apple_code,
+            'email': email,
+            'apple_client_id': 'com.elsaspeak.speechanalyzer'
+        }
+    else if (data.type == 'google_login' || data.type ==  'google_signup')
+        body = {
+            'google_token': data.google_id_token,
+            'email': email,
+            "google_client_id": "111373558431945137776"
+        }
+    else
+        body = {"email": email, "password": data.password}
+    $.ajax({
+        type: "POST",
+        url: url,
+        data: JSON.stringify(body),
+        // success: function (response) {
+            
+        // },
+        contentType: 'application/json',
+        statusCode: {
+            200: function(response) {
+                // login will return 200
+                handleBE2xx(response, type, data, email, event, label)
+            },
+            201: function(response) {
+                // signup will return 201: {"message": "The user was successful created.","user_id": ""}
+                handleBE2xx(response, type, data, email, event, label)
+            },
+            204: function(response) {
+                // related signup?
+                handleBE2xx(response, type, data, email, event, label)
+            },
+            403: function() {
+              alert( "Server disconnected. Please try again!" );
+              window.location.reload();
+            },
+            404: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+            409: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+            441: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+            442: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+            443: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+            444: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+            422: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+            },
+        },
+        error: function (jqXHR, textStatus, errorMessage) {
+            if([403, 404, 409, 441, 441, 443, 444, 422].includes(jqXHR.status)) return;
+            handleBE5xxError(jqXHR, textStatus, errorMessage, email, event, label);
+            slog('error', 'status: ' + jqXHR.status + ' errorMessage: ' + errorMessage);
+        }
+
+    });
+}
+function handleBE2xx(response, type, data, email, event, label) {
+    if (type=='signup') return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
+    setLoadingStatus(false);
+    try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            'event': event,
+            'label': label
+        });
+        // console.log(response);
+        let _email = response.profile?.email || '';
+        let user_id = response.profile?.external_id || '';
+        if (email && !_email) {
+            update_email(response.session, email)
+            _email = email
+        }
+        if(_email) $('#email').val(_email);
+        saveSessionInfo(response.session, user_id, _email, type);
+        try {
+            amplitudeEvent(_email, event, label)
+            productAmplitudeEvent(event, label, null, user_id)
+        } catch (error) {
+            slog('error', error.message);
+        }
+        
+        afterLoginCallback();
+    } catch (err) {
+        slog('error', err.message);
+        throw err;
+    } 
+}
+
+function handleBE5xxError(jqXHR, textStatus, errorMessage, type, email, event, label) {
+    handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+}
+
+function handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label) {
+    setLoadingStatus(false);
+    if (data.type == 'fb_login' || data.type == 'fb_signup') {
+        grecaptcha.reset(widget3);
+        grecaptcha.reset(widget4);
+    }  
+    else if (data.type == 'apple_login' || data.type ==  'apple_signup'){
+        grecaptcha.reset(widget7);
+        grecaptcha.reset(widget8);
+    }
+    else if (data.type == 'google_login' || data.type ==  'google_signup'){
+        grecaptcha.reset(widget5);
+        grecaptcha.reset(widget6);
+    }
+    else {
+        grecaptcha.reset(widget1);
+        grecaptcha.reset(widget2);
+    }
+    
+    // console.log(jqXHR.responseJSON)
+    if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
+        var amp_error = textStatus + ':' + jqXHR.status + '-' + jqXHR.statusText + '-' + jqXHR.responseJSON.message;
+        // console.log(amp_error)
+        showLoginMessageModal(type, jqXHR.responseJSON.message)
+    } else {
+        var amp_error = textStatus + ':' + errorMessage;
+        showLoginMessageModal(type, 'Server error. Please try again.')
+        slog('error', 'textStatus: ' + textStatus + ' errorMessage: ' + errorMessage);
+    }
+    productAmplitudeEvent(event, label, amp_error, null)
+}
+
+function submitGetTokenRequest(type, url, data, email, event, label) {
+    setLoadingStatus(true);
+    var login_url = '';
+    var signup_url = '';
+    try {
+        login_url = document.getElementById('login_url').value || '';
+        signup_url = document.getElementById('signup_url').value || '';
+    } catch (error) {
+        slog('error', `get login url: ${error.message}`);
+    }
+
+    if (login_url) {
+        data['login_url'] = login_url;
+    }
+    if (signup_url) {
+        data['signup_url'] = signup_url;
+    } 
+    if(login_url && type == 'login') {
+        callBackendApi(type, login_url, data, email, event, label)
+    } else if (signup_url && type == 'signup') {
+        callBackendApi(type, signup_url, data, email, event, label)
+    } else {
+        callWebApi(type, url, data, email, event, label)
+    }
+}
+
 function fbSubmitSignupForm(captcha_token) {
-    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+    submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
         email: '',
@@ -583,13 +756,13 @@ function fbSubmitSignupForm(captcha_token) {
         facebook_token: document.getElementById('fb_signup_token').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_signup', 'fb')
+    }, '', 'confirmed_signup', 'fb')
 }
 
 function fbSubmitloginForm(captcha_token) {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Facebook');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Facebook');
-    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+    submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
         email: '',
@@ -598,11 +771,11 @@ function fbSubmitloginForm(captcha_token) {
         facebook_token: document.getElementById('fb_login_token').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_login', 'fb')
+    }, '', 'confirmed_login', 'fb')
 }
 
 function googleSubmitSignupForm(captcha_token) {
-    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+    submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
         // email: '',
@@ -612,13 +785,13 @@ function googleSubmitSignupForm(captcha_token) {
         google_id_token: document.getElementById('google_signup_id_token').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_signup', 'google')
+    }, '', 'confirmed_signup', 'google')
 }
 
 function googleSubmitLoginForm(captcha_token) {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Google');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Google');
-    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+    submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
         // email: '',
@@ -628,14 +801,14 @@ function googleSubmitLoginForm(captcha_token) {
         google_id_token: document.getElementById('google_login_id_token').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_login', 'google')
+    }, '', 'confirmed_login', 'google')
 }
 
 
 function appleSubmitLoginForm(captcha_token) {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Apple');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Apple');
-    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+    submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
         email: '',
@@ -645,11 +818,11 @@ function appleSubmitLoginForm(captcha_token) {
         apple_code: document.getElementById('apple_login_code').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_login', 'apple')
+    }, '', 'confirmed_login', 'apple')
 }
 
 function appleSubmitSignupForm(captcha_token) {
-    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+    submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
         email: '',
@@ -659,7 +832,7 @@ function appleSubmitSignupForm(captcha_token) {
         apple_code: document.getElementById('apple_signup_code').value,
         server: '',
         token: captcha_token,
-    }), '', 'confirmed_signup', 'apple')
+    }, '', 'confirmed_signup', 'apple')
 }
 
 function isUppercase(str) {
@@ -792,7 +965,7 @@ var onSubmitLogin = function (token) {
     // const email = document.getElementById('login_email').value;
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Email');
     if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Email');
-    submitGetTokenRequest("login", "/api/login", JSON.stringify({
+    submitGetTokenRequest("login", "/api/login", {
         password: document.getElementById('login_password').value,
         username: '',
         email: document.getElementById('login_email').value,
@@ -801,13 +974,13 @@ var onSubmitLogin = function (token) {
         facebook_token: '',
         server: '',
         token: token,
-    }), document.getElementById('login_email').value, 'confirmed_login', 'email');
+    }, document.getElementById('login_email').value, 'confirmed_login', 'email');
     // $('#email').val(email);
 }
 
 var onSubmitSignUp = function (token) {
     // const email = document.getElementById('login_email').value;
-    submitGetTokenRequest("signup", "/api/signup", JSON.stringify({
+    submitGetTokenRequest("signup", "/api/signup", {
         password: document.getElementById('signup_password').value,
         username: document.getElementById('signup_username').value,
         email: document.getElementById('signup_email').value,
@@ -816,7 +989,7 @@ var onSubmitSignUp = function (token) {
         facebook_token: '',
         server: '',
         token: token,
-    }), document.getElementById('signup_email').value, 'confirmed_signup', 'email');
+    }, document.getElementById('signup_email').value, 'confirmed_signup', 'email');
     // $('#email').val(email);
 }
 
