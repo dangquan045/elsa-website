@@ -603,21 +603,21 @@ function callWebApi(type, url, data, email, event, label) {
 
 function callBackendApi(type, url, data, email, event, label) {
     if (data.type == 'fb_login' || data.type == 'fb_signup')
-        body = {"facebook_token": data.facebook_token, 'email': email}
+        body = {"facebook_token": data.facebook_token, 'email': data.email}
     else if (data.type == 'apple_login' || data.type ==  'apple_signup')
         body = {
             'apple_token': data.apple_code,
-            'email': email,
+            'email': data.email,
             'apple_client_id': 'com.elsaspeak.speechanalyzer'
         }
     else if (data.type == 'google_login' || data.type ==  'google_signup')
         body = {
             'google_token': data.google_id_token,
-            'email': email,
+            'email': data.email,
             "google_client_id": "111373558431945137776"
         }
     else
-        body = {"email": email, "password": data.password}
+        body = {"email": data.email, "password": data.password}
     $.ajax({
         type: "POST",
         url: url,
@@ -691,6 +691,9 @@ function handleBE2xx(response, type, data, email, event, label) {
         if (email && !_email) {
             update_email(response.session, email)
             _email = email
+        } else if (data.email && !_email) {
+            update_email(response.session, data.email)
+            _email = data.email
         }
         if(_email) $('#email').val(_email);
         saveSessionInfo(response.session, user_id, _email, type);
@@ -774,13 +777,13 @@ function fbSubmitSignupForm(captcha_token) {
     submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
-        email: '',
+        email: document.getElementById('fb_signup_email').value,
         type: 'fb_signup',
         finish_onboard: false,
         facebook_token: document.getElementById('fb_signup_token').value,
         server: '',
         token: captcha_token,
-    }, '', 'confirmed_signup', 'fb')
+    }, document.getElementById('fb_signup_email').value, 'confirmed_signup', 'fb')
 }
 
 function fbSubmitloginForm(captcha_token) {
@@ -789,13 +792,13 @@ function fbSubmitloginForm(captcha_token) {
     submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
-        email: '',
+        email: document.getElementById('fb_login_email').value,
         type: 'fb_login',
         finish_onboard: false,
         facebook_token: document.getElementById('fb_login_token').value,
         server: '',
         token: captcha_token,
-    }, '', 'confirmed_login', 'fb')
+    }, document.getElementById('fb_login_email').value, 'confirmed_login', 'fb')
 }
 
 function googleSubmitSignupForm(captcha_token) {
@@ -825,7 +828,7 @@ function googleSubmitLoginForm(captcha_token) {
         google_id_token: document.getElementById('google_login_id_token').value,
         server: '',
         token: captcha_token,
-    }, '', 'confirmed_login', 'google')
+    }, document.getElementById('google_login_access_token').value, 'confirmed_login', 'google')
 }
 
 
@@ -835,28 +838,28 @@ function appleSubmitLoginForm(captcha_token) {
     submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
-        email: '',
+        email: document.getElementById('apple_login_email').value,
         type: 'apple_login',
         finish_onboard: false,
         apple_token: document.getElementById('apple_login_token').value,
         apple_code: document.getElementById('apple_login_code').value,
         server: '',
         token: captcha_token,
-    }, '', 'confirmed_login', 'apple')
+    }, document.getElementById('apple_login_email').value, 'confirmed_login', 'apple')
 }
 
 function appleSubmitSignupForm(captcha_token) {
     submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
-        email: '',
+        email: document.getElementById('apple_signup_email').value,
         type: 'apple_signup',
         finish_onboard: false,
         apple_token: document.getElementById('apple_signup_token').value,
         apple_code: document.getElementById('apple_signup_code').value,
         server: '',
         token: captcha_token,
-    }, '', 'confirmed_signup', 'apple')
+    }, document.getElementById('apple_signup_email').value, 'confirmed_signup', 'apple')
 }
 
 function isUppercase(str) {
