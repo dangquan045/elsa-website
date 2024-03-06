@@ -31,7 +31,9 @@ var onloadCallback = function () {
         widget1 = grecaptcha.render('RecaptchaField1', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': onSubmitLogin
+            'callback': onSubmitLogin,
+            'error-callback': () => grecaptcha.reset(widget1),
+            'expired-callback': () => grecaptcha.reset(widget1)
         });
     }
     var element2 = document.getElementById('RecaptchaField2');
@@ -39,7 +41,9 @@ var onloadCallback = function () {
         widget2 = grecaptcha.render('RecaptchaField2', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': onSubmitSignUp
+            'callback': onSubmitSignUp,
+            'error-callback': () => grecaptcha.reset(widget2),
+            'expired-callback': () => grecaptcha.reset(widget2)
         });
     }
     var element3 = document.getElementById('RecaptchaField3');
@@ -48,7 +52,9 @@ var onloadCallback = function () {
             widget3 = grecaptcha.render('RecaptchaField3', {
                 'sitekey': sitekey,
                 'size': "invisible",
-                'callback': fbSubmitloginForm
+                'callback': fbSubmitloginForm,
+                'error-callback': () => grecaptcha.reset(widget3),
+                'expired-callback': () => grecaptcha.reset(widget3)
             });
         } catch (err) {
             slog('error', err.message);
@@ -62,7 +68,9 @@ var onloadCallback = function () {
         widget4 = grecaptcha.render('RecaptchaField4', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': fbSubmitSignupForm
+            'callback': fbSubmitSignupForm,
+            'error-callback': () => grecaptcha.reset(widget4),
+            'expired-callback': () => grecaptcha.reset(widget4)
         });
     }
     var element5 = document.getElementById('RecaptchaField5');
@@ -70,7 +78,9 @@ var onloadCallback = function () {
         widget5 = grecaptcha.render('RecaptchaField5', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': googleSubmitLoginForm
+            'callback': googleSubmitLoginForm,
+            'error-callback': () => grecaptcha.reset(widget5),
+            'expired-callback': () => grecaptcha.reset(widget5)
         });
     }
     var element6 = document.getElementById('RecaptchaField6');
@@ -78,7 +88,9 @@ var onloadCallback = function () {
         widget6 = grecaptcha.render('RecaptchaField6', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': googleSubmitSignupForm
+            'callback': googleSubmitSignupForm,
+            'error-callback': () => grecaptcha.reset(widget6),
+            'expired-callback': () => grecaptcha.reset(widget6)
         });
     }
     var element7 = document.getElementById('RecaptchaField7');
@@ -86,7 +98,9 @@ var onloadCallback = function () {
         widget7 = grecaptcha.render('RecaptchaField7', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': appleSubmitLoginForm
+            'callback': appleSubmitLoginForm,
+            'error-callback': () => grecaptcha.reset(widget7),
+            'expired-callback': () => grecaptcha.reset(widget7)
         });
     }
     var element8 = document.getElementById('RecaptchaField8');
@@ -94,7 +108,9 @@ var onloadCallback = function () {
         widget8 = grecaptcha.render('RecaptchaField8', {
             'sitekey': sitekey,
             'size': "invisible",
-            'callback': appleSubmitSignupForm
+            'callback': appleSubmitSignupForm,
+            'error-callback': () => grecaptcha.reset(widget8),
+            'expired-callback': () => grecaptcha.reset(widget8)
         });
     }
 };
@@ -622,38 +638,41 @@ function callBackendApi(type, url, data, email, event, label) {
               alert( "Server disconnected. Please try again!" );
               window.location.reload();
             },
+            400: function(jqXHR, textStatus, errorMessage) {
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
+            },
             404: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
             409: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
             441: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
             442: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
             443: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
             444: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
             422: function(jqXHR, textStatus, errorMessage) {
-                handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+                handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
             },
         },
         error: function (jqXHR, textStatus, errorMessage) {
             if([403, 404, 409, 441, 441, 443, 444, 422].includes(jqXHR.status)) return;
-            handleBE5xxError(jqXHR, textStatus, errorMessage, email, event, label);
+            handleBE5xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label);
             slog('error', 'status: ' + jqXHR.status + ' errorMessage: ' + errorMessage);
         }
 
     });
 }
 function handleBE2xx(response, type, data, email, event, label) {
-    if (type=='signup') return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
+    if (type=='signup' && !response.session) return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
     setLoadingStatus(false);
     try {
         window.dataLayer = window.dataLayer || [];
@@ -684,11 +703,11 @@ function handleBE2xx(response, type, data, email, event, label) {
     } 
 }
 
-function handleBE5xxError(jqXHR, textStatus, errorMessage, type, email, event, label) {
-    handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label)
+function handleBE5xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label) {
+    handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label)
 }
 
-function handleBE4xxError(jqXHR, textStatus, errorMessage, type, email, event, label) {
+function handleBE4xxError(jqXHR, textStatus, errorMessage, type, data, email, event, label) {
     setLoadingStatus(false);
     if (data.type == 'fb_login' || data.type == 'fb_signup') {
         grecaptcha.reset(widget3);
