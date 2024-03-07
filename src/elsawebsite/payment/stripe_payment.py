@@ -290,27 +290,20 @@ class StripeSubNotify(BaseStripePayment):
             'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
         }
         if event == 'TrialStarted':
-            subject = f'Your Free Trial to {mapp.get(product_type, "ELSA Pro")} starts now!'
+            subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
+            if product_type == 'premium':
+                template = 'stripe-purchase/premium-trial'
+            else:
+                template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
-            subject = f'{mapp.get(product_type, "ELSA Pro")} Purchase Confirmation'
-        if product_type == 'premium':
-            if event == 'TrialStarted':
-                template = 'sub-stripe-trial-premium'
-            elif event == 'NewSubscription':
-                # template = 'sub-stripe-new-premium'
-                template = 'premium/en'
-                subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
-        elif product_type == 'ai_role_play_sa':
-            #  TODO: template trial for ai_role_play_sa
-            if event == 'NewSubscription':
-                # template = 'sub-stripe-new-premium'
-                template = 'premium/en'
-                subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
-        else:
-            if event == 'TrialStarted':
-                template = 'sub-stripe-trial'
-            elif event == 'NewSubscription':
-                template = 'sub-stripe-new'
+            subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
+            if product_type == 'premium':
+                template = 'stripe-purchase/premium-sub'
+            elif product_type == 'ai_role_play_sa':
+                template = 'stripe-purchase/cb'
+                subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
+            else:
+                template = 'stripe-purchase/pro-sub'
         return subject, template
 
     def post(self, request):
@@ -441,7 +434,6 @@ class StripeSubNotify(BaseStripePayment):
                                                 device, method, payment_info, event, language=language,
                                                 product_type=product_type,
                                                 notification_data=body)
-
         return HttpResponse(json.dumps(body), content_type='application/json')
 
 
@@ -697,24 +689,58 @@ class StripeNotify(BaseStripePayment):
                                   campaign_info={},
                                   package_dict=package_dict)
                 if event == 'Succeeded':
+                    alternative_start_date = datetime.datetime.utcnow()
+                    if data.get('interval_type') == 'year' and data.get('interval_count'):
+                        alternative_end_date = alternative_start_date + relativedelta(years=data.get('interval_count'))
+                    elif data.get('interval_type') == 'month' and data.get('interval_count'):
+                        alternative_end_date = alternative_start_date + relativedelta(months=data.get('interval_count'))
+                    else:
+                        if membership.startswith('one_year'):
+                            alternative_end_date = alternative_start_date + relativedelta(years=+1)
+                        elif membership.startswith('two_years'):
+                            alternative_end_date = alternative_start_date + relativedelta(years=+2)
+                        elif membership.startswith('six_months'):
+                            alternative_end_date = alternative_start_date + relativedelta(months=+6)
+                        elif membership.startswith('three_months'):
+                            alternative_end_date = alternative_start_date + relativedelta(months=+3)
+                        elif membership.startswith('one_month'):
+                            alternative_end_date = alternative_start_date + relativedelta(months=+1)
+                        else:
+                            alternative_end_date = alternative_start_date + relativedelta(days=+1)
                     subject = 'ELSA Pro+Speech Analyzer Purchase Confirmation'
                     package_name = 'ELSA Pro+Speech Analyzer'
                     try:
                         package_name = self.get_package_name(membership)
-                        subject = f'{package_name} Purchase Confirmation'
                     except:
                         logger.exception('get_package_name')
-                    template = 'onetime-stripe-en'
-                    if product_type == 'premium' or product_type == 'ai_role_play_sa':
-                        template = 'premium/en'
-                        if product_type == 'premium':
-                            subject = 'ELSA Premium Activated! - Welcome to the future of your English fluency!'
-                        else:
-                            subject = 'Unlimited ELSA AI Activated: Welcome to the future of your English fluency!'
+                    # template = 'onetime-stripe-en'
+                    # write code if string package_name includes Lifetime string change subject to Lifetime Access Granted
+                    mapp = {
+                        'premium': 'Elsa Premium',
+                        'elsa_pro': 'Elsa Pro',
+                        'elsa_speak': 'Elsa Pro',
+                        'speech_analyzer': 'Speech Analyzer',
+                        'ai_role_play': 'AI Role Play',
+                        'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
+                    }
+                    if 'lifetime' in package_name.lower():
+                        subject = 'Lifetime Access Granted: Welcome to ELSA Pro family!'
+                    else:
+                        subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
+                    template = 'stripe-purchase/pro-onetime'
+                    # if product_type == 'premium' or product_type == 'ai_role_play_sa':
+                        # template = 'premium/en'
+                    if product_type == 'premium':
+                        template =  'stripe-purchase/premium-onetime'
+                    elif product_type == 'ai_role_play_sa':
+                        template = 'stripe-purchase/cb'
+                        subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
                     self.send_email_sub_stripe(name, c_email, template, subject,
                                                **{
                                                'product_type': product_type,
-                                               'package_name': package_name
+                                               'package_name': package_name,
+                                               'start_date': alternative_start_date.strftime("%B %d, %Y"),
+                                               'end_date': alternative_end_date.strftime("%B %d, %Y")
                                            })
             except Exception as e:
                 email_sender.send_mail_async(settings.ADMIN_MAILS, 'Stripe Notify Error', f'Error: {e}')
