@@ -7,7 +7,7 @@ from django.utils import timezone
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION, ORDER_DESCRIPTION_SHORT
 from elsawebsite.landing_views import BaseLandingView, VN_AFFILIATE_PAYMENT
-from elsawebsite.utils import s3
+from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.security import login_api, signup_api
 from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip, CURRENCY_BY_LANG, \
     COUNTRY_LANGUAGE_MAP
@@ -18,6 +18,7 @@ from dateutil.parser import parse
 import pytz
 
 
+@elsa_cache
 class InfluencerView(BaseLandingView):
     http_method_names = ['get']
     influencers_by_country_templates = {
@@ -248,8 +249,8 @@ class InfluencerView(BaseLandingView):
                 'promo_code': promo_code,
                 'promo_code_check': promo_code_check,
                 'query_json': self.get_query_json(request),
-                'login_url': login_api(),
-                'signup_url': signup_api(),
+                # 'login_url': login_api(),
+                # 'signup_url': signup_api(),
             }
             # logging.info(f'Influencer context {context}')
             return render(request, template, context)

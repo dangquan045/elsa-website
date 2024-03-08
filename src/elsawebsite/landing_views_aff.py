@@ -1,5 +1,6 @@
 import logging
 from elsawebsite.landing_views import LandingPageByLanguage
+from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.website import CURRENCY_BY_LANG
 
 logger = logging.getLogger(__name__)
@@ -12,6 +13,7 @@ NO_TRACKING_PAYMENT = '/payment/new-payment-discount'
 DEFAULT_PREFIX = 'VNTEL'
 
 
+@elsa_cache
 class LandingPageInf(LandingPageByLanguage):
     # Base View that's using language to determine (currency, prefix)
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
@@ -99,6 +101,7 @@ class LandingPageInf(LandingPageByLanguage):
         return self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
 
 
+@elsa_cache
 class LandingPageStudent(LandingPageInf):
     lead_source = "Student"
     prefix = 'STUDENTEN'
@@ -117,6 +120,7 @@ class LandingPageStudent(LandingPageInf):
     }
 
 
+@elsa_cache
 class LandingPageBaseInf(LandingPageInf):
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
     lead_source = "Affiliate"
@@ -167,6 +171,7 @@ class LandingPageBaseInf(LandingPageInf):
 #         return self.get_template
 
 
+@elsa_cache
 class LandingPageShareASale(LandingPageInf):
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
     lead_source = "AFFSHAREASALE"

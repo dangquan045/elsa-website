@@ -1,8 +1,9 @@
 from django.conf import settings
 from elsawebsite.landing_views import LandingPageByCountry
-from elsawebsite.utils import set_lang, get_country, set_language_on_ip
+from elsawebsite.utils.template_cache import elsa_cache
 
 
+@elsa_cache
 class AmbassadorView(LandingPageByCountry):
 	get_template = 'vn/new_index_to_discount_affiliate-new.html'
 	lead_source = settings.AMBASSADOR
