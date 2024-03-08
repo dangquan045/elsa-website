@@ -31,7 +31,7 @@ def to_date(s):
         return x
 
 
-@elsa_cache
+# @elsa_cache
 class GrowthLandingPage(BaseLandingView):
     http_method_names = ['get']
     lang_by_country = {

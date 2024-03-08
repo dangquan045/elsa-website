@@ -23,7 +23,7 @@
                         <p class="{% if discount_percent and discount_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
                             {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                         </p>
-                        {% if discount_percent and discount_percent != 0 %}
+                        {% if not extra_info.hide_discount and discount_percent and discount_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
                                 <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                             </p>
@@ -59,7 +59,7 @@
                         <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
                             {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                         </p>
-                        {% if first_cycle_percent and first_cycle_percent != 0 %}
+                        {% if not extra_info.hide_discount and first_cycle_percent and first_cycle_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
                                 <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                             </p>
