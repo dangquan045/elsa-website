@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
     <link rel="stylesheet" href="{% static "assets/css/login.css" %}?v=1.3">
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-
+    <script defer src="/api/hmacapi.js"></script>
     <!-- Google Analytics -->
     <script>
         (function (i, s, o, g, r, a, m) {
@@ -276,6 +276,8 @@ function onGoogleSignup(token) {
 
                         <!-- google login -->
                         <form action="/app/login" method="post" id="google_login">
+                            <input type="hidden" name="login_url" value="{{login_url}}">
+                            <input type="hidden" name="signup_url" value="{{signup_url}}">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -290,6 +292,8 @@ function onGoogleSignup(token) {
 
                         <!-- facebook login -->
                         <form action="/app/login" method="post" id="fb_login">
+                            <input type="hidden" name="login_url" value="{{login_url}}">
+                            <input type="hidden" name="signup_url" value="{{signup_url}}">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="fb_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -303,6 +307,8 @@ function onGoogleSignup(token) {
 
                         <!-- apple login -->
                         <form action="/app/login" method="post" id="apple_login">
+                            <input type="hidden" name="login_url" value="{{login_url}}">
+                            <input type="hidden" name="signup_url" value="{{signup_url}}">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="apple_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -321,6 +327,8 @@ function onGoogleSignup(token) {
                         <!-- email login -->
                         <div class="input-group" style="display: block; margin: auto;">
                             <form action="/app/login" method="post" id="login-form">
+                                <input type="hidden" name="login_url" value="{{login_url}}">
+                                <input type="hidden" name="signup_url" value="{{signup_url}}">
                                 <input type="hidden" name="voucher" id="voucher">
                                 <input type="hidden" class="server" name="server">
                                 <input type="email" placeholder="{% trans 'Email' %}" name="email" autofocus autocomplete="off" required="required"><br>
@@ -345,6 +353,8 @@ function onGoogleSignup(token) {
 
                         <!-- Google signup -->
                         <form action="/app/signup" method="post" id="google_signup">
+                            <input type="hidden" name="login_url" value="{{login_url}}">
+                            <input type="hidden" name="signup_url" value="{{signup_url}}">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="google_signup_access_token" name="google_access_token">
                             <input type="hidden" id="google_signup_email" name="email">
@@ -359,6 +369,8 @@ function onGoogleSignup(token) {
 
                         <!-- facebook signup -->
                         <form action="/app/signup" method="post" id="fb_signup">
+                            <input type="hidden" name="login_url" value="{{login_url}}">
+                            <input type="hidden" name="signup_url" value="{{signup_url}}">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="fb_signup_token" name="facebook_token">
                             <input type="hidden" id="fb_signup_email" name="email">
@@ -372,6 +384,8 @@ function onGoogleSignup(token) {
 
                         <!-- Apple signup -->
                         <form action="/app/signup" method="post" id="apple_signup">
+                            <input type="hidden" name="login_url" value="{{login_url}}">
+                            <input type="hidden" name="signup_url" value="{{signup_url}}">
                             <input type="hidden" name="g-recaptcha-version" value="2">
                             <input type="hidden" id="apple_voucher" name="voucher">
                             <input type="hidden" class="server" name="server">
@@ -390,6 +404,8 @@ function onGoogleSignup(token) {
                         <div class="input-group" style="display: block; margin: auto;">
                             <p id="pw-error"></p>
                             <form id="signup-form" method="POST">
+                                <input type="hidden" name="login_url" value="{{login_url}}">
+                                <input type="hidden" name="signup_url" value="{{signup_url}}">
                                 <input type="hidden" name="finish_onboard" value="false">
                                 <input type="hidden" class="server" name="server">
                                 <input type="text" placeholder="{% trans 'Your name' %}" name="username" autofocus required="required"><br>

@@ -31,7 +31,7 @@ def to_date(s):
         return x
 
 
-# @elsa_cache
+@elsa_cache
 class GrowthLandingPage(BaseLandingView):
     http_method_names = ['get']
     lang_by_country = {
@@ -131,8 +131,8 @@ class GrowthLandingPage(BaseLandingView):
                 'benefit_product_type': benefit_product_type,
                 'configuration_global': configuration(),
                 'query_json': self.get_query_json(request),
-                'login_url': login_api(),
-                'signup_url': signup_api(),
+                # 'login_url': login_api(),
+                # 'signup_url': signup_api(),
             }
             return render(request, template, context)
         except PageConfig.DoesNotExist:
