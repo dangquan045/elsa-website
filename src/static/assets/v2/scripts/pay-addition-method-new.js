@@ -103,7 +103,7 @@ var afterLoginCallback = async function () {
     let code = 'free';
     let expire_at = null;
     let selected_package = localStorage.getItem("selected_package");
-
+    if (!userTier) return alert("Can not get your information. Please try again later!");
     if(userTier) {
         code = userTier.code || 'free';
         expire_at=userTier.expire_at || null;

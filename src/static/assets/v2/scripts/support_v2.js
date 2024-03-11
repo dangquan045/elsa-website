@@ -1,4 +1,10 @@
 async function callEntitlementApi() {
+    try {
+        if(typeof window.setUserForLog == 'function') 
+            window.setUserForLog({email: getSessionEmail(), id: getSessionUserId()})
+    } catch (error) {
+        slog('error', error.message);
+    }
     let res = await $.ajax({
         url: `${be_api}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false`,
         type: "GET",
@@ -6,11 +12,28 @@ async function callEntitlementApi() {
             xhr.setRequestHeader('x-session-token', getSessionToken());
         },
         success: function (resp) {
-            console.log(resp)
+            // console.log(resp)
             return resp
         },
     }).fail(function (_xhr, _status, _error) {
-        console.log(_error)
+        // console.log(_error)
+        try {
+            if(typeof window.setUserForLog == 'function') 
+                window.sentryLogError(error, {
+                    level: 'error',
+                    scope: 'login-success',
+                    logger: 'support_v2.js',
+                    event: 'callEntitlementApi',
+                    extra: {
+                        purpose: 'get user tier',
+                        url: `${be_api}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false`,
+                        // token: getSessionToken()
+                    }
+                })
+        } catch (error) {
+            slog('error', error.message);
+        }
+
         return null;
     });
     return res;
