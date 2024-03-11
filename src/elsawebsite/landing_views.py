@@ -303,8 +303,8 @@ class BaseLandingView(View):
                               }
                           },
                           'query_json': self.get_query_json(request),
-                          'login_url': login_api(),
-                          'signup_url': signup_api(),
+                          # 'login_url': login_api(),
+                          # 'signup_url': signup_api(),
                       })
 
 
