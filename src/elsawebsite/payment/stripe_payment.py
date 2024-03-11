@@ -724,14 +724,18 @@ class StripeNotify(BaseStripePayment):
                         'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
                     }
                     if 'lifetime' in package_name.lower():
-                        subject = 'Lifetime Access Granted: Welcome to ELSA Pro family!'
+                        subject = f'Lifetime Access Granted: Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
+                        template = 'stripe-purchase/pro-lifetime'
                     else:
                         subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
-                    template = 'stripe-purchase/pro-onetime'
+                        template = 'stripe-purchase/pro-onetime'
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
                     if product_type == 'premium':
-                        template =  'stripe-purchase/premium-onetime'
+                        if 'lifetime' in package_name.lower():
+                            template =  'stripe-purchase/premium-lifetime'
+                        else:
+                            template = 'stripe-purchase/premium-onetime'
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'
                         subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
