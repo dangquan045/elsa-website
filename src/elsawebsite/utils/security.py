@@ -19,7 +19,7 @@ def cf_hmac_sign_token(api_endpoint, secret=settings.CF_HMAC_SECRET):
         digest = hmac.new(secret.encode('utf8'), "{}{}".format(api_endpoint, timestamp).encode('utf8'), sha256)
         token = urllib.parse.quote_plus(base64.b64encode(digest.digest()))
 
-        return token
+        return "{}-{}".format(timestamp, token)
     except:
         msg = build_message(function_name='cf_hmac_sign', step_purpose='return full path')
         ELSALog().critical(msg, extra={
