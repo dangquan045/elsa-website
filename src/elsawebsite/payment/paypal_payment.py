@@ -659,8 +659,11 @@ class PayPal(NewPayPal):
                           user_info={'name': name, 'email': customer_email, 'country': customer_country,
                                      'language': language},
                           payment_info={'data': paypal_data},
-                          discount_info={'voucher': voucher_list, 'membership': membership, 'amount': usd_amount,
-                                         'currency': 'USD',
+                          discount_info={'voucher': voucher_list, 'membership': membership, 
+                                         'amount': amt,
+                                         'currency': currency,
+                                         'usd': usd_amount,
+                                         'usd_ratio': ratio,
                                          'discount_code': discount_code},
                           campaign_info={},
                           package_dict=package_dict)
