@@ -375,15 +375,17 @@ class FPTGetCode(ZohoCODStageChange):
                 web_tracking_lead_source = ''
                 if lead_id:
                     web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-
+                ratio, usd_amount = self.ratio_convert_to_usd(amount, currency.lower())
                 self.save_payment(crm_id, lead_source, 'cod',
                                   user_info={'name': name, 'email': deal_email, 'phone': phone,
                                              'type': 'DEAL', 'country': 'VN', 'cod_partner': cod_partner},
                                   payment_info={'data': data},
                                   discount_info={'voucher': voucher_list, 'membership': membership,
                                                  'external_codes': self.external_codes,
-                                                 'amount': self.convert_to_usd(amount, currency.lower()),
-                                                 'currency': 'USD',
+                                                 'amount': amount,
+                                                 'currency': currency,
+                                                 'usd': usd_amount,
+                                                 'usd_ratio': ratio,
                                                  'discount_code': discount_code,
                                                  'price_reducing_code': '',
                                                  'vnd': amount},

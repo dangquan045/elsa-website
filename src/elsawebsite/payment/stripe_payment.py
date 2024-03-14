@@ -682,8 +682,9 @@ class StripeNotify(BaseStripePayment):
                                                 'stripe_payment_id': order_no
                                                 },
                                   discount_info={'voucher': voucher_list, 'membership': membership,
-                                                 'amount': usd_amount, 'currency': 'USD',
-                                                 'payment_amount': amount, 'payment_currency': currency,
+                                                 'amount': amount, 'currency': currency,
+                                                 'usd': usd_amount,
+                                                 'usd_ratio': ratio,
                                                  'discount_code': discount_code,
                                                  'price_reducing_code': price_reducing_code},
                                   campaign_info={},
