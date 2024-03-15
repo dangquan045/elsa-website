@@ -25,7 +25,7 @@
                         </p>
                         {% if discount_percent and discount_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
-                                {% not extra_info.hide_discount %}
+                                {% if not extra_info.hide_discount %}
                                 <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                                 {% endif %}
                             </p>
@@ -63,7 +63,7 @@
                         </p>
                         {% if first_cycle_percent and first_cycle_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
-                                {% not extra_info.hide_discount %}
+                                {% if not extra_info.hide_discount %}
                                 <span>{{ first_cycle_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                                 {% endif %}
                             </p>
