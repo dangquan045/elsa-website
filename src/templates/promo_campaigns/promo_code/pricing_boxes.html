@@ -58,7 +58,10 @@
                                 {% endif %}
                             {% endif %}
                         </p>
-                        <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
+                        <!-- <p class="{% if first_cycle_percent and first_cycle_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
+                            {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                        </p> -->
+                        <p class="{% if first_cycle_percent == 0 and discount_percent == 0 %} price no-offer {% else %} normal-price {% endif %}">
                             {{ price|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                         </p>
                         {% if first_cycle_percent and first_cycle_percent != 0 %}
@@ -69,6 +72,15 @@
                             </p>
                             <p class="price">
                                 {{ first_cycle_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
+                            </p>
+                        {% elif discount_percent and discount_percent != 0 %}
+                            <p class="discount inf-flex inf-align-center">
+                                {% if not extra_info.hide_discount %}
+                                <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
+                                {% endif %}
+                            </p>
+                            <p class="price">
+                                {{ discount_prices|floatformat:"-2"|intcomma:False|currency:prices.currency }}
                             </p>
                         {% endif %}
                         <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
