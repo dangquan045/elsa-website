@@ -1474,7 +1474,7 @@ class GetPriceBySecondCode(BasePaymentMultiVN):
             else:
                 return JsonResponse(obj)
         except Exception as e:
-            return HttpResponse(str(e))
+            return JsonResponse(obj)
 
 
 class GetComboByIds(View):
