@@ -1447,6 +1447,35 @@ class GetPriceByCode(View):
                 'data': obj,
             }), content_type='application/json', status=200)
 
+class GetPriceBySecondCode(BasePaymentMultiVN):
+    def post(self, request):
+        request_data = request.body
+        json_data = None
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
+        obj = {}
+        try:
+            discount_code = json_data.get('discount_code')
+            code = json_data.get('code')
+            currency = json_data.get('currency')
+            memberships = json_data.get('memberships')
+            lead_source = json_data.get('lead_source')
+            if not discount_code or not code or not currency:
+                return JsonResponse(obj)
+            discount_second = DiscountSecond(code)
+            is_valid = discount_second.code.is_valid(discount_code, currency, lead_source)
+            if is_valid:
+                amount_order = self.get_amount_second_discount_multi_obj(memberships=memberships, discount_second=discount_second, discount_code=discount_code, currency=currency)
+                return JsonResponse(amount_order, content_type='application/json', status=200)
+            else:
+                return JsonResponse(obj)
+        except Exception as e:
+            return HttpResponse(str(e))
+
 
 class GetComboByIds(View):
     def get(self, request):
