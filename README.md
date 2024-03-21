@@ -6,7 +6,22 @@ Website deploy using python, django and gunicorn.
 
 https://elsacorp.atlassian.net/wiki/spaces/POD/pages/2985361452/WEB+Git+flow+note
 
-## Installation
+## Mac/Linux Installation
+
+You should create a virtual environment and use it for this project only
+
+#### Install packages:
+```bash
+pip install --upgrade .
+```
+
+#### Start the server:
+You need to prepare a postgres database and update database configuration to the .env file
+```bash
+python manage.py runserver 0.0.0.0:5000
+```
+
+## Docker Installation
 
 #### Dependencies
 - Install docker
@@ -19,9 +34,7 @@ https://elsacorp.atlassian.net/wiki/spaces/POD/pages/2985361452/WEB+Git+flow+not
 docker-compose build
 ```
 
-## Run with docker on local
-
-### Start server
+#### Start server
 ```bash
 docker-compose up
 ```
