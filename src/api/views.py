@@ -1474,6 +1474,7 @@ class GetPriceBySecondCode(BasePaymentMultiVN):
             else:
                 return JsonResponse(obj)
         except Exception as e:
+            logger.error(str(e))
             return JsonResponse(obj)
 
 
