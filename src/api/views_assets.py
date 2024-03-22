@@ -16,6 +16,16 @@ class HMACJS(View):
         })
 
 
+class HMACJSV2(View):
+    def get(self, request):
+        return render(request, 'assets/hmacapiv2.js', {
+            'login_token': cf_hmac_sign_token(settings.ELSA_LOGIN_URL_V2),
+            'signup_token': cf_hmac_sign_token(settings.ELSA_SIGNUP_URL_V2),
+            'login_url': settings.ELSA_LOGIN_URL_V2,
+            'signup_url': settings.ELSA_SIGNUP_URL_V2,
+            'domain': settings.ELSA_BE_HOST
+        })
+
 class HMACJSCreator(View):
     def get(self, request):
         return render(request, 'assets/hmaccreatorapi.js', {
