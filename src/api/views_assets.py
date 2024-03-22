@@ -14,3 +14,12 @@ class HMACJS(View):
             'signup_url': settings.ELSA_SIGNUP_URL_V2,
             'domain': settings.ELSA_BE_HOST
         })
+
+
+class HMACJSCreator(View):
+    def get(self, request):
+        return render(request, 'assets/hmaccreatorapi.js', {
+            'reg_tok': cf_hmac_sign_token(settings.ELSA_CREATOR_REGISTOR_URL),
+            'register_url': settings.ELSA_CREATOR_REGISTOR_URL,
+            'domain': settings.ELSA_BE_HOST
+        })
