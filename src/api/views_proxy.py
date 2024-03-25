@@ -374,12 +374,12 @@ class ELSAAIAPI(SpeechAPI):
         res = self.get_token(device_id=device_id['value'])
         x = res.get('session')
         if x:
-            try:
-                mess = f'ELSA AI SUCCESS: User IP: {real_ip(request)}'
-                # mess = 'ELSA AI SUCCESS CASE'
-                sentry_sdk.capture_message(mess)
-            except:
-                pass
+            # try:
+            #     mess = f'ELSA AI SUCCESS: User IP: {real_ip(request)}'
+            #     # mess = 'ELSA AI SUCCESS CASE'
+            #     sentry_sdk.capture_message(mess)
+            # except:
+            #     pass
             try:
                 return JsonResponse({
                     "success": True,
