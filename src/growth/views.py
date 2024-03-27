@@ -92,12 +92,7 @@ class GrowthLandingPage(BaseLandingView):
                         template = 'promo_campaigns/growth/welcome_vn.html'
 
             packages = config.info.get('pricing_boxes_setting')
-            ROTW = config.info.get('price_discount_code', {}).get('ROTW')  # rest of the world
-            self.prefix = config.info.get('price_discount_code', {}).get(country, ROTW)
-            if not self.prefix:
-                self.prefix = config.info.get('default_discount_code')
-            if not self.prefix:
-                raise ValueError('Missing price setting!')
+
             benefit_product_type = 'pro'
             catalog_json_paywall = {}
             if config.info.get('price_catalog'):
@@ -106,7 +101,17 @@ class GrowthLandingPage(BaseLandingView):
                 # prices = self.get_prices_new(request, influencer_id)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
             else:
+                ROTW = config.info.get('price_discount_code', {}).get('ROTW')  # rest of the world
+                self.prefix = config.info.get('price_discount_code', {}).get(country, ROTW)
+                if not self.prefix:
+                    self.prefix = config.info.get('default_discount_code')
+                if not self.prefix:
+                    raise ValueError('Missing price setting!')
                 prices = self.get_prices(request)
+
+            discount_code = prices.get('discount_code') or self.prefix
+            if not discount_code:
+                raise ValueError('Missing price setting!')
             for _membership in config.info.get('pricing_boxes_setting', {}):
                 if prices.get('product_type', {}).get(_membership) == 'premium':
                     benefit_product_type = 'premium'
@@ -123,7 +128,7 @@ class GrowthLandingPage(BaseLandingView):
                 'LANGUAGE_CODE': user_language,
                 'distance_status': distance_status,
                 'content': config.info.get('content').get(user_language, {}),
-                'discount_code': self.prefix,
+                'discount_code': discount_code,
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
                 'stripe_version': 'v2',
