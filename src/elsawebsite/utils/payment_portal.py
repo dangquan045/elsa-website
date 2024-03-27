@@ -1387,11 +1387,11 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
             for package_name in settings.SHOPEE_PROMO_PACKAGES_ALLOWED:
                 if package_name in membership:
                     if "lifetime_membership" in membership:
-                        request_data["promo_ids"] = "pro"
+                        request_data["promo_ids"] = "PRO_LT"
                     elif "three_months_credit_sa" in membership:
-                        request_data["promo_ids"] = "sa"
+                        request_data["promo_ids"] = "SA_3M"
                     elif "three_months_credit_premium" in membership:
-                        request_data["promo_ids"] = "premium_3m"
+                        request_data["promo_ids"] = "PRE_3M"
                     break
 
     headers = {
