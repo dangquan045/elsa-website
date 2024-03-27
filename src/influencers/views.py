@@ -117,6 +117,7 @@ class InfluencerView(BaseLandingView):
                 discount = "20%"
             else:
                 discount = "0%"
+            has_after_countdown_discount_code = False
             if influencer.extra_info:
                 memberships = influencer.extra_info.get('memberships', self.memberships)
                 partner_logo = influencer.extra_info.get('partner_logo', '')
@@ -133,6 +134,7 @@ class InfluencerView(BaseLandingView):
                     # check if real_countdown expired today =>> apply after_countdown_discount_code
                     if is_expired and after_countdown_discount_code != '':
                         self.prefix = after_countdown_discount_code
+                        has_after_countdown_discount_code = True
 
                 real_countdown_start = influencer.extra_info.get('real_cd_start', '')
                 real_countdown_end = influencer.extra_info.get('real_cd_end', '')
@@ -143,12 +145,13 @@ class InfluencerView(BaseLandingView):
                     is_expired = datetime_real_countdown_end < datetime_utc_now
                     if is_expired and discount_code_after_real_cd != '':
                         self.prefix = discount_code_after_real_cd
+                        has_after_countdown_discount_code = True
                 
             else:
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', '')
+            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', False)
             catalog_json_paywall = {}
             available_langs = ''
             promo_code_check = {}
@@ -171,6 +174,7 @@ class InfluencerView(BaseLandingView):
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
                     catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
+            if price_catalog and not has_after_countdown_discount_code:
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
                 self.currency = prices['currency']
                 # _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
@@ -206,6 +210,7 @@ class InfluencerView(BaseLandingView):
                 order_description = ORDER_DESCRIPTION.get(user_language)
                 order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
 
+            discount_code = prices.get('discount_code') or self.prefix
             context = {
                 "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
@@ -225,10 +230,10 @@ class InfluencerView(BaseLandingView):
                 # ----
                 'extra_promotion': extra_promotion,
                 'deal_name': influencer.influencer_name,
-                'discount_code':  self.prefix or prices.get('discount_code', ''),
-                'online_code': self.prefix,
+                'discount_code': discount_code,
+                'online_code': discount_code,
                 'lead_source': influencer.lead_source or '',
-                'web_tracking_lead_source': f"{influencer.lead_source}_{self.prefix}",
+                'web_tracking_lead_source': f"{influencer.lead_source}_{discount_code}",
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
                 'country': country,
