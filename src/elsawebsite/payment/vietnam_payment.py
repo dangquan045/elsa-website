@@ -559,7 +559,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
         elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG':
-            page_template = 'pages/payment/new-sea.html'
+            page_template = 'pages/payment/thank-you-sea.html'
         elif country == 'TW':
             page_template = 'pages/payment/new-tw.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
@@ -838,19 +838,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         package_dict = {}
         if not is_upgrade:
             try:
-                # voucher_info = voucher_util.wait_for_voucher_info(order_id)
-                voucher_info = {
-                    "voucher": "SHODSSODISDOISDO",
-                    "package_dict": {
-                        "one_year_credit_premium": {
-                        "quantity": 1,
-                        "amount": 62.99,
-                        "currency": "eur",
-                        "usd": 68.12,
-                        "usd_ratio": 0.924665
-                        }
-                    },
-                }
+                voucher_info = voucher_util.wait_for_voucher_info(order_id)
             except:
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
@@ -1272,9 +1260,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             for _membership, _list in self.external_codes.items():
                 dynamo_voucher_list += [f'{code}|||{_membership}' for code in _list]
                 voucher_list_and_external_code += [f'{code} ({_membership.replace("_", "")})' for code in _list]
-            # voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email,
-            #                               str(discount_code),
-            #                               str(membership), package_dict=package_dict)
+            voucher_util.post_to_dynamodb(order_no, discount_percent, dynamo_voucher_list, customer_email,
+                                          str(discount_code),
+                                          str(membership), package_dict=package_dict)
             if discount_code == 'SUBSCRIPT':
                 # auto redeem
                 self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
@@ -1352,11 +1340,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount, amount, order_no, currency_check, _ratio)
                 else:
-                    print("Converted lead to deal")
                     # CRM: using vnd_amount before reduce by external vouchers
-                    # zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
-                    #                           customer_name, voucher_list_and_external_code,
-                    #                           price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
+                    zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
+                                              customer_name, voucher_list_and_external_code,
+                                              price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
             return voucher_list_and_external_code
 
         return voucher_util.get_voucher_list(order_no)

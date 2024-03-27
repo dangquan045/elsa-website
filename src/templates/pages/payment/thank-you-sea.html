@@ -299,16 +299,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
             <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
             {% if 'PREMIUM' in product_types %}
-            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket ELSA Premium</span></h1>
+            <h1 class="welcome-title"><span>Thank you for choosing ELSA Premium</span></h1>
             {% else %}
-            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket Conversation Bundle</span></h1>
+            <h1 class="welcome-title"><span>Thank you for choosing Conversation Bundle</span></h1>
             {% endif %}
             <div class="group-box">
                 <div class="box">
                     <div class="box-inner">
                         <ul>
-                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
-                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                            <li>To practice with ELSA AI, scan this QR code.</li>
+                            <li>Watch the <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial here</a>.</li>
                         </ul>
                         <div class="qr-code">
                             {% if 'PREMIUM' in product_types %}
@@ -322,33 +322,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <div class="box">
                     <ul>
-                        <li>Untuk berlatih menggunakan Speech Analyzer, klik tombol ini.</li>
-                        <li>Tonton <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">tutorial singkat</a> ini untuk mempelajari cara menggunakan Speech Analyzer.</li>
+                        <li>To practice with Speech Analyzer, click the bellow button.</li>
+                        <li>Watch the <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">tutorial here</a> as Speech Analyzer manually.</li>
                     </ul>
                     <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
                 </div>
             </div>
             <div class="note">
-                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
-                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+                <p>Account login will be same with the account which you used for registration, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">watch this tutorial for detail</a>.</p>
+                <p><em>*If your account have not upgraded, try to log it out then login again.</em></p>
             </div>
             {% else %}
             <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
-            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Terima kasih sudah berlangganan paket ELSA Pro</span></h1>
+            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Welcome to ELSA Pro</span></h1>
             <div class="group-box">
                 <div class="box">
                     <div class="box-inner">
                         <ul>
-                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
-                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                            <li>To practice with ELSA AI, scan this QR code.</li>
+                            <li>Watch the <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial here</a>.</li>
                         </ul>
                         <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
                     </div>
                 </div>
             </div>
             <div class="note">
-                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
-                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+                <p>Account login will be same with the account which you used for registration, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">watch this tutorial for detail</a>.</p>
+                <p><em>*If your account have not upgraded, try to log it out then login again.</em></p>
             </div>
             {% endif %}
 
@@ -356,19 +356,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <p>Auto redeem not success. Please contact with us <a href="mailto:support@elsanow.io">support@elsanow.io</a> to get support</p>
             {% endif %}
         {% else %}
-           <p class="center-text">祝賀貴客戶</p>
+           <p class="center-text">Congratulations!</p>
             {% if product_types and 'PREMIUM' in product_types %}
-            <p class="center-sub-text"><b>您已成為 ELSA 的 PREMIUM 會員</b></p>
+            <p class="center-sub-text"><b>You are a member of ELSA Premium now</b></p>
             {% else %}
-            <p class="center-sub-text"><b>您已成為 ELSA 的 PRO 會員</b></p>
+            <p class="center-sub-text"><b>You are a member of ELSA Pro now</b></p>
             {% endif %}
             <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
             {% if product_types and 'PREMIUM' in product_types %}
-            <p class="center-sub-text">您的 ELSA Premium 啟動代碼</p>
+            <p class="center-sub-text">Your ELSA Premium activation code</p>
             {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
-            <p class="center-sub-text">您的 ELSA Premium 啟動代碼</p>
+            <p class="center-sub-text">Your ELSA Premium activation code</p>
             {% else %}
-            <p class="center-sub-text">您的 ELSA Pro 啟動代碼</p>
+            <p class="center-sub-text">Your ELSA Pro activation code</p>
             {% endif %}
 
             {% for voucher in voucher_list %}
@@ -382,7 +382,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </script>
                 <p>({{voucher|split_description}})</p>
             {% endfor %}
-            <p class="center-sub-text">複製代碼並點擊這<a target="_blank" href="https://www.elsaspeak.com/redeem" class="center-sub-link">鏈接</a>而啟動</p>
+            <p class="center-sub-text">Copy your activation code then <a target="_blank" href="https://www.elsaspeak.com/redeem" class="center-sub-link">click here</a> to redeem.</p>
         {% endif %}
     {% endif %}
 </div>
