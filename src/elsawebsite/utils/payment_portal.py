@@ -995,32 +995,29 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                           })
 
     customer_info = '<customer>' \
-                    '<name>' + str(name) + '</name>' \
-                                           '<phone>' + str(phone) + '</phone>' \
-                                                                    '<address></address>' \
-                                                                    '<email>' + str(email) + '</email>' \
-                                                                                             '</customer>'
+                        '<name>' + str(name) + '</name>' \
+                        '<phone>' + str(phone) + '</phone>' \
+                        '<address></address>' \
+                        '<email>' + str(email) + '</email>' \
+                    '</customer>'
 
     xml_order = '<shops>' \
-                '<shop>' \
-                '<username>' + settings.PAYOO_USERNAME + '</username>' \
-                                                         '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
-                                                                                                '<session>' + str(session) + '</session>' \
-                                                                                                                             '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
-                                                                                                                                                                    '<shop_domain>' + str(domain) + '</shop_domain>' \
-                                                                                                                                                                                                    '<shop_back_url>' + str(
-        shop_back_url) + '</shop_back_url>' \
-                         '<order_no>' + str(
-        order_no) + '</order_no>' \
-                    '<order_cash_amount>' + str(_amount) + '</order_cash_amount>' \
-                                                                '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
-                                                                                                             '<order_ship_days>0</order_ship_days>' \
-                                                                                                             '<order_description>' + str(order_description) + '</order_description>' \
-                                                                                                                                                              '<notify_url>' + str(notify_url) + '</notify_url>' \
-                                                                                                                                                                                                 '<validity_time>' + str(
-        validity_time) + '</validity_time>' \
-                + str(customer_info) + \
-                '</shop>' \
+                    '<shop>' \
+                        '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                        '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                        '<session>' + str(session) + '</session>' \
+                        '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                        '<shop_domain>' + str(domain) + '</shop_domain>' \
+                        '<shop_back_url>' + str(shop_back_url) + '</shop_back_url>' \
+                        '<order_no>' + str(order_no) + '</order_no>' \
+                        '<order_cash_amount>' + str(_amount) + '</order_cash_amount>' \
+                        '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
+                        '<order_ship_days>0</order_ship_days>' \
+                        '<order_description>' + str(order_description) + '</order_description>' \
+                        '<notify_url>' + str(notify_url) + '</notify_url>' \
+                        '<validity_time>' + str(validity_time) + '</validity_time>' \
+                        + str(customer_info) + \
+                    '</shop>' \
                 '</shops>'
     return xml_order
 

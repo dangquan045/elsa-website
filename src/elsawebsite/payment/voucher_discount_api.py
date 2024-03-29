@@ -179,6 +179,8 @@ class DiscountAPI(BaseLeadView):
                     crm_id = Leads.get_by_email(data['email']).get('CRMID', 'false')
             if not crm_id:
                 crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+            if settings.NON_ZOHO_PREFIX not in crm_id and  not crm_id.isdigit():
+                crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
 
             data['crm_id'] = crm_id
         except:

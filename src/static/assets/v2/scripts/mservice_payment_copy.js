@@ -182,9 +182,13 @@ payment.payWithPayoo = function () {
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
-                $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(result.order_for_payoo);
-                $('form#frmPayByPayoo input[name=CheckSum]').val(result.payoo_checksum);
-                $('#frmPayByPayoo').submit();
+                if(result?.order_for_payoo && result?.payoo_checksum) {
+                    $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(result.order_for_payoo);
+                    $('form#frmPayByPayoo input[name=CheckSum]').val(result.payoo_checksum);
+                    $('#frmPayByPayoo').submit();
+                } else {
+                    alert('Thông tin đơn hàng không hợp lệ.');
+                }
             }
         });
     }
