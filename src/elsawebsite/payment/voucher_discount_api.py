@@ -736,7 +736,6 @@ class DiscountAPIPaypalThailand(DiscountMultiAPI):
 class DiscountAPIPaypalIndo(DiscountMultiAPI):
     default_currency = 'usd'
     prefix_default = 'IDTEL'
-    prefix_default = 'THTEL'
 
 class DiscountAPIPaypalSea(DiscountMultiAPI):
     default_currency = 'usd'
