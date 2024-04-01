@@ -27,7 +27,7 @@
 {% endfor %}
 
 コードを利用するには、
-- https://elsaspeak.com/redeem にアクセス
+- https://elsaspeak.com/activate-voucher-code にアクセス
 - 該当するELSAアカウントでログイン
 - 入力ボックスに上記コードを入力し「交換」をクリック。 
 - コードが正しく入力されると、確認ページが表示されます。
