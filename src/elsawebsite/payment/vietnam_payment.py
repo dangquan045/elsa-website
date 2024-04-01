@@ -32,7 +32,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -551,6 +551,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'TW':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-tw.html'
+        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA':
+            plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-sea.html'
         else:
             plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
             # htmly_file = f'{self.email_template_folder}/voucher-vn.html'
@@ -566,6 +569,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
+        elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG':
+            page_template = 'pages/payment/thank-you-sea.html'
         elif country == 'TW':
             page_template = 'pages/payment/new-tw.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
@@ -2597,6 +2602,34 @@ class PaypalIndoReturn(PaypalVietnamReturn):
     _default_currency = 'USD'
     _default_discount_code = 'IDTEL'
     _thank_you_slug = 'paypal-indo'
+
+class PaypalPhilippinesReturn(PaypalVietnamReturn):
+    _tweak = PaypalSeaTweak
+    _country_code = 'PH'
+    _default_currency = 'USD'
+    _default_discount_code = 'PHTELPH'
+    _thank_you_slug = 'paypal-ph'
+
+class PaypalSingaporeReturn(PaypalVietnamReturn):
+    _tweak = PaypalSeaTweak
+    _country_code = 'SG'
+    _default_currency = 'USD'
+    _default_discount_code = 'SGTELSG'
+    _thank_you_slug = 'paypal-sg'
+
+class PaypalMalaysiaReturn(PaypalVietnamReturn):
+    _tweak = PaypalSeaTweak
+    _country_code = 'MY'
+    _default_currency = 'USD'
+    _default_discount_code = 'MYTELMY'
+    _thank_you_slug = 'paypal-my'
+
+class PaypalLaosReturn(PaypalVietnamReturn):
+    _tweak = PaypalSeaTweak
+    _country_code = 'LA'
+    _default_currency = 'USD'
+    _default_discount_code = 'LATELA'
+    _thank_you_slug = 'paypal-la'
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,
