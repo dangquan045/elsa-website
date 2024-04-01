@@ -9,7 +9,7 @@ ELSA Speak ส่งรหัสเปิดการใช้งานคอร
 
 คู่มือแนะนำเปิดการใช้งานรหัส ELSA SPEAK
 * ใช้ได้กับทุกหลักสูตรการเรียน
-1. คลิกปุ่มด้านบนเพื่อเข้าถึงลิงก์แลกรหัส: https://elsaspeak.com/activate-voucher-code
+1. คลิกปุ่มด้านบนเพื่อเข้าถึงลิงก์แลกรหัส: https://elsaspeak.com/app/activate-voucher-code
 2. เข้าสู่ระบบหรือลงทะเบียนใหม่
 3. กด redeem Code และใส่ระหัส
 
