@@ -291,6 +291,17 @@ class MultiMembership(BaseVoucherPayment):
 
         return memberships, result
 
+    def get_amount_second_discount_multi_obj(self, memberships, discount_second: DiscountSecond, discount_code='', currency=''):
+        result = {}
+        discount_first = DiscountFirst(discount_code, currency)
+        # discount_payoo_momo = 0
+        for item in memberships.split(','):
+            name = item.strip()
+            amount_order = discount_second.price(discount_code, currency, name)
+            result[name] = amount_order
+
+        return result
+
 
 def membership_validator(view, req):
     def _membership_validate():

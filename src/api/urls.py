@@ -100,6 +100,7 @@ urlpatterns = [
     url(r"^turn-captcha", login_required(views.TurnCaptchaOnOff.as_view()), name="turn-catpcha"),
     url(r"^clear-cache", login_required(views.ClearCache.as_view()), name="clear-cache"),
     url(r"^get-price-by-code$", views.GetPriceByCode.as_view(), name="get-price-by-code"),
+    url(r"^get-price-by-2ndcode$", views.GetPriceBySecondCode.as_view(), name="get-price-by-2ndcode"),
     # url(r"^register-union$", youth_union.YouthRegistrationApi.as_view(), name="union-register"),
     # url(r"^register-union-facebook$", youth_union.YouthFacebookApi.as_view(), name="union-register-facebook"),
     # url(r"^login-union$", youth_union.YouthLoginApi.as_view(), name="union-login"),
