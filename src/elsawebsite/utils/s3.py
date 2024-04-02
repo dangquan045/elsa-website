@@ -38,11 +38,14 @@ def set_cache_string(key, value, ttl=None):
 def get_cache_string(key):
     return mem_cache.get(key) or ''
 
+
 def get_ttl(key):
     return mem_cache.ttl(key)
 
+
 def increase_1(key):
     return mem_cache.incr(key)
+
 
 def set_cache_json(key, value):
     # DeprecationWarning: Redis.hmset() is deprecated. Use Redis.hset() instead.
