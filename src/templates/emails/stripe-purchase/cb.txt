@@ -1,0 +1,28 @@
+
+Thank you for purchasing Conversation Bundle
+
+Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
+
+Get the most out of your Conversation Bundle by using the features below:
+
+Practice English in conversation with ELSA AI
+    ELSA AI is your personal AI tutor. You can dive into real-life roleplaying scenarios or create your own to practice everyday conversations, just like with a real person.
+
+    Get started with a quick tutorial video here [https://www.youtube.com/watch?v=wCZADv5a6h8]
+
+    MEET ELSA AI [https://elsa.onelink.me/XqyY/PREELSAAI]
+
+
+Get Live Feedback With Speech Analyzer
+
+    Speech Analyzer provides a full analysis of your speech in 5 main aspects with comprehensive feedback, score reports and score conversion. The application is ideal for calls, presentations, test preps or interview practice.
+
+    Get started with a quick tutorial video here [https://www.youtube.com/watch?v=4uLZpmUzc-g]
+
+    TRY SPEECH ANALYZER [https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_trial_confirmation]
+
+Learning and perfecting your English should be fun. And we're here to help. If you have any questions, feel free to reach out to our dedicated support team at support@elsanow.io.
+
+Happy learning!
+The ELSA team
+

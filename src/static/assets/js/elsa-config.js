@@ -68,15 +68,18 @@ function updateRibbonContent() {
             // If there are applicable settings
             if (filteredSettings.length > 0) {
                 // Choose the first setting (can be modified to handle multiple)
-                const ribbonSetting = applicableSettings[0];
-
+                const ribbonSetting = filteredSettings[0];   
                 // Set text and URL
                 const ribbonTextElement = document.getElementById('ribbon-text');
                 const ribbonCTAElement = document.getElementById('ribbon-CTA');
+                const giftBanner = document.getElementById('gift-banner');
 
                 // Check if it's a mobile device
                 const isMobile = window.matchMedia('(max-width: 768px)').matches;
-
+                if(ribbonSetting.background_color1 && ribbonSetting.background_color2) {
+                    const linearGradient = `linear-gradient(to bottom, ${ribbonSetting.background_color1}, ${ribbonSetting.background_color2})`;
+                    giftBanner.style.background = linearGradient;
+                }
                 if (isMobile && ribbonSetting.mobile_web_text) 
                     ribbonTextElement.textContent = ribbonSetting.mobile_web_text;
                 else

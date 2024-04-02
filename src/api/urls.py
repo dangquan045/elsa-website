@@ -122,6 +122,7 @@ urlpatterns = [
     url(r"^turn-captcha", login_required(views.TurnCaptchaOnOff.as_view()), name="turn-catpcha"),
     url(r"^clear-cache", login_required(views.ClearCache.as_view()), name="clear-cache"),
     url(r"^get-price-by-code$", views.GetPriceByCode.as_view(), name="get-price-by-code"),
+    url(r"^get-price-by-2ndcode$", views.GetPriceBySecondCode.as_view(), name="get-price-by-2ndcode"),
     url(r"^elsa-config$", views.ElsaGlobalConfig.as_view(), name="elsa-config"),
     url(r"^get-ip$", views.GetIP.as_view(), name="get-ip"),
     url(r"^get-user-by-email$", ratelimit(key='ip', method='POST', rate='5/m', block=True)(views_account.GetUserByEmail.as_view()), name="get-user-by-email"),

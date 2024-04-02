@@ -1,0 +1,31 @@
+
+Thank you for joining ELSA Pro!
+
+Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
+
+Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
+
+Your complimentary 7-day trial of ELSA Pro begins on {{ start_trial_date }}, granting you access to these exclusive features:
+
+    - 7,100+ bite-sized lessons
+
+    - Detailed speaking analysis
+
+    - Customized learning plans
+
+    - Personal progress tracking
+
+    - 3 role-plays with ELSA AI in total
+
+    PRACTICE NOW [https://elsa.onelink.me/XqyY/OpenELSAApp]
+
+Your annual subscription will start on {{ end_trial_date }}. If you wish to stop your recurring payment, you can cancel your subscription anytime before {{ end_trial_date }} to ensure you are not charged.
+
+For instructions on how to cancel subscriptions, please visit our FAQ page here [https://elsaspeak.com/faqs/how-to-cancel-elsa-subscriptions/]. 
+
+If you encounter any problems, please send us a message at support@elsanow.io
+and our dedicated team will be happy to help!
+
+Happy learning!
+The ELSA team
+

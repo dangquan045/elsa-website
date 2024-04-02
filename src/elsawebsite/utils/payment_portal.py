@@ -23,7 +23,7 @@ from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
-    My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder
+    My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder
 
 logger = logging.getLogger(__name__)
 
@@ -324,6 +324,10 @@ class PaypalIndoTweak(VNTweak):
 
 class PaypalTaiwanTweak(VNTweak):
     _model = PaypalTaiwanOrder
+    _prefix = settings.PAYPAL_VIETNAM_METHOD
+
+class PaypalSeaTweak(VNTweak):
+    _model = PaypalSeaOrder
     _prefix = settings.PAYPAL_VIETNAM_METHOD
 
 
@@ -786,6 +790,69 @@ def generate_indo_paypal_params(crm_id, membership, amount, currency, order_desc
         'id': paypal_order_id
     }
 
+def generate_sea_paypal_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False, **kwargs):
+    is_upgrade = kwargs.get('is_upgrade', False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
+    session = PaypalSeaTweak.combine_info(crm_id, membership, name, phone, email, data_type,
+                                              discount_code, price_reducing_code,
+                                              lead_source)
+    order_no = PaypalSeaTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.PAYPAL_VIETNAM_METHOD,
+                                             "is_upgrade": is_upgrade,
+                                             "user_id": user_id,
+                                             "site_code": site_code,
+                                         }
+                                         )
+
+    payload = {
+        "intent": "CAPTURE",
+        "purchase_units": [
+            {
+                "amount": {
+                    "currency_code": currency,
+                    "value": amount
+                },
+                "invoice_id": order_no
+            }
+        ],
+        "payment_source": {
+            "paypal": {
+                "experience_context": {
+                    "payment_method_preference": "IMMEDIATE_PAYMENT_REQUIRED",
+                    "brand_name": "ELSA Company Limited",
+                    "locale": "vi-VN",
+                    "landing_page": "LOGIN",
+                    "user_action": "PAY_NOW",
+                }
+            }
+        }
+    }
+    paypal_order_id = create_paypal_order(data=payload)
+
+    return {
+        'id': paypal_order_id
+    }
+
 def generate_momo_url(crm_id, membership, amount, order_description, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code='', lead_source='', check_external_vouchers=[],
                       combo=False, **kwargs):
@@ -995,32 +1062,29 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                           })
 
     customer_info = '<customer>' \
-                    '<name>' + str(name) + '</name>' \
-                                           '<phone>' + str(phone) + '</phone>' \
-                                                                    '<address></address>' \
-                                                                    '<email>' + str(email) + '</email>' \
-                                                                                             '</customer>'
+                        '<name>' + str(name) + '</name>' \
+                        '<phone>' + str(phone) + '</phone>' \
+                        '<address></address>' \
+                        '<email>' + str(email) + '</email>' \
+                    '</customer>'
 
     xml_order = '<shops>' \
-                '<shop>' \
-                '<username>' + settings.PAYOO_USERNAME + '</username>' \
-                                                         '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
-                                                                                                '<session>' + str(session) + '</session>' \
-                                                                                                                             '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
-                                                                                                                                                                    '<shop_domain>' + str(domain) + '</shop_domain>' \
-                                                                                                                                                                                                    '<shop_back_url>' + str(
-        shop_back_url) + '</shop_back_url>' \
-                         '<order_no>' + str(
-        order_no) + '</order_no>' \
-                    '<order_cash_amount>' + str(_amount) + '</order_cash_amount>' \
-                                                                '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
-                                                                                                             '<order_ship_days>0</order_ship_days>' \
-                                                                                                             '<order_description>' + str(order_description) + '</order_description>' \
-                                                                                                                                                              '<notify_url>' + str(notify_url) + '</notify_url>' \
-                                                                                                                                                                                                 '<validity_time>' + str(
-        validity_time) + '</validity_time>' \
-                + str(customer_info) + \
-                '</shop>' \
+                    '<shop>' \
+                        '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                        '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                        '<session>' + str(session) + '</session>' \
+                        '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                        '<shop_domain>' + str(domain) + '</shop_domain>' \
+                        '<shop_back_url>' + str(shop_back_url) + '</shop_back_url>' \
+                        '<order_no>' + str(order_no) + '</order_no>' \
+                        '<order_cash_amount>' + str(_amount) + '</order_cash_amount>' \
+                        '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
+                        '<order_ship_days>0</order_ship_days>' \
+                        '<order_description>' + str(order_description) + '</order_description>' \
+                        '<notify_url>' + str(notify_url) + '</notify_url>' \
+                        '<validity_time>' + str(validity_time) + '</validity_time>' \
+                        + str(customer_info) + \
+                    '</shop>' \
                 '</shops>'
     return xml_order
 
@@ -1320,15 +1384,13 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
             for package_name in settings.SHOPEE_PROMO_PACKAGES_ALLOWED:
                 if package_name in membership:
                     if "lifetime_membership" in membership:
-                        request_data["promo_ids"] = "pro"
+                        request_data["promo_ids"] = "PRO_LT"
                     elif "three_months_credit_sa" in membership:
-                        request_data["promo_ids"] = "sa"
-                    elif "one_month_credit_premium" in membership:
-                        request_data["promo_ids"] = "premium_1m"
-                    elif "one_year_credit_premium" in membership:
-                        request_data["promo_ids"] = "premium_1y"
+                        request_data["promo_ids"] = "SA_3M"
+                    elif "three_months_credit_premium" in membership:
+                        request_data["promo_ids"] = "PRE_3M"
                     break
-        
+
     headers = {
         'X-Airpay-ClientId': settings.SHOPEE_CLIENT_ID_WEB if method == 'qr' else settings.SHOPEE_CLIENT_ID_APP,
         'X-Airpay-Req-H': generate_shopee_signature(request_data,

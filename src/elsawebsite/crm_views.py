@@ -78,7 +78,7 @@ class BaseLeadView(BasePaymentMultiVN):
 
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD', combo_obj=None, global_configuration=None):
         list_packages = []
-        if "0 x" in membership:
+        if re.search( r'(?<!\d)0 x', membership ):
             membership = membership.replace("0 x ", "")
         if combo_obj is not None:
             # discount_first = combo_obj.get_dict_info()
@@ -117,12 +117,15 @@ class BaseLeadView(BasePaymentMultiVN):
                 return render(request, fail_template, {'error_message': 'Rất tiếc, hiện tại không có gói nâng cấp nào dành cho bạn. Vui lòng quay lại sau hoặc liên hệ tổng đài CSKH để được hỗ trợ.'})
 
         try:
-            format_phone = utils.SMS.format_vn_phone(phone)
-            if not format_phone:
-                return HttpResponse(f"Số điện thoại {phone} của bạn chưa đúng định dạng. "
-                                    f"Vui lòng đăng ký lại thông tin hoặc liên hệ "
-                                    f"EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a>"
-                                    f" hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
+            if lead_source == 'LP_CS' and discount_code == 'IDTEL':
+                format_phone = phone
+            else:
+                format_phone = utils.SMS.format_vn_phone(phone)
+                if not format_phone:
+                    return HttpResponse(f"Số điện thoại {phone} của bạn chưa đúng định dạng. "
+                                        f"Vui lòng đăng ký lại thông tin hoặc liên hệ "
+                                        f"EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a>"
+                                        f" hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
         except:
             logger.exception(f'format_vn_phone {phone}')
             return HttpResponse(f"Số điện thoại {phone} của bạn chưa đúng định dạng. "
