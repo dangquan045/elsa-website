@@ -10,6 +10,8 @@ from elsawebsite.utils.redis import mem_cache
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableAPI(View):
+    message = 'checking django server availability'
+
     def available(self):
         return JsonResponse('OK')
 
@@ -19,15 +21,16 @@ class AvailableAPI(View):
             return self.available()
         except:
             extra_info = {
-                'purpose': 'Check django server availability'
+                'issue': 'exception'
             }
-            # Move json context to decorator, call it extra data here
-            msg = build_message('critical', function_name='django server available', step_purpose='response')
-            ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
+            ELSALog().critical(self.message, extra=extra_info, slack=True, db=False)
+            return JsonResponse('Exception')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableDatabase(AvailableAPI):
+    message = 'checking django server database availability'
+
     def available(self):
         data = Configuration.objects.get(id=2)
         return JsonResponse(data)
@@ -35,6 +38,8 @@ class AvailableDatabase(AvailableAPI):
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableRedis(AvailableAPI):
+    message = 'checking database availability'
+
     def available(self):
         if mem_cache.get("is_redis_available") != 'yes':
             mem_cache.set('is_redis_available', 'yes')
@@ -43,47 +48,63 @@ class AvailableRedis(AvailableAPI):
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableSMS(AvailableAPI):
+    message = 'checking sms server database availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableCRM(AvailableAPI):
+    message = 'checking crm availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableCatalogAPI(AvailableAPI):
+    message = 'checking catalog api availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailablePaymentPriceAPI(AvailableAPI):
+    message = 'checking payment server availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableVoucherAPI(AvailableAPI):
+    message = 'checking voucher api availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableInfluencerAPI(AvailableAPI):
+    message = 'checking influencer system availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableGrowthAPI(AvailableAPI):
+    message = 'checking growth system availability'
+
     def available(self):
         return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableHubspotAPI(AvailableAPI):
+    message = 'checking hubspot availability'
+
     def available(self):
         return JsonResponse('OK')
