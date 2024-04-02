@@ -619,6 +619,20 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 except:
                     logger.exception('payment convert twd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'php':
+                try:
+                    _ratio = configuration().get('PHPVND') or settings.CRM_PHP_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert php to vnd')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'sgd':
+                try:
+                    _ratio = configuration().get('SGDVND') or settings.CRM_SGD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert sgd to vnd')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
@@ -1380,6 +1394,20 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 vnd_amount = int(amount * _ratio)
             except:
                 logger.exception('payment convert idr to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        elif currency_check == 'php':
+            try:
+                _ratio = configuration().get('PHPVND') or settings.CRM_PHP_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert php to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        elif currency_check == 'sgd':
+            try:
+                _ratio = configuration().get('SGDVND') or settings.CRM_SGD_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert sgd to vnd')
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
@@ -2606,14 +2634,14 @@ class PaypalIndoReturn(PaypalVietnamReturn):
 class PaypalPhilippinesReturn(PaypalVietnamReturn):
     _tweak = PaypalSeaTweak
     _country_code = 'PH'
-    _default_currency = 'USD'
+    _default_currency = 'PHP'
     _default_discount_code = 'PHTELPH'
     _thank_you_slug = 'paypal-ph'
 
 class PaypalSingaporeReturn(PaypalVietnamReturn):
     _tweak = PaypalSeaTweak
     _country_code = 'SG'
-    _default_currency = 'USD'
+    _default_currency = 'SGD'
     _default_discount_code = 'SGTELSG'
     _thank_you_slug = 'paypal-sg'
 
@@ -2628,7 +2656,7 @@ class PaypalLaosReturn(PaypalVietnamReturn):
     _tweak = PaypalSeaTweak
     _country_code = 'LA'
     _default_currency = 'USD'
-    _default_discount_code = 'LATELA'
+    _default_discount_code = 'LATELLA'
     _thank_you_slug = 'paypal-la'
 
 class PaymentFix(BasePaymentMultiVN):
