@@ -13,7 +13,7 @@ class AvailableAPI(View):
     message = 'checking django server availability'
 
     def available(self):
-        return JsonResponse('OK')
+        return JsonResponse({'status': 'OK'})
 
     def get(self, request):
         self.set_user({'username': 'webteam@elsanow.io'})
@@ -43,68 +43,45 @@ class AvailableRedis(AvailableAPI):
     def available(self):
         if mem_cache.get("is_redis_available") != 'yes':
             mem_cache.set('is_redis_available', 'yes')
-        return JsonResponse('OK')
+        return JsonResponse({'status': 'OK'})
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableSMS(AvailableAPI):
     message = 'checking sms server database availability'
 
-    def available(self):
-        return JsonResponse('OK')
-
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableCRM(AvailableAPI):
     message = 'checking crm availability'
-
-    def available(self):
-        return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableCatalogAPI(AvailableAPI):
     message = 'checking catalog api availability'
 
-    def available(self):
-        return JsonResponse('OK')
-
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailablePaymentPriceAPI(AvailableAPI):
     message = 'checking payment server availability'
-
-    def available(self):
-        return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableVoucherAPI(AvailableAPI):
     message = 'checking voucher api availability'
 
-    def available(self):
-        return JsonResponse('OK')
-
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableInfluencerAPI(AvailableAPI):
     message = 'checking influencer system availability'
-
-    def available(self):
-        return JsonResponse('OK')
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableGrowthAPI(AvailableAPI):
     message = 'checking growth system availability'
 
-    def available(self):
-        return JsonResponse('OK')
-
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableHubspotAPI(AvailableAPI):
     message = 'checking hubspot availability'
 
-    def available(self):
-        return JsonResponse('OK')
