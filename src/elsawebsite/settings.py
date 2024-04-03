@@ -170,10 +170,12 @@ CORS_ORIGIN_WHITELIST = [
     "https://vn-stag.elsaspeak.com",
     "https://id-stag.elsaspeak.com",
     "https://tw-stag.elsaspeak.com",
+    "https://ph-stag.elsaspeak.com",
+    "https://sg-stag.elsaspeak.com",
+    "https://my-stag.elsaspeak.com",
+    "https://la-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://phuhuynhcongnghe.com",
-    "https://stag.elsaspeak.shop",
-    "https://elsaspeak.shop",
     "https://partner.elsaspeak.com",
     "https://dashboard-stag.elsaspeak.biz",
     "https://checkout-stag.elsanow.co",
@@ -183,7 +185,6 @@ CORS_ORIGIN_WHITELIST = [
 
 CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://\w+\.elsaspeak\.com$",
-    r"^https:\/\/(?:vn|id|tw|sg|ph|my|la)-stag\.elsaspeak\.com$"
     r"^https://\w+\.elsanow\.io$",
 ]
 
