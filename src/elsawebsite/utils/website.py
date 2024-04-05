@@ -42,6 +42,8 @@ CURRENCY_BY_LANG = {
     'th': 'thb',
     'tw': 'twd',
     'fr': 'eur',
+    'ph': 'php',
+    'sg': 'sgd',
 }
 COUNTRY_LANGUAGE_MAP = {
     'VN': 'vi',
@@ -55,7 +57,11 @@ COUNTRY_LANGUAGE_MAP = {
     'AR': 'es',
     'BR': 'br',
     'PT': 'pt',
-    'FR': 'fr'
+    'FR': 'fr',
+    'PH': 'ph',
+    'SG': 'sg',
+    'LA': 'la',
+    'MY': 'my',
 }
 
 AVAILABLE_LANGUAGE_MAP = {
