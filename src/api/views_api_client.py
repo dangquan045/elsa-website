@@ -25,6 +25,34 @@ def signature(message, secret):
 
 
 class Auth(View):
+    """API to check if a request from an API client is valid.
+        Method: POST
+        Form-Data:
+            client_id: string, the id assigned for the client
+            user_id: string, the userId set by the client (it is not ELSA user)
+            timestamp: string, current timestamp
+            signature: A hash string created by hashing the json object of above 3 params.
+                The code is used for hashing described below:
+                ```
+                    >>> import hashlib, hmac, json
+                    >>> secret = "AtgoJHxyRPC2IaAXFsUpDoCg7bXttW430X3JIUbIRrU="
+                    >>> message = json.dumps({
+                    ...     "client_id": "Linguatec",
+                    ...     "user_id": "hung001",
+                    ...     "timestamp": "1712653752"
+                    ... })
+                    >>> print(hmac.new(secret.encode(), message.encode(), hashlib.sha256).hexdigest())
+                    'a61431c75d105b6c46d85b4cb8a0985400f16ab9848c1fdd7f2a12ff05f24dce'
+                ```
+        Curl example:
+            ```
+                curl --location --request POST 'https://web-stag.elsanow.co/api/client/auth' \
+                --form 'client_id="Linguatec"' \
+                --form 'user_id="hung001"' \
+                --form 'timestamp="1712653752"' \
+                --form 'signature="a61431c75d105b6c46d85b4cb8a0985400f16ab9848c1fdd7f2a12ff05f24dce"'
+            ```
+    """
     captcha = False
 
     def response(self):
@@ -50,7 +78,7 @@ class Auth(View):
             if not is_valid_client:
                 json_resp = {
                     "success": False,
-                    "error_code": "?",
+                    "error_code": "INVALID_CLIENT",
                     "msg": "Invalid client request"
                 }
                 return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
