@@ -2,7 +2,7 @@ from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 from ratelimit.decorators import ratelimit
 from api import views, views_internal, views_fundiin, views_cron, views_campaign, views_report, \
-    views_b2b_payment, views_account, \
+    views_b2b_payment, views_account, views_api_client, \
     views_proxy, views_payment_integration, views_payment_check, views_crm, views_healthcheck
 from api.views_assets import HMACJS, HMACJSCreator, HMACJSV2
 
@@ -111,6 +111,9 @@ urlpatterns = [
     url(r"^proxy/pronounce", views_proxy.SpeechAPI.as_view(), name="proxy-pronounce"),
     url(r"^proxy/ai", views_proxy.ELSAAIAPI.as_view(), name="proxy-ai"),
     url(r"^checkin/ai", views_proxy.ELSAAIAPICHECKIN.as_view(), name="checkin-ai"),
+    # -------------------------------
+    url(r"^client/auth$", views_api_client.Auth.as_view(), name="auth"),
+    url(r"^client/tok$", views_api_client.Authorization.as_view(), name="authorize"),
     # -------------------------------
     url(r"^contact/submit$", views.ContactSubmit.as_view(), name="contact-submit"),
     url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
