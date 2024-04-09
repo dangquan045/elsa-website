@@ -1,0 +1,22 @@
+@media (max-width: 768px) {
+    .section-courses {
+        padding-bottom: 2em;
+    }
+    .section-courses h1 {
+        font-size: 1.5em;
+        margin-top: 1.5em;
+    }
+    .section-courses p {
+        font-size: 1.1em;
+        margin: 1em 0;
+    }
+    .section-courses div {
+        flex-direction: column;
+        gap: 1em;
+    }
+    .section-courses img {
+        width: 60%;
+        margin: auto;
+        max-height: unset;
+    }
+}

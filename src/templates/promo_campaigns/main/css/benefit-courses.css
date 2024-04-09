@@ -1,0 +1,34 @@
+.section-courses {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.section-courses h1 {
+    color: #FFF;
+    font-family: "SF Pro Display";
+    font-size: 2em;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.5em; /* 150% */
+    margin-top: 2.5em;
+    margin-bottom: 0.25em;
+}
+.section-courses p {
+    color: var(--dark-neutral-typography-content-icons-primary, #FFF);
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 1.25em;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.5em; /* 120% */
+    margin: 1.5em 0;
+}
+.section-courses div {
+    display: flex;
+    gap: 1em;
+}
+.section-courses img {
+    width: 100%;
+    max-height: 56px;
+}
