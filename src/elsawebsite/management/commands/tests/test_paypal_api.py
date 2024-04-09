@@ -134,7 +134,9 @@ shipping_method = 'Default',
 transaction_subject = '',
 payment_gross = '',
 ipn_track_id = 'f504207fed99d')
-        # print(self.get_paypal_data('5FA70951M2046663F', x))
-        print(self.new_api('5FA70951M2046663F'))
+        print(self.get_paypal_data('5FA70951M2046663F', x))
+        # print(self.new_api('5FA70951M2046663F'))
         # rows = PaypalPayment.get_cases()
         # print(rows)
+        _1, _2 = NewPayPal().get_paypal_data('5FA70951M2046663F')
+        print(_1, _2)
