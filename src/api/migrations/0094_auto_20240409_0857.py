@@ -46,13 +46,17 @@ def get_init_clients():
 def insert_data(apps, schema_editor):
     # We can't import the Person model directly as it may be a newer
     # version than this migration expects. We use the historical version.
-    # clients_model = apps.get_model('api', 'APIClient')
-    fields = ['api_key', 'client_id']
+    clients_model = apps.get_model('api', 'APIClient')
+    # fields = ['api_key', 'client_id']
     for (client_id, client) in get_init_clients().items():
-        APIClient.get_or_create(
-            **client.get('data', {}),
-            **{k: client.get(k) for k in fields}
-        )
+        # APIClient.get_or_create(
+        #     **client.get('data', {}),
+        #     **{k: client.get(k) for k in fields}
+        # )
+        clients_model.objects.create(
+                client_id=client['client_id'],
+                api_key=client['api_key']
+            )
 
 
 class Migration(migrations.Migration):
