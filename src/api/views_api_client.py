@@ -3,7 +3,7 @@ import hmac
 import json
 import logging
 
-from api.models_api_client import get_client
+from api.models_api_client import get_client, add_new_user_licenses, APIClientUser
 import requests
 from django.http import HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
@@ -83,33 +83,43 @@ class Auth(View):
                 }
                 return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
             # authorization
-            total_licences = client.get('data', {}).get('licences')
-            used_licences = client.get('data', {}).get('used_licences')
+            total_licences = client.get('licences', 0)
+            used_licences = client.get('used_licences', 0)
             user_id = payload.get('user_id')
-            is_new_user = self.is_new_user(user_id, client_id)
+            user = self.get_user(user_id, client_id)
+            is_new_user = user is None
             if is_new_user:
                 if used_licences >= total_licences:
                     json_resp = {
                         "success": False,
                         "error_code": "OUT_OF_SLOT",
-                        "msg": "No available slot"
+                        "msg": "Unavailable"
                     }
                     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
                 # update_use_licences
+                add_new_user_licenses(client_id, user_id)
             else:
-                is_active_user = self.is_active_user(user_id, client_id)
+                is_active_user = user.get('active')
                 if is_active_user:
                     json_resp = {
                         "success": False,
-                        "error_code": "LIMITED_ACTIVE_SESSION",
-                        "msg": "Your account is being used"
+                        "error_code": "INACTIVE_USER",
+                        "msg": "Your account has been deactivated"
                     }
                     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
-
+                is_playing_user = user.get('playing') > 0
+                if is_playing_user:
+                    json_resp = {
+                        "success": False,
+                        "error_code": "LIMITED_ACTIVE_SESSION",
+                        "msg": "You can not play on two devices at the same time"
+                    }
+                    return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+                else:
+                    self.set_user_playing(user_id, client_id)
             return self.response()
         except:
-            msg = build_message(function_name='api_client_post',
-                                step_purpose='Authentication')
+            msg = build_message(function_name='api_client_post', step_purpose='Authentication')
             ELSALog().critical(msg)
             json_resp = {
                 "success": False,
@@ -118,11 +128,14 @@ class Auth(View):
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=500)
 
-    def is_new_user(self, user_id, client_id):
-        return True
+    def get_user(self, client_id, user_id):
+        return APIClientUser.get_client_user(client_id, user_id)
 
-    def is_active_user(self, user_id, client_id):
-        return True
+    def set_user_active(self, user_id, client_id):
+        pass
+
+    def set_user_playing(self, user_id, client_id):
+        pass
 
     def get_client(self, client_id):
         return get_client(client_id)
