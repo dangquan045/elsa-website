@@ -59,11 +59,17 @@ class APIClient(ElsaModel):
 
     @classmethod
     def get_client(cls, client_id):
-        rec = cls.objects.get(client_id=client_id)
+        try:
+            rec = cls.objects.get(client_id=client_id).values()
+        except cls.DoesNotExist:
+            return {}
         fields = ['api_key', 'client_id', 'licences', 'used_licences']
         return {
             'data': rec.data,
-            **{k: rec.get(k) for k in fields}
+            'api_key': rec.api_key,
+            'client_id': rec.client_id,
+            'licences': rec.licences,
+            'used_licences': rec.used_licences
         }
 
     @classmethod
@@ -105,10 +111,12 @@ class APIClientUser(ElsaModel):
     def get_client_user(cls, client_id, user_id):
         try:
             rec = cls.objects.get(client_id=client_id, user_id=user_id)
-            fields = ['client_id', 'user_id', 'active', 'playing']
             return {
                 'data': rec.data,
-                **{k: rec.get(k) for k in fields}
+                'client_id': rec.client_id,
+                'user_id': rec.user_id,
+                'active': rec.active,
+                'playing': rec.playing
             }
         except cls.DoesNotExist:
             return None
