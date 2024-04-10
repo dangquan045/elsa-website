@@ -63,7 +63,6 @@ class APIClient(ElsaModel):
             rec = cls.objects.get(client_id=client_id)
         except cls.DoesNotExist:
             return {}
-        fields = ['api_key', 'client_id', 'licences', 'used_licences']
         return {
             'data': rec.data,
             'api_key': rec.api_key,

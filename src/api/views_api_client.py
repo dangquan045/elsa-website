@@ -102,7 +102,7 @@ class Auth(View):
                 add_new_user_licenses(client_id, user_id)
             else:
                 is_active_user = user.get('active')
-                if is_active_user:
+                if not is_active_user:
                     json_resp = {
                         "success": False,
                         "error_code": "INACTIVE_USER",
