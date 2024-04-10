@@ -3,7 +3,7 @@ import hmac
 import json
 import logging
 
-from api.models_api_client import get_client
+from api.models_api_client import get_client, add_new_user_licenses, APIClientUser
 import requests
 from django.http import HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
@@ -25,6 +25,34 @@ def signature(message, secret):
 
 
 class Auth(View):
+    """API to check if a request from an API client is valid.
+        Method: POST
+        Form-Data:
+            client_id: string, the id assigned for the client
+            user_id: string, the userId set by the client (it is not ELSA user)
+            timestamp: string, current timestamp
+            signature: A hash string created by hashing the json object of above 3 params.
+                The code is used for hashing described below:
+                ```
+                    >>> import hashlib, hmac, json
+                    >>> secret = "AtgoJHxyRPC2IaAXFsUpDoCg7bXttW430X3JIUbIRrU="
+                    >>> message = json.dumps({
+                    ...     "client_id": "Linguatec",
+                    ...     "user_id": "hung001",
+                    ...     "timestamp": "1712653752"
+                    ... })
+                    >>> print(hmac.new(secret.encode(), message.encode(), hashlib.sha256).hexdigest())
+                    'a61431c75d105b6c46d85b4cb8a0985400f16ab9848c1fdd7f2a12ff05f24dce'
+                ```
+        Curl example:
+            ```
+                curl --location --request POST 'https://web-stag.elsanow.co/api/client/auth' \
+                --form 'client_id="Linguatec"' \
+                --form 'user_id="hung001"' \
+                --form 'timestamp="1712653752"' \
+                --form 'signature="a61431c75d105b6c46d85b4cb8a0985400f16ab9848c1fdd7f2a12ff05f24dce"'
+            ```
+    """
     captcha = False
 
     def response(self):
@@ -50,38 +78,48 @@ class Auth(View):
             if not is_valid_client:
                 json_resp = {
                     "success": False,
-                    "error_code": "?",
+                    "error_code": "INVALID_CLIENT",
                     "msg": "Invalid client request"
                 }
                 return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
             # authorization
-            total_licences = client.get('data', {}).get('licences')
-            used_licences = client.get('data', {}).get('used_licences')
+            total_licences = client.get('licences', 0)
+            used_licences = client.get('used_licences', 0)
             user_id = payload.get('user_id')
-            is_new_user = self.is_new_user(user_id, client_id)
+            user = self.get_user(user_id, client_id)
+            is_new_user = user is None
             if is_new_user:
                 if used_licences >= total_licences:
                     json_resp = {
                         "success": False,
                         "error_code": "OUT_OF_SLOT",
-                        "msg": "No available slot"
+                        "msg": "Unavailable"
                     }
                     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
                 # update_use_licences
+                add_new_user_licenses(client_id, user_id)
             else:
-                is_active_user = self.is_active_user(user_id, client_id)
+                is_active_user = user.get('active')
                 if is_active_user:
                     json_resp = {
                         "success": False,
-                        "error_code": "LIMITED_ACTIVE_SESSION",
-                        "msg": "Your account is being used"
+                        "error_code": "INACTIVE_USER",
+                        "msg": "Your account has been deactivated"
                     }
                     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
-
+                is_playing_user = user.get('playing') > 0
+                if is_playing_user:
+                    json_resp = {
+                        "success": False,
+                        "error_code": "LIMITED_ACTIVE_SESSION",
+                        "msg": "You can not play on two devices at the same time"
+                    }
+                    return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+                else:
+                    self.set_user_playing(user_id, client_id)
             return self.response()
         except:
-            msg = build_message(function_name='api_client_post',
-                                step_purpose='Authentication')
+            msg = build_message(function_name='api_client_post', step_purpose='Authentication')
             ELSALog().critical(msg)
             json_resp = {
                 "success": False,
@@ -90,11 +128,14 @@ class Auth(View):
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=500)
 
-    def is_new_user(self, user_id, client_id):
-        return True
+    def get_user(self, client_id, user_id):
+        return APIClientUser.get_client_user(client_id, user_id)
 
-    def is_active_user(self, user_id, client_id):
-        return True
+    def set_user_active(self, user_id, client_id):
+        pass
+
+    def set_user_playing(self, user_id, client_id):
+        pass
 
     def get_client(self, client_id):
         return get_client(client_id)
