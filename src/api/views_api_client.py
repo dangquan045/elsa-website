@@ -13,6 +13,7 @@ from ratelimit.decorators import ratelimit
 from elsawebsite import settings
 from elsawebsite.utils.encrypt import api_client_key_decrypt
 from elsawebsite.utils.throttling import real_ip
+from logs.context import create_log_context_decorator_for_class
 from logs.logger import ELSALog
 from logs.message import build_message
 
@@ -24,6 +25,7 @@ def signature(message, secret):
     return signed
 
 
+@create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class Auth(View):
     """API to check if a request from an API client is valid.
         Method: POST
