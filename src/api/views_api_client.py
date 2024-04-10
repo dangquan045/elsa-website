@@ -86,7 +86,7 @@ class Auth(View):
             total_licences = client.get('licences', 0)
             used_licences = client.get('used_licences', 0)
             user_id = payload.get('user_id')
-            user = self.get_user(user_id, client_id)
+            user = self.get_user(client_id, user_id)
             is_new_user = user is None
             if is_new_user:
                 if used_licences >= total_licences:
@@ -115,8 +115,8 @@ class Auth(View):
                         "msg": "You can not play on two devices at the same time"
                     }
                     return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
-                else:
-                    self.set_user_playing(user_id, client_id)
+                # else:
+                #     self.set_user_playing(client_id, user_id)
             return self.response()
         except:
             msg = build_message(function_name='api_client_post', step_purpose='Authentication')
@@ -131,11 +131,8 @@ class Auth(View):
     def get_user(self, client_id, user_id):
         return APIClientUser.get_client_user(client_id, user_id)
 
-    def set_user_active(self, user_id, client_id):
-        pass
-
-    def set_user_playing(self, user_id, client_id):
-        pass
+    def set_user_playing(self, client_id, user_id):
+        APIClientUser.count_playing(client_id, user_id)
 
     def get_client(self, client_id):
         return get_client(client_id)
