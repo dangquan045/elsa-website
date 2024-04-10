@@ -113,5 +113,6 @@ class APIClientUser(ElsaModel):
         except cls.DoesNotExist:
             return None
 
-
-
+    @classmethod
+    def count_playing(cls, client_id, user_id):
+        cls.objects.get(client_id=client_id, user_id=user_id).update(playing=F('playing') + 1)
