@@ -693,6 +693,8 @@ class FreeVoucherPhoneLimit(ElsaModel):
             return cls.objects.filter(phone=phone, campaign=campaign, membership=membership).order_by('created').first().sms_number
         except cls.DoesNotExist:
             return ''
+        except:
+            return ''
 
     @classmethod
     def new(cls, **kwargs):
