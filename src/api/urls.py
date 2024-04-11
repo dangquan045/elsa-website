@@ -112,8 +112,9 @@ urlpatterns = [
     url(r"^proxy/ai", views_proxy.ELSAAIAPI.as_view(), name="proxy-ai"),
     url(r"^checkin/ai", views_proxy.ELSAAIAPICHECKIN.as_view(), name="checkin-ai"),
     # -------------------------------
-    url(r"^client/auth$", views_api_client.Auth.as_view(), name="auth"),
-    url(r"^client/tok$", views_api_client.Authorization.as_view(), name="authorize"),
+    url(r"^client/auth$", views_api_client.Auth.as_view(), name="client-auth"),
+    url(r"^client/tok$", views_api_client.Authorization.as_view(), name="client-authorize"),
+    url(r"^client/heartbeat", views_api_client.Heartbeat.as_view(), name="client-heartbeat"),
     # -------------------------------
     url(r"^contact/submit$", views.ContactSubmit.as_view(), name="contact-submit"),
     url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
