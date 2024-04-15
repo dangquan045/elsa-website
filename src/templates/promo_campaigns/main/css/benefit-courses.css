@@ -27,6 +27,7 @@
 .section-courses div {
     display: flex;
     gap: 1em;
+    max-width: 832px;
 }
 .section-courses img {
     width: 100%;
