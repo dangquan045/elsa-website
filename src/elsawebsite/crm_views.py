@@ -603,6 +603,10 @@ class BaseLeadView(BasePaymentMultiVN):
                 _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             elif currency_check == 'twd':
                 _ratio = global_configuration.get('TWDVND') or settings.CRM_TWD_VND_RATIO
+            elif currency_check == 'php':
+                _ratio = global_configuration.get('PHPVND') or settings.CRM_PHP_VND_RATIO
+            elif currency_check == 'sgd':
+                _ratio = global_configuration.get('SGDVND') or settings.CRM_SGD_VND_RATIO
             else:
                 _ratio = self.get_cc_ration(currency, 'VND')
             amount_order = int(amount_order * _ratio)
@@ -1063,6 +1067,10 @@ class PaymentLead(BaseLeadView):
             currency = 'vnd'
             try:
                 json_data = json.loads(lead_info)["data"][0]
+                converted = json_data.get('$converted')
+                if converted:
+                    deal_id = json_data['$converted_detail']['deal']
+                    return HttpResponseRedirect('/payment/payment-deal/' + str(deal_id))  
                 email = json_data.get('Email')
                 if not email:
                     return HttpResponseRedirect(redirect_url)
