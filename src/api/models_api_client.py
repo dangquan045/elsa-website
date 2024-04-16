@@ -13,14 +13,71 @@ from django.conf import settings
 from api.models import ElsaModel
 from logs.logger import ELSALog
 from logs.message import build_message
-# from elsawebsite.utils import s3
-# CLIENTS = {}
-# def cache_clients():
-#     global CLIENTS
-#     CLIENTS = s3.get_cache_json('API_CLIENTS')
-#     if not CLIENTS:
-#         CLIENTS = APIClient.get_all()
-#         s3.set_cache_json('API_CLIENTS', CLIENTS)
+
+AI_TUTOR_CONFIG_MESSAGE = {
+    'event': 'start',
+    'event_id': 0,
+    'config': {
+        'data_logging': False,
+        'role_play_menu': True,
+        'auto_tts_roles': ['tutor', 'actor']
+    },
+    'user_info': {
+        'first_language': 'en',
+        'feedback_language': 'vi',
+        'target_language': 'vi'
+    }
+}
+scenarios = [
+    {
+        'name': 'Job Interview',
+        'image': 'https://d1t11jpd823i7r.cloudfront.net/experience/job-interview-new.png',
+        'configMessage': {
+            'standalone_scenario_id': '0004_interview',
+            **AI_TUTOR_CONFIG_MESSAGE
+        }
+    },
+    {
+        'name': 'Asking for directions',
+        'image': 'https://d1t11jpd823i7r.cloudfront.net/experience/ask-for-directions-new.png',
+        'configMessage': {
+            'standalone_scenario_id': '0004_interview',
+            **AI_TUTOR_CONFIG_MESSAGE
+        }
+    },
+    {
+        'name': 'Shopping at a market',
+        'image': 'https://d1t11jpd823i7r.cloudfront.net/experience/shopping-at-the-mall-new.png',
+        'configMessage': {
+            'standalone_scenario_id': '0004_interview',
+            **AI_TUTOR_CONFIG_MESSAGE
+        }
+    },
+    {
+        'name': 'Chat with a friend',
+        'image': 'https://d1t11jpd823i7r.cloudfront.net/experience/chat-with-a-friend-new.png',
+        'configMessage': {
+            'standalone_scenario_id': '0004_interview',
+            **AI_TUTOR_CONFIG_MESSAGE
+        }
+    },
+    {
+        'name': 'My own scenario',
+        'image': 'https://d1t11jpd823i7r.cloudfront.net/experience/my-own-scenario-new.png',
+        'configMessage': {
+            'standalone_scenario_id': '0004_interview',
+            **AI_TUTOR_CONFIG_MESSAGE
+        }
+    },
+    {
+        'name': 'Surprise me',
+        'image': 'https://d1t11jpd823i7r.cloudfront.net/experience/surprise-me-new.png',
+        'configMessage': {
+            'standalone_scenario_id': '0004_interview',
+            **AI_TUTOR_CONFIG_MESSAGE
+        }
+    }
+]
 
 
 def add_new_user_licenses(client_id, user_id):
