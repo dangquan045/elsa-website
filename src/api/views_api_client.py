@@ -2,12 +2,16 @@ import hashlib
 import hmac
 import json
 import logging
+import time
+import uuid
 
-from api.models_api_client import get_client, add_new_user_licenses, APIClientUser
+from api.models_api_client import get_client, add_new_user_licenses, APIClientUser, scenarios
 import requests
 from django.http import HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
 from django.views import View
+
+from elsawebsite.utils.be_api import call_be_api
 from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string
 from ratelimit.decorators import ratelimit
 
@@ -63,8 +67,17 @@ class Auth(View):
     redis_ttl = 25
     concurrent_playing = 1
 
+    def get_token(self, device_id=None):
+        # TODO: dynamic API endpoint for each client
+        url_path = "/api/v1/i/account/linguatec-elsa-ai-experience"
+        body = {
+            "device_id": device_id or str(uuid.uuid4()).replace('-', '')[:10],
+            "ts": int(time.time()) + 60
+        }
+        return call_be_api(url_path, body, method='post').get('session')
+
     def response(self, **kwargs):
-        return JsonResponse({'status': 'authenticated'})
+        return JsonResponse({"success": True, 'status': 'authenticated'})
 
     @method_decorator(ratelimit(key='ip', rate=settings.DEFAULT_LIMIT_RATE, method='POST', block=True))
     def post(self, request):
@@ -238,7 +251,8 @@ class Authorization(Auth):
     author = True
 
     def response(self, **kwargs):
-        return JsonResponse({'session_token': 'session_token'})
+        # TODO: get device_id from request and pass it to get_token function
+        return JsonResponse({"success": True, 'session_token': self.get_token()})
 
 
 class Heartbeat(Auth):
@@ -247,4 +261,10 @@ class Heartbeat(Auth):
 
     def response(self, **kwargs):
         self.set_redis(kwargs.get('client_id'), kwargs.get('user_id'))
-        return JsonResponse({'status': 'checked'})
+        return JsonResponse({"success": True, 'status': 'checked'})
+
+
+class Scenarios(Auth):
+    def get(self, request):
+        # TODO: dynamic scenarios list for each client
+        return JsonResponse({"success": True, **scenarios})

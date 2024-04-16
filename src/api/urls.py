@@ -115,6 +115,7 @@ urlpatterns = [
     url(r"^client/auth$", views_api_client.Auth.as_view(), name="client-auth"),
     url(r"^client/tok$", views_api_client.Authorization.as_view(), name="client-authorize"),
     url(r"^client/heartbeat", views_api_client.Heartbeat.as_view(), name="client-heartbeat"),
+    url(r"^client/scenarios", views_api_client.Scenarios.as_view(), name="client-scenarios"),
     # -------------------------------
     url(r"^contact/submit$", views.ContactSubmit.as_view(), name="contact-submit"),
     url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
