@@ -934,6 +934,12 @@
                             } else {
                                 $('.voucher-redeem').show();
                             }
+                            if(data.product_type == 'ai_role_play_sa') 
+                                showConversationBundleThankYouPage();
+                            else if (data.product_type == 'premium') 
+                                showPremiumThankYouPage();
+                            else if (data.product_type == 'elsa_pro') 
+                                showProThankYouPage();
                         } else if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
                             $('.center-image-1').hide();
@@ -944,12 +950,7 @@
                         } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
-                        if(data.product_type == 'ai_role_play_sa') 
-                            showConversationBundleThankYouPage();
-                        else if (data.product_type == 'premium') 
-                            showPremiumThankYouPage();
-                        else if (data.product_type == 'elsa_pro') 
-                            showProThankYouPage();
+                        
                         //showProductPageContent();
                         stopLoadingL();
                     },
@@ -994,6 +995,12 @@
                             stopLoadingL();
                         } else {
                             $('.voucher-not-created').show();
+                            if(data.product_type == 'ai_role_play_sa') 
+                                showConversationBundleThankYouPage();
+                            else if (data.product_type == 'premium') 
+                                showPremiumThankYouPage();
+                            else if (data.product_type == 'elsa_pro') 
+                                showProThankYouPage();
                             // $('.loadersmall').show();
                             is_premium = data.product_type == 'premium';
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
@@ -1008,12 +1015,6 @@
                             }
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
-                        if(data.product_type == 'ai_role_play_sa') 
-                            showConversationBundleThankYouPage();
-                        else if (data.product_type == 'premium') 
-                            showPremiumThankYouPage();
-                        else if (data.product_type == 'elsa_pro') 
-                            showProThankYouPage();
 
                         // stopLoadingL();
                         
