@@ -1482,6 +1482,9 @@ class GetComboByIds(View):
     def get(self, request):
         try:
             combo_ids = request.GET.get('ids')
+            pattern = r'^[0-9,]+$'
+            if not re.match(pattern, combo_ids) :
+                return JsonResponse({"message": "Invalid combo ids"}, status=404)
             ids = [int(num) for num in combo_ids.split(",")]
             data = []
             combo_obj = Combo.get_combo_by_ids(ids)
