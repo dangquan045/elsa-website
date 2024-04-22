@@ -18,7 +18,7 @@ from dateutil.parser import parse
 import pytz
 
 
-@elsa_cache
+# @elsa_cache
 class InfluencerView(BaseLandingView):
     http_method_names = ['get']
     influencers_by_country_templates = {
