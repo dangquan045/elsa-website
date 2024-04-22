@@ -1,0 +1,27 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+{% with number_of_plans=package_of_discount_code|length %}
+    <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 or number_of_plans == 2  %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
+        <div class="content-container inf-flex">
+            <div class="content">
+                {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
+                    <h1>{{ banner_title|get_item:LANGUAGE_CODE|default:''|safe }}</h1>
+                {% else %}
+                    <h1>{{ banner_title|get_item:'en'|default:''|safe }}</h1>
+                {% endif %}
+                {% if extra_info and extra_info.promotion_time %}
+                    <p class="time">
+                        {% if extra_info.promotion_time|get_item:LANGUAGE_CODE %}
+                            {{ extra_info.promotion_time|get_item:LANGUAGE_CODE|default:''|safe }}
+                        {% else %}
+                            {{ extra_info.promotion_time|get_item:'en'|default:''|safe }}
+                        {% endif %}
+                    </p>
+                {% endif %}
+                {% include "promo_campaigns/influencer/pricing_boxes.html" %}
+            </div>
+        </div>
+    </section>
+{% endwith %}
