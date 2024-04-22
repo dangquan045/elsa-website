@@ -369,7 +369,7 @@
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     var DISCOUNT_CODE = "{{discount_code|default:''}}";
-    var LEAD_SOURCE = "{{lead_source|default:''}}";
+    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
 </script>
@@ -585,7 +585,7 @@
 </div>
 
 <script type="text/javascript">
-    var LEAD_SOURCE = "{{lead_source|default:''}}";
+    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var labelPackage = {
@@ -719,5 +719,5 @@
     });
 </script>
 {% include "vn/payment/section/clog.html" %}
-{% include "promo_campaigns/section/stripe_section.html" %}
+{% include "promo_campaigns/section/stripe_section_inf_premium.html" %}
 {% endblock %}
