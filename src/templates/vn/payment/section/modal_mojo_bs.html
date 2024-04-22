@@ -132,7 +132,7 @@
                 'voucher': voucher,
                 'currency': _currency,
                 'discount_code': "{{discount_code}}",
-                'lead_source': "{{lead_source|default:''}}",
+                'lead_source': "{{lead_source|safe|default:''}}",
                 'web_tracking_lead_source': "{{web_tracking_lead_source|default:''}}",
                 'membership': membership,
                 'price': price,

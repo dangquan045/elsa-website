@@ -723,7 +723,7 @@
 						'voucher': voucher,
 						'currency': 'vnd',
 						'discount_code': "{{discount_code}}",
-						'lead_source': "{{lead_source|default:''}}",
+						'lead_source': "{{lead_source|safe|default:''}}",
 						'membership': buildMembership(),
 						// 'price': payment.price,
 						'email': payment.information.email,
