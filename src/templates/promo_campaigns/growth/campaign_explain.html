@@ -6,6 +6,9 @@
     <div class="sa-bundle-images">
       <img class="sa-bundle-img1" src="{{content.campaign_explain.image1|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/growth-premium-b.png'}}"/>
       <!--<img class="sa-bundle-img1" src="{{content.campaign_explain.image1|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk2.svg'}}"/>-->
-      <!--<img class="sa-bundle-img2" src="{{content.campaign_explain.image2|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk1.svg'}}"/>-->
+      {% if content and content.campaign_explain and content.campaign_explain.image2 %}
+      <p style="margin: 1rem 0;"></p>
+      <img class="sa-bundle-img2" src="{{content.campaign_explain.image2 }}"/>
+      {% endif %}
     </div>
 </section>

@@ -267,7 +267,7 @@ payment.getPrice = function () {
         $('#discount').html(discount);
     }
     var fundiin_price = payment.price;
-    fundiin_price = (Math.floor((+fundiin_price) / 3000) * 1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
+    fundiin_price = (Math.floor((+fundiin_price) / 2000) * 1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
     $('#fundiin-price').text(fundiin_price);
     if ($('#sms-viettel-price').length) {
         $('#sms-viettel-price').text(payment.price.toLocaleString(('it-IT')));
