@@ -732,7 +732,7 @@
                 target.style.zIndex = 9999;
                 var qrCode = document.getElementById("QR-code");
                 if (qrCode)
-                    qrCode.src = qr_code;
+                    qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>"; 
             });
         }
     }
