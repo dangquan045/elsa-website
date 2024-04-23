@@ -561,6 +561,11 @@ class BasePaymentViewVN(BaseVoucherPayment):
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
+            else:
+                membership = kwargs.get("membership", "")
+                if "lifetime_membership_ai_role_play_sa" in membership:
+                    plaintext_file = f'{self.email_template_folder}/cb-notify-vn.txt'
+                    htmly_file = f'{self.email_template_folder}/cb-notify-vn.html'
 
         return plaintext_file, htmly_file
 
@@ -1051,7 +1056,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd'):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd', is_upgrade=False):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1074,11 +1079,16 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
             _discount_percent = self.get_discount_percent(discount_code, currency, float(vn_amount_order), name)
-            voucher_list.update(self._gen_voucher_list(name, memberships[name],
+            gen_voucher_list = {}
+            if name == "lifetime_membership_ai_role_play_sa" and not is_upgrade:
+                gen_voucher_list = {'lifetime_membership_ai_role_play_sa': ['']}
+            else:
+                gen_voucher_list = self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
                                                        price_reducing_code=price_reducing_code,
-                                                       discount_second=discount_second, site_code=site_code))
+                                                       discount_second=discount_second, site_code=site_code)
+            voucher_list.update(gen_voucher_list)
         try:
             if self.convert_to_usd(total_amt, currency) > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
@@ -1132,6 +1142,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             external_vouchers = []
             data_order = payment_info.get('data_order', {})
             site_code = data_order.get('site_code', '')
+            is_upgrade = data_order.get('is_upgrade', False)
             if currency.lower() == 'vnd':
                 external_vouchers = data_order.get('check_external_vouchers', [])
 
@@ -1169,7 +1180,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second, site_code=site_code, currency=currency)
+                                                          discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade)
                 # self.voucher_dict = {'lifetime_membership': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
@@ -1275,7 +1286,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
             else:
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
-
             # self.retrieve_external_code(discount_code, lead_source, membership, order_no)
             dynamo_voucher_list = []
             voucher_list_and_external_code = []
@@ -1299,7 +1309,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 membership=membership,
                                 package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
                                 product_types=self.get_product_types(package_dict))
-                if phone and customer_country == 'VN':
+
+                if phone and customer_country == 'VN' and 'lifetime_membership_ai_role_play_sa' not in membership:
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
@@ -1414,6 +1425,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         external_vouchers = []
         data_order = payment_info.get('data_order', {})
+        is_upgrade = data_order.get('is_upgrade', False)
         if currency.lower() == 'vnd':
             external_vouchers = data_order.get('check_external_vouchers', [])
 
