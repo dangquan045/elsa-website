@@ -720,7 +720,7 @@
             selected.find('.icon-inactive').hide();
         });
     });
-    
+
     var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
     if(width >= 840) {
         var app_download_CTA_jp = document.querySelectorAll(".app-download-CTA-jp");
@@ -732,7 +732,7 @@
                     var target = document.getElementById('elsa-download-popup');
                     target.style.opacity = 1;
                     target.style.zIndex = 9999;
-                    var qrCode = document.getElementById("QR-code");
+                    var qrCode = document.getElementById("QRcode");
                     if (qrCode)
                         qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>"; 
                 });
