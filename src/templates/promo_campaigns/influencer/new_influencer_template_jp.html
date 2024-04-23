@@ -720,6 +720,25 @@
             selected.find('.icon-inactive').hide();
         });
     });
+    
+    var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    if(width >= 840) {
+        var app_download_CTA_jp = document.querySelectorAll(".app-download-CTA-jp");
+        if (app_download_CTA_jp.length > 0) {
+            var qr_code = "https://d1t11jpd823i7r.cloudfront.net/influencer/desktopElsa-2024-april-japan-lp-template.png"
+            for (i = 0; i < app_download_CTA_jp.length; i++) {
+                app_download_CTA_jp[i].removeAttribute("href");
+                app_download_CTA_jp[i].addEventListener("click", function () {
+                    var target = document.getElementById('elsa-download-popup');
+                    target.style.opacity = 1;
+                    target.style.zIndex = 9999;
+                    var qrCode = document.getElementById("QR-code");
+                    if (qrCode)
+                        qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>"; 
+                });
+            }
+        }
+    }
 </script>
 {% include "vn/payment/section/clog.html" %}
 {% include "promo_campaigns/section/stripe_section_inf_premium.html" %}
