@@ -32,7 +32,7 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -548,7 +548,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-id.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-id.html'
-        elif country == 'TW':
+        elif country == 'TW' or country == 'HK':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-tw.html'
         elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA':
@@ -571,7 +571,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG':
             page_template = 'pages/payment/thank-you-sea.html'
-        elif country == 'TW':
+        elif country == 'TW' or country == 'HK':
             page_template = 'pages/payment/new-tw.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
             page_template = 'pages/payment/new-id.html'
@@ -618,6 +618,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert twd to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'hkd':
+                try:
+                    _ratio = configuration().get('HKDVND') or settings.CRM_HKD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert hkd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             elif currency_check == 'php':
                 try:
@@ -849,7 +856,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'VND'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'HKD' if country == 'HK' else 'VND'
         extra_error_message = ''
         if c_phone and country == 'VN':
             format_phone = utils.SMS.format_vn_phone(c_phone)
@@ -1125,6 +1132,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     vnd_amount = int(amount * _ratio)
                 except:
                     logger.exception('payment convert twd to vnd')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'hkd':
+                try:
+                    _ratio = configuration().get('HKDVND') or settings.CRM_HKD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert hkd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
@@ -2658,6 +2672,13 @@ class PaypalLaosReturn(PaypalVietnamReturn):
     _default_currency = 'USD'
     _default_discount_code = 'LATELLA'
     _thank_you_slug = 'paypal-la'
+
+class PaypalHongkongReturn(PaypalVietnamReturn):
+    _tweak = PaypalHongkongTweak
+    _country_code = 'HK'
+    _default_currency = 'HKD'
+    _default_discount_code = 'HKTELHK'
+    _thank_you_slug = 'paypal-hk'
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,

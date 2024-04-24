@@ -55,6 +55,8 @@ class DiscountAPI(BaseLeadView):
                 _ratio = global_configuration.get('IDRVND') or settings.CRM_IDR_VND_RATIO
             elif currency_check == 'twd':
                 _ratio = global_configuration.get('TWDVND') or settings.CRM_TWD_VND_RATIO
+            elif currency_check == 'hkd':
+                _ratio = global_configuration.get('HKDVND') or settings.CRM_HKD_VND_RATIO
             elif currency_check == 'php':
                 _ratio = global_configuration.get('PHPVND') or settings.CRM_PHP_VND_RATIO
             elif currency_check == 'sgd':
@@ -733,6 +735,10 @@ class DiscountAPIPaypalTaiwan(DiscountMultiAPI):
     default_currency = 'twd'
     prefix_default = 'TWTELTW'
 
+class DiscountAPIPaypalHongkong(DiscountMultiAPI):
+    default_currency = 'hkd'
+    prefix_default = 'HKTELHK'
+
 class DiscountAPIPaypalThailand(DiscountMultiAPI):
     default_currency = 'thb'
     prefix_default = 'THTEL'
@@ -782,6 +788,30 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
         return payment_portal.generate_taiwan_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
+                                                             order_description,
+                                                             data['discount_code'], data['email'], data['phone'],
+                                                             data['name'],
+                                                             data['type'], price_reducing_code=data['voucher'],
+                                                             lead_source=data['lead_source'],
+                                                             check_external_vouchers=data['check_external_vouchers'],
+                                                             combo=data.get('combo'),
+                                                             is_upgrade=data['is_upgrade'],
+                                                             user_id=data.get('user_id', ''),
+                                                             site_code=data.get('site_code', ''),
+                                                             )
+
+class DiscountAPIPaypalHongkongOrder(DiscountAPIPaypalHongkong):
+    def generate_payment_params(self, is_valid, new_price, order_description, data):
+        amt = int(new_price) # Decimal amounts are not supported for this currency. Passing a decimal amount will throw an error. (https://developer.paypal.com/api/nvp-soap/currency-codes/)
+        crm_id = data["crm_id"]
+        if not crm_id or crm_id == 'false':
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        if data['web_tracking_lead_source']:
+            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
+        self.mark_using_unique_internal_voucher(data['voucher'])
+        return payment_portal.generate_hongkong_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
                                                              order_description,
                                                              data['discount_code'], data['email'], data['phone'],
                                                              data['name'],

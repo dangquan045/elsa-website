@@ -174,6 +174,7 @@ CORS_ORIGIN_WHITELIST = [
     "https://sg-stag.elsaspeak.com",
     "https://my-stag.elsaspeak.com",
     "https://la-stag.elsaspeak.com",
+    "https://hk-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://phuhuynhcongnghe.com",
     "https://partner.elsaspeak.com",
@@ -529,7 +530,7 @@ REDIS_DB_FILE = os.path.join(MAIN_DIR, 'redis.db')
 REDIS_DB_HOST = os.getenv('REDIS_DB_HOST', '172.31.0.106')
 REDIS_DB_PORT = os.getenv('REDIS_DB_PORT', 6379)
 REDIS_DB_DB = os.getenv('REDIS_DB_DB', 0)
-PAYPAL_SUPPORT_CURRENCIES = ['usd', 'jpy', 'brl', 'thb', 'twd']
+PAYPAL_SUPPORT_CURRENCIES = ['usd', 'jpy', 'brl', 'thb', 'twd', 'hkd']
 
 API_USERNAME_PAYOO = os.getenv('API_USERNAME_PAYOO')
 API_PASSWORD_PAYOO = os.getenv('API_PASSWORD_PAYOO')
@@ -685,5 +686,6 @@ CRM_IDR_VND_RATIO = 1.59
 CRM_TWD_VND_RATIO = 768.57
 CRM_PHP_VND_RATIO = 440.74
 CRM_SGD_VND_RATIO = 18343.15
+CRM_HKD_VND_RATIO = 3247.67
 YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
 SMS_ALPHANUMERIC_SENDER_IDS = os.getenv('SMS_ALPHANUMERIC_SENDER_IDS', 'ELSASPEAK')

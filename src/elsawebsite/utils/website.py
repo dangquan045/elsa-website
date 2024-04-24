@@ -41,6 +41,7 @@ CURRENCY_BY_LANG = {
     'br': 'brl',
     'th': 'thb',
     'tw': 'twd',
+    'hk': 'hkd',
     'fr': 'eur',
     'ph': 'php',
     'sg': 'sgd',

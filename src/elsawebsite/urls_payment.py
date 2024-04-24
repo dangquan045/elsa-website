@@ -51,7 +51,8 @@ urlpatterns = [
     url(r"^notify_paypal_ph$", vietnam_payment.PaypalPhilippinesReturn.as_view(), name="notify_paypal_ph_post"),
     url(r"^notify_paypal_sg$", vietnam_payment.PaypalSingaporeReturn.as_view(), name="notify_paypal_sg_post"),
     url(r"^notify_paypal_my$", vietnam_payment.PaypalMalaysiaReturn.as_view(), name="notify_paypal_my_post"),
-    url(r"^notify_paypal_la$", vietnam_payment.PaypalLaosReturn.as_view(), name="notify_paypal_la_post"),
+    url(r"^notify_paypal_la$", vietnam_payment.PaypalLaosReturn.as_view(), name="notify_paypal_hk_post"),
+    url(r"^notify_paypal_hk$", vietnam_payment.PaypalHongkongReturn.as_view(), name="notify_paypal_la_post"),
     url(r"^notify_2c2p_vietnam$", vietnam_payment.My2C2PNotify.as_view(), name="notify_2c2p_post"),
     url(r"^notify_2c2p_indo$", vietnam_payment.My2C2PNotifyID.as_view(), name="notify_2c2p_id_post"),
 
@@ -64,6 +65,7 @@ urlpatterns = [
     url(r"^thank-you/paypal-sg", vietnam_payment.PaypalSingaporeReturn.as_view(), name="paypal_sg_get"),
     url(r"^thank-you/paypal-my", vietnam_payment.PaypalMalaysiaReturn.as_view(), name="paypal_my_get"),
     url(r"^thank-you/paypal-la", vietnam_payment.PaypalLaosReturn.as_view(), name="paypal_la_get"),
+    url(r"^thank-you/paypal-la", vietnam_payment.PaypalHongkongReturn.as_view(), name="paypal_hk_get"),
     url(r"^new-payment/thank-you/paypal", paypal_payment.PayPal.as_view(), name="paypal1"),
 
     # Fundiin
@@ -119,6 +121,8 @@ urlpatterns = [
     url(r"^check-paypal-indo-paynow$", voucher_discount_api.DiscountAPIPaypalIndoOrder.as_view(), name="check-discount-paypal-indo-order"),
     url(r"^check-discount-paypal-sea$", voucher_discount_api.DiscountAPIPaypalSea.as_view(), name="check-discount-paypal-sea"),
     url(r"^check-paypal-sea-paynow$", voucher_discount_api.DiscountAPIPaypalSeaOrder.as_view(), name="check-discount-paypal-sea-order"),
+    url(r"^check-discount-paypal-hongkong$", voucher_discount_api.DiscountAPIPaypalHongkong.as_view(), name="check-discount-paypal-hongkong"),
+    url(r"^check-paypal-hongkong-paynow$", voucher_discount_api.DiscountAPIPaypalHongkongOrder.as_view(), name="check-discount-paypal-hongkong-order"),
     url(r"^check-discount-2c2p-vietnam$", voucher_discount_api.DiscountAPI2C2PVietnam.as_view(),
         name="check-discount-2c2p-vietnam"),
     url(r"^check-discount-2c2p-indo$", voucher_discount_api.DiscountAPI2C2PIndo.as_view(),
