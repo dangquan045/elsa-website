@@ -812,13 +812,16 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         Close Won a lead
         """
         logger.warning(f'convert_lead_to_deal {record_id}')
-        code = ', '.join(voucher_list)
+        voucher_code = ', '.join(voucher_list)
+        code = voucher_code
+        if len(voucher_code) > 125:
+            code = f"{voucher_code[:125]}..."
         _data = {
             "Payment_method": payment_method,
             "Deal_Name": deal_name,
             "Amount": int(amount),
-            "Code": str(code)[:125],
-            "voucher_code": str(code),
+            "Code": str(code),
+            "voucher_code": str(voucher_code),
         }
         if 'price_reducing_code' in kwargs:
             _data['Discount_Code'] = kwargs['price_reducing_code']
@@ -836,6 +839,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                           data={"data": [{"Submit_Deal": True, "Payment_method": payment_method}]},
                           module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
+        logger.info(f"convert_lead_to_deal for {record_id} response info: {response}")
 
         if response.status_code == 401:
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
@@ -852,7 +856,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
-                logger.error(f'Convert_lead_to_deal::: {record_id} - {msg}')
+                logger.warning(f'Convert_lead_to_deal::: {record_id} - {msg}')
 
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
@@ -914,14 +918,17 @@ def update_deal_on_zoho(record_id, voucher_list, method='online', **kwargs):
     Close Won a deal
     """
     closing_date = pendulum.now().to_date_string()
-    code = ', '.join(voucher_list)
+    voucher_code = ', '.join(voucher_list)
+    code = voucher_code
+    if len(voucher_code) > 125:
+        code = f"{voucher_code[:125]}..."
     data = {
         "data": [
             {
                 "Closing_Date": closing_date,
                 "Stage": 'Closed Won',
                 "Code": str(code),
-                "voucher_code": str(code),
+                "voucher_code": str(voucher_code),
             }
         ]
     }
@@ -940,14 +947,14 @@ def update_deal_on_zoho(record_id, voucher_list, method='online', **kwargs):
             "data": [
                 {
                     "Code": str(code),
-                    "voucher_code": str(code),
+                    "voucher_code": str(voucher_code),
                 }
             ]
         }
 
     try:
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")
-        logger.info(f"Updated for {record_id} with {response.text}")
+        logger.warning(f"Updated for {record_id} with {response.text}")
 
     except Exception as e:
         logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list} cause {e}')
@@ -960,6 +967,8 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None, co
         """
     closing_date = pendulum.now().to_date_string()
     code = ', '.join(voucher_list)
+    if len(code) > 125:
+        code = f"{code[:125]}..."
     data = {
         "data": [
             {
@@ -980,7 +989,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None, co
 
     try:
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")
-        logger.info(f"Updated for {record_id} with {response.text}")
+        logger.warning(f"Updated for {record_id} with {response.text}")
     except Exception as e:
         logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list} cause {e}')
 
