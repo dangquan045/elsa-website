@@ -65,7 +65,7 @@ urlpatterns = [
     url(r"^thank-you/paypal-sg", vietnam_payment.PaypalSingaporeReturn.as_view(), name="paypal_sg_get"),
     url(r"^thank-you/paypal-my", vietnam_payment.PaypalMalaysiaReturn.as_view(), name="paypal_my_get"),
     url(r"^thank-you/paypal-la", vietnam_payment.PaypalLaosReturn.as_view(), name="paypal_la_get"),
-    url(r"^thank-you/paypal-la", vietnam_payment.PaypalHongkongReturn.as_view(), name="paypal_hk_get"),
+    url(r"^thank-you/paypal-hk", vietnam_payment.PaypalHongkongReturn.as_view(), name="paypal_hk_get"),
     url(r"^new-payment/thank-you/paypal", paypal_payment.PayPal.as_view(), name="paypal1"),
 
     # Fundiin
