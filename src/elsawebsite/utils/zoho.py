@@ -966,10 +966,9 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method, amount=None, co
         Close Won a deal
         """
     closing_date = pendulum.now().to_date_string()
-    voucher_code = ', '.join(voucher_list)
-    code = voucher_code
-    if len(voucher_code) > 125:
-        code = f"{voucher_code[:125]}..."
+    code = ', '.join(voucher_list)
+    if len(code) > 125:
+        code = f"{code[:125]}..."
     data = {
         "data": [
             {
