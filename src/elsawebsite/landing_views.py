@@ -101,6 +101,7 @@ def _inject_payment_prices(discount_code, products):
 
 
 class BaseLandingView(View):
+    http_method_names = ['get']
     # Base View that's using language to determine (currency, prefix)
     get_template = VN_AFFILIATE_PAYMENT
     lead_source = ''
