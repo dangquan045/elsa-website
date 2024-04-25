@@ -69,8 +69,10 @@
                             <p class="select-btn-text">
                                 {% if name and name|get_item:LANGUAGE_CODE %}
                                     {{ name|get_item:LANGUAGE_CODE|default:''|safe }}ではじめる
-                                {% else %}
+                                {% elif order_description and order_description|get_item:membership %}
                                     {{ order_description|get_item:membership|default:''|safe }}ではじめる
+                                {% else %}
+                                    {% trans 'SELECT' %}
                                 {% endif %}
                             </p>
                         </a>
