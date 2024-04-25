@@ -179,13 +179,15 @@ CORS_ORIGIN_WHITELIST = [
     "https://partner.elsaspeak.com",
     "https://dashboard-stag.elsaspeak.biz",
     "https://checkout-stag.elsanow.co",
-    # "http://localhost:8000",
+    "https://elsa-ai-stag.elsanow.co",
+    "https://elsa-ai.elsanow.co"
     # "http://127.0.0.1:5500",
 ]
 
 CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://\w+\.elsaspeak\.com$",
     r"^https://\w+\.elsanow\.io$",
+    r"^https://\w+\.elsanow\.co$"
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"
