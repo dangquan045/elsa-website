@@ -1,0 +1,210 @@
+
+<style>
+    .section-11 {
+        background: #F2F2F2;
+        padding: 70px 0 0;
+        text-align: center;
+        color: black;
+    }
+    .section-11 .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1220px;
+        margin: 0 auto;
+        flex-direction: row;
+    }
+    .section-11 .image-container {
+        flex: 0 0 47%;
+    }
+    .section-11 .image {
+        width: 100%;
+        border-radius: 10px;
+        position: relative;
+        max-width: 455px;
+    }
+    .section-11 .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    .section-11 .text {
+        font-size: 80px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: left;
+        margin-bottom: 26px;
+        margin-top: 16px;
+        color: #000000;
+        z-index: 2;
+        margin: 0;
+    }
+    .section-11 .text span {
+        font-size: 130px;
+    }
+    
+    .section-11 .text-2 {
+        color: #000;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 150%; /* 15px */
+        position: relative;
+        bottom: -50px;
+        text-align: left;
+    }
+    
+    
+    .section-11 .green-line1 {
+        width: 82%;
+        height: 35px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 370px;
+    }
+    .section-11 .green-line2 {
+        width: 60%;
+        height: 35px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 80px;
+    }
+    .section-11 .green-line3 {
+        width: 88%;
+        height: 35px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 255px;
+    }
+    
+    .section-11 .mobile {
+        display: none;
+    }
+    
+    @media (max-width: 1220px) {
+        .section-11 .container {
+        max-width: 992px;
+        } 
+        .section-11 .green-line1 {
+            bottom: 265px;
+            height: 28px;
+        }
+        .section-11 .green-line2 {
+            width: 80%;
+            bottom: 15px;
+            height: 28px;
+        }
+        .section-11 .green-line3 {
+            width: 85%;
+            bottom: 130px;
+            height: 28px;
+        }
+        .section-11 .text {
+            font-size: 65px;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .section-11 .container {
+            max-width: 768px;
+        } 
+        .section-11 .image-container {
+            flex: 0 0 40%;
+        }
+        .section-11 .green-line1 {
+            bottom: 216px;
+            width: 88%;
+            height: 24px;
+        }
+        .section-11 .green-line2 {
+            width: 70%;
+            bottom: 10px;
+            height: 24px;
+        }
+        .section-11 .green-line3 {
+            width: 79%;
+            bottom: 100px;
+            height: 24px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+    
+        .section-11 {
+            padding: 48px 0 24px;
+        }
+        .section-11 .container {
+            flex-direction: column;
+            gap:14px;
+        } 
+        .section-11 .content {
+            justify-content: center;
+            align-items: center;
+        }
+        .section-11 .text {
+            font-size: 32px;
+        }
+        .section-11 .text span {
+            font-size: 96px;
+        }
+        .section-11 .image-container {
+            flex: 0 0 100%;
+        }
+    
+        .section-11 .image {
+            top: 0;
+            width: 230px;
+        }
+        .section-11 .green-line1 {
+            bottom: 260px;
+            width: 100%;
+            height: 15px;
+        }
+        .section-11 .green-line2 {
+            width: 85%;
+            bottom: 95px;
+            height: 15px;
+        }
+        .section-11 .green-line3 {
+            width: 100%;
+            bottom: 215px;
+            height: 15px;
+        }
+    
+        .section-11 .mobile {
+        display: block;
+        }
+    
+        .section-11 .desktop {
+            display: none;
+        }
+    
+        .section-11 .text-2 {
+            font-size: 13px;
+            align-self: start;
+            bottom: 0;
+        }
+    }
+    
+    </style>
+                            
+    <section class="section-11">
+        <div class="container">
+            <div class="image-container">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-sec-11.png" alt="ELSA - AI English conversation app" class="image desktop">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-sec-11-mb.png" alt="ELSA - AI English conversation app" class="image mobile">
+            </div>
+            <div class="content">
+                <div class="green-line1"></div>
+                <div class="green-line2"></div>
+                <div class="green-line3"></div>
+                <p class="text">App Storeにて<br>ダウンロード数<br><span>2</span>位を獲得</p>
+                <p class="text-2">※教育カテゴリランキング<br>※2023年7月10日時点</p>
+            </div>
+        </div>
+    </section>   
+    
