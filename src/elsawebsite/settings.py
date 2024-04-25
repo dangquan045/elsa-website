@@ -347,7 +347,7 @@ LOGGING = {
 # if not DEBUG and not LOGDNA_ENABLED:
 # 	LOGGING['handlers'].pop('logdna')
 # 	LOGGING['loggers'].pop('')
-ALLOW_LOGGING_SCOPES = ['payment', 'client-payment', 'login', 'api']
+ALLOW_LOGGING_SCOPES = ['payment', 'client-payment', 'login', 'api', 'api_client']
 
 sentry_sdk.init(
     dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
@@ -557,7 +557,9 @@ if ELSA_STAGE == 'staging':
     SESSION_COOKIE_DOMAIN = 'web-stag.elsanow.co'
     CORS_ORIGIN_WHITELIST.extend([
         "https://vn-stag.elsaspeak.com",
-        'https://elsaspeak.com'
+        'https://elsaspeak.com',
+        'https://elsa-ai-stag.elsanow.co',
+        'https://elsa-ai.elsanow.co'
     ])
 if ELSA_STAGE == 'development':
     DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
