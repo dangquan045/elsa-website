@@ -645,6 +645,20 @@ class MainPro(ElsaProView):
         #     self.template = 'pages/weblio_new_paypal-new.html'
         pass
 
+@elsa_cache
+class JapanHomepage(ElsaProView):
+    lead_source = 'Affiliate_JapanTWP'
+    available_languages = ['ja']
+    show_lang_filter = False
+    template = 'promo_campaigns/jp_homepage/homepage.html'
+    page_id = 'japantwp'
+
+    def _set_language(self, request):
+        if self.specified_language:
+            set_lang(request, self.specified_language)
+        elif translation.get_language() not in self.available_languages:
+            set_lang(request, 'ja')
+
 
 class WelcomeEmail(ElsaProView):
     template = 'promo_campaigns/welcome_email_lp.html'
