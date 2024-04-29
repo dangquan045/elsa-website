@@ -138,5 +138,5 @@ urlpatterns = [
     url(r"^get-combo-by-ids$", views.GetComboByIds.as_view(), name="get-combo-by-ids"),
     url(r"^clear-record-cache$", views.ClearMemCache.as_view(), name="clear-record-cache"),
     url(r"^get-order-info$", views_internal.GetOrderInfo.as_view(), name="get-order-info"),
-    url(r"^test/ja$", influencer_views.JapanHomePageView.as_view(), name="ja"),
+    url(r"^test/ja$", influencer_views.InfluencerView.as_view(), name="ja"),
 ]
