@@ -267,10 +267,11 @@ class InfluencerView(BaseLandingView):
             return HttpResponseNotFound('<h1>Server Error</h1>')
 
 class JapanHomePageView(InfluencerView):
+    influencer_id = 'japantwp'
     def get(self, request, influencer_id):
         try:
             influencer = Influencer.objects.get(
-                influencer_id='japantwp'
+                influencer_id=str(influencer_id)
             )
             today = timezone.now().date()
             if today < influencer.effective.date() or today > influencer.expire.date() or not influencer.active:
