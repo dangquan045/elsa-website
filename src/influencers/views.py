@@ -267,81 +267,10 @@ class InfluencerView(BaseLandingView):
             return HttpResponseNotFound('<h1>Server Error</h1>')
 
 class JapanHomePageView(InfluencerView):
-    influencer_id = 'japantwp'
-    def get(self, request, influencer_id):
-        try:
-            influencer = Influencer.objects.get(
-                influencer_id=str(influencer_id)
-            )
-            today = timezone.now().date()
-            if today < influencer.effective.date() or today > influencer.expire.date() or not influencer.active:
-                if influencer.inactive_redirect_link:
-                    return redirect(
-                        influencer.inactive_redirect_link, permanent=True
-                    )
-                return HttpResponseNotFound('<h1>Promotion stopped</h1>')
-                # raise ValueError('Inactive influencer!')
-            country = 'JP'
-            user_language = 'ja'
-            set_lang(request, lang=user_language)
-            self.prefix = influencer.default_discount_code
-            if influencer.discount_code_map:
-                self.prefix = influencer.discount_code_map.get(country, self.prefix)
-            template = 'promo_campaigns/jp_homepage/homepage.html'
-            extra_promotion = influencer.promotion
-            if influencer.promotion_map:
-                extra_promotion = influencer.promotion_map.get(country, influencer.promotion)
-            prices = self.get_prices(request)
-            order_description = {}
-            order_description_short = {}
-            language_code = user_language
-            order_description = ORDER_DESCRIPTION.get(language_code)
-            order_description_short = ORDER_DESCRIPTION_SHORT.get(language_code)
-            if not order_description:
-                order_description = ORDER_DESCRIPTION.get(user_language)
-                order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
-            discount_code = prices.get('discount_code') or self.prefix
-            context = {
-                "name": influencer.influencer_name,
-                "paypal_ID": influencer.paypal_id,
-                'elsa_info': get_elsa_info(),
-                'configuration_global': configuration(),
-                'prices': prices,
-                'order_description': order_description,
-                'order_description_short': order_description_short,
-                'environ': settings.ENVIRON,
-                'extra_info': influencer.extra_info,
-                'banner_title': influencer.banner_title or '',
-                'tracking_link': influencer.tracking_link or '',
-                # ----
-                'extra_promotion': extra_promotion,
-                'deal_name': influencer.influencer_name,
-                'discount_code': discount_code,
-                'online_code': discount_code,
-                'lead_source': influencer.lead_source or '',
-                'web_tracking_lead_source': f"{influencer.lead_source}_{discount_code}",
-                'special_bogo_display': 'none !important;',
-                'facebook_ids': facebook_ids(),
-                'country': country,
-                'LANGUAGE_CODE': language_code,
-                'lang': language_code,
-                'paypay_client_id': settings.PAYPAY_CLIENT_ID,
-                'merchant_id': settings.MERCHANT_ID,
-                # ----
-                'currency': self.currency,
-                'payment_url': self.payment_url,
-                'catalog_json_paywall': {},
-                'page_id': influencer_id,
-                'query_json': self.get_query_json(request),
-                # 'login_url': login_api(),
-                # 'signup_url': signup_api(),
-            }
-            return render(request, template, context)
-        except Influencer.DoesNotExist:
-            return HttpResponseNotFound('<h1>Page not found</h1>')
-        except Exception as e:
-            logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
-            return HttpResponseNotFound('<h1>Server Error</h1>')
+    lead_source = 'Affiliate_JapanTWP'
+    template = 'promo_campaigns/jp_homepage/homepage.html'
+    page_id = 'japantwp'
+
         
 
  

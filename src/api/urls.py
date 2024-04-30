@@ -6,7 +6,6 @@ from api import views, views_internal, views_fundiin, views_cron, views_campaign
     views_proxy, views_payment_integration, views_payment_check, views_crm, views_healthcheck
 from api.views_assets import HMACJS, HMACJSCreator, HMACJSV2
 from influencers import views as influencer_views
-from elsawebsite import landing_views_promotion as elsawebsite_views
 
 
 urlpatterns = [
@@ -139,5 +138,5 @@ urlpatterns = [
     url(r"^get-combo-by-ids$", views.GetComboByIds.as_view(), name="get-combo-by-ids"),
     url(r"^clear-record-cache$", views.ClearMemCache.as_view(), name="clear-record-cache"),
     url(r"^get-order-info$", views_internal.GetOrderInfo.as_view(), name="get-order-info"),
-    url(r"^ja$", elsawebsite_views.JapanHomepage.as_view(), name="ja")
+    url(r"^ja$", influencer_views.JapanHomePageView.as_view(), name="ja"),
 ]
