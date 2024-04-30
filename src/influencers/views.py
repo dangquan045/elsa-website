@@ -266,10 +266,8 @@ class InfluencerView(BaseLandingView):
             logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')
 
-class JapanHomePageView(InfluencerView):
-    lead_source = 'Affiliate_JapanTWP'
+class JapanHomePageView(BaseLandingView):
     template = 'promo_campaigns/jp_homepage/homepage.html'
-    page_id = 'japantwp'
 
         
 
