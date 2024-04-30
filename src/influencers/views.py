@@ -267,7 +267,7 @@ class InfluencerView(BaseLandingView):
             return HttpResponseNotFound('<h1>Server Error</h1>')
 
 class JapanHomePageView(BaseLandingView):
-    template = 'promo_campaigns/jp_homepage/homepage.html'
+    get_template = 'promo_campaigns/jp_homepage/homepage.html'
 
         
 
