@@ -275,8 +275,12 @@ class JapanHomePageView(BaseLandingView):
     using_catalog = False
 
     def get(self, request):
+        
+        context = {
+            'elsa_info': get_elsa_info()
+        }
         # logging.info(f'Influencer context {context}')
-        return render(request, self.template, {})
+        return render(request, self.template, context)
 
         
 
