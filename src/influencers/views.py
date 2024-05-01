@@ -275,23 +275,8 @@ class JapanHomePageView(BaseLandingView):
     using_catalog = False
 
     def get(self, request):
-        
-        context = {
-
-            'elsa_info': get_elsa_info(),
-            'configuration_global': configuration(),
-            'prefix_2nd': self.prefix_2nd,
-            'environ': settings.ENVIRON,
-            'paypay_client_id': settings.PAYPAY_CLIENT_ID,
-            'merchant_id': settings.MERCHANT_ID,
-            # ----
-            'currency': self.currency,
-            'query_json': self.get_query_json(request),
-            # 'login_url': login_api(),
-            # 'signup_url': signup_api(),
-        }
         # logging.info(f'Influencer context {context}')
-        return render(request, self.template, context)
+        return render(request, self.template, {})
 
         
 
