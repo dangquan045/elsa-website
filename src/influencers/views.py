@@ -313,7 +313,7 @@ class JapanHomePageView(BaseLandingView):
 
             if price_catalog:
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
-                    catalog_json_paywall = self.get_catalog_json_paywall('japantwp', self.country, lang=self.user_language)
+                    catalog_json_paywall = self.get_catalog_json_paywall(self.influencer_id, self.country, lang=self.user_language)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=self.user_language, country=self.country)
                 self.currency = prices['currency']
                 # _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
@@ -375,7 +375,7 @@ class JapanHomePageView(BaseLandingView):
                 'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
                 'catalog_json_paywall': catalog_json_paywall,
                 'available_langs': available_langs,
-                'page_id': 'japantwp',
+                'page_id': self.influencer_id,
                 'promo_code_check': promo_code_check,
                 'query_json': self.get_query_json(request),
                 # 'login_url': login_api(),
@@ -387,7 +387,7 @@ class JapanHomePageView(BaseLandingView):
             return HttpResponseNotFound('<h1>Page not found</h1>')
         except Exception as e:
             logging.info(f'Influencer Exception {e}')
-            logging.exception("Failed to retrieve influencer with id japantwp")
+            logging.exception("Failed to retrieve influencer with id %s" % self.influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')
 
         
