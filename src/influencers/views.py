@@ -289,7 +289,7 @@ class JapanHomePageView(BaseLandingView):
                     )
                 return HttpResponseNotFound('<h1>Promotion stopped</h1>')
     
-            logging.info(f'influencer_id {'home'} {self.user_language}')
+            logging.info(f'influencer_id home {self.user_language}')
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
                 self.prefix = influencer.discount_code_map.get(self.country, self.prefix)
