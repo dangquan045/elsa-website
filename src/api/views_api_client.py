@@ -3,6 +3,7 @@ import hmac
 import json
 import logging
 import time
+from datetime import datetime, timezone, timedelta, tzinfo
 import uuid
 
 from api.models_api_client import get_client, add_new_user_licenses, APIClientUser, scenarios
@@ -12,7 +13,7 @@ from django.utils.decorators import method_decorator
 from django.views import View
 
 from elsawebsite.utils.be_api import call_be_api
-from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string
+from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string, set_cache_json, get_cache_json
 from ratelimit.decorators import ratelimit
 
 from elsawebsite import settings
@@ -66,12 +67,14 @@ class Auth(View):
     author = False
     redis_ttl = 25
     concurrent_playing = 1
+    use_cookie = True
+    use_cookie_session = False
 
     def get_token(self, device_id=None):
         # TODO: dynamic API endpoint for each client
         url_path = "/api/v1/i/account/linguatec-elsa-ai-experience"
         body = {
-            "device_id": device_id or str(uuid.uuid4()).replace('-', '')[:10],
+            "device_id": device_id or str(uuid.uuid4()).replace('-', '')[:16],
             "ts": int(time.time()) + 60
         }
         return call_be_api(url_path, body, method='post').get('session')
@@ -94,6 +97,7 @@ class Auth(View):
             client_id = payload.get('client_id')
             user_id = payload.get('user_id')
             client = None
+            game_count = 1  # per week
             if self.authen:
                 client = self.get_cache_client(client_id)
                 # authentication
@@ -134,7 +138,7 @@ class Auth(View):
                         }
                         return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
                     # is_playing_user = user.get('playing') > 0
-                    is_playing_user = self.check_redis(client_id, user_id)
+                    is_playing_user = self.check_redis_concurrent_playing(client_id, user_id)
                     if is_playing_user:
                         json_resp = {
                             "success": False,
@@ -143,8 +147,24 @@ class Auth(View):
                         }
                         return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
                     else:
-                        self.set_redis(client_id, user_id)
-            return self.response(client_id=client_id, user_id=user_id)
+                        no_week_games = client.get('data', {}).get('no_week_games', 3)
+                        reset_utc_time = client.get('data', {}).get('reset_utc_time', '')
+                        if self.use_cookie and not self.check_cookie(request, no_week_games):
+                            json_resp = {
+                                "success": False,
+                                "error_code": "LIMITED_NUMBER_OF_GAME",
+                                "msg": f"You already played all of {no_week_games} allow games per week",
+                            }
+                            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+                        game_count = self.check_redis_obj(client_id, user_id, no_week_games, reset_utc_time)
+                        if game_count > no_week_games:
+                            json_resp = {
+                                "success": False,
+                                "error_code": "LIMITED_NUMBER_OF_GAME",
+                                "msg": f"You already played all of {no_week_games} allow games per week",
+                            }
+                            return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
+            return self.response(request=request, client_id=client_id, user_id=user_id, game_count=game_count)
         except:
             msg = build_message(function_name='api_client_post', step_purpose='Authentication')
             ELSALog().critical(msg)
@@ -188,16 +208,15 @@ class Auth(View):
             return False
         return True
 
-    def _redis_key(self, client_id, user_id):
-        return f'{client_id}_$_{user_id}'
+    def _redis_key_concurrent_playing(self, client_id, user_id):
+        return f'{client_id}_$_{user_id}_concurrent_playing'
     
-    def check_redis(self, client_id, user_id):
-        return self.check_limit_count(self._redis_key(client_id, user_id), self.concurrent_playing)
+    def check_redis_concurrent_playing(self, client_id, user_id):
+        return self.check_limit_count(self._redis_key_concurrent_playing(client_id, user_id), self.concurrent_playing)
         
     def check_limit_count(self, key, limit):
         try:
             _count = int(get_cache_string(key) or 0)
-            print(key, _count, limit)
             if _count >= limit:
                 return True
             return False
@@ -206,21 +225,107 @@ class Auth(View):
             ELSALog().critical(msg)
             return False
 
-    def set_redis(self, client_id, user_id):
-        self.update_limit_count(self._redis_key(client_id, user_id), self.redis_ttl)
-
     def update_limit_count(self, key, ttl):
         try:
             _count = get_cache_string(key)
             if _count:
                 increase_1(key)
             else:
-                print('go', key)
                 set_cache_string(key, 1, ttl=ttl)
-                print('go', get_cache_string(key))
         except:
             msg = build_message(function_name='update_limit_count', step_purpose='Authorization')
             ELSALog().critical(msg)
+
+    def set_redis_concurrent_playing(self, client_id, user_id):
+        self.update_limit_count(self._redis_key_concurrent_playing(client_id, user_id), self.redis_ttl)
+
+    def _redis_key_obj(self, client_id, user_id):
+        return f'{client_id}_$_{user_id}_obj'
+
+    def check_redis_obj(self, client_id, user_id, no_week_games, reset_utc_time):
+        # Check number of games user already play in current weal
+        key = self._redis_key_obj(client_id, user_id)
+        utc_now = datetime.utcnow()  # naive UTC time (no timezone info)
+        isocalendar = utc_now.isocalendar()
+        utc_time = utc_now.strftime('%H:%M:%S')
+        try:
+            obj = get_cache_json(key)
+            if obj.get('isocalendar')[1] < isocalendar[1] and utc_time > reset_utc_time:  # new week
+                # self.set_redis_obj(client_id, user_id, 1)
+                return 1
+            # elif obj.get('count') < no_week_games:
+                # self.set_redis_obj(client_id, user_id, obj.get('count')+1)
+                # return obj.get('count') + 1
+            return obj.get('count') + 1
+        except:
+            msg = build_message(function_name='check_redis_obj', step_purpose='Authorization')
+            ELSALog().critical(msg)
+            return no_week_games + 1
+
+    def set_redis_obj(self, client_id, user_id, count):
+        key = self._redis_key_obj(client_id, user_id)
+        utc_now = datetime.utcnow()  # naive UTC time (no timezone info)
+        # Note: datetime.now() and datetime.now(tz=timezone.utc) have same timestamp
+        # Note: These are equivalent:
+        # datetime.utcnow(),
+        # datetime.utcfromtimestamp(datetime.utcnow().replace(tzinfo=timezone.utc).timestamp()),
+        # datetime.utcfromtimestamp(datetime.now(tzinfo=timezone.utc).timestamp()),
+        # datetime.utcfromtimestamp(datetime.now().timestamp()),
+        # datetime.fromtimestamp(datetime.utcnow().timestamp())
+        # utc_time = utc_now.strftime('%H:%M:%S')
+        set_cache_json(key, {
+            'utc_now': utc_now.timestamp(),
+            # 'utc_time': utc_time,
+            'isocalendar': utc_now.isocalendar(),
+            'count': count
+        })
+
+    @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
+    def create_cookie_session_token(self, client_id, user_id, number):
+        payload_data = {
+            'client_id': client_id,
+            'user_id': user_id,
+            'session': self.sign(f'{client_id}__{user_id}__{number}'),
+            'number': number
+        }
+        return payload_data['session']
+
+    def set_cookie(self, request, response, game_count):
+        if json.loads(response.getvalue().decode())['success']:
+            client_id = request.POST.get('client_id')
+            user_id = request.POST.get('user_id')
+
+            response.set_cookie('user_number_ai', game_count, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            response.set_cookie('user_id_ai', client_id, max_age=self.cache_time,
+                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            if self.check_cookie_session:
+                session = self.create_cookie_session_token(client_id, user_id, game_count)
+                response.set_cookie('user_session_ai', session, max_age=self.cache_time,
+                                    domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+        return response
+
+    def check_cookie(self, request, no_week_games ):
+        client_id = request.POST.get('client_id')
+        user_id = request.POST.get('user_id')
+        cookie_user_id = request.COOKIES.get('user_id_ai', '')
+        user_session_ai = request.COOKIES.get('user_session_ai', '')
+        if cookie_user_id == user_id:
+            cookie_number = int(request.COOKIES.get('user_number_ai', 0))
+            if self.use_cookie_session:
+                try:
+                    assert self.sign(f'{client_id}_{user_id}_{cookie_number}') == user_session_ai
+                except:
+                    return False
+            if cookie_number > no_week_games:
+                return False
+        return True
 
     def check_captcha(self, request):
         if self.captcha:
@@ -249,10 +354,19 @@ class Auth(View):
 class Authorization(Auth):
     authen = True
     author = True
+    use_cookie = False  # reading redis can save cpu time more than using cookie?
 
     def response(self, **kwargs):
-        # TODO: get device_id from request and pass it to get_token function
-        return JsonResponse({"success": True, 'session_token': self.get_token()})
+        game_count = kwargs.get('game_count')
+        client_id = kwargs.get('client_id')
+        user_id = kwargs.get('user_id')
+        self.set_redis_concurrent_playing(client_id, user_id)
+        self.set_redis_obj(client_id, user_id, game_count)
+        response = JsonResponse({"success": True, 'session_token': self.get_token(device_id=user_id[:16])})
+        if self.use_cookie:
+            request = kwargs.get('request')
+            self.set_cookie(request, response, game_count)
+        return response
 
 
 class Heartbeat(Auth):
@@ -260,7 +374,7 @@ class Heartbeat(Auth):
     author = False
 
     def response(self, **kwargs):
-        self.set_redis(kwargs.get('client_id'), kwargs.get('user_id'))
+        self.set_redis_concurrent_playing(kwargs.get('client_id'), kwargs.get('user_id'))
         return JsonResponse({"success": True, 'status': 'checked'})
 
 
