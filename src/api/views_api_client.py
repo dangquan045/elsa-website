@@ -250,7 +250,8 @@ class Auth(View):
         utc_time = utc_now.strftime('%H:%M:%S')
         try:
             obj = get_cache_json(key)
-            if obj.get('isocalendar')[1] < isocalendar[1] and utc_time > reset_utc_time:  # new week
+            if obj.get('isocalendar')[1] < isocalendar[1] and (isocalendar[1] > 1 or utc_time > reset_utc_time):
+                # new week and (> Monday or (Monday and time > reset_utc_time))
                 # self.set_redis_obj(client_id, user_id, 1)
                 return 1
             # elif obj.get('count') < no_week_games:
