@@ -31,6 +31,7 @@ from django.contrib.auth import views as auth_views
 
 from elsawebsite.payment import vietnam_payment
 from elsawebsite.urls_account import RedeemPromoCodeRedirectTo
+from influencers import influencer_views
 
 logger = logging.getLogger('django.request')
 
@@ -141,7 +142,8 @@ urlpatterns += i18n_patterns(
     url(r'^admin/login/?$', AdminLoginView.as_view(), name='admin-login'),
     url(r'^admin/dev-login/?$', admin.site.login, name='default-admin-login'),
     url(r'^admin/', admin.site.urls),
-    url(r"^$", views.JapanHomepage.as_view(), name="home"),
+    # url(r"^$", views.Home.as_view(), name="home"),
+    url(r"^$", influencer_views.JapanHomePageView.as_view(), name="home"),
     url(r"^home$", views.Home.as_view(), name="home2"),
     url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
     url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
