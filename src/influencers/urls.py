@@ -77,5 +77,5 @@ urlpatterns = [
 	# url(r"^willielts$", influencer_views.Willielts.as_view(), name="willielts"),
 	# url(r"^hoclieumo$", influencer_views.QuynhAnh.as_view(), name="quynhanhvu"),
 	# DONE: merge all views above to below general view
-	url(r"^(?P<influencer_id>.*)/$", views.InfluencerView.as_view(), name="influencers"),
+	url(r"^(?P<influencer_id>.*)/$", views.InfluencerView.as_view(), name="influencers")
 ]
