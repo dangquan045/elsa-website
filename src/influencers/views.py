@@ -269,7 +269,7 @@ class InfluencerView(BaseLandingView):
 class JapanHomePageView(BaseLandingView):
     http_method_names = ['get']
     template = 'promo_campaigns/jp_homepage/homepage.html'
-    influencer_id = 'paracanada'
+    influencer_id = 'japantwp'
     payment_url = VN_AFFILIATE_PAYMENT
     country = 'JP'
     user_language = 'ja'
