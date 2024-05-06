@@ -645,5 +645,6 @@ class MainPro(ElsaProView):
         #     self.template = 'pages/weblio_new_paypal-new.html'
         pass
 
+
 class WelcomeEmail(ElsaProView):
     template = 'promo_campaigns/welcome_email_lp.html'
