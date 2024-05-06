@@ -13,7 +13,8 @@ from django.utils.decorators import method_decorator
 from django.views import View
 
 from elsawebsite.utils.be_api import call_be_api
-from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string, set_cache_json, get_cache_json
+from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string, set_cache_json, get_cache_json, \
+    increase_1_json
 from ratelimit.decorators import ratelimit
 
 from elsawebsite import settings
@@ -250,36 +251,41 @@ class Auth(View):
         utc_time = utc_now.strftime('%H:%M:%S')
         try:
             obj = get_cache_json(key)
+            if not obj:
+                return 1
             if obj.get('isocalendar')[1] < isocalendar[1] and (isocalendar[1] > 1 or utc_time > reset_utc_time):
                 # new week and (> Monday or (Monday and time > reset_utc_time))
-                # self.set_redis_obj(client_id, user_id, 1)
                 return 1
-            # elif obj.get('count') < no_week_games:
-                # self.set_redis_obj(client_id, user_id, obj.get('count')+1)
-                # return obj.get('count') + 1
-            return obj.get('count') + 1
+            return obj.get('count', 0) + 1
         except:
             msg = build_message(function_name='check_redis_obj', step_purpose='Authorization')
             ELSALog().critical(msg)
             return no_week_games + 1
 
-    def set_redis_obj(self, client_id, user_id, count):
+    def set_redis_obj(self, client_id, user_id, game_count):
         key = self._redis_key_obj(client_id, user_id)
-        utc_now = datetime.utcnow()  # naive UTC time (no timezone info)
-        # Note: datetime.now() and datetime.now(tz=timezone.utc) have same timestamp
-        # Note: These are equivalent:
-        # datetime.utcnow(),
-        # datetime.utcfromtimestamp(datetime.utcnow().replace(tzinfo=timezone.utc).timestamp()),
-        # datetime.utcfromtimestamp(datetime.now(tzinfo=timezone.utc).timestamp()),
-        # datetime.utcfromtimestamp(datetime.now().timestamp()),
-        # datetime.fromtimestamp(datetime.utcnow().timestamp())
-        # utc_time = utc_now.strftime('%H:%M:%S')
-        set_cache_json(key, {
-            'utc_now': utc_now.timestamp(),
-            # 'utc_time': utc_time,
-            'isocalendar': utc_now.isocalendar(),
-            'count': count
-        })
+        try:
+            if game_count == 1:
+                utc_now = datetime.utcnow()  # naive UTC time (no timezone info)
+                # Note: datetime.now() and datetime.now(tz=timezone.utc) have same timestamp
+                # Note: These are equivalent:
+                # datetime.utcnow(),
+                # datetime.utcfromtimestamp(datetime.utcnow().replace(tzinfo=timezone.utc).timestamp()),
+                # datetime.utcfromtimestamp(datetime.now(tzinfo=timezone.utc).timestamp()),
+                # datetime.utcfromtimestamp(datetime.now().timestamp()),
+                # datetime.fromtimestamp(datetime.utcnow().timestamp())
+                # utc_time = utc_now.strftime('%H:%M:%S')
+                set_cache_json(key, {
+                    'utc_now': utc_now.timestamp(),
+                    # 'utc_time': utc_time,
+                    'isocalendar': utc_now.isocalendar(),
+                    'count': game_count
+                })
+            else:
+                increase_1_json(key, 'count')
+        except:
+            msg = build_message(function_name='set_redis_obj', step_purpose='Authorization')
+            ELSALog().critical(msg)
 
     @staticmethod
     def sign(raw_sign):

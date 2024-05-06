@@ -56,6 +56,10 @@ def set_cache_json(key, value):
         mem_cache.hmset(key, value)
 
 
+def increase_1_json(key, field):
+    return mem_cache.hincrby(key, field)
+
+
 def get_cache_json(key):
     return mem_cache.hgetall(key) or {}
 
