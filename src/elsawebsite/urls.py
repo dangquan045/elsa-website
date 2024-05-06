@@ -31,7 +31,7 @@ from django.contrib.auth import views as auth_views
 
 from elsawebsite.payment import vietnam_payment
 from elsawebsite.urls_account import RedeemPromoCodeRedirectTo
-from influencers import influencer_views
+from influencers import views as influencer_views
 
 logger = logging.getLogger('django.request')
 
