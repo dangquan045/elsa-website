@@ -198,19 +198,19 @@ class StripeSubNotify(BaseStripePayment):
                 voucher_list = [f'{membership} stripe subscription'] + voucher_list_bogo
                 self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
                                                 customer_country,
-                                                email_text_template_file='emails/bogo/bogo1y-en.txt',
-                                                email_html_template_file='emails/bogo/bogo1y-en.html',
-                                                subject='Welcome to ELSA Pro - Share with a friend to double the learning!')
+                                                email_text_template_file='emails/bogo/bogo-en.txt',
+                                                email_html_template_file='emails/bogo/bogo-en.html',
+                                                subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
             else:
                 voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
                 if len(list(voucher_dict_bogo.keys())) > 0:
-                    subject, email_template = self.get_bogo_email_template(kwargs.get('product_type'))
+                    # subject, email_template = self.get_bogo_email_template(kwargs.get('product_type'))
                     self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
                                                     customer_country,
-                                                    email_text_template_file=f'emails/bogo/{email_template}.txt',
-                                                    email_html_template_file=f'emails/bogo/{email_template}.html',
-                                                    subject=subject)
+                                                    email_text_template_file=f'emails/bogo/bogo-en.txt',
+                                                    email_html_template_file=f'emails/bogo/bogo-en.html',
+                                                    subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
                     # self.send_email(customer_name, customer_email, voucher_list_bogo, discount_code, customer_country)
                     for name in voucher_dict_bogo:
                         if name not in package_dict:
