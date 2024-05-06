@@ -265,3 +265,132 @@ class InfluencerView(BaseLandingView):
             logging.info(f'Influencer Exception {e}')
             logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')
+
+class JapanHomePageView(BaseLandingView):
+    http_method_names = ['get']
+    template = 'promo_campaigns/jp_homepage/homepage.html'
+    influencer_id = 'paracanada'
+    payment_url = VN_AFFILIATE_PAYMENT
+    country = 'JP'
+    user_language = 'ja'
+    using_catalog = False
+
+    def get(self, request):
+        try:
+            influencer = Influencer.objects.get(
+                influencer_id=self.influencer_id
+            )
+            set_lang(request, lang=self.user_language)
+            today = timezone.now().date()
+            if today < influencer.effective.date() or today > influencer.expire.date() or not influencer.active:
+                if influencer.inactive_redirect_link:
+                    return redirect(
+                        influencer.inactive_redirect_link, permanent=True
+                    )
+                return HttpResponseNotFound('<h1>Promotion stopped</h1>')
+    
+            logging.info(f'influencer_id home {self.user_language}')
+            self.prefix = influencer.default_discount_code
+            if influencer.discount_code_map:
+                self.prefix = influencer.discount_code_map.get(self.country, self.prefix)
+            extra_promotion = influencer.promotion
+            if influencer.promotion_map:
+                extra_promotion = influencer.promotion_map.get(self.country, influencer.promotion)
+            if influencer.extra_info:
+                memberships = influencer.extra_info.get('memberships', self.memberships)
+                partner_logo = influencer.extra_info.get('partner_logo', '')
+                self.prefix_2nd = influencer.extra_info.get('discount_code_2nd', '')
+                campaign_text = influencer.extra_info.get('campaign_text', {}).get(self.user_language.lower(), {})   
+            else:
+                memberships = self.memberships
+                partner_logo = ''
+                campaign_text = {}
+            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', False)
+            catalog_json_paywall = {}
+            available_langs = ''
+            promo_code_check = {}
+            prices_2nd = {}
+
+            if price_catalog:
+                if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
+                    catalog_json_paywall = self.get_catalog_json_paywall(self.influencer_id, self.country, lang=self.user_language)
+                prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=self.user_language, country=self.country)
+                self.currency = prices['currency']
+                # _available_langs = catalog_json_paywall.get('site', {}).get('languages', [])
+                # _available_langs = [l for l in _available_langs if l in translated_lang]
+            else:
+                prices = self.get_prices(request)
+            if self.prefix_2nd != '':
+                prices_2nd = self.get_prices(request, True)
+
+            # TODO: validate memberships
+            package_of_discount_code = []
+            if 'discount_prices' in prices:
+                package_of_discount_code = list(prices['discount_prices'].keys())
+                if price_catalog:
+                    memberships = package_of_discount_code
+                else:
+                    if len(memberships) > 0:
+                        for membership in memberships:
+                            if membership not in package_of_discount_code:
+                                memberships.remove(membership)
+            order_description = ORDER_DESCRIPTION.get(self.user_language)
+            order_description_short = ORDER_DESCRIPTION_SHORT.get(self.user_language)
+            discount_code = prices.get('discount_code') or self.prefix
+            context = {
+                "campaign_text": campaign_text,
+                "name": influencer.influencer_name,
+                "paypal_ID": influencer.paypal_id,
+                'elsa_info': get_elsa_info(),
+                'configuration_global': configuration(),
+                'prices': prices,
+                'prices_2nd': prices_2nd,
+                'prefix_2nd': self.prefix_2nd,
+                'order_description': order_description,
+                'order_description_short': order_description_short,
+                'environ': settings.ENVIRON,
+                'extra_info': influencer.extra_info,
+                'banner_title': influencer.banner_title or '',
+                'tracking_link': influencer.tracking_link or '',
+                # ----
+                'extra_promotion': extra_promotion,
+                'deal_name': influencer.influencer_name,
+                'discount_code': discount_code,
+                'online_code': discount_code,
+                'lead_source': influencer.lead_source or '',
+                'web_tracking_lead_source': f"{influencer.lead_source}_{discount_code}",
+                'special_bogo_display': 'none !important;',
+                'facebook_ids': facebook_ids(),
+                'country': self.country,
+                'LANGUAGE_CODE': self.user_language,
+                'lang': self.user_language,
+                'paypay_client_id': settings.PAYPAY_CLIENT_ID,
+                'merchant_id': settings.MERCHANT_ID,
+                # ----
+                'currency': self.currency,
+                'memberships': memberships,
+                'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
+                'payment_url': self.payment_url,
+                'partner_logo': partner_logo,
+                'package_of_discount_code': memberships if len(memberships) > 0 else package_of_discount_code,
+                'catalog_json_paywall': catalog_json_paywall,
+                'available_langs': available_langs,
+                'page_id': self.influencer_id,
+                'promo_code_check': promo_code_check,
+                'query_json': self.get_query_json(request),
+                # 'login_url': login_api(),
+                # 'signup_url': signup_api(),
+            }
+            # logging.info(f'Influencer context {context}')
+            return render(request, self.template, context)
+        except Influencer.DoesNotExist:
+            return HttpResponseNotFound('<h1>Page not found</h1>')
+        except Exception as e:
+            logging.info(f'Influencer Exception {e}')
+            logging.exception("Failed to retrieve influencer with id %s" % self.influencer_id)
+            return HttpResponseNotFound('<h1>Server Error</h1>')
+
+        
+
+ 
+
