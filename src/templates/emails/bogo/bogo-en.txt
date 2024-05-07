@@ -1,0 +1,45 @@
+{% load ui_filters %}
+
+Hi there,
+
+Congratulations on your 
+
+{% if discount_code|length > 0 %}
+    {% if '1Y' in discount_code or '12M' in discount_code %}
+        Buy 12 Months, Get 12 Months
+    {% elif '6M' in discount_code %}
+        Buy 6 Months, Get 6 Months
+    {% elif '3M' in discount_code %} 
+        Buy 3 Months, Get 3 Months
+    {% else %}
+        Buy One, Get One
+    {% endif %}
+{% else %}
+Buy One, Get One
+{% endif %}
+
+ELSA Premium upgrade! To unlock all your benefits, please log out and then log back into your ELSA account.
+
+Ready to spread the joy of learning? Use this code to extend your own ELSA Premium, or make it a special gift. Remember, this voucher code is valid for 30 days.
+
+{% for voucher in voucher_list %}
+    {{ voucher|remove_description }}
+{% endfor %}
+
+Want to Gift ELSA?
+
+ - Copy the code above.
+ - Send the code and redemption instructions below to your lucky recipient!
+
+How to Redeem Instructions:
+
+ - Visit: https://elsaspeak.com/app/activate-voucher-code
+ - Log in with an ELSA account.
+ - Copy and paste the code and click "Redeem".
+
+For help, see this video: https://www.youtube.com/watch?v=Dot6ihyk7l8
+
+Thank you for choosing ELSA! We're excited to be part of your English learning journey. If you have any questions, please contact us at  support@elsanow.io at any time.
+
+The ELSA Team
+
