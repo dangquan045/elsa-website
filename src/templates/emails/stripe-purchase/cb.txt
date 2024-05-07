@@ -1,7 +1,7 @@
 
 Thank you for purchasing Conversation Bundle
 
-Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
+Hi there,
 
 Get the most out of your Conversation Bundle by using the features below:
 
