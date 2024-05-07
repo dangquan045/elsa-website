@@ -276,11 +276,11 @@ class Auth(View):
             obj = get_cache_json(key)
             if not obj:
                 return 1
-            previous_game_time = datetime.fromtimestamp(obj.get('utc_now')) - timedelta(seconds=reset_utc_week_seconds)
+            previous_game_time = datetime.fromtimestamp(float(obj.get('utc_now'))) - timedelta(seconds=reset_utc_week_seconds)
             if previous_game_time.isocalendar()[1] < isocalendar[1]:
                 # new week and (> Monday or (Monday and time > reset_utc_time))
                 return 1
-            return obj.get('count', 0) + 1
+            return int(obj.get('count', 0)) + 1
         except:
             msg = build_message(function_name='check_redis_obj', step_purpose='Authorization')
             ELSALog().critical(msg)
