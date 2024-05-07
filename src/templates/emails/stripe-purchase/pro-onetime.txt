@@ -1,6 +1,6 @@
 Thank you for joining ELSA Pro {% if 'Lifetime' in package_name %} Lifetime!{% endif %}
 
-Hi {% if name|length > 0 %} {{ name }} {% else %} there{% endif %},
+Hi there,
 
 We're truly impressed by your commitment and are more than happy to be the trusted companion on your learning journey.
 
