@@ -176,6 +176,26 @@ class Auth(View):
             }
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=500)
 
+    def string2seconds(self, reset_utc_time):
+        try:
+            # Parse the day and time
+            day, time_part = reset_utc_time.split(' ', 1)
+            pt = datetime.strptime(time_part, '%H:%M:%S')
+
+            # Convert day to the corresponding number of days from Sunday
+            day_mapping = {'Monday': 0, 'Tuesday': 1, 'Wednesday': 2, 'Thursday': 3, 'Friday': 4, 'Saturday': 5,
+                           'Sunday': 6}
+            day_number = day_mapping.get(day, 0)
+
+            # Calculate the total seconds
+            total_seconds = pt.second + pt.minute * 60 + pt.hour * 3600 + day_number * 24 * 3600
+
+            return total_seconds
+        except:
+            msg = build_message(function_name='string2seconds', step_purpose='Authorization', reset_utc_time=reset_utc_time)
+            ELSALog().critical(msg)
+            return 0
+
     def get_user(self, client_id, user_id):
         return APIClientUser.get_client_user(client_id, user_id)
     
@@ -244,16 +264,20 @@ class Auth(View):
         return f'{client_id}_$_{user_id}_obj'
 
     def check_redis_obj(self, client_id, user_id, no_week_games, reset_utc_time):
+        if reset_utc_time:
+            reset_utc_week_seconds = self.string2seconds(reset_utc_time)
+        else:
+            reset_utc_week_seconds = 0
         # Check number of games user already play in current weal
         key = self._redis_key_obj(client_id, user_id)
-        utc_now = datetime.utcnow()  # naive UTC time (no timezone info)
+        utc_now = datetime.utcnow() - timedelta(seconds=reset_utc_week_seconds)
         isocalendar = utc_now.isocalendar()
-        utc_time = utc_now.strftime('%H:%M:%S')
         try:
             obj = get_cache_json(key)
             if not obj:
                 return 1
-            if obj.get('isocalendar')[1] < isocalendar[1] and (isocalendar[1] > 1 or utc_time > reset_utc_time):
+            previous_game_time = datetime.fromtimestamp(obj.get('utc_now')) - timedelta(seconds=reset_utc_week_seconds)
+            if previous_game_time.isocalendar()[1] < isocalendar[1]:
                 # new week and (> Monday or (Monday and time > reset_utc_time))
                 return 1
             return obj.get('count', 0) + 1
@@ -278,7 +302,7 @@ class Auth(View):
                 set_cache_json(key, {
                     'utc_now': utc_now.timestamp(),
                     # 'utc_time': utc_time,
-                    'isocalendar': utc_now.isocalendar(),
+                    # 'isocalendar': utc_now.isocalendar(),
                     'count': game_count
                 })
             else:
