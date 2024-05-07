@@ -177,7 +177,7 @@ class StripeSubNotify(BaseStripePayment):
                 'usd_ratio': ratio
             }
         }
-        if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Succeeded"]:
+        if event in ["1stPaymentAfterFreeTrial", "NewSubscription"]:
             if event == 'NewSubscription' and  discount_code.lower().startswith('bogosa'):
                 voucher_dict_bogo = self.gen_voucher_bogosa(membership, quantity, discount_code)
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo)
@@ -614,8 +614,13 @@ class StripeNotify(BaseStripePayment):
                     if len(list(voucher_dict.keys())) > 0:
                         if name == '':
                             name = self.get_name('')
-                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
-
+                        if discount_code.lower().startswith('bogo'):
+                            self.send_email_custom_template(name, c_email, voucher_list, discount_code,'',
+                                                        email_text_template_file=f'emails/bogo/bogo-en.txt',
+                                                        email_html_template_file=f'emails/bogo/bogo-en.html',
+                                                        subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
+                        else:
+                            self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
                     package_dict = {
                         membership: {
                             'quantity': quantity,
