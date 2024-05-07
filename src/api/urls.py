@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from ratelimit.decorators import ratelimit
 from api import views, views_internal, views_fundiin, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, views_api_client, \
-    views_proxy, views_payment_integration, views_payment_check, views_crm, views_healthcheck
+    views_proxy, views_payment_integration, views_payment_check, views_crm, views_healthcheck, views_redis
 from api.views_assets import HMACJS, HMACJSCreator, HMACJSV2
 from influencers import views as influencer_views
 
@@ -122,6 +122,9 @@ urlpatterns = [
     url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
     url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
     # -------------------------------
+    url(r"^get-redis$", login_required(views_redis.GetRedisValue.as_view()), name="get-redis"),
+    url(r"^del-redis$", login_required(views_redis.DelRedisValue.as_view()), name="del-redis"),
+    url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),
     url(r"^download-price$", views.DownloadFilePrice.as_view(), name="download-price"),
     url(r"^check-price$", login_required(views.GetPrice.as_view()), name="check-price"),
     url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),

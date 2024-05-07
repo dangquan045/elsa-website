@@ -286,6 +286,7 @@ class ELSAAIAPI(SpeechAPI):
                 'reason': 'too quick'
             }
         try:
+            # check checkin session
             assert self.sign(f'{user_ip}_{cookie_device_id}_{ts}') == cookie_device_session
         except:
             return {
@@ -335,13 +336,14 @@ class ELSAAIAPI(SpeechAPI):
             except:
                 cookie_device_number = 0
             cookie_device_number += 1
-            session = self.create_cookie_session_token(device_id, user_ip, cookie_device_number)
+
             response.set_cookie('device_number_ai', cookie_device_number, max_age=self.cache_time,
                                 domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
             response.set_cookie('device_id_ai', device_id, max_age=self.cache_time,
                                 domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
-            response.set_cookie('device_session_ai', session, max_age=self.cache_time,
-                                domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
+            # session = self.create_cookie_session_token(device_id, user_ip, cookie_device_number)
+            # response.set_cookie('device_session_ai', session, max_age=self.cache_time,
+            #                     domain=self.domain, httponly=self.httponly, secure=self.secure, samesite=self.samesite)
             self.set_redis(device_id, user_ip, limit)
         return response
 
