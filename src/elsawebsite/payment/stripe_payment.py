@@ -177,7 +177,7 @@ class StripeSubNotify(BaseStripePayment):
                 'usd_ratio': ratio
             }
         }
-        if event in ["1stPaymentAfterFreeTrial", "NewSubscription"]:
+        if event in ["1stPaymentAfterFreeTrial", "NewSubscription", "Succeeded"]:
             if event == 'NewSubscription' and  discount_code.lower().startswith('bogosa'):
                 voucher_dict_bogo = self.gen_voucher_bogosa(membership, quantity, discount_code)
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo)
