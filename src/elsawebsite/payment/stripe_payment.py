@@ -611,16 +611,15 @@ class StripeNotify(BaseStripePayment):
                 if event == 'Succeeded':
                     voucher_dict = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
-                    if len(list(voucher_dict.keys())) > 0:
-                        if name == '':
-                            name = self.get_name('')
-                        if discount_code.lower().startswith('bogo'):
-                            self.send_email_custom_template(name, c_email, voucher_list, discount_code,'',
-                                                        email_text_template_file=f'emails/bogo/bogo-en.txt',
-                                                        email_html_template_file=f'emails/bogo/bogo-en.html',
-                                                        subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
-                        else:
-                            self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
+                    if name == '':
+                        name = self.get_name('')
+                    if discount_code.lower().startswith('bogo'):
+                        self.send_email_custom_template(name, c_email, voucher_list, discount_code,'',
+                                                    email_text_template_file=f'emails/bogo/bogo-en.txt',
+                                                    email_html_template_file=f'emails/bogo/bogo-en.html',
+                                                    subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
+                    else:
+                        self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
                     package_dict = {
                         membership: {
                             'quantity': quantity,
