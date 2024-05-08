@@ -97,6 +97,7 @@ urlpatterns = [
     url(r"^voucher-free-all$", login_required(views_report.ModelFreeVoucherAllView.as_view()), name="list-voucher-free-all"),
     url(r"^free_phone_voucher", login_required(views_report.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
     url(r"^report/gsheet$", views_report.GsheetFailCases.as_view(), name="gsheet-report"),
+    url(r"^paypal-case$", views_payment_check.PayPalFailCases.as_view(), name="paypal-cases"),
     url(r"^fundiin-order", login_required(views_fundiin.FundiinOrderView.as_view()), name="fundiin-view"),
     url(r"^free_phone$", views.PhoneVerification.as_view(), name="free_phone"),
     url(r"^free-phone-external-voucher$", views.PhoneVerificationExternalVoucher.as_view(), name="free_phone_external_voucher"),
