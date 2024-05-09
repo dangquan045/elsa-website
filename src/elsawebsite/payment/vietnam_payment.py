@@ -2374,17 +2374,21 @@ class My2C2PNotify(My2C2PReturn):
 
         if data_post[self._status_key] not in self._expected_status:
             # TODO: save to check
-            data_order = self._tweak.get_data(order_no)
-            HandlePaymentFailCases.saving_payment_fail_case(self, tx=order_no, method=self._method, email=data_order.get('email'), message=data_post.get('respDesc'), payment_data={
-                    "error_details": {
-                        "issue": data_post.get("respCode"),
-                        "description": data_post.get("respDesc"),
-                        "message": data_post.get("respDesc")
-                    },
-                    "phone": data_order.get("phone"),
-                    "email": data_order.get("email"),
-                    "discount_code": data_order.get("discount_code"),
-                    **data_post})
+            try:
+                data_order = self._tweak.get_data(order_no)
+                HandlePaymentFailCases.saving_payment_fail_case(self, tx=order_no, method=self._method, email=data_order.get('email'), message=data_post.get('respDesc'), payment_data={
+                        "error_details": {
+                            "issue": data_post.get("respCode"),
+                            "description": data_post.get("respDesc"),
+                            "message": data_post.get("respDesc")
+                        },
+                        "phone": data_order.get("phone"),
+                        "email": data_order.get("email"),
+                        "discount_code": data_order.get("discount_code"),
+                        **data_post})
+            except Exception as e:
+                logger.error(str(e))
+
             logger.warning(f'{self._method} check {self._status_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
@@ -2548,13 +2552,16 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
         error_detail = data_post.get("details")[0] if data_post.get("details") else None
         if error_detail:
             if error_detail.get("issue") == "INSTRUMENT_DECLINED":
-                HandlePaymentFailCases.saving_payment_fail_case(self, tx=form_data.get('order_id'), method=self._method, email=form_data.get("email", "pm@elsanow.io"), message=error_detail.get("issue"), payment_data={
-                    "error_details": {
-                        "issue": error_detail.get("issue"),
-                        "description": error_detail.get("description"),
-                        "message": data_post.get("message")
-                    },
-                    **form_data})
+                try:
+                    HandlePaymentFailCases.saving_payment_fail_case(self, tx=form_data.get('order_id'), method=self._method, email=form_data.get("email", "pm@elsanow.io"), message=error_detail.get("issue"), payment_data={
+                        "error_details": {
+                            "issue": error_detail.get("issue"),
+                            "description": error_detail.get("description"),
+                            "message": data_post.get("message")
+                        },
+                        **form_data})
+                except Exception as e:
+                    logger.error(str(e))
                 return {}
             elif error_detail:
                 logger.warning(f"{error_detail.get('description')} {data_post.get('debug_id')} {form_data.get('order_id')}")

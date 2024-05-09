@@ -457,11 +457,11 @@ class Rerun2c2pIndo(My2C2PNotifyID):
         return HttpResponse(template.render(RequestContext(request)))
 
 
-class PayPalFailCases(View):
+class VNPaymentFailCases(View):
     _models = PaymentFailCases
-    _template = 'vn/paypal_fail_cases.html'
-    title = 'PayPal fail cases'
-    description = 'PayPal fail cases'
+    _template = 'vn/payment_fail_cases.html'
+    title = 'VN Payment fail cases'
+    description = 'Payment fail cases'
 
     def query(self):
         return self._models.objects.filter(flag=False)
