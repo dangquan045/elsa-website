@@ -2390,7 +2390,7 @@ class My2C2PNotify(My2C2PReturn):
                 data_order = self._tweak.get_data(order_no)
                 HandlePaymentFailCases.saving_payment_fail_case(self, tx=order_no, method=self._method, email=data_order.get('email'), message=data_post.get('respDesc'), payment_data={
                         "error_details": {
-                            "issue": data_post.get("respCode"),
+                            "issue": data_post[self._status_key],
                             "description": data_post.get("respDesc"),
                             "message": data_post.get("respDesc")
                         },
@@ -2400,6 +2400,7 @@ class My2C2PNotify(My2C2PReturn):
                         **data_post})
             except Exception as e:
                 logger.error(str(e))
+                pass
 
             logger.warning(f'{self._method} check {self._status_key}: {data_post}')
             return HttpResponse(json.dumps({
@@ -2474,6 +2475,12 @@ class My2C2PNotify(My2C2PReturn):
                                                 quantity,
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
+
+            try:
+                HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
+            except Exception as e:
+                logger.error('could not update fail case')
+                pass
 
             return HttpResponse(json.dumps({
                 "errcode": 0,
@@ -3099,4 +3106,10 @@ class MomoUrl(BasePaymentMultiVN):
 class HandlePaymentFailCases(BasePaymentMultiVN):
     @pf.run_async_in_thread
     def saving_payment_fail_case(self, tx, method, email, message, payment_data):
-        PaymentFailCases.new(tx=tx, method=method, email=email, message=message, data=payment_data)
+        PaymentFailCases.update_or_create(tx=tx, email=email, message=message, data=payment_data, method=method)
+
+    @pf.run_async_in_thread
+    def update_status(self, tx, message):
+        fail_case = PaymentFailCases.get_fail_case(tx=tx)
+        if fail_case:
+            PaymentFailCases.update_status(tx=tx, flag=True, message=message)
