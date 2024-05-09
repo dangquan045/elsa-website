@@ -7,7 +7,7 @@ from django.shortcuts import render, redirect
 from django.template import Template, RequestContext
 from django.views import View
 
-from api.models import TrackingLeadSource
+from api.models import TrackingLeadSource, PaymentFailCases
 from api.views_payment_integration import BotCakeMomo
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment.paypal_payment import NewPayPal
@@ -16,6 +16,8 @@ from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho
 from elsawebsite.utils.payment_check import check_momo_order
 from payoo.models import MomoOrder
 from zohoelsa.models import LeadsGlobal
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from datetime import timedelta, datetime, time
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -453,3 +455,77 @@ class Rerun2c2pIndo(My2C2PNotifyID):
             "------------------------------<br>"
         template = Template(f'{_}{self.id_form}')
         return HttpResponse(template.render(RequestContext(request)))
+
+
+class VNPaymentFailCases(View):
+    _models = PaymentFailCases
+    _template = 'vn/payment_fail_cases.html'
+    title = 'VN Payment fail cases'
+    description = 'Payment fail cases'
+
+    def query(self):
+        return self._models.objects.filter(flag=False)
+
+    def process_paginator(self, rows, page, page_size):
+        paginator = Paginator(rows, page_size)
+
+        try:
+            data = paginator.page(page)
+        except PageNotAnInteger:
+            data = paginator.page(1)
+        except EmptyPage:
+            data = paginator.page(paginator.num_pages)
+
+        return data
+
+    def get_rows(self, request):
+        today = datetime.now()
+        previous = today - timedelta(5)
+
+        from_date = request.GET.get('from_date', None)
+        to_date = request.GET.get('to_date', None)
+        try:
+            if from_date:
+                from_date = datetime.strptime(from_date, '%Y-%m-%d')
+            else:
+                from_date = datetime.combine(previous, time())
+
+            if to_date:
+                to_date = datetime.strptime(to_date, '%Y-%m-%d')
+                to_date = to_date + timedelta(days=1)
+            else:
+                to_date = datetime.strftime(today, '%Y-%m-%d %H:%M:%S')
+        except:
+            from_date = datetime.combine(previous, time())
+            to_date = datetime.combine(today, time())
+
+        rows = self.query().filter(
+            created__gte=from_date,
+            created__lte=to_date
+        ).order_by('created')
+        if len(rows) == 0:
+            return []
+        return rows
+
+    def get(self, request):
+        context = {
+            'title': self.title,
+            'description': self.description,
+        }
+        rows = self.get_rows(request)
+        page = request.GET.get('page', 1)
+        page_size = request.GET.get('page_size', 15)
+        data = self.process_paginator(rows, page, page_size)
+        context['rows'] = data
+        return render(request, self._template, context)
+    
+    def post(self, request):
+        context = {
+            'title': self.title,
+            'description': self.description,
+        }
+        query = request.POST.get('query', '')
+        rows = self.query()
+        rows = rows.filter(email=query)
+        context['rows'] = self.process_paginator(rows, 1, 15)
+        return render(request, self._template, context)

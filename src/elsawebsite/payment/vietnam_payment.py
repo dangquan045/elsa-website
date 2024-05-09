@@ -17,7 +17,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template.loader import get_template
 
-from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT
+from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT, PaymentFailCases
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from combo.models import Combo, BasicProductType
@@ -2355,6 +2355,7 @@ class My2C2PNotify(My2C2PReturn):
 
     def process(self, request, data_post):
         # country = get_ip(request)
+        order_no = data_post[self._order_no_key]
         if not self.verify_data(data_post):
             logger.warning(f'{self._method} :: verify data {data_post}')
             return HttpResponse(json.dumps({
@@ -2373,6 +2374,21 @@ class My2C2PNotify(My2C2PReturn):
 
         if data_post[self._status_key] not in self._expected_status:
             # TODO: save to check
+            try:
+                data_order = self._tweak.get_data(order_no)
+                HandlePaymentFailCases.saving_payment_fail_case(self, tx=order_no, method=self._method, email=data_order.get('email'), message=data_post.get('respDesc'), payment_data={
+                        "error_details": {
+                            "issue": data_post.get("respCode"),
+                            "description": data_post.get("respDesc"),
+                            "message": data_post.get("respDesc")
+                        },
+                        "phone": data_order.get("phone"),
+                        "email": data_order.get("email"),
+                        "discount_code": data_order.get("discount_code"),
+                        **data_post})
+            except Exception as e:
+                logger.error(str(e))
+
             logger.warning(f'{self._method} check {self._status_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
@@ -2396,7 +2412,6 @@ class My2C2PNotify(My2C2PReturn):
         #         "debug_msg": '`signature` need to checked',
         #     }), content_type='application/json')
 
-        order_no = data_post[self._order_no_key]
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -2533,13 +2548,23 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code)
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
-    def process(self, request, data_post):
+    def process(self, request, data_post, form_data):
         error_detail = data_post.get("details")[0] if data_post.get("details") else None
         if error_detail:
             if error_detail.get("issue") == "INSTRUMENT_DECLINED":
+                try:
+                    HandlePaymentFailCases.saving_payment_fail_case(self, tx=form_data.get('order_id'), method=self._method, email=form_data.get("email", "pm@elsanow.io"), message=error_detail.get("issue"), payment_data={
+                        "error_details": {
+                            "issue": error_detail.get("issue"),
+                            "description": error_detail.get("description"),
+                            "message": data_post.get("message")
+                        },
+                        **form_data})
+                except Exception as e:
+                    logger.error(str(e))
                 return {}
             elif error_detail:
-                logger.warning(f"{error_detail.get('description')} {data_post.get('debug_id')}")
+                logger.warning(f"{error_detail.get('description')} {data_post.get('debug_id')} {form_data.get('order_id')}")
                 return {}
             elif data_post.get("purchase_units", None) is None:
                 logger.warning(f"The order information is invalid. {data_post}")
@@ -2609,7 +2634,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
         try:
             logger.warning(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
-            extend_obj = self.process(request, response)
+            extend_obj = self.process(request, response, data_request)
             response.update(extend_obj)
             logger.warning(f"Paypal-Vietnam capture result: {response}")
             return JsonResponse(data=response)
@@ -3058,3 +3083,8 @@ class MomoUrl(BasePaymentMultiVN):
     def get(self, request):
         pay_url = self.get_momo_pay_url(request)
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+class HandlePaymentFailCases(BasePaymentMultiVN):
+    @pf.run_async_in_thread
+    def saving_payment_fail_case(self, tx, method, email, message, payment_data):
+        PaymentFailCases.new(tx=tx, method=method, email=email, message=message, data=payment_data)
