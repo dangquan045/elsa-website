@@ -88,7 +88,7 @@ class Gsheet(models.Model):
 
 class Voucher(models.Model):
     voucher_type = models.CharField(max_length=50)
-    voucher = models.CharField(max_length=30)
+    voucher = models.CharField(max_length=300)
     membership = models.CharField(max_length=30)
     prefix = models.CharField(max_length=20)
     price = models.FloatField()
@@ -156,7 +156,7 @@ class FreeVoucherO(models.Model):
     phone = models.CharField(max_length=20)
     email = models.CharField(max_length=200, null=True, blank=True)
     name = models.CharField(max_length=200, null=True, blank=True)
-    voucher = models.CharField(max_length=200, null=True, blank=True)
+    voucher = models.CharField(max_length=300, null=True, blank=True)
     quantity = models.IntegerField(default=0, null=True, blank=True)
     submit_form = models.TextField(null=True, blank=True)
     image = models.TextField(null=True, blank=True)
@@ -661,7 +661,7 @@ class FreeVoucherIpLimit(ElsaModel):
     ip = models.CharField(max_length=30)
     discount_code = models.CharField(max_length=30)
     membership = models.CharField(max_length=30)
-    voucher = models.CharField(max_length=60)
+    voucher = models.CharField(max_length=300)
 
     class Meta:
         indexes = [
@@ -691,7 +691,7 @@ class FreeVoucherPhoneLimit(ElsaModel):
     campaign = models.CharField(max_length=30)
     membership = models.CharField(max_length=100)
     sms_number = models.CharField(max_length=8)
-    voucher = models.CharField(max_length=60, null=True, blank=True)
+    voucher = models.CharField(max_length=300, null=True, blank=True)
 
     class Meta:
         indexes = [
@@ -892,7 +892,7 @@ class PaypalPayment(ElsaModel):
     transaction_id = models.CharField(max_length=100, unique=True)
     issue = models.CharField(max_length=100, null=True)
     handled = models.BooleanField(default=False)
-    voucher = models.CharField(max_length=100, null=True)
+    voucher = models.CharField(max_length=300, null=True)
 
     class Meta:
         indexes = [
@@ -930,7 +930,7 @@ class MojoPayment(ElsaModel):
     transaction_id = models.CharField(max_length=100, unique=True)
     issue = models.CharField(max_length=100, null=True)
     handled = models.BooleanField(default=False)
-    voucher = models.CharField(max_length=100, null=True)
+    voucher = models.CharField(max_length=300, null=True)
 
     class Meta:
         indexes = [
@@ -967,7 +967,7 @@ class XenditPayment(ElsaModel):
     transaction_id = models.CharField(max_length=100, unique=True)
     issue = models.CharField(max_length=100, null=True)
     handled = models.BooleanField(default=False)
-    voucher = models.CharField(max_length=100, null=True)
+    voucher = models.CharField(max_length=300, null=True)
 
     class Meta:
         indexes = [
