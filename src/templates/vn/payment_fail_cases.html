@@ -73,10 +73,10 @@
                     <thead>
                         <th>&nbsp;</th>
                         <th>OrderID</th>
+                        <th>Last updated</th>
                         <th>Method</th>
                         <th>Email</th>
                         <th>Phone</th>
-                        <th>Prefix</th>
                         <th>Error</th>
                         <th>Actions</th>
                     </thead>
@@ -85,11 +85,11 @@
                         <tr>
                             <td>{{forloop.counter }}</td>
                             <td>{{ row.tx }}</td>
+                            <td>{{ row.updated|date:"d/m/Y H:s" }}</td>
                             <td>{{ row.method }}</td>
                             <td>{{ row.email }}</td>
                             {% for key, value in row.data.items %} 
                             <td>{{ value.phone }}</td>
-                            <td>{{ value.discount_code }}</td>
                             <td><span class="label label-danger">{{ row.message }}</span> </td>
                             <td>
                                 {% if row.method == 'id2cp2' and value.respCode == '4093' %}

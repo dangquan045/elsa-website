@@ -502,7 +502,7 @@ class VNPaymentFailCases(View):
         rows = self.query().filter(
             created__gte=from_date,
             created__lte=to_date
-        ).order_by('created')
+        ).order_by('-created')
         if len(rows) == 0:
             return []
         return rows
