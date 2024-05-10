@@ -112,6 +112,8 @@ AI_EXTERNAL_API_KEY = os.getenv('AI_EXTERNAL_API_KEY')
 # x access tokens
 PRODUCTION_TOKEN = os.getenv('PRODUCTION_TOKEN')
 DEVELOPMENT_TOKEN = os.getenv('DEVELOPMENT_TOKEN')
+
+GG_SERVICE_ACCOUNT = os.getenv('GG_SERVICE_ACCOUNT', 'e30=')
 # Application definition
 
 INSTALLED_APPS = [

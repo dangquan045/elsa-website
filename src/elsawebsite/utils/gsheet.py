@@ -10,6 +10,8 @@ import gspread
 from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
 import time as tm
+
+from elsawebsite.utils.jsonb64encode import GET_GG_SERVICE_ACCOUNT_JSON
 from helper import profile as pf
 from api.models import Gsheet, DbGsheet
 from configuration.data import configuration, CONFIGURATION_DEV
@@ -121,10 +123,11 @@ def check_stop():
 
 
 def create_new_client():
-    DIRNAME = os.path.dirname(os.path.dirname(__file__))
+    # DIRNAME = os.path.dirname(os.path.dirname(__file__))
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
-    creds = ServiceAccountCredentials.from_json_keyfile_name(
-        os.path.join(DIRNAME, client_file), scope)
+    creds = ServiceAccountCredentials.from_json_keyfile_dict(GET_GG_SERVICE_ACCOUNT_JSON, scopes=scope)
+    # creds = ServiceAccountCredentials.from_json_keyfile_name(
+    #     os.path.join(DIRNAME, client_file), scope)
     return gspread.authorize(creds)
 
 
