@@ -93,7 +93,7 @@
                             <td><span class="label label-danger">{{ row.message }}</span> </td>
                             <td>
                                 {% if row.method == 'id2cp2' and value.respCode == '4093' %}
-                                <a class="btn btn-warning" href="/api/rerun/2c2p-indo?order_id={{ row.tx }}&amount={{ value.amount }}&currency=IDR">Re-run</a>
+                                <a id="rerun-2c2p" class="btn btn-warning" href="/api/rerun/2c2p-indo?order_id={{ row.tx }}&amount={{ value.amount }}&currency=IDR">Re-run</a>
                                 {% endif %}
                             </td>
                             {% endfor %}
@@ -183,6 +183,9 @@
                     format: 'yyyy-mm-dd',
             }).datepicker('update', new Date(todayDate));
             
+            $('#rerun-2c2p').on('click', function(e) {
+                return confirm('Đảm bảo phía đối tác đã ghi nhận quá trình thanh toán thành công?');
+            });
         });
         function formatDate(date) {
             var d = new Date(date),
