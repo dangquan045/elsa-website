@@ -286,6 +286,16 @@ def get_file(filename, bucket, key):
             return {}
 
 
+def upload_to_s3(bucket_name, object_key, data):
+    try:
+        response = s3.put_object(Body=data, Bucket=bucket_name, Key=object_key)
+        return True
+    except Exception:
+        logger.exception(f"upload_to_s3")
+        return False
+
+
+
 try:
     if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         update_data()

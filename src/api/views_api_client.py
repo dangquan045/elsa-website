@@ -5,16 +5,18 @@ import logging
 import time
 from datetime import datetime, timezone, timedelta, tzinfo
 import uuid
-
+import csv
+from io import StringIO
+from json import JSONDecodeError
 from api.models_api_client import get_client, add_new_user_licenses, APIClientUser, scenarios
 import requests
 from django.http import HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
 from django.views import View
 
-from elsawebsite.utils.be_api import call_be_api
+from elsawebsite.utils.be_api import call_be_api, call_ai_tutor_api
 from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string, set_cache_json, get_cache_json, \
-    increase_1_json
+    increase_1_json, upload_to_s3
 from ratelimit.decorators import ratelimit
 
 from elsawebsite import settings
@@ -406,6 +408,7 @@ class Heartbeat(Auth):
 
     def response(self, **kwargs):
         self.set_redis_concurrent_playing(kwargs.get('client_id'), kwargs.get('user_id'))
+        # TODO: save db for cronjob log: flag: logged=false
         return JsonResponse({"success": True, 'status': 'checked'})
 
 
@@ -413,3 +416,93 @@ class Scenarios(Auth):
     def get(self, request):
         # TODO: dynamic scenarios list for each client
         return JsonResponse({"success": True, **scenarios})
+
+
+class EndConversation(Auth):
+    def post(self, request):
+        conversation_id = request.POST.get('conversation_id')
+        session_token = request.header.get('x-session-token')
+        # session_token = self.get_token()
+        if not conversation_id:
+            return HttpResponse({"success": False, "reason": "Missing params"}, 400)
+        conversation_log = get_conversation_log(conversation_id, session_token)
+        feedback = request.POST.get('feedback') or '{}'
+        try:
+            feedback_json = json.loads(feedback)
+        except:
+            logger.exception('EndConversation: get feedback_json')
+            feedback_json = {}
+        duration = request.POST.get('duration')
+        scenario_id = request.POST.get('scenario_id')
+        scenario_name = request.POST.get('scenario_name')
+        client_start_time = request.POST.get('start_time')
+        server_log_time_utc = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')
+        info = [
+            ['duration', duration],
+            ['scenario_id', scenario_id],
+            ['scenario_name', scenario_name],
+            ['client_start_time', client_start_time],
+            ['server_log_time_utc', server_log_time_utc],
+            ['conversation_id', conversation_id]
+        ]
+        # TODO: update logged=true
+        user_id = request.POST.get('user_id')
+        env = 'staging'
+        try:
+            folder = f'{env}/{user_id}/{conversation_id}'
+            send_csv(f'{folder}/feedback.csv', [
+                [key, value] for key, value in feedback_json.items()
+            ])
+            send_csv(f'{folder}/information.csv', info)
+            success = send_csv(f'{folder}/conversation.csv', convert_json_to_csv(conversation_log))
+            # TODO: failed job database
+            if not success:
+                # TODO: save job data to db
+                pass
+
+        except:
+            msg = build_message(function_name='End-Conversation-Logging', step_purpose='save logs to s3')
+            ELSALog().critical(msg)
+        return JsonResponse({"success": True, **scenarios})
+
+
+def get_conversation_log(conversation_id, session_token):
+    api_path = '/get_conversation'
+    params = {"conversation_id": conversation_id}
+    return call_ai_tutor_api(api_path, session_token, params)
+
+
+def send_csv(file_name, rows):
+    csv_buffer = StringIO()
+    csv_writer = csv.writer(csv_buffer)
+    for row in rows:
+        csv_writer.writerow(row)
+    csv_buffer.seek(0)
+    bucket = 'website-statics-content'
+    return upload_to_s3(bucket, file_name, csv_buffer.getvalue())
+
+
+def convert_json_to_csv(json_data):
+    rows = [["Index", "Role", "Text"]]
+    is_actor = False
+    for entry in json_data:
+        if entry["role"] == "actor":
+            is_actor = True
+            if entry['prompt'] == 'objectives completion':
+                role = None
+            else:
+                role = entry.get("prompt", "actor")
+        elif entry["role"] == "user":
+            role = entry["role"]
+        elif (
+                entry["role"] == "tutor"
+                and entry["text"]
+                == "Role play completed. Well done! We are computing your feedback."
+        ):
+            break
+        else:
+            role = None
+
+        if is_actor and role is not None:
+            rows.append([entry["index"], role, entry["text"]])
+    return rows
