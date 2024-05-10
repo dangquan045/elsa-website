@@ -1633,7 +1633,7 @@ msgid "ELSA Pro"
 msgstr "ELSA Pro"
 
 msgid "Ad-Free to Stay Focuses on Your Learning"
-msgstr "Ad-Free to Stay Focuses on Your Learning"
+msgstr "Ad-Free to Stay Focused on Your Learning"
 
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr "Detailed Analysis of Your Speaking Score"

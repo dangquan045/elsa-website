@@ -535,6 +535,28 @@ class PaypalPending(ElsaModel):
     def get_or_create(cls, **kwargs):
         fields = ['url', 'email', 'tx']
         return cls._get_or_create(fields, **kwargs)
+    
+class PaymentFailCases(ElsaModel):
+    unique_fields = ['tx']
+    email = models.CharField(max_length=160, null=True)
+    method = models.CharField(max_length=160, null=True)
+    tx = models.CharField(max_length=160, default='1')
+    message = models.CharField(max_length=255, null=True)
+    flag = models.BooleanField(default=False)
+
+    @classmethod
+    def get_fail_case(cls, tx):
+        return cls._get_one(tx=tx)
+
+    @classmethod
+    def update_status(cls, **kwargs):
+        fields = ['tx', 'message', 'flag']
+        return cls._update_or_create(fields, **kwargs)
+    
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        fields = ['tx', 'email', 'message', 'method']
+        return cls._update_or_create(fields, **kwargs)
 
 
 class PaypalUnverified(ElsaModel):

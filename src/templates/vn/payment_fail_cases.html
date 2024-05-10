@@ -1,0 +1,238 @@
+{% load static %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - {{title}}</title>
+    <meta base="#">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+            <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2>{{title}}</h2>
+                <p>{{description}}</p>    
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 voucher_th" style="margin-bottom: 15px;">
+                <label>From Date: </label>
+                <div id="from_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                    <input class="form-control" id="value_from_date" name="from_date" type="text" readonly />
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                </div>
+            </div>
+            <div class="col-md-2 voucher_th" style="margin-bottom: 15px;">
+                <label>To Date: </label>
+                <div id="to_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                    <input class="form-control" id="value_to_date" name="to_date" type="text" readonly />
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                </div>
+            </div>
+            <div class="col-md-2 voucher_th" style="margin-bottom: 15px; padding-top: 25px;">
+                <button class="btn btn-info" id="submit_filter">
+                    <i class="glyphicon glyphicon-filter"></i>
+                    Filter
+                </button>
+            </div>
+            <div class="col-md-3 col-md-offset-1 box_search" style="margin-bottom: 15px; padding-right: 0;">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="{{search_term|default:'Search by email...'}}" name="query" value="">
+                        <div class="input-group-btn">
+                          <button class="btn btn-default" type="submit">
+                            <i class="glyphicon glyphicon-search"></i>
+                          </button>
+                        </div>
+                      </div>
+                </form>
+            </div>
+            
+        </div>
+        <div class='row'>
+            <div class="col-md-12 table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <th>&nbsp;</th>
+                        <th>OrderID</th>
+                        <th>Method</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Prefix</th>
+                        <th>Error</th>
+                        <th>Actions</th>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                        <tr>
+                            <td>{{forloop.counter }}</td>
+                            <td>{{ row.tx }}</td>
+                            <td>{{ row.method }}</td>
+                            <td>{{ row.email }}</td>
+                            {% for key, value in row.data.items %} 
+                            <td>{{ value.phone }}</td>
+                            <td>{{ value.discount_code }}</td>
+                            <td><span class="label label-danger">{{ row.message }}</span> </td>
+                            <td>
+                                {% if row.method == 'id2cp2' and value.respCode == '4093' %}
+                                <a class="btn btn-warning" href="/api/rerun/2c2p-indo?order_id={{ row.tx }}&amount={{ value.amount }}&currency=IDR">Re-run</a>
+                                {% endif %}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor%}
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            {% if rows.has_other_pages %}
+            <div class="col-sm-7 col-md-offset-5 text-right">
+                <div class="dataTables_paginate paging_simple_numbers" id="datatable_paginate">
+                    <ul class="pagination">
+                        {% if rows.has_previous %}
+                            <li class="paginate_button previous"><a onclick="goto({{ rows.previous_page_number }})">Previous</a></li>
+                        {% else %}
+                            <li class="disabled paginate_button previous"><span>Previous</span></li>
+                        {% endif %}
+                        {% for i in rows.paginator.page_range %}
+                            {% if rows.number == i %}
+                                <li class="active paginate_button"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+                            {% else %}
+                                <li class="paginate_button"><a onclick="goto({{ i }})">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if rows.has_next %}
+                            <li class="paginate_button next"><a onclick="goto({{ rows.next_page_number }})">Next</a></li>
+                        {% else %}
+                            <li class="paginate_button next disabled"><span>Next</span></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <script src="{% static 'assets/js/jquery-1.11.1.min.js'%}"></script>
+    <script src="{% static 'assets/bootstrap/js/bootstrap.min.js'%}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
+    <script>
+        var urlSite = window.location.href
+        function checkmydate(date) {
+            var tempDate = explode('-', date);
+            return checkdate(tempDate[1], tempDate[2], tempDate[0]);
+        }
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+
+            var todayDate = new Date();
+            var previousDate = new Date().setDate(todayDate.getDate() - 1);
+            var paramFromDate = '';
+            var paramToDate = '';
+            try {
+                if (urlSite.includes('from_date')) {
+                    paramFromDate = newTempUrlSite.searchParams.get('from_date')
+                    if (checkmydate(paramFromDate)) {
+                        previousDate = paramFromDate
+                    } else {
+                        previousDate = new Date().setDate(todayDate.getDate() - 1);
+                    }
+                }
+                if (urlSite.includes('to_date')) {
+                    
+                    paramToDate = newTempUrlSite.searchParams.get('to_date')   
+                    if (checkmydate(paramToDate)) {
+                        todayDate = paramToDate
+                    } else {
+                        todayDate = new Date()
+                    }
+                }
+            } catch (e) {
+                todayDate = new Date()
+                previousDate = new Date().setDate(todayDate.getDate() - 1);
+            }
+            
+
+            $("#from_date").datepicker({ 
+                    autoclose: true, 
+                    todayHighlight: true,
+                    format: 'yyyy-mm-dd',
+            }).datepicker('update', new Date(previousDate));
+            $("#to_date").datepicker({ 
+                    autoclose: true, 
+                    todayHighlight: true,
+                    format: 'yyyy-mm-dd',
+            }).datepicker('update', new Date(todayDate));
+            
+        });
+        function formatDate(date) {
+            var d = new Date(date),
+                month = '' + (d.getMonth() + 1),
+                day = '' + d.getDate(),
+                year = d.getFullYear();
+
+            if (month.length < 2) 
+                month = '0' + month;
+            if (day.length < 2) 
+                day = '0' + day;
+
+            return [year, month, day].join('-');
+        }
+        function removeParam(key, sourceURL) {
+            var rtn = sourceURL.split("?")[0],
+                param,
+                params_arr = [],
+                queryString = (sourceURL.indexOf("?") !== -1) ? sourceURL.split("?")[1] : "";
+            if (queryString !== "") {
+                params_arr = queryString.split("&");
+                for (var i = params_arr.length - 1; i >= 0; i -= 1) {
+                    param = params_arr[i].split("=")[0];
+                    if (param === key) {
+                        params_arr.splice(i, 1);
+                    }
+                }
+                rtn = rtn + "?" + params_arr.join("&");
+            }
+            return rtn;
+        }
+
+        $('#submit_filter').click(function() {
+            const from_date = $('#value_from_date').val()
+            const to_date = $('#value_to_date').val()
+            var newUrl = window.location.pathname
+            newUrl += `?from_date=${from_date}&to_date=${to_date}`
+            window.location.href = newUrl;
+        })
+        function goto(i) {
+            var newUrl = urlSite
+            if (urlSite.includes('?')) {
+                newUrl = removeParam("page", urlSite);
+                newUrl += `&page=${i}`
+            } else {
+                newUrl += `?page=${i}`
+            }
+            window.location.href = newUrl;
+        }
+    </script>
+</body>
+
+</html>

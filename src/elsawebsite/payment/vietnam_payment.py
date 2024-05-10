@@ -17,7 +17,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template.loader import get_template
 
-from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT
+from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT, PaymentFailCases
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from combo.models import Combo, BasicProductType
@@ -561,6 +561,11 @@ class BasePaymentViewVN(BaseVoucherPayment):
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
+            else:
+                membership = kwargs.get("membership", "")
+                if "lifetime_membership_ai_role_play_sa" in membership:
+                    plaintext_file = f'{self.email_template_folder}/cb-notify-vn.txt'
+                    htmly_file = f'{self.email_template_folder}/cb-notify-vn.html'
 
         return plaintext_file, htmly_file
 
@@ -1051,7 +1056,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd'):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd', is_upgrade=False):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1074,11 +1079,16 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
             _discount_percent = self.get_discount_percent(discount_code, currency, float(vn_amount_order), name)
-            voucher_list.update(self._gen_voucher_list(name, memberships[name],
+            gen_voucher_list = {}
+            if name == "lifetime_membership_ai_role_play_sa" and not is_upgrade:
+                gen_voucher_list = {'lifetime_membership_ai_role_play_sa': ['']}
+            else:
+                gen_voucher_list = self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
                                                        price_reducing_code=price_reducing_code,
-                                                       discount_second=discount_second, site_code=site_code))
+                                                       discount_second=discount_second, site_code=site_code)
+            voucher_list.update(gen_voucher_list)
         try:
             if self.convert_to_usd(total_amt, currency) > float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
@@ -1132,6 +1142,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             external_vouchers = []
             data_order = payment_info.get('data_order', {})
             site_code = data_order.get('site_code', '')
+            is_upgrade = data_order.get('is_upgrade', False)
             if currency.lower() == 'vnd':
                 external_vouchers = data_order.get('check_external_vouchers', [])
 
@@ -1169,7 +1180,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second, site_code=site_code, currency=currency)
+                                                          discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade)
                 # self.voucher_dict = {'lifetime_membership': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
@@ -1275,7 +1286,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
             else:
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
-
             # self.retrieve_external_code(discount_code, lead_source, membership, order_no)
             dynamo_voucher_list = []
             voucher_list_and_external_code = []
@@ -1299,7 +1309,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 membership=membership,
                                 package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
                                 product_types=self.get_product_types(package_dict))
-                if phone and customer_country == 'VN':
+
+                if phone and customer_country == 'VN' and 'lifetime_membership_ai_role_play_sa' not in membership:
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
@@ -1414,6 +1425,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         external_vouchers = []
         data_order = payment_info.get('data_order', {})
+        is_upgrade = data_order.get('is_upgrade', False)
         if currency.lower() == 'vnd':
             external_vouchers = data_order.get('check_external_vouchers', [])
 
@@ -2355,6 +2367,7 @@ class My2C2PNotify(My2C2PReturn):
 
     def process(self, request, data_post):
         # country = get_ip(request)
+        order_no = data_post[self._order_no_key]
         if not self.verify_data(data_post):
             logger.warning(f'{self._method} :: verify data {data_post}')
             return HttpResponse(json.dumps({
@@ -2373,6 +2386,22 @@ class My2C2PNotify(My2C2PReturn):
 
         if data_post[self._status_key] not in self._expected_status:
             # TODO: save to check
+            try:
+                data_order = self._tweak.get_data(order_no)
+                HandlePaymentFailCases.saving_payment_fail_case(self, tx=order_no, method=self._method, email=data_order.get('email'), message=data_post.get('respDesc'), payment_data={
+                        "error_details": {
+                            "issue": data_post[self._status_key],
+                            "description": data_post.get("respDesc"),
+                            "message": data_post.get("respDesc")
+                        },
+                        "phone": data_order.get("phone"),
+                        "email": data_order.get("email"),
+                        "discount_code": data_order.get("discount_code"),
+                        **data_post})
+            except Exception as e:
+                logger.error(str(e))
+                pass
+
             logger.warning(f'{self._method} check {self._status_key}: {data_post}')
             return HttpResponse(json.dumps({
                 "errcode": 1,
@@ -2396,7 +2425,6 @@ class My2C2PNotify(My2C2PReturn):
         #         "debug_msg": '`signature` need to checked',
         #     }), content_type='application/json')
 
-        order_no = data_post[self._order_no_key]
 
         try:
             # voucher_created = self.check_voucher_created(order_no)
@@ -2447,6 +2475,12 @@ class My2C2PNotify(My2C2PReturn):
                                                 quantity,
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
+
+            try:
+                HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
+            except Exception as e:
+                logger.error('could not update fail case')
+                pass
 
             return HttpResponse(json.dumps({
                 "errcode": 0,
@@ -2533,13 +2567,23 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code)
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
-    def process(self, request, data_post):
+    def process(self, request, data_post, form_data):
         error_detail = data_post.get("details")[0] if data_post.get("details") else None
         if error_detail:
             if error_detail.get("issue") == "INSTRUMENT_DECLINED":
+                try:
+                    HandlePaymentFailCases.saving_payment_fail_case(self, tx=form_data.get('order_id'), method=self._method, email=form_data.get("email", "pm@elsanow.io"), message=error_detail.get("issue"), payment_data={
+                        "error_details": {
+                            "issue": error_detail.get("issue"),
+                            "description": error_detail.get("description"),
+                            "message": data_post.get("message")
+                        },
+                        **form_data})
+                except Exception as e:
+                    logger.error(str(e))
                 return {}
             elif error_detail:
-                logger.warning(f"{error_detail.get('description')} {data_post.get('debug_id')}")
+                logger.warning(f"{error_detail.get('description')} {data_post.get('debug_id')} {form_data.get('order_id')}")
                 return {}
             elif data_post.get("purchase_units", None) is None:
                 logger.warning(f"The order information is invalid. {data_post}")
@@ -2609,7 +2653,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
         try:
             logger.warning(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
-            extend_obj = self.process(request, response)
+            extend_obj = self.process(request, response, data_request)
             response.update(extend_obj)
             logger.warning(f"Paypal-Vietnam capture result: {response}")
             return JsonResponse(data=response)
@@ -3058,3 +3102,14 @@ class MomoUrl(BasePaymentMultiVN):
     def get(self, request):
         pay_url = self.get_momo_pay_url(request)
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+class HandlePaymentFailCases(BasePaymentMultiVN):
+    @pf.run_async_in_thread
+    def saving_payment_fail_case(self, tx, method, email, message, payment_data):
+        PaymentFailCases.update_or_create(tx=tx, email=email, message=message, data=payment_data, method=method)
+
+    @pf.run_async_in_thread
+    def update_status(self, tx, message):
+        fail_case = PaymentFailCases.get_fail_case(tx=tx)
+        if fail_case:
+            PaymentFailCases.update_status(tx=tx, flag=True, message=message)

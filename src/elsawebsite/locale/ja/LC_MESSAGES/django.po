@@ -1656,7 +1656,7 @@ msgid "ADD CREDIT OR DEBIT CARD"
 msgstr "クレジットカードまたはデビットカードを追加"
 
 msgid "Start my 7-day Free Trial"
-msgstr "7日間の無料トライアルを開始する"
+msgstr "無料トライアルを開始する"
 
 #, fuzzy
 msgid "3000+"
