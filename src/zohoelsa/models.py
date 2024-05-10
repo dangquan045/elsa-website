@@ -203,7 +203,7 @@ class LeadsGlobalAbstract(models.Model):
 	search = models.CharField(max_length=300, null=True)
 	data = JSONField(null=True, blank=True)
 	gclid_field = models.CharField(max_length=50, null=True)
-	voucher = models.CharField(max_length=30, null=True)
+	voucher = models.CharField(max_length=300, null=True)
 	paypal_tx = models.CharField(max_length=30, null=True)
 	paypal_data = JSONField(null=True, blank=True)
 	list_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
