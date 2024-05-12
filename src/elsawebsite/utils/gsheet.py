@@ -136,7 +136,7 @@ try:
     if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         _client = create_new_client()
 except:  # avoid error in ci
-    raise
+    pass
 
 _sheets = {}
 
