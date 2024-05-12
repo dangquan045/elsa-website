@@ -448,9 +448,10 @@ class EndConversation(Auth):
         ]
         # TODO: update logged=true
         user_id = request.POST.get('user_id')
-        env = 'staging'
+        client_id = request.POST.get('client_id', 'Linguatec')
+        env = settings.ELSA_STAGE
         try:
-            folder = f'{env}/{user_id}/{conversation_id}'
+            folder = f'{env}/{client_id}/{user_id}/{conversation_id.replace("/", "-")}'
             send_csv(f'{folder}/feedback.csv', [
                 [key, value] for key, value in feedback_json.items()
             ])
@@ -464,7 +465,7 @@ class EndConversation(Auth):
         except:
             msg = build_message(function_name='End-Conversation-Logging', step_purpose='save logs to s3')
             ELSALog().critical(msg)
-        return JsonResponse({"success": True, **scenarios})
+        return JsonResponse({"success": True})
 
 
 def get_conversation_log(conversation_id, session_token):
