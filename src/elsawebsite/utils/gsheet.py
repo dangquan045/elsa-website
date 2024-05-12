@@ -131,7 +131,13 @@ def create_new_client():
     return gspread.authorize(creds)
 
 
-_client = create_new_client()
+_client = None
+try:
+    if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
+        _client = create_new_client()
+except:  # avoid error in ci
+    raise
+
 _sheets = {}
 
 
