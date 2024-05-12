@@ -421,8 +421,9 @@ class Scenarios(Auth):
 class EndConversation(Auth):
     def post(self, request):
         conversation_id = request.POST.get('conversation_id')
-        session_token = request.header.get('x-session-token')
-        # session_token = self.get_token()
+        session_token = request.headers.get('x-session-token')
+        if not session_token:
+            session_token = self.get_token()
         if not conversation_id:
             return HttpResponse({"success": False, "reason": "Missing params"}, 400)
         conversation_log = get_conversation_log(conversation_id, session_token)
