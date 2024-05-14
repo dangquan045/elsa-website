@@ -1,0 +1,509 @@
+{% load static %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ELSA PREMIUM</title>
+        <link rel="shortcut icon" href="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/favicon.png" type="image/ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+        <link rel="stylesheet" href="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/dist/css/kol-premium-en.css?v=1715672910">
+        <script async src="https://www.googletagmanager.com/gtag/js?id=4460972331"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            
+            gtag('config', '4460972331');
+        </script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-19"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            
+            gtag('config', 'UA-123524315-19');
+        </script>
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-5BKW82J');
+        </script>
+        <script>
+            ! function(f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function() {
+                    n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = '2.0';
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '325175681738700');
+            fbq('track', 'PageView');
+        </script>
+    </head>
+    <body class="light-theme">
+        <div class="wrapper">
+            <header class="header">
+                <div class="container">
+                    <div class="header__logo"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo.svg" width="110" alt="ELSA"></div>
+                </div>
+            </header>
+            <main class="main">
+                <section class="banner">
+                    <div class="container">
+                        <div class="banner__content">
+                            <div class="banner__title">The world's smartest A.I. to<br>help you speak English<br>fluently and confidently!</div>
+                            <a href="#register" class="common-btn js-scroll">Sign-up now</a>
+                            <p class="note">Get special discounts for ELSA Premium and ELSA Pro packages</p>
+                            <svg viewBox="0 0 309 54" preserveAspectRatio="none">
+                                <clipPath clipPathUnits="objectBoundingBox" id="ribbon" transform="scale(0.003236, 0.01851)">
+                                    <path d="M1.73352 9.57463C1.73352 4.70092 5.68444 0.75 10.5582 0.75H298.772C303.646 0.75 307.597 4.70093 307.597 9.57463C307.597 11.8929 306.685 14.1181 305.058 15.7692L301.426 19.4539C297.301 23.6391 297.301 30.3609 301.426 34.5461L305.058 38.2308C306.685 39.8819 307.597 42.1071 307.597 44.4254C307.597 49.2991 303.646 53.25 298.773 53.25H10.5582C5.68447 53.25 1.73352 49.2991 1.73352 44.4254C1.73352 42.1071 2.64579 39.8819 4.27315 38.2308L7.9048 34.5461C12.0298 30.3609 12.0298 23.6391 7.9048 19.4539L4.27315 15.7692C2.64579 14.1181 1.73352 11.8929 1.73352 9.57463Z"></path>
+                                </clipPath>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+                <section class="assessment-test">
+                    <h2 class="section-title">Experience <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/Elsa-logo.svg" alt="ELSA" height="42"></h2>
+                    <div id="app" class="assessment-test__content"><div class="questionContainer"><header class="header-bar"><b>Pronunciation level</b> <div class="step-list"><div class="step current">Word</div>
+                    -
+                    <div class="step">Sentence</div>
+                    -
+                    <div class="step">Conversation</div></div></header> <div class="note"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/icon-micro.svg" alt=""> Say the following word to get feedback on your pronunciation</div> <div class="note">&nbsp;</div> <div class="sentence"><div class="title-container"><span>communication</span> </div></div> <div class="view-container"><div class="result-playback"><div class="playback"></div> <div style="display: inline-block; width: 30px;"></div> <div class="hearback disable"></div></div> <div title="Click to start recording!" class="recorder css-tooltip"><div style="width: 100%; height: 100%;"></div></div> <div class="footnote"><p>Click the mic to speak</p></div></div> <!----> <!----> <!----></div> <!----> <div class="quiz-completed" style="display: none;"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/assessment-thumb.png" alt="" width="300"> <p>Download the ELSA app to access the bank of 40k+ exercises, receive detailed feedback and personalized learning path from our AI.</p> <a href="#register" class="js-scroll common-btn btn-default">Sign-up now</a></div></div>
+                    <h2 class="section-footer"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/Elsa-logo.svg" alt="ELSA" height="42"> | This technology is developed by ELSA</h2>
+                </section>
+                <div class="container">
+                    <div class="premium-feature">
+                        <h2 class="title text-center"><span class="premium-feature__badge">What's included in <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-premium.png" width="282" alt="ELSA Premium"></span></h2>
+                        <section class="elsa-pro">
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <h3 class="title">ELSA <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-pro/badge-pro.svg" alt="Pro" width="50"> features for everyday learning</h3>
+                                    <div class="elsa-pro__nav">
+                                        <ul>
+                                            <li data-slide="0" class="active">
+                                                <div class="elsa-pro__nav-icon">
+                                                    <svg class="icon-fill" xmlns="http://www.w3.org/2000/svg" width="26" height="30" viewBox="0 0 26 30" fill="none">
+                                                        <path d="M24.2357 26.8519H4.24153C3.59418 26.8519 2.94972 26.3349 2.94972 25.56C2.94972 24.8371 3.53045 24.2563 4.24153 24.2563H24.2357C24.9043 24.2563 25.4209 23.6967 25.4209 23.0712C25.4209 22.9267 25.4091 3.86142 25.409 3.71707C25.409 2.09337 24.0934 0.777832 22.4697 0.777832C17.6462 0.777832 8.75315 0.777832 4.24153 0.777832C2.27985 0.777832 0.579346 2.38345 0.579346 4.44009V25.56C0.579346 27.6449 2.27961 29.2223 4.24153 29.2223H24.2357C24.8875 29.2223 25.4209 28.6889 25.4209 28.0371C25.4209 27.3853 24.8875 26.8519 24.2357 26.8519ZM2.94972 4.44009C2.94972 3.7408 3.54231 3.1482 4.24153 3.1482H5.33195V21.886C4.58658 21.9326 3.95968 21.7593 2.94972 22.123V4.44009ZM11.4949 10.3423C11.4949 9.7141 11.8386 9.13337 12.3838 8.83708C12.929 8.52892 13.6045 8.55264 14.1379 8.89632L17.5275 11.0771C18.0252 11.3853 18.3215 11.9304 18.3215 12.523C18.3215 13.1038 18.0252 13.6489 17.5275 13.9571L14.1379 16.1379C13.6366 16.472 12.954 16.5081 12.3838 16.1971C11.8386 15.9008 11.4949 15.3201 11.4949 14.6919V10.3423Z" />
+                                                        <defs>
+                                                            <linearGradient id="icon-active" x1="12.9999" y1="0.0492219" x2="12.9999" y2="29.8931" gradientUnits="userSpaceOnUse">
+                                                                <stop offset="0.181521" stop-color="#FFDA6B" />
+                                                                <stop offset="0.973349" stop-color="#F47D78" />
+                                                            </linearGradient>
+                                                        </defs>
+                                                    </svg>
+                                                </div>
+                                                <div class="elsa-pro__nav-title">Lessons</div>
+                                            </li>
+                                            <li data-slide="1">
+                                                <div class="elsa-pro__nav-icon">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                        <path d="M25.3333 6.66663V25.3333M10.1326 23.8938L17.9176 17.6658C18.6294 17.0964 18.9853 16.8117 19.1142 16.4677C19.2272 16.1661 19.2272 15.8338 19.1142 15.5322C18.9853 15.1883 18.6294 14.9035 17.9176 14.3341L10.1326 8.10611C9.02308 7.21846 8.4683 6.77463 8.0014 6.77413C7.59534 6.77369 7.21122 6.95831 6.9579 7.27566C6.66663 7.64056 6.66663 8.35103 6.66663 9.77196V22.228C6.66663 23.6489 6.66663 24.3594 6.9579 24.7243C7.21122 25.0416 7.59534 25.2262 8.0014 25.2258C8.4683 25.2253 9.02308 24.7815 10.1326 23.8938Z" stroke="url(#icon-play-active)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <div class="elsa-pro__nav-title">Ad-Free Experience</div>
+                                            </li>
+                                            <li data-slide="2">
+                                                <div class="elsa-pro__nav-icon">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                        <path d="M16 21.3333V28M16 21.3333L24 28M16 21.3333L7.99999 28M28 4V14.9333C28 17.1735 28 18.2936 27.564 19.1493C27.1805 19.9019 26.5686 20.5139 25.816 20.8974C24.9603 21.3333 23.8402 21.3333 21.6 21.3333H10.4C8.15978 21.3333 7.03968 21.3333 6.18403 20.8974C5.43138 20.5139 4.81946 19.9019 4.43596 19.1493C3.99999 18.2936 3.99999 17.1735 3.99999 14.9333V4M10.6667 12V16M16 9.33333V16M21.3333 14.6667V16M29.3333 4H2.66666" stroke="url(#icon-trophy-active)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <div class="elsa-pro__nav-title">Detailed Speech Analysis</div>
+                                            </li>
+                                            <li data-slide="3">
+                                                <div class="elsa-pro__nav-icon">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                        <path d="M17.3333 18.6667L13.3333 14.6667M20.0138 4.66669V2.66669M25.2662 6.74757L26.6804 5.33335M25.2662 17.3334L26.6804 18.7476M14.6805 6.74757L13.2662 5.33335M27.3471 12H29.3471M8.17514 27.8249L20.4915 15.5085C21.0195 14.9805 21.2835 14.7165 21.3824 14.412C21.4694 14.1443 21.4694 13.8558 21.3824 13.588C21.2835 13.2836 21.0195 13.0195 20.4915 12.4915L19.5085 11.5085C18.9805 10.9805 18.7164 10.7165 18.412 10.6176C18.1442 10.5306 17.8557 10.5306 17.588 10.6176C17.2835 10.7165 17.0195 10.9805 16.4915 11.5085L4.17514 23.8249C3.64712 24.3529 3.38311 24.6169 3.28419 24.9213C3.19718 25.1891 3.19718 25.4776 3.28419 25.7454C3.38311 26.0498 3.64712 26.3138 4.17514 26.8418L5.15815 27.8249C5.68618 28.3529 5.95019 28.6169 6.25463 28.7158C6.52242 28.8028 6.81088 28.8028 7.07867 28.7158C7.38311 28.6169 7.64712 28.3529 8.17514 27.8249Z" stroke="url(#icon-magic-active)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <div class="elsa-pro__nav-title">Customized Learning Plans</div>
+                                            </li>
+                                            <li data-slide="4">
+                                                <div class="elsa-pro__nav-icon">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                        <path d="M18.6667 14.6667H10.6667M13.3334 20H10.6667M21.3334 9.33335H10.6667M26.6667 14V9.06669C26.6667 6.82648 26.6667 5.70637 26.2307 4.85073C25.8472 4.09808 25.2353 3.48615 24.4827 3.10266C23.627 2.66669 22.5069 2.66669 20.2667 2.66669H11.7334C9.49316 2.66669 8.37306 2.66669 7.51741 3.10266C6.76476 3.48615 6.15284 4.09808 5.76935 4.85073C5.33337 5.70637 5.33337 6.82648 5.33337 9.06669V22.9334C5.33337 25.1736 5.33337 26.2937 5.76935 27.1493C6.15284 27.902 6.76476 28.5139 7.51741 28.8974C8.37306 29.3334 9.49316 29.3334 11.7334 29.3334H15.3334M29.3334 29.3334L27.3334 27.3334M28.6667 24C28.6667 26.5774 26.5774 28.6667 24 28.6667C21.4227 28.6667 19.3334 26.5774 19.3334 24C19.3334 21.4227 21.4227 19.3334 24 19.3334C26.5774 19.3334 28.6667 21.4227 28.6667 24Z" stroke="url(#file-search-active)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <div class="elsa-pro__nav-title">Track Your Progress</div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="elsa-pro__slides">
+                                        <div class="elsa-pro__slide-item">
+                                            <figure class="slide-img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-pro/elsa-pro-slide01.png" width="276" alt></figure>
+                                            <div class="slide-desc">
+                                                <p>. 8,000+ bite-sized lessons</p>
+                                                <p>. 22 key skill categories</p>
+                                                <p>. NEW lessons regularly</p>
+                                                <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Available on mobile app</div>
+                                            </div>
+                                        </div>
+                                        <div class="elsa-pro__slide-item">
+                                            <figure class="slide-img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-pro/elsa-pro-slide02.png" width="276" alt></figure>
+                                            <div class="slide-desc">
+                                                <p>ELSA Pro is ad-free to keep you focused and save time.</p>
+                                                <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Available on mobile app</div>
+                                            </div>
+                                        </div>
+                                        <div class="elsa-pro__slide-item">
+                                            <figure class="slide-img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-pro/elsa-pro-slide03.png" width="276" alt></figure>
+                                            <div class="slide-desc">
+                                                <p>ELSA's AI can assess your skill level to help focus your areas for improvement.</p>
+                                                <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Available on mobile app</div>
+                                            </div>
+                                        </div>
+                                        <div class="elsa-pro__slide-item">
+                                            <figure class="slide-img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-pro/elsa-pro-slide01.png" width="276" alt></figure>
+                                            <div class="slide-desc">
+                                                <p>ELSA constantly reassesses your English to customize daily learning plans.</p>
+                                                <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Available on mobile app</div>
+                                            </div>
+                                        </div>
+                                        <div class="elsa-pro__slide-item">
+                                            <figure class="slide-img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-pro/elsa-pro-slide01.png" width="276" alt></figure>
+                                            <div class="slide-desc">
+                                                <p>ELSA tracks your progress so you can see how far you've come. You may be surprised by how quickly you'll grow.</p>
+                                                <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Available on mobile app</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="elsa-ai">
+                            <h3 class="title mobile"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-ai/elsa-ai.png" alt="ELSA AI" width="289">Real conversations, real progress</h3>
+                            <div class="row flex-md-reverse">
+                                <div class="col-md-5">
+                                    <div class="elsa-ai__slider">
+                                        <div class="elsa-ai__item">
+                                            <figure><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-ai/slide-elsa-ai01.png" width="262" alt></figure>
+                                        </div>
+                                        <div class="elsa-ai__item">
+                                            <figure><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-ai/slide-elsa-ai02.png" width="262" alt></figure>
+                                        </div>
+                                        <div class="elsa-ai__item">
+                                            <figure><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-ai/slide-elsa-ai03.png" width="262" alt></figure>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="title desktop"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-ai/elsa-ai.png" alt="ELSA AI" width="289">Real conversations, real progress</h3>
+                                    <ul class="elsa-ai__nav">
+                                        <li data-slide="0" class="active">
+                                            <h4 class="nav-title">Select a real-life scenario or situation</h4>
+                                            <p class="nav-desc">Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI.</p>
+                                        </li>
+                                        <li data-slide="1">
+                                            <h4 class="nav-title">Start speaking English in minutes</h4>
+                                            <p class="nav-desc">Have a realistic conversation with ELSA AI on a topic of your choice!</p>
+                                        </li>
+                                        <li data-slide="2">
+                                            <h4 class="nav-title">Keep getting better with live feedback</h4>
+                                            <p class="nav-desc">Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance.</p>
+                                        </li>
+                                    </ul>
+                                    <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Available on mobile app</div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="elsa-sa">
+                            <h2 class="title">Get feedback live or from a recording with <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/elsa-sa.png" alt="Speech Analyzer" height="48"></h2>
+                            <p class="elsa-sa__desc">This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation.</p>
+                            <div class="elsa-sa__content">
+                                <div class="elsa-sa__slider">
+                                    <div class="elsa-sa__slide current">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-pronounce.png">
+                                            <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-pronounce-mb.png" alt>
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-intonation.png">
+                                            <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-intonation-mb.png" alt>
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-fluency.png">
+                                            <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-fluency-mb.png" alt>
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-grammar.png">
+                                            <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-grammar-mb.png" alt>
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-vocabulary.png">
+                                            <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/slide-vocabulary-mb.png" alt>
+                                        </picture>
+                                    </div>
+                                </div>
+                                <div class="elsa-sa__nav">
+                                    <ul>
+                                        <li class="elsa-sa__nav--pronunciation active" data-slide="0">
+                                            <div class="elsa-sa__nav-icon"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/icon-mic-start.svg" alt width="32" height="32"></div>
+                                            <div class="elsa-sa__nav-text">Pronunciation</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--intonation" data-slide="1">
+                                            <div class="elsa-sa__nav-icon"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/icon-intonation.svg" alt width="32" height="32"></div>
+                                            <div class="elsa-sa__nav-text">Intonation</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--fluency" data-slide="2">
+                                            <div class="elsa-sa__nav-icon"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/icon-fluency.svg" alt width="32" height="32"></div>
+                                            <div class="elsa-sa__nav-text">Fluency</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--grammar" data-slide="3">
+                                            <div class="elsa-sa__nav-icon"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/icon-grammar.svg" alt width="32" height="32"></div>
+                                            <div class="elsa-sa__nav-text">Grammar</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--vocabulary" data-slide="4">
+                                            <div class="elsa-sa__nav-icon"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-sa/icon-vocabulary.svg" alt width="32" height="32"></div>
+                                            <div class="elsa-sa__nav-text">Vocabulary</div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="device-support"></span><span class="device-support__icon device-support__icon--desktop"></span> Available on website</div>
+                        </section>
+                        <section class="elsa-certificate">
+                            <h2 class="title">Prepare for international tests and master business English with <span class="title__badge">Certificate courses</span></h2>
+                            <p class="elsa-certificate__desc">Each course contains a number of lessons to prepare you for different goals. Complete to receive ELSA certificates.</p>
+                            <div class="elsa-certificate__content">
+                                <div class="elsa-certificate__nav">
+                                    <ul>
+                                        <li class="elsa-certificate__nav--pronunciation active" data-slide="0">Oxford Business Result</li>
+                                        <li class="elsa-certificate__nav--intonation" data-slide="1">HarperCollins Exam Preparation Series</li>
+                                        <li class="elsa-certificate__nav--fluency" data-slide="2">Introduction to IELTS</li>
+                                        <li class="elsa-certificate__nav--grammar" data-slide="3">Pearson PTE Prep</li>
+                                        <li class="elsa-certificate__nav--vocabulary" data-slide="4">Prepare for EIKEN</li>
+                                    </ul>
+                                </div>
+                                <div class="elsa-certificate__wrapper">
+                                    <div class="elsa-certificate__slider">
+                                        <div class="elsa-certificate__slide current">
+                                            <h3 class="elsa-certificate__title">Oxford Business Result</h3>
+                                            <p class="elsa-certificate__text">Business Result Second Edition, published by Oxford University Press, is a six-level business English course that gives students the communication skills they need for immediate use at work.</p>
+                                            <figure class="elsa-certificate__img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/certificate/oxford-business-result.png" width="570" alt="Oxford Business Result"></figure>
+                                            <ul class="elsa-certificate__feature">
+                                                <li>ELSA's exclusive partnership program, fully integrated into the app</li>
+                                                <li>From basic to advanced, suitable for everyone</li>
+                                                <li>Get valuable certificates from ELSA</li>
+                                            </ul>
+                                        </div>
+                                        <div class="elsa-certificate__slide">
+                                            <h3 class="elsa-certificate__title">English Exam Preparation Series by HarperCollins</h3>
+                                            <p class="elsa-certificate__text">Prepare yourself for TOEIC, TOEFL, and IELTS exams.</p>
+                                            <figure class="elsa-certificate__img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/certificate/harper-collins-exam.png" width="232" alt="HarperCollins Exam Preparation Series"></figure>
+                                            <ul class="elsa-certificate__feature">
+                                                <li>Build up exam knowledge</li>
+                                                <li>Increase accuracy & confidence</li>
+                                                <li>Get valuable certificates from ELSA</li>
+                                            </ul>
+                                        </div>
+                                        <div class="elsa-certificate__slide">
+                                            <h3 class="elsa-certificate__title">Introduction to IELTS</h3>
+                                            <p class="elsa-certificate__text">IELTS bands 6,7 and 9: Prepare yourself for the IELTS speaking test.</p>
+                                            <figure class="elsa-certificate__img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/certificate/introduction-ielts.png" width="482" alt="Introduction to IELTS"></figure>
+                                            <ul class="elsa-certificate__feature">
+                                                <li>Designed by ELSA's experts</li>
+                                                <li>Get familiar with the exam’s format & common topics</li>
+                                                <li>Get valuable certificates from ELSA</li>
+                                            </ul>
+                                        </div>
+                                        <div class="elsa-certificate__slide">
+                                            <h3 class="elsa-certificate__title">Pearson PTE Prep</h3>
+                                            <p class="elsa-certificate__text">Carefully curated by the teams at ELSA and Pearson, this course covers the topics and skills needed to pass PTE. Essential vocabulary and necessary skills are taught through well-thought-out exercises and conversations that will advance your English and boost your confidence.</p>
+                                            <figure class="elsa-certificate__img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/certificate/pearson-pte-prep.png" width="206" alt="Pearson PTE Prep"></figure>
+                                            <ul class="elsa-certificate__feature">
+                                                <li>Discuss common PTE topics</li>
+                                                <li>Broaden vocabulary and improve important skills</li>
+                                                <li>Get valuable certificates from ELSA</li>
+                                            </ul>
+                                        </div>
+                                        <div class="elsa-certificate__slide">
+                                            <h3 class="elsa-certificate__title">Prepare for EIKEN</h3>
+                                            <p class="elsa-certificate__text">Get ready for your EIKEN exam with this exam preparation course! Learn the vocabulary and sharpen your speaking skills with games and exercises exclusively designed for EIKEN!</p>
+                                            <figure class="elsa-certificate__img"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/certificate/prepare-for-eiken.png" width="222" alt="Prepare for EIKEN"></figure>
+                                            <ul class="elsa-certificate__feature">
+                                                <li>Explore EIKEN exam topics</li>
+                                                <li>Expand vocabulary bank</li>
+                                                <li>Get valuable certificates from ELSA</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="premium-feature__btn"><a href="#form-register" class="common-btn purple-btn js-scroll">SAVE ON PREMIUM TODAY</a></div>
+                    </div>
+                </div>
+                <section class="comparison">
+                    <div class="container">
+                        <h2 class="title">Compare</h2>
+                        <div class="comparison-wrapper">
+                            <picture>
+                                <source srcset="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/comparison-pc.png" media="(min-width: 768px)">
+                                <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/comparison-mb.png" width="1217" alt>
+                            </picture>
+                        </div>
+                    </div>
+                </section>
+                <section class="register" id="register">
+                    <div class="container">
+                        <div class="form-wrapper">
+                            <div class="form-intro">
+                                <figure class="thumb"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/register/form-head.png" alt></figure>
+                                <figure class="thumb-devices"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/register/form-thumb.png" alt="ELSA Apps"></figure>
+                            </div>
+                            <div class="form-input">
+                                <form class="form form-register js-form-register" method="post" action="https://my.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
+                                    <h3 class="form-title">Enhance your English to<br>boost your career<br>opportunities!</h3>
+                                    <div class="form-group js-form-group js-form-error">
+                                        <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" class="form-control" name="fullname" id="name" value placeholder="Name" required></div>
+                                    </div>
+                                    <div class="form-group js-form-group js-form-error">
+                                        <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" class="form-control" name="phone" id="phone" value placeholder="Telephone number" required></div>
+                                    </div>
+                                    <div class="form-group js-form-group js-form-error">
+                                        <div class="input-group"><span class="input-icon input-icon--email"></span><input type="email" class="form-control" name="email" id="email" value placeholder="Email" required></div>
+                                    </div>
+                                    <div class="current-packages js-form-group js-form-error">
+                                        <h4 class="package-title">ELSA Premium</h4>
+                                        <ul class="list-form-checkboxes">
+                                            <li>
+                                                <input type="radio" name="membership_name" value="three_months_credit_premium" id="three_months_credit_premium">
+                                                <label for="three_months_credit_premium">Premium 3-month<span class="price">Only: <del>{{ prices.base_prices|get_item:'three_months_credit_premium'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'three_months_credit_premium'|intcomma:False }} USD</strong></span></label>
+                                            </li>
+                                            <li>
+                                                <input type="radio" name="membership_name" value="one_year_credit_premium" id="one_year_credit_premium">
+                                                <label for="one_year_credit_premium">Premium 1-year<span class="price">Only: <del>{{ prices.base_prices|get_item:'one_year_credit_premium'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'one_year_credit_premium'|intcomma:False }} USD</strong></span></label>
+                                            </li>
+                                        </ul>
+                                        <h4 class="package-title">ELSA Pro</h4>
+                                        <ul class="list-form-checkboxes">
+                                            <li>
+                                                <input type="radio" name="membership_name" value="one_year_credit" id="one_year_credit">
+                                                <label for="one_year_credit">Pro 1-year<span class="price">Only: <del>{{ prices.base_prices|get_item:'one_year_credit'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'one_year_credit'|intcomma:False }} USD</strong></span></label>
+                                            </li>
+                                            <li>
+                                                <input type="radio" name="membership_name" value="six_months_credit" id="six_months_credit">
+                                                <label for="six_months_credit">Pro 6-month<span class="price">Only: <del>{{ prices.base_prices|get_item:'six_months_credit'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'six_months_credit'|intcomma:False }} USD</strong></span></label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-submit">
+                                        <button type="submit" class="common-btn">Sign-up now</button>
+                                    </div>
+                                    <input type="hidden" name="lead_source" value="{{lead_source|safe|default:'KHCO_KPMG'}}">
+                                    <input type="hidden" name="discount_code" value="{{discount_code|default:'KHPARTNER'}}">
+                                    <input type="hidden" name="site_code" value="cam-kpmg">
+                                    <input type="hidden" name="currency" value="usd">
+                                    <input type="hidden" name="membership" value>
+                                    <input type="hidden" name="search" value>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="wrapper-bg">
+                    <div class="wrapper-bg__shape wrapper-bg__shape--1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="141" height="259" viewBox="0 0 141 259" fill="none">
+                            <path d="M-101.333 171.988C-124.889 148.523 -124.889 110.477 -101.333 87.0117L-31.6523 17.5992C-8.09607 -5.86642 30.0961 -5.8664 53.6523 17.5992L123.333 87.0117C146.889 110.477 146.889 148.523 123.333 171.988L53.6523 241.401C30.0961 264.866 -8.09609 264.866 -31.6523 241.401L-101.333 171.988Z" fill="url(#paint0_linear_2_459)" />
+                            <defs>
+                                <linearGradient id="paint0_linear_2_459" x1="11" y1="3.23751" x2="11" y2="262.238" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FAC84E" />
+                                    <stop offset="1" stop-color="#F07C33" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="wrapper-bg__shape wrapper-bg__shape--2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="171" height="238" viewBox="0 0 171 238" fill="none">
+                            <circle cx="119" cy="119" r="119" fill="url(#paint0_linear_2_458)" />
+                            <defs>
+                                <linearGradient id="paint0_linear_2_458" x1="119" y1="2.975" x2="119" y2="240.975" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#E558E7" />
+                                    <stop offset="1" stop-color="#6773F8" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="wrapper-bg__shape wrapper-bg__shape--3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="148" height="210" viewBox="0 0 148 210" fill="none">
+                            <path d="M-23.0341 185.571C-50.9391 178.151 -67.4587 149.539 -59.9317 121.662L-37.6664 39.2032C-30.1394 11.327 -1.41613 -5.25636 26.4889 2.16317L109.033 24.1105C136.938 31.53 153.458 60.1428 145.931 88.019L123.666 170.478C116.139 198.354 87.4153 214.938 59.5103 207.518L-23.0341 185.571Z" fill="url(#paint0_linear_2_460)" />
+                            <defs>
+                                <linearGradient id="paint0_linear_2_460" x1="13.0875" y1="-7.74741" x2="126.953" y2="189.474" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFB33A" />
+                                    <stop offset="1" stop-color="#FF576A" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="wrapper-bg__shape wrapper-bg__shape--4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="196" height="388" viewBox="0 0 196 388" fill="none">
+                            <path d="M133.667 374.68L344.672 215.176C384.506 186.414 375.433 126.221 331.299 105.892L88.8141 4.9573C44.5713 -13.5669 -4.85132 23.7619 1.36574 71.1394L32.8463 331.579C38.9546 380.761 95.6415 403.534 133.667 374.68Z" fill="url(#paint0_linear_2_461)" />
+                            <defs>
+                                <linearGradient id="paint0_linear_2_461" x1="339.356" y1="287.207" x2="86.1006" y2="36.2695" gradientUnits="userSpaceOnUse"><stop stop-color="#17ACFF" /><stop offset="1" stop-color="#1CF0DB" /></linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </main>
+            <footer class="site-footer">
+                <div class="site-footer__top">
+                    <div class="container">
+                        <div class="d-md-flex justify-content-md-between">
+                            <div class="ft-logo d-flex justify-content-between align-items-center align-items-md-start flex-column">
+                                <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/Elsa-logo.svg" alt width="200" height="60">
+                            </div>
+                            <div class="contact contact-right">
+                                <ul>
+                                    <li>
+                                        <a href="/cdn-cgi/l/email-protection#5a292f2a2a35282e1a3f36293b34352d743335"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-ft-mail.svg" alt="Email" width="32" height="32"><span class="text">support@elsanow.io</span></a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.google.com/maps/place/C%C3%B4ng+Ty+TNHH+Elsa/@10.789028,106.6712919,15z/data=!4m2!3m1!1s0x0:0x9982af4981a20ec5?sa=X&ved=2ahUKEwiD2NbMzvXlAhXkKqYKHRx7A1wQ_BIwCnoECBYQBg" target="_blank"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-ft-marker.svg" alt="Address" width="32" height="32"><span class="text">139 Old Orchard Dr, Los Gatos, CA 95032</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+        <script src="https://d1t11jpd823i7r.cloudfront.net/js/recorder.js"></script>
+        <script src="https://d1t11jpd823i7r.cloudfront.net/js/ConcatenateBlobs.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.7.13/vue.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vue-radial-progress@0.3.2/dist/vue-radial-progress.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jleskovar/vue-native-websocket@2.0.5/dist/build.min.js"></script>
+        <script src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/dist/js/kol-premium-en.js?v=1715672910"></script>
+    </body>
+</html>
