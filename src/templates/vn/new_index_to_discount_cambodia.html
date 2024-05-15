@@ -83,13 +83,180 @@
                 </section>
                 <section class="assessment-test">
                     <h2 class="section-title">Experience <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/Elsa-logo.svg" alt="ELSA" height="42"></h2>
-                    <div id="app" class="assessment-test__content"><div class="questionContainer"><header class="header-bar"><b>Pronunciation level</b> <div class="step-list"><div class="step current">Word</div>
-                    -
-                    <div class="step">Sentence</div>
-                    -
-                    <div class="step">Conversation</div></div></header> <div class="note"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/icon-micro.svg" alt=""> Say the following word to get feedback on your pronunciation</div> <div class="note">&nbsp;</div> <div class="sentence"><div class="title-container"><span>communication</span> </div></div> <div class="view-container"><div class="result-playback"><div class="playback"></div> <div style="display: inline-block; width: 30px;"></div> <div class="hearback disable"></div></div> <div title="Click to start recording!" class="recorder css-tooltip"><div style="width: 100%; height: 100%;"></div></div> <div class="footnote"><p>Click the mic to speak</p></div></div> <!----> <!----> <!----></div> <!----> <div class="quiz-completed" style="display: none;"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/assessment-thumb.png" alt="" width="300"> <p>Download the ELSA app to access the bank of 40k+ exercises, receive detailed feedback and personalized learning path from our AI.</p> <a href="#register" class="js-scroll common-btn btn-default">Sign-up now</a></div></div>
-                    <h2 class="section-footer"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/Elsa-logo.svg" alt="ELSA" height="42"> | This technology is developed by ELSA</h2>
-                </section>
+                    <div id="app" :class="(state == 'result') ? 'assessment-test__content no-background' : 'assessment-test__content'">
+                        <div class="questionContainer" v-if="state != 'complete' && step != 'conversation'" v-bind:key="sIndex">
+                            <header class="header-bar">
+                                <b>Pronunciation  level</b>
+                                <div class="step-list">
+                                    <div class="step" :class="(step == 'word')? 'current':''">Word</div>
+                                    -
+                                    <div class="step" :class="(step == 'sentence')? 'current':''">Sentence</div>
+                                    -
+                                    <div class="step" :class="(step == 'conversation')? 'current':''">Conversation</div>
+                                </div>
+                            </header>
+                
+                            <!-- question -->
+                            <div class="note" v-if="state == 'viewing' && step == 'word'"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/icon-micro.svg" alt="">  Say the following word to get feedback on your pronunciation</div>
+                            <div class="note" v-if="state == 'viewing' && step == 'sentence'"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/icon-micro.svg" alt="">  Say the following sentence to get feedback on your pronunciation</div>
+                            <div class="note" v-else-if="state == 'result'"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/icon-cursor.svg" alt="">  Click on the word to see detailed feedback</div>
+                            <div class="note" v-else>&nbsp;</div>
+                            <div class="sentence">
+                                <div class="title-container">
+                                    <span v-if="state != 'result'">[[ sentences[sIndex].text ]]</span>
+                                    <word-detail v-if="state == 'result'" v-for="(wordDetail, i) in detailFeedback[sIndex]" :word="wordDetail.word" :word-ipa="wordDetail.wordIpa" :details="wordDetail.details"></word-detail>
+                                </div>
+                            </div>
+                
+                            <div class="view-container" :class="(state == 'viewing')?'':'hidden'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback disable" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="recorder css-tooltip" title="Click to start recording!" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">
+                                    <elsa-speech :input="sentences[sIndex]" :is-active="speechActive" v-on:start="startRecording" v-on:result="scored" ref="speech"></elsa-speech>
+                                </div>
+                                <div class="footnote">
+                                    <p>Click the mic to speak</p>
+                                </div>
+                            </div>
+                
+                            <div class="play-container" v-if="state == 'playing'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback disable" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="recorder css-tooltip" v-on:click="stopRecording" title="Recording... Click to stop!"></div>
+                                <div class="footnote">
+                                    <p>Click the mic to speak</p>
+                                </div>
+                            </div>
+                
+                            <div class="finish-container" v-if="state == 'finish'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback disable" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="recorder" title="Processing...">
+                                    <img src="https://d1t11jpd823i7r.cloudfront.net/assessment/button/waiting.gif" alt="loading">
+                                </div>
+                            </div>
+                
+                            <div class="resultContainer" v-if="state == 'result'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="result">
+                                    <img :src="level.thumb" alt="" width="40" height="40">
+                                    <div class="text">
+                                        <div class="level" :class="level.color">[[level.level]]</div>
+                                        <div class="percent">You sound [[completedSteps]]% like a native speaker!</div>
+                                    </div>
+                                </div>
+                                <!--Footer: navigation and progress-->
+                                <footer>
+                                    <!--pagination-->
+                                    <nav class="pagination" role="navigation" aria-label="pagination">
+                                        <!-- back button -->
+                                        <!-- next button -->
+                                        <div id="btncontinue" class="continue common-btn btn-outline" v-on:click="retry();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Try again</div>
+                                        <div id="btnretry" class="retry common-btn btn-default" v-on:click="next();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Next</div>
+                                    </nav>
+                                    <!--/pagination-->
+                                </footer>
+                                <!--/Footer-->
+                            </div>
+                        </div>
+                        <div class="conversation-container" v-if="state != 'complete' && step == 'conversation'">
+                            <header class="header-bar">
+                                <b>Pronunciation  level</b>
+                                <div class="step-list">
+                                    <div class="step" :class="(step == 'word')? 'current':''">Word</div>
+                                    -
+                                    <div class="step" :class="(step == 'sentence')? 'current':''">Sentence</div>
+                                    -
+                                    <div class="step" :class="(step == 'conversation')? 'current':''">Conversation</div>
+                                </div>
+                            </header>
+                            <div :class="{'image-blurred-edge':conversationPos > 0}">
+                                <div class="chat-box" id="chat-box" ref="chatbox">
+                                    <div class="qna-item" v-for="(p, i) in conversationSpeech">
+                                        <div v-show="i <= conversationPos">
+                                            <chat-message :audio_disabled="!(activeButton == '')" :data="p" :playback_audio="p.audio_url"  :icon="icon_elsa" :right_avatar="false" />
+                                        </div>
+                
+                                        <div v-show="show_user_chat(i)">
+                                            <chat-message
+                                                :audio_disabled="!(activeButton == '')"
+                                                :score="userResults[i + 2]?.nativeness_score_percentage_user"
+                                                :hearback_audio="userResponses[i + 2]" :playback_audio="sentences[i + 2]?.audio_url"
+                                                :data="detailFeedback[i + 2] || sentences[i + 2]"
+                                                :icon="icon_user" :right_avatar="true"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                
+                            <div class="view-container" :class="(state == 'viewing')?'':'hidden'">
+                                <div class="recorder css-tooltip" title="Click to start recording!" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">
+                                    <elsa-speech :input="sentences[sIndex]" :is-active="speechActive" v-on:start="startRecording" v-on:result="scored" ref="speech"></elsa-speech>
+                                </div>
+                                <div class="footnote">
+                                    <p>Click the mic to speak</p>
+                                </div>
+                            </div>
+                
+                            <div class="play-container" v-if="state == 'playing'">
+                                <div class="recorder css-tooltip" v-on:click="stopRecording" title="Recording... Click to stop!"></div>
+                                <div class="footnote">
+                                    <p>Click the mic to speak</p>
+                                </div>
+                            </div>
+                
+                            <div class="finish-container" v-if="state == 'finish'">
+                                <div class="recorder" title="Processing...">
+                                    <img src="https://d1t11jpd823i7r.cloudfront.net/assessment/button/waiting.gif" alt="loading">
+                                </div>
+                                <div class="footnote">
+                                    <p>Click the mic to speak</p>
+                                </div>
+                            </div>
+                
+                            <div v-if="state == 'result' && sIndex < sentences.length - 1">
+                                <div class="nextContainer">
+                                    <div class="recorder css-tooltip" title="Click to start recording!" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">
+                                        <elsa-speech :input="sentences[sIndex]" :is-active="speechActive" v-on:start="startRecording" v-on:result="scored" ref="speech"></elsa-speech>
+                                    </div>
+                                    <div class="common-btn btn-default" v-on:click="next();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Next</div>
+                                </div>
+                                <div class="footnote">
+                                    <p>Click the mic to speak</p>
+                                </div>
+                            </div>
+                
+                            <div class="resultContainer" v-if="state == 'result' && sIndex == sentences.length - 1">
+                                <footer>
+                                    <nav class="pagination" role="navigation" aria-label="pagination">
+                                        <div id="btncontinue" class="continue common-btn btn-outline" v-on:click="retry_conversation();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Retry</div>
+                                        <div id="btnretry" class="retry common-btn btn-default" v-on:click="next();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Finish</div>
+                                    </nav>
+                                </footer>
+                            </div>
+                        </div>
+                        <div class="quiz-completed" v-show="state == 'complete'" v-bind:key="sIndex">
+                            <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium/images/assessment/assessment-thumb.png" alt="" width="300">
+                            <p>Download the ELSA app to access the bank of 40k+ exercises, receive detailed feedback and personalized learning path from our AI.</p>
+                            <a href="#register" class="js-scroll common-btn btn-default">Sign-up now</a>
+                        </div>
+                    </div>
+                
+                    <h2 class="section-footer"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/Elsa-logo.svg" alt="ELSA" height="42">  |  This technology is developed by ELSA</h2>
+                </section>                
                 <div class="container">
                     <div class="premium-feature">
                         <h2 class="title text-center"><span class="premium-feature__badge">What's included in <img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/elsa-premium.png" width="282" alt="ELSA Premium"></span></h2>
@@ -504,6 +671,6 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.7.13/vue.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/vue-radial-progress@0.3.2/dist/vue-radial-progress.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@jleskovar/vue-native-websocket@2.0.5/dist/build.min.js"></script>
-        <script src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/dist/js/kol-premium-en.js?v=1715672910"></script>
+        <script src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/dist/js/kol-premium-en.js"></script>
     </body>
 </html>
