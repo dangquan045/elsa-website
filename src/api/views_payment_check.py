@@ -460,7 +460,7 @@ class Rerun2c2pIndo(My2C2PNotifyID):
 class VNPaymentFailCases(View):
     _models = PaymentFailCases
     _template = 'vn/payment_fail_cases.html'
-    title = 'VN Payment fail cases'
+    title = 'Payment fail cases management'
     description = 'Payment fail cases'
 
     def query(self):
