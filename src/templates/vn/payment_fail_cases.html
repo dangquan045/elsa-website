@@ -77,6 +77,7 @@
                         <th>Method</th>
                         <th>Email</th>
                         <th>Phone</th>
+                        <th>Amount</th>
                         <th>Error</th>
                         <th>Actions</th>
                     </thead>
@@ -90,10 +91,11 @@
                             <td>{{ row.email }}</td>
                             {% for key, value in row.data.items %} 
                             <td>{{ value.phone }}</td>
+                            <td>{{ value.amount }}</td>
                             <td><span class="label label-danger">{{ row.message }}</span> </td>
                             <td>
                                 {% if row.method == 'id2cp2' and value.respCode == '4093' %}
-                                <a id="rerun-2c2p" class="btn btn-warning" href="/api/rerun/2c2p-indo?order_id={{ row.tx }}&amount={{ value.amount }}&currency=IDR">Re-run</a>
+                                <a id="rerun-2c2p" class="btn btn-warning" href="/api/rerun/2c2p-indo?order_id={{ row.tx }}&amount={{ value.amount|floatformat:1 }}&currency=IDR">Re-run</a>
                                 {% endif %}
                             </td>
                             {% endfor %}

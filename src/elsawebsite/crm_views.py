@@ -91,11 +91,17 @@ class BaseLeadView(BasePaymentMultiVN):
                 'combo_id': combo_obj.id,
             }
         else:
-            discount_first = self.get_first_discount_membership_info_dict(membership,
+            try:
+                if site_code:
+                    discount_first = self.get_prices_catalog(site_code, membership)
+                else:
+                    discount_first = self.get_first_discount_membership_info_dict(membership,
+                                                                            discount_code=discount_code,
+                                                                            currency=currency)
+            except:
+                discount_first = self.get_first_discount_membership_info_dict(membership,
                                                                           discount_code=discount_code,
                                                                           currency=currency)
-            if site_code:
-                discount_first = self.get_prices_catalog(site_code, membership)
             order_description = discount_first['order_description']
             list_packages = discount_first['list_packages']
             amount_order = discount_first['discount_price']
