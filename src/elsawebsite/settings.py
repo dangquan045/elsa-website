@@ -399,6 +399,8 @@ LANGUAGES = (
     ('br', _('Brazilian')),
     ('pt', _('Portuguese')),
     ('fr', _('Français')),
+    ('zh-cn', _('简体中文')),
+    ('zh-tw', _('繁體中文')),
     # ('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
@@ -695,5 +697,6 @@ CRM_IDR_VND_RATIO = 1.59
 CRM_TWD_VND_RATIO = 768.57
 CRM_PHP_VND_RATIO = 440.74
 CRM_SGD_VND_RATIO = 18343.15
+CRM_HKD_VND_RATIO = 3247.67
 YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
 SMS_ALPHANUMERIC_SENDER_IDS = os.getenv('SMS_ALPHANUMERIC_SENDER_IDS', 'ELSASPEAK')
