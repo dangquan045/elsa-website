@@ -722,7 +722,7 @@ class CRMInsertLeadFake(View):
                                 _amount = amount / quantity
                                 pre_data = {
                                     "Created_By": "ELSA VIETNAM",
-                                    "Package_Name": package_name,
+                                    "Package_Name": package_name.replace('_', ' ').title(),
                                     "Price": round(_amount, 2),
                                     "Quantity": quantity,
                                     "Total_Amount": amount
