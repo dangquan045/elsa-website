@@ -115,7 +115,7 @@
                         {% if note %}
                             <h3>{{ note }}</h3>
                         {% else %}
-                            <h3>Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device</h3>
+                            <h3>{% trans 'Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device' %}</h3>
                         {% endif %}
                         <li style="display: flex; justify-content: space-evenly;">
                             <a class="nav-link py-2 px-md-0 m-4" href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
@@ -126,7 +126,7 @@
                                 <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
                             </a>
                         </li>
-                        <h5><a target="_blank" href="https://www.youtube.com/watch?v=y47q6wwvGwA">How to login to my account?</a></h5>
+                        <h5><a target="_blank" href="https://www.youtube.com/watch?v=y47q6wwvGwA">{% trans 'How to login to my account?' %}</a></h5>
                     </div> 
                 </div>
             </div>

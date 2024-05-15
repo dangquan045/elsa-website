@@ -399,6 +399,8 @@ LANGUAGES = (
     ('br', _('Brazilian')),
     ('pt', _('Portuguese')),
     ('fr', _('Français')),
+    ('zh-cn', _('简体中文')),
+    ('zh-tw', _('繁體中文')),
     # ('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
