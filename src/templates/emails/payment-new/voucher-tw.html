@@ -848,10 +848,12 @@
                                                                                     width>
                                                                                     <tbody>
                                                                                       <tr>
-                                                                                        <td align="center"
-                                                                                          name="sclwdgtimges"
-                                                                                          style="border: none;padding: 0px;margin: 0px;padding-bottom: 6px;"
-                                                                                          valign="middle"> <a
+																																												<td align="center"
+																																												name="sclwdgtimges"
+																																												style="border: none;padding: 0px;margin: 0px;padding-bottom: 6px;"
+																																												valign="middle"> 
+																																												{% if country == 'TW' %}
+																																													<a
                                                                                             href="https://www.facebook.com/elsaspeaktw"
                                                                                             style="text-decoration:underline;display: block;font-size: 1px;"
                                                                                             target="_blank"><img
@@ -859,21 +861,47 @@
                                                                                               src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_6_1659434987212_zcsclwgtfb5.png"
                                                                                               style="border: 0px; margin: 0px; outline: none; text-decoration: none; width: 25px; height: 25px;"
                                                                                               vspace="10"
-                                                                                              width="35"></a> </td>
+                                                                                              width="35"></a> 
+																																												{% else %}
+																																															<a
+																																																href="https://www.facebook.com/elsaspeak"
+																																																style="text-decoration:underline;display: block;font-size: 1px;"
+																																																target="_blank"><img
+																																																	alt="Facebook" height="35"
+																																																	src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_6_1659434987212_zcsclwgtfb5.png"
+																																																	style="border: 0px; margin: 0px; outline: none; text-decoration: none; width: 25px; height: 25px;"
+																																																	vspace="10"
+																																																	width="35"></a> 
+																																												{% endif %}
+																																												</td>
                                                                                       </tr>
                                                                                       <tr>
                                                                                         <td align="center"
                                                                                           name="sclwdgtcaptns"
                                                                                           style="border:none;padding: 0px;margin: 0px;"
-                                                                                          valign="middle"><a
-                                                                                            href="https://www.facebook.com/elsaspeaktw"
-                                                                                            style="display: block;font-size: 1px;font-weight: normal;line-height: normal;text-align: center;text-decoration: none;"
-                                                                                            target="_blank">
-                                                                                            <p fntname="Arial"
-                                                                                              fntsze="8"
-                                                                                              style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: normal; font-family: Arial, Helvetica, sans-serif; color: rgb(27, 107, 189); font-size: 8pt; direction: rtl;">
-                                                                                              Facebook</p>
-                                                                                          </a> </td>
+                                                                                          valign="middle">
+																																													{% if country == 'TW' %}
+																																														<a
+																																															href="https://www.facebook.com/elsaspeaktw"
+																																															style="display: block;font-size: 1px;font-weight: normal;line-height: normal;text-align: center;text-decoration: none;"
+																																															target="_blank">
+																																															<p fntname="Arial"
+																																																fntsze="8"
+																																																style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: normal; font-family: Arial, Helvetica, sans-serif; color: rgb(27, 107, 189); font-size: 8pt; direction: rtl;">
+																																																Facebook</p>
+																																														</a> 
+																																													{% else %}
+																																														<a
+																																															href="https://www.facebook.com/elsaspeak"
+																																															style="display: block;font-size: 1px;font-weight: normal;line-height: normal;text-align: center;text-decoration: none;"
+																																															target="_blank">
+																																															<p fntname="Arial"
+																																																fntsze="8"
+																																																style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: normal; font-family: Arial, Helvetica, sans-serif; color: rgb(27, 107, 189); font-size: 8pt; direction: rtl;">
+																																																Facebook</p>
+																																														</a> 
+																																													{% endif %}
+																																												</td>
                                                                                       </tr>
                                                                                     </tbody>
                                                                                   </table>
