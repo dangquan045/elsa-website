@@ -31,6 +31,7 @@ from django.contrib.auth import views as auth_views
 
 from elsawebsite.payment import vietnam_payment
 from elsawebsite.urls_account import RedeemPromoCodeRedirectTo
+from influencers import views as influencer_views
 
 logger = logging.getLogger('django.request')
 
@@ -77,7 +78,7 @@ urlpatterns = [
     url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
     url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
     url(r"^terms$", views.TermsView.as_view(), name="terms"),
-    url(r"^ $", views.TermsViView.as_view(), name="terms"),
+    url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
     # url(r"^test$", views.Test.as_view(), name="test"),
     url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
@@ -102,7 +103,9 @@ urlpatterns = [
 
     # ---- redirect
     url(r"^redeem$", RedeemPromoCodeRedirectTo.as_view(), name="redeem"),
-
+    url(r"^ja/$", influencer_views.JapanHomePageView.as_view(), name="home-ja"),
+    url(r"^en/$", views.Home.as_view(), name="home-en"),
+    url(r"^$", views.Home.as_view(), name="home")
 ]
 
 
@@ -141,7 +144,7 @@ urlpatterns += i18n_patterns(
     url(r'^admin/login/?$', AdminLoginView.as_view(), name='admin-login'),
     url(r'^admin/dev-login/?$', admin.site.login, name='default-admin-login'),
     url(r'^admin/', admin.site.urls),
-    url(r"^$", views.Home.as_view(), name="home"),
+    # url(r"^$", views.Home.as_view(), name="home"),
     url(r"^home$", views.Home.as_view(), name="home2"),
     url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
     url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
@@ -170,7 +173,7 @@ urlpatterns += i18n_patterns(
     url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-
+# urlpatterns.append(url(r"^ja/$", influencer_views.JapanHomePageView.as_view(), name="home-ja"))
 # admin reset password
 # urlpatterns += [
 #     url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),

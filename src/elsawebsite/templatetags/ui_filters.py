@@ -313,3 +313,10 @@ def to_package_description(package):
 @register.filter()
 def startswith(text, starts):
     return text.startswith(starts)
+
+@register.filter()
+def remove_description(string):
+  """
+  Removes the part of the string after the first opening parenthesis.
+  """
+  return string[:string.find("(")] if "(" in string else string

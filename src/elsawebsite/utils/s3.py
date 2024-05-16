@@ -56,6 +56,10 @@ def set_cache_json(key, value):
         mem_cache.hmset(key, value)
 
 
+def increase_1_json(key, field):
+    return mem_cache.hincrby(key, field)
+
+
 def get_cache_json(key):
     return mem_cache.hgetall(key) or {}
 
@@ -282,6 +286,16 @@ def get_file(filename, bucket, key):
         except:
             logger.exception('s3 config bad json')
             return {}
+
+
+def upload_to_s3(bucket_name, object_key, data):
+    try:
+        response = s3.put_object(Body=data, Bucket=bucket_name, Key=object_key)
+        return True
+    except Exception:
+        logger.exception(f"upload_to_s3")
+        return False
+
 
 
 try:

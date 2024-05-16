@@ -104,11 +104,13 @@ class DiscountCode(models.Model):
     three_months_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     lifetime_membership_ai_role_play_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    lifetime_membership_combo_elsa_pro_ai_role_play_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     three_months_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     one_year_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_membership_ai_role_play_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    lifetime_membership_combo_elsa_pro_ai_role_play_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     combo_ielts_band_6_7_9_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
@@ -220,6 +222,7 @@ class DiscountCode(models.Model):
             'three_months_credit_premium': [self.three_months_premium_percent, self.three_months_premium_money],
             'one_year_credit_premium': [self.one_year_premium_percent, self.one_year_premium_money],
             'lifetime_membership_ai_role_play_sa': [self.lifetime_membership_ai_role_play_sa_percent, self.lifetime_membership_ai_role_play_sa_money],
+            'lifetime_membership_combo_elsa_pro_ai_role_play_sa': [self.lifetime_membership_combo_elsa_pro_ai_role_play_sa_percent, self.lifetime_membership_combo_elsa_pro_ai_role_play_sa_money],
             # --------
             'one_year_credit_sa': [self.one_year_sa_percent, self.one_year_sa_money],
             'six_months_credit_sa': [self.six_months_sa_percent, self.six_months_sa_money],

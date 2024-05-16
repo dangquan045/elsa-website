@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: lokalise.com\n"
+"Project-Id-Version: web-staging\n"
+"PO-Revision-Date: 2024-05-10 04:07\n"
+"Last-Translator: lokalise.com\n"
+"Language-Team: lokalise.com\n\n"
+"Language: zh_TW\n"
+
+msgid "Invalid captcha"
+msgstr "驗證碼無效"
+
+msgid "Welcome to Elsa!"
+msgstr "歡迎來到ELSA!"
+
+msgid "FAQs"
+msgstr "常見問題"
+
+msgid "Languages:"
+msgstr "語言"
+
+msgid "Home"
+msgstr "首頁"
+
+msgid "Login"
+msgstr "登入"
+
+msgid "Login with facebook"
+msgstr "使用 Facebook 登入"
+
+msgid "Email"
+msgstr "電子郵件"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Forgot your password?"
+msgstr "忘記密碼？"
+
+msgid "Log In"
+msgstr "登入"
+
+msgid "Sign Up"
+msgstr "註冊"
+
+msgid "Welcome! Sign up now to start learning!"
+msgstr "歡迎！立即註冊開始學習！"
+
+msgid "Sign up with facebook"
+msgstr "使用 Facebook 註冊"
+
+msgid "Your name"
+msgstr "您的姓名"
+
+msgid "Your email"
+msgstr "您的電子郵件"
+
+msgid "Confirm your email"
+msgstr "確認您的電子郵件"
+
+msgid "Your password"
+msgstr "您的密碼"
+
+msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
+msgstr "註冊即表示您同意我們的<a href=\"/terms\">服務條款。</a>"
+
+msgid "Enter your code here"
+msgstr "在此輸入您的代碼"
+
+msgid "Redeem"
+msgstr "兌換"
+
+msgid "Login with Google"
+msgstr "使用 Google 登入"
+
+msgid "Login with Apple"
+msgstr "使用 Apple 登入"
+
+msgid "Sign up with Google"
+msgstr "使用 Google 註冊"
+
+msgid "Sign up with Apple"
+msgstr "使用 Apple 註冊"
+
+msgid "Loading"
+msgstr "載入中"
+
+msgid "Have a voucher? Redeem it here!"
+msgstr "您有優惠代碼嗎？在此兌換。"
+
+msgid "Voucher Code: "
+msgstr "優惠代碼："
+
+msgid "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
+msgstr "您好！此網頁僅供代碼兌換使用。若要訪問您的 ELSA 帳戶並學習，請在您的移動設備上安裝 ELSA 應用程式。"
+
+msgid "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
+msgstr "備註：您的代碼是否已自動兌換？如果是，您將無法再次兌換代碼。請嘗試下載 ELSA 應用程式並登入您的帳戶進行學習。"
+
+msgid "How to login to my account?"
+msgstr "如何登入我的帳戶？"
+
+msgid "Invalid Code or expired %(voucher)s"
+msgstr "代碼 %(voucher)s 無效或已過期。"

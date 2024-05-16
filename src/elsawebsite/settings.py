@@ -105,9 +105,15 @@ NEW_VOUCHER_CREATION_URL = os.getenv('NEW_VOUCHER_CREATION_URL')
 VOUCHER_ELSA_ACCESS = os.getenv('VOUCHER_ELSA_ACCESS')
 VOUCHER_SECRET_KEY = os.getenv('VOUCHER_SECRET_KEY')
 
+SS_SERVER_URL = os.getenv('SS_SERVER_URL')
+AI_TUTOR_SERVER_URL = os.getenv('AI_TUTOR_SERVER_URL')
+AI_API_GATEWAY = os.getenv('AI_API_GATEWAY')
+AI_EXTERNAL_API_KEY = os.getenv('AI_EXTERNAL_API_KEY')
 # x access tokens
 PRODUCTION_TOKEN = os.getenv('PRODUCTION_TOKEN')
 DEVELOPMENT_TOKEN = os.getenv('DEVELOPMENT_TOKEN')
+
+GG_SERVICE_ACCOUNT = os.getenv('GG_SERVICE_ACCOUNT', 'e30=')
 # Application definition
 
 INSTALLED_APPS = [
@@ -180,13 +186,15 @@ CORS_ORIGIN_WHITELIST = [
     "https://partner.elsaspeak.com",
     "https://dashboard-stag.elsaspeak.biz",
     "https://checkout-stag.elsanow.co",
-    # "http://localhost:8000",
+    "https://elsa-ai-stag.elsanow.co",
+    "https://elsa-ai.elsanow.co"
     # "http://127.0.0.1:5500",
 ]
 
 CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://\w+\.elsaspeak\.com$",
     r"^https://\w+\.elsanow\.io$",
+    r"^https://\w+\.elsanow\.co$"
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"
@@ -346,7 +354,7 @@ LOGGING = {
 # if not DEBUG and not LOGDNA_ENABLED:
 # 	LOGGING['handlers'].pop('logdna')
 # 	LOGGING['loggers'].pop('')
-ALLOW_LOGGING_SCOPES = ['payment', 'client-payment', 'login', 'api']
+ALLOW_LOGGING_SCOPES = ['payment', 'client-payment', 'login', 'api', 'api_client']
 
 sentry_sdk.init(
     dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
@@ -392,6 +400,8 @@ LANGUAGES = (
     ('br', _('Brazilian')),
     ('pt', _('Portuguese')),
     ('fr', _('Français')),
+    ('zh-cn', _('简体中文')),
+    ('zh-tw', _('繁體中文')),
     # ('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
@@ -556,7 +566,9 @@ if ELSA_STAGE == 'staging':
     SESSION_COOKIE_DOMAIN = 'web-stag.elsanow.co'
     CORS_ORIGIN_WHITELIST.extend([
         "https://vn-stag.elsaspeak.com",
-        'https://elsaspeak.com'
+        'https://elsaspeak.com',
+        'https://elsa-ai-stag.elsanow.co',
+        'https://elsa-ai.elsanow.co'
     ])
 if ELSA_STAGE == 'development':
     DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')

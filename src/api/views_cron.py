@@ -345,7 +345,10 @@ class PaypalCron(PayPal):
                                             device, settings.PAYPAL_METHOD, payment_info, language=language)
 
         row.voucher = ','.join(voucher_list)
-        row.save()
+        try:
+            row.save()
+        except:
+            logger.exception('save paypal voucher')
 
         is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
         self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,

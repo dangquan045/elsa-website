@@ -1,0 +1,285 @@
+<style>
+    .course-section {
+        background-color: #f5f5f5;
+        padding: 60px 0 110px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .course-container {
+        display: flex;
+        max-width: 1264px;
+        width: 100%;
+        flex-direction: row;
+        gap: 48px;
+    }
+    
+    .course-image {
+        flex: 0 0 50%;
+        padding: 15px;
+    }
+    
+    .course-image__img {
+        width: 26.5%;
+    }
+    
+    .course-content {
+        flex: 1;
+        padding: 15px;
+        position: relative;
+    }
+    
+    .course-content .saperator {
+        width: 120px;
+        height: 10px;
+        background: linear-gradient(90deg, #BA50FD 0%, #8344F5 100%);
+        margin-bottom: 20px;
+    }
+    
+    .course-title {
+        color: #000;
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 150%; /* 72px */
+        margin: 36px 0;
+    }
+    
+    .course-title span {
+        font-size: 40px;
+    }
+    
+    .course-description {
+        color: #000;
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 190%; /* 60.8px */
+        margin: 32px 0 14px 0;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .course-description2 {
+        color: #000;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 190%;
+        margin: 16px 0 50px 0;
+    }
+    
+    .course-benefits {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .course-benefit {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .course-benefit i {
+        color: #f2994a;
+        margin-right: 10px;
+        font-size: 18px;
+    }
+    
+    .course-benefit span {
+        font-size: 16px;
+        color: #333;
+    }
+    
+    .course-button {
+        display: inline-block;
+        padding: 15px 30px;
+        background-color: #f2994a;
+        color: #fff;
+        font-size: 16px;
+        text-decoration: none;
+        border: none;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .course-button:hover {
+        background-color: #e68a3a;
+    }
+    
+    .app-icons {
+        display: flex;
+        justify-content: flex-start;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .app-icons img {
+        width: 177px;
+    }
+    
+    .course-ai-box { 
+        display: inline-flex;
+        justify-content: center;
+        width: max-content;
+        padding: 0 16px;
+        margin-right: 12px;
+        flex-shrink: 0;
+        background: #221C69;
+        color: #FFF;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 190%; /* 53.2px */
+    }
+    .green-line3 {
+        width: 80%;
+        height: 17px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 446px;
+    }
+    .course__mobile {
+        display: none;
+    }
+    
+    @media (max-width: 1220px) {
+        .course-section {
+            padding: 54px 16px;
+        }
+        .green-line3 {
+            width: 94%;
+            bottom: 404px;
+        }
+        .course-image__img {
+            width: 28.5%;
+        }
+        .course-title {
+            font-size: 36px;
+        }
+        .course-description {
+            font-size: 28px;
+        }
+        .course-description2 {
+            font-size: 24px;
+        }
+        .course-ai-box {
+            font-size: 24px;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .course-container {
+            gap: 20px;
+        }
+        .green-line3 {
+            width: 87%;
+            bottom: 358px;
+        }
+        .course-image__img {
+            width: 35.5%;
+        }
+        .course-title {
+            font-size: 24px;
+        }
+        .course-title span {
+            font-size: 25px;
+        }
+        .course-description {
+            font-size: 18px;
+        }
+        .course-description2 {
+            font-size: 18px;
+        }
+        .course-ai-box {
+            font-size: 18px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .course-container {
+            flex-direction: column;
+            align-items: center;
+        }
+        .course-image {
+            flex: 0 0 100%;
+        }
+        .course-content {
+            flex: 1;
+            padding: 0 32px;
+            text-align: center;
+        }
+        .green-line3 {
+            width: 100%;
+            bottom: 300px;
+        }
+        .course-title {
+            font-size: 20px;
+            margin: 0;
+        }
+        .course-title span {
+            font-size: 20px;
+        }
+        .course-description {
+            font-size: 16px;
+            margin: 0;
+            padding: 0 28px;
+        }
+        .course-description2 {
+            font-size: 16px;
+            margin: 0 0 20px 0;
+        }
+        .course-ai-box {
+            font-size: 16px;
+            padding: 0;
+            background: none;
+            color: black;
+            margin: 0;
+        }
+        .app-icons {
+            justify-content: center;
+        }
+        .app-icons img {
+            width: 150px;
+        }
+        .course__mobile {
+            display: block;
+        }
+        .course__desktop {
+            display: none;
+        }
+    }
+    </style>
+    
+    <section class="course-section">
+    <div class="course-container">
+        <h2 class="course-title course__mobile">AI<span>英会話アプリ</span>「ELSA Speak」<span>とは</span></h2>
+        <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-app-2.png " alt="ELSA Course Preview" class="course-image__img">
+        <div class="course-content">
+            <h2 class="course-title course__desktop">AI<span>英会話アプリ</span>「ELSA Speak」<span>とは</span></h2>
+            <div class="saperator course__desktop"></div>
+            <div class="green-line3 course__desktop"></div>
+            <p class="course-description">
+                Googleが出資した最先端のAI英会話アプリです！<br>
+                英会話に特化したAI機能で、<br>
+                月1780円の低価格使い放題を実現。
+            </p>
+            <span class="course-ai-box">AI英会話<span class="course__mobile">&nbsp;/&nbsp;</span></span>
+            <span class="course-ai-box">AI発音矯正<span  class="course__mobile">&nbsp;/&nbsp;</span></span>
+            <span class="course-ai-box">AIスピーチ分析</span>
+            <p class="course-description2">これら3つの機能で、いつでも、どこでも、何度でも、1人で
+                実践でつかえる英会話の練習ができてしまいます！</p>
+            <div class="app-icons">
+                <a href="https://elsaspeak.onelink.me/A06P/8pv00e0x" class="app-download-CTA-jp" id="app-store" target="_blank">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/app-store-japan.png">
+                </a>
+                <a href="https://elsaspeak.onelink.me/l4WW/rod18jho" class="app-download-CTA-jp" id="google-play" class="mlll-15" target="_blank">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/play-store-japan.png">
+                </a>
+            </div>
+        </div>
+    </div>
+    </section>

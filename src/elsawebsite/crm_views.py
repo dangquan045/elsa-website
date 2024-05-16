@@ -76,7 +76,7 @@ class BaseLeadView(BasePaymentMultiVN):
         search = request.POST.get('search', self.get_referrer(request))
         return self.search_to_json(search)
 
-    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD', combo_obj=None, global_configuration=None):
+    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, site_code, crm_type='LEAD', combo_obj=None, global_configuration=None):
         list_packages = []
         if re.search( r'(?<!\d)0 x', membership ):
             membership = membership.replace("0 x ", "")
@@ -91,7 +91,15 @@ class BaseLeadView(BasePaymentMultiVN):
                 'combo_id': combo_obj.id,
             }
         else:
-            discount_first = self.get_first_discount_membership_info_dict(membership,
+            try:
+                if site_code:
+                    discount_first = self.get_prices_catalog(site_code, membership)
+                else:
+                    discount_first = self.get_first_discount_membership_info_dict(membership,
+                                                                            discount_code=discount_code,
+                                                                            currency=currency)
+            except:
+                discount_first = self.get_first_discount_membership_info_dict(membership,
                                                                           discount_code=discount_code,
                                                                           currency=currency)
             order_description = discount_first['order_description']
@@ -256,6 +264,7 @@ class BaseLeadView(BasePaymentMultiVN):
         _email = request.POST.get('email', '')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
+        site_code = request.POST.get('site_code', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         discount_code = request.POST.get('discount_code', self.prefix_default)
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
@@ -282,7 +291,7 @@ class BaseLeadView(BasePaymentMultiVN):
             url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, tmp)
             return HttpResponseRedirect(url)
 
-        return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id,
+        return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id, site_code,
                            crm_type='LEAD', combo_obj=combo_obj,
                            global_configuration=global_configuration)
 
@@ -327,78 +336,6 @@ class BaseLeadView(BasePaymentMultiVN):
                 query_string = f'{query_string}&{key}={param_map[key]}'
         url = f'/payment/quantity-payment?{query_string}&error={message}'
         return url
-
-    # def crm_handler(self, request, name, _email, phone, membership, lead_source, discount_code, currency,
-    #                 request_id=None,
-    #                 combo_obj=None,
-    #                 support_other_currencies=False):
-    #     facebook_adset = request.POST.get('facebook_adset', '')
-    #     gclid_field = request.POST.get('gclid_field', '')
-    #     utm_source = request.POST.get('source')
-    #     utm_campaign = request.POST.get('campaign', '')
-    #     utm_content = request.POST.get('content', '')
-    #     utm_term = request.POST.get('term', '')
-    #     # -----------------------------
-    #     # Step 1: get amount dict (key: membership - value: price)
-    #     if combo_obj is not None:
-    #         order_description, amount_order = combo_obj.get_total_info()
-    #         amount_dict = combo_obj.get_amount_dict()
-    #         currency = combo_obj.combo_currency
-    #     else:
-    #         order_description, amount_order, _currency = \
-    #             self.get_first_discount_amount_and_description_and_currency(membership,
-    #                                                                         discount_code=discount_code,
-    #                                                                         currency=currency)
-    #         currency = _currency
-    #         amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
-    #     if currency != 'vnd' and not support_other_currencies:
-    #         raise ValueError(f"Sorry, the currency '{currency}' is not supported")
-    #     if currency != 'vnd':
-    #         if currency == 'thb':
-    #             _ratio = 631.16
-    #         else:
-    #             _ratio = self.get_cc_ration(currency, 'VND')
-    #         amount_order = int(amount_order * _ratio)
-    #         _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
-    #         amount_dict = _tmp
-    #     # -----------------------------
-    #     # Step 2: CRM params: new_param, order_info, query_dict, post_data
-    #     new_param = {
-    #         'campaign_id': request.POST.get('campaign_id'),
-    #         'adset_id': request.POST.get('adset_id'),
-    #         'ads_id': request.POST.get('ad_id'),
-    #         'Amount': amount_order,
-    #         'Package_Name': order_description.upper(),
-    #         'Discount_Code_Selling_Price': discount_code,
-    #     }
-    #     order_info = {
-    #         'Lead_source': lead_source,
-    #         'Discount_Code': discount_code,
-    #         'Amount': amount_order,
-    #         'Package': membership,
-    #         'quantity_package': membership,
-    #         'amount_dict': amount_dict,
-    #         'Package_Name': order_description.upper(),
-    #         'Currency': 'VND',
-    #     }
-    #     if combo_obj is not None:
-    #         order_info['combo'] = combo_obj.id
-    #         order_info['combo_name'] = combo_obj.combo_name
-    #     _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-    #                                                          _email) else _email
-    #
-    #     query_dict = self.get_query_dict(request)
-    #     post_data = request.POST.dict()
-    #     cookie = request.COOKIES
-    #     cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
-    #     cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
-    #     # -----------------------------
-    #     # Step 3: save lead db and CRM
-    #     self.save_lead(request, name, phone, _email, lead_source, membership,
-    #                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-    #                    post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
-    #                    request_id=request_id,
-    #                    **new_param)
 
     @staticmethod
     def create_lead_database(name, phone, email, lead_source, membership,
@@ -694,6 +631,142 @@ class BaseLeadView(BasePaymentMultiVN):
                 return unused_money_req
         return 0
 
+    @staticmethod
+    def get_catalog_json_paywall(page_id, country='vn', lang='vi'):
+        url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}'
+        res = requests.get(url)
+        if res.status_code != 200:
+            return {}
+        return res.json()
+    
+    def get_prices_from_json_paywall(self, catalog_json_paywall, lang='vi', country='VN'):
+        prices = {
+            "version": "catalog",
+            "lang": lang,
+            "country": country,
+            "discount_code": "",
+            "currency": "usd",
+            "base_prices": {},
+            "discount_percent": {},
+            "first_cycle_percent": {},
+            "discount_prices": {},
+            "first_cycle_prices": {},
+            "trial_period_days": {},
+            "usd": {},
+            "base_usd": {},
+            "interface": {
+            },
+            "product_type": {}
+        }
+
+        catalogs = catalog_json_paywall.get('catalogs', [])
+        for item in catalogs:
+            variants = item.get('variants')
+            if variants is not None:
+                for v in variants:
+                    source_package = v['extra']['source_package']
+                    prices['interface'][source_package] = v['interface']
+                    prices['product_type'][source_package] = v['product_type']
+                    prices['currency'] = v['currency']
+                    prices['base_prices'][source_package] = v['base_price']
+                    prices['discount_prices'][source_package] = v['price']
+                    prices['discount_percent'][source_package] = v['discount_percent']
+                    prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
+                    prices['first_cycle_prices'][source_package] = v['first_cycle_price']
+                    prices['trial_period_days'][source_package] = v['trial_period_days']
+                    prices['discount_code'] = v['code'].upper()
+        # convert usd
+        prices = s3.update_usd_to_product_data(prices)
+        return prices
+
+    def get_membership_info_from_catalog(self, membership, prices_catalog):
+        order_description = prices_catalog['interface'].get(membership).get('package_name')
+        if membership in prices_catalog['first_cycle_percent']:
+            first_cycle_percent = prices_catalog['discount_percent'][membership]
+        else:
+            first_cycle_percent = 0
+
+        if membership in prices_catalog['first_cycle_prices']:
+            first_cycle_price = prices_catalog['first_cycle_prices'][membership]
+        else:
+            first_cycle_price = 0
+
+        data = {
+            'currency': prices_catalog['currency'],
+            'membership': membership,
+            'order_description': order_description,
+            'base_price': prices_catalog['base_prices'][membership],
+            'discount_percent': prices_catalog['discount_percent'][membership],
+            'discount_price': prices_catalog['discount_prices'][membership],
+            'first_cycle_percent': first_cycle_percent,
+            'first_cycle_price': first_cycle_price,
+            'order_description_short': order_description,
+        }
+        if 'usd' in prices_catalog:
+            data['usd'] = prices_catalog['usd'][membership]
+            data['base_usd'] = prices_catalog['base_usd'][membership]
+        elif prices_catalog['currency'] == 'usd':
+            data['usd'] = prices_catalog['discount_prices'][membership]
+            data['base_usd'] = prices_catalog['base_prices'][membership]
+
+        return data
+    
+    def get_prices_catalog(self, site_code, membership):
+        catalog_json_paywall = self.get_catalog_json_paywall(site_code)
+        catalog_pricing = self.get_prices_from_json_paywall(catalog_json_paywall)
+        memberships = self.break_memberships(membership)
+
+        result = {}
+        list_packages = []
+        order_description = ''
+        membership_discount_first = {}
+        for name in memberships:
+            membership_discount_first = self.get_membership_info_from_catalog(name, catalog_pricing)
+            result[name] = membership_discount_first
+
+        quantity = sum(memberships.values())
+        if quantity > 1:
+            order_description = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
+            order_description_short = ' and '.join(
+                [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+            for name in memberships:
+                order_info = {
+                    "package_name": f'{memberships[name]} {result[name]["order_description"]}',
+                    "package_name_short": f'{memberships[name]} {result[name]["order_description_short"]}',
+                    "discount_price": result[name]["discount_price"],
+                }
+                list_packages.append(order_info)
+        else:
+            for name in memberships:
+                order_description = result[name]["order_description"]
+                order_description_short = result[name]["order_description_short"]
+                list_packages.append({
+                    "package_name": result[name]["order_description"],
+                    "package_name_short": result[name]["order_description_short"],
+                    "discount_price": result[name]["discount_price"],
+                })
+
+        discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships])
+        base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
+        usd = sum([result[name]["usd"] * memberships[name] for name in memberships])
+        base_usd = sum([result[name]["base_usd"] * memberships[name] for name in memberships])
+        discount_percent = 100 - round(discount_price * 100 / base_price) if base_price > 0 else 0
+        data = {
+            'currency': membership_discount_first['currency'],
+            'membership': membership,
+            'order_description': order_description,
+            'list_packages': list_packages,
+            'base_price': base_price,
+            'discount_percent': discount_percent,
+            'discount_price': discount_price,
+            'order_description_short': order_description_short,
+            'usd': usd,
+            'base_usd': base_usd,
+        }
+
+        return data
+
 class ExchangeCrm(View):
     def get(self, request):
         request_id = request.GET.get('id')
@@ -712,85 +785,6 @@ class AjaxPayment(BaseLeadView):
     """
     Create CRM lead
     """
-
-    # def crm_handler(self, request, name, email, phone, membership, lead_source, discount_code, currency,
-    #                 request_id=None,
-    #                 combo_obj=None,
-    #                 support_other_currencies=False):
-    #     facebook_adset = request.POST.get('facebook_adset', '')
-    #     gclid_field = request.POST.get('gclid_field', '')
-    #     utm_source = request.POST.get('source')
-    #     utm_campaign = request.POST.get('campaign', '')
-    #     utm_content = request.POST.get('content', '')
-    #     utm_term = request.POST.get('term', '')
-    #
-    #     validate_info = self.validate_form(phone, name)
-    #     if not validate_info['status']:
-    #         return self.validate_form_response(validate_info)
-    #     if currency != 'vnd' and not support_other_currencies:
-    #         validate_info = {'status': False, 'message': f"Sorry, the currency '{currency}' is not supported"}
-    #         return self.validate_form_response(validate_info)
-    #
-    #     # -----------------------------
-    #     # Step 1: get amount dict (key: membership - value: price)
-    #     if combo_obj is not None:
-    #         order_description, amount_order = combo_obj.get_total_info()
-    #         amount_dict = combo_obj.get_amount_dict()
-    #         currency = combo_obj.combo_currency
-    #     else:
-    #         order_description, amount_order, _currency = \
-    #             self.get_first_discount_amount_and_description_and_currency(membership,
-    #                                                                         discount_code=discount_code,
-    #                                                                         currency=currency)
-    #         currency = _currency
-    #         amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
-    #     if currency != 'vnd':
-    #         if currency == 'thb':
-    #             _ratio = 631.16
-    #         else:
-    #             _ratio = self.get_cc_ration(currency, 'VND')
-    #         amount_order = int(amount_order * _ratio)
-    #         _tmp = {name: int(float(amount_dict[name]) * float(_ratio)) for name in amount_dict}
-    #         amount_dict = _tmp
-    #     # -----------------------------
-    #     # Step 2: CRM params: new_param, order_info, query_dict, post_data
-    #     new_param = {
-    #         'campaign_id': request.POST.get('campaign_id'),
-    #         'adset_id': request.POST.get('adset_id'),
-    #         'ads_id': request.POST.get('ad_id'),
-    #         'Amount': amount_order,
-    #         'Package_Name': order_description.upper(),
-    #         'Discount_Code_Selling_Price': discount_code,
-    #     }
-    #     order_info = {
-    #         'Lead_source': lead_source,
-    #         'Discount_Code': discount_code,
-    #         'Amount': amount_order,
-    #         'Package': membership,
-    #         'quantity_package': membership,
-    #         'amount_dict': amount_dict,
-    #         'Package_Name': order_description.upper(),
-    #         'Currency': 'VND',
-    #     }
-    #     if combo_obj is not None:
-    #         order_info['combo'] = combo_obj.id
-    #         order_info['combo_name'] = combo_obj.combo_name
-    #     email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-    #                                                         email) else email
-    #     query_dict = self.get_query_dict(request)
-    #     post_data = request.POST.dict()
-    #
-    #     cookie = request.COOKIES
-    #     cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
-    #     cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
-    #     # -----------------------------
-    #     # Step 3: save lead db and CRM
-    #
-    #     return self.save_lead(request, name, phone, email, lead_source, membership,
-    #                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-    #                           post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie,
-    #                           request_id=request_id,
-    #                           **new_param)
 
     def validate_form_response(self, validate_info):
         return JsonResponse({
@@ -1016,6 +1010,7 @@ class PaymentDeal(BaseLeadView):
         if deal_info:
             try:
                 lead_source = deal_info['Lead_Source'] or ''
+                site_code = deal_info['Site_code'] or ''
                 logger.info(f'User payment by Deal, deal info: {deal_info}')
                 name, email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
                 if stage.lower() == 'closed won' or deal_info.get('Code'):
@@ -1032,7 +1027,7 @@ class PaymentDeal(BaseLeadView):
                     currency = combo_obj.combo_currency
             except Exception:
                 return HttpResponseRedirect(redirect_url)
-            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, site_code,
                                crm_type='DEAL', combo_obj=combo_obj)
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}")
@@ -1080,6 +1075,7 @@ class PaymentLead(BaseLeadView):
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 lead_source = json_data['Lead_Source'] or ''
+                site_code = json_data['Site_code'] or ''
                 discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
                 combo_obj = None
                 combo = json_data.get('combo_id')
@@ -1092,7 +1088,7 @@ class PaymentLead(BaseLeadView):
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
 
-            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id,
+            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id, site_code,
                                crm_type='LEAD', combo_obj=combo_obj)
         else:
             logger.warning("can't get lead by id %s" % lead_id)

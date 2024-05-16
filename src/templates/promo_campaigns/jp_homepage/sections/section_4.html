@@ -1,0 +1,199 @@
+
+<style>
+    .section-6 {
+        background: #F2F2F2;
+        padding: 150px 0;
+        text-align: center;
+        color: black;
+    }
+    .section-6 .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1220px;
+        margin: 0 auto;
+        flex-direction: row-reverse;
+    }
+    .section-6 .image-container {
+        flex: 0 0 47%;
+    }
+    .section-6 .image {
+        width: 100%;
+        border-radius: 10px;
+        position: relative;
+        max-width: 430px;
+    }
+    .section-6 .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    .section-6 .text {
+        font-size: 76px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: left;
+        margin-bottom: 26px;
+        margin-top: 16px;
+        color: #000000;
+        z-index: 2;
+        margin: 0;
+    }
+    .section-6 .text span:nth-child(3) {
+        font-size: 64px;
+    }
+    .section-6 .text span:nth-child(2) {
+        font-size: 120px;
+    }
+    
+    
+    .section-6 .green-line1 {
+        width: 100%;
+        height: 35px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 315px;
+    }
+    .section-6 .green-line2 {
+        width: 80%;
+        height: 35px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 20px;
+    }
+    .section-6 .green-line3 {
+        width: 81%;
+        height: 35px;
+        flex-shrink: 0;
+        background: #8FFF00;
+        position: absolute;
+        bottom: 150px;
+    }
+    
+    @media (max-width: 1220px) {
+        .section-6 .container {
+            max-width: 992px;
+        } 
+        .section-6 .green-line1 {
+            bottom: 265px;
+            height: 28px;
+        }
+        .section-6 .green-line2 {
+            width: 80%;
+            bottom: 15px;
+            height: 28px;
+        }
+        .section-6 .green-line3 {
+            width: 85%;
+            bottom: 130px;
+            height: 28px;
+        }
+        .section-6 .text {
+            font-size: 65px;
+    
+        }
+        .section-6 .text span:nth-child(3) {
+            font-size: 50px;
+        }
+        .section-6 .text span:nth-child(2) {
+            font-size: 105px;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .section-6 .container {
+            max-width: 768px;
+        } 
+        .section-6 .text {
+            font-size: 50px;
+        }
+        .section-6 .text span:nth-child(3) {
+            font-size: 36px;
+        }
+        .section-6 .text span:nth-child(2) {
+            font-size: 90px;
+        }
+        .section-6 .image-container {
+            flex: 0 0 40%;
+        }
+        .section-6 .green-line1 {
+            bottom: 216px;
+            width: 88%;
+            height: 24px;
+        }
+        .section-6 .green-line2 {
+            width: 70%;
+            bottom: 10px;
+            height: 24px;
+        }
+        .section-6 .green-line3 {
+            width: 79%;
+            bottom: 100px;
+            height: 24px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+    
+        .section-6 {
+            padding: 62px 0;
+        }
+        .section-6 .container {
+            flex-direction: column;
+            gap:60px;
+        } 
+        .section-6 .content {
+            justify-content: center;
+            align-items: center;
+        }
+        .section-6 .image-container {
+            flex: 0 0 100%;
+        }
+        .section-6 .text {
+            font-size: 32px !important;
+            margin: 0;
+            text-align: center;
+        }
+        .section-6 .text span:nth-child(2) {
+            font-size: 64px;
+        }
+        .section-6 .image {
+            top: 0;
+            width: 230px;
+        }
+        .section-6 .green-line1 {
+            bottom: 150px;
+            width: 92%;
+            height: 15px;
+        }
+        .section-6 .green-line2 {
+            width: 75%;
+            bottom: 6px;
+            height: 15px;
+            left: 26px;
+        }
+        .section-6 .green-line3 {
+            width: 100%;
+            bottom: 68px;
+            height: 15px;
+        }
+    }
+    
+    </style>
+            
+    <section class="section-6">
+        <div class="container">
+            <div class="image-container">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-homepage-chart.png" alt="ELSA - AI English conversation app" class="image">
+            </div>
+            <div class="content">
+                <div class="green-line1"></div>
+                <div class="green-line2"></div>
+                <div class="green-line3"></div>
+                <p class="text">全世界ユーザー数<br><span>5,400</span><span>万人を</span><br>突破しました。</p>
+            </div>
+        </div>
+    </section>  

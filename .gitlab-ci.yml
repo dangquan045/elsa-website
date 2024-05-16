@@ -1,5 +1,5 @@
 image:
-  name: registry.gitlab.com/elsacorp/infrastructure/kube-helm/master/ci:latest
+  name: public.ecr.aws/a6z5z5h6/ci-tool:latest
 
 variables:
   PROJECT: website
