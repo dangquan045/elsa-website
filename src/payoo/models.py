@@ -90,6 +90,9 @@ class PaypalTaiwanOrder(PaymentOrder):
 class PaypalSeaOrder(PaymentOrder):
     pass
 
+class PaypalHongkongOrder(PaymentOrder):
+    pass
+
 
 class My2P2CVietnamOrder(PaymentOrder):
     pass
