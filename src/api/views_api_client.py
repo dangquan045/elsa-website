@@ -19,7 +19,7 @@ from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string,
     increase_1_json, upload_to_s3
 from ratelimit.decorators import ratelimit
 
-from elsawebsite import settings
+from django.conf import settings
 from elsawebsite.utils.encrypt import api_client_key_decrypt
 from elsawebsite.utils.throttling import real_ip
 from logs.context import create_log_context_decorator_for_class
