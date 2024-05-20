@@ -1087,7 +1087,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             total_quantity += memberships[name]
             _discount_percent = self.get_discount_percent(discount_code, currency, float(vn_amount_order), name)
             gen_voucher_list = {}
-            if name == "lifetime_membership_ai_role_play_sa" and not is_upgrade:
+            if name == "lifetime_membership_ai_role_play_sa" and not is_upgrade and currency == 'vnd':
                 gen_voucher_list = {'lifetime_membership_ai_role_play_sa': ['']}
             else:
                 gen_voucher_list = self._gen_voucher_list(name, memberships[name],
