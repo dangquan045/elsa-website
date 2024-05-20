@@ -76,10 +76,11 @@ class CheckPaypal(NewPayPal):
                     return HttpResponse(template.render(RequestContext(request)))
             except:
                 pass
-            paypal_data = self.get_paypal_data(tx)
-            api = 'https://elsaspeak.com/payment/paypal1'
-            cc = paypal_data.get('mc_currency')
+
             try:
+                paypal_data = self.get_paypal_data(tx)
+                api = 'https://elsaspeak.com/payment/paypal1'
+                cc = paypal_data.get('mc_currency')
                 amt = paypal_data["mc_gross"]
                 item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
                 item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
@@ -88,7 +89,7 @@ class CheckPaypal(NewPayPal):
                                         f'<hr>'
                                         f'<h3 style="color: red;">{tx}: Sorry, we can not find the package for this transaction</h3>'
                                         f'<p><b>If her payment was successful</b> please input more information to rerun the case:</p>'
-                                        f'{self.post_form.format(transaction_id=transaction_id, item_number=item_number)}'
+                                        f'{self.post_form.format(transaction_id=tx, item_number=item_number)}'
                                         )
                     return HttpResponse(template.render(RequestContext(request)))
                 if paypal_data.get("custom"):
@@ -97,11 +98,12 @@ class CheckPaypal(NewPayPal):
                     link = f'{api}?amt={amt}&cc={cc}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
                 return redirect(link)
             except Exception as e:
+                logger.exception('Retrieve paypal data ')
                 template = Template(f'{self.id_form}'
                                     f'<hr>'
                                     f'<h3 style="color: red;">{tx}: Sorry, we can not find the data for this transaction</h3>'
                                     f'<p><b>If her payment was successful</b> please input more information to rerun the case:</p>'
-                                    f'{self.post_form.format(transaction_id=transaction_id, item_number="")}'
+                                    f'{self.post_form.format(transaction_id=tx, item_number="")}'
                                     )
                 return HttpResponse(template.render(RequestContext(request)))
 
@@ -109,7 +111,7 @@ class CheckPaypal(NewPayPal):
         try:
             tx = request.POST['transaction_id']
             item_number = request.POST['item_no']
-            customer_email = request.POST['customer_email']
+            customer_email = request.POST.get('customer_email', '')
             customer_language = request.POST.get('customer_language', '')
         except KeyError as e:
             return HttpResponse(f'Missing {e}', status=400)
@@ -143,9 +145,9 @@ class CheckPaypal(NewPayPal):
                 'mc_gross': amt,
                 'payment_status': 'Completed',
                 'quantity': quantity,
-                'payer_email': customer_email,
+                'payer_email': customer_email or _email,
                 'txn_id': tx,
-                'last_name': customer_name,
+                'last_name': customer_name or name,
                 'item_name': membership,
                 'discount': '0.00',
                 'mc_currency': currency,
