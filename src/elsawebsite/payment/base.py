@@ -181,7 +181,7 @@ class BasePayment(View, Converter):
             plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country, **kwargs)
             plaintext = get_template(plaintext_file)
             htmly = get_template(htmly_file)
-            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, **kwargs}
+            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, 'country': country, **kwargs}
 
             text_content = plaintext.render(d)
             html_content = htmly.render(d)

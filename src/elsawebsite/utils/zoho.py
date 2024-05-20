@@ -187,7 +187,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         _amount = amount / quantity
         pre_data = {
             "Created_By": "ELSA VIETNAM",
-            "Package_Name": package_name,
+            "Package_Name": package_name.replace("_", " ").title(),
             "Price": round(_amount, 2),
             "Quantity": quantity,
             "Total_Amount": amount
@@ -595,13 +595,13 @@ def get_membership_from_subform(data_crm: dict):
 
     if len(subform_data) == 1:
         if subform_data[0]["Quantity"] == 1:
-            return subform_data[0]["Package_Name"]
-        return f'{subform_data[0]["Quantity"]} x {subform_data[0]["Package_Name"]}'
+            return subform_data[0]["Package_Name"].replace(" ", "_").lower()
+        return f'{subform_data[0]["Quantity"]} x {str(subform_data[0]["Package_Name"]).replace(" ", "_").lower()}'
     else:
         result = ""
         for i, item in enumerate(subform_data):
             quantity = item["Quantity"]
-            product_id = item["Package_Name"]
+            product_id = item["Package_Name"].replace(" ", "_").lower()
             result += f"{quantity} x {product_id}"
             if i < len(subform_data) - 1:
                 result += " and "
@@ -741,7 +741,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
         _amount = amount / quantity
         pre_data = {
             "Created_By": "ELSA VIETNAM",
-            "Package_Name": package_name,
+            "Package_Name": package_name.replace("_", " ").title(),
             "Price": round(_amount, 2),
             "Quantity": quantity,
             "Total_Amount": amount
