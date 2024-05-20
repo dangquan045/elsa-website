@@ -1,7 +1,7 @@
 from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 from ratelimit.decorators import ratelimit
-from api import views, views_internal, views_fundiin, views_cron, views_campaign, views_report, \
+from api import views, views_internal, views_cron, views_campaign, views_report, \
     views_b2b_payment, views_account, views_api_client, \
     views_proxy, views_payment_integration, views_payment_check, views_crm, views_healthcheck, views_redis
 from api.views_assets import HMACJS, HMACJSCreator, HMACJSV2
@@ -41,9 +41,7 @@ urlpatterns = [
     url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
     # -------------------------------
     url(r"^check-paypal$", login_required(views_payment_check.CheckPaypal.as_view()), name="check-paypal"),
-    url(r"^rerun/botcake-momo$", login_required(views_payment_check.RerunBotcakeMomo.as_view()), name="check-botcache"),
-    url(r"^rerun/2c2p-indo$", login_required(views_payment_check.Rerun2c2pIndo.as_view()), name="re-run-2c2p-indo"),
-    url(r"^check-momo$", login_required(views_payment_check.CheckMomo.as_view()), name="check-momo"),
+    url(r"^rerun/2c2p-indo$", views_payment_check.Rerun2c2pIndo.as_view(), name="re-run-2c2p-indo"),
     # url(r"^check-payoo$", login_required(views.CheckMomo.as_view()), name="check-payoo"),
     # url(r"^check-shopee$", login_required(views.CheckMomo.as_view()), name="check-shopee"),
     url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
@@ -96,9 +94,6 @@ urlpatterns = [
     url(r"^voucher-free-null-ja$", login_required(views_report.ModelFreeVoucherNullJaView.as_view()), name="list-voucher-free-null-ja"),
     url(r"^voucher-free-all$", login_required(views_report.ModelFreeVoucherAllView.as_view()), name="list-voucher-free-all"),
     url(r"^free_phone_voucher", login_required(views_report.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
-    url(r"^report/gsheet$", views_report.GsheetFailCases.as_view(), name="gsheet-report"),
-    url(r"^payment-fail-case$", views_payment_check.VNPaymentFailCases.as_view(), name="payment-dail-cases"),
-    url(r"^fundiin-order", login_required(views_fundiin.FundiinOrderView.as_view()), name="fundiin-view"),
     url(r"^free_phone$", views.PhoneVerification.as_view(), name="free_phone"),
     url(r"^free-phone-external-voucher$", views.PhoneVerificationExternalVoucher.as_view(), name="free_phone_external_voucher"),
     # -------------------------------
@@ -126,7 +121,6 @@ urlpatterns = [
     # -------------------------------
     url(r"^get-redis$", login_required(views_redis.GetRedisValue.as_view()), name="get-redis"),
     url(r"^del-redis$", login_required(views_redis.DelRedisValue.as_view()), name="del-redis"),
-    url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),
     url(r"^download-price$", views.DownloadFilePrice.as_view(), name="download-price"),
     url(r"^check-price$", login_required(views.GetPrice.as_view()), name="check-price"),
     url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),

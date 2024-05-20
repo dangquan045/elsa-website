@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+  <meta name="description" content=""/>
+  <meta name="author" content=""/>
+  <title>ELSA Payment portal dashboard</title>
+  <!--favicon-->
+  <link rel="icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}" type="image/x-icon">
+  <!-- Bootstrap core CSS-->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- animate CSS-->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" type="text/css"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" type="text/css"/>
+  {% block head_assets %}
+
+  {% endblock %}
+  <!-- Sidebar CSS-->
+  <link href="{% static 'assets/payment-portal/css/sidebar-menu.css' %}" rel="stylesheet"/>
+  <!-- Custom Style-->
+  <link href="{% static 'assets/payment-portal/css/app-style.css' %}" rel="stylesheet"/>
+</head>
+
+<body>
+<!-- Start wrapper-->
+ <div id="wrapper">
+    <!--Start sidebar-wrapper-->
+    {% include "vn/payment-portal/sidebar.html" %}
+    <!--End sidebar-wrapper-->
+
+<!--Start topbar header-->
+    {% include "vn/payment-portal/header.html" %}
+<!--End topbar header-->
+
+<div class="clearfix"></div>
+	
+  <div class="content-wrapper">
+    <div class="container-fluid">
+
+  <!--Start Dashboard Content-->
+  {% block body_content %}
+
+  {% endblock %}
+  <!--End Dashboard Content-->
+	  
+	<!--start overlay-->
+	<div class="overlay toggle-menu"></div>
+  <!--end overlay-->
+		
+</div>
+<!-- End container-fluid-->
+    
+  </div><!--End content-wrapper-->
+   <!--Start Back To Top Button-->
+    <a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+    <!--End Back To Top Button-->
+	
+	<!--Start footer-->
+	<footer class="footer">
+      <div class="container">
+        <div class="text-center">Copyright © 2018 Dashtreme Admin</div>
+      </div>
+    </footer>
+	<!--End footer-->
+   
+  </div><!--End wrapper-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.min.js"></script>
+  {% block foot_assets %}
+  
+  {% endblock %}
+  <script src="{% static 'assets/payment-portal/js/sidebar-menu.js' %}"></script>
+  <script src="{% static 'assets/payment-portal/js/app-script.js' %}"></script>
+</body>
+</html>

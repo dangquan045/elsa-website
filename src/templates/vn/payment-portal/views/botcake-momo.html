@@ -1,0 +1,54 @@
+{% extends "vn/payment-portal/base.html" %}
+{% load static %}
+{% load ui_filters %}
+
+{% block body_content %}
+  <h2 class="h4 mb-4">{{ title }}</h2>
+  <p>Docs: https://elsacorp.atlassian.net/wiki/spaces/ENG/pages/2698969114/Check+and+Re-Run+Botcake+Momo+payment+case</p>
+  <form method="GET">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Input Momo Order ID to check</h3>
+        <p class="text-white-50">How to the the Order ID - <a href="https://elsacorp.atlassian.net/wiki/spaces/ENG/pages/2698969114/Check+and+Re-Run+Botcake+Momo+payment+case#How-to-know-it-is-BotCake%3F" class="text-info" target="_blank">Click here</a></p>
+        <div class="form-group">
+          <label for="order-id">Order ID</label>
+          <input type="text" class="form-control" id="order-id" name="order_id" required value="{{ order_id }}">
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-info px-5">Submit</button>
+        </div>
+        {% if result %}
+        <div class="code-block"><pre class="m-0 text-monospace"><code>{{ result }}</code></pre></div> 
+        <p class="text-info">NOTE: If it is ok, you can input CRM ID to rerun the case</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Re-run the fail case</h3>
+        <hr>
+        <p class="text-white-50">Fill in lead id OR deal id if you want to process the case</p>
+        <p class="text-warning">Make sure you ran check order above flow</p>
+
+        <div class="form-group">
+          <label for="lead-id">Lead ID</label>
+          <input type="text" class="form-control" id="lead-id" name="lead_id" value="{{ lead_id }}">
+        </div>
+        <div class="form-group">
+          <label for="deal-id">Deal ID</label>
+          <input type="text" class="form-control" id="deal-id" name="deal_id" value="{{ deal_id }}">
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-info px-5">Submit</button>
+        </div>
+        {% if error_message %}
+        <p class="text-danger">{{ error_message }}</p>
+        {% endif %}
+        {% if success_message %}
+        <p class="text-success">{{ success_message }}</p>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+{% endblock %}
