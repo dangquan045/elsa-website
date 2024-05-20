@@ -9,7 +9,10 @@
   <ul class="sidebar-menu do-nicescrol">
     <li class="sidebar-header">MAIN NAVIGATION</li>
     <li{% if request.resolver_match.url_name == 'portal_home' %} class="active" {% endif %}>
-      <a href="/portal"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a>
+      <a href="/portal"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    </li>
+    <li{% if request.resolver_match.url_name == 'edit' %} class="active" {% endif %}>
+      <a href="/config/edit/global"><i class="fa-solid fa-gear"></i> Configuration</a>
     </li>
     <li{% if request.resolver_match.url_name == 'payment_fail_cases' %} class="active" {% endif %}>
       <a href="/portal/payment-fail-case"><i class="fa-solid fa-circle-exclamation text-danger"></i> <span>Payment fail cases</span></a>
@@ -17,33 +20,15 @@
     <li{% if request.resolver_match.url_name == 'gsheet_report' %} class="active" {% endif %}>
       <a href="/portal/gsheet"><i class="fa-solid fa-table text-success"></i> <span>GSheet fail cases</span></a>
     </li>
+    <li{% if request.resolver_match.url_name == 'tool' %} class="active" {% endif %}>
+      <a href="/combo/internal/tool"><i class="fa-solid fa-c"></i> <span>Combo management</span></a>
+    </li>
 
     <li class="sidebar-header">Order Reports</li>
-    <li>
-      <a href="/portal/fundiin-order"><i class="zmdi zmdi-invert-colors"></i> Fundiin Order</a>
-    </li>
-
-    <li>
-      <a href="forms.html">
-        <i class="zmdi zmdi-format-list-bulleted"></i> <span>Forms</span>
-      </a>
-    </li>
-
-    <li>
-      <a href="tables.html">
-        <i class="zmdi zmdi-grid"></i> <span>Tables</span>
-      </a>
-    </li>
-
-    <li>
-      <a href="profile.html">
-        <i class="zmdi zmdi-face"></i> <span>Profile</span>
-      </a>
-    </li>
-
-    <li class="sidebar-header">RE-RUN</li>
+    <li{% if request.resolver_match.url_name == 'fundiin_view' %} class="active" {% endif %}><a href="/portal/fundiin-order"><i class="fa-solid fa-f"></i> Fundiin Order</a></li>
     <li{% if request.resolver_match.url_name == 'check_botcache_momo' %} class="active" {% endif %}><a href="/portal/botcake-momo"><i class="fa-dollar-sign fa-solid text-danger"></i> Botcake MoMo</a></li>
     <li{% if request.resolver_match.url_name == 'get_check_momo' %} class="active" {% endif %}><a href="/portal/check-momo"><i class="fa-dollar-sign fa-solid text-danger"></i> Check MoMo</a></li>
-    <li><a href="javaScript:void();"><i class="zmdi zmdi-share text-info"></i> <span>Information</span></a></li>
+    <li class="sidebar-header">References</li>
+    <li><a href="javaScript:void();"><i class="fa-solid fa-file-lines"></i> Documentation</a></li>
   </ul>
 </div>

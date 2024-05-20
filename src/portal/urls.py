@@ -10,5 +10,5 @@ urlpatterns = [
     url("botcake-momo/", views.RerunBotcakeMomo.as_view(), name="check_botcache_momo"),
     url("check-momo/", views.CheckMomo.as_view(), name="get_check_momo"),
     url(r"^gsheet$", views.GsheetFailCases.as_view(), name="gsheet_report"),
-    url(r"^fundiin-order", views_fundiin.FundiinOrderView.as_view(), name="fundiin-view"),
+    url(r"^fundiin-order", views_fundiin.FundiinOrderView.as_view(), name="fundiin_view"),
 ]
