@@ -196,6 +196,9 @@ CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://\w+\.elsanow\.io$",
     r"^https://\w+\.elsanow\.co$"
 ]
+CORS_ALLOW_HEADERS = [
+    "x-session-token",
+]
 
 ROOT_URLCONF = "elsawebsite.urls"
 

@@ -129,8 +129,6 @@ def deal_tracking_mapper(deal_dict_data):
 
 def create_gspread_client():
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
-    # creds = ServiceAccountCredentials.from_json_keyfile_name(
-    #     os.path.join(settings.MAIN_DIR, 'client_secret.json'), scope)
     creds = ServiceAccountCredentials.from_json_keyfile_dict(GET_GG_SERVICE_ACCOUNT_JSON, scopes=scope)
     return gspread.authorize(creds)
 

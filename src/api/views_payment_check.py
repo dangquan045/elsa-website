@@ -33,7 +33,7 @@ class CheckPaypal(NewPayPal):
                 '<form method="POST" style="border: solid; padding: 15px; width: 45vw; float: left;">' \
                 '<input hidden type="text" name="transaction_id" value="{transaction_id}">' \
                 '<p>Item No (example: INFID-ELSASPEAK-PAYPAL_NONZOHO-28ecf...bbb_paypal_b6ef)</p>' \
-                '<input type="text" name="item_no">' \
+                '<input type="text" name="item_no" value="{item_number}">' \
                 '<p>Customer email:</p>' \
                 '<input type="text" name="customer_email">' \
                 '<br><input type="submit" name="submit">' \
@@ -83,6 +83,14 @@ class CheckPaypal(NewPayPal):
                 amt = paypal_data["mc_gross"]
                 item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
                 item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
+                if not item_name:
+                    template = Template(f'{self.id_form}'
+                                        f'<hr>'
+                                        f'<h3 style="color: red;">{tx}: Sorry, we can not find the package for this transaction</h3>'
+                                        f'<p><b>If her payment was successful</b> please input more information to rerun the case:</p>'
+                                        f'{self.post_form.format(transaction_id=transaction_id, item_number=item_number)}'
+                                        )
+                    return HttpResponse(template.render(RequestContext(request)))
                 if paypal_data.get("custom"):
                     link = f'{api}?amt={amt}&cc={cc}&cm={paypal_data["custom"]}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
                 else:
@@ -93,7 +101,7 @@ class CheckPaypal(NewPayPal):
                                     f'<hr>'
                                     f'<h3 style="color: red;">{tx}: Sorry, we can not find the data for this transaction</h3>'
                                     f'<p><b>If her payment was successful</b> please input more information to rerun the case:</p>'
-                                    f'{self.post_form.format(transaction_id=transaction_id)}'
+                                    f'{self.post_form.format(transaction_id=transaction_id, item_number="")}'
                                     )
                 return HttpResponse(template.render(RequestContext(request)))
 
