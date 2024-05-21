@@ -19,7 +19,7 @@ from elsawebsite.utils.s3 import get_cache_string, increase_1, set_cache_string,
     increase_1_json, upload_to_s3
 from ratelimit.decorators import ratelimit
 
-from elsawebsite import settings
+from django.conf import settings
 from elsawebsite.utils.encrypt import api_client_key_decrypt
 from elsawebsite.utils.throttling import real_ip
 from logs.context import create_log_context_decorator_for_class
@@ -421,8 +421,9 @@ class Scenarios(Auth):
 class EndConversation(Auth):
     def post(self, request):
         conversation_id = request.POST.get('conversation_id')
-        session_token = request.header.get('x-session-token')
-        # session_token = self.get_token()
+        session_token = request.headers.get('x-session-token')
+        if not session_token:
+            session_token = self.get_token()
         if not conversation_id:
             return HttpResponse({"success": False, "reason": "Missing params"}, 400)
         conversation_log = get_conversation_log(conversation_id, session_token)
@@ -447,9 +448,10 @@ class EndConversation(Auth):
         ]
         # TODO: update logged=true
         user_id = request.POST.get('user_id')
-        env = 'staging'
+        client_id = request.POST.get('client_id', 'Linguatec')
+        env = settings.ELSA_STAGE
         try:
-            folder = f'{env}/{user_id}/{conversation_id}'
+            folder = f'{env}/{client_id}/{user_id}/{conversation_id.replace("/", "-")}'
             send_csv(f'{folder}/feedback.csv', [
                 [key, value] for key, value in feedback_json.items()
             ])
@@ -463,7 +465,7 @@ class EndConversation(Auth):
         except:
             msg = build_message(function_name='End-Conversation-Logging', step_purpose='save logs to s3')
             ELSALog().critical(msg)
-        return JsonResponse({"success": True, **scenarios})
+        return JsonResponse({"success": True})
 
 
 def get_conversation_log(conversation_id, session_token):

@@ -111,8 +111,6 @@ class GsheetReport:
         return create_rows_post_to_tracking_vat(*args, **kwargs)
 
 
-client_file = 'client_secret.json'
-client_file = configuration(key=CONFIGURATION_DEV).get('client_file', client_file)
 stop_gsheet = configuration(key=CONFIGURATION_DEV).get('stop_gsheet', '') == 'stop'
 stop_gsheet_affiliate = configuration(key=CONFIGURATION_DEV).get('stop_gsheet_affiliate', '') == 'stop'
 
@@ -123,11 +121,8 @@ def check_stop():
 
 
 def create_new_client():
-    # DIRNAME = os.path.dirname(os.path.dirname(__file__))
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
     creds = ServiceAccountCredentials.from_json_keyfile_dict(GET_GG_SERVICE_ACCOUNT_JSON, scopes=scope)
-    # creds = ServiceAccountCredentials.from_json_keyfile_name(
-    #     os.path.join(DIRNAME, client_file), scope)
     return gspread.authorize(creds)
 
 

@@ -471,7 +471,7 @@ class ElsaModel(models.Model):
     def _get_or_create(cls, required_fields, **kwargs):
         model_data = {key: kwargs.get(key, '') for key in required_fields}
         for field in required_fields:
-            if not kwargs.get(field):
+            if field not in kwargs:
                 raise ValueError(f'Missing {field}')
         unique_data = {key: kwargs.get(key, '') for key in cls.unique_fields}
         extra_info = {
@@ -484,7 +484,7 @@ class ElsaModel(models.Model):
     def _update_or_create(cls, required_fields, **kwargs):
         model_data = {key: kwargs.get(key, '') for key in required_fields}
         for field in required_fields:
-            if not kwargs.get(field):
+            if field not in kwargs:
                 raise ValueError(f'Missing {field}')
         unique_data = {key: kwargs.get(key, '') for key in cls.unique_fields}
         extra_info = {

@@ -121,29 +121,32 @@ class NewPayPal(BaseVoucherPayment):
             email_address = customer_email.replace('%40', '@')
             PaypalPending.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
 
-    def is_match(self, paypal_data, amt, order_no, membership, currency, signature):
+    def is_match(self, paypal_data, amt, order_no, membership, currency, signature, is_notify=False):
         """
         Check if request come from a real payment
         """
-        if float(paypal_data.get('mc_gross')) != float(amt):
-            logger.warning('paypal money not match')
-            print('paypal money not match')
-            return False
-        if str(paypal_data.get('mc_currency').lower()) != str(currency):
-            logger.warning('paypal currency not match')
-            print('paypal currency not match')
-            return False
-        item_name = parse.unquote_plus(str(paypal_data.get('item_name', paypal_data.get('item_name1', ''))))
-        if item_name != str(membership):
-            logger.warning(f'paypal membership not match {paypal_data}')
-            print(f'paypal membership not match {paypal_data}')
-            return False
-        paypal_item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
-        paypal_item_number = paypal_item_number.split("-ELSASPEAK-")[-1]
-        if paypal_item_number != str(order_no):
-            logger.warning('paypal order_no not match')
-            print('paypal order_no not match')
-            return False
+        if not is_notify:
+            # in notification request, the verification data is retrieved from database so no need to check
+            # In return url request, we check this before actually retrieving data from database so we have to check
+            if float(paypal_data.get('mc_gross')) != float(amt):
+                logger.warning('paypal money not match')
+                print('paypal money not match')
+                return False
+            if str(paypal_data.get('mc_currency').lower()) != str(currency):
+                logger.warning('paypal currency not match')
+                print('paypal currency not match')
+                return False
+            item_name = parse.unquote_plus(str(paypal_data.get('item_name', paypal_data.get('item_name1', ''))))
+            if item_name != str(membership):
+                logger.warning(f'paypal membership not match {paypal_data}')
+                print(f'paypal membership not match {paypal_data}')
+                return False
+            paypal_item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
+            paypal_item_number = paypal_item_number.split("-ELSASPEAK-")[-1]
+            if paypal_item_number != str(order_no):
+                logger.warning('paypal order_no not match')
+                print('paypal order_no not match')
+                return False
         check_signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{membership}_{currency}')
         if check_signature != signature:
             logger.warning(f'paypal signature not match {amt}_{order_no}_{membership}_{currency}')
@@ -154,7 +157,13 @@ class NewPayPal(BaseVoucherPayment):
     def fail_case(self, request):
         country = get_ip(request)
         page_template = self.get_fail_template(country)
-        return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+        return render(
+            request,
+            page_template,
+            {"error_message": "Your payment is under process, you will receive an email with a voucher code sent to "
+                              "your PayPal email. Please keep an eye on the mailbox of your PayPal email address. "
+                              "If you don’t receive an email in 30 minutes, please contact support@elsanow.io"}
+        )
 
     def test_case(self, request):
         country = get_ip(request)
@@ -190,6 +199,7 @@ class NewPayPal(BaseVoucherPayment):
         if not membership:
             membership = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
         if not self.is_match(paypal_data, amt, order_no, membership, currency, signature):
+            # Check to reduce number of query to DBD
             logger.info(f'paypal_data {paypal_data}')
             logger.warning(f'Paypal fail case not matched: {request.GET.dict()}')
             return self.fail_case(request)
@@ -744,6 +754,7 @@ class PaypalNotify(NewPayPal):
         if item_number:
             order_no = item_number.split('-ELSASPEAK-')[-1]
             if order_no:
+                # Get  order data from database
                 crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
                 try:
                     _membership, phone, _email, discount_code, price_reducing_code, _type, _name, _amt, _currency, lead_source = \
@@ -760,7 +771,7 @@ class PaypalNotify(NewPayPal):
                         'currency': _currency,
                         'lead_source': lead_source
                     }
-                    if not self.is_match(paypal_data, _amt, order_no, _membership, _currency, signature):
+                    if not self.is_match(paypal_data, _amt, order_no, _membership, _currency, signature, is_notify=True):
                         logger.warning(f'Paypal fail case not matched: {paypal_data}')
                         email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check matching',
                                               f'{paypal_data}', bcc_to_admins=False)
@@ -778,4 +789,7 @@ class PaypalNotify(NewPayPal):
                                     order_no=order_no, crm_id=crm_id, session=session,
                                     session_breakdown=session_breakdown,
                                     data=paypal_data)
+        if issue is None:
+            # TODO: Handle payment
+            pass
         return HttpResponse('[accepted]')

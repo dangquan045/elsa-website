@@ -114,23 +114,34 @@ def lead_tracking_mapper(lead_dict_data):
 
     return deal_out_put
 
-
 def deal_tracking_mapper(deal_dict_data):
     if not isinstance(deal_dict_data, dict):
         raise ValueError('lead_dict_data must be dict')
 
-    lead_out_put = {
-        "Phone": deal_dict_data.get("Phone_number"),
-        "Email": deal_dict_data.get("Email"),
-        "Package_Name": deal_dict_data.get("Package_sold"),
-
+    deal_out_put = {
+        "Phone": deal_dict_data.get("Phone_number", ""),
+        "Email": deal_dict_data.get("Email", ""),
+        "Package_Name": deal_dict_data.get("Package_sold", ""),
+        "Discount_Code": deal_dict_data.get("Discount_Code", ""),
+        "Discount_Code_Price": deal_dict_data.get("Discount_Code_Price", ""),
+        "Promotions": deal_dict_data.get("Promotions", ""),
+        "UTM_Source": deal_dict_data.get("UTM_Source", ""),
+        "UTM_Medium_1": deal_dict_data.get("UTM_Medium_1", ""),
+        "UTM_Campaign": deal_dict_data.get("UTM_Campaign", ""),
+        "UTM_Content": deal_dict_data.get("UTM_Content", ""),
+        "UTM_Term": deal_dict_data.get("UTM_Content", ""),
+        "campaign_id": deal_dict_data.get("campaign_id", ""),
+        "adset_id": deal_dict_data.get("adset_id", ""),
+        "ads_id": deal_dict_data.get("ads_id", ""),
+        "GCLID_Field": deal_dict_data.get("GCLID_Field", ""),
+        "FBCLID_Field": deal_dict_data.get("FBCLID_Field", "")
     }
+
+    return deal_out_put
 
 
 def create_gspread_client():
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
-    # creds = ServiceAccountCredentials.from_json_keyfile_name(
-    #     os.path.join(settings.MAIN_DIR, 'client_secret.json'), scope)
     creds = ServiceAccountCredentials.from_json_keyfile_dict(GET_GG_SERVICE_ACCOUNT_JSON, scopes=scope)
     return gspread.authorize(creds)
 
