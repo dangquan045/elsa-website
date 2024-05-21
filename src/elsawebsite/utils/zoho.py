@@ -483,14 +483,14 @@ def get_lead_by_lead_id(lead_id):
         raise ex
 
 @fake_zoho
-def search_contact_by_lead_id(lead_id):
+def search_deal_by_lead_id(lead_id):
     """
     Returns the informations for single deal by lead id.
     If the lead has been converted, will look on the Converted Leads Module
     """
     try:
         crm_client = crm_client_handler()
-        response = crm_client.CONTACTS.search_contact(criteria=f'crm_lead_id:equals:{lead_id}')
+        response = crm_client.DEALS.search_deal(criteria=f'crm_lead_id:equals:{lead_id}')
 
         if response.status_code == 200:
             return response.text
@@ -881,10 +881,11 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
                 try:
-                    searching = search_contact_by_lead_id(lead_id=record_id)
+                    searching = search_deal_by_lead_id(lead_id=record_id)
+                    print(f"searching data::::: {searching}")
                     data = json.loads(searching)['data'][0]
                     logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
-                    data_tracking_map: dict = zoho_helpers.contact_tracking_mapper(lead_dict_data=data, **kwargs)
+                    data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
                     deal_data = {
                         "data": [
                             {

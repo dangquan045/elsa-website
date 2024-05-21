@@ -114,52 +114,30 @@ def lead_tracking_mapper(lead_dict_data):
 
     return deal_out_put
 
-def contact_tracking_mapper(lead_dict_data, kwargs):
-    if not isinstance(lead_dict_data, dict):
-        raise ValueError('lead_dict_data must be dict')
-
-    deal_out_put = {
-        # TODO: Check deal out put key
-        "Phone_number": lead_dict_data.get("Phone"),
-        "Email": lead_dict_data.get("Email"),
-        "Package": lead_dict_data.get("Package1"),
-        "Package_sold": lead_dict_data.get("Package1"),
-        "Promotions": lead_dict_data.get("Promotions"),
-        "Discount_Code": lead_dict_data.get("Discount_Code"),
-        "Discount_Code_Selling_Price": kwargs.get("price_reducing_code", ""),
-        "Lead_Source": lead_dict_data.get("Lead_Source"),
-        "UTM_Source": lead_dict_data.get("UTM_Source"),
-        "UTM_Medium_1": lead_dict_data.get("UTM_Medium"),
-        "UTM_Campaign": lead_dict_data.get("UTM_Campaign"),
-        "UTM_Content": lead_dict_data.get("UTM_Content"),
-        "UTM_Term": lead_dict_data.get("UTM_Term"),
-        "campaign_id": lead_dict_data.get("campaign_id"),
-        "adset_id": lead_dict_data.get("adset_id"),
-        "ads_id": lead_dict_data.get("ads_id"),
-        "GCLID_Field": lead_dict_data.get("GCLID_Field"),
-        "FBCLID_Field": lead_dict_data.get("FBCLID_Field"),
-        "crm_lead_id": lead_dict_data.get("crm_lead_id"),
-        "Ward_Ph_ng_X1": lead_dict_data.get("Ward_Ph_ng_X"),
-        "District_Qu_n_Huya_n": lead_dict_data.get("District_Qu_n_Huy_n"),
-        "City_Th_nh_Ph": lead_dict_data.get("City_Th_nh_Ph"),
-        "messenger_user_id": lead_dict_data.get("messenger_user_id"),
-        "G_Keyword": lead_dict_data.get("G_Keyword"),
-        "G_Matchtype": lead_dict_data.get("G_Matchtype")
-    }
-
-    return deal_out_put
-
-
 def deal_tracking_mapper(deal_dict_data):
     if not isinstance(deal_dict_data, dict):
         raise ValueError('lead_dict_data must be dict')
 
-    lead_out_put = {
-        "Phone": deal_dict_data.get("Phone_number"),
-        "Email": deal_dict_data.get("Email"),
-        "Package_Name": deal_dict_data.get("Package_sold"),
-
+    deal_out_put = {
+        "Phone": deal_dict_data.get("Phone_number", ""),
+        "Email": deal_dict_data.get("Email", ""),
+        "Package_Name": deal_dict_data.get("Package_sold", ""),
+        "Discount_Code": deal_dict_data.get("Discount_Code", ""),
+        "Discount_Code_Price": deal_dict_data.get("Discount_Code_Price", ""),
+        "Promotions": deal_dict_data.get("Promotions", ""),
+        "UTM_Source": deal_dict_data.get("UTM_Source", ""),
+        "UTM_Medium_1": deal_dict_data.get("UTM_Medium_1", ""),
+        "UTM_Campaign": deal_dict_data.get("UTM_Campaign", ""),
+        "UTM_Content": deal_dict_data.get("UTM_Content", ""),
+        "UTM_Term": deal_dict_data.get("UTM_Content", ""),
+        "campaign_id": deal_dict_data.get("campaign_id", ""),
+        "adset_id": deal_dict_data.get("adset_id", ""),
+        "ads_id": deal_dict_data.get("ads_id", ""),
+        "GCLID_Field": deal_dict_data.get("GCLID_Field", ""),
+        "FBCLID_Field": deal_dict_data.get("FBCLID_Field", "")
     }
+
+    return deal_out_put
 
 
 def create_gspread_client():
