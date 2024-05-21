@@ -68,6 +68,7 @@ class MultiMembership(BaseVoucherPayment):
         for _ in _memberships:
             info = _.split(' x ')
             number, name = info if len(info) > 1 else (1, info[0])
+            number = number if str(number).isdigit() else "1"
             memberships[name] = int(number)
         return memberships
 
