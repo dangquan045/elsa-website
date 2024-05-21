@@ -157,7 +157,13 @@ class NewPayPal(BaseVoucherPayment):
     def fail_case(self, request):
         country = get_ip(request)
         page_template = self.get_fail_template(country)
-        return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+        return render(
+            request,
+            page_template,
+            {"error_message": "Your payment is under process, you will receive an email with a voucher code sent to "
+                              "your PayPal email. Please keep an eye on the mailbox of your PayPal email address. "
+                              "If you don’t receive an email in 30 minutes, please contact support@elsanow.io"}
+        )
 
     def test_case(self, request):
         country = get_ip(request)
@@ -783,4 +789,7 @@ class PaypalNotify(NewPayPal):
                                     order_no=order_no, crm_id=crm_id, session=session,
                                     session_breakdown=session_breakdown,
                                     data=paypal_data)
+        if issue is None:
+            # TODO: Handle payment
+            pass
         return HttpResponse('[accepted]')
