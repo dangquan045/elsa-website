@@ -882,7 +882,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
                 try:
                     searching = search_deal_by_lead_id(lead_id=record_id)
-                    print(f"searching data::::: {searching}")
                     data = json.loads(searching)['data'][0]
                     logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
                     data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
