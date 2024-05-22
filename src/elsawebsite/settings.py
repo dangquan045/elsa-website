@@ -132,6 +132,7 @@ INSTALLED_APPS = [
     "growth.apps.GrowthConfig",
     "configuration.apps.ConfigurationConfig",
     "combo.apps.ComboConfig",
+    "portal.apps.PortalConfig",
     "corsheaders",
     "discount.apps.DiscountConfig",
     "payoo.apps.PayooConfig",

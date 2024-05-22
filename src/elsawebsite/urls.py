@@ -59,7 +59,7 @@ urlpatterns = [
     url(r'^subscribes/', include('elsawebsite.urls_subscribes')),
     url(r'^covid19', include('elsawebsite.urls_covid19')),
     url(r'^auth/', include('social_django.urls', namespace='social')),
-
+    url(r'^portal/', include('portal.urls')),
 
     url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),

@@ -2380,7 +2380,7 @@ class My2C2PNotify(My2C2PReturn):
         # TODO: write verify function
         return True
 
-    def process(self, request, data_post):
+    def process(self, request, data_post, is_rerun=False):
         # country = get_ip(request)
         order_no = data_post[self._order_no_key]
         if not self.verify_data(data_post):
@@ -2491,11 +2491,12 @@ class My2C2PNotify(My2C2PReturn):
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
 
-            try:
-                HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
-            except Exception as e:
-                logger.error('could not update fail case')
-                pass
+            if is_rerun:
+                try:
+                    HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
+                except Exception as e:
+                    logger.error('could not update fail case')
+                    pass
 
             return HttpResponse(json.dumps({
                 "errcode": 0,

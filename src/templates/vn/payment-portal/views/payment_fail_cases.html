@@ -1,0 +1,264 @@
+{% extends "vn/payment-portal/base.html" %}
+{% load static %}
+{% load ui_filters %}
+{% block head_assets %}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block body_content %}
+    <h2 class="h4 mb-3">{{title}}</h2>
+    <p>Doc: https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting</p>
+    <div class="card">
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-2 voucher_th">
+                    <label>Select method: </label>
+                    <div class="input-group">
+                        <select class="form-control" id="method" >
+                            <option value="">All</option>
+                            <option value="2cp2"{% if method == '2cp2' %} selected{% endif %}>2C2P Thailand</option>
+                            <option value="id2cp2"{% if method == 'id2cp2' %} selected{% endif %}>2C2P Indonesia</option>
+                            <option value="paypal-vietnam"{% if method == 'paypal-vietnam' %} selected{% endif %}>PayPal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2 voucher_th">
+                    <label>From Date:</label>
+                    <div id="from_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                        <input class="form-control" id="value_from_date" name="from_date" type="text" readonly value="{{ from_date|date:'Y-m-d' }}" />
+                        <span class="input-group-addon"></span>
+                    </div>
+                </div>
+                <div class="col-md-2 voucher_th">
+                    <label>To Date:</label>
+                    <div id="to_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                        <input class="form-control" id="value_to_date" name="to_date" type="text" readonly value="{{ to_date|date:'Y-m-d' }}" />
+                        <span class="input-group-addon"></span>
+                    </div>
+                </div>
+                <div class="col-md-2 voucher_th">
+                    <label for="submit_filter">&nbsp;</label><br>
+                    <button class="btn btn-info" id="submit_filter"><i class="fa-solid fa-filter"></i> Filter</button>
+                </div>
+                <div class="col-md-3 offset-md-1 box_search">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="{{search_term|default:'Search by email...'}}" name="query" value="">
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-light" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <th>&nbsp;</th>
+                            <th>OrderID</th>
+                            <th>Last updated</th>
+                            <th>Method</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Amount</th>
+                            <th>Error</th>
+                            <th>Actions</th>
+                        </thead>
+                        <tbody>
+                            {% for row in rows %}
+                            <tr>
+                                <td>{{forloop.counter }}</td>
+                                <td>{{ row.tx }}</td>
+                                <td>{{ row.updated|date:"d/m/Y H:s" }}</td>
+                                <td>{{ row.method }}</td>
+                                <td>{{ row.email }}</td>
+                                {% for key, value in row.data.items %} 
+                                <td>{{ value.phone }}</td>
+                                <td>{{ value.amount }}</td>
+                                <td><span class="badge badge-danger">{{ row.message }}</span>
+                                {% if value.respCode == '4093' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Trans-Cannot-Be-Completed" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if value.respCode == '2001' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Transaction-in-progress." target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if value.respCode == '4005' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Do-not-honor" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if value.respCode == '4014' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Invalid-Card-Number" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if row.message == 'INSTRUMENT_DECLINED' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#INSTRUMENT_DECLINED" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                </td>
+                                <td>
+                                    {% if row.method == 'id2cp2' and value.respCode == '4093' %}
+                                    <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-currency="IDR" href="javascript:;">Re-run</a>
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor%}
+        
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                {% if rows.has_other_pages %}
+                <div class="col-sm-7 col-md-offset-5 text-right">
+                    <div class="dataTables_paginate paging_simple_numbers" id="datatable_paginate">
+                        <ul class="pagination">
+                            {% if rows.has_previous %}
+                                <li class="paginate_button previous"><a onclick="goto({{ rows.previous_page_number }})">Previous</a></li>
+                            {% else %}
+                                <li class="disabled paginate_button previous"><span>Previous</span></li>
+                            {% endif %}
+                            {% for i in rows.paginator.page_range %}
+                                {% if rows.number == i %}
+                                    <li class="active paginate_button"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+                                {% else %}
+                                    <li class="paginate_button"><a onclick="goto({{ i }})">{{ i }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+                            {% if rows.has_next %}
+                                <li class="paginate_button next"><a onclick="goto({{ rows.next_page_number }})">Next</a></li>
+                            {% else %}
+                                <li class="paginate_button next disabled"><span>Next</span></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="response-message"></div>
+    <div class="modal fade" id="rerun-2c2p" tabindex="-1" aria-labelledby="rerun-modal" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rerun-modal">Re-run fail order</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" id="frm-rerun">
+                        <div class="form-group row">
+                            <label for="order_id" class="col-sm-2 col-form-label text-nowrap">Order ID</label>
+                            <div class="col-sm-10">
+                            <input type="text" class="form-control" id="order_id" name="order_id">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="amount" class="col-sm-2 col-form-label text-nowrap">Amount</label>
+                            <div class="col-sm-10">
+                            <input type="number" class="form-control" id="amount" name="amount">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="currency" class="col-sm-2 col-form-label text-nowrap">Currency</label>
+                            <div class="col-sm-10">
+                            <input type="text" class="form-control" id="currency" name="currency" value="IDR">
+                            </div>
+                        </div>
+                        <div class="form-group text-center"><button type="submit" class="btn btn-light px-5">Submit</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block foot_assets %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
+    <script>
+        var urlSite = window.location.href
+        function checkmydate(date) {
+            var tempDate = explode('-', date);
+            return checkdate(tempDate[1], tempDate[2], tempDate[0]);
+        }
+        $(function () {
+            $("#from_date").datepicker({ 
+                autoclose: true, 
+                todayHighlight: true,
+                format: 'yyyy-mm-dd',
+            });
+            $("#to_date").datepicker({ 
+                autoclose: true, 
+                todayHighlight: true,
+                format: 'yyyy-mm-dd',
+            });
+            
+            $('#rerun-2c2p').on('shown.bs.modal', function (event) {
+                var item = $(event.relatedTarget);
+                $('#order_id').val(item.data('order_id'));
+                $('#amount').val(item.data('amount'));
+                $('#currency').val(item.data('currency'));
+            });
+
+            $('#frm-rerun').on('submit', function (e) {
+                e.preventDefault();
+                var order_id = $('#order_id').val();
+                var amount = $('#amount').val();
+                var currency = $('#currency').val();
+
+                $.post('/api/rerun/2c2p-indo', {
+                    order_id, amount, currency
+                }).done(function (res) {
+                    if (res) {
+                        $('#rerun-2c2p').modal('hide');
+                        $('.response-message').html(res);
+                    }
+                }).fail(function () {
+                    alert("Server error!");
+                });
+            });
+        });
+        function formatDate(date) {
+            var d = new Date(date),
+                month = '' + (d.getMonth() + 1),
+                day = '' + d.getDate(),
+                year = d.getFullYear();
+
+            if (month.length < 2) 
+                month = '0' + month;
+            if (day.length < 2) 
+                day = '0' + day;
+
+            return [year, month, day].join('-');
+        }
+        function removeParam(key, sourceURL) {
+            var rtn = sourceURL.split("?")[0],
+                param,
+                params_arr = [],
+                queryString = (sourceURL.indexOf("?") !== -1) ? sourceURL.split("?")[1] : "";
+            if (queryString !== "") {
+                params_arr = queryString.split("&");
+                for (var i = params_arr.length - 1; i >= 0; i -= 1) {
+                    param = params_arr[i].split("=")[0];
+                    if (param === key) {
+                        params_arr.splice(i, 1);
+                    }
+                }
+                rtn = rtn + "?" + params_arr.join("&");
+            }
+            return rtn;
+        }
+
+        $('#submit_filter').click(function() {
+            const from_date = $('#value_from_date').val()
+            const to_date = $('#value_to_date').val()
+            const method = $('#method').val()
+            var newUrl = window.location.pathname
+            newUrl += `?from_date=${from_date}&to_date=${to_date}`
+            if (method) {
+                newUrl += `&method=${method}`
+            }
+            window.location.href = newUrl;
+        });
+
+        function goto(i) {
+            var newUrl = urlSite
+            if (urlSite.includes('?')) {
+                newUrl = removeParam("page", urlSite);
+                newUrl += `&page=${i}`
+            } else {
+                newUrl += `?page=${i}`
+            }
+            window.location.href = newUrl;
+        }
+    </script>
+{% endblock %}
