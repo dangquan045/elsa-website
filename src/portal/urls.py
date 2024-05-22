@@ -4,7 +4,7 @@ from portal import views
 from api import views_fundiin
 
 urlpatterns = [
-    url(r"^$", views.PaymentPortalView.as_view(), name="portal_home"),
+    # url(r"^$", views.PaymentPortalView.as_view(), name="portal_home"),
     url(r"dashboard$", views.PaymentPortalView.as_view(), name="dashboard"),
     url(r"payment-fail-case$", views.VNPaymentFailCases.as_view(), name="payment_fail_cases"),
     url(r"botcake-momo$", views.RerunBotcakeMomo.as_view(), name="check_botcache_momo"),

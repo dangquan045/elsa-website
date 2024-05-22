@@ -237,6 +237,5 @@ class Rerun2c2pIndo(My2C2PNotifyID):
             self._currency_key: currency,
             self._amount_key: amount
         }
-        result = self.process(request, data_post)
+        result = self.process(request, data_post, is_rerun=True)
         return HttpResponse(result.content)
-    
