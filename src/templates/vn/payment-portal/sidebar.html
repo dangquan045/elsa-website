@@ -23,11 +23,14 @@
     <li{% if request.resolver_match.url_name == 'tool' %} class="active" {% endif %}>
       <a href="/combo/internal/tool"><i class="fa-solid fa-c"></i> <span>Combo management</span></a>
     </li>
+    <li>
+      <a href="/vi/admin/discount/discountcode"><i class="fa-solid fa-ticket"></i> <span>Discount code</span></a>
+    </li>
 
     <li class="sidebar-header">Order Reports</li>
     <li{% if request.resolver_match.url_name == 'fundiin_view' %} class="active" {% endif %}><a href="/portal/fundiin-order"><i class="fa-solid fa-f"></i> Fundiin Order</a></li>
-    <li{% if request.resolver_match.url_name == 'check_botcache_momo' %} class="active" {% endif %}><a href="/portal/botcake-momo"><i class="fa-dollar-sign fa-solid text-danger"></i> Botcake MoMo</a></li>
-    <li{% if request.resolver_match.url_name == 'get_check_momo' %} class="active" {% endif %}><a href="/portal/check-momo"><i class="fa-dollar-sign fa-solid text-danger"></i> Check MoMo</a></li>
+    <li{% if request.resolver_match.url_name == 'check_botcache_momo' %} class="active" {% endif %}><a href="/portal/botcake-momo"><i class="fa-dollar-sign fa-solid" style="color:#830491;"></i> Botcake MoMo</a></li>
+    <li{% if request.resolver_match.url_name == 'get_check_momo' %} class="active" {% endif %}><a href="/portal/check-momo"><i class="fa-dollar-sign fa-solid" style="color:#830491;"></i> Check MoMo</a></li>
     <li class="sidebar-header">References</li>
     <li><a href="javaScript:void();"><i class="fa-solid fa-file-lines"></i> Documentation</a></li>
   </ul>

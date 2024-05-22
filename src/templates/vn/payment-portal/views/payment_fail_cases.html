@@ -76,7 +76,13 @@
                                 {% for key, value in row.data.items %} 
                                 <td>{{ value.phone }}</td>
                                 <td>{{ value.amount }}</td>
-                                <td><span class="label label-danger">{{ row.message }}</span> </td>
+                                <td><span class="badge badge-danger">{{ row.message }}</span>
+                                {% if value.respCode == '4093' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Trans-Cannot-Be-Completed" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if value.respCode == '2001' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Transaction-in-progress." target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if value.respCode == '4005' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Do-not-honor" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if value.respCode == '4014' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#Invalid-Card-Number" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                {% if row.message == 'INSTRUMENT_DECLINED' %}<a href="https://elsacorp.atlassian.net/wiki/spaces/POD/pages/3270934648/ELSA+Payment+Fail+Cases+Troubleshooting#INSTRUMENT_DECLINED" target="_blank"><i class="fa-solid fa-circle-info"></i></a>{% endif %}
+                                </td>
                                 <td>
                                     {% if row.method == 'id2cp2' and value.respCode == '4093' %}
                                     <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-currency="IDR" href="javascript:;">Re-run</a>

@@ -2491,12 +2491,12 @@ class My2C2PNotify(My2C2PReturn):
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
 
-            try:
-                if is_rerun:
+            if is_rerun:
+                try:
                     HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
-            except Exception as e:
-                logger.error('could not update fail case')
-                pass
+                except Exception as e:
+                    logger.error('could not update fail case')
+                    pass
 
             return HttpResponse(json.dumps({
                 "errcode": 0,

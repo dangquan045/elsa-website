@@ -41,7 +41,7 @@ urlpatterns = [
     url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
     # -------------------------------
     url(r"^check-paypal$", login_required(views_payment_check.CheckPaypal.as_view()), name="check-paypal"),
-    url(r"^rerun/2c2p-indo$", views_payment_check.Rerun2c2pIndo.as_view(), name="re-run-2c2p-indo"),
+    url(r"^rerun/2c2p-indo$", login_required(views_payment_check.Rerun2c2pIndo.as_view()), name="re-run-2c2p-indo"),
     # url(r"^check-payoo$", login_required(views.CheckMomo.as_view()), name="check-payoo"),
     # url(r"^check-shopee$", login_required(views.CheckMomo.as_view()), name="check-shopee"),
     url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
