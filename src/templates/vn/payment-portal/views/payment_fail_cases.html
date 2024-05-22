@@ -97,30 +97,28 @@
                     </table>
                 </div>
             </div>
-            <div class="row">
+            <div class="justify-content-end mt-4 row">
                 {% if rows.has_other_pages %}
-                <div class="col-sm-7 col-md-offset-5 text-right">
-                    <div class="dataTables_paginate paging_simple_numbers" id="datatable_paginate">
-                        <ul class="pagination">
-                            {% if rows.has_previous %}
-                                <li class="paginate_button previous"><a onclick="goto({{ rows.previous_page_number }})">Previous</a></li>
+                <div class="dataTables_paginate paging_simple_numbers" id="datatable_paginate">
+                    <ul class="pagination">
+                        {% if rows.has_previous %}
+                            <li class="page-item previous"><a class="page-link" onclick="goto({{ rows.previous_page_number }})">Previous</a></li>
+                        {% else %}
+                            <li class="disabled page-item previous"><span class="page-link">Previous</span></li>
+                        {% endif %}
+                        {% for i in rows.paginator.page_range %}
+                            {% if rows.number == i %}
+                                <li class="active page-item"><span class="page-link">{{ i }} <span class="sr-only">(current)</span></span></li>
                             {% else %}
-                                <li class="disabled paginate_button previous"><span>Previous</span></li>
+                                <li class="page-item"><a class="page-link" onclick="goto({{ i }})">{{ i }}</a></li>
                             {% endif %}
-                            {% for i in rows.paginator.page_range %}
-                                {% if rows.number == i %}
-                                    <li class="active paginate_button"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
-                                {% else %}
-                                    <li class="paginate_button"><a onclick="goto({{ i }})">{{ i }}</a></li>
-                                {% endif %}
-                            {% endfor %}
-                            {% if rows.has_next %}
-                                <li class="paginate_button next"><a onclick="goto({{ rows.next_page_number }})">Next</a></li>
-                            {% else %}
-                                <li class="paginate_button next disabled"><span>Next</span></li>
-                            {% endif %}
-                        </ul>
-                    </div>
+                        {% endfor %}
+                        {% if rows.has_next %}
+                            <li class="page-item next"><a class="page-link" onclick="goto({{ rows.next_page_number }})">Next</a></li>
+                        {% else %}
+                            <li class="page-item next disabled"><span class="page-link">Next</span></li>
+                        {% endif %}
+                    </ul>
                 </div>
                 {% endif %}
             </div>

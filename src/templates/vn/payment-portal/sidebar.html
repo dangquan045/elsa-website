@@ -9,7 +9,7 @@
   <ul class="sidebar-menu do-nicescrol">
     <li class="sidebar-header">MAIN NAVIGATION</li>
     <li{% if request.resolver_match.url_name == 'portal_home' %} class="active" {% endif %}>
-      <a href="/portal"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="/portal/"><i class="fa-solid fa-gauge"></i> Dashboard</a>
     </li>
     <li{% if request.resolver_match.url_name == 'edit' %} class="active" {% endif %}>
       <a href="/config/edit/global"><i class="fa-solid fa-gear"></i> Configuration</a>
