@@ -11,6 +11,17 @@
         <div class="card-body">
             <div class="row mb-4">
                 <div class="col-md-2 voucher_th">
+                    <label>Select method: </label>
+                    <div class="input-group">
+                        <select class="form-control" id="method" >
+                            <option value="">All</option>
+                            <option value="2cp2"{% if method == '2cp2' %} selected{% endif %}>2C2P Thailand</option>
+                            <option value="id2cp2"{% if method == 'id2cp2' %} selected{% endif %}>2C2P Indonesia</option>
+                            <option value="paypal-vietnam"{% if method == 'paypal-vietnam' %} selected{% endif %}>PayPal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2 voucher_th">
                     <label>From Date:</label>
                     <div id="from_date" class="input-group date" data-date-format="mm-dd-yyyy">
                         <input class="form-control" id="value_from_date" name="from_date" type="text" readonly value="{{ from_date|date:'Y-m-d' }}" />
@@ -223,8 +234,12 @@
         $('#submit_filter').click(function() {
             const from_date = $('#value_from_date').val()
             const to_date = $('#value_to_date').val()
+            const method = $('#method').val()
             var newUrl = window.location.pathname
             newUrl += `?from_date=${from_date}&to_date=${to_date}`
+            if (method) {
+                newUrl += `&method=${method}`
+            }
             window.location.href = newUrl;
         });
 

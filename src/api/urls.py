@@ -121,6 +121,7 @@ urlpatterns = [
     # -------------------------------
     url(r"^get-redis$", login_required(views_redis.GetRedisValue.as_view()), name="get-redis"),
     url(r"^del-redis$", login_required(views_redis.DelRedisValue.as_view()), name="del-redis"),
+    url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),
     url(r"^download-price$", views.DownloadFilePrice.as_view(), name="download-price"),
     url(r"^check-price$", login_required(views.GetPrice.as_view()), name="check-price"),
     url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),

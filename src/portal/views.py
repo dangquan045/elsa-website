@@ -1,5 +1,6 @@
 import json
 import csv
+from django.db.models import Q
 from django.views import View
 from django.shortcuts import render
 from django.http import HttpResponse
@@ -50,6 +51,8 @@ class VNPaymentFailCases(View):
 
         from_date = request.GET.get('from_date', None)
         to_date = request.GET.get('to_date', None)
+        method = request.GET.get('method', '')
+
         try:
             if from_date:
                 from_date = datetime.strptime(from_date, '%Y-%m-%d')
@@ -66,26 +69,27 @@ class VNPaymentFailCases(View):
             from_date = datetime.combine(previous, time())
             to_date = datetime.combine(today, time())
 
-        rows = self.query().filter(
-            created__gte=from_date,
-            created__lte=to_date
-        ).order_by('-created')
+        filter_criteria = Q(created__gte=from_date) & Q(created__lte=to_date)
+        if method:
+            filter_criteria &= Q(method=method)
+
+        rows = self.query().filter(filter_criteria).order_by('-created')
         if len(rows) == 0:
-            return [], from_date, to_date
-        return rows, from_date, to_date
+            return [], from_date, to_date, method
+        return rows, from_date, to_date, method
 
     def get(self, request):
         context = {
             'title': self.title
         }
-        rows, from_date, to_date = self.get_rows(request)
+        rows, from_date, to_date, method = self.get_rows(request)
         page_size = request.GET.get('page_size', 15)
         page = request.GET.get('page', 1)
         data = self.process_paginator(rows, page, page_size)
         context['rows'] = data
         context['from_date'] = from_date
         context['to_date'] = to_date
-        print(f"context: {context}")
+        context['method'] = method
         return render(request, self._template, context)
     
     def post(self, request):
