@@ -687,6 +687,24 @@ where zl.flag = %s"""
         self.handle()
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
 
+class ClearPaymentFailCase(View):
+    @pf.run_async_in_thread
+    def handle(self):
+        try:
+            delete_query = """DELETE FROM api_paymentfailcases fc WHERE fc.created <= %s"""
+            today = timezone.now()
+            previous_week = today - timedelta(days=30)
+            query_params = [previous_week.strftime('%Y-%m-%d')]
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(delete_query, query_params)
+        except:
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearPaymentFailCase', f'exception: {traceback.format_exc()}', bcc_to_admins=False)
+
+    def get(self, request):
+        self.handle()
+        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
+
 
 class CRMInsertLeadFake(View):
     @pf.run_async_in_thread

@@ -64,6 +64,7 @@ urlpatterns = [
     url(r"^cron/cpql$", views_cron.AccessTradeCPQLCron.as_view(), name="accesstrade-cpql"),
     url(r"^cron/insert-crm-lead-fake$", views_cron.CRMInsertLeadFake.as_view(), name="insert-crm-lead-fake"),
     url(r"^cron/yola-voucher-count$", views_cron.YolaVoucherCron.as_view(), name="yola-voucher-count"),
+    url(r"^cron/clear-payment-fail$", views_cron.ClearPaymentFailCase.as_view(), name="clear_payment_fail"),
     # -------------------------------
     # campaign
     # url(r"^register-union$", youth_union.YouthRegistrationApi.as_view(), name="union-register"),
