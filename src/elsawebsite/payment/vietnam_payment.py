@@ -2500,7 +2500,7 @@ class My2C2PNotify(My2C2PReturn):
 
             return HttpResponse(json.dumps({
                 "errcode": 0,
-                "debug_msg": 'success',
+                "debug_msg": 'Payment ran successfully',
             }), content_type='application/json')
         else:
             return HttpResponse(json.dumps({
