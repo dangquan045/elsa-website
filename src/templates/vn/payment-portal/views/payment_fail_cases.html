@@ -189,6 +189,7 @@
 
             $('#frm-rerun').on('submit', function (e) {
                 e.preventDefault();
+                $(this).find('button').prop('disabled', true);
                 var order_id = $('#order_id').val();
                 var amount = $('#amount').val();
                 var currency = $('#currency').val();
@@ -200,8 +201,10 @@
                         $('#rerun-2c2p').modal('hide');
                         $('.response-message').html(res);
                     }
+                    $(this).find('button').prop('disabled', false);
                 }).fail(function () {
                     alert("Server error!");
+                    $(this).find('button').prop('disabled', false);
                 });
             });
         });
