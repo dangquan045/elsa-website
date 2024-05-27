@@ -10,8 +10,10 @@ IPWARE_META_PRECEDENCE_ORDER = (
 
 SENSITIVE_URLS = [
     '/app/login',
+    '/api/login',
     '/login',
     '/app/signup',
+    '/api/signup',
     '/signup',
     '/app/account',
     '/account',
