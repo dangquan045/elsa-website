@@ -36,6 +36,8 @@ def real_ip(request, log=False):
             except:
                 logger.exception('log api')
             try:
+                get_data = {key: request.GET.get(key) for key in request.GET.dict() if key != 'password'}
+                post_data = {key: request.POST.get(key) for key in request.POST.dict() if key != 'password'}
                 if request.META.get("PATH_INFO") not in SENSITIVE_URLS:
                     logger.info(f''
                                 # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
@@ -44,13 +46,11 @@ def real_ip(request, log=False):
                                 f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
                                 f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
                                 f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
-                                f'[GET: {request.GET.dict()}] |'
-                                f'[POST: {request.POST.dict()}] |'
+                                f'[GET: {get_data}] |'
+                                f'[POST: {post_data}] |'
                                 f'[BODY: {request_body}] |'
                                 f'[METHOD: {request.method}]')
                 else:
-                    get_data = {key: request.GET.get(key) for key in request.GET.dict() if key != 'password'}
-                    post_data = {key: request.POST.get(key) for key in request.POST.dict() if key != 'password'}
                     logger.info(f''
                                 # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
                                 f'[RAW_URI: {request.META.get("RAW_URI")}] | '
