@@ -1,3 +1,4 @@
+import re
 import logging
 from django.utils.deprecation import MiddlewareMixin
 logger = logging.getLogger(__name__)
@@ -32,7 +33,7 @@ def real_ip(request, log=False):
             logger.info(f'Header {request.META}')
             request_body = ''
             try:
-                request_body = request.body
+                request_body = re.sub(r'"password":"[^"]+"', '"password":*****', request.body.decode())
             except:
                 logger.exception('log api')
             try:
