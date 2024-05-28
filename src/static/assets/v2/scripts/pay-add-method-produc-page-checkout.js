@@ -246,7 +246,7 @@ var showLoginModal = function () {
     
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
-        $("#js-elsa-signup").modal("show");
+            $("#js-elsa-signup").modal("show");
         if(window.sendGTMEvent) sendGTMEvent('login_popup');
     } else {
         $("#js-elsa-signup").modal('hide');
@@ -357,6 +357,12 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
 
 
 $("document").ready(function () {
-    $(".select-plan").on("click", showLoginModal);
+    // show only if url param contains variant=A
+    if (window.location.href.indexOf('variant=A') > -1) 
+        $(".select-plan").on("click", $("#checkout-as-guest-modal").modal("show"));
+    else
+        $(".select-plan").on("click", showLoginModal);
+    $("#continue-to-checkout").on("click",  $("#js-elsa-signup").modal("show"));
+    $("#checkout-as-guest").on("click", $("#guest-email-modal").modal("show"));
 });
 

@@ -1,0 +1,211 @@
+
+<style>
+    .guest-email .modal-dialog {
+        max-width: 560px;
+        margin: 4.75rem auto;
+    }
+    .guest-email .modal-content {
+        border-radius: 24px;
+        display: flex;
+        max-width: 560px;
+        padding: var(--Spacing-6, 24px) 40px 40px 40px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--Spacing-6, 24px);
+    }
+    .guest-email .modal-header {
+        justify-content: center;
+        border: none;
+        padding: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+    }
+    .guest-email .modal-title {
+        color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+        font-family: "SF Pro Display";
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 40px; /* 125% */
+        letter-spacing: -1px;
+    }
+    .guest-email .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--Spacing-6, 24px);
+        width: 100%;
+        padding: 0;
+    }
+    .guest-email .modal-body .note {
+        display: flex;
+        flex-direction: row !important;
+        gap: 8px;
+    }
+    .guest-email .modal-body .note p {
+        color: var(--light-colour-typography-content-icons-warning, var(--Color-Secondary-Orange-500, #FF9500));
+        font-family: "SF Pro Display";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: 0.24px;
+        margin-bottom: 8px;
+    }
+    .guest-email .modal-body .form-group {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+    .guest-email .modal-body .form-group label {
+        color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+        /* Speech Analyzer -> SF Pro/Button 2 -> Med */
+        font-family: "SF Pro Display";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 16px; /* 114.286% */
+    }
+    .guest-email .modal-body .form-group input {
+        display: flex;
+        padding: 12px var(--Spacing-4, 16px);
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: var(--Spacing-1, 4px);
+        border: 1px solid var(--light-neutral-border-stroke-primary, #D7D6D6);
+        background: var(--Grayscalse-Surface-Subtle, #F6F7F8);
+        height: auto;
+    }
+    .guest-email .modal-body .form-group input::placeholder {
+        color: var(--light-neutral-typography-content-icons-tertiary, #8F8EA1);
+        /* Speech Analyzer -> SF Pro/Body -> Med */
+        font-family: "SF Pro Display";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 24px; /* 150% */
+    }
+    .guest-email .modal-body .form-group input:focus {
+        border: 1px solid var(--Gradient-08, #29F4FF);
+    }
+    .guest-email .modal-body .form-group input:focus-visible {
+        border: 1px solid var(--Gradient-08, #29F4FF);
+    }
+    .guest-email .modal-body button {
+        display: flex;
+        height: 52px;
+        padding: 12px var(--Spacing-System-spacing-lg, 20px);
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 32px;
+        background: var(--Gradients-Primary-Blue, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+        color: var(--dark-neutral-typography-content-icons-primary, #FFF);
+        text-align: center;
+        font-family: "SF Pro Display";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 16px;
+        margin-top: 8px;
+        justify-content: center;
+    }
+    .guest-email .modal-body .info {
+        color: #007DF7;
+        font-family: "SF Pro Display";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px; /* 171.429% */
+        letter-spacing: 0.21px;
+        display: inline-flex;
+        padding: 9px 8px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        background: var(--Primary-Subtle, #E5F2FF);
+        margin: 0;
+    }
+    @media screen and (max-width: 560px){
+        .guest-email .modal-content {
+            padding: 24px 16px 16px 16px;
+            gap: var(--Spacing-6, 16px);
+        }
+        .guest-email .modal-dialog {
+            max-width: 343px;
+        }
+        .guest-email .modal-header {
+            gap: 16px;
+        }
+        .guest-email .modal-header img {
+            width: 100px;
+        }
+        .guest-email .modal-title {
+            font-size: 22px;
+            line-height: 28px;
+        }
+        .guest-email .modal-body {
+            gap: var(--Spacing-6, 16px);
+        }
+        .guest-email .modal-body .note p {
+            font-size: 14px;
+            line-height: 20px;
+        }
+        .guest-email .modal-body .form-group label {
+            font-size: 14px;
+            line-height: 16px;
+        }
+        .guest-email .modal-body .form-group input {
+            padding: 12px 16px;
+            height: 40px;
+        }
+        .guest-email .modal-body .form-group input::placeholder {
+            font-size: 14px;
+            line-height: 20px;
+        }
+        .guest-email .modal-body button {
+            font-size: 14px;
+            line-height: 16px;
+            height: 44px;
+        }
+        .guest-email .modal-body .info {
+            font-size: 12px;
+            line-height: 20px;
+        }  
+    }
+</style>
+
+
+  <div class="modal guest-email fade" tabindex="-1" role="dialog" aria-labelledby=""
+  aria-hidden="true" id="guest-email-modal">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/exp-logo.svg" alt="ELSA Logo">
+            <h5 class="modal-title">Enter your Email</h5>
+        </div>
+        <div class="modal-body">
+            <div class="note">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.6772 1.39035C10.2461 1.19866 9.75393 1.19866 9.32283 1.39035C8.98989 1.53839 8.77361 1.79916 8.62311 2.01164C8.47514 2.22055 8.31672 2.49423 8.14249 2.79523L1.2532 14.6949C1.07827 14.997 0.919309 15.2715 0.811525 15.5045C0.701984 15.7413 0.583147 16.0596 0.621021 16.4229C0.67003 16.8929 0.916314 17.3201 1.29858 17.598C1.59399 17.8128 1.92899 17.8695 2.18879 17.8933C2.44441 17.9167 2.76162 17.9167 3.1107 17.9167H16.8893C17.2383 17.9167 17.5556 17.9167 17.8112 17.8933C18.071 17.8695 18.406 17.8128 18.7014 17.598C19.0837 17.3201 19.33 16.8929 19.379 16.4229C19.4168 16.0596 19.298 15.7413 19.1885 15.5045C19.0807 15.2715 18.9217 14.997 18.7468 14.695L11.8575 2.7952C11.6833 2.49422 11.5248 2.22053 11.3769 2.01164C11.2264 1.79916 11.0101 1.53839 10.6772 1.39035ZM10.8334 7.50004C10.8334 7.0398 10.4603 6.66671 10 6.66671C9.53978 6.66671 9.16669 7.0398 9.16669 7.50004V10.8334C9.16669 11.2936 9.53978 11.6667 10 11.6667C10.4603 11.6667 10.8334 11.2936 10.8334 10.8334V7.50004ZM10 13.3334C9.53978 13.3334 9.16669 13.7065 9.16669 14.1667C9.16669 14.6269 9.53978 15 10 15H10.0084C10.4686 15 10.8417 14.6269 10.8417 14.1667C10.8417 13.7065 10.4686 13.3334 10.0084 13.3334H10Z" fill="#FF9500"/>
+              </svg>
+          <p>Note that you will use this email to login in the ELSA app later.</p>
+        </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email">
+          </div>
+          <div class="form-group">
+            <label for="confirm-email">Confirm email</label>
+            <input type="email" class="form-control" id="confirm-email" placeholder="Re-enter email">
+          </div>
+          <button type="button" class="btn btn-primary">Continue to Checkout</button>
+          <p class="info">Checkout as A Guest is only for Free Users or Users who have not ELSA account yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
