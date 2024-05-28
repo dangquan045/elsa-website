@@ -1198,3 +1198,50 @@ $("document").ready(function () {
         if (window.sendGTMEvent) sendGTMEvent('start_signup');
     });
 });
+// Forgot password
+$('#password-button').click(function (event) {
+    event.preventDefault();
+    var email = document.getElementsByName('forgot_email')[0].value
+    if (!email) {
+        showForgotPasswordMessage('error', 'Please enter your email address');
+        return;
+    }
+    $.ajax({
+        type: "GET",
+        url: `${be_api}/user/api/v1/password/reset?e=${encodeURIComponent(email)}`,
+        contentType: 'application/json',
+        success: function (response) {
+            showForgotPasswordMessage('success', response.message);
+        },
+        error: function (jqXHR, textStatus, errorMessage) {
+            if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
+                showForgotPasswordMessage('error', jqXHR.responseJSON.message, jqXHR.status);
+            } else {
+                showForgotPasswordMessage('error', 'Server error. Please try again.');
+            }
+        }
+    });
+});
+
+var showForgotPasswordMessage = function (type, message, status='') {
+    if (type == "success") {
+        $('#forgot-message').css('color', 'green');
+        $('#forgot-message').show();
+        $('#forgot-message').text(message + ' Please check your email and the Spam folder.');
+    } else {
+        $('#forgot-message').css('color', 'red');
+        $('#forgot-message').show();
+        if (status == 400) {
+            $('#forgot-message').text('Missing or invalid Email');
+        } else if (status == 404) {
+            $('#forgot-message').text('Account does not exist. Please check your email!');
+        }
+        else {
+            $('#forgot-message').text(message);
+        }
+    }
+    setTimeout(function () {
+        $("#forgot-message").fadeOut(1500);
+    }, 4000);
+    document.getElementsByName('forgot_email')[0].value = '';
+}

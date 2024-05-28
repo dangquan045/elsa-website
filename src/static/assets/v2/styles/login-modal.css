@@ -97,6 +97,66 @@
     width: 100%;
 }
 
+/* forgot password */
+.forgot-password {
+    margin: 12px 0;
+    width: 100%;
+    text-align: center;
+}
+
+.forgot-password a {
+    color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 171.429% */
+}
+
+.forgot-password-modal .modal-content {
+    padding: 24px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0px 18px 30px 0px rgba(131, 119, 198, 0.11);
+}
+
+.forgot-password-modal .modal-header h3 {
+    color: #121131 !important;
+}
+
+.forgot-password-modal .modal-header {
+    display: block !important;
+    border: none !important;
+}
+
+.forgot-password-modal .modal-dialog {
+    max-width: 555px !important;
+}
+
+.forgot-password-modal .modal-body input {
+    height: 48px !important;
+}
+
+.forgot-password-modal .modal-header .close {
+    margin: -16px !important;
+    font-size: 2rem !important;
+}
+
+.forgot-password-modal .modal-footer {
+    display: block !important;
+    margin: auto !important;
+    border: none !important;
+}
+
+.forgot-password-modal .modal-footer button {
+    width: 340px;
+    height: 56px;
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    border-radius: 28px;
+    padding: 0;
+}
+
+
 
 @media (max-width: 576px) {
 
@@ -134,6 +194,50 @@
 
     .footer-signup {
         width: 80% !important;
+    }
+    /* forgot password */
+    .forgot-password-modal .modal-content {
+        padding: 12px;
+    }
+    
+    .forgot-password-modal .modal-header h3 {
+        font-size: 1rem !important;
+    }
+    
+    .forgot-password-modal .modal-header {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+    
+    .forgot-password-modal .modal-dialog {
+        max-width: 350px !important;
+        margin: auto !important;
+    }
+
+    .forgot-password-modal .modal-body {
+        padding: 1rem 0 !important;
+    }
+    
+    .forgot-password-modal .modal-body input {
+        height: 40px !important;
+    }
+    
+    .forgot-password-modal .modal-footer {
+        display: block !important;
+        margin: 0 !important;
+        border: none !important;
+    }
+    
+    .forgot-password-modal .modal-footer button {
+        max-width: 340px !important;
+        width: 100% !important;
+        height: 48px;
+    }
+
+    .forgot-password-modal .alert {
+        padding: 0 !important;
+        font-size: 0.8751rem !important;
     }
 }
 
