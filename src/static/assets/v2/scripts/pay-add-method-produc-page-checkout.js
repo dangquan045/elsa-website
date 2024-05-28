@@ -359,6 +359,16 @@ var showGuestModal = function () {
     $("#checkout-as-guest-modal").modal("show")
 }
 
+var showGuestEmailModal = function () {
+    $("#guest-email-modal").modal("show")
+    $("#checkout-as-guest-modal").modal("hide")
+}
+
+var showGuestLoginModal = function () {
+    $("#js-elsa-signup").modal("show")
+    $("#checkout-as-guest-modal").modal("hide")
+}
+
 
 $("document").ready(function () {
     // show only if url param contains variant=A
@@ -366,7 +376,7 @@ $("document").ready(function () {
         $(".select-plan").on("click", showGuestModal);
     else
         $(".select-plan").on("click", showLoginModal);
-    // $("#continue-to-checkout").on("click",  $("#js-elsa-signup").modal("show"));
-    // $("#checkout-as-guest").on("click", $("#guest-email-modal").modal("show"));
+    $("#continue-to-checkout").on("click",  showGuestLoginModal);
+    $("#continue-as-guest").on("click", showGuestEmailModal);
 });
 
