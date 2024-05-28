@@ -181,6 +181,9 @@
                             <div id="RecaptchaField1" class="g-recaptcha"></div>
                         </form>
                         <div class="alert alert-danger" role="alert" id="login-error" style="margin-top:1rem;display:none;"></div>
+                        <div class="forgot-password">
+                            <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot Password?' %}</a>
+                        </div>
                         <button type="submit" id="login-btn" style="margin-top: 12px;"
                                 class="screen-btn btn btn-cta btn-info btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto">
                             {% trans 'Login' %}
@@ -194,3 +197,28 @@
     </div>
     <div id="form-submited-current" data-name="form-submited-current" data-active=""></div>
 </div>
+<!-- forgot password -->
+<div class="forgot-password-modal modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="background: rgba(30, 29, 29, 0.76);">
+    <div class="modal-dialog" role="document" style="transform: translateY(50%);">
+        <form action="/passwordReset" method="post" id="password-form">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h3>{% trans 'Forgot your password?' %}</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <input type="hidden" name="pw-server" id="pw-server">
+                        <input type="email" id="forgot_email"  placeholder="{% trans 'Enter Your Email' %}" required name="forgot_email" autofocus class="form-control"><br>
+                    </div>
+                </div>
+                <div class="alert" role="alert" id="forgot-message" style="margin:0;display:none;"></div>
+                <div class="modal-footer">
+                    <button id="password-button" type="submit" class="btn btn-primary">{% trans 'Send' %}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div> <!-- end forgot password -->
