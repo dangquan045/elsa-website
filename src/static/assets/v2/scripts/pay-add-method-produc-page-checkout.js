@@ -355,14 +355,18 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
     return email
 }
 
+var showGuestModal = function () {
+    $("#checkout-as-guest-modal").modal("show")
+}
+
 
 $("document").ready(function () {
     // show only if url param contains variant=A
     if (window.location.href.indexOf('variant=A') > -1) 
-        $(".select-plan").on("click", $("#checkout-as-guest-modal").modal("show"));
+        $(".select-plan").on("click", showGuestModal);
     else
         $(".select-plan").on("click", showLoginModal);
-    $("#continue-to-checkout").on("click",  $("#js-elsa-signup").modal("show"));
-    $("#checkout-as-guest").on("click", $("#guest-email-modal").modal("show"));
+    // $("#continue-to-checkout").on("click",  $("#js-elsa-signup").modal("show"));
+    // $("#checkout-as-guest").on("click", $("#guest-email-modal").modal("show"));
 });
 
