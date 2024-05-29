@@ -2590,7 +2590,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             if data:
                 return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'])
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
     def process(self, request, data_post, form_data):
