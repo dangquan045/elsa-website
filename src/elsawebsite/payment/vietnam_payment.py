@@ -552,6 +552,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'TW' or country == 'HK':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-tw.html'
+            if is_upgrade:
+                plaintext_file = f'{self.email_template_folder}/voucher-upgrade-tw.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-upgrade-tw.html'
         elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-sea.html'
@@ -1420,6 +1423,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 vnd_amount = int(amount * _ratio)
             except:
                 logger.exception('payment convert idr to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        elif currency_check == 'twd':
+            try:
+                _ratio = configuration().get('TWDVND') or settings.CRM_TWD_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert twd to vnd')
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
         elif currency_check == 'php':
             try:
@@ -2580,7 +2590,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             if data:
                 return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'], country=self._country_code)
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'])
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
     def process(self, request, data_post, form_data):
