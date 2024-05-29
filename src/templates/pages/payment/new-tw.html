@@ -287,7 +287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
     </div>
     {% if is_upgrade %}
-    <p class="navbar__link"><a href="https://id.elsaspeak.com/user">Back to Profile</a></p>
+    <p class="navbar__link"><a href="https://tw.elsaspeak.com/user">Back to Profile</a></p>
     {% endif %}
 </nav>
 <div class="center-content-2">
@@ -299,16 +299,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
             <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
             {% if 'PREMIUM' in product_types %}
-            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket ELSA Premium</span></h1>
+            <h1 class="welcome-title"><span>立即使用 ELSA Premium 提高您的英語口語技能！</span></h1>
             {% else %}
-            <h1 class="welcome-title"><span>Terima kasih sudah berlangganan paket Conversation Bundle</span></h1>
+            <h1 class="welcome-title"><span>立即使用 ELSA 的 Conversation Bundle 提高您的英語口語技能！</span></h1>
             {% endif %}
             <div class="group-box">
                 <div class="box">
                     <div class="box-inner">
                         <ul>
-                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
-                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                            <li>以與 ELSA AI 練習，請立即掃描二維碼</li>
+                            <li><a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">在此處觀看快速說明影片</a></li>
                         </ul>
                         <div class="qr-code">
                             {% if 'PREMIUM' in product_types %}
@@ -322,33 +322,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <div class="box">
                     <ul>
-                        <li>Untuk berlatih menggunakan Speech Analyzer, klik tombol ini.</li>
-                        <li>Tonton <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">tutorial singkat</a> ini untuk mempelajari cara menggunakan Speech Analyzer.</li>
+                        <li>以與 Speech Analyzer 練習，請點擊下面的按鈕</li>
+                        <li><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">在此處查看快速說明以了解如何使用 Speech Analyzer</a></li>
                     </ul>
-                    <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
+                    <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">立即使用 Speech Analyzer</a>
                 </div>
             </div>
             <div class="note">
-                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
-                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+                <p>您登入的帳戶會跟您已註冊 ELSA 的學習帳戶相同. 如果您不知道如何登入，<a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">請查看此處說明</a>.</p>
+                <p><em>*如果您的帳戶尚未成功升級，請登出后重新登入以便更新</em></p>
             </div>
             {% else %}
             <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
-            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Terima kasih sudah berlangganan paket ELSA Pro</span></h1>
+            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">感謝您選擇 ELSA Pro</span></h1>
             <div class="group-box">
                 <div class="box">
                     <div class="box-inner">
                         <ul>
-                            <li>Untuk berlatih menggunakan ELSA AI, pindai kode QR.</li>
-                            <li>Mulailah dengan <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">video tutorial singkat di sini</a>.</li>
+                            <li>以與 ELSA AI 練習，請立即掃描二維碼</li>
+                            <li><a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">在此處觀看快速說明影片</a></li>
                         </ul>
                         <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
                     </div>
                 </div>
             </div>
             <div class="note">
-                <p>Akun login Anda akan sama dengan akun yang Anda gunakan untuk mendaftar ELSA. Jika Anda tidak tahu cara masuk, <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">silakan lihat petunjuk di sini</a>.</p>
-                <p><em>*Jika akun Anda belum berhasil diupgrade, coba logout dan login kembali untuk merefresh konten.</em></p>
+                <p>您登入的帳戶會跟您已註冊 ELSA 的學習帳戶相同. 如果您不知道如何登入，<a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">請查看此處說明</a>.</p>
+                <p><em>*如果您的帳戶尚未成功升級，請登出后重新登入以便更新</em></p>
             </div>
             {% endif %}
 
