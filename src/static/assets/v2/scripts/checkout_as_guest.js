@@ -25,19 +25,14 @@ var showGuestEmailModal = function () {
     $("#checkout-as-guest-modal").modal("hide")
 }
 
-var showGuestLoginModal = function () {
-    $("#js-elsa-signup").modal("show")
-    $("#checkout-as-guest-modal").modal("hide")
-}
-
-
 $("document").ready(function () {
-    if(window.location.href.indexOf('variant=C') > -1 || variant == 'C')
+    if(window.location.href.indexOf('variant=C') > -1 || variant == 'C') {
+        $("#js-elsa-signup").modal('hide');
         $(".select-plan").on("click", showGuestModal);
-    else if (window.location.href.indexOf('variant=B') > -1 || variant == 'B') 
-        $(".select-plan").on("click", showGuestEmailModal);
-    else
+    } else if (window.location.href.indexOf('variant=B') > -1 || variant == 'B') {
+        $(".checkout-as-guest-button").css("display", "block");
+    } else
         $(".select-plan").on("click", showLoginModal);
-    $("#continue-to-checkout").on("click",  showGuestLoginModal);
+    $("#continue-to-checkout").on("click",  showLoginModal);
     $("#continue-as-guest").on("click", showGuestEmailModal);
 });
