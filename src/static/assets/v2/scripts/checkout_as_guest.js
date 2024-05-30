@@ -12,9 +12,20 @@ function getVariant() {
       return 'E';
     }
   }
-  
-  const variant = getVariant();
-
+  // check if cookie exists
+if (document.cookie.indexOf('variant=') > -1) {
+    const cookieValue = document.cookie
+      .split('; ')
+      .find(row => row.startsWith('variant='))
+      .split('=')[1];
+    const variant = cookieValue;
+  }
+  else {
+    const variant = getVariant();
+    //set cookie value
+    document.cookie = `variant=${variant}; path=/`;
+    return variant;
+  }
 
 var showGuestModal = function () {
     $("#checkout-as-guest-modal").modal("show")
@@ -30,9 +41,12 @@ $("document").ready(function () {
         $("#js-elsa-signup").modal('hide');
         $(".select-plan").on("click", showGuestModal);
     } else if (window.location.href.indexOf('variant=B') > -1 || variant == 'B') {
-        $(".checkout-as-guest-button").css("display", "block");
-    } else
+        $(".checkout-as-guest-button").removeClass("hidden");
+    } else if (window.location.href.indexOf('variant=D') > -1 || variant == 'D') {
         $(".select-plan").on("click", showLoginModal);
+    } else if (window.location.href.indexOf('variant=E') > -1 || variant == 'E') {
+        $(".checkout-as-guest-button").removeClass("hidden");
+    }
     $("#continue-to-checkout").on("click",  showLoginModal);
     $("#continue-as-guest").on("click", showGuestEmailModal);
 });
