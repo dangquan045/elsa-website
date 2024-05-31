@@ -784,12 +784,13 @@ class PaypalNotify(NewPayPal):
         else:
             issue = 'item_number'
 
-        PaypalPayment.get_or_create(transaction_id=tx, issue=issue,
+        obj = PaypalPayment.get_or_create(transaction_id=tx, issue=issue,
                                     email=payer_email, item_number=item_number,
                                     order_no=order_no, crm_id=crm_id, session=session,
                                     session_breakdown=session_breakdown,
                                     data=paypal_data)
         if issue is None:
             # TODO: Handle payment
+            # obj.handled = True -> add handling status
             pass
         return HttpResponse('[accepted]')

@@ -31,10 +31,11 @@ not_found_message = ugettext(
 
 @create_log_context_decorator_for_class(scope='login', logger=__name__, slack_channel='server')
 class LoginView(View):
+    http_method_names = ['post']
     lang = ''
     country = ''
     captcha = True
-
+    
     def check_capcha(self, request):
         token = ''
         try:
