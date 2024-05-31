@@ -296,7 +296,8 @@ hr {
 	 
 }
 
-#wrapper.toggled .menu-icon{
+#wrapper.toggled .menu-icon,
+#wrapper.toggled .toggle-menu i {
 	margin-left: 0px;
 }
 
