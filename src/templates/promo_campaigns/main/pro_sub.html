@@ -275,18 +275,22 @@
 </script>
 <!--add cconfiguration i just added in other page-->
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-  <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310724">
+  <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310725">
 {% endif %}
 <!-- Modal Login-->
-{% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
+{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+  {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
 
-<!-- Modal -->
-{% include "vn/payment/section/upgrade_payment_form.html" %}
+  {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
 
-{% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+  {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
 
-{% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+  {% include "promo_campaigns/section/checkout_as_guest/upgrade_payment_form.html" %}
+{% else %}
+  {% include "vn/payment/section/login_api_form.html" %}
 
+  {% include "vn/payment/section/upgrade_payment_form.html" %}
+{% endif %}
 
 {% include "promo_campaigns/main/pro_stripe_checkout.html" %}
 {%endblock%}

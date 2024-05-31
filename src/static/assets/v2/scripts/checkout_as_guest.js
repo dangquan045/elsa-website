@@ -52,27 +52,32 @@ function setCookie(name, value, days) {
 const variant = getVariant();
 
 var showGuestModal = function () {
+    $("#js-elsa-signup").modal('hide');
     $("#checkout-as-guest-modal").modal("show")
 }
 
 var showGuestEmailModal = function () {
     $("#guest-email-modal").modal("show")
     $("#checkout-as-guest-modal").modal("hide")
+    $("#js-elsa-signup").modal('hide');
 }
 
 $("document").ready(function () {
-    if(window.location.href.indexOf('variant=C') > -1 || variant == 'C') {
-        $("#js-elsa-signup").modal('hide');
+    if(window.location.href.indexOf('variant=B') > -1 || variant == 'B') {
+        $(".checkout-as-guest-button").removeClass("hidden");
+        $(".continue-as-guest").on("click", showGuestEmailModal);
+    } else if (window.location.href.indexOf('variant=C') > -1 || variant == 'C') {
         $(".select-plan").on("click", showGuestModal);
-    } else if (window.location.href.indexOf('variant=B') > -1 || variant == 'B') {
-        $(".checkout-as-guest-button").removeClass("hidden");
+        $(".continue-as-guest").on("click", showGuestEmailModal);
+        $(".continue-to-checkout").on("click",  showLoginModal);
     } else if (window.location.href.indexOf('variant=D') > -1 || variant == 'D') {
-        $(".select-plan").on("click", showLoginModal);
-    } else if (window.location.href.indexOf('variant=E') > -1 || variant == 'E') {
         $(".checkout-as-guest-button").removeClass("hidden");
+        $(".continue-as-guest").on("click", goToCheckoutPage);
+    } else if (window.location.href.indexOf('variant=E') > -1 || variant == 'E') {
+        $(".select-plan").on("click", showGuestModal);
+        $(".continue-as-guest").on("click", goToCheckoutPage);
+        $(".continue-to-checkout").on("click",  showLoginModal);
     }
-    $("#continue-to-checkout").on("click",  showLoginModal);
-    $("#continue-as-guest").on("click", showGuestEmailModal);
 
     $('#guest-email-modal button').click(function() {
       var email = $('#email').val();
@@ -85,7 +90,10 @@ $("document").ready(function () {
       } else if (email !== confirmEmail) {
         alert('Email and Confirm Email are not match');
       } else {
-        alert('Success');
+        // store email in cookie
+        setCookie('guest_email', email, 1);
+        $('#guest-email-modal').modal('hide');
+        goToCheckoutPage();
       }
     });
 });

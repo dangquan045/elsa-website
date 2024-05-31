@@ -27,7 +27,7 @@
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <div class="checkout-as-guest-button hidden" >
                         <h4 class="font-weight-semibold title" style="text-align:center;">Guest Checkout</h4>
-                        <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center" onclick="checkoutAsGuest();">
+                        <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
                             Continue as Guest
                         </button>
                         <hr>
@@ -46,7 +46,7 @@
                                 class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                                 onclick="SignInWithGoogle('signup');">
                             <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
-                            {% trans 'Sign up with Google' %}
+                            {% trans 'Google' %}
                         </button>
                         <!-- google signup -->
                         {% endif %}
@@ -62,7 +62,7 @@
                                 class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                                 onclick="signUpWithApple();">
                             <img src="{% static "assets/v2/images/apple-logo-new.png" %}" alt="" class="apple-logo mr-2"/>
-                            {% trans 'Sign up with Apple' %}
+                            {% trans 'Apple' %}
                         </button>
                         <!-- apple signup -->
                         {% endif %}
@@ -76,7 +76,7 @@
                                 class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                                 onclick="checkLoginState('signup');">
                             <img src="{% static "assets/v2/images/fb-logo-new.png" %}" alt="" class="facebook-logo mr-2"/>
-                            {% trans 'Sign up with facebook' %}
+                            {% trans 'Facebook' %}
                         </button>
                         <!-- facebook signup -->
                     </div>
@@ -152,7 +152,7 @@
                                 class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                                 onclick="SignInWithGoogle('login');">
                             <img src="{% static "assets/v2/images/google-logo-new.png" %}" alt="" class="google-logo mr-2"/>
-                            {% trans 'Login with Google' %}
+                            {% trans 'Google' %}
                         </button>
                         <!-- google login -->
                         {% endif %}
@@ -168,7 +168,7 @@
                                 class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                                 onclick="signInWithApple();">
                             <img src="{% static "assets/v2/images/apple-logo-new.png" %}" alt="" class="apple-logo mr-2"/>
-                            {% trans 'Login with Apple' %}
+                            {% trans 'Apple' %}
                         </button>
                         {% endif %}
                         <!-- apple login -->
@@ -183,7 +183,7 @@
                                 class="screen-btn social-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center justify-center"
                                 onclick="checkLoginState('login');">
                             <img src="{% static "assets/v2/images/fb-logo-new.png" %}" alt="" class="facebook-logo mr-2"/>
-                            {% trans 'Login with facebook' %}
+                            {% trans 'Facebook' %}
                         </button>
                         <!-- facebook login -->
                     </div>
