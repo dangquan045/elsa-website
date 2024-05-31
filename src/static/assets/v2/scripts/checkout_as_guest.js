@@ -1,20 +1,55 @@
 function getVariant() {
+  // Check if the 'ab_variant' cookie exists
+  const abVariant = getCookie('ab_variant');
+
+  if (abVariant) {
+    // If the cookie exists, return its value
+    return abVariant;
+  } else {
+    // If the cookie doesn't exist, generate a new variant
     const randomNum = Math.random();
+    let variant;
+
     if (randomNum < 0.2) {
-      return 'A';
+      variant = 'A';
     } else if (randomNum < 0.4) {
-      return 'B';
+      variant = 'B';
     } else if (randomNum < 0.6) {
-      return 'C';
+      variant = 'C';
     } else if (randomNum < 0.8) {
-      return 'D';
+      variant = 'D';
     } else {
-      return 'E';
+      variant = 'E';
+    }
+
+    // Set the 'ab_variant' cookie to expire in 30 days
+    setCookie('ab_variant', variant, 30);
+
+    return variant;
+  }
+}
+
+function getCookie(name) {
+  const cookies = document.cookie.split(';');
+
+  for (let i = 0; i < cookies.length; i++) {
+    const cookie = cookies[i].trim();
+    if (cookie.startsWith(name + '=')) {
+      return cookie.substring(name.length + 1);
     }
   }
-  
-  const variant = getVariant();
 
+  return null;
+}
+
+function setCookie(name, value, days) {
+  const expires = new Date();
+  expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+  document.cookie = name + '=' + value + ';expires=' + expires.toUTCString() + ';path=/';
+}
+
+// Get the variant for the current user
+const variant = getVariant();
 
 var showGuestModal = function () {
     $("#checkout-as-guest-modal").modal("show")
@@ -30,9 +65,12 @@ $("document").ready(function () {
         $("#js-elsa-signup").modal('hide');
         $(".select-plan").on("click", showGuestModal);
     } else if (window.location.href.indexOf('variant=B') > -1 || variant == 'B') {
-        $(".checkout-as-guest-button").css("display", "block");
-    } else
+        $(".checkout-as-guest-button").removeClass("hidden");
+    } else if (window.location.href.indexOf('variant=D') > -1 || variant == 'D') {
         $(".select-plan").on("click", showLoginModal);
+    } else if (window.location.href.indexOf('variant=E') > -1 || variant == 'E') {
+        $(".checkout-as-guest-button").removeClass("hidden");
+    }
     $("#continue-to-checkout").on("click",  showLoginModal);
     $("#continue-as-guest").on("click", showGuestEmailModal);
 });

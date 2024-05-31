@@ -332,3 +332,180 @@
         line-height: 20px;
     }  
 }
+
+
+/* login popup */
+.login-modal.modal {
+    overflow: scroll;
+}
+.login-modal .modal-dialog {
+    max-width: 520px;
+}
+.login-modal .modal-content {
+    border-radius: 16px;
+}
+.login-modal .modal-body {
+    padding: 24px 40px !important;
+}
+#js-elsa-signup .elsa-upgrade-container, #js-elsa-signin .elsa-upgrade-container {
+    width: auto;
+}
+#js-elsa-signup .btn, #js-elsa-signin .btn {
+    width: 100%;
+    height: 56px;
+}
+.login-modal .forgot-password {
+    margin: 0;
+    text-align: right;
+}
+.login-modal .social-login-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 8px;
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+}
+.login-modal .elsa-upgrade-container .title {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: 0.48px;
+    margin: 0;
+    margin-top: 24px;
+}
+#js-elsa-signup .btn, #js-elsa-signin .btn {
+    width: 100%;
+    height: 52px;
+    font-size: 16px;
+}
+.login-modal .saperator {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-modal .saperator p {
+    color: var(--light-neutral-typography-content-icons-tertiary, #8F8EA1);
+    /* Speech Analyzer -> SF Pro/Label -> Med */
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 171.429% */
+    background: white;
+    z-index: 3;
+    position: relative;
+    width: 140px;
+    text-align: center;
+}
+.login-modal .saperator hr {
+    width: 100%;
+    height: 1px;
+    background: #D7D6D6;
+    position: absolute;
+    top: -4px;
+    z-index: 2;
+}
+
+.login-modal .form-control {
+    display: flex;
+    padding: 18px 12px 18px var(--Spacing-4, 16px);
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 8px;
+    border: 1px solid var(--Primary-gray_3, #D6D6EA);
+    background: var(--Background-bg_3, #FBFBFD);
+    color: var(--light-neutral-typography-content-icons-secpndary, #62617C);
+    /* Speech Analyzer -> SF Pro/Button 1 -> Med */
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px; /* 100% */
+    margin: 0 !important;
+    margin-bottom: 16px !important;
+    height: 52px !important;
+}
+
+.login-modal .form-control::placeholder {
+    color: #62617C;
+}
+.login-modal .form-control:focus {
+    border: none;
+    background: none;
+    outline: none;
+}
+.login-modal .screen-btn {
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px; /* 88.889% */
+    margin: 16px 0;
+}
+.login-modal .decs {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    text-align: center;
+    /* Speech Analyzer -> SF Pro/Body -> Med */
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 150% */
+}
+.login-modal .decs a {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+}
+.login-modal .checkout-as-guest-button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.login-modal .checkout-as-guest-button button {
+    border-radius: 32px;
+    border: 2px solid var(--Gradient-08, #29F4FF);
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 16px 0;
+}
+.login-modal .checkout-as-guest-button hr {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    background: #D7D6D6;
+}
+.login-modal .modal-body button.close {
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+    top: 20px;
+    right: 16px;
+}
+.login-modal .modal-body button.back {
+    position: absolute;
+    outline: none;
+    top: 20px;
+    left: 16px;
+    border: none;
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+}
+.login-modal .hidden {
+    display: none !important;
+}
