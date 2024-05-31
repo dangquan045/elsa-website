@@ -63,13 +63,20 @@ var showGuestEmailModal = function () {
 }
 
 $("document").ready(function () {
+
+  //QA purpose only
+  if(window.location.href.indexOf('variant') > -1) {
+      
     if(window.location.href.indexOf('variant=B') > -1) {
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showGuestEmailModal);
+        $(".back").on("click", showLoginModal); 
     } else if (window.location.href.indexOf('variant=C') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
         $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".back").removeClass("hidden");
+        $(".back").on("click", showGuestModal);
     } else if (window.location.href.indexOf('variant=D') > -1) {
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", goToCheckoutPage);
@@ -77,25 +84,56 @@ $("document").ready(function () {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", goToCheckoutPage);
         $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".back").removeClass("hidden");
+        $(".back").on("click", showGuestModal);
     }
+  } else {  
+    if(variant === 'B') {
+      $(".checkout-as-guest-button").removeClass("hidden");
+      $(".continue-as-guest").on("click", showGuestEmailModal);
+      $(".back").on("click", showLoginModal); 
+    } else if (variant === 'C') {
+        $(".select-plan").on("click", showGuestModal);
+        $(".continue-as-guest").on("click", showGuestEmailModal);
+        $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".back").removeClass("hidden");
+        $(".back").on("click", showGuestModal);
+    } else if (variant === 'D') {
+        $(".checkout-as-guest-button").removeClass("hidden");
+        $(".continue-as-guest").on("click", goToCheckoutPage);
+    } else if (variant === 'E') {
+        $(".select-plan").on("click", showGuestModal);
+        $(".continue-as-guest").on("click", goToCheckoutPage);
+        $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".back").removeClass("hidden");
+        $(".back").on("click", showGuestModal);
+    }
+  }
 
     $('#guest-email-modal button').click(function() {
       var email = $('#email').val();
       var confirmEmail = $('#confirm-email').val();
       var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
       if (email === '' || confirmEmail === '') {
-        email.addClass('input-error');
-        confirmEmail.addClass('input-error');
-        $('#guest-email-error').text('Email fields are required');
+        $('#email').addClass('input-error');
+        $('#confirm-email').addClass('input-error');
+        $('.guest-email-error').text('Email fields are required');
       } else if (!emailRegex.test(email) || !emailRegex.test(confirmEmail)) {
-        email.addClass('input-error');
-        confirmEmail.addClass('input-error');
-        $('#guest-email-error').text('Invalid Email');
+        $('#email').addClass('input-error');
+        $('#confirm-email').addClass('input-error');
+        $('.guest-email-error').removeClass('hidden');
+        $('info').addClass('hidden');
+        $('.guest-email-error').text('Invalid Email');
       } else if (email !== confirmEmail) {
-        email.addClass('input-error');
-        confirmEmail.addClass('input-error');
+        $('#email').addClass('input-error');
+        $('#confirm-email').addClass('input-error');
+        $('.guest-email-error').removeClass('hidden');
+        $('info').addClass('hidden');
       } else {
         // store email in cookie
+        $('#email').removeClass('input-error');
+        $('.guest-email-error').addClass('hidden');
+        $('info').removeClass('hidden');
         setCookie('guest_email', email, 1);
         $('#guest-email-modal').modal('hide');
         goToCheckoutPage();
