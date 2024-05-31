@@ -63,17 +63,17 @@ var showGuestEmailModal = function () {
 }
 
 $("document").ready(function () {
-    if(window.location.href.indexOf('variant=B') > -1 || variant == 'B') {
+    if(window.location.href.indexOf('variant=B') > -1) {
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showGuestEmailModal);
-    } else if (window.location.href.indexOf('variant=C') > -1 || variant == 'C') {
+    } else if (window.location.href.indexOf('variant=C') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
         $(".continue-to-checkout").on("click",  showLoginModal);
-    } else if (window.location.href.indexOf('variant=D') > -1 || variant == 'D') {
+    } else if (window.location.href.indexOf('variant=D') > -1) {
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", goToCheckoutPage);
-    } else if (window.location.href.indexOf('variant=E') > -1 || variant == 'E') {
+    } else if (window.location.href.indexOf('variant=E') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", goToCheckoutPage);
         $(".continue-to-checkout").on("click",  showLoginModal);
@@ -84,11 +84,16 @@ $("document").ready(function () {
       var confirmEmail = $('#confirm-email').val();
       var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
       if (email === '' || confirmEmail === '') {
-        alert('Email and Confirm Email are required');
+        email.addClass('input-error');
+        confirmEmail.addClass('input-error');
+        $('#guest-email-error').text('Email fields are required');
       } else if (!emailRegex.test(email) || !emailRegex.test(confirmEmail)) {
-        alert('Email and Confirm Email are invalid');
+        email.addClass('input-error');
+        confirmEmail.addClass('input-error');
+        $('#guest-email-error').text('Invalid Email');
       } else if (email !== confirmEmail) {
-        alert('Email and Confirm Email are not match');
+        email.addClass('input-error');
+        confirmEmail.addClass('input-error');
       } else {
         // store email in cookie
         setCookie('guest_email', email, 1);
