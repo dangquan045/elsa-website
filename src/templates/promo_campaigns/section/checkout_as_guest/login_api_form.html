@@ -206,6 +206,10 @@
                         </form>
                         <div class="alert alert-danger" role="alert" id="login-error" style="margin-top:1rem;display:none;"></div>
                         <div class="forgot-password">
+                            <div class="form-group form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberCheck">
+                                <label class="form-check-label" for="rememberCheck">Remember</label>
+                            </div>
                             <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot Password?' %}</a>
                         </div>
                         <button type="submit" id="login-btn" style="margin-top: 12px;"
