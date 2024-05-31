@@ -73,4 +73,19 @@ $("document").ready(function () {
     }
     $("#continue-to-checkout").on("click",  showLoginModal);
     $("#continue-as-guest").on("click", showGuestEmailModal);
+
+    $('#guest-email-modal button').click(function() {
+      var email = $('#email').val();
+      var confirmEmail = $('#confirm-email').val();
+      var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+      if (email === '' || confirmEmail === '') {
+        alert('Email and Confirm Email are required');
+      } else if (!emailRegex.test(email) || !emailRegex.test(confirmEmail)) {
+        alert('Email and Confirm Email are invalid');
+      } else if (email !== confirmEmail) {
+        alert('Email and Confirm Email are not match');
+      } else {
+        alert('Success');
+      }
+    });
 });

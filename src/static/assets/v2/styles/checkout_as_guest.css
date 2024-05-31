@@ -17,6 +17,9 @@
     border: none;
     padding: 0;
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 .checkout-as-guest .modal-title {
     color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
@@ -26,6 +29,7 @@
     font-weight: 600;
     line-height: 40px; /* 125% */
     letter-spacing: 0.48px;
+    margin-top: 24px;
 }
 .checkout-as-guest .modal-body {
     display: flex;
@@ -38,6 +42,8 @@
     display: flex;
     flex-direction: column;
     position: relative;
+    justify-content: center;
+    align-items: center;
 }
 .checkout-as-guest .modal-body div:nth-child(2) {
     align-items: center;
@@ -120,6 +126,17 @@
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+.checkout-as-guest .modal-header button.close {
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+    top: 32px;
+    right: 28px;
+    position: absolute;
 }
 @media screen and (max-width: 480px){
     .checkout-as-guest .modal-content {
@@ -284,6 +301,30 @@
     border-radius: 8px;
     background: var(--Primary-Subtle, #E5F2FF);
     margin: 0;
+}
+.guest-email .modal-header button.close {
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+    top: 32px;
+    right: 28px;
+    position: absolute;
+}
+.guest-email .modal-header button.back {
+    position: absolute;
+    outline: none;
+    top: 20px;
+    left: 16px;
+    border: none;
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
 }
 @media screen and (max-width: 560px){
     .guest-email .modal-content {
