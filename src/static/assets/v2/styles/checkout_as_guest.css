@@ -421,6 +421,17 @@
 .login-modal .forgot-password {
     margin: 0;
     text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.lgoin-modal .form-check {
+    margin: 0 !important;
+}
+.login-modal .form-check-label {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-weight: 500;
+    letter-spacing: 0.24px;
 }
 .login-modal .social-login-container {
     width: 100%;
@@ -429,6 +440,9 @@
     gap: 6px;
     margin-bottom: 8px;
     color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+}
+.login-modal .social-login-container .screen-btn:hover {
+    background: linear-gradient(356deg, #d2d2d2 -46.11%, #ffffff 151.97%) !important;
 }
 
 .login-modal .elsa-upgrade-container .title {

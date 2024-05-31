@@ -52,8 +52,12 @@ function setCookie(name, value, days) {
 const variant = getVariant();
 
 var showGuestModal = function () {
+  // add a timeout for the modal to show
+  setTimeout(function() {
     $("#js-elsa-signup").modal('hide');
-    $("#checkout-as-guest-modal").modal("show")
+  }
+  , 500);
+  $("#checkout-as-guest-modal").modal("show")
 }
 
 var showGuestEmailModal = function () {
@@ -74,7 +78,10 @@ $("document").ready(function () {
     } else if (window.location.href.indexOf('variant=C') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
-        $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".continue-to-checkout").on("click", function() {
+            showLoginModal();
+            $("#checkout-as-guest-modal").modal("hide")
+        });
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
     } else if (window.location.href.indexOf('variant=D') > -1) {
@@ -83,7 +90,10 @@ $("document").ready(function () {
     } else if (window.location.href.indexOf('variant=E') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", goToCheckoutPage);
-        $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".continue-to-checkout").on("click", function() {
+          showLoginModal();
+          $("#checkout-as-guest-modal").modal("hide")
+        });
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
     }
@@ -95,7 +105,10 @@ $("document").ready(function () {
     } else if (variant === 'C') {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
-        $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".continue-to-checkout").on("click", function() {
+          showLoginModal();
+          $("#checkout-as-guest-modal").modal("hide")
+        });
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
     } else if (variant === 'D') {
@@ -104,7 +117,10 @@ $("document").ready(function () {
     } else if (variant === 'E') {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", goToCheckoutPage);
-        $(".continue-to-checkout").on("click",  showLoginModal);
+        $(".continue-to-checkout").on("click", function() {
+          showLoginModal();
+          $("#checkout-as-guest-modal").modal("hide")
+        });
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
     }
