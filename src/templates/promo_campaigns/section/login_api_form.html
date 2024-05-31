@@ -181,6 +181,9 @@
                             <div id="RecaptchaField1" class="g-recaptcha"></div>
                         </form>
                         <div class="alert alert-danger" role="alert" id="login-error" style="margin-top:1rem;display:none;"></div>
+                        <div class="forgot-password">
+                            <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot Password?' %}</a>
+                        </div>
                         <button type="submit" id="login-btn" style="margin-top: 12px;"
                                 class="screen-btn btn btn-cta btn-info btn-lg font-weight-bold signup-btn flex items-center justify-center mx-auto">
                             {% trans 'Login' %}
