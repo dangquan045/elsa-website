@@ -57,6 +57,21 @@ const showGuestEmailModal = () => {
   $("#js-elsa-signup").modal('hide');
 };
 
+const showEmailError = (message='') => {
+  $('#email').addClass('input-error');
+  $('#confirm-email').addClass('input-error');
+  $('.guest-email-error').removeClass('hidden');
+  $('.info').addClass('hidden');
+  if (message !== '')
+    $('.guest-email-error').text(message);
+};
+
+const variantAdd = (variant) => {
+  const url = new URL(window.location.href);
+  url.searchParams.set('variant', variant);
+  window.history.pushState({}, '', url);
+}
+
 $(document).ready(() => {
   if (window.location.href.indexOf('variant') > -1) {
     if (window.location.href.indexOf('variant=B') > -1) {
@@ -87,7 +102,7 @@ $(document).ready(() => {
     }
   } else {
     const variant = getVariant();
-
+    variantAdd(variant);
     if (variant === 'B') {
       $(".checkout-as-guest-button").removeClass("hidden");
       $(".continue-as-guest").on("click", showGuestEmailModal);
@@ -115,15 +130,6 @@ $(document).ready(() => {
       $(".back").on("click", showGuestModal);
     }
   }
-
-const showEmailError = (message='') => {
-  $('#email').addClass('input-error');
-  $('#confirm-email').addClass('input-error');
-  $('.guest-email-error').removeClass('hidden');
-  $('.info').addClass('hidden');
-  if (message !== '')
-    $('.guest-email-error').text(message);
-};
 
   $('#guest-email-modal button').click(() => {
     const email = $('#email').val();
