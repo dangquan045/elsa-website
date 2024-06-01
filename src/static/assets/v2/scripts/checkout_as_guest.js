@@ -47,7 +47,7 @@ var setCookie =  (name, value, days) => {
 var showGuestModal = function () {
   setTimeout(() => {
     $("#js-elsa-signup").modal('hide');
-  }, 100);
+  }, 300);
   $("#checkout-as-guest-modal").modal("show");
 };
 
