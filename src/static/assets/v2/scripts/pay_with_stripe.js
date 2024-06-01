@@ -145,7 +145,7 @@ var stripeReadyHandler = function () {
                 sessionTokenOnPay = getSessionToken();
                 emailOnPay = getSessionEmailOrUserId();
                 if (!sessionTokenOnPay || !emailOnPay) {
-                    showSigninRequiredModal();
+                    // showSigninRequiredModal();
                 } else {
                     loadingL();
                     lockStripeSubmit();
@@ -459,7 +459,7 @@ var checkStripe = function () {
     sessionTokenOnPay = getSessionToken();
     emailOnPay = getSessionEmailOrUserId();
     if (!sessionTokenOnPay || !emailOnPay) {
-        showSigninRequiredModal();
+        // showSigninRequiredModal();
     } else {
         loadingL();
         if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
