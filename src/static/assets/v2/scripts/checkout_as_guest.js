@@ -1,4 +1,4 @@
-function getVariant() {
+const getVariant = () => {
   const abVariant = getCookie('ab_variant');
 
   if (abVariant) {
@@ -25,7 +25,7 @@ function getVariant() {
   }
 }
 
-function getCookie(name) {
+const getCookie = (name) => {
   const cookies = document.cookie.split(';');
 
   for (let i = 0; i < cookies.length; i++) {
@@ -38,7 +38,7 @@ function getCookie(name) {
   return null;
 }
 
-function setCookie(name, value, days) {
+const setCookie =  (name, value, days) => {
   const expires = new Date();
   expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
   document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
