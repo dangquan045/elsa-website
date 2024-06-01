@@ -116,26 +116,26 @@ $(document).ready(() => {
     }
   }
 
+const showEmailError = (message='') => {
+  $('#email').addClass('input-error');
+  $('#confirm-email').addClass('input-error');
+  $('.guest-email-error').removeClass('hidden');
+  $('.info').addClass('hidden');
+  if (message !== '')
+    $('.guest-email-error').text(message);
+};
+
   $('#guest-email-modal button').click(() => {
     const email = $('#email').val();
     const confirmEmail = $('#confirm-email').val();
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
 
     if (email === '' || confirmEmail === '') {
-      $('#email').addClass('input-error');
-      $('#confirm-email').addClass('input-error');
-      $('.guest-email-error').text('Email fields are required');
+      showEmailError('Email fields are required');
     } else if (!emailRegex.test(email) || !emailRegex.test(confirmEmail)) {
-      $('#email').addClass('input-error');
-      $('#confirm-email').addClass('input-error');
-      $('.guest-email-error').removeClass('hidden');
-      $('info').addClass('hidden');
-      $('.guest-email-error').text('Invalid Email');
+      showEmailError('Invalid Email');
     } else if (email !== confirmEmail) {
-      $('#email').addClass('input-error');
-      $('#confirm-email').addClass('input-error');
-      $('.guest-email-error').removeClass('hidden');
-      $('info').addClass('hidden');
+      showEmailError()
     } else {
       $('#email').removeClass('input-error');
       $('.guest-email-error').addClass('hidden');

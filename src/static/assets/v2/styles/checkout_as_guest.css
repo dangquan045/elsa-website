@@ -333,11 +333,11 @@
     background: var(--light-neutral-background-surface-secondary, #EFEEEE);
 }
 .guest-email .input-error {
-    border-radius: var(--Spacing-1, 4px);
-    border: 2px solid var(--light-colour-border-stroke-error, #DD3F44);
-    background: var(--Secondary-Error-Subtle, #FFF0EE);
+    border-radius: var(--Spacing-1, 4px) !important;
+    border: 2px solid var(--light-colour-border-stroke-error, #DD3F44) !important;
+    background: var(--Secondary-Error-Subtle, #FFF0EE) !important;
 }
-.guest-email .error {
+.guest-email .guest-email-error {
     color: var(--Secondary-Error-Default, #FF5656);
     /* Speech Analyzer -> SF Pro/Button 2 -> Reg */
     font-family: "SF Pro Display";
