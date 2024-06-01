@@ -44,7 +44,7 @@ const setCookie =  (name, value, days) => {
   document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
 }
 
-const showGuestModal = () => {
+var showGuestModal = function () {
   setTimeout(() => {
     $("#js-elsa-signup").modal('hide');
   }, 100);
