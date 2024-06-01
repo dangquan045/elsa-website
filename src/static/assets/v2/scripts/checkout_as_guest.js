@@ -1,4 +1,4 @@
-const getVariant = () => {
+var getVariant = () => {
   const abVariant = getCookie('ab_variant');
 
   if (abVariant) {
@@ -25,7 +25,7 @@ const getVariant = () => {
   }
 }
 
-const getCookie = (name) => {
+var getCookie = (name) => {
   const cookies = document.cookie.split(';');
 
   for (let i = 0; i < cookies.length; i++) {
@@ -38,7 +38,7 @@ const getCookie = (name) => {
   return null;
 }
 
-const setCookie =  (name, value, days) => {
+var setCookie =  (name, value, days) => {
   const expires = new Date();
   expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
   document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
@@ -51,13 +51,13 @@ var showGuestModal = function () {
   $("#checkout-as-guest-modal").modal("show");
 };
 
-const showGuestEmailModal = () => {
+var showGuestEmailModal = () => {
   $("#guest-email-modal").modal("show");
   $("#checkout-as-guest-modal").modal("hide");
   $("#js-elsa-signup").modal('hide');
 };
 
-const showEmailError = (message='') => {
+var showEmailError = (message='') => {
   $('#email').addClass('input-error');
   $('#confirm-email').addClass('input-error');
   $('.guest-email-error').removeClass('hidden');
@@ -66,7 +66,7 @@ const showEmailError = (message='') => {
     $('.guest-email-error').text(message);
 };
 
-const variantAdd = (variant) => {
+var variantAdd = (variant) => {
   const url = new URL(window.location.href);
   url.searchParams.set('variant', variant);
   window.history.pushState({}, '', url);
