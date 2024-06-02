@@ -616,3 +616,43 @@
         font-size: 14px !important;
     }
 }
+
+/* payment modal */
+.payment-modal .note {
+    display: flex;
+    flex-direction: row !important;
+    gap: 8px;
+    align-items: center;
+    color: var(--light-colour-typography-content-icons-warning, var(--Color-Secondary-Orange-500, #FF9500));
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.24px;
+    margin-bottom: 16px;
+}
+.payment-modal .email-input {
+    display: flex;
+    gap: 16px;
+}
+.payment-modal .edit-email {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0.21px;
+}
+.payment-modal .edit-email span {
+    color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
+    font-weight: 600;
+}
+.payment-modal .hidden {
+    display: none;
+}
+/* payment modal */
