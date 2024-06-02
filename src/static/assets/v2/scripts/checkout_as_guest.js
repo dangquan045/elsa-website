@@ -45,11 +45,16 @@ var getVariant = function () {
   }
   
   var showGuestModal = function () {
+    var session_token = getSessionToken();
+    if (session_token) {
+        showCheckoutModal();
+        return;
+    }
     $("#checkout-as-guest-modal").modal("show");
     // create a timeout function
     setTimeout(() => {
       $("#js-elsa-signup").modal('hide');
-    }, 1000);
+    }, 500);
   };
   
   var showGuestEmailModal = function () {
@@ -66,7 +71,7 @@ var getVariant = function () {
   };
 
   var showCheckoutModal = function () {
-    $("#js-elsa-upgrade").modal("hide");
+    $("#js-elsa-upgrade").modal("show");
   }
   
   var variantAdd = function (variant) {
@@ -141,6 +146,19 @@ var getVariant = function () {
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
       }
+
+      const guestEmail = getCookie('guest_email');
+            if (guestEmail) {
+              $('#email').val(guestEmail);
+              $('.note').removeClass('hidden');
+              $('.edit-email').removeClass('hidden');
+                $('#email').attr('readonly', true);
+            }
+
+            $('.edit-email span').click(function() {
+                $('#email').attr('readonly', false);
+                $('.edit-email').addClass('hidden');
+            });
     }
   
     $('#guest-email-modal button').click(() => {

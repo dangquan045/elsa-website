@@ -76,6 +76,7 @@
         .edit-email span {
             color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
             font-weight: 600;
+            cursor: pointer;
         }
         .hidden {
             display: none;
@@ -437,12 +438,18 @@
             const guestEmail = getCookie('guest_email');
             if (guestEmail) {
               $('#email').val(guestEmail);
+              $('#email').attr('readonly', true);
               $('.note').removeClass('hidden');
               $('.edit-email').removeClass('hidden');
             }
             if(typeUser == '') {
                 $('.note').removeClass('hidden');
             }
+
+            $('.edit-email span').click(function() {
+                $('#email').attr('readonly', false);
+                $('.edit-email').addClass('hidden');
+            });
         })
     </script>
 {% endblock %}

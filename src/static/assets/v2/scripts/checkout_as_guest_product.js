@@ -45,11 +45,15 @@ var setCookie =  function (name, value, days) {
 }
 
 var showGuestModal = function () {
+  if (session_token) {
+    goToCheckoutPage();
+    return;
+  }
   $("#checkout-as-guest-modal").modal("show");
   // create a timeout function
   setTimeout(() => {
     $("#js-elsa-signup").modal('hide');
-  }, 1000);
+  }, 500);
 };
 
 var showGuestEmailModal = function () {
