@@ -9,22 +9,22 @@ aria-hidden="true" id="checkout-as-guest-modal">
               </svg>
           </button>
           <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/exp-logo.svg" alt="ELSA Logo">
-          <h5 class="modal-title">Sign in for faster checkout</h5>
+          <h5 class="modal-title">{% trans 'Sign in for faster checkout' %}</h5>
         </div>
         <div class="modal-body">
             <div>
-                <p>Sign in</p>
-                <p>Have an account already?</p>
-                <button type="button" class="btn btn-primary continue-to-checkout">Continue to Checkout</button>
+                <p>{% trans 'Sign in' %}</p>
+                <p>{% trans 'Have an account already?' %}</p>
+                <button type="button" class="btn btn-primary continue-to-checkout">{% trans 'Continue to Checkout' %}</button>
             </div>
             <div>
-                <p class="or">Or</p>
+                <p class="or">{% trans 'Or' %}</p>
                 <hr>
             </div>
             <div>
-                <p>Guest Checkout</p>
-                <p>Proceed and create an account later.</p>
-                <button type="button" class="btn btn-secondary continue-as-guest">Continue as a Guest</button>
+                <p>{% trans 'Guest Checkout' %}</p>
+                <p>{% trans 'Proceed and create an account later.' %}</p>
+                <button type="button" class="btn btn-secondary continue-as-guest">{% trans 'Continue as Guest' %}</button>
             </div>
         </div>
       </div>

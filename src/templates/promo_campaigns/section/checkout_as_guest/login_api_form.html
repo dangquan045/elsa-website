@@ -26,9 +26,9 @@
                 <div id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto" style="display: none;">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <div class="checkout-as-guest-button hidden" >
-                        <h4 class="font-weight-semibold title" style="text-align:center;">Guest Checkout</h4>
+                        <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Guest Checkout' %}</h4>
                         <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
-                            Continue as Guest
+                            {% trans 'Continue as Guest' %}
                         </button>
                         <hr>
                     </div>
@@ -81,7 +81,7 @@
                         <!-- facebook signup -->
                     </div>
                     <div class="saperator">
-                        <p>Or sign up with email</p>
+                        <p>{% trans 'Or sign up with email' %}</p>
                         <hr>
                     </div>
                     <!-- email signup -->
@@ -130,9 +130,9 @@
                 <div id="js-elsa-login-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <div class="checkout-as-guest-button hidden">
-                        <h4 class="font-weight-semibold title" style="text-align:center;">Guest Checkout</h4>
+                        <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Guest Checkout' %}</h4>
                         <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
-                            Continue as Guest
+                            {% trans 'Continue as Guest' %}
                         </button>
                         <hr>
                     </div>
@@ -187,7 +187,7 @@
                         <!-- facebook login -->
                     </div>
                     <div class="saperator">
-                        <p>Or sign up with email</p>
+                        <p>{% trans 'Or sign up with email' %}</p>
                         <hr>
                     </div>
                     <!-- email signup -->
@@ -208,7 +208,7 @@
                         <div class="forgot-password">
                             <div class="form-group form-check">
                                 <input type="checkbox" class="form-check-input" id="rememberCheck">
-                                <label class="form-check-label" for="rememberCheck">Remember</label>
+                                <label class="form-check-label" for="rememberCheck">{% trans 'Remember' %}</label>
                             </div>
                             <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot Password?' %}</a>
                         </div>

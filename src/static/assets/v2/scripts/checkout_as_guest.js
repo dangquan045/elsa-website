@@ -54,24 +54,34 @@ var getVariant = function () {
     // create a timeout function
     setTimeout(() => {
       $("#js-elsa-signup").modal('hide');
-    }, 500);
+    }, 400);
   };
   
   var showGuestEmailModal = function () {
     $("#guest-email-modal").modal("show");
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-signup").modal('hide');
+
   };
   
   var showEmailError = function (field, message) {
-    $(`#${field}`).addClass('input-error');
+    $(`#guest-${field}`).addClass('input-error');
     $(`.guest-${field}-error`).removeClass('hidden');
     $('.info').addClass('hidden');
     $(`.guest-${field}-error`).text(message);
   };
 
   var showCheckoutModal = function () {
+    $("#js-elsa-signup").modal('hide');
+    $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-upgrade").modal("show");
+    $('.note').removeClass('hidden');
+    const guestEmail = getCookie('guest_email');
+            if (guestEmail) {
+              $('#email').val(guestEmail);
+              $('.edit-email').removeClass('hidden');
+                $('#email').attr('readonly', true);
+            }
   }
   
   var variantAdd = function (variant) {
@@ -146,42 +156,33 @@ var getVariant = function () {
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
       }
-
-      const guestEmail = getCookie('guest_email');
-            if (guestEmail) {
-              $('#email').val(guestEmail);
-              $('.note').removeClass('hidden');
-              $('.edit-email').removeClass('hidden');
-                $('#email').attr('readonly', true);
-            }
-
-            $('.edit-email span').click(function() {
+        $('.edit-email span').click(function() {
                 $('#email').attr('readonly', false);
                 $('.edit-email').addClass('hidden');
-            });
+        });
     }
   
     $('#guest-email-modal button').click(() => {
-      const email = $('#email').val();
-      const confirmEmail = $('#confirm-email').val();
-      const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-      $('#email').removeClass('input-error');
-      $('#confirm-email').removeClass('input-error');
-      $('.guest-email-error').addClass('hidden');
-      $('.guest-confirm-email-error').addClass('hidden');
-      if (email === '') {
-        showEmailError('email', 'Email field is required');
-      } else if (confirmEmail === '') {
-        showEmailError('confirm-email', 'Confirm email field is required');
-      } else if (!emailRegex.test(email)) {
-        showEmailError('email', 'Invalid Email');
-      } else if (!emailRegex.test(confirmEmail)) {
-        showEmailError('confirm-email', 'Invalid Email');
-      } else if (email !== confirmEmail) {
-        showEmailError('confirm-email', 'Both emails are not matching!')
-      } else {
-        setCookie('guest_email', email, 1);
-        $('#guest-email-modal').modal('hide');
+        const email = $('#guest-email').val();
+        const confirmEmail = $('#guest-confirm-email').val();
+        const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        $('#guest-email').removeClass('input-error');
+        $('#guest-confirm-email').removeClass('input-error');
+        $('.guest-email-error').addClass('hidden');
+        $('.guest-confirm-email-error').addClass('hidden');
+        if (email === '') {
+          showEmailError('email', required_validate_msg);
+        } else if (confirmEmail === '') {
+          showEmailError('confirm-email', required_validate_msg);
+        } else if (!emailRegex.test(email)) {
+          showEmailError('email', email_validate_msg);
+        } else if (!emailRegex.test(confirmEmail)) {
+          showEmailError('confirm-email', email_validate_msg);
+        } else if (email !== confirmEmail) {
+          showEmailError('confirm-email', email_not_match_msg)
+        } else {
+          setCookie('guest_email', email, 1);
+          $('#guest-email-modal').modal('hide');
         showCheckoutModal()
       }
     });

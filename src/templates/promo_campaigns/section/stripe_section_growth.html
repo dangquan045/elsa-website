@@ -27,6 +27,8 @@
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
     var content_obj = "{{ content|default:"" }}";
 
+    var email_not_match_msg = "{% trans 'Both emails are not matching!' %}";
+
     var PAY_WITH_ACCOUNT;
     var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
     var USER_EMAIL = "{{ email|default:"" }}";
@@ -41,7 +43,7 @@
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.8"></script>
 {% endif %}
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/checkout_as_guest.js" %}?v=0.7.0"></script>
+    <script defer src="{% static "assets/v2/scripts/checkout_as_guest.js" %}?v=0.7.1"></script>
 {% endif %}
 <script defer src="/api/hmacapi.js"></script>
 <script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.2.6"></script>

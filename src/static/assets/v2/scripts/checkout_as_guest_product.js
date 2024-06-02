@@ -53,7 +53,7 @@ var showGuestModal = function () {
   // create a timeout function
   setTimeout(() => {
     $("#js-elsa-signup").modal('hide');
-  }, 500);
+  }, 400);
 };
 
 var showGuestEmailModal = function () {
@@ -63,7 +63,7 @@ var showGuestEmailModal = function () {
 };
 
 var showEmailError = function (field, message) {
-  $(`#${field}`).addClass('input-error');
+  $(`#guest-${field}`).addClass('input-error');
   $(`.guest-${field}-error`).removeClass('hidden');
   $('.info').addClass('hidden');
   $(`.guest-${field}-error`).text(message);
@@ -144,23 +144,23 @@ $(document).ready(() => {
   }
 
   $('#guest-email-modal button').click(() => {
-    const email = $('#email').val();
-    const confirmEmail = $('#confirm-email').val();
+    const email = $('#guest-email').val();
+    const confirmEmail = $('#guest-confirm-email').val();
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-    $('#email').removeClass('input-error');
-    $('#confirm-email').removeClass('input-error');
+    $('#guest-email').removeClass('input-error');
+    $('#guest-confirm-email').removeClass('input-error');
     $('.guest-email-error').addClass('hidden');
     $('.guest-confirm-email-error').addClass('hidden');
     if (email === '') {
-      showEmailError('email', 'Email field is required');
+      showEmailError('email', required_validate_msg;
     } else if (confirmEmail === '') {
-      showEmailError('confirm-email', 'Confirm email field is required');
+      showEmailError('confirm-email', required_validate_msg);
     } else if (!emailRegex.test(email)) {
-      showEmailError('email', 'Invalid Email');
+      showEmailError('email', email_validate_msg);
     } else if (!emailRegex.test(confirmEmail)) {
-      showEmailError('confirm-email', 'Invalid Email');
+      showEmailError('confirm-email', email_validate_msg);
     } else if (email !== confirmEmail) {
-      showEmailError('confirm-email', 'Both emails are not matching!')
+      showEmailError('confirm-email', email_not_match_msg)
     } else {
       setCookie('guest_email', email, 1);
       $('#guest-email-modal').modal('hide');

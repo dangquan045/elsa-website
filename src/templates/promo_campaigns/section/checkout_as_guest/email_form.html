@@ -16,25 +16,25 @@
               </svg>
           </button>
           <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/exp-logo.svg" alt="ELSA Logo">
-          <h5 class="modal-title">Enter your Email</h5>
+          <h5>{% trans 'Enter your Email' %}</h5>
         </div>
         <div class="modal-body">
             <div class="note">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M10.6772 1.39035C10.2461 1.19866 9.75393 1.19866 9.32283 1.39035C8.98989 1.53839 8.77361 1.79916 8.62311 2.01164C8.47514 2.22055 8.31672 2.49423 8.14249 2.79523L1.2532 14.6949C1.07827 14.997 0.919309 15.2715 0.811525 15.5045C0.701984 15.7413 0.583147 16.0596 0.621021 16.4229C0.67003 16.8929 0.916314 17.3201 1.29858 17.598C1.59399 17.8128 1.92899 17.8695 2.18879 17.8933C2.44441 17.9167 2.76162 17.9167 3.1107 17.9167H16.8893C17.2383 17.9167 17.5556 17.9167 17.8112 17.8933C18.071 17.8695 18.406 17.8128 18.7014 17.598C19.0837 17.3201 19.33 16.8929 19.379 16.4229C19.4168 16.0596 19.298 15.7413 19.1885 15.5045C19.0807 15.2715 18.9217 14.997 18.7468 14.695L11.8575 2.7952C11.6833 2.49422 11.5248 2.22053 11.3769 2.01164C11.2264 1.79916 11.0101 1.53839 10.6772 1.39035ZM10.8334 7.50004C10.8334 7.0398 10.4603 6.66671 10 6.66671C9.53978 6.66671 9.16669 7.0398 9.16669 7.50004V10.8334C9.16669 11.2936 9.53978 11.6667 10 11.6667C10.4603 11.6667 10.8334 11.2936 10.8334 10.8334V7.50004ZM10 13.3334C9.53978 13.3334 9.16669 13.7065 9.16669 14.1667C9.16669 14.6269 9.53978 15 10 15H10.0084C10.4686 15 10.8417 14.6269 10.8417 14.1667C10.8417 13.7065 10.4686 13.3334 10.0084 13.3334H10Z" fill="#FF9500"/>
               </svg>
-          <p>Note that you will use this email to login in the ELSA app later.</p>
+          <p>{% trans 'Note that you will use this email to login in the ELSA app later.' %}</p>
         </div>
           <div class="form-group">
-            <input type="email" class="form-control" id="email" placeholder="Enter email">
+            <input type="email" class="form-control" id="guest-email" placeholder="{% trans 'Enter email' %}">
             <p class="guest-email-error hidden"></p>
           </div>
           <div class="form-group">
-            <input type="email" class="form-control" id="confirm-email" placeholder="Re-enter email">
+            <input type="email" class="form-control" id="guest-confirm-email" placeholder="{% trans 'Re-enter email' %}">
             <p class="guest-confirm-email-error hidden"></p>
           </div>
-          <button type="button" class="btn btn-primary">Continue to Checkout</button>
-          <p class="info">Checkout as A Guest is only for Free Users or Users who have not ELSA account yet.</p>
+          <button type="button" class="btn btn-primary">{% trans 'Continue to Checkout' %}</button>
+          <p class="info">{% trans 'Checkout as A Guest is only for Free Users or Users who have not ELSA account yet.' %}</p>
         </div>
       </div>
     </div>

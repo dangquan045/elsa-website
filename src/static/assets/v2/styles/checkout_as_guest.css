@@ -5,7 +5,7 @@
 
 /* checkout guest popup */
 .checkout-as-guest .modal-dialog {
-    max-width: 480px;
+    max-width: 480px !important;
     margin: 8.75rem auto;
 }
 .checkout-as-guest .modal-content {
@@ -174,8 +174,7 @@
     .checkout-as-guest .modal-body div .btn-secondary {
         font-size: 16px;
         line-height: 16px;
-    }
-    
+    }    
 }
 
 /* checkout emial popup */
@@ -201,7 +200,7 @@
     gap: 24px;
     align-items: center;
 }
-.guest-email .modal-title {
+.guest-email h5 {
     color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
     font-family: "SF Pro Display";
     font-size: 32px;
@@ -365,7 +364,7 @@
     .guest-email .modal-header img {
         width: 100px;
     }
-    .guest-email .modal-title {
+    .guest-email h5 {
         font-size: 22px;
         line-height: 28px;
     }
@@ -405,7 +404,7 @@
     overflow: scroll;
 }
 .login-modal .modal-dialog {
-    max-width: 520px;
+    max-width: 520px !important;
 }
 .login-modal .modal-content {
     border-radius: 16px;
@@ -544,9 +543,10 @@
     font-style: normal;
     font-weight: 500;
     line-height: 24px; /* 150% */
+    width: 100%;
 }
 .login-modal .decs a {
-    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
 }
 .login-modal .checkout-as-guest-button {
     width: 100%;
