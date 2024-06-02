@@ -45,6 +45,7 @@ var setCookie =  function (name, value, days) {
 }
 
 var showGuestModal = function () {
+  var session_token = getSessionToken();
   if (session_token) {
     goToCheckoutPage();
     return;
@@ -53,7 +54,7 @@ var showGuestModal = function () {
   // create a timeout function
   setTimeout(() => {
     $("#js-elsa-signup").modal('hide');
-  }, 400);
+  }, 450);
 };
 
 var showGuestEmailModal = function () {

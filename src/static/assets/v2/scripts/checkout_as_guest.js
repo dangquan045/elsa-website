@@ -54,7 +54,7 @@ var getVariant = function () {
     // create a timeout function
     setTimeout(() => {
       $("#js-elsa-signup").modal('hide');
-    }, 400);
+    }, 450);
   };
   
   var showGuestEmailModal = function () {
