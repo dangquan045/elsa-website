@@ -1,4 +1,4 @@
-var getVariant = () => {
+var getVariant = function () {
   const abVariant = getCookie('ab_variant');
 
   if (abVariant) {
@@ -25,7 +25,7 @@ var getVariant = () => {
   }
 }
 
-var getCookie = (name) => {
+var getCookie = function (name) {
   const cookies = document.cookie.split(';');
 
   for (let i = 0; i < cookies.length; i++) {
@@ -38,42 +38,37 @@ var getCookie = (name) => {
   return null;
 }
 
-var setCookie =  (name, value, days) => {
+var setCookie =  function (name, value, days) {
   const expires = new Date();
   expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
   document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
 }
 
 var showGuestModal = function () {
-  setTimeout(() => {
-    $("#js-elsa-signup").css("display", "none");
-  }, 300);
   $("#checkout-as-guest-modal").modal("show");
 };
 
-var showGuestEmailModal = () => {
+var showGuestEmailModal = function () {
   $("#guest-email-modal").modal("show");
   $("#checkout-as-guest-modal").modal("hide");
   $("#js-elsa-signup").modal('hide');
 };
 
-var showEmailError = (message='') => {
-  $('#email').addClass('input-error');
-  $('#confirm-email').addClass('input-error');
-  $('.guest-email-error').removeClass('hidden');
+var showEmailError = function (field, message) {
+  $(`#${field}`).addClass('input-error');
+  $(`.guest-${field}-error`).removeClass('hidden');
   $('.info').addClass('hidden');
-  if (message !== '')
-    $('.guest-email-error').text(message);
+  $(`.guest-${field}-error`).text(message);
 };
 
-var variantAdd = (variant) => {
+var variantAdd = function (variant) {
   const url = new URL(window.location.href);
   url.searchParams.set('variant', variant);
   window.history.pushState({}, '', url);
 }
 
 $(document).ready(() => {
-
+  $("#js-elsa-signup").modal("hide");
   if (window.location.href.indexOf('variant') > -1) {
 
     if (window.location.href.indexOf('variant=B') > -1) {
@@ -145,15 +140,20 @@ $(document).ready(() => {
     const confirmEmail = $('#confirm-email').val();
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
 
-    if (email === '' || confirmEmail === '') {
-      showEmailError('Email fields are required');
-    } else if (!emailRegex.test(email) || !emailRegex.test(confirmEmail)) {
-      showEmailError('Invalid Email');
+    if (email === '') {
+      showEmailError('email', 'Email field is required');
+    } else if (confirmEmail === '') {
+      showEmailError('confirm-email', 'Confirm email field is required');
+    } else if (!emailRegex.test(email)) {
+      showEmailError('email', 'Invalid Email');
+    } else if (!emailRegex.test(confirmEmail)) {
+      showEmailError('confirm-email', 'Invalid Email');
     } else if (email !== confirmEmail) {
-      showEmailError()
+      showEmailError('confirm-email', 'Both emails are not matching!')
     } else {
       $('#email').removeClass('input-error');
       $('.guest-email-error').addClass('hidden');
+      $('.guest-confirm-email-error').addClass('hidden');
       $('info').removeClass('hidden');
       setCookie('guest_email', email, 1);
       $('#guest-email-modal').modal('hide');

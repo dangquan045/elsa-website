@@ -337,7 +337,7 @@
     border: 2px solid var(--light-colour-border-stroke-error, #DD3F44) !important;
     background: var(--Secondary-Error-Subtle, #FFF0EE) !important;
 }
-.guest-email .guest-email-error {
+.guest-email .guest-email-error, .guest-email .guest-confirm-email-error {
     color: var(--Secondary-Error-Default, #FF5656);
     /* Speech Analyzer -> SF Pro/Button 2 -> Reg */
     font-family: "SF Pro Display";
@@ -345,6 +345,8 @@
     font-style: normal;
     font-weight: 400;
     line-height: 16px; /* 114.286% */
+    margin: 0;
+    margin-top: 8px;
 }
 .guest-email .hidden {
     display: none !important;
