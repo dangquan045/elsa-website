@@ -152,7 +152,7 @@ $(document).ready(() => {
     $('.guest-email-error').addClass('hidden');
     $('.guest-confirm-email-error').addClass('hidden');
     if (email === '') {
-      showEmailError('email', required_validate_msg;
+      showEmailError('email', required_validate_msg);
     } else if (confirmEmail === '') {
       showEmailError('confirm-email', required_validate_msg);
     } else if (!emailRegex.test(email)) {

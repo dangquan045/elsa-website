@@ -651,8 +651,15 @@
 .payment-modal .edit-email span {
     color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
     font-weight: 600;
+    cursor: pointer;
 }
 .payment-modal .hidden {
     display: none;
+}
+.payment-modal .readonly {
+    border-radius: var(--Spacing-1, 4px);
+    border: 1px solid var(--colors-graybase-gray-3, #D1D1D6);
+    background: #F6F7F8;
+    pointer-events: none;
 }
 /* payment modal */

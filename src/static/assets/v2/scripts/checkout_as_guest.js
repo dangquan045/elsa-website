@@ -81,6 +81,7 @@ var getVariant = function () {
               $('#email').val(guestEmail);
               $('.edit-email').removeClass('hidden');
                 $('#email').attr('readonly', true);
+                $('#email').addClass('readonly');
             }
   }
   
@@ -156,11 +157,13 @@ var getVariant = function () {
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
       }
-        $('.edit-email span').click(function() {
-                $('#email').attr('readonly', false);
-                $('.edit-email').addClass('hidden');
-        });
+    
     }
+    $('.edit-email span').click(function() {
+        $('#email').attr('readonly', false);
+        $('.edit-email').addClass('hidden');
+        $('#email').removeClass('readonly');
+});
   
     $('#guest-email-modal button').click(() => {
         const email = $('#guest-email').val();
