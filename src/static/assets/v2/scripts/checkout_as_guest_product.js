@@ -46,6 +46,10 @@ var setCookie =  function (name, value, days) {
 
 var showGuestModal = function () {
   $("#checkout-as-guest-modal").modal("show");
+  // create a timeout function
+  setTimeout(() => {
+    $("#js-elsa-signup").modal('hide');
+  }, 1000);
 };
 
 var showGuestEmailModal = function () {
@@ -68,7 +72,7 @@ var variantAdd = function (variant) {
 }
 
 $(document).ready(() => {
-  $("#js-elsa-signup").modal("hide");
+
   if (window.location.href.indexOf('variant') > -1) {
 
     if (window.location.href.indexOf('variant=B') > -1) {
@@ -139,7 +143,10 @@ $(document).ready(() => {
     const email = $('#email').val();
     const confirmEmail = $('#confirm-email').val();
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-
+    $('#email').removeClass('input-error');
+    $('#confirm-email').removeClass('input-error');
+    $('.guest-email-error').addClass('hidden');
+    $('.guest-confirm-email-error').addClass('hidden');
     if (email === '') {
       showEmailError('email', 'Email field is required');
     } else if (confirmEmail === '') {
@@ -151,10 +158,6 @@ $(document).ready(() => {
     } else if (email !== confirmEmail) {
       showEmailError('confirm-email', 'Both emails are not matching!')
     } else {
-      $('#email').removeClass('input-error');
-      $('.guest-email-error').addClass('hidden');
-      $('.guest-confirm-email-error').addClass('hidden');
-      $('info').removeClass('hidden');
       setCookie('guest_email', email, 1);
       $('#guest-email-modal').modal('hide');
       goToCheckoutPage();
