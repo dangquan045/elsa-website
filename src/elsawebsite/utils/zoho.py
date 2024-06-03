@@ -782,7 +782,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
         _amount = amount / quantity
         pre_data = {
             "Created_By": "ELSA VIETNAM",
-            "Package_Name": package_data(package_name),
+            "Package_Name": package_data.get(package_name),
             "Price": round(_amount, 2),
             "Quantity": quantity,
             "Total_Amount": amount
