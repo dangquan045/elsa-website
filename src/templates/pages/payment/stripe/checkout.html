@@ -441,6 +441,7 @@
             }, 5000);
             // initCheckout();
 
+            // show email collected using email form in checkout email input field
             const guestEmail = getCookie('guest_email');
             if (guestEmail) {
               $('#email').val(guestEmail);
@@ -449,10 +450,8 @@
               $('.edit-email').removeClass('hidden');
               $('#email').addClass('readonly');
             }
-            if(typeUser == '') {
-                $('.note').removeClass('hidden');
-            }
 
+            // click edit email in checkout page
             $('.edit-email span').click(function() {
                 $('#email').attr('readonly', false);
                 $('.edit-email').addClass('hidden');

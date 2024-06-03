@@ -1,0 +1,543 @@
+function trackingError(error) {
+  if (typeof window.tracking_error === 'function') {
+      window.tracking_error(error)
+  }
+}
+
+function selectOriginPackage(package) {
+  // if (package === 'lifetime_membership') {
+  //     selectPackage('life_time');
+  // } else if (package === 'two_years_credit') {
+  //     selectPackage('two_years')
+  // } else if (package === 'one_year_credit') {
+  //     selectPackage('one_year')
+  // } else if (package === 'six_months_credit') {
+  //     selectPackage('six_months')
+  // } else if (package === 'three_months_credit') {
+  //     selectPackage('three_months')
+  // } else if (package === 'one_month_credit') {
+  //     selectPackage('one_month')
+  // } else if (package === 'one_day_credit') {
+  //     selectPackage('one_day')
+  // } else {
+  //     trackingError({errorMessage: 'wrong package: ' + package})
+  // }
+  selectPackageGeneral(package)
+}
+
+
+function selectPackageGeneral(package) {
+  var membership = package;
+  localStorage.setItem("selected_package", package);
+  if(window.sendGTMEvent) sendGTMEvent(package+'-selected');
+  if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
+      $('.recurring-alert').hide();
+      if (typeof confirm_text != "undefined") {
+          $('#stripe-form button').text(confirm_text);
+      }
+      // membership = 'lifetime_membership';
+
+      $("#only-stripe-payment-method-label").hide();
+      $("#all-payment-method-label").show();
+
+      $("#elsa-paypal-option-btn").show();
+      $("#elsa-stripe-option-btn").css("max-width", "");
+      $("#elsa-stripe-option-btn").css("width", "");
+  } else {
+      // membership = `${package}_credit`;
+      var trial_days = 0;
+      if (prices.trial_period_days[membership])
+          trial_days = prices.trial_period_days[membership];
+      var year = new Date().getFullYear();
+      var month = new Date().getMonth();
+      var day = new Date().getDate();
+      var date = '';
+      var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      if (trial_days > 0) {
+          date = new Date(year, month, day + trial_days);
+          if (typeof free_trial_text != "undefined" && !window.content_obj) {
+              free_trial_text = free_trial_text.replace('trial_days', trial_days)
+              $('#stripe-form button').text(free_trial_text);
+          }
+      } else {
+          if (package.startsWith('two_year')) {
+              date = new Date(year + 2, month, day);
+          } else if (package.startsWith('one_year')) {
+              date = new Date(year + 1, month, day);
+          } else if (package.startsWith('six_month')) {
+              date = new Date(year, month + 6, day);
+          } else if (package.startsWith('three_month')) {
+              date = new Date(year, month + 3, day);
+          } else if (package.startsWith('one_month')) {
+              date = new Date(year, month + 1, day);
+          } else if (package.startsWith('one_day')) {
+              date = new Date(year, month, day + 1);
+          }
+          if (typeof subscribe_text != "undefined" && !window.content_obj) {
+              $('#stripe-form button').text(subscribe_text);
+          }
+      }
+      $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+      $('.pro-date').text(shortMonths[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear());
+      $('.recurring-alert').hide();
+      $(`#${package}_text`).show();
+      $(`#${membership}_text`).show();
+      // membership = `${package}_credit`;
+
+      $("#only-stripe-payment-method-label").show();
+      $("#all-payment-method-label").hide();
+
+      $("#elsa-paypal-option-btn").hide();
+      $("#elsa-stripe-option-btn").css("max-width", "100%");
+      $("#elsa-stripe-option-btn").css("width", "100%");
+  }
+  $(".plan-summary").hide();
+  $(`#${package}_summary`).show();
+  var e = $(this).data("type");
+
+  $('#paypal-form input[name="item_name"]').val(membership);
+  // we using currency USD for currency not support paypal
+  $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+  $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
+
+  $('#stripe-form input[name="item_name"]').val(membership);
+}
+
+function selectInfPackage(package) {
+  selectPackageGeneral(package)
+}
+
+function selectPackage(package) {
+  var membership = package;
+  if (package === 'life_time') {
+      $('.recurring-alert').hide();
+      if (typeof confirm_text != "undefined") {
+          $('#stripe-form button').text(confirm_text);
+      }
+      membership = 'lifetime_membership';
+
+      $("#only-stripe-payment-method-label").hide();
+      $("#all-payment-method-label").show();
+
+      $("#elsa-paypal-option-btn").show();
+      $("#elsa-stripe-option-btn").css("max-width", "");
+      $("#elsa-stripe-option-btn").css("width", "");
+  } else {
+      membership = `${package}_credit`;
+      var trial_days = 0;
+      if(prices.trial_period_days[membership])
+          trial_days = prices.trial_period_days[membership];
+      var year = new Date().getFullYear();
+      var month = new Date().getMonth();
+      var day = new Date().getDate();
+      var date = '';
+      var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      if (trial_days > 0) {
+          date = new Date(year, month, day + trial_days);
+      } else {
+          if (package === 'two_years') {
+              date = new Date(year + 2, month, day);
+          } else if (package === 'one_year') {
+              date = new Date(year + 1, month, day);
+          } else if (package === 'six_months') {
+              date = new Date(year, month + 6, day);
+          } else if (package === 'three_months') {
+              date = new Date(year, month + 3, day);
+          } else if (package === 'one_month') {
+              date = new Date(year, month + 1, day);
+          } else if (package === 'one_day') {
+              date = new Date(year, month, day + 1);
+          }
+      }
+      $('.date').text(date.getDate() + 'th ' + shortMonths[date.getMonth()] + ' ' + date.getFullYear());
+      $('.pro-date').text(shortMonths[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear());
+      $('.recurring-alert').hide();
+      $(`#${package}_text`).show();
+      membership = `${package}_credit`;
+
+      $("#only-stripe-payment-method-label").show();
+      $("#all-payment-method-label").hide();
+
+      $("#elsa-paypal-option-btn").hide();
+      $("#elsa-stripe-option-btn").css("max-width", "100%");
+      $("#elsa-stripe-option-btn").css("width", "100%");
+  }
+
+  $(".plan-summary").hide();
+  $(`#${package}_summary`).show();
+  var e = $(this).data("type");
+
+  $('#paypal-form input[name="item_name"]').val(membership);
+  // we using currency USD for currency not support paypal
+  $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+  $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
+
+  $('#stripe-form input[name="item_name"]').val(membership);
+}
+
+var showPayErrorAlert = function (message) {
+  $('#pay-error').show();
+  $('#pay-error').text(message);
+  setTimeout(function () {
+      $("#pay-error").fadeOut(1500);
+  }, 4000);
+}
+
+var showModal = function () {
+  if ($("#js-elsa-signup").length == 0) {
+      trackingError({errorMessage: 'Missing login/signup popup'});
+      return;
+  }
+  $("#js-elsa-signup").modal('hide');
+  var e = $(this).data("type");
+  if (!e) {
+      e = $(this).attr('data-type');
+  }
+  paypal(e);
+  checkStripe();
+  var t = $("#js-elsa-plan");
+  t.find(".item.active").removeClass("active");
+  $(".item").filter('[data-type="' + e + '"]').addClass("active");
+  if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
+  $("#js-elsa-upgrade").modal("show");
+
+  var email = getSessionEmail();
+  if (email) {
+      $("#js-elsa-upgrade #email").val(email)
+      $("#email-form-group").hide()
+  } else {
+      $("#email-form-group").show()
+  }
+};
+
+var goToCheckoutPage = function() {
+  // if ($("#js-elsa-signup").length == 0) {
+  //     return;
+  // }
+  // $("#js-elsa-signup").modal('hide');
+  if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
+  var base_payment_url;
+  if (ENVIRON != 'PROD') {
+      base_payment_url = 'https://web-stag.elsanow.co'
+  } else {
+      base_payment_url = 'https://elsaspeak.com'
+  }
+  // base_payment_url = 'http://localhost:5000'
+  membershipSelected = $('#paypal-form input[name="item_name"]').val();;
+  var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected;
+  location.href = url
+}
+
+var showLoginModal = function () {
+  var session_token = getSessionToken();
+
+  //amplitude event tracking through GTM dataLayer
+  var cookieContent = document.cookie.match(/SessionUser[^;]+/) ? document.cookie.match(/SessionUser[^;]+/)[0] : null;
+  var session_id = cookieContent ? cookieContent.substring(cookieContent.indexOf("=") + 1) : null;
+  var product_id = $(this).data("type");
+  var eventType = '[Web] Product Page :: Option Clicked';
+  var eventProperties = {
+      "URL": window.location.href,
+      "event_time": new Date().toISOString(),
+      "product_id" : product_id,
+      "session_id" : session_id
+  };
+  dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
+  
+  if (!session_token) {
+      $("#js-elsa-upgrade").modal("hide");
+      $("#js-elsa-signup").modal("show");
+      if(window.sendGTMEvent) sendGTMEvent('login_popup');
+  } else {
+      $("#js-elsa-signup").modal('hide');
+      // showModal();
+      // goToCheckoutPage()
+      afterLoginCallback();
+  }
+}
+
+var logOut = function () {
+  removeSessionInfo();
+  parent.history.go(-2);
+  return false;
+}
+
+
+function redirectToProfilePage() {
+  if(window.sendGTMEvent) sendGTMEvent('load_profile_page');
+  let url = `/profile/`;
+  url = `/${window.LANGUAGE_CODE||'en'}/profile/`;
+  window.location.href = url;
+}
+
+// var afterLoginCallback = function () {
+//     // showModal();
+//     goToCheckoutPage()
+// }
+
+var showProLtOnlyModal = function () {
+  $("#js-elsa-upgrade").modal("hide");
+  $("#js-elsa-signup").modal("hide");
+  $("#pro-lt-only-popup").modal("show");
+}
+
+var afterLoginCallback = async function () {
+  let userTier = await getUserTier();
+  let code = 'free';
+  let expire_at = null;
+  let selected_package = localStorage.getItem("selected_package");
+  if (!userTier) return alert("Can not get your information. Please try again later!");
+  if(userTier) {
+      code = userTier.code || 'free';
+      expire_at=userTier.expire_at || null;
+  }
+
+  if (selected_package == 'lifetime_membership_ai_role_play_sa') {
+      if(code == 'pro' && !expire_at) {
+          console.log('lifetime_membership_ai_role_play_sa');
+      } else {
+          showProLtOnlyModal();
+          return;
+      }
+  }
+
+  
+  if (code == 'free') {
+      goToCheckoutPage();
+  } else if (code == 'pro' || code == 'premium') {
+      redirectToProfilePage();
+  }
+
+  var profile = getSessionProfile();
+  if(profile.type == 'login') {
+      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+      if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
+  } else {
+      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
+      if(window.sendGTMEvent) sendGTMEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
+  }
+}
+
+var setLoadingStatus = function (loading) {
+  if (loading) {
+      loadingL();
+  } else {
+      stopLoadingL();
+  }
+}
+
+var getEmailPaymentForm = function () {
+  try {
+      var email_payment_form_val = $("#js-elsa-upgrade #email").val();
+      var email_payment_form = email_payment_form_val ? email_payment_form_val : null;
+      return email_payment_form;
+  } catch (error) {
+      trackingError({errorMessage: 'get email: ' + error.message})
+      return ''
+  }
+}
+
+var getSessionEmailOrEmailPaymentForm = function () {
+  var email = getSessionEmail()
+  if (!email) {
+      var email = getEmailPaymentForm()
+  }
+
+  return email
+
+}
+
+var getSessionEmailOrEmailPaymentFormOrUserId = function () {
+  var email = getSessionEmailOrUserId()
+  if (!email) {
+      var email = getEmailPaymentForm()
+  }
+  return email
+}
+
+
+
+
+// set the variant and store it in cookie for A/B testing
+var getVariant = function () {
+  const abVariant = getCookie('ab_variant');
+
+  if (abVariant) {
+    return abVariant;
+  } else {
+    const randomNum = Math.random();
+    let variant;
+
+    if (randomNum < 0.2) {
+      variant = 'A';
+    } else if (randomNum < 0.4) {
+      variant = 'B';
+    } else if (randomNum < 0.6) {
+      variant = 'C';
+    } else if (randomNum < 0.8) {
+      variant = 'D';
+    } else {
+      variant = 'E';
+    }
+
+    setCookie('ab_variant', variant, 30);
+
+    return variant;
+  }
+}
+
+var getCookie = function (name) {
+  const cookies = document.cookie.split(';');
+
+  for (let i = 0; i < cookies.length; i++) {
+    const cookie = cookies[i].trim();
+    if (cookie.startsWith(name + '=')) {
+      return cookie.substring(name.length + 1);
+    }
+  }
+
+  return null;
+}
+
+var setCookie =  function (name, value, days) {
+  const expires = new Date();
+  expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+  document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
+}
+
+var showGuestModal = function () {
+  var session_token = getSessionToken();
+  if (session_token) {
+    goToCheckoutPage();
+    return;
+  }
+  $("#checkout-as-guest-modal").modal("show");
+};
+
+var showGuestEmailModal = function () {
+  $("#guest-email-modal").modal("show");
+  $("#checkout-as-guest-modal").modal("hide");
+  $("#js-elsa-signup").modal('hide');
+};
+
+var showEmailError = function (field, message) {
+  $(`#guest-${field}`).addClass('input-error');
+  $(`.guest-${field}-error`).removeClass('hidden');
+  $('.info').addClass('hidden');
+  $(`.guest-${field}-error`).text(message);
+};
+
+// to add variant params to the url
+var variantAdd = function (variant) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('variant', variant);
+  window.history.pushState({}, '', url);
+}
+
+$(document).ready(() => {
+
+  // QA purpose
+  if (window.location.href.indexOf('variant') > -1) {
+
+    if (window.location.href.indexOf('variant=B') > -1) {
+      $(".checkout-as-guest-button").removeClass("hidden");
+      $(".continue-as-guest").on("click", showGuestEmailModal);
+      $(".back").on("click", showLoginModal);
+
+    } else if (window.location.href.indexOf('variant=C') > -1) {
+      $(".select-plan").on("click", showGuestModal);
+      $(".continue-as-guest").on("click", showGuestEmailModal);
+      $(".continue-to-checkout").on("click", () => {
+        showLoginModal();
+        $("#checkout-as-guest-modal").modal("hide");
+      });
+      $(".back").removeClass("hidden");
+      $(".back").on("click", showGuestModal);
+
+    } else if (window.location.href.indexOf('variant=D') > -1) {
+      $(".checkout-as-guest-button").removeClass("hidden");
+      $(".continue-as-guest").on("click", goToCheckoutPage);
+
+    } else if (window.location.href.indexOf('variant=E') > -1) {
+      $(".select-plan").on("click", showGuestModal);
+      $(".continue-as-guest").on("click", goToCheckoutPage);
+      $(".continue-to-checkout").on("click", () => {
+        showLoginModal();
+        $("#checkout-as-guest-modal").modal("hide");
+      });
+      $(".back").removeClass("hidden");
+      $(".back").on("click", showGuestModal);
+      
+    } else {
+      $(".select-plan").on("click", showLoginModal);
+    }
+    // QA purpose
+  } else {
+    
+    const variant = getVariant();
+
+    variantAdd(variant);
+
+    if (variant === 'B') {
+      $(".checkout-as-guest-button").removeClass("hidden");
+      $(".continue-as-guest").on("click", showGuestEmailModal);
+      $(".back").on("click", showLoginModal);
+
+    } else if (variant === 'C') {
+      $(".select-plan").on("click", showGuestModal);
+      $(".continue-as-guest").on("click", showGuestEmailModal);
+      $(".continue-to-checkout").on("click", () => {
+        showLoginModal();
+        $("#checkout-as-guest-modal").modal("hide");
+      });
+      $(".back").removeClass("hidden");
+      $(".back").on("click", showGuestModal);
+
+    } else if (variant === 'D') {
+      $(".checkout-as-guest-button").removeClass("hidden");
+      $(".continue-as-guest").on("click", goToCheckoutPage);
+
+    } else if (variant === 'E') {
+      $(".select-plan").on("click", showGuestModal);
+      $(".continue-as-guest").on("click", goToCheckoutPage);
+      $(".continue-to-checkout").on("click", () => {
+        showLoginModal();
+        $("#checkout-as-guest-modal").modal("hide");
+      });
+      $(".back").removeClass("hidden");
+      $(".back").on("click", showGuestModal);
+    }
+
+    else {
+      $(".select-plan").on("click", showLoginModal);
+    }
+  }
+
+  // click continue as guest in email input form
+  $('#guest-email-modal .continue-to-checkout-submit').click(() => {
+    const email = $('#guest-email').val();
+    const confirmEmail = $('#guest-confirm-email').val();
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    $('#guest-email').removeClass('input-error');
+    $('#guest-confirm-email').removeClass('input-error');
+    $('.guest-email-error').addClass('hidden');
+    $('.guest-confirm-email-error').addClass('hidden');
+    if (email === '') {
+      showEmailError('email', required_validate_msg);
+    } else if (confirmEmail === '') {
+      showEmailError('confirm-email', required_validate_msg);
+    } else if (!emailRegex.test(email)) {
+      showEmailError('email', email_validate_msg);
+    } else if (!emailRegex.test(confirmEmail)) {
+      showEmailError('confirm-email', email_validate_msg);
+    } else if (email !== confirmEmail) {
+      showEmailError('confirm-email', email_not_match_msg)
+    } else {
+      setCookie('guest_email', email, 1);
+      $('#guest-email-modal').modal('hide');
+      goToCheckoutPage();
+    }
+  });
+
+  
+});
