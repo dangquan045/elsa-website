@@ -51,19 +51,11 @@ var showGuestModal = function () {
     return;
   }
   $("#checkout-as-guest-modal").modal("show");
-  if(window.popupLoded === true) {
-    $("#js-elsa-signup").modal('hide');
-  }
-  else {
-    var checkInterval = setInterval(function() {
-      if (window.popupLoded) {
-        clearInterval(checkInterval); // Stop the interval
-        $("#js-elsa-signup").modal('hide');
+  $("#js-elsa-signup").css("width", 0);
+  $("#js-elsa-signup").modal('hide');
+  $("#js-elsa-signup").css("width", '100%');
         // ...
-      }
-    }, 100);
-  }
-};
+      };
 
 var showGuestEmailModal = function () {
   $("#guest-email-modal").modal("show");

@@ -71,7 +71,6 @@ var showLoginModal = function () {
         afterLoginCallback();
         // showModal();
     }
-    window.popupLoded = true;
 }
 
 var logoutAndShowLoginModal = function () {

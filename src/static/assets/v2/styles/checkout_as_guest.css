@@ -145,6 +145,8 @@
     .checkout-as-guest .modal-content {
         padding: 24px 16px 16px 16px;
         gap: var(--Spacing-6, 16px);
+        max-width: 343px;
+        margin: auto;
     }
     .checkout-as-guest .modal-dialog {
         max-width: 343px;
