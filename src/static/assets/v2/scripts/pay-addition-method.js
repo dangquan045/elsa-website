@@ -29,6 +29,8 @@ function selectOriginPackage(package) {
 
 
 function selectPackageGeneral(package) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', package);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', package);
     if(window.selectPackageGeneralNew) return window.selectPackageGeneralNew(package);
     var membership = package;
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
@@ -111,6 +113,8 @@ function selectPackageGeneral(package) {
 }
 
 function selectPackage(package) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', package);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', package);
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
@@ -186,6 +190,8 @@ function selectPackage(package) {
 }
 
 function selectInfPackage(package) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', package);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', package);
     var membership = package;
     // if (package === 'lifetime_membership') {
     // if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
@@ -317,7 +323,6 @@ var showLoginModal = function () {
         $("#js-elsa-signup").modal('hide');
         showModal();
     }
-    window.popupLoaded = true;
 }
 
 var logoutAndShowLoginModal = function () {

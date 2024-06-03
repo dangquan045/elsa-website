@@ -247,7 +247,8 @@ var showLoginModal = function () {
   if (!session_token) {
       $("#js-elsa-upgrade").modal("hide");
       $("#js-elsa-signup").modal("show");
-      if(window.sendGTMEvent) sendGTMEvent('login_popup');
+      if(window.sendGTMEvent) sendGTMEvent('login_popup', product_id);
+      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('login_popup', product_id);
   } else {
       $("#js-elsa-signup").modal('hide');
       // showModal();
@@ -313,8 +314,8 @@ var afterLoginCallback = async function () {
       if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
       if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
   } else {
-      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
-      if(window.sendGTMEvent) sendGTMEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
+      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
+      if(window.sendGTMEvent) sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
   }
 }
 
@@ -412,12 +413,21 @@ var showGuestModal = function () {
     return;
   }
   $("#checkout-as-guest-modal").modal("show");
+
+  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('faster_checkout', localStorage.getItem("selected_package") || null);
+  if (window.sendGTMEvent) sendGTMEvent('faster_checkout', localStorage.getItem("selected_package") || null);
 };
 
 var showGuestEmailModal = function () {
   $("#guest-email-modal").modal("show");
   $("#checkout-as-guest-modal").modal("hide");
   $("#js-elsa-signup").modal('hide');
+
+  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+  if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+
+  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('email_input', localStorage.getItem("selected_package") || null);
+  if (window.sendGTMEvent) sendGTMEvent('email_input', localStorage.getItem("selected_package") || null);
 };
 
 var showEmailError = function (field, message) {
@@ -435,7 +445,6 @@ var variantAdd = function (variant) {
 }
 
 $(document).ready(() => {
-
   // QA purpose
   if (window.location.href.indexOf('variant') > -1) {
 
@@ -449,6 +458,8 @@ $(document).ready(() => {
       $(".select-plan").on("click", showGuestModal);
       $(".continue-as-guest").on("click", showGuestEmailModal);
       $(".continue-to-checkout").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_checkout', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_checkout', localStorage.getItem("selected_package") || null);
         showLoginModal();
         $("#checkout-as-guest-modal").modal("hide");
       });
@@ -458,12 +469,21 @@ $(document).ready(() => {
     } else if (window.location.href.indexOf('variant=D') > -1) {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
-      $(".continue-as-guest").on("click", goToCheckoutPage);
-
+      $(".continue-as-guest").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        goToCheckoutPage();
+      });
     } else if (window.location.href.indexOf('variant=E') > -1) {
       $(".select-plan").on("click", showGuestModal);
-      $(".continue-as-guest").on("click", goToCheckoutPage);
+      $(".continue-as-guest").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        goToCheckoutPage();
+      });
       $(".continue-to-checkout").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_checkout', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_checkout', localStorage.getItem("selected_package") || null);
         showLoginModal();
         $("#checkout-as-guest-modal").modal("hide");
       });
@@ -479,7 +499,8 @@ $(document).ready(() => {
     const variant = getVariant();
 
     variantAdd(variant);
-
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     if (variant === 'B') {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
@@ -490,6 +511,8 @@ $(document).ready(() => {
       $(".select-plan").on("click", showGuestModal);
       $(".continue-as-guest").on("click", showGuestEmailModal);
       $(".continue-to-checkout").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_checkout', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_checkout', localStorage.getItem("selected_package") || null);
         showLoginModal();
         $("#checkout-as-guest-modal").modal("hide");
       });
@@ -499,12 +522,22 @@ $(document).ready(() => {
     } else if (variant === 'D') {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
-      $(".continue-as-guest").on("click", goToCheckoutPage);
+      $(".continue-as-guest").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        goToCheckoutPage();
+      });
 
     } else if (variant === 'E') {
       $(".select-plan").on("click", showGuestModal);
-      $(".continue-as-guest").on("click", goToCheckoutPage);
+      $(".continue-as-guest").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+        goToCheckoutPage();
+      });
       $(".continue-to-checkout").on("click", () => {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_checkout', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('continue_checkout', localStorage.getItem("selected_package") || null);
         showLoginModal();
         $("#checkout-as-guest-modal").modal("hide");
       });
@@ -539,6 +572,10 @@ $(document).ready(() => {
     } else {
       setCookie('guest_email', email, 1);
       $('#guest-email-modal').modal('hide');
+
+      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('email_checkout', localStorage.getItem("selected_package") || null);
+      if (window.sendGTMEvent) sendGTMEvent('email_checkout', localStorage.getItem("selected_package") || null);
+
       goToCheckoutPage();
     }
   });
