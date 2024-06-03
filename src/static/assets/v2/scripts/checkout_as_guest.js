@@ -173,7 +173,7 @@ var getVariant = function () {
         $('#email').removeClass('readonly');
 });
   
-    $('#guest-email-modal button').click(() => {
+    $('#guest-email-modal .continue-to-checkout').click(() => {
         const email = $('#guest-email').val();
         const confirmEmail = $('#guest-confirm-email').val();
         const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
