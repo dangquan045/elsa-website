@@ -1397,7 +1397,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     # CRM: using vnd_amount before reduce by external vouchers
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list_and_external_code,
-                                              price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio)
+                                              price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio, package_dict=package_dict)
             return voucher_list_and_external_code
 
         return voucher_util.get_voucher_list(order_no)

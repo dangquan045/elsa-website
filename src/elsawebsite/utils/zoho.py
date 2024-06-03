@@ -834,6 +834,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         logger.warning(f'convert_lead_to_deal {record_id}')
         voucher_code = ', '.join(voucher_list)
         code = voucher_code
+        SUBFORM_DATA = None
+
         if len(voucher_code) > 125:
             code = f"{voucher_code[:125]}..."
         _data = {
@@ -845,6 +847,39 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         }
         if 'price_reducing_code' in kwargs:
             _data['Discount_Code'] = kwargs['price_reducing_code']
+        
+        if 'package_dict' in kwargs:
+            package_dict = kwargs.get('package_dict')
+            """
+            {
+                'one_year_credit': {
+                    'quantity': 1, 
+                    'price': 1800, 
+                    'amount': 1800, 
+                    'currency': 'thb', 
+                    'vouchers': ['THTELMRRWKNRXG42A'], 
+                    'product_type': 'ELSA_SPEAK', 
+                    'usd': 54.58, 
+                    'usd_ratio': 32.976498
+                }
+            }
+            """
+            SUBFORM_DATA = {
+                "Order_Information" : []
+            }
+
+            for package_name, package_detail in package_dict.items():
+                _price = package_detail.get('price')
+                _amount = package_detail.get('amount')
+                pre_data = {
+                    "Created_By": "ELSA VIETNAM",
+                    "Package_Name": package_name.replace("_", " ").title(),
+                    "Price": round(_price * kwargs.get('exchange_rate', 1), 2),
+                    "Quantity": package_detail.get('quantity', 1),
+                    "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
+                }
+                SUBFORM_DATA["Order_Information"].append(pre_data)
+
         data = {
             "data": [
                 {
@@ -854,9 +889,13 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 }
             ]
         }
+        data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": payment_method}]}
+        if SUBFORM_DATA is not None and SUBFORM_DATA.get("Order_Information"):
+            data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA.get("Order_Information")
+
         crm_client = crm_client_handler()
         crm_update_record(record_id=record_id,
-                          data={"data": [{"Submit_Deal": True, "Payment_method": payment_method}]},
+                          data=data_update_lead,
                           module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"convert_lead_to_deal for {record_id} response info: {response}")
