@@ -317,6 +317,7 @@ var showLoginModal = function () {
         $("#js-elsa-signup").modal('hide');
         showModal();
     }
+    window.popupLoaded = true;
 }
 
 var logoutAndShowLoginModal = function () {

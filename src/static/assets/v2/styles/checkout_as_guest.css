@@ -1,7 +1,4 @@
 
-.modal {
-    z-index: 99999999999 !important;
-}
 
 /* checkout guest popup */
 .checkout-as-guest .modal-dialog {
@@ -659,7 +656,7 @@
 .payment-modal .readonly {
     border-radius: var(--Spacing-1, 4px);
     border: 1px solid var(--colors-graybase-gray-3, #D1D1D6);
-    background: #F6F7F8;
+    background-color: #F6F7F8 !important;
     pointer-events: none;
 }
 /* payment modal */

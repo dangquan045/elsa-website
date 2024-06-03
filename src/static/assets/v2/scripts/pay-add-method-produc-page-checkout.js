@@ -254,6 +254,7 @@ var showLoginModal = function () {
         // goToCheckoutPage()
         afterLoginCallback();
     }
+    window.popupLoded = true;
 }
 
 var logOut = function () {

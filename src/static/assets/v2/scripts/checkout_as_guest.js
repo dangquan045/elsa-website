@@ -51,10 +51,18 @@ var getVariant = function () {
         return;
     }
     $("#checkout-as-guest-modal").modal("show");
-    // create a timeout function
-    setTimeout(() => {
-      $("#js-elsa-signup").modal('hide');
-    }, 450);
+    if(window.popupLoded === true) {
+        $("#js-elsa-signup").modal('hide');
+      }
+      else {
+        var checkInterval = setInterval(function() {
+          if (window.popupLoded) {
+            clearInterval(checkInterval); // Stop the interval
+            $("#js-elsa-signup").modal('hide');
+            // ...
+          }
+        }, 100);
+      }
   };
   
   var showGuestEmailModal = function () {
