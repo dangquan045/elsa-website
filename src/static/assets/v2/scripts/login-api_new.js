@@ -805,6 +805,8 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
 }
 
 function fbSubmitSignupForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Facebook');
+    if (window.sendGTMEvent) sendGTMEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Facebook');
     submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
@@ -818,8 +820,8 @@ function fbSubmitSignupForm(captcha_token) {
 }
 
 function fbSubmitloginForm(captcha_token) {
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Facebook');
-    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Facebook');
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Facebook');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Facebook');
     submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
@@ -833,6 +835,8 @@ function fbSubmitloginForm(captcha_token) {
 }
 
 function googleSubmitSignupForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Google');
+    if (window.sendGTMEvent) sendGTMEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Google');
     submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
@@ -847,8 +851,8 @@ function googleSubmitSignupForm(captcha_token) {
 }
 
 function googleSubmitLoginForm(captcha_token) {
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Google');
-    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Google');
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Google');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Google');
     submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
@@ -864,8 +868,8 @@ function googleSubmitLoginForm(captcha_token) {
 
 
 function appleSubmitLoginForm(captcha_token) {
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Apple');
-    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Apple');
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Apple');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Apple');
     submitGetTokenRequest("login", "/api/login", {
         password: '',
         username: '',
@@ -880,6 +884,8 @@ function appleSubmitLoginForm(captcha_token) {
 }
 
 function appleSubmitSignupForm(captcha_token) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Apple');
+    if (window.sendGTMEvent) sendGTMEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Apple');
     submitGetTokenRequest("signup", "/api/signup", {
         password: '',
         username: '',
@@ -1194,8 +1200,6 @@ $("document").ready(function () {
         $('#js-elsa-signup-container').show(400, function () {
             $(this).trigger('show');
         });
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup');
-        if (window.sendGTMEvent) sendGTMEvent('start_signup');
     });
 });
 // Forgot password

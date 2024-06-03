@@ -41,14 +41,14 @@
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.8"></script>
 {% endif %}
 <script defer src="/api/hmacapi.js"></script>
-<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.2.6"></script>
+<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.2.7"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
 <script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.5.0"></script>
 <script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.5.2"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.7.7"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.7.8"></script>
 {% else %}
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.5.6"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.5.7"></script>
 {% endif %}
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
 <script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
