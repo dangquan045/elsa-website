@@ -440,6 +440,7 @@ $(document).ready(() => {
   if (window.location.href.indexOf('variant') > -1) {
 
     if (window.location.href.indexOf('variant=B') > -1) {
+      $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
       $(".continue-as-guest").on("click", showGuestEmailModal);
       $(".back").on("click", showLoginModal);
@@ -455,6 +456,7 @@ $(document).ready(() => {
       $(".back").on("click", showGuestModal);
 
     } else if (window.location.href.indexOf('variant=D') > -1) {
+      $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
       $(".continue-as-guest").on("click", goToCheckoutPage);
 
@@ -467,11 +469,11 @@ $(document).ready(() => {
       });
       $(".back").removeClass("hidden");
       $(".back").on("click", showGuestModal);
-      
+
     } else {
       $(".select-plan").on("click", showLoginModal);
     }
-    // QA purpose
+    // QA purpose end
   } else {
     
     const variant = getVariant();
@@ -479,6 +481,7 @@ $(document).ready(() => {
     variantAdd(variant);
 
     if (variant === 'B') {
+      $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
       $(".continue-as-guest").on("click", showGuestEmailModal);
       $(".back").on("click", showLoginModal);
@@ -494,6 +497,7 @@ $(document).ready(() => {
       $(".back").on("click", showGuestModal);
 
     } else if (variant === 'D') {
+      $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
       $(".continue-as-guest").on("click", goToCheckoutPage);
 
