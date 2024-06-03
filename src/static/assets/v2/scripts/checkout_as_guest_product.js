@@ -52,9 +52,11 @@ var showGuestModal = function () {
   }
   $("#checkout-as-guest-modal").modal("show");
   $("#js-elsa-signup").css("width", 0);
+  // set timeout to hide the modal
+  setTimeout(() => {
   $("#js-elsa-signup").modal('hide');
   $("#js-elsa-signup").css("width", '100%');
-        // ...
+  }, 500);
       };
 
 var showGuestEmailModal = function () {

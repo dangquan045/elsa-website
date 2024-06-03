@@ -52,8 +52,10 @@ var getVariant = function () {
     }
     $("#checkout-as-guest-modal").modal("show");
     $("#js-elsa-signup").css("width", 0);
-    $("#js-elsa-signup").modal('hide');
-    $("#js-elsa-signup").css("width", '100%');
+    setTimeout(() => {
+        $("#js-elsa-signup").modal('hide');
+        $("#js-elsa-signup").css("width", '100%');
+        }, 500);
   };
   
   var showGuestEmailModal = function () {
