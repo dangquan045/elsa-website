@@ -864,21 +864,22 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 }
             }
             """
-            SUBFORM_DATA = {
-                "Order_Information" : []
-            }
-
-            for package_name, package_detail in package_dict.items():
-                _price = package_detail.get('price')
-                _amount = package_detail.get('amount')
-                pre_data = {
-                    "Created_By": "ELSA VIETNAM",
-                    "Package_Name": package_name.replace("_", " ").title(),
-                    "Price": round(_price * kwargs.get('exchange_rate', 1), 2),
-                    "Quantity": package_detail.get('quantity', 1),
-                    "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
+            if len(package_dict) > 0:
+                SUBFORM_DATA = {
+                    "Order_Information" : []
                 }
-                SUBFORM_DATA["Order_Information"].append(pre_data)
+
+                for package_name, package_detail in package_dict.items():
+                    _price = package_detail.get('price')
+                    _amount = package_detail.get('amount')
+                    pre_data = {
+                        "Created_By": "ELSA VIETNAM",
+                        "Package_Name": package_name.replace("_", " ").title(),
+                        "Price": round(_price * kwargs.get('exchange_rate', 1), 2),
+                        "Quantity": package_detail.get('quantity', 1),
+                        "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
+                    }
+                    SUBFORM_DATA["Order_Information"].append(pre_data)
 
         data = {
             "data": [
