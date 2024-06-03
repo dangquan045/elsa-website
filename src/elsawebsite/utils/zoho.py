@@ -769,13 +769,20 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
 
     QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
+    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
+        try:
+            package_data = json.load(_data)
+        except:
+            return None
+    if not package_data:
+        ValueError("No package data from json!")
     
     for package_name, amount in amount_dict.items():
         quantity = quantity_dict.get(package_name, 1)
         _amount = amount / quantity
         pre_data = {
             "Created_By": "ELSA VIETNAM",
-            "Package_Name": package_name.replace("_", " ").title(),
+            "Package_Name": package_data(package_name),
             "Price": round(_amount, 2),
             "Quantity": quantity,
             "Total_Amount": amount

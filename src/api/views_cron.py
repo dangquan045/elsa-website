@@ -3,7 +3,7 @@ import logging
 import time as tm
 import traceback
 from datetime import datetime, timedelta
-
+import os
 import requests
 from django.conf import settings
 from django.contrib.sessions.models import Session
@@ -724,6 +724,13 @@ class CRMInsertLeadFake(View):
                     leads = cursor.fetchall()
                     if not leads:
                         return HttpResponse("No records to export.")
+                    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
+                        try:
+                            package_data = json.load(_data)
+                        except:
+                            return None
+                    if not package_data:
+                        ValueError("No package data from json!")
 
                     for lead in leads:
                         SUBFORM_DATA = {
@@ -740,7 +747,7 @@ class CRMInsertLeadFake(View):
                                 _amount = amount / quantity
                                 pre_data = {
                                     "Created_By": "ELSA VIETNAM",
-                                    "Package_Name": package_name.replace('_', ' ').title(),
+                                    "Package_Name": package_data.get(package_name),
                                     "Price": round(_amount, 2),
                                     "Quantity": quantity,
                                     "Total_Amount": amount
