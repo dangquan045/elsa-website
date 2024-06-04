@@ -77,5 +77,5 @@ class SubformPackages(View):
             try:
                 package_data = json.load(_data)
             except:
-                return {}
+                package_data = {}
         return JsonResponse(package_data)

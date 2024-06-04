@@ -182,14 +182,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     is_upgrade = kwargs.get("is_upgrade", False)
 
     logger.info(f"amount_dict::: {amount_dict} >>> quantity_dict::: {quantity_dict}")
-    package_data = {}
-    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
-        try:
-            package_data = json.load(_data)
-        except:
-            return None
+    package_data = s3.get_subform_packages()
     if not package_data:
-        ValueError("No package data from json!")
+        raise ValueError("No package data from json!")
     for package_name, amount in amount_dict.items():
         quantity = quantity_dict.get(package_name)
         _amount = amount / quantity
@@ -619,12 +614,9 @@ def get_membership_from_subform(data_crm: dict):
         subform_data: list = data_crm.get("Order_info_by_products") # Deals module
     else:
         return None
-    package_data = {}
-    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
-        try:
-            package_data = json.load(_data)
-        except:
-            return None
+    package_data = s3.get_subform_packages()
+    if package_data is None:
+        return None
 
     if len(subform_data) == 1:
         if subform_data[0]["Quantity"] == 1:
@@ -769,13 +761,9 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
 
     QUANTITY_PACKAGE["total_e3"] = sum(break_quantity_memberships(quantity_package).values())
-    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
-        try:
-            package_data = json.load(_data)
-        except:
-            return None
+    package_data = s3.get_subform_packages()
     if not package_data:
-        ValueError("No package data from json!")
+        raise ValueError("No package data from json!")
     
     for package_name, amount in amount_dict.items():
         quantity = quantity_dict.get(package_name, 1)
