@@ -67,17 +67,17 @@ var getDeviceType = () => {
     return "desktop";
 };
 
-var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null) {
+var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null, loginOption=null) {
     let userTier = await getUserTier();
     let profile = getSessionProfile();
     let code = 'free';
     let selected_package = localStorage.getItem("selected_package");
     if(userTier) code = userTier.code || 'free';
-    sendAppsFlyerEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
-    sendGTMEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage);
+    sendAppsFlyerEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage, loginOption);
+    sendGTMEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage, loginOption);
 }
 
-var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
+var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, authType=null, amount=null, errorCode=null, errorMessage=null, loginOption=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
@@ -101,6 +101,9 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
         if (loginOption) {
             event_properties.login_option = loginOption;
         }
+        if (authType) {
+            event_properties.auth_type = authType;
+        }
         if (amount) {
             event_properties.amount = amount;
         }
@@ -121,7 +124,7 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
     }  
 };
 
-var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, loginOption=null, amount=null, errorCode=null, errorMessage=null) => {
+var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, authType=null, amount=null, errorCode=null, errorMessage=null, loginOption=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2];
@@ -143,6 +146,9 @@ var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, l
         }
         if (loginOption) {
             event_properties.login_option = loginOption;
+        }
+        if (authType) {
+            event_properties.auth_type = authType;
         }
         if (amount) {
             event_properties.amount = amount;
