@@ -138,7 +138,7 @@
     gap: 12.235px;
     align-self: stretch;
     border-radius: var(--Spacing-6, 24px);
-    border: 2px solid var(--Gradient-08, #29b5ff);
+    border: none;
     text-align: center;
     font-family: "SF Pro Display";
     font-size: 18px;
@@ -587,12 +587,11 @@
 }
 .login-modal .checkout-as-guest-button button {
     border-radius: 32px;
-    border: 2px solid var(--Gradient-08, #29b5ff);
+    border: none;
     background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin: 16px 0 24px;
 }
 .login-modal .modal-body .continue-as-guest-main {
     background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
@@ -600,6 +599,7 @@
     border-radius: 24px;
     width: 100%;
     height: 52px;
+    margin: 16px 0 24px;
 }
 .login-modal .modal-body .continue-as-guest-main div {
     background: white;
@@ -706,5 +706,13 @@
     border: 1px solid var(--colors-graybase-gray-3, #D1D1D6);
     background-color: #F6F7F8 !important;
     pointer-events: none;
+}
+.payment-modal .stripe-form-group h4 {
+    color: var(--Dark, #121131);
+    font-family: "SF Pro Display";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 32px;
 }
 /* payment modal */
