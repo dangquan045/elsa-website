@@ -906,10 +906,6 @@ msgid "Password"
 msgstr ""
 
 #, fuzzy
-msgid "Forgot your password?"
-msgstr ""
-
-#, fuzzy
 msgid "Log In"
 msgstr ""
 
@@ -3021,3 +3017,72 @@ msgstr ""
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
 msgstr ""
+
+msgid "Forgot your password?"
+msgstr "Forgot your password?"
+
+msgid "Sign in for faster checkout"
+msgstr "Sign in for faster checkout"
+
+msgid "Sign in"
+msgstr "Sign in"
+
+msgid "Have an account already?"
+msgstr "Have an account already?"
+
+msgid "Continue to Checkout"
+msgstr "Continue to Checkout"
+
+msgid "Guest Checkout"
+msgstr "Guest Checkout"
+
+msgid "Proceed and create an account later."
+msgstr "Proceed and create an account later."
+
+msgid "Continue as Guest"
+msgstr "Continue as Guest"
+
+msgid "Sign in to your account"
+msgstr "Sign in to your account"
+
+msgid "Or sign in with email"
+msgstr "Or sign in with email"
+
+msgid "Remember"
+msgstr "Remember"
+
+msgid "Or sign up with email"
+msgstr "Or sign up with email"
+
+msgid "Enter your Email"
+msgstr "Enter your Email"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "Note that you will use this email to login in the ELSA app later."
+
+msgid "Enter email"
+msgstr "Enter email"
+
+msgid "Re-enter email"
+msgstr "Re-enter email"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+
+msgid "Both emails are not matching!"
+msgstr "Both emails are not matching!"
+
+msgid "* this field is mandatory"
+msgstr "* this field is mandatory"
+
+msgid "Checkout information"
+msgstr "Checkout information"
+
+msgid "Not sure?"
+msgstr "Not sure?"
+
+msgid "Edit email"
+msgstr "Edit email"
+
+msgid "Why do we need your email?"
+msgstr "Why do we need your email?"

@@ -899,9 +899,6 @@ msgstr ""
 msgid "Password"
 msgstr "Tu contraseña"
 
-msgid "Forgot your password?"
-msgstr "Confirma tu contraseña"
-
 msgid "Log In"
 msgstr "Iniciar sesión"
 
@@ -3013,3 +3010,72 @@ msgstr "La IA de ELSA puede evaluar tu nivel de habilidad para ayudarte a centra
 
 msgid "ELSA constantly reassesses your English to customize daily learning plans."
 msgstr "ELSA reevalúa constantemente tu nivel de inglés para personalizar los planes de aprendizaje diarios."
+
+msgid "Forgot your password?"
+msgstr "Confirma tu contraseña"
+
+msgid "Sign in for faster checkout"
+msgstr "Inicia sesión para un pago más rápido"
+
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+msgid "Have an account already?"
+msgstr "¿Ya tienes una cuenta?"
+
+msgid "Continue to Checkout"
+msgstr "Continuar al pago"
+
+msgid "Guest Checkout"
+msgstr "Pago como invitado"
+
+msgid "Proceed and create an account later."
+msgstr "Continúa y crea una cuenta más tarde."
+
+msgid "Continue as Guest"
+msgstr "Continuar como invitado"
+
+msgid "Sign in to your account"
+msgstr "Inicia sesión en tu cuenta"
+
+msgid "Or sign in with email"
+msgstr "O inicia sesión con correo electrónico"
+
+msgid "Remember"
+msgstr "Recuerda"
+
+msgid "Or sign up with email"
+msgstr "O regístrate con el correo electrónico"
+
+msgid "Enter your Email"
+msgstr "Introduce tu correo electrónico"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "Tenga en cuenta que utilizará este correo electrónico para iniciar sesión en la aplicación ELSA más tarde."
+
+msgid "Enter email"
+msgstr "Introducir correo electrónico"
+
+msgid "Re-enter email"
+msgstr "Vuelve a introducir el correo electrónico"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "El pago como invitado es solo para usuarios gratuitos o usuarios que aún no tienen cuenta en ELSA."
+
+msgid "Both emails are not matching!"
+msgstr "¡Los dos correos electrónicos no coinciden!"
+
+msgid "* this field is mandatory"
+msgstr "* este campo es obligatorio"
+
+msgid "Checkout information"
+msgstr "Información de pago"
+
+msgid "Not sure?"
+msgstr "¿No estás seguro?"
+
+msgid "Edit email"
+msgstr "Editar correo electrónico"
+
+msgid "Why do we need your email?"
+msgstr "¿Por qué necesitamos tu correo electrónico?"

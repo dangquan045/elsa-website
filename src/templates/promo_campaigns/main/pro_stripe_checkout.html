@@ -32,7 +32,7 @@
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.7.7"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.7.8"></script>
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.6.2"></script>
 {% endif %}

@@ -903,9 +903,6 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-msgid "Forgot your password?"
-msgstr "Esqueceu sua senha?"
-
 msgid "Log In"
 msgstr "Login"
 
@@ -2866,3 +2863,72 @@ msgstr ""
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
 msgstr ""
+
+msgid "Forgot your password?"
+msgstr "Esqueceu sua senha?"
+
+msgid "Sign in for faster checkout"
+msgstr "Faça login para um checkout mais rápido"
+
+msgid "Sign in"
+msgstr "Entrar"
+
+msgid "Have an account already?"
+msgstr "Já tem uma conta?"
+
+msgid "Continue to Checkout"
+msgstr "Continuar para o checkout"
+
+msgid "Guest Checkout"
+msgstr "Checkout como convidado"
+
+msgid "Proceed and create an account later."
+msgstr "Prossiga e crie uma conta mais tarde."
+
+msgid "Continue as Guest"
+msgstr "Continuar como convidado"
+
+msgid "Sign in to your account"
+msgstr "Faça login na sua conta"
+
+msgid "Or sign in with email"
+msgstr "Ou faça login com o email"
+
+msgid "Remember"
+msgstr "Lembrar"
+
+msgid "Or sign up with email"
+msgstr "Ou cadastre-se com o email"
+
+msgid "Enter your Email"
+msgstr "Digite seu email"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "Observe que você usará este email para fazer login no aplicativo ELSA mais tarde."
+
+msgid "Enter email"
+msgstr "Inserir email"
+
+msgid "Re-enter email"
+msgstr "Reinsira o email"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "Checkout como convidado é apenas para usuários gratuitos ou usuários que ainda não possuem conta ELSA."
+
+msgid "Both emails are not matching!"
+msgstr "Os dois e-mails não estão correspondendo!"
+
+msgid "* this field is mandatory"
+msgstr "* este campo é obrigatório"
+
+msgid "Checkout information"
+msgstr "Informações de checkout"
+
+msgid "Not sure?"
+msgstr "Não tem certeza?"
+
+msgid "Edit email"
+msgstr "Editar e-mail"
+
+msgid "Why do we need your email?"
+msgstr "Por que precisamos do seu e-mail?"
