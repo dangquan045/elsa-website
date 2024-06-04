@@ -803,9 +803,6 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-msgid "Forgot your password?"
-msgstr "パスワードをお忘れですか？"
-
 msgid "Log In"
 msgstr "ログイン"
 
@@ -2805,3 +2802,72 @@ msgstr "発音の専門家も認める、高度な発音分析機能。"
 
 msgid "ELSA constantly reassesses your English to customize daily learning plans."
 msgstr "あなたの英語力を常に分析しながら、毎日の学習プランを個別にカスタマイズ。あなただけのレッスンプランを構築します。"
+
+msgid "Forgot your password?"
+msgstr "パスワードをお忘れですか？"
+
+msgid "Sign in for faster checkout"
+msgstr "より速いチェックアウトのためにサインインしてください"
+
+msgid "Sign in"
+msgstr "サインイン"
+
+msgid "Have an account already?"
+msgstr "すでにアカウントをお持ちですか？"
+
+msgid "Continue to Checkout"
+msgstr "チェックアウトに進む"
+
+msgid "Guest Checkout"
+msgstr "ゲストチェックアウト"
+
+msgid "Proceed and create an account later."
+msgstr "続けて後でアカウントを作成してください。"
+
+msgid "Continue as Guest"
+msgstr "ゲストとして続行"
+
+msgid "Sign in to your account"
+msgstr "アカウントにサインイン"
+
+msgid "Or sign in with email"
+msgstr "またはメールでサインイン"
+
+msgid "Remember"
+msgstr "覚えておいてください"
+
+msgid "Or sign up with email"
+msgstr "またはメールでサインアップ"
+
+msgid "Enter your Email"
+msgstr "メールアドレスを入力してください"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "このメールアドレスを後でELSAアプリにログインするために使用することに注意してください。"
+
+msgid "Enter email"
+msgstr "メールを入力"
+
+msgid "Re-enter email"
+msgstr "メールを再入力してください"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "ゲストとしてのチェックアウトは、無料ユーザーまたはまだELSAアカウントを持っていないユーザーのみです。"
+
+msgid "Both emails are not matching!"
+msgstr "両方のメールが一致しません！"
+
+msgid "* this field is mandatory"
+msgstr "* このフィールドは必須です"
+
+msgid "Checkout information"
+msgstr "チェックアウト情報"
+
+msgid "Not sure?"
+msgstr "よくわからない？"
+
+msgid "Edit email"
+msgstr "メールを編集"
+
+msgid "Why do we need your email?"
+msgstr "なぜメールアドレスが必要なのですか？"

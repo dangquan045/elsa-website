@@ -788,9 +788,6 @@ msgstr ""
 msgid "Password"
 msgstr "Mật khẩu của bạn"
 
-msgid "Forgot your password?"
-msgstr "Quên mật khẩu?"
-
 msgid "Log In"
 msgstr "Đăng nhập"
 
@@ -2630,3 +2627,72 @@ msgstr ""
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
 msgstr ""
+
+msgid "Forgot your password?"
+msgstr "Quên mật khẩu?"
+
+msgid "Sign in for faster checkout"
+msgstr "Đăng nhập để thanh toán nhanh hơn"
+
+msgid "Sign in"
+msgstr "Đăng nhập"
+
+msgid "Have an account already?"
+msgstr "Bạn đã có tài khoản chưa?"
+
+msgid "Continue to Checkout"
+msgstr "Tiếp tục thanh toán"
+
+msgid "Guest Checkout"
+msgstr "Thanh toán không cần tài khoản"
+
+msgid "Proceed and create an account later."
+msgstr "Tiếp tục và tạo tài khoản sau."
+
+msgid "Continue as Guest"
+msgstr "Tiếp tục với tư cách khách"
+
+msgid "Sign in to your account"
+msgstr "Đăng nhập vào tài khoản của bạn"
+
+msgid "Or sign in with email"
+msgstr "Hoặc đăng nhập bằng email"
+
+msgid "Remember"
+msgstr "Nhớ"
+
+msgid "Or sign up with email"
+msgstr "Hoặc đăng ký bằng email"
+
+msgid "Enter your Email"
+msgstr "Nhập email của bạn"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "Lưu ý rằng bạn sẽ sử dụng email này để đăng nhập vào ứng dụng ELSA sau này."
+
+msgid "Enter email"
+msgstr "Nhập email"
+
+msgid "Re-enter email"
+msgstr "Nhập lại email"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "Thanh toán như khách chỉ dành cho người dùng miễn phí hoặc người dùng chưa có tài khoản ELSA."
+
+msgid "Both emails are not matching!"
+msgstr "Hai email không khớp nhau!"
+
+msgid "* this field is mandatory"
+msgstr "* trường này là bắt buộc"
+
+msgid "Checkout information"
+msgstr "Thông tin thanh toán"
+
+msgid "Not sure?"
+msgstr "Không chắc chắn?"
+
+msgid "Edit email"
+msgstr "Chỉnh sửa email"
+
+msgid "Why do we need your email?"
+msgstr "Tại sao chúng tôi cần email của bạn?"
