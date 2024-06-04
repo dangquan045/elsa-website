@@ -27,9 +27,13 @@
                     <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/exp-logo.svg" alt="Elsa Speak AI" class="navbar-logo">
                     <div class="checkout-as-guest-button hidden" >
                         <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Guest Checkout' %}</h4>
-                        <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
-                            {% trans 'Continue as Guest' %}
-                        </button>
+                        <div class="continue-as-guest-main">
+                            <div>
+                                <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
+                                    {% trans 'Continue as Guest' %}
+                                </button>
+                            </div>
+                        </div>
                         <hr>
                     </div>
                     <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Create a free account' %}</h4>
@@ -131,9 +135,13 @@
                     <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
                     <div class="checkout-as-guest-button hidden">
                         <h4 class="font-weight-semibold title" style="text-align:center;">{% trans 'Guest Checkout' %}</h4>
-                        <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
-                            {% trans 'Continue as Guest' %}
-                        </button>
+                        <div class="continue-as-guest-main">
+                            <div>
+                                <button class="btn btn-primary btn-lg font-weight-bold flex items-center justify-center continue-as-guest">
+                                    {% trans 'Continue as Guest' %}
+                                </button>
+                            </div>
+                        </div>
                         <hr>
                     </div>
                     <h4 class="font-weight-semibold title">{% trans 'Sign in to your account' %}</h4>

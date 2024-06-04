@@ -1,6 +1,9 @@
 .modal {
     overflow: scroll !important;
 }
+.modal-backdrop {
+    display: block !important;
+}
 
 /* checkout guest popup */
 .checkout-as-guest .modal-dialog {
@@ -15,6 +18,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--Spacing-6, 24px);
+    box-sizing: border-box;
 }
 .checkout-as-guest .modal-header {
     justify-content: center;
@@ -48,6 +52,19 @@
     position: relative;
     justify-content: center;
     align-items: center;
+}
+.checkout-as-guest .modal-body .continue-as-guest-main {
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    padding: 2px;
+    border-radius: 24px;
+    width: 100%;
+    height: 52px;
+}
+.checkout-as-guest .modal-body .continue-as-guest-main div {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    height: 48px;
 }
 .checkout-as-guest .modal-body div:nth-child(2) {
     align-items: center;
@@ -103,7 +120,7 @@
     gap: 12.235px;
     align-self: stretch;
     border-radius: var(--Spacing-6, 24px);
-    background: var(--Blue, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
     color: var(--colors-basic-light, #FFF);
     text-align: center;
     font-family: "SF Pro Display";
@@ -132,6 +149,7 @@
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    box-sizing: border-box;
 }
 .checkout-as-guest .modal-header button.close {
     display: inline-flex;
@@ -192,6 +210,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--Spacing-6, 24px);
+    box-sizing: border-box;
 }
 .guest-email .modal-header {
     justify-content: center;
@@ -257,6 +276,7 @@
     border: 1px solid var(--light-neutral-border-stroke-primary, #D7D6D6);
     background: var(--Grayscalse-Surface-Subtle, #F6F7F8);
     height: auto;
+    box-sizing: border-box;
 }
 .guest-email .modal-body .form-group input::placeholder {
     color: var(--light-neutral-typography-content-icons-tertiary, #8F8EA1);
@@ -291,6 +311,7 @@
     line-height: 16px;
     margin-top: 8px;
     justify-content: center;
+    box-sizing: border-box;
 }
 .guest-email .modal-body .info {
     color: #007DF7;
@@ -522,6 +543,7 @@
     margin: 0 !important;
     margin-bottom: 16px !important;
     height: 52px !important;
+    box-sizing: border-box;
 }
 
 .login-modal .form-control::placeholder {
@@ -566,11 +588,24 @@
 .login-modal .checkout-as-guest-button button {
     border-radius: 32px;
     border: 2px solid var(--Gradient-08, #29b5ff);
-    background: var(--Gradient-08, linear-gradient(323deg, #29F4FF -46.11%, #5257FF 151.97%));
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 16px 0 24px;
+}
+.login-modal .modal-body .continue-as-guest-main {
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    padding: 2px;
+    border-radius: 24px;
+    width: 100%;
+    height: 52px;
+}
+.login-modal .modal-body .continue-as-guest-main div {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    height: 48px;
 }
 .login-modal .checkout-as-guest-button hr {
     width: 100%;

@@ -955,7 +955,7 @@ msgid "Select a payment method"
 msgstr "Select a payment method"
 
 msgid "Email (Add email address to receives invoices)"
-msgstr "Email (Add email address to receives invoices)"
+msgstr "Email (Add email address to receive invoices)"
 
 msgid "Name (as appears on your card)"
 msgstr "Name (as appears on your card)"
