@@ -27,12 +27,17 @@
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
 
     var email_not_match_msg = "{% trans 'Both emails are not matching!' %}";
+
+    var PAY_WITH_ACCOUNT;
+    var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
+    var USER_EMAIL = "{{ email|default:"" }}";
+    var STRIPE_VERSION = "{{ stripe_version|default:"" }}";
 </script>
 </script>
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.7.8"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.7.8"></script>
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.6.2"></script>
 {% endif %}
