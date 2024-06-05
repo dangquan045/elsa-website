@@ -3067,7 +3067,7 @@ msgid "Re-enter email"
 msgstr "Re-enter email"
 
 msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
-msgstr "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "Checkout as a guest is only for free users or users who haven’t got ELSA account yet."
 
 msgid "Both emails are not matching!"
 msgstr "Both emails are not matching!"
