@@ -1,6 +1,6 @@
 import json
 import logging
-
+import os
 from django.conf import settings
 from django.http import JsonResponse, HttpResponse
 from django.views import View
@@ -69,3 +69,13 @@ class WebhookZohoCrmReasonV2Change(View):
         return HttpResponse(json.dumps(
             {'message': "ignored"}), content_type='application/json', status=200)
 
+
+class SubformPackages(View):
+    def get(self, request):
+        package_data = {}
+        with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
+            try:
+                package_data = json.load(_data)
+            except:
+                package_data = {}
+        return JsonResponse(package_data)
