@@ -49,7 +49,7 @@ function getActiveSessionV2() {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
         console.log('object', object);
-        if (PAY_WITH_ACCOUNT) {
+        if (PAY_WITH_ACCOUNT || PAY_AS_GUEST) {
             console.log('getActiveSessionV2PAY_WITH_ACCOUNT', PAY_WITH_ACCOUNT);
             return object;
         } else {
@@ -244,7 +244,7 @@ function stripeReadyHandler() {
                 const sessionTokenOnPay = getSessionTokenV2(PAY_WITH_ACCOUNT);
                 const emailOnPay = getSessionEmailOrUserIdV2(PAY_WITH_ACCOUNT);
 
-                if (!sessionTokenOnPay || !emailOnPay || !PAY_AS_GUEST) {
+                if (!sessionTokenOnPay || !emailOnPay) {
                     showLoginRequiredModal();
                 } else {
                     loadingL();
