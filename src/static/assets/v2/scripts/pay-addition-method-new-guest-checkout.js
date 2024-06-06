@@ -345,6 +345,7 @@ var getVariant = function () {
 
   var createUserToken = function (email) {
     let x_user_token = email+" "+ Date.now();
+    console.log('x_user_token', x_user_token);
     let encoded_string = btoa(x_user_token);
     return encoded_string;
   }
