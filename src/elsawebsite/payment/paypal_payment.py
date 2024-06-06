@@ -11,7 +11,7 @@ from django.shortcuts import render
 
 from api.models import PaypalPending, PaypalPayment, Subscription, TrackingLeadSource, PaypalUnverified
 from discount.models import DiscountCode
-from elsawebsite.discount_plan import DiscountFirst, PACKAGES
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, PACKAGES
 from elsawebsite.payment.base import BaseVoucherPayment
 from elsawebsite.utils import email, voucher_util
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -708,7 +708,7 @@ class PaypalNotify(NewPayPal):
             # it with the command _notify-validate
             # response_status, paypal_data = self.get_paypal_data(tx) # this function no-longer work
             if not self.verify_paypal_notification(data):
-                return HttpResponse('[accepted]')
+                return HttpResponse('verify paypal data fail!')
         except:
             # self.saving_unverified_payment(tx, request.META.get("RAW_URI", request.path), data)
             # return HttpResponse('[accepted]')
@@ -723,7 +723,7 @@ class PaypalNotify(NewPayPal):
             self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
             issue = 'pending'
         if paypal_data.get('payment_status') != 'Completed':
-            return HttpResponse('[accepted]')
+            return HttpResponse(f"payment_status invalid: {paypal_data.get('payment_status')}")
 
         # if not paypal_data or response_status != 'SUCCESS':
         #     return HttpResponse('[accepted]')
@@ -732,7 +732,7 @@ class PaypalNotify(NewPayPal):
             logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
                                   f'{paypal_data} {request.POST.dict()}', bcc_to_admins=False)
-            return HttpResponse('[accepted]')
+            return HttpResponse(f"receiver_id invalid: {paypal_data.get('receiver_id')}")
 
         agent = request.META.get('HTTP_USER_AGENT')
         if agent and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
@@ -784,13 +784,71 @@ class PaypalNotify(NewPayPal):
         else:
             issue = 'item_number'
 
-        obj = PaypalPayment.get_or_create(transaction_id=tx, issue=issue,
+        obj, created = PaypalPayment.get_or_create(transaction_id=tx, issue=issue,
                                     email=payer_email, item_number=item_number,
                                     order_no=order_no, crm_id=crm_id, session=session,
                                     session_breakdown=session_breakdown,
                                     data=paypal_data)
         if issue is None:
             # TODO: Handle payment
-            # obj.handled = True -> add handling status
-            pass
+            obj.handled = True
+            obj.save()
+            amt = float(paypal_data['mc_gross'])
+            item_number = paypal_data.get('item_number')
+            currency = paypal_data['mc_currency'].lower()
+            first_name = paypal_data['first_name']
+            last_name = paypal_data['last_name']
+            customer_name = (first_name + ' ' + last_name).replace('+', ' ')
+            customer_email = paypal_data['payer_email'].replace('%40', '@')
+            customer_country = paypal_data['residence_country']
+            quantity = paypal_data.get('quantity', 1)
+            device = ''
+            # ------------------------------------------------------------------------------------
+            order_no = item_number.split('-ELSASPEAK-')[-1]
+            if order_no:
+                crm_id = payment_portal.PayPalTweak.get_crm_id(order_no)
+                all_data = self._tweak.get_all_data(order_no)
+                payment_info, extra = all_data['order_info'], all_data['extra']
+                extra = extra if extra is not None else {}
+                language = extra.get('language', 'en')
+                try:
+                    _membership, phone, _email, discount_code, price_reducing_code, _type, name, _amt, _currency, lead_source = payment_info
+                    amt = float(amt)
+                except:
+                    raise
+                discount_code = discount_code.split(',')[0]
+                membership = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
+                if price_reducing_code:
+                    discount_second = DiscountSecond(price_reducing_code)
+                    if not discount_second.check_price(amt, discount_code, currency, membership):
+                        obj.issue = 'incorrect second discount'
+                        obj.save()
+                        return HttpResponse('[done]')
+                else:
+                    if _membership != membership or float(_amt) != float(amt) or _currency != currency:
+                        print(f"compare::: {_membership}: {membership}, {_amt}: {amt}, {_currency}: {currency}")
+                        if not self.check_price(discount_code, currency, amt, membership):
+                            obj.issue = 'incorrect first discount'
+                            obj.save()
+                            return HttpResponse('[done]')
+
+                payment_info = {
+                    'data': paypal_data
+                }
+
+                # ------------------------------------------------------------------------------------
+                voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership, quantity,
+                                                    amt, currency,
+                                                    device, settings.PAYPAL_METHOD, payment_info, language=language)
+
+                obj.voucher = ','.join(voucher_list)
+                try:
+                    obj.save()
+                except:
+                    logger.exception('save paypal voucher')
+
+                is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
+                self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
+                                is_auto_redeem=is_auto_redeem, product_types=self.get_product_types(self.package_dict))
         return HttpResponse('[accepted]')
