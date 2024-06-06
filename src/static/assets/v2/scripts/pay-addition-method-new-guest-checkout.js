@@ -358,7 +358,7 @@ var getVariant = function () {
     checkStripe();
     // set email collected from guest email modal
     USER_EMAIL = getCookie('guest_email');
-    if (guestEmail) {
+    if (USER_EMAIL) {
         USER_TOKEN = createUserToken(USER_EMAIL);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('.edit-email').removeClass('hidden');
