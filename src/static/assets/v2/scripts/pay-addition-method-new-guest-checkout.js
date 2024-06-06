@@ -344,7 +344,7 @@ var getVariant = function () {
   };
 
   var createUserToken = function (email) {
-    let x_user_token = email + Date.now();
+    let x_user_token = email+" "+ Date.now();
     let encoded_string = btoa(x_user_token);
     return encoded_string;
   }
