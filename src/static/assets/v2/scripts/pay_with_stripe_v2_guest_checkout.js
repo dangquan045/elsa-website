@@ -48,7 +48,9 @@ let reCAPTCHA_response;
 function getActiveSessionV2() {
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
+        console.log('object', object);
         if (PAY_WITH_ACCOUNT) {
+            console.log('getActiveSessionV2PAY_WITH_ACCOUNT', PAY_WITH_ACCOUNT);
             return object;
         } else {
             if ((object.profile && object.profile.type && object.profile.type === 'guest')) {
@@ -117,6 +119,7 @@ function getThankYouUrl(paymentId, order_id) {
 }
 
 function setPaymentMethodId(id) {
+    console.log('setPaymentMethodId', id);
     PAYMENT_METHOD_ID = id;
     if (PAYMENT_METHOD_ID === '-1') {
         $(".name, .cardbox, #email-form-group").removeClass('hide');
@@ -134,6 +137,7 @@ function setPaymentMethodId(id) {
 }
 
 function stripePaymentMethodHandler(result) {
+    console.log('stripePaymentMethodHandler', result);
     if (result.error) {
         stopLoadingL();
         unlockStripeSubmit();
@@ -142,7 +146,7 @@ function stripePaymentMethodHandler(result) {
     } else {
         const membership = $('#stripe-form input[name="item_name"]').val();
         const token = result.token.id;
-        const type = PAY_WITH_ACCOUNT ? 'guest' : 'account';
+        const type = (PAY_WITH_ACCOUNT || PAY_AS_GUEST) ? 'guest' : 'account';
         let json = {
             "source_url": getSourceUrl(), // for tracking payment source
             "site_code": getSiteId(),
@@ -196,6 +200,7 @@ function stripePaymentMethodHandler(result) {
 }
 
 function stripeReadyHandler() {
+    console.log('stripeReadyHandler');
     stripe = Stripe(stripe_pk);
     const elements = stripe.elements();
     const style = {
@@ -239,8 +244,8 @@ function stripeReadyHandler() {
                 const sessionTokenOnPay = getSessionTokenV2(PAY_WITH_ACCOUNT);
                 const emailOnPay = getSessionEmailOrUserIdV2(PAY_WITH_ACCOUNT);
 
-                if (!sessionTokenOnPay || !emailOnPay) {
-                    // showLoginRequiredModal();
+                if (!sessionTokenOnPay || !emailOnPay || !PAY_AS_GUEST) {
+                    showLoginRequiredModal();
                 } else {
                     loadingL();
                     lockStripeSubmit();
@@ -260,6 +265,7 @@ function stripeReadyHandler() {
 }
 
 function checkStripe() {
+    console.log('checkStripe');     
     let _crm_id = '';
     try {
         _crm_id = payment.record_id ? payment.record_id : '';
@@ -281,6 +287,10 @@ function checkStripe() {
     if (PAY_WITH_ACCOUNT) {
         email = USER_EMAIL;
         session_token = USER_EXTERNAL_ID;
+    }
+    if (PAY_AS_GUEST) {
+        email = USER_EMAIL;
+        session_token = USER_TOKEN;
     }
 
     const data = {
@@ -316,6 +326,7 @@ function checkStripe() {
 }
 
 async function getPayments() {
+    console.log('getPayments');
     // 2023-05-16: Hide card save session
     $("#payment-method-form").hide();
     setPaymentMethodId('-1');
@@ -354,6 +365,7 @@ async function getPayments() {
 }
 
 async function stripeOnetimeOrder(data) {
+    console.log('stripeOnetimeOrder');
     try {
         await getPayments();
         const order = makeOnetimeOrder();
@@ -366,6 +378,7 @@ async function stripeOnetimeOrder(data) {
 }
 
 async function stripeSubscriptionOrder(data) {
+    console.log('stripeSubscriptionOrder');
     try {
         await getPayments();
         const order = makeSubscriptionOrder();
@@ -405,6 +418,7 @@ function unlockStripeSubmit() {
 }
 
 function makeOnetimeOrder() {
+    console.log('makeOnetimeOrder');
     let order = {
         'voucher': null,
         'currency': null,
@@ -437,6 +451,8 @@ function makeOnetimeOrder() {
 
                     if (data['user_token']) {
                         payment.token = data['user_token'];
+                    } else if (PAY_AS_GUEST) {
+                        payment.token = USER_TOKEN;
                     } else {
                         payment.token = order.session_token;
                     }
@@ -480,6 +496,7 @@ function makeOnetimeOrder() {
 }
 
 function makeOnetimeRequest() {
+    console.log('makeOnetimeRequest');
     let _url, _tokenName, _tokenValue, _json;
 
     function setData(type, token, json) {
@@ -532,6 +549,7 @@ function makeOnetimeRequest() {
 }
 
 function makeSubscriptionOrder() {
+    console.log('makeSubscriptionOrder');
     let order = {
         'crm_id': null,
         'voucher': null,
@@ -568,6 +586,8 @@ function makeSubscriptionOrder() {
                     if (user_token.length > 0) {
                         payment.token = user_token;
                     }
+                } else if (PAY_AS_GUEST) {
+                    payment.token = USER_TOKEN;
                 } else {
                     payment.token = order.session_token;
                 }
@@ -604,6 +624,7 @@ function makeSubscriptionOrder() {
 }
 
 function makeSubscriptionRequest() {
+    console.log('makeSubscriptionRequest');
     let _url, _tokenName, _tokenValue, _json;
 
     function setData(type, token, json) {
