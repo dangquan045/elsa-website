@@ -676,7 +676,8 @@
     }
 
     async function proLTUserCheck() {
-        let userTier = await getUserTier();
+        var session_token = getSessionToken();
+        let userTier = session_token ? await getUserTier(): null;
         let code = 'free';
         let expire_at = null;
         if(userTier) {
