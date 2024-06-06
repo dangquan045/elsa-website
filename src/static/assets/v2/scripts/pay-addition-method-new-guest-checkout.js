@@ -358,7 +358,6 @@ var getVariant = function () {
     $('.note').removeClass('hidden');
     window.PAY_AS_GUEST = true;
     localStorage.setItem('PAY_AS_GUEST', true);
-    checkStripe();
     // set email collected from guest email modal
     USER_EMAIL = getCookie('guest_email');
     if (USER_EMAIL) {
@@ -367,9 +366,14 @@ var getVariant = function () {
         $('.edit-email').removeClass('hidden');
         $('#email').attr('readonly', true);
         $('#email').addClass('readonly');
+        console.log('USER_TOKEN2', USER_TOKEN);
+        $('#email').val(USER_EMAIL);
+        checkStripe();
     }
-    console.log('USER_TOKEN2', USER_TOKEN);
-    $('#email').val(USER_EMAIL);
+
+    $("#elsa-paypal-option-btn").hide();
+    $("#elsa-stripe-option-btn").css("max-width", "100%");
+    $("#elsa-stripe-option-btn").css("width", "100%");
 
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
@@ -500,11 +504,11 @@ var getVariant = function () {
         $('#email').removeClass('readonly');
     });
   
+    const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
     // click continue as guest in email input form
     $('#guest-email-modal .continue-to-checkout-submit').click(() => {
         const email = $('#guest-email').val();
         const confirmEmail = $('#guest-confirm-email').val();
-        const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         $('#guest-email').removeClass('input-error');
         $('#guest-confirm-email').removeClass('input-error');
         $('.guest-email-error').addClass('hidden');
@@ -531,11 +535,15 @@ var getVariant = function () {
     });
 
     // when change or focusout email in checkout page call create token with that email field value and save it to session
-    $('#email').change(function() {
+  
+    $('#email').on('change keyup keydown focusout', function() {
+      if (emailRegex.test($(this).val())) {
         USER_EMAIL = $(this).val();
         USER_TOKEN = createUserToken(USER_EMAIL);
         console.log('USER_TOKEN', USER_TOKEN);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+        checkStripe();
+      }
     });
   });
   
