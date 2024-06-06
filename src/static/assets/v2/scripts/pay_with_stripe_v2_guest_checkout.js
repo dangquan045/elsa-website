@@ -187,11 +187,15 @@ function stripePaymentMethodHandler(result) {
                 json['promotion_token'] = prices.promo.subscription[membership].promotion_token
             }
             const sub_json = Object.assign({}, json, {
-                'email': getSessionEmailOrEmailPaymentFormOrUserId(),
                 'order_id': SUBSCRIPTION_PAYMENT.order_id,
                 'product_id': SUBSCRIPTION_PAYMENT.product_id,
                 'return_url': `${location.origin}/payment/thank-you/sub_stripe`,
             });
+
+            if (!PAY_AS_GUEST) {
+                sub_json.email = getSessionEmailOrEmailPaymentFormOrUserId();
+            }
+            
             const req = makeSubscriptionRequest()
             req.setData(type, SUBSCRIPTION_PAYMENT.token, sub_json)
             req.post();
@@ -249,7 +253,7 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
-                    if (!window.PAY_WITH_ACCOUNT) updateEmailBeforePayment();
+                    if (!window.PAY_WITH_ACCOUNT || !window.PAY_AS_GUEST) updateEmailBeforePayment();
 
                     if (PAYMENT_METHOD_ID === '-1') {
                         stripe.createToken(cardElement, {

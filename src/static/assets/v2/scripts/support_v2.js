@@ -68,7 +68,8 @@ var getDeviceType = () => {
 };
 
 var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null, loginOption=null) {
-    let userTier = await getUserTier();
+    var session_token = getSessionToken();
+    let userTier = session_token ? await getUserTier(): null;
     let profile = getSessionProfile();
     let code = 'free';
     let selected_package = localStorage.getItem("selected_package");
