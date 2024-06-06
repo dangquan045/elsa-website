@@ -253,7 +253,7 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
-                    if (!window.PAY_WITH_ACCOUNT || !window.PAY_AS_GUEST) updateEmailBeforePayment();
+                    if (!window.PAY_WITH_ACCOUNT && !window.PAY_AS_GUEST) updateEmailBeforePayment();
 
                     if (PAYMENT_METHOD_ID === '-1') {
                         stripe.createToken(cardElement, {
