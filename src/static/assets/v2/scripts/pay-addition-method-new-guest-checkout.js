@@ -61,6 +61,7 @@ var showModal = function () {
 
 var showLoginModal = function () {
   var session_token = getSessionToken();
+  window.PAY_AS_GUEST = false;
   if (!session_token) {
       $("#js-elsa-upgrade").modal("hide");
       $("#js-elsa-signup").modal("show");
@@ -342,19 +343,30 @@ var getVariant = function () {
     $(`.guest-${field}-error`).text(message);
   };
 
+  var createUserToken = function (email) {
+    let x_user_token = email + Date.now();
+    let encoded_string = btoa(x_user_token);
+    return encoded_string;
+  }
+
   var showCheckoutModal = function () {
     $("#js-elsa-signup").modal('hide');
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-upgrade").modal("show");
     $('.note').removeClass('hidden');
+    window.PAY_AS_GUEST = true;
+    checkStripe();
     // set email collected from guest email modal
-    const guestEmail = getCookie('guest_email');
+    USER_EMAIL = getCookie('guest_email');
     if (guestEmail) {
-        $('#email').val(guestEmail);
+        USER_TOKEN = createUserToken(USER_EMAIL);
+        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('.edit-email').removeClass('hidden');
         $('#email').attr('readonly', true);
         $('#email').addClass('readonly');
     }
+    console.log('USER_TOKEN2', USER_TOKEN);
+    $('#email').val(USER_EMAIL);
 
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
@@ -514,7 +526,13 @@ var getVariant = function () {
           showCheckoutModal()
       }
     });
-  
-    
+
+    // when change or focusout email in checkout page call create token with that email field value and save it to session
+    $('#email').change(function() {
+        USER_EMAIL = $(this).val();
+        USER_TOKEN = createUserToken(USER_EMAIL);
+        console.log('USER_TOKEN', USER_TOKEN);
+        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+    });
   });
   

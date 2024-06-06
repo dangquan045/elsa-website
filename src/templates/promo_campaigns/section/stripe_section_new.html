@@ -29,6 +29,7 @@
 
     var email_not_match_msg = "{% trans 'Both emails are not matching!' %}";
 
+    var PAY_AS_GUEST = false;
     var PAY_WITH_ACCOUNT;
     var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
     var USER_EMAIL = "{{ email|default:"" }}";
@@ -38,7 +39,7 @@
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if stripe_version and stripe_version == 'v2' %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.5.8"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.5.9"></script>
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.8"></script>
 {% endif %}
@@ -48,7 +49,7 @@
 <script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.5.0"></script>
 <script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.5.3"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.7.8"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.7.9"></script>
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.5.7"></script>
 {% endif %}
