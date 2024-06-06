@@ -873,12 +873,13 @@
         };
 
         var getUserToken = function () {
+            var PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST') || false;
             var object = JSON.parse(localStorage.getItem("session_token"));
             if (object) {
                 var msg = object.value + ' ' + Date.now();
                 return {
                     name: 'x-user-token',
-                    value: window.btoa(unescape(encodeURIComponent(msg))),
+                    value: PAY_AS_GUEST ? object.value : window.btoa(unescape(encodeURIComponent(msg))),
                 };
             } else {
                 return null;

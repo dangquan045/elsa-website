@@ -62,6 +62,7 @@ var showModal = function () {
 var showLoginModal = function () {
   var session_token = getSessionToken();
   window.PAY_AS_GUEST = false;
+  localStorage.setItem('PAY_AS_GUEST', false);
   if (!session_token) {
       $("#js-elsa-upgrade").modal("hide");
       $("#js-elsa-signup").modal("show");
@@ -356,6 +357,7 @@ var getVariant = function () {
     $("#js-elsa-upgrade").modal("show");
     $('.note').removeClass('hidden');
     window.PAY_AS_GUEST = true;
+    localStorage.setItem('PAY_AS_GUEST', true);
     checkStripe();
     // set email collected from guest email modal
     USER_EMAIL = getCookie('guest_email');
