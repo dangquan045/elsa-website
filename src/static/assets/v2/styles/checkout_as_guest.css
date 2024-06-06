@@ -113,7 +113,7 @@
 }
 .checkout-as-guest .modal-body div .btn-primary {
     display: flex;
-    height: 52px;
+    height: 48px;
     padding: var(--Spacing-4, 16px);
     justify-content: center;
     align-items: center;
