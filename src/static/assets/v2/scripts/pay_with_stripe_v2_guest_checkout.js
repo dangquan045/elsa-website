@@ -240,6 +240,7 @@ function stripeReadyHandler() {
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
+        checkStripe();
         if(window.paymentEventsTracking) paymentEventsTracking('payment_click');
         grecaptcha.ready(function () {
             grecaptcha.execute(reCAPTCHA_v3_site_key, {action: 'submit'}).then(function (token) {

@@ -360,6 +360,7 @@ var getVariant = function () {
     localStorage.setItem('PAY_AS_GUEST', true);
     // set email collected from guest email modal
     USER_EMAIL = getCookie('guest_email');
+    $('#submit-stripe').attr('disabled', true);
     if (USER_EMAIL) {
         USER_TOKEN = createUserToken(USER_EMAIL);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
@@ -368,7 +369,8 @@ var getVariant = function () {
         $('#email').addClass('readonly');
         console.log('USER_TOKEN2', USER_TOKEN);
         $('#email').val(USER_EMAIL);
-        checkStripe();
+        // checkStripe();
+        $('#submit-stripe').attr('disabled', false);
     }
 
     $("#elsa-paypal-option-btn").hide();
@@ -534,15 +536,20 @@ var getVariant = function () {
       }
     });
 
-    // when change or focusout email in checkout page call create token with that email field value and save it to session
-  
     $('#email').on('change keyup keydown focusout', function() {
       if (emailRegex.test($(this).val())) {
         USER_EMAIL = $(this).val();
         USER_TOKEN = createUserToken(USER_EMAIL);
         console.log('USER_TOKEN', USER_TOKEN);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
-        checkStripe();
+        // remove the appended error message
+        $(this).siblings('.payment-email-error').remove();
+        // checkStripe();
+        $('#submit-stripe').attr('disabled', false);
+      } else {
+        $('#submit-stripe').attr('disabled', true);
+        $(this).append('<p class="payment-email-error">Please enter a valid email address</p>');
+        $(`#email`).addClass('input-error');
       }
     });
   });
