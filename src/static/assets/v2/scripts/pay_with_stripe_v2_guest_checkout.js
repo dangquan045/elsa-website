@@ -240,7 +240,7 @@ function stripeReadyHandler() {
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
-        checkStripe();
+        if(PAY_AS_GUEST) checkStripe();
         if(window.paymentEventsTracking) paymentEventsTracking('payment_click');
         grecaptcha.ready(function () {
             grecaptcha.execute(reCAPTCHA_v3_site_key, {action: 'submit'}).then(function (token) {
@@ -270,7 +270,7 @@ function stripeReadyHandler() {
 }
 
 function checkStripe() {
-    console.log('checkStripe');     
+    console.log('checkStripe');
     let _crm_id = '';
     try {
         _crm_id = payment.record_id ? payment.record_id : '';
