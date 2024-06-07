@@ -542,13 +542,10 @@ var getVariant = function () {
         USER_TOKEN = createUserToken(USER_EMAIL);
         console.log('USER_TOKEN', USER_TOKEN);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
-        // remove the appended error message
-        $(this).siblings('.payment-email-error').remove();
-        // checkStripe();
         $('#submit-stripe').attr('disabled', false);
+        $(`#email`).removeClass('input-error');
       } else {
         $('#submit-stripe').attr('disabled', true);
-        $(this).append('<p class="payment-email-error">Please enter a valid email address</p>');
         $(`#email`).addClass('input-error');
       }
     });
