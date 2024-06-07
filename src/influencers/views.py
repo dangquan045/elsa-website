@@ -174,6 +174,7 @@ class InfluencerView(BaseLandingView):
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
                     catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
+            catalog_json_tracking = self.get_catalog_json_tracking(influencer_id)
             if price_catalog and not has_after_countdown_discount_code:
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
                 self.currency = prices['currency']
@@ -211,6 +212,7 @@ class InfluencerView(BaseLandingView):
                 order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
 
             discount_code = prices.get('discount_code') or self.prefix
+            lead_source = catalog_json_tracking.get('LeadSource', catalog_json_tracking.get('SiteCode'))
             context = {
                 "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
@@ -232,7 +234,7 @@ class InfluencerView(BaseLandingView):
                 'deal_name': influencer.influencer_name,
                 'discount_code': discount_code,
                 'online_code': discount_code,
-                'lead_source': influencer.lead_source or '',
+                'lead_source': lead_source or influencer.lead_source or '',
                 'web_tracking_lead_source': f"{influencer.lead_source}_{discount_code}",
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
