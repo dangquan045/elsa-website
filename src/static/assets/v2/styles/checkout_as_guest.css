@@ -717,4 +717,18 @@
     font-weight: 500;
     line-height: 32px;
 }
+.payment-modal .stripe-form-group .input-error {
+    border-radius: var(--Spacing-1, 4px) !important;
+    border: 2px solid var(--light-colour-border-stroke-error, #DD3F44) !important;
+    background: var(--Secondary-Error-Subtle, #FFF0EE) !important;
+}
+.payment-modal .stripe-form-group .payment-email-error {
+    color: var(--Secondary-Error-Default, #FF5656);
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    margin: 0;
+}
 /* payment modal */
