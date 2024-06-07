@@ -356,11 +356,16 @@ var getVariant = function () {
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-upgrade").modal("show");
     $('.note').removeClass('hidden');
+
     window.PAY_AS_GUEST = true;
     localStorage.setItem('PAY_AS_GUEST', true);
-    // set email collected from guest email modal
     USER_EMAIL = getCookie('guest_email');
     $('#submit-stripe').attr('disabled', true);
+
+    $("#elsa-paypal-option-btn").hide();
+    $("#elsa-stripe-option-btn").css("max-width", "100%");
+    $("#elsa-stripe-option-btn").css("width", "100%");
+
     if (USER_EMAIL) {
         USER_TOKEN = createUserToken(USER_EMAIL);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
@@ -372,10 +377,6 @@ var getVariant = function () {
         // checkStripe();
         $('#submit-stripe').attr('disabled', false);
     }
-
-    $("#elsa-paypal-option-btn").hide();
-    $("#elsa-stripe-option-btn").css("max-width", "100%");
-    $("#elsa-stripe-option-btn").css("width", "100%");
 
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
