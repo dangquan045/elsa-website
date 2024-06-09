@@ -178,6 +178,7 @@ function stripePaymentMethodHandler(result) {
                 'return_url': `${location.origin}/payment/thank-you/stripe`,
             });
             const req = makeOnetimeRequest();
+            console.log('onetime_json', ONETIME_PAYMENT.token);
             req.setData(type, ONETIME_PAYMENT.token, onetime_json);
             req.post();
         } else {
@@ -197,6 +198,7 @@ function stripePaymentMethodHandler(result) {
             }
             
             const req = makeSubscriptionRequest()
+            console.log('sub_json', SUBSCRIPTION_PAYMENT.token);
             req.setData(type, SUBSCRIPTION_PAYMENT.token, sub_json)
             req.post();
         }
@@ -312,7 +314,7 @@ function checkStripe() {
         pay_with_account: PAY_WITH_ACCOUNT,
         promo: prices.promo?.code?.code || ''
     }
-
+console.log('data', data);
     loadingL();
 
     if (STRIPE_DATA && STRIPE_DATA[_package]) {
@@ -370,7 +372,7 @@ async function getPayments() {
 }
 
 async function stripeOnetimeOrder(data) {
-    console.log('stripeOnetimeOrder');
+    console.log('stripeOnetimeOrder', data);
     try {
         await getPayments();
         const order = makeOnetimeOrder();
@@ -472,6 +474,7 @@ function makeOnetimeOrder() {
                     Object.assign(STRIPE_DATA, {
                         [order.membership]: payment.order_id
                     });
+                    console.log('payment', payment);
                 } else {
                     stopLoadingL();
                     unlockStripeSubmit();
@@ -539,6 +542,7 @@ function makeOnetimeRequest() {
             contentType: 'application/json',
             data: JSON.stringify(_json),
             beforeSend: function (xhr) {
+                console.log('beforeSend', _tokenName, _tokenValue, _json);
                 xhr.setRequestHeader(_tokenName, _tokenValue);
                 xhr.setRequestHeader('store', 'stripe');
             },
@@ -607,6 +611,7 @@ function makeSubscriptionOrder() {
                 Object.assign(STRIPE_DATA, {
                     [order.membership]: payment.order_id
                 });
+                console.log('payment', payment);
             }
         }).fail(function (_xhr, _status, _error) {
             showUpgradeErrorModal();
@@ -669,6 +674,7 @@ function makeSubscriptionRequest() {
             contentType: 'application/json',
             data: JSON.stringify(_json),
             beforeSend: function (xhr) {
+                console.log('beforeSend', _tokenName, _tokenValue, _json);
                 xhr.setRequestHeader(_tokenName, _tokenValue);
                 xhr.setRequestHeader('store', 'stripe');
             },
