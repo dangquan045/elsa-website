@@ -359,14 +359,14 @@ var getVariant = function () {
 
     window.PAY_AS_GUEST = true;
     localStorage.setItem('PAY_AS_GUEST', true);
-    USER_EMAIL = getCookie('guest_email');
     $('#submit-stripe').attr('disabled', true);
 
     $("#elsa-paypal-option-btn").hide();
     $("#elsa-stripe-option-btn").css("max-width", "100%");
     $("#elsa-stripe-option-btn").css("width", "100%");
 
-    if (USER_EMAIL) {
+    if (getCookie('guest_email')) {
+        USER_EMAIL = getCookie('guest_email');
         USER_TOKEN = createUserToken(USER_EMAIL);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('.edit-email').removeClass('hidden');
@@ -541,7 +541,7 @@ var getVariant = function () {
       if (emailRegex.test($(this).val())) {
         USER_EMAIL = $(this).val();
         USER_TOKEN = createUserToken(USER_EMAIL);
-        console.log('USER_TOKEN', USER_TOKEN);
+        console.log('USER_TOKEN', USER_TOKEN, USER_EMAIL);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('#submit-stripe').attr('disabled', false);
         $(`#email`).removeClass('input-error');
