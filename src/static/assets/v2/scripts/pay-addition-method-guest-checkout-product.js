@@ -575,8 +575,6 @@ $(document).ready(() => {
           $(".select-plan").on("click", showLoginModal);
       }
     }
-  
-  });
 
   // click edit email in checkout page
   $('.edit-email span').click(function() {
