@@ -483,7 +483,6 @@ var variantAdd = function (variant) {
   window.history.pushState({}, '', url);
 }
 $(document).ready(() => {
-  initAccount();
   // QA purpose
   if (window.location.href.indexOf('variant') > -1) {
 
