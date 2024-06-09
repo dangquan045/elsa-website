@@ -1,6 +1,7 @@
 'use strict';
 
 function getSourceUrl() {
+    alert('getSourceUrl');
     if (window.location.pathname == '/payment/stripe/checkout') {
         return localStorage.getItem('source_url') || document.referrer;
     }
@@ -8,6 +9,7 @@ function getSourceUrl() {
 }
 
 function getSiteId() {
+    alert('getSiteId');
     try {
         if (window.pageId ) return window.pageId;
         var object = JSON.parse(localStorage.getItem("session_token"));
@@ -25,6 +27,7 @@ function getSiteId() {
 }
 
 function trackingError(error) {
+    alert('trackingError');
     if (typeof window.tracking_error === 'function') {
         window.tracking_error(error)
     }
@@ -46,6 +49,7 @@ const reCAPTCHA_v3_site_key = '6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh';
 let reCAPTCHA_response;
 
 function getActiveSessionV2() {
+    alert('getActiveSessionV2')
     var object = JSON.parse(localStorage.getItem("session_token"));
     if (object) {
         console.log('object', object);
@@ -67,6 +71,7 @@ function getActiveSessionV2() {
 }
 
 function getSessionTokenV2() {
+    alert('getSessionTokenV2')
     var object = getActiveSessionV2();
     if (object && object.value) {
         return object.value;
@@ -76,6 +81,7 @@ function getSessionTokenV2() {
 }
 
 function getSessionProfileV2() {
+    alert('getSessionProfileV2')
     var object = getActiveSessionV2();
     if (object && object.profile) {
         return object.profile;
@@ -85,6 +91,7 @@ function getSessionProfileV2() {
 }
 
 function getSessionEmailOrUserIdV2() {
+    alert('getSessionEmailOrUserIdV2')
     var profile = getSessionProfileV2();
     if (profile) {
         if (profile.email) {
@@ -97,6 +104,7 @@ function getSessionEmailOrUserIdV2() {
 }
 
 function getThankYouUrl(paymentId, order_id) {
+    alert('getThankYouUrl')
     let _package = $('#stripe-form input[name="item_name"]').val();
     let amount = 0;
     let _currency = (prices.usd_require || _getParam('currency') === 'usd') ? 'USD' : prices.currency;
@@ -119,7 +127,8 @@ function getThankYouUrl(paymentId, order_id) {
 }
 
 function setPaymentMethodId(id) {
-    console.log('setPaymentMethodId', id);
+    alert('setPaymentMethodId')
+    ('setPaymentMethodId', id);
     PAYMENT_METHOD_ID = id;
     if (PAYMENT_METHOD_ID === '-1') {
         $(".name, .cardbox, #email-form-group").removeClass('hide');
@@ -137,6 +146,7 @@ function setPaymentMethodId(id) {
 }
 
 function stripePaymentMethodHandler(result) {
+    alert('stripePaymentMethodHandler')
     console.log('stripePaymentMethodHandler', result);
     if (result.error) {
         stopLoadingL();
@@ -206,6 +216,7 @@ function stripePaymentMethodHandler(result) {
 }
 
 function stripeReadyHandler() {
+    alert('stripeReadyHandler')
     console.log('stripeReadyHandler');
     stripe = Stripe(stripe_pk);
     const elements = stripe.elements();
@@ -272,6 +283,7 @@ function stripeReadyHandler() {
 }
 
 function checkStripe() {
+    alert('checkStripe')
     console.log('checkStripe');
     let _crm_id = '';
     try {
@@ -333,6 +345,7 @@ console.log('data', data);
 }
 
 async function getPayments() {
+    alert('getPayments')
     console.log('getPayments');
     // 2023-05-16: Hide card save session
     $("#payment-method-form").hide();
@@ -372,6 +385,7 @@ async function getPayments() {
 }
 
 async function stripeOnetimeOrder(data) {
+    alert('stripeOnetimeOrder')
     console.log('stripeOnetimeOrder', data);
     try {
         await getPayments();
@@ -385,6 +399,7 @@ async function stripeOnetimeOrder(data) {
 }
 
 async function stripeSubscriptionOrder(data) {
+    alert('stripeSubscriptionOrder')
     console.log('stripeSubscriptionOrder');
     try {
         await getPayments();
@@ -398,18 +413,21 @@ async function stripeSubscriptionOrder(data) {
 }
 
 function showLoginRequiredModal() {
+    alert('showLoginRequiredModal')
     $('#js-elsa-signin-required').modal('show');
     $('#js-elsa-upgrade').modal('hide');
     stopLoadingL();
 }
 
 function showUpgradeErrorModal() {
+    alert('showUpgradeErrorModal')
     $('#js-elsa-upgrade-error').modal('show');
     $('#js-elsa-upgrade').modal('hide');
     stopLoadingL();
 }
 
 function resetError() {
+    alert('resetError')
     $('#exclamation-circle').addClass('hide');
     $('#card-element').removeClass('card-element-error');
     $('#card-error').text('');
@@ -417,14 +435,17 @@ function resetError() {
 }
 
 function lockStripeSubmit() {
+    alert('lockStripeSubmit')
     $('#submit-stripe').attr('disabled', true);
 }
 
 function unlockStripeSubmit() {
+    alert('unlockStripeSubmit')
     $('#submit-stripe').attr('disabled', false);
 }
 
 function makeOnetimeOrder() {
+    alert('makeOnetimeOrder')
     console.log('makeOnetimeOrder');
     let order = {
         'voucher': null,
@@ -448,6 +469,7 @@ function makeOnetimeOrder() {
     };
 
     async function createOrder() {
+        alert('createOrder')
         return $.post(
             '/payment/check-discount-stripe-onetime',
             order,
@@ -504,6 +526,7 @@ function makeOnetimeOrder() {
 }
 
 function makeOnetimeRequest() {
+    alert('makeOnetimeRequest')
     console.log('makeOnetimeRequest');
     let _url, _tokenName, _tokenValue, _json;
 
@@ -515,6 +538,7 @@ function makeOnetimeRequest() {
     }
 
     function handleSuccess(data, _textStatus, _jQxhr) {
+        alert('handleSuccess')
         if (data.status === 'pending') {
             top.location.href = data.verify;
         } else if (data.id) {
@@ -525,6 +549,7 @@ function makeOnetimeRequest() {
     }
 
     function handleError(jqXhr, _textStatus, _errorThrown) {
+        alert('handleError')
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(jqXhr.responseJSON.detail);
@@ -536,6 +561,7 @@ function makeOnetimeRequest() {
     }
 
     function post() {
+        alert('post')
         $.ajax({
             url: _url,
             dataType: 'json',
@@ -559,6 +585,7 @@ function makeOnetimeRequest() {
 }
 
 function makeSubscriptionOrder() {
+    alert('makeSubscriptionOrder')
     console.log('makeSubscriptionOrder');
     let order = {
         'crm_id': null,
@@ -635,6 +662,7 @@ function makeSubscriptionOrder() {
 }
 
 function makeSubscriptionRequest() {
+    alert('makeSubscriptionRequest')
     console.log('makeSubscriptionRequest');
     let _url, _tokenName, _tokenValue, _json;
 
@@ -646,6 +674,7 @@ function makeSubscriptionRequest() {
     }
 
     function handleSuccess(data, _textStatus, _jQxhr) {
+        alert('handleSuccess')
         if (data.verify) {
             window.location.href = data.verify;
         } else if (data.id) {
@@ -658,6 +687,7 @@ function makeSubscriptionRequest() {
     }
 
     function handleError(jqXhr, _textStatus, _errorThrown) {
+        alert('handleError')
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(jqXhr.responseJSON.detail);
@@ -693,9 +723,11 @@ function makeSubscriptionRequest() {
 
 $("document").ready(function () {
     $('#js-elsa-signin-required').on('hidden.bs.modal', function () {
+        alert('hidden.bs.modal')
         showLoginModal();
     });
     $('#payment-method-form select').on('change', function () {
+        alert('change')
         setPaymentMethodId(this.value);
         resetError();
     });

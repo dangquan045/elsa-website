@@ -322,6 +322,7 @@
         }
 
         var initCheckout = function(){
+            alert('initCheckout')
             var trial_days;
             if(prices.trial_period_days[membership])
                 trial_days = prices.trial_period_days[membership];
@@ -348,6 +349,7 @@
         }
 
         var getTypeUser = function () {
+            alert('getTypeUser')
             var object = getActiveSession();
             if (object && object.profile && object.profile.type) {
                 return object.profile.type;
@@ -356,6 +358,7 @@
         }
 
         var proLTUserCheck = async function () {
+            alert('proLTUserCheck')
             var session_token = getSessionToken();
             let userTier = session_token ? await getUserTier(): null;
             let code = 'free';
@@ -402,6 +405,7 @@
             return  Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(el=>el[0])
         }
         var renderPackageSelector = function() {
+            alert('renderPackageSelector')
             packages_sorted = sortObjectEntries(prices.discount_prices)
             let _package_list = localStorage.getItem('package_list');
             let _session = JSON.parse(localStorage.getItem("session_token"));
@@ -422,7 +426,6 @@
         }
         
         $("document").ready(function () {
-            console.log(prices)
             renderPackageSelector();
             $('#stripe-form input[name="item_name"]').val(membership);
             $("#package-form select").val(membership).change();
