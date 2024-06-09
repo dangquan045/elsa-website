@@ -288,7 +288,6 @@ function redirectToProfilePage() {
 // }
 
 var showProLtOnlyModal = function () {
-  console.log('showProLtOnlyModal')
   $("#js-elsa-upgrade").modal("hide");
   $("#js-elsa-signup").modal("hide");
   $("#pro-lt-only-popup").modal("show");
