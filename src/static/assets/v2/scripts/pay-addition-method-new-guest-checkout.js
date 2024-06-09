@@ -5,7 +5,6 @@ function trackingError(error) {
 }
 
 var renderDropdownPackage = function () {
-  console.log(prices)
   var membership = $('#stripe-form input[name="item_name"]').val();
   resetPackageSelected();
   renderPackageSelector();
@@ -346,7 +345,6 @@ var getVariant = function () {
 
   var createUserToken = function (email) {
     let x_user_token = email + " " + Math.floor(Date.now() / 1000);
-    console.log('x_user_token', x_user_token);
     let encoded_string = btoa(x_user_token);
     return encoded_string;
   }
@@ -372,7 +370,6 @@ var getVariant = function () {
         $('.edit-email').removeClass('hidden');
         $('#email').attr('readonly', true);
         $('#email').addClass('readonly');
-        console.log('USER_TOKEN2', USER_TOKEN);
         $('#email').val(USER_EMAIL);
         // checkStripe();
         $('#submit-stripe').attr('disabled', false);
@@ -541,7 +538,6 @@ var getVariant = function () {
       if (emailRegex.test($(this).val())) {
         USER_EMAIL = $(this).val();
         USER_TOKEN = createUserToken(USER_EMAIL);
-        console.log('USER_TOKEN', USER_TOKEN, USER_EMAIL);
         saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('#submit-stripe').attr('disabled', false);
         $(`#email`).removeClass('input-error');

@@ -39,7 +39,7 @@
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.9.3"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.11.0"></script>
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.5.8"></script>
 {% endif %}
@@ -49,7 +49,7 @@
 <script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.5.4"></script>
 <script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.5.4"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.10.0"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.11.0"></script>
 {% else %}
     <script defer src="{% static "assets/v2/scripts/pay-add-method-produc-page-checkout.js" %}?v=0.5.7"></script>
 {% endif %}
