@@ -532,6 +532,7 @@ function makeOnetimeRequest() {
         if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'LIFETIME_EXISTS') {
             $('#pay-conflict-error').show();
         }
+        STRIPE_DATA = {};
     }
 
     function post() {

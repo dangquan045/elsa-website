@@ -320,6 +320,8 @@ var showModal = function () {
 
 var showLoginModal = function () {
     var session_token = getSessionToken();
+    window.PAY_AS_GUEST = false;
+    localStorage.setItem('PAY_AS_GUEST', false);
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
@@ -518,6 +520,7 @@ var getVariant = function () {
     $("#guest-email-modal").modal("show");
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-signup").modal('hide');
+
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
 
@@ -532,18 +535,38 @@ var getVariant = function () {
     $(`.guest-${field}-error`).text(message);
   };
 
+  var createUserToken = function (email) {
+    let x_user_token = email + " " + Math.floor(Date.now() / 1000);
+    console.log('x_user_token', x_user_token);
+    let encoded_string = btoa(x_user_token);
+    return encoded_string;
+  }
+
   var showCheckoutModal = function () {
     $("#js-elsa-signup").modal('hide');
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-upgrade").modal("show");
     $('.note').removeClass('hidden');
-    // set email collected from guest email modal
-    const guestEmail = getCookie('guest_email');
-    if (guestEmail) {
-        $('#email').val(guestEmail);
+
+    window.PAY_AS_GUEST = true;
+    localStorage.setItem('PAY_AS_GUEST', true);
+    $('#submit-stripe').attr('disabled', true);
+    $('#email').val('');
+    $("#elsa-paypal-option-btn").hide();
+    $("#elsa-stripe-option-btn").css("max-width", "100%");
+    $("#elsa-stripe-option-btn").css("width", "100%");
+
+    if (getCookie('guest_email')) {
+        USER_EMAIL = getCookie('guest_email');
+        USER_TOKEN = createUserToken(USER_EMAIL);
+        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('.edit-email').removeClass('hidden');
         $('#email').attr('readonly', true);
         $('#email').addClass('readonly');
+        console.log('USER_TOKEN2', USER_TOKEN);
+        $('#email').val(USER_EMAIL);
+        // checkStripe();
+        $('#submit-stripe').attr('disabled', false);
     }
 
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
@@ -596,9 +619,8 @@ var getVariant = function () {
         });
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
-      }
 
-      else {
+      } else {
         if (STRIPE_VERSION == 'v2') {
             if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
                 $(".select-plan").on("click", showConfirmAccountPopup);
@@ -619,6 +641,7 @@ var getVariant = function () {
 
       if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
       if (window.sendGTMEvent) sendGTMEvent('landing_visit');
+
       if (variant === 'B') {
         $(".select-plan").on("click", showLoginModal);
         $(".checkout-as-guest-button").removeClass("hidden");
@@ -653,9 +676,8 @@ var getVariant = function () {
         });
         $(".back").removeClass("hidden");
         $(".back").on("click", showGuestModal);
-      }
 
-      else {
+      } else {
         if (STRIPE_VERSION == 'v2') {
             if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
                 $(".select-plan").on("click", showConfirmAccountPopup);
@@ -666,6 +688,7 @@ var getVariant = function () {
             $(".select-plan").on("click", showLoginModal);
         }
       }
+    
     }
 
     // click edit email in checkout page
@@ -675,11 +698,11 @@ var getVariant = function () {
         $('#email').removeClass('readonly');
     });
   
+    const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
     // click continue as guest in email input form
     $('#guest-email-modal .continue-to-checkout-submit').click(() => {
         const email = $('#guest-email').val();
         const confirmEmail = $('#guest-confirm-email').val();
-        const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         $('#guest-email').removeClass('input-error');
         $('#guest-confirm-email').removeClass('input-error');
         $('.guest-email-error').addClass('hidden');
@@ -702,6 +725,20 @@ var getVariant = function () {
           if (window.sendGTMEvent) sendGTMEvent('email_checkout', localStorage.getItem("selected_package") || null);
 
           showCheckoutModal()
+      }
+    });
+
+    $('#email').on('change keyup keydown focusout', function() {
+      if (emailRegex.test($(this).val())) {
+        USER_EMAIL = $(this).val();
+        USER_TOKEN = createUserToken(USER_EMAIL);
+        console.log('USER_TOKEN', USER_TOKEN, USER_EMAIL);
+        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+        $('#submit-stripe').attr('disabled', false);
+        $(`#email`).removeClass('input-error');
+      } else {
+        $('#submit-stripe').attr('disabled', true);
+        $(`#email`).addClass('input-error');
       }
     });
   });
