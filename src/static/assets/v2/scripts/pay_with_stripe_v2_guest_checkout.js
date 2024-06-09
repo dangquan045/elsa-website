@@ -128,7 +128,6 @@ function getThankYouUrl(paymentId, order_id) {
 
 function setPaymentMethodId(id) {
     alert('setPaymentMethodId')
-    ('setPaymentMethodId', id);
     PAYMENT_METHOD_ID = id;
     if (PAYMENT_METHOD_ID === '-1') {
         $(".name, .cardbox, #email-form-group").removeClass('hide');
