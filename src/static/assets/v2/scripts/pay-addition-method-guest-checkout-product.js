@@ -230,7 +230,8 @@ var goToCheckoutPage = function() {
 
 var showLoginModal = function () {
   var session_token = getSessionToken();
-
+  window.PAY_AS_GUEST = false;
+  localStorage.setItem('PAY_AS_GUEST', false);
   //amplitude event tracking through GTM dataLayer
   var cookieContent = document.cookie.match(/SessionUser[^;]+/) ? document.cookie.match(/SessionUser[^;]+/)[0] : null;
   var session_id = cookieContent ? cookieContent.substring(cookieContent.indexOf("=") + 1) : null;
@@ -445,6 +446,8 @@ var createUserToken = function (email) {
 
 var showCheckoutModal = function () {
     setLoadingStatus(true);
+    window.PAY_AS_GUEST = true;
+    localStorage.setItem('PAY_AS_GUEST', true);
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     goToCheckoutPage();
@@ -452,27 +455,25 @@ var showCheckoutModal = function () {
 
 // changes when checkout page loads
 var checkoutPageActions = function () {
-  $('.note').removeClass('hidden');
+  window.PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST')
+  if (window.PAY_AS_GUEST === 'true') {
+    $('.note').removeClass('hidden');
+    $('#submit-stripe').attr('disabled', true);
+    $('#email').val('');
+    $("#elsa-payment-method").hide();
+    $('.header-text').text('Checkout as Guest');
 
-  window.PAY_AS_GUEST = true;
-  localStorage.setItem('PAY_AS_GUEST', true);
-  $('#submit-stripe').attr('disabled', true);
-  $('#email').val('');
-  $("#elsa-paypal-option-btn").hide();
-  $("#elsa-stripe-option-btn").css("max-width", "100%");
-  $("#elsa-stripe-option-btn").css("width", "100%");
-  $('.header-text').text('Checkout as Guest');
-
-  if (getCookie('guest_email')) {
-      USER_EMAIL = getCookie('guest_email');
-      USER_TOKEN = createUserToken(USER_EMAIL);
-      saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
-      $('.edit-email').removeClass('hidden');
-      $('#email').attr('readonly', true);
-      $('#email').addClass('readonly');
-      $('#email').val(USER_EMAIL);
-      // checkStripe();
-      $('#submit-stripe').attr('disabled', false);
+    if (getCookie('guest_email')) {
+        USER_EMAIL = getCookie('guest_email');
+        USER_TOKEN = createUserToken(USER_EMAIL);
+        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+        $('.edit-email').removeClass('hidden');
+        $('#email').attr('readonly', true);
+        $('#email').addClass('readonly');
+        $('#email').val(USER_EMAIL);
+        // checkStripe();
+        $('#submit-stripe').attr('disabled', false);
+    }
   }
 }
 

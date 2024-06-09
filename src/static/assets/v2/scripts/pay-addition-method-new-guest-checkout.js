@@ -359,9 +359,7 @@ var getVariant = function () {
     localStorage.setItem('PAY_AS_GUEST', true);
     $('#submit-stripe').attr('disabled', true);
     $('#email').val('');
-    $("#elsa-paypal-option-btn").hide();
-    $("#elsa-stripe-option-btn").css("max-width", "100%");
-    $("#elsa-stripe-option-btn").css("width", "100%");
+    $("#elsa-payment-method").hide();
 
     if (getCookie('guest_email')) {
         USER_EMAIL = getCookie('guest_email');

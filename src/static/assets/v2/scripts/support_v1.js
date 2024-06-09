@@ -55,11 +55,10 @@ function selectPackageGeneralNew(package) {
 
         $("#only-stripe-payment-method-label").hide();
         $("#all-payment-method-label").show();
-        if(!window.PAY_AS_GUEST) {
-            $("#elsa-paypal-option-btn").show();
-            $("#elsa-stripe-option-btn").css("max-width", "");
-            $("#elsa-stripe-option-btn").css("width", "");
-        }
+        
+        $("#elsa-paypal-option-btn").show();
+        $("#elsa-stripe-option-btn").css("max-width", "");
+        $("#elsa-stripe-option-btn").css("width", "");
     } else {
         var date = '';
         var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
