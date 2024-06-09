@@ -516,6 +516,7 @@ $(document).ready(() => {
       $(".checkout-as-guest-button").removeClass("hidden");
       $(".continue-as-guest").on("click", showGuestEmailModal);
       $(".back").on("click", showLoginModal);
+      checkoutPageActions()
 
     } else if (window.location.href.indexOf('variant=C') > -1) {
       $(".select-plan").on("click", showGuestModal);
@@ -528,6 +529,7 @@ $(document).ready(() => {
       });
       $(".back").removeClass("hidden");
       $(".back").on("click", showGuestModal);
+      checkoutPageActions()
 
     } else if (window.location.href.indexOf('variant=D') > -1) {
       $(".select-plan").on("click", showLoginModal);
