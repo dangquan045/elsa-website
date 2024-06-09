@@ -240,7 +240,7 @@ function stripeReadyHandler() {
                 const emailOnPay = getSessionEmailOrUserIdV2(PAY_WITH_ACCOUNT);
 
                 if (!sessionTokenOnPay || !emailOnPay) {
-                    // showLoginRequiredModal();
+                    showLoginRequiredModal();
                 } else {
                     loadingL();
                     lockStripeSubmit();
