@@ -445,34 +445,35 @@ var createUserToken = function (email) {
 }
 
 var showCheckoutModal = function () {
-  $("#js-elsa-signup").modal('hide');
-  $("#checkout-as-guest-modal").modal("hide");
-  $("#js-elsa-upgrade").modal("show");
-  $('.note').removeClass('hidden');
+  //check if url contains /product
+  if (window.location.href.indexOf('/product') > -1) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+    if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+    goToCheckoutPage();
+  } else {
+    $('.note').removeClass('hidden');
 
-  window.PAY_AS_GUEST = true;
-  localStorage.setItem('PAY_AS_GUEST', true);
-  $('#submit-stripe').attr('disabled', true);
-  $('#email').val('');
-  $("#elsa-paypal-option-btn").hide();
-  $("#elsa-stripe-option-btn").css("max-width", "100%");
-  $("#elsa-stripe-option-btn").css("width", "100%");
+    window.PAY_AS_GUEST = true;
+    localStorage.setItem('PAY_AS_GUEST', true);
+    $('#submit-stripe').attr('disabled', true);
+    $('#email').val('');
+    $("#elsa-paypal-option-btn").hide();
+    $("#elsa-stripe-option-btn").css("max-width", "100%");
+    $("#elsa-stripe-option-btn").css("width", "100%");
 
-  if (getCookie('guest_email')) {
-      USER_EMAIL = getCookie('guest_email');
-      USER_TOKEN = createUserToken(USER_EMAIL);
-      saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
-      $('.edit-email').removeClass('hidden');
-      $('#email').attr('readonly', true);
-      $('#email').addClass('readonly');
-      console.log('USER_TOKEN2', USER_TOKEN);
-      $('#email').val(USER_EMAIL);
-      // checkStripe();
-      $('#submit-stripe').attr('disabled', false);
+    if (getCookie('guest_email')) {
+        USER_EMAIL = getCookie('guest_email');
+        USER_TOKEN = createUserToken(USER_EMAIL);
+        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+        $('.edit-email').removeClass('hidden');
+        $('#email').attr('readonly', true);
+        $('#email').addClass('readonly');
+        console.log('USER_TOKEN2', USER_TOKEN);
+        $('#email').val(USER_EMAIL);
+        // checkStripe();
+        $('#submit-stripe').attr('disabled', false);
+    }
   }
-
-  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-  if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
 }
 
 // to add variant params to the url

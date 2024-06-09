@@ -331,7 +331,7 @@
                 e = $(this).attr('data-type');
             }
             paypal(e);
-            checkStripe();
+            if(!window.PAY_AS_GUEST) checkStripe();
             var t = $("#js-elsa-plan");
             t.find(".item.active").removeClass("active");
             $(".item").filter('[data-type="' + e + '"]').addClass("active");
@@ -356,7 +356,8 @@
         }
 
         var proLTUserCheck = async function () {
-            let userTier = await getUserTier();
+            var session_token = getSessionToken();
+            let userTier = session_token ? await getUserTier(): null;
             let code = 'free';
             let expire_at = null;
             if(userTier) {
@@ -419,19 +420,6 @@
                 }
             })
         }
-
-        var getCookie = function(name) {
-            const cookies = document.cookie.split(';');
-          
-            for (let i = 0; i < cookies.length; i++) {
-              const cookie = cookies[i].trim();
-              if (cookie.startsWith(name + '=')) {
-                return cookie.substring(name.length + 1);
-              }
-            }
-          
-            return null;
-        }
         
         $("document").ready(function () {
             console.log(prices)
@@ -451,22 +439,6 @@
             }, 5000);
             // initCheckout();
 
-            // show email collected using email form in checkout email input field
-            const guestEmail = getCookie('guest_email');
-            if (guestEmail) {
-              $('#email').val(guestEmail);
-              $('#email').attr('readonly', true);
-              $('.note').removeClass('hidden');
-              $('.edit-email').removeClass('hidden');
-              $('#email').addClass('readonly');
-            }
-
-            // click edit email in checkout page
-            $('.edit-email span').click(function() {
-                $('#email').attr('readonly', false);
-                $('.edit-email').addClass('hidden');
-                $('#email').removeClass('readonly');
-            });
         })
     </script>
 {% endblock %}
