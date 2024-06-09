@@ -437,14 +437,52 @@ var showEmailError = function (field, message) {
   $(`.guest-${field}-error`).text(message);
 };
 
+var createUserToken = function (email) {
+  let x_user_token = email + " " + Math.floor(Date.now() / 1000);
+  console.log('x_user_token', x_user_token);
+  let encoded_string = btoa(x_user_token);
+  return encoded_string;
+}
+
+var showCheckoutModal = function () {
+  $("#js-elsa-signup").modal('hide');
+  $("#checkout-as-guest-modal").modal("hide");
+  $("#js-elsa-upgrade").modal("show");
+  $('.note').removeClass('hidden');
+
+  window.PAY_AS_GUEST = true;
+  localStorage.setItem('PAY_AS_GUEST', true);
+  $('#submit-stripe').attr('disabled', true);
+  $('#email').val('');
+  $("#elsa-paypal-option-btn").hide();
+  $("#elsa-stripe-option-btn").css("max-width", "100%");
+  $("#elsa-stripe-option-btn").css("width", "100%");
+
+  if (getCookie('guest_email')) {
+      USER_EMAIL = getCookie('guest_email');
+      USER_TOKEN = createUserToken(USER_EMAIL);
+      saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+      $('.edit-email').removeClass('hidden');
+      $('#email').attr('readonly', true);
+      $('#email').addClass('readonly');
+      console.log('USER_TOKEN2', USER_TOKEN);
+      $('#email').val(USER_EMAIL);
+      // checkStripe();
+      $('#submit-stripe').attr('disabled', false);
+  }
+
+  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+  if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
+}
+
 // to add variant params to the url
 var variantAdd = function (variant) {
   const url = new URL(window.location.href);
   url.searchParams.set('variant', variant);
   window.history.pushState({}, '', url);
 }
-
 $(document).ready(() => {
+  initAccount();
   // QA purpose
   if (window.location.href.indexOf('variant') > -1) {
 
@@ -469,18 +507,11 @@ $(document).ready(() => {
     } else if (window.location.href.indexOf('variant=D') > -1) {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
-      $(".continue-as-guest").on("click", () => {
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        goToCheckoutPage();
-      });
+      $(".continue-as-guest").on("click", showCheckoutModal);
+
     } else if (window.location.href.indexOf('variant=E') > -1) {
       $(".select-plan").on("click", showGuestModal);
-      $(".continue-as-guest").on("click", () => {
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        goToCheckoutPage();
-      });
+      $(".continue-as-guest").on("click", showCheckoutModal);
       $(".continue-to-checkout").on("click", () => {
         if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_checkout', localStorage.getItem("selected_package") || null);
         if (window.sendGTMEvent) sendGTMEvent('continue_checkout', localStorage.getItem("selected_package") || null);
@@ -490,17 +521,19 @@ $(document).ready(() => {
       $(".back").removeClass("hidden");
       $(".back").on("click", showGuestModal);
 
-    } else {
-      $(".select-plan").on("click", showLoginModal);
-    }
+      } else {
+          $(".select-plan").on("click", showLoginModal);
+      }
     // QA purpose end
   } else {
-    
+
     const variant = getVariant();
 
     variantAdd(variant);
+
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
+
     if (variant === 'B') {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
@@ -522,19 +555,11 @@ $(document).ready(() => {
     } else if (variant === 'D') {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
-      $(".continue-as-guest").on("click", () => {
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        goToCheckoutPage();
-      });
+      $(".continue-as-guest").on("click", showCheckoutModal);
 
     } else if (variant === 'E') {
       $(".select-plan").on("click", showGuestModal);
-      $(".continue-as-guest").on("click", () => {
-        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
-        goToCheckoutPage();
-      });
+      $(".continue-as-guest").on("click", showCheckoutModal);
       $(".continue-to-checkout").on("click", () => {
         if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_checkout', localStorage.getItem("selected_package") || null);
         if (window.sendGTMEvent) sendGTMEvent('continue_checkout', localStorage.getItem("selected_package") || null);
@@ -546,39 +571,60 @@ $(document).ready(() => {
     }
 
     else {
-      $(".select-plan").on("click", showLoginModal);
+          $(".select-plan").on("click", showLoginModal);
+      }
     }
+  
   }
 
+  // click edit email in checkout page
+  $('.edit-email span').click(function() {
+    $('#email').attr('readonly', false);
+    $('.edit-email').addClass('hidden');
+    $('#email').removeClass('readonly');
+});
+
+  const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
   // click continue as guest in email input form
   $('#guest-email-modal .continue-to-checkout-submit').click(() => {
-    const email = $('#guest-email').val();
-    const confirmEmail = $('#guest-confirm-email').val();
-    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-    $('#guest-email').removeClass('input-error');
-    $('#guest-confirm-email').removeClass('input-error');
-    $('.guest-email-error').addClass('hidden');
-    $('.guest-confirm-email-error').addClass('hidden');
-    if (email === '') {
-      showEmailError('email', required_validate_msg);
-    } else if (confirmEmail === '') {
-      showEmailError('confirm-email', required_validate_msg);
-    } else if (!emailRegex.test(email)) {
-      showEmailError('email', email_validate_msg);
-    } else if (!emailRegex.test(confirmEmail)) {
-      showEmailError('confirm-email', email_validate_msg);
-    } else if (email !== confirmEmail) {
-      showEmailError('confirm-email', email_not_match_msg)
-    } else {
-      setCookie('guest_email', email, 1);
-      $('#guest-email-modal').modal('hide');
+      const email = $('#guest-email').val();
+      const confirmEmail = $('#guest-confirm-email').val();
+      $('#guest-email').removeClass('input-error');
+      $('#guest-confirm-email').removeClass('input-error');
+      $('.guest-email-error').addClass('hidden');
+      $('.guest-confirm-email-error').addClass('hidden');
+      if (email === '') {
+        showEmailError('email', required_validate_msg);
+      } else if (confirmEmail === '') {
+        showEmailError('confirm-email', required_validate_msg);
+      } else if (!emailRegex.test(email)) {
+        showEmailError('email', email_validate_msg);
+      } else if (!emailRegex.test(confirmEmail)) {
+        showEmailError('confirm-email', email_validate_msg);
+      } else if (email !== confirmEmail) {
+        showEmailError('confirm-email', email_not_match_msg)
+      } else {
+        setCookie('guest_email', email, 1);
+        $('#guest-email-modal').modal('hide');
 
-      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('email_checkout', localStorage.getItem("selected_package") || null);
-      if (window.sendGTMEvent) sendGTMEvent('email_checkout', localStorage.getItem("selected_package") || null);
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('email_checkout', localStorage.getItem("selected_package") || null);
+        if (window.sendGTMEvent) sendGTMEvent('email_checkout', localStorage.getItem("selected_package") || null);
 
-      goToCheckoutPage();
+        showCheckoutModal()
     }
   });
-
+  $('#email').on('change keyup keydown focusout', function() {
+    if (emailRegex.test($(this).val())) {
+      USER_EMAIL = $(this).val();
+      USER_TOKEN = createUserToken(USER_EMAIL);
+      console.log('USER_TOKEN', USER_TOKEN, USER_EMAIL);
+      saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+      $('#submit-stripe').attr('disabled', false);
+      $(`#email`).removeClass('input-error');
+    } else {
+      $('#submit-stripe').attr('disabled', true);
+      $(`#email`).addClass('input-error');
+    }
+  });
   
 });

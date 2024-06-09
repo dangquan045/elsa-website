@@ -665,6 +665,7 @@ function makeSubscriptionRequest() {
         if (jqXhr.responseJSON.error_code && jqXhr.responseJSON.error_code === 'SUBSCRIPTION_EXISTS') {
             $('#pay-conflict-error').show();
         }
+        STRIPE_DATA = {};
     }
 
     function post() {
