@@ -253,6 +253,7 @@ var showLoginModal = function () {
       if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('login_popup', product_id);
   } else {
       $("#js-elsa-signup").modal('hide');
+      $("#elsa-payment-method").show();
       // showModal();
       // goToCheckoutPage()
       afterLoginCallback();
@@ -642,8 +643,8 @@ $(document).ready(() => {
     if (emailRegex.test($(this).val())) {
       USER_EMAIL = $(this).val();
       console.log('USER_EMAIL', USER_EMAIL);
-      console.log('USER_TOKEN', USER_TOKEN);
       USER_TOKEN = createUserToken(USER_EMAIL);
+      console.log('USER_TOKEN', USER_TOKEN);
       saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
       $('#submit-stripe').attr('disabled', false);
       $(`#email`).removeClass('input-error');
