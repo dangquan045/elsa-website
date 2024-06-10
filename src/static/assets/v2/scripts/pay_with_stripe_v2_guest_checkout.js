@@ -142,6 +142,7 @@ function stripePaymentMethodHandler(result) {
     } else {
         const membership = $('#stripe-form input[name="item_name"]').val();
         const token = result.token.id;
+        // [checkout as guest] set type to guest when checkout as guest
         const type = (PAY_WITH_ACCOUNT || PAY_AS_GUEST) ? 'guest' : 'account';
         let json = {
             "source_url": getSourceUrl(), // for tracking payment source
@@ -249,6 +250,7 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
+            
                     if (!window.PAY_WITH_ACCOUNT && !window.PAY_AS_GUEST) updateEmailBeforePayment();
 
                     if (PAYMENT_METHOD_ID === '-1') {
@@ -287,6 +289,7 @@ function checkStripe() {
         email = USER_EMAIL;
         session_token = USER_EXTERNAL_ID;
     }
+    // [checkout as guest] set user token to payment token when checkout as guest
     if (PAY_AS_GUEST) {
         email = USER_EMAIL;
         session_token = USER_TOKEN;
@@ -447,6 +450,7 @@ function makeOnetimeOrder() {
 
                     if (data['user_token']) {
                         payment.token = data['user_token'];
+                    // [checkout as guest] set user token to payment token when checkout as guest
                     } else if (PAY_AS_GUEST) {
                         payment.token = USER_TOKEN;
                     } else {
