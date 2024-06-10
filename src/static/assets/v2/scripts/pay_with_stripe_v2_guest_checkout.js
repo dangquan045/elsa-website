@@ -175,6 +175,8 @@ function stripePaymentMethodHandler(result) {
                 'return_url': `${location.origin}/payment/thank-you/stripe`,
             });
             const req = makeOnetimeRequest();
+            console.log(onetime_json, 'onetime_json');
+            console.log(ONETIME_PAYMENT.token, 'req');
             req.setData(type, ONETIME_PAYMENT.token, onetime_json);
             req.post();
         } else {
@@ -194,6 +196,8 @@ function stripePaymentMethodHandler(result) {
             }
             
             const req = makeSubscriptionRequest()
+            console.log(sub_json, 'sub_json');
+            console.log(SUBSCRIPTION_PAYMENT.token, 'req');
             req.setData(type, SUBSCRIPTION_PAYMENT.token, sub_json)
             req.post();
         }
@@ -294,6 +298,8 @@ function checkStripe() {
         email = USER_EMAIL;
         session_token = USER_TOKEN;
     }
+    console.log(email, 'email');
+    console.log(session_token, 'session_token');
 
     const data = {
         crm_id: _crm_id,
@@ -312,6 +318,7 @@ function checkStripe() {
     loadingL();
 
     if (STRIPE_DATA && STRIPE_DATA[_package]) {
+        console.log(STRIPE_DATA[_package], 'STRIPE_DATA[_package]');
         // not call first time
         stopLoadingL();
     } else {
@@ -365,6 +372,7 @@ async function getPayments() {
 }
 
 async function stripeOnetimeOrder(data) {
+    console.log(data, 'data');
     try {
         await getPayments();
         const order = makeOnetimeOrder();
@@ -534,6 +542,7 @@ function makeOnetimeRequest() {
             contentType: 'application/json',
             data: JSON.stringify(_json),
             beforeSend: function (xhr) {
+                console.log(_tokenName, _tokenValue);
                 xhr.setRequestHeader(_tokenName, _tokenValue);
                 xhr.setRequestHeader('store', 'stripe');
             },
@@ -587,6 +596,7 @@ function makeSubscriptionOrder() {
                     }
                 } else if (PAY_AS_GUEST) {
                     payment.token = USER_TOKEN;
+                    console.log(payment.token, 'payment.token');
                 } else {
                     payment.token = order.session_token;
                 }
@@ -595,7 +605,7 @@ function makeSubscriptionOrder() {
                     payment.product_id = prices.subscription[order.membership];
                 } else {
                     // if package not exist in subscription then show error
-                    showUpgradeErrorModal();
+                    showUpgradeErrorModal();    
                 }
                 // save for another call
                 Object.assign(STRIPE_DATA, {
@@ -663,6 +673,7 @@ function makeSubscriptionRequest() {
             contentType: 'application/json',
             data: JSON.stringify(_json),
             beforeSend: function (xhr) {
+                console.log(_tokenName, _tokenValue);
                 xhr.setRequestHeader(_tokenName, _tokenValue);
                 xhr.setRequestHeader('store', 'stripe');
             },
