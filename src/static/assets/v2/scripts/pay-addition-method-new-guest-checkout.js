@@ -48,6 +48,7 @@ var showModal = function () {
   $(".item").filter('[data-type="' + e + '"]').addClass("active");
   paymentEventsTracking('payment_load');
   $("#js-elsa-upgrade").modal("show");
+  $("#elsa-payment-method").show();
 
   var email = getSessionEmail();
   if (email) {
