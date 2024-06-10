@@ -412,7 +412,7 @@ var setCookie =  function (name, value, days) {
 //  [checkout as guest] to show checkout as guest first modal with 2 buttons which shows in variant B and C
 var showGuestModal = function () {
   var session_token = getSessionToken();
-  if (session_token) {
+  if (session_token && !PAY_AS_GUEST) {
     goToCheckoutPage();
     return;
   }
