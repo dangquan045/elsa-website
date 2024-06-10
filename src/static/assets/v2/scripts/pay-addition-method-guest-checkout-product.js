@@ -224,12 +224,13 @@ var goToCheckoutPage = function() {
   }
   // base_payment_url = 'http://localhost:5000'
   membershipSelected = $('#paypal-form input[name="item_name"]').val();;
-  var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected;
+  var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected + '&variant=' + urlVariant();
   location.href = url
 }
 
 var showLoginModal = function () {
   var session_token = getSessionToken();
+  // [checkout as guest] change checkout as guest check variable to false when login modal shows and store it in localstorage to make it available in checkout and thank you pages
   window.PAY_AS_GUEST = false;
   localStorage.setItem('PAY_AS_GUEST', false);
   //amplitude event tracking through GTM dataLayer
@@ -360,7 +361,7 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
 
 
 
-// set the variant and store it in cookie for A/B testing
+//  [checkout as guest] function to set variable for ab test and store it in cookie for 30 days - this will enable 20% users for each ab test variant
 var getVariant = function () {
   const abVariant = getCookie('ab_variant');
 
@@ -407,6 +408,7 @@ var setCookie =  function (name, value, days) {
   document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
 }
 
+//  [checkout as guest] to show checkout as guest first modal with 2 buttons which shows in variant B and C
 var showGuestModal = function () {
   var session_token = getSessionToken();
   if (session_token) {
@@ -419,6 +421,7 @@ var showGuestModal = function () {
   if (window.sendGTMEvent) sendGTMEvent('faster_checkout', localStorage.getItem("selected_package") || null);
 };
 
+//  [checkout as guest] show email input modal which is the second modal in variant B and C
 var showGuestEmailModal = function () {
   $("#guest-email-modal").modal("show");
   $("#checkout-as-guest-modal").modal("hide");
@@ -431,6 +434,7 @@ var showGuestEmailModal = function () {
   if (window.sendGTMEvent) sendGTMEvent('email_input', localStorage.getItem("selected_package") || null);
 };
 
+
 var showEmailError = function (field, message) {
   $(`#guest-${field}`).addClass('input-error');
   $(`.guest-${field}-error`).removeClass('hidden');
@@ -438,12 +442,14 @@ var showEmailError = function (field, message) {
   $(`.guest-${field}-error`).text(message);
 };
 
+//  [checkout as guest] function to create user token for guest checkout which is used in api instead of session token
 var createUserToken = function (email) {
   let x_user_token = email + " " + Math.floor(Date.now() / 1000);
   let encoded_string = btoa(x_user_token);
   return encoded_string;
 }
 
+//  [checkout as guest] goto checkout page as guest
 var showCheckoutModal = function () {
     setLoadingStatus(true);
     window.PAY_AS_GUEST = true;
@@ -453,7 +459,7 @@ var showCheckoutModal = function () {
     goToCheckoutPage();
 }
 
-// changes when checkout page loads
+//  [checkout as guest] changes when checkout page loads
 var checkoutPageActions = function () {
   window.PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST')
   if (window.PAY_AS_GUEST === 'true') {
@@ -463,6 +469,7 @@ var checkoutPageActions = function () {
     $("#elsa-payment-method").hide();
     $('.header-text').text('Checkout as Guest');
 
+    //  [checkout as guest] get email from cookie and set it in email input field - this cookie is stored when email is entered and submit the email input form
     if (getCookie('guest_email')) {
         USER_EMAIL = getCookie('guest_email');
         USER_TOKEN = createUserToken(USER_EMAIL);
@@ -477,14 +484,21 @@ var checkoutPageActions = function () {
   }
 }
 
-// to add variant params to the url
+//  [checkout as guest] to add variant params to the url
 var variantAdd = function (variant) {
   const url = new URL(window.location.href);
   url.searchParams.set('variant', variant);
   window.history.pushState({}, '', url);
 }
+
+// // [checkout as guest] write fubction to get variant from url
+var urlVariant = function () {
+  const url = new URL(window.location.href);
+  return url.searchParams.get('variant');
+}
+
 $(document).ready(() => {
-  // QA purpose
+  //  [checkout as guest] QA purpose - to go thorugh each variant manually
   if (window.location.href.indexOf('variant') > -1) {
 
     if (window.location.href.indexOf('variant=B') > -1) {
@@ -532,13 +546,14 @@ $(document).ready(() => {
     // QA purpose end
   } else {
 
+    //  [checkout as guest] get variant and add it to the url
     const variant = getVariant();
-
     variantAdd(variant);
 
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
 
+    //  [checkout as guest] show modals based on variants
     if (variant === 'B') {
       $(".select-plan").on("click", showLoginModal);
       $(".checkout-as-guest-button").removeClass("hidden");
@@ -584,7 +599,7 @@ $(document).ready(() => {
       }
     }
 
-  // click edit email in checkout page
+  //  [checkout as guest] click edit email in checkout page
   $('.edit-email span').click(function() {
     $('#email').attr('readonly', false);
     $('.edit-email').addClass('hidden');
@@ -592,7 +607,7 @@ $(document).ready(() => {
 });
 
   const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-  // click continue as guest in email input form
+  //  [checkout as guest] click continue as guest in email input form
   $('#guest-email-modal .continue-to-checkout-submit').click(() => {
       const email = $('#guest-email').val();
       const confirmEmail = $('#guest-confirm-email').val();
@@ -620,10 +635,14 @@ $(document).ready(() => {
         showCheckoutModal()
     }
   });
+
+  // [checkout as guest] email input in checkout page is changed create a user token with that email and add it to the session  
   $('#email').on('change keyup keydown focusout', function() {
 
     if (emailRegex.test($(this).val())) {
       USER_EMAIL = $(this).val();
+      console.log('USER_EMAIL', USER_EMAIL);
+      console.log('USER_TOKEN', USER_TOKEN);
       USER_TOKEN = createUserToken(USER_EMAIL);
       saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
       $('#submit-stripe').attr('disabled', false);
