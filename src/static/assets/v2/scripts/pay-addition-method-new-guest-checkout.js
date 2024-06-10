@@ -315,9 +315,9 @@ var getVariant = function () {
   
   var showGuestModal = function () {
     var session_token = getSessionToken();
-    if (session_token) {
-        showCheckoutModal();
-        return;
+    if (session_token && !PAY_AS_GUEST) {
+      showLoginModal();
+      return;
     }
     $("#checkout-as-guest-modal").modal("show");
 

@@ -508,8 +508,8 @@ var getVariant = function () {
   //  [checkout as guest] to show checkout as guest first modal with 2 buttons which shows in variant B and C
   var showGuestModal = function () {
     var session_token = getSessionToken();
-    if (session_token) {
-        showCheckoutModal();
+    if (session_token && !PAY_AS_GUEST) {
+        showModal();
         return;
     }
     $("#checkout-as-guest-modal").modal("show");
