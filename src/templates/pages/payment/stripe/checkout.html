@@ -331,8 +331,7 @@
                 e = $(this).attr('data-type');
             }
             paypal(e);
-            console.log('PAY_AS_GUEST', window.PAY_AS_GUEST)
-            // if(!window.PAY_AS_GUEST) checkStripe();
+            if(!localStorage.getItem('PAY_AS_GUEST')) checkStripe();
             var t = $("#js-elsa-plan");
             t.find(".item.active").removeClass("active");
             $(".item").filter('[data-type="' + e + '"]').addClass("active");
