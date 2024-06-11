@@ -860,6 +860,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         
         if 'package_dict' in kwargs:
             package_dict = kwargs.get('package_dict')
+            package_data = s3.get_subform_packages()
+            if not package_data:
+                raise ValueError("No package data from json!")
             """
             {
                 'one_year_credit': {
@@ -884,7 +887,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     _amount = package_detail.get('amount')
                     pre_data = {
                         "Created_By": "ELSA VIETNAM",
-                        "Package_Name": package_name.replace("_", " ").title(),
+                        "Package_Name": package_data.get(package_name),
                         "Price": round(_price * kwargs.get('exchange_rate', 1), 2),
                         "Quantity": package_detail.get('quantity', 1),
                         "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
