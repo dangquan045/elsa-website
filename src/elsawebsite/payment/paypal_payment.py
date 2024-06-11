@@ -791,6 +791,7 @@ class PaypalNotify(NewPayPal):
                                     data=paypal_data)
         if issue is None:
             # TODO: Handle payment
+            logger.info("PayPal handle success payment directly")
             obj.handled = True
             obj.save()
             amt = float(paypal_data['mc_gross'])
@@ -826,7 +827,6 @@ class PaypalNotify(NewPayPal):
                         return HttpResponse('[done]')
                 else:
                     if _membership != membership or float(_amt) != float(amt) or _currency != currency:
-                        print(f"compare::: {_membership}: {membership}, {_amt}: {amt}, {_currency}: {currency}")
                         if not self.check_price(discount_code, currency, amt, membership):
                             obj.issue = 'incorrect first discount'
                             obj.save()
