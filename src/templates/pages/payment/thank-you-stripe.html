@@ -576,6 +576,11 @@
                 const object = localStorage?JSON.parse(localStorage.getItem("session_token")):null;
                 const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
                 const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
+
+                let pay_as_guest = window.PAY_AS_GUEST || localStorage.getItem("PAY_AS_GUEST") || false;
+                let loginOption = pay_as_guest ? 'guest' : 'account';
+                let authType = localStorage.getItem("authType") || null;
+
                 if (object != null) {
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
                     event_properties.site_code = object.page?.pageId || '';
@@ -593,6 +598,12 @@
                 }
                 if (_amount) {
                     event_properties.amount = _amount;
+                }
+                if(authType) {
+                    event_properties.auth_type = authType;
+                }
+                if(loginOption) {
+                    event_properties.login_option = loginOption;
                 }
                 if (window.AF) {
                     window.AF('pba', 'event', { 
@@ -626,6 +637,11 @@
                 const object = localStorage?JSON.parse(localStorage.getItem("session_token")):null;
                 const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
                 const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
+
+                let pay_as_guest = window.PAY_AS_GUEST || localStorage.getItem("PAY_AS_GUEST") || false;
+                let loginOption = pay_as_guest ? 'guest' : 'account';
+                let authType = localStorage.getItem("authType") || null;
+
                 if (object != null) {
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
                     event_properties.site_code = object.page?.pageId || '';
@@ -642,6 +658,12 @@
                 }
                 if (_amount) {
                     event_properties.amount = _amount;
+                }
+                if(authType) {
+                    event_properties.auth_type = authType;
+                }
+                if(loginOption) {
+                    event_properties.login_option = loginOption;
                 }
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({

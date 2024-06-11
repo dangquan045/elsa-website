@@ -67,21 +67,24 @@ var getDeviceType = () => {
     return "desktop";
 };
 
-var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null, loginOption=null) {
+var paymentEventsTracking = async function (eventName, amount=null, errorCode=null, errorMessage=null) {
     var session_token = getSessionToken();
     let userTier = session_token ? await getUserTier(): null;
     let profile = getSessionProfile();
+    let pay_as_guest = window.PAY_AS_GUEST || localStorage.getItem("PAY_AS_GUEST") || false;
+    let loginOption = pay_as_guest ? 'guest' : 'account';
+    let authType = localStorage.getItem("authType") || null;
     let code = 'free';
     let selected_package = localStorage.getItem("selected_package");
     if(userTier) code = userTier.code || 'free';
-    sendAppsFlyerEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage, loginOption);
-    sendGTMEvent(eventName, selected_package, profile.userId, code, null, amount, errorCode, errorMessage, loginOption);
+    sendAppsFlyerEvent(eventName, selected_package, profile.userId, code, authType, amount, errorCode, errorMessage, loginOption);
+    sendGTMEvent(eventName, selected_package, profile.userId, code, authType, amount, errorCode, errorMessage, loginOption);
 }
 
 var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=null, authType=null, amount=null, errorCode=null, errorMessage=null, loginOption=null) => {
     try {
         const device_type = getDeviceType();
-        const site_code = window.location.pathname.split("/")[2];
+        const site_code = window.location.pathname.split("/")[2] || window.location.pathname.split("/")[1];
         const url = new URL(window.location.href);
         const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {
@@ -128,7 +131,7 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
 var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, authType=null, amount=null, errorCode=null, errorMessage=null, loginOption=null) => {
     try {
         const device_type = getDeviceType();
-        const site_code = window.location.pathname.split("/")[2];
+        const site_code = window.location.pathname.split("/")[2] || window.location.pathname.split("/")[1];
         const url = new URL(window.location.href);
         const promocode = url.searchParams.get('promocode') || null;
         const event_properties = {

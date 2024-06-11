@@ -31,6 +31,9 @@ function selectOriginPackage(package) {
 function selectPackageGeneral(package) {
     if(window.selectPackageGeneralNew) return window.selectPackageGeneralNew(package);
     var membership = package;
+    localStorage.setItem("selected_package", membership);
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', membership);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', membership);
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
         if (typeof confirm_text != "undefined") {
@@ -189,6 +192,9 @@ function selectInfPackage(package) {
     var membership = package;
     // if (package === 'lifetime_membership') {
     // if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
+    localStorage.setItem("selected_package", membership);
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', membership);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', membership);
     if (getPackageType(package) == 'onetime') {
         $('.recurring-alert').hide();
         $('.modal-title').hide();
@@ -299,15 +305,6 @@ var showModal = function () {
     paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
     $("#elsa-payment-method").show();
-
-    var profile = getSessionProfile();
-    if(profile.type == 'login') {
-        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-        if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-    } else {
-        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-        if(window.sendGTMEvent) sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-    }
 
     var email = getSessionEmail();
     if (email) {
@@ -547,6 +544,8 @@ var getVariant = function () {
 
   //  [checkout as guest] changes when checkout popup loads
   var showCheckoutModal = function () {
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
+    
     $("#js-elsa-signup").modal('hide');
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-upgrade").modal("show");
@@ -584,6 +583,9 @@ var getVariant = function () {
   
   $(document).ready(() => {
     initAccount();
+
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     //  [checkout as guest] QA purpose - to go thorugh each variant manually
     if (window.location.href.indexOf('variant') > -1) {
   
@@ -640,9 +642,6 @@ var getVariant = function () {
       //  [checkout as guest] get variant and add it to the url 
       const variant = getVariant();
       variantAdd(variant);
-
-      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
-      if (window.sendGTMEvent) sendGTMEvent('landing_visit');
 
       if (variant === 'B') {
         $(".select-plan").on("click", showLoginModal);

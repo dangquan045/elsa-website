@@ -28,7 +28,9 @@ function selectOriginPackage(package) {
 
 function selectPackageGeneral(package) {
   var membership = package;
-  localStorage.setItem("selected_package", package);
+  localStorage.setItem("selected_package", membership);
+  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', membership);
+  if (window.sendGTMEvent) sendGTMEvent('product_click', membership);
   if(window.sendGTMEvent) sendGTMEvent(package+'-selected');
   if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
       $('.recurring-alert').hide();
@@ -311,15 +313,6 @@ var afterLoginCallback = async function () {
   } else if (code == 'pro' || code == 'premium') {
       redirectToProfilePage();
   }
-
-  var profile = getSessionProfile();
-  if(profile.type == 'login') {
-      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-      if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-  } else {
-      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-      if(window.sendGTMEvent) sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-  }
 }
 
 var setLoadingStatus = function (loading) {
@@ -499,6 +492,8 @@ var urlVariant = function () {
 }
 
 $(document).ready(() => {
+  if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+  if (window.sendGTMEvent) sendGTMEvent('landing_visit');
   //  [checkout as guest] QA purpose - to go thorugh each variant manually
   if (window.location.href.indexOf('variant') > -1) {
 
@@ -550,9 +545,6 @@ $(document).ready(() => {
     //  [checkout as guest] get variant and add it to the url
     const variant = getVariant();
     variantAdd(variant);
-
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
-    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
 
     //  [checkout as guest] show modals based on variants
     if (variant === 'B') {
