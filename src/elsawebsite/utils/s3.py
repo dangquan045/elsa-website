@@ -99,6 +99,13 @@ def currency_ratio():
             except:
                 raise
 
+def get_subform_packages():
+    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
+        try:
+            package_data = json.load(_data)
+        except:
+            package_data = None
+    return package_data
 
 class Converter:
     def convert_to_usd(self, amount, currency='usd'):

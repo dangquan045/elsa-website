@@ -93,10 +93,11 @@ class VNPaymentFailCases(View):
         return render(request, self._template, context)
     
     def post(self, request):
+        query = request.POST.get('query', '')
         context = {
             'title': self.title,
+            'search_term': query
         }
-        query = request.POST.get('query', '')
         rows = self.query()
         rows = rows.filter(email=query)
         context['rows'] = self.process_paginator(rows, 1, 15)
