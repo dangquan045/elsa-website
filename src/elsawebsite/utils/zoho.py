@@ -619,8 +619,8 @@ def get_membership_from_subform(data_crm: dict):
         return None
 
     if len(subform_data) == 1:
+        package_subform = subform_data[0]["Package_Name"]
         if subform_data[0]["Quantity"] == 1:
-            package_subform = subform_data[0]["Package_Name"]
             return list(package_data.keys())[list(package_data.values()).index(package_subform)]
         return f'{subform_data[0]["Quantity"]} x {list(package_data.keys())[list(package_data.values()).index(package_subform)]}'
     else:
