@@ -212,7 +212,9 @@ class InfluencerView(BaseLandingView):
                 order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
 
             discount_code = prices.get('discount_code') or self.prefix
-            lead_source = catalog_json_tracking.get('LeadSource', catalog_json_tracking.get('SiteCode'))
+            lead_source = catalog_json_tracking.get('LeadSource', None)
+            if lead_source is None:
+                lead_source = catalog_json_tracking.get('SiteCode')
             context = {
                 "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
