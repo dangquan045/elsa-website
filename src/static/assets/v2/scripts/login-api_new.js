@@ -558,6 +558,30 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
     }
 }
 
+async function sendSuccessEvent(type, user_id, label) {
+    let userTier = await getUserTier();
+    let code = 'free';
+    let selected_package = localStorage.getItem("selected_package") || null;
+    if(userTier)  code = userTier.code || 'free';
+    var auth_type = 'Email';
+    if(label == 'fb') 
+        auth_type = 'Facebook';
+    else if(label == 'google') 
+        auth_type = 'Google';
+    else if(label == 'apple')
+        auth_type = 'Apple';
+    else
+        auth_type = 'Email';
+    localStorage.setItem("authType", auth_type);
+    if(type == 'login') {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', selected_package, user_id, code, auth_type);
+        if (window.sendGTMEvent) sendGTMEvent('on_login_successfull', selected_package, user_id, auth_type);
+    } else {
+        if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('af_complete_registration', selected_package, user_id, code, auth_type);
+        if (window.sendGTMEvent) sendGTMEvent('af_complete_registration', selected_package, user_id, auth_type);
+    }
+}
+
 async function update_email(session_token, email) {
     $.ajax({
         url: `${be_api}/user/api/v1/account/email`,
@@ -731,6 +755,7 @@ function handleBE2xx(response, type, data, email, event, label) {
         try {
             amplitudeEvent(_email, event, label)
             productAmplitudeEvent(event, label, null, user_id)
+            sendSuccessEvent(type, user_id, label);
         } catch (error) {
             slog('error', error.message);
         }
@@ -1035,8 +1060,8 @@ var showLoginMessageModal = function (type, message) {
 
 var onSubmitLogin = function (token) {
     // const email = document.getElementById('login_email').value;
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', null, null, null, 'Email');
-    if (window.sendGTMEvent) sendGTMEvent('start_login', null, null, null, 'Email');
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Email');
+    if (window.sendGTMEvent) sendGTMEvent('start_login', localStorage.getItem("selected_package") || null, null, null, 'Email');
     submitGetTokenRequest("login", "/api/login", {
         password: document.getElementById('login_password').value,
         username: '',
@@ -1052,6 +1077,8 @@ var onSubmitLogin = function (token) {
 
 var onSubmitSignUp = function (token) {
     // const email = document.getElementById('login_email').value;
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Email');
+    if (window.sendGTMEvent) sendGTMEvent('start_signup', localStorage.getItem("selected_package") || null, null, null, 'Email');
     submitGetTokenRequest("signup", "/api/signup", {
         password: document.getElementById('signup_password').value,
         username: document.getElementById('signup_username').value,

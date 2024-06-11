@@ -41,6 +41,10 @@ function getNextSubscriptionDate(package) {
 }
 function selectPackageGeneralNew(package) {
     var membership = package;
+    localStorage.setItem("selected_package", membership);
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', membership);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', membership);
+    
     try {
         window.membership_ = membership;
         // Safe to redeclare membership_ later (JS)
@@ -55,7 +59,7 @@ function selectPackageGeneralNew(package) {
 
         $("#only-stripe-payment-method-label").hide();
         $("#all-payment-method-label").show();
-        
+
         $("#elsa-paypal-option-btn").show();
         $("#elsa-stripe-option-btn").css("max-width", "");
         $("#elsa-stripe-option-btn").css("width", "");
