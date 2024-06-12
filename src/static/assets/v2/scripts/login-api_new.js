@@ -625,6 +625,7 @@ function callWebApi(type, url, data, email, event, label) {
                 setLoadingStatus(false);
                 saveSessionInfo(response.session_token, response.user_id, _email, type);
                 productAmplitudeEvent(event, label, null, response.user_id)
+                sendSuccessEvent(type, response.user_id, label);
                 afterLoginCallback();
             } catch (err) {
                 slog('error', err.message);
@@ -732,6 +733,13 @@ function callBackendApi(type, url, data, email, event, label) {
     });
 }
 function handleBE2xx(response, type, data, email, event, label) {
+    let _email = response.profile?.email || '';
+    let user_id = response.profile?.external_id || '';
+    try {
+        sendSuccessEvent(type, user_id, label);
+    } catch (error) {
+        slog('error', error.message);
+    }
     if (type=='signup' && !response.session) return callBackendApi('login', document.getElementById('login_url').value, data, email, event, label);
     setLoadingStatus(false);
     try {
@@ -741,8 +749,6 @@ function handleBE2xx(response, type, data, email, event, label) {
             'label': label
         });
         // console.log(response);
-        let _email = response.profile?.email || '';
-        let user_id = response.profile?.external_id || '';
         if (email && !_email) {
             update_email(response.session, email)
             _email = email
@@ -755,7 +761,6 @@ function handleBE2xx(response, type, data, email, event, label) {
         try {
             amplitudeEvent(_email, event, label)
             productAmplitudeEvent(event, label, null, user_id)
-            sendSuccessEvent(type, user_id, label);
         } catch (error) {
             slog('error', error.message);
         }
