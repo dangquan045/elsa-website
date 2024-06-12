@@ -344,7 +344,7 @@ var getVariant = function () {
 
   var showCheckoutModal = function () {
     if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
-    
+
     $("#js-elsa-signup").modal('hide');
     $("#checkout-as-guest-modal").modal("hide");
     $("#js-elsa-upgrade").modal("show");
@@ -382,8 +382,6 @@ var getVariant = function () {
   $(document).ready(() => {
     initAccount();
 
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
-    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     // QA purpose
     if (window.location.href.indexOf('variant') > -1) {
   
@@ -439,6 +437,9 @@ var getVariant = function () {
 
       const variant = getVariant();
       variantAdd(variant);
+
+      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+      if (window.sendGTMEvent) sendGTMEvent('landing_visit');
 
       if (variant === 'B') {
         $(".select-plan").on("click", showLoginModal);
