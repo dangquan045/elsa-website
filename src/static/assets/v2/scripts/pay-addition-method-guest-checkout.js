@@ -584,8 +584,6 @@ var getVariant = function () {
   $(document).ready(() => {
     initAccount();
 
-    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
-    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     //  [checkout as guest] QA purpose - to go thorugh each variant manually
     if (window.location.href.indexOf('variant') > -1) {
   
@@ -642,6 +640,9 @@ var getVariant = function () {
       //  [checkout as guest] get variant and add it to the url 
       const variant = getVariant();
       variantAdd(variant);
+
+      if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+      if (window.sendGTMEvent) sendGTMEvent('landing_visit');
 
       if (variant === 'B') {
         $(".select-plan").on("click", showLoginModal);
