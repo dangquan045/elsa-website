@@ -266,6 +266,14 @@ def get_lead_by_lead_id(lead_id):
     response = requests.get(url, headers=headers)
     return response.text
 
+@fake_zoho
+def search_deal_by_lead_id(lead_id):
+    token = get_zoho_token()
+    url = f"/crm/v2/Deals/search?page=1&per_page=200&criteria=crm_lead_id:equals:{lead_id}"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    response = requests.get(url, headers=headers)
+    return response.text
+
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):

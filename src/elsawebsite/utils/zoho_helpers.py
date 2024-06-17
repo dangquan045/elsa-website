@@ -119,7 +119,7 @@ def deal_tracking_mapper(deal_dict_data):
         raise ValueError('lead_dict_data must be dict')
 
     deal_out_put = {
-        "Phone": deal_dict_data.get("Phone_number", ""),
+        "Phone_number": deal_dict_data.get("Phone_number", ""),
         "Email": deal_dict_data.get("Email", ""),
         "Package_Name": deal_dict_data.get("Package_sold", ""),
         "Discount_Code": deal_dict_data.get("Discount_Code", ""),
