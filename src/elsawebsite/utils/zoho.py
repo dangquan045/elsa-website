@@ -945,7 +945,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                 "Payment_method": payment_method,
                                 "Amount": int(amount),
                                 "Code": str(code),
-                                "crm_lead_id": str(record_id),
                                 **data_tracking_map
                             }]}
 
