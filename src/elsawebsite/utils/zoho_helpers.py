@@ -127,6 +127,7 @@ def deal_tracking_mapper(deal_dict_data):
         "Discount_Code": deal_dict_data.get("Discount_Code", ""),
         "Discount_Code_Selling_Price": deal_dict_data.get("Discount_Code_Selling_Price", ""),
         "Promotions": deal_dict_data.get("Promotions", ""),
+        "Lead_Source": deal_dict_data.get("Lead_Source", ""),
         "UTM_Source": deal_dict_data.get("UTM_Source", ""),
         "UTM_Medium": deal_dict_data.get("UTM_Medium", ""),
         "UTM_Campaign": deal_dict_data.get("UTM_Campaign", ""),
