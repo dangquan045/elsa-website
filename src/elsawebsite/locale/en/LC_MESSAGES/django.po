@@ -1711,9 +1711,8 @@ msgstr ""
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr ""
 
-#, fuzzy
-msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\nRedeem it before it expires in ..."
-msgstr ""
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgstr "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
 
 msgid "off"
 msgstr "off"
@@ -2940,7 +2939,7 @@ msgid "Start your free %(trial_days)s days"
 msgstr ""
 
 msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
-msgstr ""
+msgstr "Copyright ©%(year)s ELSA. All rights reserved"
 
 #, fuzzy
 msgid "This email address is already linked to a Google account. Please login via Google."
@@ -2957,6 +2956,9 @@ msgstr ""
 #, fuzzy
 msgid "Congratulations on starting your journey to improve your English speaking skills with ELSA!"
 msgstr ""
+
+msgid "Back to top"
+msgstr "Back to Top"
 
 #, fuzzy
 msgid "Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\"> see the instruction here.</a>"
@@ -2998,13 +3000,11 @@ msgstr ""
 msgid "HURRY UP!"
 msgstr ""
 
-#, fuzzy
 msgid "From Satisfied"
-msgstr ""
+msgstr "From Satisfied"
 
-#, fuzzy
 msgid "By Global Learners"
-msgstr ""
+msgstr "By Global Learners"
 
 #, fuzzy
 msgid "Why ELSA Premium?"
@@ -3041,6 +3041,9 @@ msgstr "Proceed and create an account later."
 
 msgid "Continue as Guest"
 msgstr "Continue as Guest"
+
+msgid "Checkout as a Guest"
+msgstr "Checkout as a Guest"
 
 msgid "Sign in to your account"
 msgstr "Sign in to your account"
@@ -3086,3 +3089,53 @@ msgstr "Edit email"
 
 msgid "Why do we need your email?"
 msgstr "Why do we need your email?"
+msgid "<span>Pro</span> benefits to meet basic learning needs"
+msgstr "<span>Pro</span> benefits to meet basic learning needs"
+
+msgid "Develop your communication skills with <span>Speech Analyzer</span>"
+msgstr "Develop your communication skills with <span>Speech Analyzer</span>"
+
+msgid "Voice-enabled role-play <span>NEW</span>"
+msgstr "Voice-enabled role-play <span>NEW</span>"
+
+msgid "Unlimited"
+msgstr "Unlimited"
+
+msgid "Realistic speaking practice <span>NEW</span>"
+msgstr "Realistic speaking practice <span>NEW</span>"
+
+msgid "Thousands of bite-sized lessons on various skills and topics"
+msgstr "Thousands of bite-sized lessons on various skills and topics"
+
+msgid "Daily recommended practice"
+msgstr "Daily recommended practice"
+
+msgid "Progress tracking & rewards"
+msgstr "Progress tracking & rewards"
+
+msgid "Guided practice for interviews, presentations, and exams"
+msgstr "Guided practice for interviews, presentations, and exams"
+
+msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+msgstr "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+
+msgid "\"Create your own scenario\" feature <span>NEW</span>"
+msgstr "\"Create your own scenario\" feature <span>NEW</span>"
+
+msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+msgstr "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+
+msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+msgstr "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+
+msgid "Claim My Offer"
+msgstr "Claim My Offer"
+
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
+msgstr "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
+
+msgid "coupon"
+msgstr "COUPON"
+
+msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgstr "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."

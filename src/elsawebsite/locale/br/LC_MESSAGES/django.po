@@ -3036,6 +3036,9 @@ msgstr "Prossiga e crie uma conta mais tarde."
 msgid "Continue as Guest"
 msgstr "Continuar como convidado"
 
+msgid "Checkout as a Guest"
+msgstr "Finalizar compra como convidado"
+
 msgid "Sign in to your account"
 msgstr "Faça login na sua conta"
 
