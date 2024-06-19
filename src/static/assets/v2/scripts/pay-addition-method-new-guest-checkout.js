@@ -418,30 +418,30 @@ var getVariant = function () {
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showGuestEmailModal);
         $(".email-back").on("click", showLoginPopup);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", hideLoginModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", hideLoginModal);
   
       } else if (window.location.href.indexOf('variant=C') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
         $(".continue-to-checkout").on("click", continueToCheckout);
         $(".email-back").on("click", showGuestModal);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", showGuestModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", showGuestModal);
   
       } else if (window.location.href.indexOf('variant=D') > -1) {
         $(".select-plan").on("click", showLoginModal);
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showCheckoutModal);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", hideLoginModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", hideLoginModal);
   
       } else if (window.location.href.indexOf('variant=E') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showCheckoutModal);
         $(".continue-to-checkout").on("click", continueToCheckout);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", showGuestModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", showGuestModal);
 
       } else {
         if (STRIPE_VERSION == 'v2') {
@@ -453,8 +453,8 @@ var getVariant = function () {
         } else {
             $(".select-plan").on("click", showLoginModal);
         }
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", hideLoginModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", hideLoginModal);
       }
       // QA purpose
 
@@ -474,30 +474,30 @@ var getVariant = function () {
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showGuestEmailModal);
         $(".email-back").on("click", showLoginPopup);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", hideLoginModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", hideLoginModal);
   
       } else if (variant === 'C') {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
         $(".continue-to-checkout").on("click", continueToCheckout);
         $(".email-back").on("click", showGuestModal);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", showGuestModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", showGuestModal);
   
       } else if (variant === 'D') {
         $(".select-plan").on("click", showLoginModal);
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showCheckoutModal);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", hideLoginModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", hideLoginModal);
   
       } else if (variant === 'E') {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showCheckoutModal);
         $(".continue-to-checkout").on("click", continueToCheckout);
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", showGuestModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", showGuestModal);
 
       } else {
         if (STRIPE_VERSION == 'v2') {
@@ -509,8 +509,8 @@ var getVariant = function () {
         } else {
             $(".select-plan").on("click", showLoginModal);
         }
-        $("body").on(".signup-back", "click", showLoginPopup);
-        $("body").on(".login-back", "click", hideLoginModal);
+        $("body").on("click", ".signup-back", showLoginPopup);
+        $("body").on("click", ".login-back", hideLoginModal);
       }
     
     }
