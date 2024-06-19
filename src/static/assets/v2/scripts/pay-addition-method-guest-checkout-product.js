@@ -406,7 +406,7 @@ var setCookie =  function (name, value, days) {
 var showGuestModal = function () {
   var session_token = getSessionToken();
   if (session_token && !PAY_AS_GUEST) {
-    goToCheckoutPage();
+    afterLoginCallback();
     return;
   }
   $("#checkout-as-guest-modal").modal("show");
@@ -455,8 +455,9 @@ var showCheckoutModal = function () {
 
 //  [checkout as guest] changes when checkout page loads
 var checkoutPageActions = function () {
-  window.PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST')
-  if (window.PAY_AS_GUEST === 'true') {
+
+  window.PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST') === 'false'? false : true;
+  if (window.PAY_AS_GUEST) {
     $('.note').removeClass('hidden');
     $('#submit-stripe').attr('disabled', true);
     $('#email').val('');
@@ -570,7 +571,8 @@ $(document).ready(() => {
     const variant = getVariant();
     variantAdd(variant);
 
-    $('#change2-signup-btn').on('click', showSignupContianer);
+    $('#change2-signup-btn').on('click', showSignupContainer);
+    $('#change2-login-btn').on('click', showLoginPopup);
 
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
