@@ -352,9 +352,6 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
   return email
 }
 
-
-let popup = 'login';
-
 //  [checkout as guest] function to set variable for ab test and store it in cookie for 30 days - this will enable 20% users for each ab test variant
 var getVariant = function () {
   const abVariant = getCookie('ab_variant');
@@ -409,6 +406,7 @@ var showGuestModal = function () {
     afterLoginCallback();
     return;
   }
+  hideLoginModal();
   $("#checkout-as-guest-modal").modal("show");
 
   if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('faster_checkout', localStorage.getItem("selected_package") || null);
