@@ -895,7 +895,7 @@
         };
 
         var getUserToken = function () {
-            var PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST') || false;
+            var PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST') === 'false'? false : true;
             var object = JSON.parse(localStorage.getItem("session_token"));
             if (object) {
                 var msg = object.value + ' ' + Date.now();
