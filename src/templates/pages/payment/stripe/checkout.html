@@ -267,12 +267,13 @@
             t.find(".item.active").removeClass("active");
             $(".item").filter('[data-type="' + e + '"]').addClass("active");
             var email = getSessionEmail();
-            if (email) {
+            if (email && email !== 'undefined') {
                 $("#js-elsa-upgrade #email").val(email)
                 $("#email-form-group").hide()
                 $('.header-text .email').text(email)
             } else {
-                $("#email-form-group").show()
+                $("#email-form-group").show();
+                $("#js-elsa-upgrade #email").val('');
             }
             $('#js-elsa-upgrade .modal-title').text("{%trans 'Start your free' %} " + trial_days + " {%trans 'days' %}");
             $('#sub-title-label').text("{%trans 'Your plan after' %} " + trial_days + "{%trans '-day free trial' %}");
