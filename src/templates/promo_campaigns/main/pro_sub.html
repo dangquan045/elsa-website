@@ -274,11 +274,11 @@
   var media_source_app = query_media_source_app?query_media_source_app:default_media_source_app;
 </script>
 
-{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+{% if (configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product) or (query_json and query_json.for_qa_only)  %}
   <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310752">
 {% endif %}
 <!-- Modal Login-->
-{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+{% if (configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product) or (query_json and query_json.for_qa_only)  %}
   {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
 
   {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
