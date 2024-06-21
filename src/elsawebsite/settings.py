@@ -581,6 +581,7 @@ PAYOO_API = os.getenv('PAYOO_API', 'https://www.payoo.vn/v2/paynow/order/create'
 
 # ZOHO CRM CREDS
 ZOHO_CRM_BASE_URL = os.getenv('ZOHO_CRM_BASE_URL', 'https://www.zohoapis.com/crm/v2/')
+ZOHO_CRM_V6_BASE_URL = os.getenv('ZOHO_CRM_V6_BASE_URL', 'https://www.zohoapis.com/crm/v6/')
 ZOHO_CRM_AUTHORIZE_URL = os.getenv('ZOHO_CRM_AUTHORIZE_URL', 'https://accounts.zoho.com/oauth/v2')
 ZOHO_CRM_REFRESH_TOKEN_URL = os.getenv('ZOHO_CRM_REFRESH_TOKEN_URL', 'https://accounts.zoho.com/oauth/v2/token')
 ZOHO_CRM_REDIRECT_URI = os.getenv('ZOHO_CRM_REDIRECT_URI', 'https://www.elsaspeak.com/appspecial')

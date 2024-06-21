@@ -11,7 +11,7 @@ from elsawebsite.utils import s3
 from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
 from elsawebsite.elsa_dw.zoho.auth import token_updater
 from elsawebsite import settings
-from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
+from elsawebsite.elsa_dw.zoho.crm.v6.client import CRMClient
 from helper import profile as pf
 from . import zoho_fake, zoho_v1, zoho_helpers
 # from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, save_maillist_to_db, is_disposable
@@ -753,9 +753,16 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
     quantity_dict = break_quantity_memberships(quantity_package)
 
     QUANTITY_PACKAGE = {}
-    SUBFORM_DATA = {
-        "Order_Information" : []
-    }
+    SUBFORM_DATA = {}
+    subform_api_name = "Order_Information"
+
+    if _type == "DEAL":
+        subform_api_name = "Order_info_by_products"
+
+    SUBFORM_DATA[subform_api_name] = []
+
+    # Caused version 6, we need to clear subform data before update if not it will be appended more rows
+    crm_update_record(record_id=record_id, data={"data": [{**SUBFORM_DATA}]}, module=_type)
 
     if quantity_check and amount_dict:
         QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
@@ -775,7 +782,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
             "Quantity": quantity,
             "Total_Amount": amount
         }
-        SUBFORM_DATA["Order_Information"].append(pre_data)
+        SUBFORM_DATA[subform_api_name].append(pre_data)
 
     data = {
         "data": [{**field_value, **QUANTITY_PACKAGE, **SUBFORM_DATA}],
@@ -841,7 +848,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         """
         Close Won a lead
         """
-        logger.warning(f'convert_lead_to_deal {record_id}')
         voucher_code = ', '.join(voucher_list)
         code = voucher_code
         SUBFORM_DATA = None
@@ -851,6 +857,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         _data = {
             "Payment_method": payment_method,
             "Deal_Name": deal_name,
+            "Phone_number": kwargs.get("phone"),
+            "Email": kwargs.get("email"),
             "Amount": int(amount),
             "Code": str(code),
             "voucher_code": str(voucher_code),
@@ -864,7 +872,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             if not package_data:
                 raise ValueError("No package data from json!")
             """
-            {
+            package_data = {
                 'one_year_credit': {
                     'quantity': 1, 
                     'price': 1800, 
@@ -874,7 +882,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     'product_type': 'ELSA_SPEAK', 
                     'usd': 54.58, 
                     'usd_ratio': 32.976498
-                }
+                },
+                ...
             }
             """
             if len(package_dict) > 0:
@@ -905,6 +914,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         }
         data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": payment_method}]}
         if SUBFORM_DATA is not None and SUBFORM_DATA.get("Order_Information"):
+            crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
             data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA.get("Order_Information")
 
         crm_client = crm_client_handler()
@@ -918,11 +928,11 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
             crm_client = crm_client_handler(refresh=True)
             response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-            deal_id = json.loads(response.text)['data'][0]['Deals']
+            deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
             update_deal_on_zoho(deal_id, voucher_list, **kwargs)
 
         elif response.status_code == 200:
-            deal_id = json.loads(response.text)['data'][0]['Deals']
+            deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
             update_deal_on_zoho(deal_id, voucher_list, **kwargs)
             logger.info(f"lead record {record_id} is converted.")
 
@@ -961,7 +971,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 except Exception as e:
                     raise e
         else:
-            logger.error(f'Convert_lead_to_deal::: {record_id} - {response.status_codes} {response.text}')
+            logger.error(f'Convert_lead_to_deal failed::: {record_id} - {response.status_codes} {response.text}')
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
 

@@ -53,7 +53,7 @@ def get_token_simple_way():
 class TokenHandler(metaclass=Singleton):
 
     def __attrs_post_init__(self):
-        self.base_url: str = settings.ZOHO_CRM_BASE_URL
+        self.base_url: str = settings.ZOHO_CRM_V6_BASE_URL
         self.base_auth_url: str = settings.ZOHO_CRM_REFRESH_TOKEN_URL
         self.redirect_uri: str = settings.ZOHO_CRM_REDIRECT_URI
         self.scope: str = settings.ZOHO_CRM_SCOPE

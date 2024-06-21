@@ -5,7 +5,7 @@ import pendulum
 
 from elsawebsite import settings
 from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
-from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
+from elsawebsite.elsa_dw.zoho.crm.v6.client import CRMClient
 from elsawebsite.utils.zoho import update_crm_fields
 from helper import profile as pf
 from .zoho_helpers import create_gspread_client
