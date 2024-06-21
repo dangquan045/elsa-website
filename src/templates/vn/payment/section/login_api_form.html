@@ -2,11 +2,15 @@
 {% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
+{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product or query_json and query_json.for_qa_only  %}
+  {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
 
-{% if configuration_global and configuration_global.release and configuration_global.release.show_google_and_apple_login %}
+  {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+
+  {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+
+{% elif configuration_global and configuration_global.release and configuration_global.release.show_google_and_apple_login %}
 	{% include "promo_campaigns/section/login_api_form.html" %}
-{% elif query_json and query_json.for_qa_only %}
-    {% include "promo_campaigns/section/login_api_form.html" %}
 {% else %}  
 <style>
     .grecaptcha-badge { visibility: hidden; }
