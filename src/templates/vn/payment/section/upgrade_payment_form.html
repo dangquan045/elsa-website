@@ -5,7 +5,7 @@
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product or query_json and query_json.for_qa_only  %}
 
   {% include "promo_campaigns/section/checkout_as_guest/upgrade_payment_form.html" %}
-  
+
 {% else %}
 
 <style>
@@ -487,3 +487,5 @@
         </div>
     </div>
 </div>
+
+{% endif %}
