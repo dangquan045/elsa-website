@@ -29,6 +29,8 @@ function selectOriginPackage(package) {
 function selectPackageGeneral(package) {
     var membership = package;
     localStorage.setItem("selected_package", package);
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', membership);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', membership);
     if(window.sendGTMEvent) sendGTMEvent(package+'-selected');
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
         $('.recurring-alert').hide();
@@ -307,15 +309,6 @@ var afterLoginCallback = async function () {
     } else if (code == 'pro' || code == 'premium') {
         redirectToProfilePage();
     }
-
-    var profile = getSessionProfile();
-    if(profile.type == 'login') {
-        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-        if(window.sendGTMEvent) sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-    } else {
-        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
-        if(window.sendGTMEvent) sendGTMEvent('on_signup_successfull', null, profile.userId ,code, profile.type);
-    }
 }
 
 var setLoadingStatus = function (loading) {
@@ -357,6 +350,8 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
 
 
 $("document").ready(function () {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     $(".select-plan").on("click", showLoginModal);
 });
 

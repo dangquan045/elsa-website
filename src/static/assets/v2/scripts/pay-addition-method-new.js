@@ -47,7 +47,7 @@ var showModal = function () {
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
-    paymentEventsTracking('payment_load');
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 
     var email = getSessionEmail();
@@ -137,14 +137,6 @@ var afterLoginCallback = async function () {
         }
         redirectToProfilePage();
     }
-    var profile = getSessionProfile();
-    if(profile.type == 'login') {
-        sendAppsFlyerEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-        sendGTMEvent('on_login_successfull', null, profile.userId ,code, profile.type);
-    } else {
-        sendAppsFlyerEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-        sendGTMEvent('af_complete_registration', null, profile.userId ,code, profile.type);
-    }
 }
 
 function redirectToProfilePage() {
@@ -209,7 +201,7 @@ var showPayWithAccountModal = function () {
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
 
     $('#email').val(USER_EMAIL);
-    paymentEventsTracking('payment_load');
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 };
 
@@ -265,8 +257,8 @@ var initAccount = function () {
 }
 
 $("document").ready(function () {
-    sendAppsFlyerEvent('landing_visit');
-    sendGTMEvent('landing_visit');
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     initAccount();
     if (STRIPE_VERSION == 'v2') {
         if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
