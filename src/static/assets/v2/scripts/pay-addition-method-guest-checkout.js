@@ -302,7 +302,7 @@ var showModal = function () {
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
-    paymentEventsTracking('payment_load');
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
     $("#elsa-payment-method").show();
 
@@ -399,7 +399,7 @@ var showPayWithAccountModal = function () {
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
 
     $('#email').val(USER_EMAIL);
-    paymentEventsTracking('payment_load');
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 };
 

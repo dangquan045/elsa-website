@@ -139,6 +139,16 @@
 
     {% include "promo_campaigns/section/checkout_as_guest/upgrade_payment_form.html" %}
 
+{% elif query_json and query_json.for_qa_only %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/upgrade_payment_form.html" %}
+
 {% else %}
 
     {% include "vn/payment/section/login_api_form.html" %}
