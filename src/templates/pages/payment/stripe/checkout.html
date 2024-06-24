@@ -334,6 +334,8 @@
             const payAsGuest = localStorage.getItem('PAY_AS_GUEST');
             if (payAsGuest === 'false' || payAsGuest === null) {
                 checkStripe();
+            } else {
+                window.PAY_AS_GUEST = true;
             }
             var t = $("#js-elsa-plan");
             t.find(".item.active").removeClass("active");
