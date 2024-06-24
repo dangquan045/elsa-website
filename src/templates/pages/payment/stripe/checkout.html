@@ -331,12 +331,7 @@
                 e = $(this).attr('data-type');
             }
             paypal(e);
-            const payAsGuest = localStorage.getItem('PAY_AS_GUEST');
-            if (payAsGuest === 'false' || payAsGuest === null) {
-                checkStripe();
-            } else {
-                window.PAY_AS_GUEST = true;
-            }
+            if (window.PAY_AS_GUEST === false) checkStripe();
             var t = $("#js-elsa-plan");
             t.find(".item.active").removeClass("active");
             $(".item").filter('[data-type="' + e + '"]').addClass("active");
@@ -428,6 +423,12 @@
         }
         
         $("document").ready(function () {
+            const payAsGuest = localStorage.getItem('PAY_AS_GUEST');
+            if (payAsGuest === 'true') {
+                window.PAY_AS_GUEST = true;
+            } else {
+                window.PAY_AS_GUEST = false;
+            }
             renderPackageSelector();
             $('#stripe-form input[name="item_name"]').val(membership);
             $("#package-form select").val(membership).change();

@@ -225,7 +225,11 @@ var goToCheckoutPage = function() {
       base_payment_url = 'https://elsaspeak.com'
   }
   // base_payment_url = 'http://localhost:5000'
-  membershipSelected = $('#paypal-form input[name="item_name"]').val();;
+  membershipSelected = $('#paypal-form input[name="item_name"]').val();
+  // if current url contains for_qa_only=true param please apppend it to the checkout url
+  if (window.location.href.indexOf('for_qa_only=true') > -1) {
+      membershipSelected += '&for_qa_only=true';
+  }
   var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected + '&variant=' + urlVariant();
   location.href = url
 }
