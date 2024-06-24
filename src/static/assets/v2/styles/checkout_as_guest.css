@@ -1,0 +1,736 @@
+.modal {
+    overflow: scroll !important;
+}
+.modal-backdrop {
+    display: block !important;
+}
+
+/* checkout guest popup */
+.checkout-as-guest .modal-dialog {
+    max-width: 480px !important;
+    margin: 8.75rem auto;
+}
+.checkout-as-guest .modal-content {
+    border-radius: 24px;
+    display: flex;
+    max-width: 480px;
+    padding: var(--Spacing-6, 24px) 40px 40px 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--Spacing-6, 24px);
+    box-sizing: border-box;
+}
+.checkout-as-guest .modal-header {
+    justify-content: center;
+    border: none;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.checkout-as-guest .modal-title {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px; /* 125% */
+    letter-spacing: 0.48px;
+    margin-top: 24px;
+}
+.checkout-as-guest .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--Spacing-6, 24px);
+    width: 100%;
+    padding: 0;
+}
+.checkout-as-guest .modal-body div {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+.checkout-as-guest .modal-body .continue-as-guest-main {
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    padding: 2px;
+    border-radius: 24px;
+    width: 100%;
+    height: 52px;
+}
+.checkout-as-guest .modal-body .continue-as-guest-main div {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    height: 52px;
+}
+.checkout-as-guest .modal-body div:nth-child(2) {
+    align-items: center;
+}
+.checkout-as-guest .modal-body div hr {
+    background: #D7D6D6;
+    width: 100%;
+    height: 1px;
+    position: absolute;
+    top: 10px;
+    margin: 0;
+    opacity: 0.3;
+}
+.checkout-as-guest .modal-body div .or {
+    color: var(--light-neutral-typography-content-icons-tertiary, #8F8EA1) !important;
+    /* Speech Analyzer -> SF Pro/Label -> Med */
+    font-family: "SF Pro Display";
+    font-size: 14px !important;
+    font-style: normal;
+    font-weight: 500 !important;
+    line-height: 24px !important; /* 171.429% */
+    text-align: center;
+    background: white;
+    z-index: 9;
+    width: 32px;
+}
+.checkout-as-guest .modal-body div p:first-child {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 32px; /* 133.333% */
+    letter-spacing: 0.36px;
+    margin: 0;
+    white-space: nowrap;
+}
+.checkout-as-guest .modal-body div p:nth-child(2) {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 150% */
+    letter-spacing: 0.24px;
+}
+.checkout-as-guest .modal-body div .btn-primary {
+    display: flex;
+    height: 52px;
+    padding: var(--Spacing-4, 16px);
+    justify-content: center;
+    align-items: center;
+    gap: 12.235px;
+    align-self: stretch;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    color: var(--colors-basic-light, #FFF);
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px; /* 88.889% */
+    box-sizing: border-box ;
+}
+.checkout-as-guest .modal-body div .btn-secondary {
+    display: flex;
+    height: 48px;
+    padding: var(--Spacing-4, 16px);
+    justify-content: center;
+    align-items: center;
+    gap: 12.235px;
+    align-self: stretch;
+    border-radius: var(--Spacing-6, 24px);
+    border: none;
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px; /* 88.889% */
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    box-sizing: border-box;
+}
+.checkout-as-guest .modal-header button.close {
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+    top: 32px;
+    right: 28px;
+    position: absolute;
+}
+@media screen and (max-width: 480px){
+    .checkout-as-guest .modal-content {
+        padding: 24px 16px 16px 16px;
+        gap: var(--Spacing-6, 16px);
+        max-width: 343px;
+        margin: auto;
+    }
+    .checkout-as-guest .modal-dialog {
+        max-width: 343px;
+    }
+    .checkout-as-guest .modal-title {
+        font-size: 22px;
+        line-height: 28px;
+    }
+    .checkout-as-guest .modal-body {
+        gap: var(--Spacing-6, 16px);
+    }
+    .checkout-as-guest .modal-body div p:first-child {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    .checkout-as-guest .modal-body div p:nth-child(2) {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .checkout-as-guest .modal-body div .btn-primary {
+        font-size: 16px;
+        line-height: 16px;
+    }
+    .checkout-as-guest .modal-body div .btn-secondary {
+        font-size: 16px;
+        line-height: 16px;
+    }    
+}
+
+/* checkout emial popup */
+.guest-email .modal-dialog {
+    max-width: 560px !important;
+    margin: 4.75rem auto;
+}
+.guest-email .modal-content {
+    border-radius: 24px;
+    display: flex;
+    max-width: 560px;
+    padding: var(--Spacing-6, 24px) 40px 40px 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--Spacing-6, 24px);
+    box-sizing: border-box;
+}
+.guest-email .modal-header {
+    justify-content: center;
+    border: none;
+    padding: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+}
+.guest-email h5 {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px; /* 125% */
+    letter-spacing: -1px;
+}
+.guest-email .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--Spacing-6, 24px);
+    width: 100%;
+    padding: 0;
+}
+.guest-email .modal-body .note {
+    display: flex;
+    flex-direction: row !important;
+    gap: 8px;
+}
+.guest-email .modal-body .note p {
+    color: var(--light-colour-typography-content-icons-warning, var(--Color-Secondary-Orange-500, #FF9500));
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.24px;
+    margin-bottom: 8px;
+}
+.guest-email .modal-body .form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+.guest-email .modal-body .form-group label {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    /* Speech Analyzer -> SF Pro/Button 2 -> Med */
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px; /* 114.286% */
+}
+.guest-email .modal-body .form-group input {
+    display: flex;
+    padding: 12px var(--Spacing-4, 16px);
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: var(--Spacing-1, 4px);
+    border: 1px solid var(--light-neutral-border-stroke-primary, #D7D6D6);
+    background: var(--Grayscalse-Surface-Subtle, #F6F7F8);
+    height: auto;
+    box-sizing: border-box;
+}
+.guest-email .modal-body .form-group input::placeholder {
+    color: var(--light-neutral-typography-content-icons-tertiary, #8F8EA1);
+    /* Speech Analyzer -> SF Pro/Body -> Med */
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 150% */
+}
+.guest-email .modal-body .form-group input:focus {
+    border: 1px solid var(--Gradient-08, #29F4FF);
+}
+.guest-email .modal-body .form-group input:focus-visible {
+    border: 1px solid var(--Gradient-08, #29F4FF);
+}
+.guest-email .modal-body button {
+    display: flex;
+    height: 52px;
+    padding: 12px var(--Spacing-System-spacing-lg, 20px);
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 32px;
+    background: var(--Gradients-Primary-Blue, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    color: var(--dark-neutral-typography-content-icons-primary, #FFF);
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px;
+    margin-top: 8px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+.guest-email .modal-body .info {
+    color: #007DF7;
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 171.429% */
+    letter-spacing: 0.21px;
+    display: inline-flex;
+    padding: 9px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--Primary-Subtle, #E5F2FF);
+    margin: 0;
+}
+.guest-email .modal-header button.close {
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+    top: 32px;
+    right: 28px;
+    position: absolute;
+}
+.guest-email .modal-header button.back {
+    position: absolute;
+    outline: none;
+    top: 20px;
+    left: 16px;
+    border: none;
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+}
+.guest-email .input-error {
+    border-radius: var(--Spacing-1, 4px) !important;
+    border: 2px solid var(--light-colour-border-stroke-error, #DD3F44) !important;
+    background: var(--Secondary-Error-Subtle, #FFF0EE) !important;
+}
+.guest-email .guest-email-error, .guest-email .guest-confirm-email-error {
+    color: var(--Secondary-Error-Default, #FF5656);
+    /* Speech Analyzer -> SF Pro/Button 2 -> Reg */
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+    margin: 0;
+    margin-top: 8px;
+}
+.guest-email .hidden {
+    display: none !important;
+}
+@media screen and (max-width: 560px){
+    .guest-email .modal-content {
+        padding: 24px 16px 16px 16px;
+        gap: var(--Spacing-6, 16px);
+        max-width: 343px;
+        margin: auto;
+    }
+    .guest-email .modal-dialog {
+        max-width: 343px;
+    }
+    .guest-email .modal-header {
+        gap: 16px;
+    }
+    .guest-email .modal-header img {
+        width: 100px;
+    }
+    .guest-email h5 {
+        font-size: 22px;
+        line-height: 28px;
+    }
+    .guest-email .modal-body {
+        gap: var(--Spacing-6, 16px);
+    }
+    .guest-email .modal-body .note p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .guest-email .modal-body .form-group label {
+        font-size: 14px;
+        line-height: 16px;
+    }
+    .guest-email .modal-body .form-group input {
+        padding: 12px 16px;
+        height: 40px;
+    }
+    .guest-email .modal-body .form-group input::placeholder {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .guest-email .modal-body button {
+        font-size: 14px;
+        line-height: 16px;
+        height: 44px;
+    }
+    .guest-email .modal-body .info {
+        font-size: 12px;
+        line-height: 20px;
+    }  
+    .guest-email .guest-email-error, .guest-email .guest-confirm-email-error {
+        font-size: 12px;
+        line-height: 16px;
+        margin-top: 4px;
+    }
+}
+
+
+/* login popup */
+.login-modal.modal {
+    overflow: scroll;
+}
+.login-modal .modal-dialog {
+    max-width: 520px !important;
+    width: auto !important;
+}
+.login-modal .modal-content {
+    border-radius: 16px;
+}
+.login-modal .modal-body {
+    padding: 24px 40px !important;
+}
+#js-elsa-signup .elsa-upgrade-container, #js-elsa-signin .elsa-upgrade-container {
+    width: 100% !important;
+}
+#js-elsa-signup .btn, #js-elsa-signin .btn {
+    width: 100%;
+    height: 56px;
+}
+.login-modal .forgot-password {
+    margin: 0;
+    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.login-modal .form-check {
+    margin: 0 !important;
+}
+.login-modal .form-check-label {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-weight: 500;
+    letter-spacing: 0.24px;
+}
+.login-modal .social-login-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    margin-bottom: 8px;
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+}
+.login-modal .social-login-container .screen-btn:hover {
+    background: linear-gradient(356deg, #d2d2d2 -46.11%, #ffffff 151.97%) !important;
+}
+
+.login-modal .elsa-upgrade-container .title {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: 0.48px;
+    margin: 0;
+    margin-top: 24px;
+}
+#js-elsa-signup .btn, #js-elsa-signin .btn {
+    width: 100% !important;
+    height: 52px !important;
+    font-size: 16px;
+    box-shadow: 0 0 0 0;
+}
+.login-modal .login-saperator {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-modal .login-saperator p {
+    color: var(--light-neutral-typography-content-icons-tertiary, #8F8EA1);
+    /* Speech Analyzer -> SF Pro/Label -> Med */
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 171.429% */
+    background: white;
+    z-index: 3;
+    position: relative;
+    width: 140px;
+    text-align: center;
+}
+.login-modal .login-saperator hr {
+    width: 100%;
+    height: 1px;
+    background: #D7D6D6;
+    position: absolute;
+    top: -4px;
+    z-index: 2;
+    opacity: 0.3;
+}
+
+.login-modal .form-control {
+    display: flex;
+    padding: 18px 12px 18px var(--Spacing-4, 16px);
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: 8px;
+    border: 1px solid var(--Primary-gray_3, #D6D6EA);
+    background: var(--Background-bg_3, #FBFBFD);
+    color: var(--light-neutral-typography-content-icons-secpndary, #62617C);
+    /* Speech Analyzer -> SF Pro/Button 1 -> Med */
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px; /* 100% */
+    margin: 0 !important;
+    margin-bottom: 16px !important;
+    height: 52px !important;
+    box-sizing: border-box;
+}
+
+.login-modal .form-control::placeholder {
+    color: #62617C;
+}
+.login-modal .form-control:focus {
+    border: none;
+    background: none;
+    outline: none;
+}
+.login-modal .screen-btn {
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px; /* 88.889% */
+    margin: 16px 0;
+}
+.login-modal .screen-btn:hover {
+    background: linear-gradient(356deg, #29F4FF -46.11%, #5257FF 151.97%);
+}
+.login-modal .decs {
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    text-align: center;
+    /* Speech Analyzer -> SF Pro/Body -> Med */
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 150% */
+    width: 100%;
+}
+.login-modal .decs a {
+    color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
+}
+.login-modal .checkout-as-guest-button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.login-modal .checkout-as-guest-button button {
+    border-radius: 32px;
+    border: none;
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.login-modal .modal-body .continue-as-guest-main {
+    background: var(--Gradient-08, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    padding: 2px;
+    border-radius: 24px;
+    width: 100%;
+    height: 52px;
+    margin: 16px 0 24px;
+    box-sizing: border-box;
+}
+.login-modal .modal-body .continue-as-guest-main div {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    height: 48px;
+}
+.login-modal .checkout-as-guest-button hr {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    background: #D7D6D6;
+    opacity: 0.3;
+}
+.login-modal .modal-body button.close {
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+    top: 20px;
+    right: 16px;
+}
+.login-modal .modal-body button.back {
+    position: absolute;
+    outline: none;
+    top: 20px;
+    left: 16px;
+    border: none;
+    display: inline-flex;
+    padding: 4px;
+    align-items: flex-start;
+    gap: 8px;
+    border-radius: var(--Spacing-6, 24px);
+    background: var(--light-neutral-background-surface-secondary, #EFEEEE);
+}
+.login-modal .hidden {
+    display: none !important;
+}
+
+@media screen and (max-width: 520px){
+    
+    .login-modal .social-login-container .screen-btn {
+        font-size: 12px !important;
+        height: 42px !important;
+    }
+    .login-modal .social-login-container .screen-btn img {
+        width: 18px;
+    }   
+    .login-modal .modal-body {
+        padding: 16px 24px !important;
+    }  
+    .login-modal .form-control {
+        height: 42px !important;
+        font-size: 14px !important;
+    }
+    .login-modal .decs {
+        font-size: 14px !important;
+    }
+}
+
+/* payment modal */
+.payment-modal .note {
+    display: flex;
+    flex-direction: row !important;
+    gap: 8px;
+    align-items: center;
+    color: var(--light-colour-typography-content-icons-warning, var(--Color-Secondary-Orange-500, #FF9500));
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.24px;
+    margin-bottom: 16px;
+}
+.payment-modal .email-input {
+    display: flex;
+    gap: 16px;
+}
+.payment-modal .edit-email {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    color: var(--light-neutral-typography-content-icons-primary, #1F1D44);
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0.21px;
+}
+.payment-modal .edit-email span {
+    color: var(--light-neutral-typography-content-icons-on-colour, #3CADFF);
+    font-weight: 600;
+    cursor: pointer;
+}
+.payment-modal .hidden {
+    display: none;
+}
+.payment-modal .readonly {
+    border-radius: var(--Spacing-1, 4px);
+    border: 1px solid var(--colors-graybase-gray-3, #D1D1D6);
+    background-color: #F6F7F8 !important;
+    pointer-events: none;
+}
+.payment-modal .stripe-form-group h4 {
+    color: var(--Dark, #121131);
+    font-family: "SF Pro Display";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 32px;
+}
+.payment-modal .stripe-form-group .input-error {
+    border-radius: var(--Spacing-1, 4px) !important;
+    border: 2px solid var(--light-colour-border-stroke-error, #DD3F44) !important;
+    background: var(--Secondary-Error-Subtle, #FFF0EE) !important;
+}
+.payment-modal .stripe-form-group .payment-email-error {
+    color: var(--Secondary-Error-Default, #FF5656);
+    font-family: "SF Pro Display";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    margin: 0;
+}
+/* payment modal */

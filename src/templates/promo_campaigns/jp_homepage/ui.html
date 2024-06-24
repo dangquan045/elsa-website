@@ -42,6 +42,7 @@
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184854"></script>
+    
 
     {% if extra_info.show_sa_benefit %}
     <link rel="preload" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -499,7 +500,15 @@
         {% include "pages/lang/lang_filter.css" %}
     </style>
 
+    {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
 
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310752">
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310752">
+
+    {% endif %}
 
     {% block with_image_css %}{% endblock %}
     {% block bogosa_css %}{% endblock %}
@@ -533,6 +542,10 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-NG7PJJ54');</script>
     <!-- End Google Tag Manager -->
+
+    <script>
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+    </script>
     
 </head>
 

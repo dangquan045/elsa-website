@@ -1,0 +1,496 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<style>
+    #card-error {
+        text-align: left;
+        line-height: 17px;
+        width: 100%;
+        margin-top: -0.55rem;
+        font-size: 80%;
+        color: #dc3545;
+    }
+
+    .card-box {
+        margin-bottom: 5px;
+        flex-grow: 1;
+        padding-right: 3px;
+    }
+
+    .paypal-box {
+        padding-left: 3px;
+    }
+
+    .stripe-form-group {
+        margin-bottom: 1rem;
+    }
+
+    .card-element {
+        border-radius: 4px 4px 0 0;
+        padding: 10px 10px 10px 10px;
+        display: flex;
+        border: 1px solid #d1d8e0;
+        height: 44px;
+        width: 100%;
+        background: white;
+        align-items: center;
+    }
+
+    .card-element > div {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(3px);
+    }
+
+    .card-element-error {
+        border: 1px solid #dc3545 !important;
+        color: red !important;
+    }
+
+    .card-month {
+        width: 45%;
+        border: none;
+    }
+
+    .card-year {
+        width: 45%;
+        border: none;
+    }
+
+    .card-number {
+        border: none;
+        margin: auto auto auto -15px;
+        float: left;
+    }
+
+    .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+        box-shadow: none;
+    }
+
+    .card-cvc {
+        width: 80%;
+        border: none;
+        margin: auto;
+        background-color: #ffffff00;
+    }
+
+    #card-expired, #card-cvc {
+        display: flex;
+        align-items: center;
+    }
+
+    #payment-request-button {
+        margin-bottom: 32px;
+    }
+
+    .elsa-svg {
+        background-position: 50%;
+        background-repeat: no-repeat;
+        -moz-background-size: 100% auto;
+        background-size: 100% auto;
+        display: inline-block;
+    }
+
+    /* Buttons and links */
+    #stripe-form button {
+        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+        border-radius: 28px;
+        border: 0;
+        padding: 12px 16px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: block;
+        transition: all 0.2s ease;
+        box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+        width: 100%;
+        margin-top: 24px;
+    }
+
+    #stripe-form button:hover {
+        filter: contrast(115%);
+    }
+
+    #stripe-form #submit-stripe:focus {
+        outline: none !important;
+    }
+
+    #stripe-form button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    #js-elsa-upgrade .active {
+        border: 3px solid #00c0fe;
+        background-color: #f1fbff;
+    }
+
+    .elsa-upgrade-error {
+        text-align: center;
+        color: white;
+        font-weight: 800;
+        font-size: 24px;
+    }
+
+    #js-elsa-upgrade .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+
+    #js-elsa-upgrade .alert {
+        position: relative;
+        padding: .75rem 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid transparent;
+        border-radius: .25rem;
+    }
+
+    .form-control:disabled, .form-control[readonly] {
+        background-color: #e9ecef00;
+        opacity: 1;
+    }
+
+    @media (max-width: 575px) {
+        .card-box {
+            margin-bottom: 5px;
+            flex-grow: 1;
+            padding-right: 15px;
+        }
+
+        .paypal-box {
+            padding-left: 15px;
+        }
+
+        .card-element {
+            padding: 8px 0px 8px 0px;
+            height: 40px;
+        }
+
+        .p-00 {
+            padding: 0px;
+        }
+
+        .card-year {
+            margin-left: -2px;
+        }
+
+        .card-month {
+            margin: 0px -8px 0px 4px;
+            height: 38px;
+        }
+
+        .elsa-modal .modal-body {
+            padding: 15px
+        }
+
+        .card-number {
+            margin-left: -36px;
+            width: 165%;
+            height: 38px;
+        }
+
+    }
+</style>
+<div class="elsa-modal modal payment-modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                {% for membership in prices.base_prices %}
+                    <h5 class="modal-title {{membership}}-trial-days" style="display: none">
+                        {% if content.pricing_boxes|get_item:membership %}
+                            {% with title=content.pricing_boxes|get_item:membership %}
+                                {% if title.payment_box_title %}
+                                    {{ title.payment_box_title }}
+                                {% elif prices.trial_period_days|get_item:membership %}
+                                    {% blocktrans with trial_days=prices.trial_period_days|get_item:membership %}Start your {{trial_days}}-day Free Trial{% endblocktrans %}
+                                {% else %}
+                                    {% trans 'Claim Your Special Offer' %}
+                                {% endif %}
+                            {% endwith %}
+                        {% elif prices.trial_period_days|get_item:membership %}
+                            {% blocktrans with trial_days=prices.trial_period_days|get_item:membership %}Start your {{trial_days}}-day Free Trial{% endblocktrans %}
+                        {% else %}
+                            {% trans 'Claim Your Special Offer' %}
+                        {% endif %}
+                    </h5>
+                {% endfor %}
+            </div>
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+                <div class="elsa-upgrade-container">
+                    <div class="elsa-plan-chooser row" id="js-elsa-plan-summary">
+                        <div class="col-12">
+                        {% for membership in prices.base_prices %}
+                            {% if 'lifetime_membership' in membership %}
+                                {% with title=content.pricing_boxes|get_item:membership %}
+                                <div class="item item-success plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
+                                    <h4 class="subtitle font-weight-semibold mb-2">{{ title.payment_box_package_name|default:'ELSA PRO pack for lifetime' }}</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                            {{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}
+                                        </span>
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            <del>
+                                                {{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}
+                                            </del>
+                                        </span>
+                                    </div>
+                                    {% if prices.discount_percent|get_item:membership %}
+                                        <div class="text font-weight-semibold mt-1">
+                                            {% trans 'Discount' %}
+                                            <span class="text-success">
+                                                {% if content.pricing_boxes %}
+                                                    {% with discount_format=content.pricing_boxes|get_item:membership  discount_price=prices.discount_prices|get_item:membership%}
+                                                        {% if discount_format.payment_box_discount_format %}
+                                                            {% if discount_format.payment_box_discount_format == "percentage" %}
+                                                                {{ prices.discount_percent|get_item:membership }}%
+                                                            {% else %}
+                                                                {{ prices.base_prices|get_item:membership|subtract:discount_price |intcomma:False|currency:prices.currency }}
+                                                            {% endif %}
+                                                        {% else %}
+                                                            {{ prices.discount_percent|get_item:membership }}%
+                                                        {% endif %}
+                                                    {% endwith %}
+                                                {% else %}
+                                                    {{ prices.discount_percent|get_item:membership }}%
+                                                {% endif %}
+                                            </span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% endwith %}
+                            {% else %}
+                            <div class="item item-success plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
+                                {% if content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' %}
+                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' }}</h4>
+                                {% elif content.pricing_boxes|get_item:membership|get_item:'discount_title' %}
+                                <h4 class="subtitle font-weight-semibold mb-2">{{content.pricing_boxes|get_item:membership|get_item:'discount_title'}}</h4>
+                                {% elif order_description|get_item:membership %}
+                                <h4 class="subtitle font-weight-semibold mb-2">
+                                    {{order_description|get_item:membership}}
+                                </h4>
+                                {% else %}
+                                <h4 class="subtitle font-weight-semibold mb-2">
+                                    {{membership|to_package_description}}
+                                </h4>
+                                {% endif %}
+                                <div class="price clearfix">
+
+                                {% if prices.first_cycle_percent|get_item:membership %}
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency }}
+                                    </span>
+                                    <span class="original-price float-left pl-1">
+                                        {% blocktrans with dprice=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}Next billing cycle price {{ dprice }}{% endblocktrans %}
+                                    </span>
+                                {% else %}
+                                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                                        {{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}
+                                    </span>
+                                    {% if prices.discount_percent|get_item:membership %}
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            <del>
+                                                {{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency}}
+                                            </del>
+                                        </span>
+                                    {% endif %}
+                                {% endif %}
+                                </div>
+                                {% if prices.discount_percent|get_item:membership %}
+                                    <div class="text font-weight-semibold mt-1">
+                                        {% trans 'Discount' %}
+                                        <span class="text-success">
+                                            {% if content.pricing_boxes %}
+                                                {% with discount_format=content.pricing_boxes|get_item:membership discount_price=prices.discount_prices|get_item:membership%}
+                                                    {% if discount_format.payment_box_discount_format %}
+                                                        {% if discount_format.payment_box_discount_format == "percentage" %}
+                                                            {{ prices.discount_percent|get_item:membership }}%
+                                                        {% else %}
+                                                        {{ prices.base_prices|get_item:membership|subtract:discount_price|intcomma:False|currency:prices.currency }}
+                                                        {% endif %}
+                                                    {% else %}
+                                                        {{ prices.discount_percent|get_item:membership }}%
+                                                    {% endif %}
+                                                {% endwith %}
+                                            {% else %}
+                                                {{ prices.discount_percent|get_item:membership }}%
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                        </div>
+                    </div>
+                    <div class="elsa-payment-method row" id="elsa-payment-method">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <!--<label for="card-element" id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>-->
+                            <label for="card-element"
+                                   id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
+                            <div class="card elsa-card active" style="height: 56px;">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
+                                    <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
+                                    <span class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
+                            <div class="card elsa-card">
+                                <a class="card-header collapsed" data-membership="" href="javascript:;" id="elsa-paypal">
+                                    <i class="elsa-svg icon-paypal mr-3"></i>
+                                    <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: none;">
+                        {% include "vn/payment/section/paypal_new_form.html" %}
+                    </div>
+                    <!-- Stripe -->
+                    <div style="margin-top: 20px;">
+                        <form id="payment-method-form" style="display:none; margin-bottom:20px;">
+                            <select class="form-control" id="exampleFormControlSelect1"></select>
+                        </form>
+                        <form id="stripe-form">
+                            <input type="hidden" name="item_name">
+                            <input type="hidden" name="order_no">
+                            <div class="form-group stripe-form-group" id="email-form-group">
+                                <h4>{% trans 'Checkout information' %}</h4>
+                                <p class="note hidden">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.54175 1.11208C8.19688 0.958733 7.80317 0.958733 7.45829 1.11208C7.19194 1.23052 7.01892 1.43913 6.89852 1.60911C6.78014 1.77624 6.6534 1.99519 6.51402 2.23599L1.00258 11.7557C0.862641 11.9974 0.735472 12.217 0.649245 12.4034C0.561611 12.5928 0.466542 12.8475 0.496841 13.1381C0.536048 13.5142 0.733076 13.8559 1.03889 14.0782C1.27522 14.2501 1.54321 14.2954 1.75105 14.3144C1.95555 14.3332 2.20932 14.3332 2.48858 14.3332H13.5114C13.7907 14.3332 14.0445 14.3332 14.249 14.3144C14.4568 14.2954 14.7248 14.2501 14.9612 14.0782C15.267 13.8559 15.464 13.5142 15.5032 13.1381C15.5335 12.8475 15.4384 12.5928 15.3508 12.4034C15.2646 12.217 15.1374 11.9974 14.9975 11.7558L9.48601 2.23596C9.34664 1.99518 9.2199 1.77623 9.10153 1.60911C8.98113 1.43913 8.80811 1.23052 8.54175 1.11208ZM8.66671 5.99984C8.66671 5.63165 8.36823 5.33317 8.00004 5.33317C7.63185 5.33317 7.33337 5.63165 7.33337 5.99984V8.6665C7.33337 9.03469 7.63185 9.33317 8.00004 9.33317C8.36823 9.33317 8.66671 9.03469 8.66671 8.6665V5.99984ZM8.00004 10.6665C7.63185 10.6665 7.33337 10.965 7.33337 11.3332C7.33337 11.7014 7.63185 11.9998 8.00004 11.9998H8.00671C8.3749 11.9998 8.67337 11.7014 8.67337 11.3332C8.67337 10.965 8.3749 10.6665 8.00671 10.6665H8.00004Z" fill="#FF9500"/>
+                                    </svg>
+                                    {% trans 'Note that you will use this email to login in the ELSA app later.' %}
+                                </p>
+                                <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
+                                <div class="email-input">
+                                    <input id="email" name="email" class="form-control" value="" required/>
+                                    <div class="edit-email hidden">
+                                        {% trans 'Not sure?' %}
+                                        <span>{% trans 'Edit email' %}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group stripe-form-group name">
+                                <h4>{% trans 'Enter your credit card information' %}</h4>
+                                <label for="name">{% trans 'Name (as appears on your card)' %}</label>
+                                <input id="name" name="name" class="form-control" value="" required/>
+                            </div>
+                            <div class="stripe-form-group cardbox">
+                                <label>{% trans 'Card details' %}</label>
+                                <div id="card-element" class="card-element"><!--Stripe.js injects the Card Element--></div>
+                            </div>
+                            <!-- We'll put the error messages in this element -->
+                            <p id="card-error" role="alert"></p>
+                            <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
+                            <div id="pay-conflict-error" style="display: none;">
+                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">{% trans 'Sign out and use another account.' %}</a>
+                            </div>
+                            <button id="submit-stripe" type="submit">
+                                <div class="spinner hidden" id="spinner"></div>
+                                {% if content.pricing_boxes %}
+                                    {% for membership in prices.base_prices %}
+                                        {% with button=content.pricing_boxes|get_item:membership %}
+                                            {% if button.payment_box_button_text %}
+                                                <span class="{{membership}}-trial-days payment-sub-button" style="display: none">
+                                                    {{ button.payment_box_button_text }}
+                                                </span>
+                                            {% else %}
+                                                <span id="button-text" class="{{membership}}-trial-days payment-sub-button" style="display: none">{% trans 'Subscribe' %}</span>
+                                            {% endif %}
+                                        {% endwith %}
+                                    {% endfor %}
+                                {% else %}
+                                    <span id="button-text" >{% trans 'Subscribe' %}</span>
+                                {% endif %}
+                            </button>
+                            {% for membership in prices.discount_prices %}
+                                <p id="{{membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
+                                    {% if prices.first_cycle_percent|get_item:membership %}
+                                    {% blocktrans with intro_price=prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A charge of {{ intro_price }} will apply today. After that a recurring charge of {{ price }} will apply for next billing dates starting on <span class="date"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                                    {% else %}
+                                    {% blocktrans with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
+                                    {% endif %}
+                                </p>
+                            {% endfor%}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header  bg-danger text-white">
+                <h5 class="modal-title">{% trans 'Error' %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-signin-required" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header  bg-danger text-white">
+                <h5 class="modal-title">{% trans 'Error' %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% trans 'Please login and try again later.' %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-account-confirm" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% blocktrans %}You already had an account as <span id="uemail"></span>. Do you want to continue with this?{% endblocktrans %}</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="accountConfirm(false)" data-dismiss="modal">{% trans 'No' %}</button>
+                <button type="button" class="btn btn-primary" onclick="accountConfirm(true)">{% trans 'Yes' %}</button>
+            </div>
+        </div>
+    </div>
+</div>

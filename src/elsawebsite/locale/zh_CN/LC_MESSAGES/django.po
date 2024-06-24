@@ -14,7 +14,7 @@ msgid "Invalid captcha"
 msgstr "验证码无效"
 
 msgid "Welcome to Elsa!"
-msgstr "欢迎来到ELSA!"
+msgstr "欢迎来到Elsa！"
 
 msgid "FAQs"
 msgstr "常见问题"
@@ -89,19 +89,16 @@ msgid "Loading"
 msgstr "加载中"
 
 msgid "Have a voucher? Redeem it here!"
-msgstr "您有优惠代码吗？ 在此兑换。"
+msgstr "您有优惠码吗？在此处兑换。"
 
 msgid "Voucher Code: "
-msgstr "优惠代码："
+msgstr "优惠码："
 
 msgid "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
-msgstr "您好！ 此网页仅供代码兑换使用。 若要访问您的 ELSA 帐户并学习，请在您的移动设备上安装 ELSA 应用程式。"
+msgstr "嗨！此网页仅用于兑换代码。要访问您的Elsa账户并学习，请在您的移动设备上安装Elsa应用程序。"
 
 msgid "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
-msgstr "备注：您的代码是否已自动兑换？如果是，请注意您无法再次兑换代码。请尝试下载ELSA应用程序并登录您的账户进行学习。"
+msgstr "注意：您的代码是否已自动兑换？如果是，请注意您无法再次兑换代码。请尝试下载Elsa应用程序并登录您的账户进行学习。"
 
 msgid "How to login to my account?"
 msgstr "如何登录我的账户？"
-
-msgid "Invalid Code or expired %(voucher)s"
-msgstr "代码 %(voucher)s 无效或已过期。"

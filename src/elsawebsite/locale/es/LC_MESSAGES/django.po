@@ -899,9 +899,6 @@ msgstr ""
 msgid "Password"
 msgstr "Tu contraseña"
 
-msgid "Forgot your password?"
-msgstr "Confirma tu contraseña"
-
 msgid "Log In"
 msgstr "Iniciar sesión"
 
@@ -2764,7 +2761,7 @@ msgid "Start your free %(trial_days)s days"
 msgstr ""
 
 msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
-msgstr ""
+msgstr "Derechos de autor ©%(year)s ELSA. Todos los derechos reservados"
 
 #, fuzzy
 msgid "This email address is already linked to a Google account. Please login via Google."
@@ -2822,13 +2819,11 @@ msgstr ""
 msgid "HURRY UP!"
 msgstr ""
 
-#, fuzzy
 msgid "From Satisfied"
-msgstr ""
+msgstr "De personas satisfechas"
 
-#, fuzzy
 msgid "By Global Learners"
-msgstr ""
+msgstr "Por aprendices globales"
 
 msgid "Why ELSA Premium?"
 msgstr ""
@@ -2845,9 +2840,8 @@ msgstr ""
 msgid "Copyright ©%(year)s ELSA, All rights reserved"
 msgstr ""
 
-#, fuzzy
 msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
-msgstr ""
+msgstr "Tu <b>cupón de %(coupon_price)s</b> ha sido aplicado a tu cuenta.</br>Cánjelo antes de que expire en..."
 
 #, fuzzy
 msgid "What is ELSA <span>Premium?<span>"
@@ -2861,9 +2855,8 @@ msgstr ""
 msgid "Make rapid progress with <span>ELSA</span> <span>Premium?<span>"
 msgstr ""
 
-#, fuzzy
 msgid "<span>Pro</span> benefits to meet basic learning needs"
-msgstr ""
+msgstr "Beneficios de <span>Pro</span> para satisfacer las necesidades básicas de aprendizaje"
 
 msgid "Available on mobile app"
 msgstr "Disponible en la aplicación móvil"
@@ -2893,9 +2886,8 @@ msgstr ""
 msgid "Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
 msgstr "Una vez que termina el juego de roles, ELSA AI se convierte en un tutor de inglés y te brinda comentarios detallados sobre tu desempeño."
 
-#, fuzzy
 msgid "Develop your communication skills with <span>Speech Analyzer</span>"
-msgstr ""
+msgstr "Desarrolla tus habilidades de comunicación con el <span>Analizador de Voz</span>"
 
 #, fuzzy
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
@@ -3013,3 +3005,120 @@ msgstr "La IA de ELSA puede evaluar tu nivel de habilidad para ayudarte a centra
 
 msgid "ELSA constantly reassesses your English to customize daily learning plans."
 msgstr "ELSA reevalúa constantemente tu nivel de inglés para personalizar los planes de aprendizaje diarios."
+
+msgid "Forgot your password?"
+msgstr "Confirma tu contraseña"
+
+msgid "Sign in for faster checkout"
+msgstr "Inicia sesión para un pago más rápido"
+
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+msgid "Have an account already?"
+msgstr "¿Ya tienes una cuenta?"
+
+msgid "Continue to Checkout"
+msgstr "Continuar al pago"
+
+msgid "Guest Checkout"
+msgstr "Pago como invitado"
+
+msgid "Proceed and create an account later."
+msgstr "Continúa y crea una cuenta más tarde."
+
+msgid "Continue as Guest"
+msgstr "Continuar como invitado"
+
+msgid "Checkout as a Guest"
+msgstr "Pago como invitado"
+
+msgid "Sign in to your account"
+msgstr "Inicia sesión en tu cuenta"
+
+msgid "Or sign in with email"
+msgstr "O inicia sesión con correo electrónico"
+
+msgid "Remember"
+msgstr "Recuerda"
+
+msgid "Or sign up with email"
+msgstr "O regístrate con el correo electrónico"
+
+msgid "Enter your Email"
+msgstr "Introduce tu correo electrónico"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "Tenga en cuenta que utilizará este correo electrónico para iniciar sesión en la aplicación ELSA más tarde."
+
+msgid "Enter email"
+msgstr "Introducir correo electrónico"
+
+msgid "Re-enter email"
+msgstr "Vuelve a introducir el correo electrónico"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "El pago como invitado es solo para usuarios gratuitos o usuarios que aún no tienen cuenta en ELSA."
+
+msgid "Both emails are not matching!"
+msgstr "¡Los dos correos electrónicos no coinciden!"
+
+msgid "* this field is mandatory"
+msgstr "* este campo es obligatorio"
+
+msgid "Checkout information"
+msgstr "Información de pago"
+
+msgid "Not sure?"
+msgstr "¿No estás seguro?"
+
+msgid "Edit email"
+msgstr "Editar correo electrónico"
+
+msgid "Why do we need your email?"
+msgstr "¿Por qué necesitamos tu correo electrónico?"
+
+msgid "Voice-enabled role-play <span>NEW</span>"
+msgstr "Juego de roles habilitado por voz <span>NUEVO</span>"
+
+msgid "Unlimited"
+msgstr "Ilimitado"
+
+msgid "Realistic speaking practice <span>NEW</span>"
+msgstr "Práctica de habla realista <span>NUEVA</span>"
+
+msgid "Thousands of bite-sized lessons on various skills and topics"
+msgstr "Miles de lecciones cortas de diversas habilidades y temas"
+
+msgid "Daily recommended practice"
+msgstr "Práctica diaria recomendada"
+
+msgid "Progress tracking & rewards"
+msgstr "Seguimiento del progreso y recompensas"
+
+msgid "Guided practice for interviews, presentations, and exams"
+msgstr "Prácticas guiadas para entrevistas, presentaciones y exámenes"
+
+msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+msgstr "ELSA AI es como una persona real, un tutor y un amigo que te ayuda a aprender inglés. ELSA AI practicará contigo en conversaciones cotidianas, para prepararte para entrevistas, presentaciones o cualquier situación de la vida real, impulsado por IA generativa intuitiva."
+
+msgid "\"Create your own scenario\" feature <span>NEW</span>"
+msgstr "Función \"Crea tu propio escenario\" <span>NUEVO</span>"
+
+msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+msgstr "Comentarios sobre fluidez, gramática, vocabulario y mucho más."
+
+msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+msgstr "Transcripción dinámica, parafraseo y recomendaciones sobre vocabulario"
+
+msgid "Claim My Offer"
+msgstr "Aceptar mi oferta"
+
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
+msgstr "Acceso a cursos certificados: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NUEVO</span>"
+
+msgid "coupon"
+msgstr "CUPÓN"
+
+msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgstr "ELSA AI es tan real que apenas lo creerás. Es como hablar con una persona real... una persona real que habla inglés perfecto y tiene la paciencia para practicar contigo, enseñarte y darte consejos en conversaciones en vivo y en tiempo real."

@@ -17,6 +17,7 @@ from elsawebsite.discount_plan import DiscountFirst
 from elsawebsite.payment.base import BasePayment, validate_membership_decorator
 
 from api.models import SuccessPayment
+from configuration.data import get_elsa_info, configuration
 from elsawebsite.utils import payment_portal, get_ip, get_country
 from elsawebsite.utils import email as email_sender
 from elsawebsite.utils.payment_portal import StripeSubTweak, StripeOnetimeTweak
@@ -754,7 +755,8 @@ class StripeCheckout(BaseLandingView):
         page_template = 'pages/payment/stripe/checkout.html'
         return render(request, page_template, {
             'environ': settings.ENVIRON,
-            'prices': self.get_prices(request),  # base on self.prefix
+            'prices': self.get_prices(request), # base on self.prefix
+            'configuration_global': configuration(),
         })
 
 

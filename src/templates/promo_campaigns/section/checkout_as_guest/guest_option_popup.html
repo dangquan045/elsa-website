@@ -1,0 +1,40 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<div class="modal checkout-as-guest fade" tabindex="-1" role="dialog" aria-labelledby=""
+aria-hidden="true" id="checkout-as-guest-modal">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M15.5893 5.58909C15.9147 5.26366 15.9147 4.73602 15.5893 4.41058C15.2638 4.08514 14.7362 4.08514 14.4107 4.41058L10 8.82133L5.58926 4.41058C5.26382 4.08514 4.73619 4.08514 4.41075 4.41058C4.08531 4.73602 4.08531 5.26366 4.41075 5.58909L8.82149 9.99984L4.41075 14.4106C4.08531 14.736 4.08531 15.2637 4.41075 15.5891C4.73619 15.9145 5.26382 15.9145 5.58926 15.5891L10 11.1783L14.4107 15.5891C14.7362 15.9145 15.2638 15.9145 15.5893 15.5891C15.9147 15.2637 15.9147 14.736 15.5893 14.4106L11.1785 9.99984L15.5893 5.58909Z" fill="#8F8EA1"/>
+              </svg>
+          </button>
+          <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/exp-logo.svg" alt="ELSA Logo">
+          <h5 class="modal-title">{% trans 'Sign in for faster checkout' %}</h5>
+        </div>
+        <div class="modal-body">
+            <div>
+                <p>{% trans 'Sign in' %}</p>
+                <p>{% trans 'Have an account already?' %}</p>
+                <button type="button" class="btn btn-primary continue-to-checkout">{% trans 'Continue to Checkout' %}</button>
+            </div>
+            <div>
+                <p class="or">{% trans 'OR' %}</p>
+                <hr>
+            </div>
+            <div>
+                <p>{% trans 'Guest Checkout' %}</p>
+                <p>{% trans 'Proceed and create an account later.' %}</p>
+                <div class="continue-as-guest-main">
+                  <div>
+                    <button type="button" class="btn btn-secondary continue-as-guest">{% trans 'Checkout as a Guest' %}</button>
+                  </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -2078,6 +2078,20 @@
         }
     </style>
 
+    {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310752">
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202405310752">
+
+    {% endif %}
+
+    <script>
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+    </script>
+
     {% block with_image_css %}{% endblock %}
     {% block bogosa_css %}{% endblock %}
     {% if extra_info.show_elsa_bundle %}
@@ -2122,7 +2136,7 @@
             </div>
             {% if extra_info and extra_info.vimeo %}
             <iframe class="vimeo-video" 
-                frameborder=“0"
+                frameborder="0"
                 allow=“autoplay;fullscreen;picture-in-picture” 
                 allowfullscreen
                 src="{{extra_info.vimeo}}">

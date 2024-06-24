@@ -25,15 +25,50 @@
     var credit_invalid_validate_msg = "{% trans 'Credit card is invalid!' %}";
     var card_expired_validate_msg = "{% trans 'Card Expired!' %}";
     var add_credit_or_debit_msg = "{% trans 'ADD CREDIT OR DEBIT CARD' %}";
+
+    var email_not_match_msg = "{% trans 'Both emails are not matching!' %}";
+
+    var PAY_AS_GUEST = false;
+    var PAY_WITH_ACCOUNT;
+    var USER_TOKEN = "";
+    var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
+    var USER_EMAIL = "{{ email|default:"" }}";
+    var STRIPE_VERSION = "{{ stripe_version|default:"" }}";
+</script>
 </script>
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
-<script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.5.8"></script>
+{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product  %}
+
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.11.3"></script>
+
+{% elif query_json and query_json.for_qa_only %}
+
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.11.3"></script>
+
+{% else %}
+
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.5.8"></script>
+
+{% endif %}
 <script defer src="/api/hmacapi.js"></script>
-<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.2.6"></script>
+<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.3.2"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
-<script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.5.2"></script>
-<script defer src="{% static "assets/v2/scripts/pay-add-method-produc-page-checkout.js" %}?v=0.5.4"></script>
+<script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.6.0"></script>
+<script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.6.0"></script>
+{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product %}
+
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.12.6"></script>
+
+{% elif query_json and query_json.for_qa_only %}
+
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.12.6"></script>
+
+{% else %}
+
+    <script defer src="{% static "assets/v2/scripts/pay-add-method-produc-page-checkout.js" %}?v=0.5.7"></script>
+
+{% endif %}
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
 <script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
 {% if environ != 'DEV' %}

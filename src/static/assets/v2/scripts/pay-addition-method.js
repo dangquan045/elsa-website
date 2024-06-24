@@ -29,6 +29,8 @@ function selectOriginPackage(package) {
 
 
 function selectPackageGeneral(package) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', package);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', package);
     if(window.selectPackageGeneralNew) return window.selectPackageGeneralNew(package);
     var membership = package;
     if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
@@ -111,6 +113,8 @@ function selectPackageGeneral(package) {
 }
 
 function selectPackage(package) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', package);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', package);
     var membership = package;
     if (package === 'life_time') {
         $('.recurring-alert').hide();
@@ -186,6 +190,8 @@ function selectPackage(package) {
 }
 
 function selectInfPackage(package) {
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('product_click', package);
+    if (window.sendGTMEvent) sendGTMEvent('product_click', package);
     var membership = package;
     // if (package === 'lifetime_membership') {
     // if (package.startsWith('lifetime_membership') || package.startsWith('two_year')) {
@@ -297,6 +303,7 @@ var showModal = function () {
     var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active");
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
+    if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
 
     var email = getSessionEmail();
@@ -313,6 +320,9 @@ var showLoginModal = function () {
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
+        var package = $('#stripe-form input[name="item_name"]').val();
+        if(window.sendGTMEvent) sendGTMEvent('login_popup', package);
+        if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('login_popup', package);
     } else {
         $("#js-elsa-signup").modal('hide');
         showModal();
@@ -443,6 +453,8 @@ var initAccount = function () {
 
 $("document").ready(function () {
     initAccount();
+    if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
+    if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     if (STRIPE_VERSION == 'v2') {
         if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
             $(".select-plan").on("click", showConfirmAccountPopup);
