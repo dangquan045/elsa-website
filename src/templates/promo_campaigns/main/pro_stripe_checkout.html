@@ -58,11 +58,11 @@
 <script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.6.0"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.12.6"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.13"></script>
 
 {% elif query_json and query_json.for_qa_only %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.12.6"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout-product.js" %}?v=0.13"></script>
 
 {% else %}
 

@@ -757,6 +757,7 @@ class StripeCheckout(BaseLandingView):
             'environ': settings.ENVIRON,
             'prices': self.get_prices(request), # base on self.prefix
             'configuration_global': configuration(),
+            'query_json': self.get_query_json(request),
         })
 
 
