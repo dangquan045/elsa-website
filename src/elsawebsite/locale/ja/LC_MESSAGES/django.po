@@ -840,7 +840,6 @@ msgstr ""
 msgid "Enter your credit card information"
 msgstr "クレジットカード情報を入力してください"
 
-#, fuzzy
 msgid "Why do we ask for your payment now?"
 msgstr "支払いを今する理由"
 
@@ -859,7 +858,6 @@ msgstr "カードの詳細"
 msgid "Start My Free 7 Day Trial"
 msgstr "7日間の無料トライアルを開始する"
 
-#, fuzzy
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "%(price)s 定期的に発生する料金は、<span class=\"pro-date\"></span> から自動的に適用されます。無料トライアル期間が終了する前であれば、いつでも『購読と支払いの設定』からキャンセルすることができます。『 %(days)s 日間の無料トライアルを開始する』をクリックすると、当社の利用規約に同意し、この定期的な支払いを承認したことになります。"
 

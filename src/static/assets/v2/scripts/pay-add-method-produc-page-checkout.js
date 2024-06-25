@@ -249,7 +249,7 @@ var showLoginModal = function () {
     if (!session_token) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
-        if(window.sendGTMEvent) sendGTMEvent('login_popup');
+        if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
     } else {
         $("#js-elsa-signup").modal('hide');
         // showModal();
