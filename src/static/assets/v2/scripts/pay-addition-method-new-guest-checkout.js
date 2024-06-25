@@ -556,7 +556,7 @@ var getVariant = function () {
       if (emailRegex.test($(this).val())) {
         USER_EMAIL = $(this).val();
         USER_TOKEN = createUserToken(USER_EMAIL);
-        saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
+        if(window.PAY_AS_GUEST) saveSessionInfo(USER_TOKEN, USER_TOKEN, USER_EMAIL, 'guest');
         $('#submit-stripe').attr('disabled', false);
         $(`#email`).removeClass('input-error');
       } else {

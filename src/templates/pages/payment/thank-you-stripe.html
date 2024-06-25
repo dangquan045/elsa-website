@@ -550,6 +550,8 @@
     <script>
         {% include "promo_campaigns/influencer/js/appsflyer.js" %}
 
+        var PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST') === 'true'? true : false;
+
         var getDeviceType = () => {
             const ua = navigator.userAgent;
             if (/(tablet|ipad|playbook|silk)|(android(?!.*mobi))/i.test(ua)) {
@@ -577,10 +579,6 @@
                 const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
                 const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
 
-                if (localStorage.getItem('PAY_AS_GUEST') === 'true') 
-                    window.PAY_AS_GUEST = true;
-                else
-                    window.PAY_AS_GUEST = false;
                 let loginOption = window.PAY_AS_GUEST ? 'guest' : 'account';
                 let authType = window.PAY_AS_GUEST ? 'Guest' : (localStorage.getItem("authType") || null);
 
@@ -641,10 +639,6 @@
                 const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
                 const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
 
-                if (localStorage.getItem('PAY_AS_GUEST') === 'true') 
-                    window.PAY_AS_GUEST = true;
-                else
-                    window.PAY_AS_GUEST = false;
                 let loginOption = window.PAY_AS_GUEST ? 'guest' : 'account';
                 let authType = window.PAY_AS_GUEST ? 'Guest' : (localStorage.getItem("authType") || null);
 
@@ -901,13 +895,12 @@
         };
 
         var getUserToken = function () {
-            var PAY_AS_GUEST = localStorage.getItem('PAY_AS_GUEST') === 'false'? false : true;
             var object = JSON.parse(localStorage.getItem("session_token"));
             if (object) {
                 var msg = object.value + ' ' + Date.now();
                 return {
                     name: 'x-user-token',
-                    value: PAY_AS_GUEST ? object.value : window.btoa(unescape(encodeURIComponent(msg))),
+                    value: window.PAY_AS_GUEST ? object.value : window.btoa(unescape(encodeURIComponent(msg))),
                 };
             } else {
                 return null;
