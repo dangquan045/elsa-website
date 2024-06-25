@@ -255,8 +255,8 @@ var showLoginModal = function () {
   if (!session_token) {
       $("#js-elsa-upgrade").modal("hide");
       $("#js-elsa-signup").modal("show");
-      if(window.sendGTMEvent) sendGTMEvent('login_popup', product_id);
-      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('login_popup', product_id);
+      if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
+      if(window.sendAppsFlyerEvent) sendAppsFlyerEvent('login_popup', localStorage.getItem("selected_package") || null );
   } else {
       $("#js-elsa-signup").modal('hide');
       $("#elsa-payment-method").show();

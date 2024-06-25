@@ -71,9 +71,12 @@ var paymentEventsTracking = async function (eventName, amount=null, errorCode=nu
     var session_token = getSessionToken();
     let userTier = session_token ? await getUserTier(): null;
     let profile = getSessionProfile();
-    let pay_as_guest = window.PAY_AS_GUEST || localStorage.getItem("PAY_AS_GUEST") || false;
-    let loginOption = pay_as_guest ? 'guest' : 'account';
-    let authType = localStorage.getItem("authType") || null;
+    if (localStorage.getItem('PAY_AS_GUEST') === 'true') 
+        window.PAY_AS_GUEST = true;
+    else
+        window.PAY_AS_GUEST = false;
+    let loginOption = window.PAY_AS_GUEST ? 'guest' : 'account';
+    let authType = window.PAY_AS_GUEST ? 'Guest' : (localStorage.getItem("authType") || null);
     let code = 'free';
     let selected_package = localStorage.getItem("selected_package");
     if(userTier) code = userTier.code || 'free';

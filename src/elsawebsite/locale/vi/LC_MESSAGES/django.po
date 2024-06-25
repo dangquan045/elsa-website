@@ -824,7 +824,7 @@ msgstr "Email của bạn không khớp! Vui lòng nhập lại."
 msgid "Enter your credit card information"
 msgstr "Nhập thông tin thẻ tín dụng của bạn"
 
-#, fuzzy
+
 msgid "Why do we ask for your payment now?"
 msgstr "Vì sao chúng tôi yêu cầu cung cấp phương thức thanh toán?"
 
@@ -843,7 +843,6 @@ msgstr "Thông tin thẻ"
 msgid "Start My Free 7 Day Trial"
 msgstr "Bắt đầu 7 ngày học thử của tôi"
 
-#, fuzzy
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "Khoảng thanh toán định kì %(price)s sẽ tự động được áp dụng, kể từ <span class=\"pro-date\"></span>. Bạn có thể hủy đăng kí bất cứ lúc nào trước khi thời hạn học thử kết thúc bằng cách vào mục Cài đặt Đăng kí và Thanh toán. Khi nhấn vào 'Bắt đầu bản học thử %(days)s ngày', bạn đã đồng ý với điều khoản dịch vụ của chúng tôi và xác nhận cho phép khoản thanh toán định kì này."
 

@@ -577,9 +577,12 @@
                 const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
                 const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
 
-                let pay_as_guest = window.PAY_AS_GUEST || localStorage.getItem("PAY_AS_GUEST") || false;
-                let loginOption = pay_as_guest ? 'guest' : 'account';
-                let authType = localStorage.getItem("authType") || null;
+                if (localStorage.getItem('PAY_AS_GUEST') === 'true') 
+                    window.PAY_AS_GUEST = true;
+                else
+                    window.PAY_AS_GUEST = false;
+                let loginOption = window.PAY_AS_GUEST ? 'guest' : 'account';
+                let authType = window.PAY_AS_GUEST ? 'Guest' : (localStorage.getItem("authType") || null);
 
                 if (object != null) {
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
@@ -638,9 +641,12 @@
                 const profile_tier = localStorage?JSON.parse(localStorage.getItem("profile_tier")):null;
                 const selected_plan = localStorage?localStorage.getItem("selected_package"):null;
 
-                let pay_as_guest = window.PAY_AS_GUEST || localStorage.getItem("PAY_AS_GUEST") || false;
-                let loginOption = pay_as_guest ? 'guest' : 'account';
-                let authType = localStorage.getItem("authType") || null;
+                if (localStorage.getItem('PAY_AS_GUEST') === 'true') 
+                    window.PAY_AS_GUEST = true;
+                else
+                    window.PAY_AS_GUEST = false;
+                let loginOption = window.PAY_AS_GUEST ? 'guest' : 'account';
+                let authType = window.PAY_AS_GUEST ? 'Guest' : (localStorage.getItem("authType") || null);
 
                 if (object != null) {
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
@@ -1185,7 +1191,7 @@
 
             // unset localstorage values after a specific time\
             setTimeout(function(){
-                if(localStorage.getItem('PAY_AS_GUEST') !== null) {
+                if(localStorage.getItem('PAY_AS_GUEST') === 'true') {
                     console.log('unset localstorage values');
                     localStorage.removeItem('PAY_AS_GUEST');
                     localStorage.removeItem('session_token');
