@@ -332,7 +332,7 @@ var getEmailPaymentForm = function () {
 
 var getSessionEmailOrEmailPaymentForm = function () {
     var email = getSessionEmail()
-    if (!email) {
+    if (!email || (email && !validateEmail(email))) {
         var email = getEmailPaymentForm()
     }
 

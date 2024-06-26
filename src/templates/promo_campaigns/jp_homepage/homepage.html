@@ -662,11 +662,13 @@
         $("#js-elsa-upgrade").modal("show");
 
         var email = getSessionEmail();
-        if (email) {
-            $("#js-elsa-upgrade #email").val(email);
-            $("#email-form-group").hide();
+        if (email && email !== 'undefined') {
+            $("#js-elsa-upgrade #email").val(email)
+            $("#email-form-group").hide()
+            $(".header-text .email").text(email)
         } else {
             $("#email-form-group").show();
+            $("#js-elsa-upgrade #email").val('');
         }
     }
 
