@@ -922,7 +922,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                           data=data_update_lead,
                           module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-        logger.info(f"convert_lead_to_deal for {record_id} response info: {response}")
+        logger.info(f"convert_lead_to_deal for {response.status_code} response info: {response.text}")
 
         if response.status_code == 401:
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
@@ -936,12 +936,12 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             update_deal_on_zoho(deal_id, voucher_list, **kwargs)
             logger.info(f"lead record {record_id} is converted.")
 
-        elif response.status_code == 202:
-            if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
+        elif response.status_code == 400:
+            if json.loads(response.text)['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
                 logger.warning(f'Convert_lead_to_deal::: {record_id} - {msg}')
 
-            elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
+            elif json.loads(response.text)['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
                 try:
                     searching = search_deal_by_lead_id(lead_id=record_id)
@@ -956,6 +956,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                 "Amount": int(amount),
                                 "Code": str(code),
                                 "crm_lead_id": record_id,
+                                "Stage": "Proposal",
+                                "Pipeline": "Standard (Standard)",
                                 **data_tracking_map
                             }]}
 
