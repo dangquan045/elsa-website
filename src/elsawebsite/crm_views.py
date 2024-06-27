@@ -1064,9 +1064,9 @@ class PaymentLead(BaseLeadView):
             currency = 'vnd'
             try:
                 json_data = json.loads(lead_info)["data"][0]
-                converted = json_data.get('$converted')
-                if converted:
-                    deal_id = json_data['$converted_detail']['deal']
+                converted_deal = json_data.get('Converted_Deal')
+                if converted_deal:
+                    deal_id = converted_deal["id"]
                     return HttpResponseRedirect('/payment/payment-deal/' + str(deal_id))  
                 email = json_data.get('Email')
                 if not email:
