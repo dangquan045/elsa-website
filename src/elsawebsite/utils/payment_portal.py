@@ -545,7 +545,7 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
         payload = jwt.decode(res['payload'], settings.MY2C2P_INDO_SECRET, algorithms=["HS256"])
     except:
         logger.exception(f'2C2P response {response.text}')
-        raise
+        return None
     return {
         **payload,
         'status': 'OK' if payload.get('respCode') == '0000' else 'Fail',
