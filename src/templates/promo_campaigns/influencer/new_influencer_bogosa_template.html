@@ -564,6 +564,8 @@
 
     #body-section .row {
         justify-content: space-evenly;
+        row-gap: 30px;
+        flex-wrap: nowrap;
     }
 
     .pt-3 {
@@ -786,11 +788,11 @@
             var real_countdown = "{{extra_info.real_countdown|safe}}";
         </script>
         {% with content=extra_info.content|get_item:LANGUAGE_CODE %}
-        <h2 id="countdown-text">
+        <h2 id="countdown-text" class="count-down">
             {{ content.countdown_title|safe }}
         </h2>
         {% endwith %}
-        <div id="countdown">
+        <div id="countdown" class="count-down">
             <ul>
             <li><span id="days">00</span></li>
             <li><span>:</span></li>
@@ -956,6 +958,8 @@
     var x = setInterval(function() {
             if (Date.parse(real_countdown) <= Date.now()) {
                 document.querySelector(".count-down").style.visibility = "hidden";
+                document.querySelector(".count-down").style.display = "none";
+
             } else {
                 if (document.body.contains(document.getElementById("days"))) {
                     // Get todays date and time
