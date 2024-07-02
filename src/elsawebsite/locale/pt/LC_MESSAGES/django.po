@@ -2977,6 +2977,9 @@ msgstr "Feedback com suporte de IA sobre fluência, gramática, vocabulário e m
 msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 msgstr "Transcrição dinâmica, recurso de parafrasear e recomendações de vocabulário"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "Acesso ao Curso de Preparação para o Teste de Cidadania dos EUA"
+
 msgid "Claim My Offer"
 msgstr "Aceitar minha oferta"
 

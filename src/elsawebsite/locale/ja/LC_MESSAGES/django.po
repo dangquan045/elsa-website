@@ -2899,6 +2899,9 @@ msgstr "流暢さ,文法,語彙などに関するAIを活用したフィード�
 msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 msgstr "ダイナミックな文字起こし,言い換え機能,語彙の推奨事項"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "米国市民権試験準備コースへのアクセス"
+
 msgid "Claim My Offer"
 msgstr "私のオファーを受け取る"
 

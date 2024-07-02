@@ -3128,6 +3128,9 @@ msgstr "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
 msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 msgstr "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "Access to the US Citizenship Test Preparation Course"
+
 msgid "Claim My Offer"
 msgstr "Claim My Offer"
 

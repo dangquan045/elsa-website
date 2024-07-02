@@ -3111,6 +3111,9 @@ msgstr "Comentarios sobre fluidez, gramática, vocabulario y mucho más."
 msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 msgstr "Transcripción dinámica, parafraseo y recomendaciones sobre vocabulario"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "Acceso al Curso de Preparación para el Examen de Ciudadanía de EE. UU."
+
 msgid "Claim My Offer"
 msgstr "Aceptar mi oferta"
 
