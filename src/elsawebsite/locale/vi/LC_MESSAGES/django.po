@@ -2742,6 +2742,9 @@ msgstr "Ý kiến phản hồi về sự lưu loát, ngữ pháp, từ vựng v�
 msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 msgstr "Bản ghi thoại linh động, tính năng diễn giải và đề xuất từ vựng"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "Truy cập vào Khóa học Chuẩn bị Thi Quốc tịch Hoa Kỳ"
+
 msgid "Claim My Offer"
 msgstr "Nhận lời đề nghị của tôi"
 

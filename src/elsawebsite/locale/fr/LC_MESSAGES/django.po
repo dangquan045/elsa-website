@@ -3224,6 +3224,9 @@ msgstr "Commentaires alimentés par l'IA sur l'aisance, la grammaire, le vocabul
 msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
 msgstr "Transcription dynamique, fonctionnalité de paraphrase et recommandations de vocabulaire"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "Accès au Cours de Préparation au Test de Citoyenneté Américaine"
+
 msgid "Claim My Offer"
 msgstr "Accepter mon offre"
 
