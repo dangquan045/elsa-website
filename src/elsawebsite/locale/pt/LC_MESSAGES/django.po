@@ -2945,13 +2945,13 @@ msgid "Develop your communication skills with <span>Speech Analyzer</span>"
 msgstr "Desenvolva suas habilidades de comunicação com o <span>Analisador de Fala</span>"
 
 msgid "Voice-enabled role-play <span>NEW</span>"
-msgstr "Role-play habilitado por voz <span>NOVO</span>"
+msgstr "Role-play habilitado por voz"
 
 msgid "Unlimited"
 msgstr "Ilimitado"
 
 msgid "Realistic speaking practice <span>NEW</span>"
-msgstr "Prática de fala realista <span>NOVA</span>"
+msgstr "Prática de fala realista"
 
 msgid "Thousands of bite-sized lessons on various skills and topics"
 msgstr "Milhares de lições curtas sobre várias habilidades e tópicos"
@@ -2969,7 +2969,7 @@ msgid "ELSA AI is like a real person, tutor, and friend helping you learn Englis
 msgstr "ELSA AI é como uma pessoa real, tutor e amigo ajudando você a aprender inglês. ELSA AI vai praticar com você em conversas do dia a dia, para prepará-lo para entrevistas, apresentações ou qualquer situação da vida real, com o suporte de IA gerativa intuitiva."
 
 msgid "\"Create your own scenario\" feature <span>NEW</span>"
-msgstr "Recurso 'Crie seu próprio cenário' <span>NOVO</span>"
+msgstr "Recurso 'Crie seu próprio cenário'"
 
 msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
 msgstr "Feedback com suporte de IA sobre fluência, gramática, vocabulário e muito mais"
@@ -2984,7 +2984,7 @@ msgid "Claim My Offer"
 msgstr "Aceitar minha oferta"
 
 msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
-msgstr "Acesso a cursos certificados: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NOVO</span>"
+msgstr "Acesso a cursos certificados: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
 
 msgid "coupon"
 msgstr "CUPOM"

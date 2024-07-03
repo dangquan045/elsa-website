@@ -2867,13 +2867,13 @@ msgstr "メールを編集"
 msgid "Why do we need your email?"
 msgstr "なぜメールアドレスが必要なのですか？"
 msgid "Voice-enabled role-play <span>NEW</span>"
-msgstr "音声対応ロールプレイ <span>新</span>"
+msgstr "音声対応ロールプレイ"
 
 msgid "Unlimited"
 msgstr "無制限"
 
 msgid "Realistic speaking practice <span>NEW</span>"
-msgstr "リアルなスピーキングの練習 <span>新</span>"
+msgstr "リアルなスピーキングの練習"
 
 msgid "Thousands of bite-sized lessons on various skills and topics"
 msgstr "さまざまなスキルやトピックに関する数千の簡単なレッスン"
@@ -2891,7 +2891,7 @@ msgid "ELSA AI is like a real person, tutor, and friend helping you learn Englis
 msgstr "ELSA AIは,英語の学習を手助けしてくれる実在の人物,家庭教師,友人のようなものです。ELSA AIは直観的な生成AIを活用して日常会話を練習し,面接,プレゼンテーション,その他の現実の状況に備えることができます。"
 
 msgid "\"Create your own scenario\" feature <span>NEW</span>"
-msgstr "「独自のシナリオの作成」機能 <span>新</span>"
+msgstr "「独自のシナリオの作成」機能"
 
 msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
 msgstr "流暢さ,文法,語彙などに関するAIを活用したフィードバック"
@@ -2906,7 +2906,7 @@ msgid "Claim My Offer"
 msgstr "私のオファーを受け取る"
 
 msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
-msgstr "認定コースへのアクセス：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE <span>新</span>"
+msgstr "認定コースへのアクセス：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE"
 
 msgid "coupon"
 msgstr "クーポン"
