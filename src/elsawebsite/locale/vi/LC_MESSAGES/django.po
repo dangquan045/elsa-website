@@ -2709,13 +2709,13 @@ msgstr "Các lợi ích của gói <span>Pro</span> để đáp ứng nhu cầu 
 msgid "Develop your communication skills with <span>Speech Analyzer</span>"
 msgstr "Phát triển kỹ năng giao tiếp của bạn bằng <span>Công cụ Phân tích Giọng nói</span>"
 
-msgid "Voice-enabled role-play <span>NEW</span>"
+msgid "Voice-enabled role-play"
 msgstr "Nhập vai bằng giọng nói"
 
 msgid "Unlimited"
 msgstr "Không giới hạn"
 
-msgid "Realistic speaking practice <span>NEW</span>"
+msgid "Realistic speaking practice"
 msgstr "Luyện nói thực tế"
 
 msgid "Thousands of bite-sized lessons on various skills and topics"
@@ -2733,7 +2733,7 @@ msgstr "Hướng dẫn thực hành phỏng vấn, thuyết trình và làm bài
 msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
 msgstr "ELSA AI giống như một con người, gia sư và người bạn thực sự giúp bạn học tiếng Anh. ELSA AI sẽ cùng bạn thực hành trò chuyện hàng ngày để giúp bạn chuẩn bị cho các cuộc phỏng vấn, thuyết trình hoặc bất kỳ tình huống thực tế nào, được hỗ trợ bởi AI tạo sinh trực quan."
 
-msgid "\"Create your own scenario\" feature <span>NEW</span>"
+msgid "\"Create your own scenario\" feature"
 msgstr "Tính năng \"Tạo tình huống của riêng bạn\""
 
 msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
@@ -2748,11 +2748,14 @@ msgstr "Truy cập vào Khóa học Chuẩn bị Thi Quốc tịch Hoa Kỳ"
 msgid "Claim My Offer"
 msgstr "Nhận lời đề nghị của tôi"
 
-msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
 msgstr "Truy cập vào các khóa học chứng chỉ: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
 
 msgid "coupon"
 msgstr "PHIẾU GIẢM GIÁ"
+
+msgid "NEW"
+msgstr "Mới"
 
 msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
 msgstr "ELSA AI chân thực đến mức khó tin. Cứ như bạn đang nói chuyện với một người thật... một người thật nói tiếng Anh hoàn hảo và có đủ kiên nhẫn để luyện tập, dạy bạn và cho bạn những lời khuyên trong các cuộc trò chuyện trực tiếp theo thời gian thực."

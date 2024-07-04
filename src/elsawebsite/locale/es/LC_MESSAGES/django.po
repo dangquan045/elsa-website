@@ -3078,13 +3078,13 @@ msgstr "Editar correo electrónico"
 msgid "Why do we need your email?"
 msgstr "¿Por qué necesitamos tu correo electrónico?"
 
-msgid "Voice-enabled role-play <span>NEW</span>"
+msgid "Voice-enabled role-play"
 msgstr "Juego de roles habilitado por voz"
 
 msgid "Unlimited"
 msgstr "Ilimitado"
 
-msgid "Realistic speaking practice <span>NEW</span>"
+msgid "Realistic speaking practice"
 msgstr "Práctica de habla realista"
 
 msgid "Thousands of bite-sized lessons on various skills and topics"
@@ -3102,7 +3102,7 @@ msgstr "Prácticas guiadas para entrevistas, presentaciones y exámenes"
 msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
 msgstr "ELSA AI es como una persona real, un tutor y un amigo que te ayuda a aprender inglés. ELSA AI practicará contigo en conversaciones cotidianas, para prepararte para entrevistas, presentaciones o cualquier situación de la vida real, impulsado por IA generativa intuitiva."
 
-msgid "\"Create your own scenario\" feature <span>NEW</span>"
+msgid "\"Create your own scenario\" feature"
 msgstr "Función \"Crea tu propio escenario\""
 
 msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
@@ -3117,11 +3117,14 @@ msgstr "Acceso al Curso de Preparación para el Examen de Ciudadanía de EE. UU.
 msgid "Claim My Offer"
 msgstr "Aceptar mi oferta"
 
-msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
 msgstr "Acceso a cursos certificados: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
 
 msgid "coupon"
 msgstr "CUPÓN"
+
+msgid "NEW"
+msgstr "NUEVO"
 
 msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
 msgstr "ELSA AI es tan real que apenas lo creerás. Es como hablar con una persona real... una persona real que habla inglés perfecto y tiene la paciencia para practicar contigo, enseñarte y darte consejos en conversaciones en vivo y en tiempo real."
