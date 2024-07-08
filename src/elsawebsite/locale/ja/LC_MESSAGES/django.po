@@ -2866,14 +2866,14 @@ msgstr "メールを編集"
 
 msgid "Why do we need your email?"
 msgstr "なぜメールアドレスが必要なのですか？"
-msgid "Voice-enabled role-play <span>NEW</span>"
-msgstr "音声対応ロールプレイ <span>新</span>"
+msgid "Voice-enabled role-play"
+msgstr "音声対応ロールプレイ"
 
 msgid "Unlimited"
 msgstr "無制限"
 
-msgid "Realistic speaking practice <span>NEW</span>"
-msgstr "リアルなスピーキングの練習 <span>新</span>"
+msgid "Realistic speaking practice"
+msgstr "リアルなスピーキングの練習"
 
 msgid "Thousands of bite-sized lessons on various skills and topics"
 msgstr "さまざまなスキルやトピックに関する数千の簡単なレッスン"
@@ -2890,8 +2890,8 @@ msgstr "面接,プレゼンテーション,試験のガイド付き練習"
 msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
 msgstr "ELSA AIは,英語の学習を手助けしてくれる実在の人物,家庭教師,友人のようなものです。ELSA AIは直観的な生成AIを活用して日常会話を練習し,面接,プレゼンテーション,その他の現実の状況に備えることができます。"
 
-msgid "\"Create your own scenario\" feature <span>NEW</span>"
-msgstr "「独自のシナリオの作成」機能 <span>新</span>"
+msgid "\"Create your own scenario\" feature"
+msgstr "「独自のシナリオの作成」機能"
 
 msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
 msgstr "流暢さ,文法,語彙などに関するAIを活用したフィードバック"
@@ -2905,11 +2905,14 @@ msgstr "米国市民権試験準備コースへのアクセス"
 msgid "Claim My Offer"
 msgstr "私のオファーを受け取る"
 
-msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE <span>NEW</span>"
-msgstr "認定コースへのアクセス：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE <span>新</span>"
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
+msgstr "認定コースへのアクセス：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE"
 
 msgid "coupon"
 msgstr "クーポン"
+
+msgid "NEW"
+msgstr "新"
 
 msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
 msgstr "ELSA AIは信じられないほどリアルです。まるで本物の人と話しているようです。完璧な英語を話し,ライブでリアルタイムの会話であなたと一緒に練習し,教え,ヒントを与える忍耐力のある実際の人と話しているようなものです。"
