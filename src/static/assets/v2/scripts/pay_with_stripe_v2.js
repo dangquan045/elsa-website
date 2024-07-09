@@ -152,7 +152,7 @@ function stripePaymentMethodHandler(result) {
             req.post();
         } else {
             const sub_json = Object.assign({}, json, {
-                'email': getSessionEmailOrEmailPaymentFormOrUserId(),
+                'email': getSessionEmailOrEmailPaymentForm(),
                 'order_id': SUBSCRIPTION_PAYMENT.order_id,
                 'product_id': SUBSCRIPTION_PAYMENT.product_id,
                 'return_url': `${location.origin}/payment/thank-you/sub_stripe`,

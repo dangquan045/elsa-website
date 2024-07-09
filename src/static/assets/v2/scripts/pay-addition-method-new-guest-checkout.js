@@ -169,8 +169,8 @@ var getEmailPaymentForm = function () {
 
 var getSessionEmailOrEmailPaymentForm = function () {
   var email = getSessionEmail()
-  if (!email) {
-      var email = getEmailPaymentForm()
+  if (!email || (email && !validateEmail(email))) {
+      email = getEmailPaymentForm()
   }
 
   return email

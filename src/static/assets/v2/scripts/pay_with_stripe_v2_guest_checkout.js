@@ -145,8 +145,8 @@ function stripePaymentMethodHandler(result) {
         // [checkout as guest] set type to guest when checkout as guest
         const type = (PAY_WITH_ACCOUNT || PAY_AS_GUEST) ? 'guest' : 'account';
         let json = {
-            "source_url": getSourceUrl(), // for tracking payment source
-            "site_code": getSiteId(),
+            'source_url': getSourceUrl(), // for tracking payment source
+            'site_code': getSiteId(),
             'payment_method_id': PAYMENT_METHOD_ID,
             'token': token,
             'verify': {
@@ -190,7 +190,7 @@ function stripePaymentMethodHandler(result) {
             });
 
             if (!PAY_AS_GUEST) {
-                sub_json.email = getSessionEmailOrEmailPaymentFormOrUserId();
+                sub_json.email = getSessionEmailOrEmailPaymentForm();
             }
             
             const req = makeSubscriptionRequest()

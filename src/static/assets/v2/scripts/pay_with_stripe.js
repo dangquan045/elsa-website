@@ -77,8 +77,8 @@ function stripePaymentMethodHandler(result) {
             onetimeStripeOrder(token);
         } else {
             var json = {
-                "source_url": getSourceUrl(), // for tracking payment source
-                'email': getSessionEmailOrEmailPaymentFormOrUserId(),
+                'source_url': getSourceUrl(), // for tracking payment source
+                'email': getSessionEmailOrEmailPaymentForm(),
                 'order_id': sub_stripe_payment.orderId,
                 'payment_method_id': payment_method_id,
                 'product_id': sub_stripe_payment.productId,
