@@ -406,6 +406,9 @@ LANGUAGES = (
     ('fr', _('Français')),
     ('zh-cn', _('简体中文')),
     ('zh-tw', _('繁體中文')),
+    ('ko', _('한국어')),
+    ('de', _('Deutsch')),
+    ('tr', _('Türkçe')),
     # ('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
@@ -551,9 +554,9 @@ API_PASSWORD_PAYOO = os.getenv('API_PASSWORD_PAYOO')
 API_SIGNATURE_PAYOO = os.getenv('API_SIGNATURE_PAYOO')
 URL_PAYOO = os.getenv('URL_PAYOO')
 
-ZOHO_CLIENT_ID = os.getenv('ZOHO_CLIENT_ID', '')
-ZOHO_CLIENT_SECRET = os.getenv('ZOHO_CLIENT_SECRET', '')
-ZOHO_REFRESH_TOKEN = '1000.0161ec66fa830003865e9cd155203f3a.88a7e8b0b40a6538691815d9a79f97e5'
+ZOHO_CLIENT_ID = os.getenv('ZOHO_CLIENT_ID', '1000.FM8PA7TKE2Q9SIZ49KKGYKQ36EYK7H')
+ZOHO_CLIENT_SECRET = os.getenv('ZOHO_CLIENT_SECRET', 'd4ad6462a52a93a50cee024c28c7ecfe7abe340845')
+ZOHO_REFRESH_TOKEN = '1000.05f8a2a598afbd24ebd8498f25513e9c.58fb70ac88bcc2345fc7e3bb5921b0c4'
 
 BRANCH_IO_KEY = os.getenv('BRANCH_IO_KEY')
 SENDGRID_KEY = os.getenv('SENDGRID_KEY')
