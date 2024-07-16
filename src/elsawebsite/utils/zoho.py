@@ -947,17 +947,24 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     searching = search_deal_by_lead_id(lead_id=record_id)
                     data = json.loads(searching)['data'][0]
                     logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
+                    crm_deal_id = data.get("id", None)
+                    subform_info = []
+                    if crm_deal_id:
+                        deal_info = cache_get_deal_from_deal_zoho(crm_deal_id)
+                        if deal_info:
+                            subform_info = deal_info.get("Order_info_by_products", [])
                     data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
                     deal_data = {
                         "data": [
                             {
-                                "Deal_Name": deal_name,
+                                "Deal_Name": f"{deal_name} (Copy)",
                                 "Payment_method": payment_method,
                                 "Amount": int(amount),
                                 "Code": str(code),
                                 "crm_lead_id": record_id,
                                 "Stage": "Proposal",
                                 "Pipeline": "Standard (Standard)",
+                                "Order_info_by_products": subform_info,
                                 **data_tracking_map
                             }]}
 
