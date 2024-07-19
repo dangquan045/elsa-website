@@ -39,9 +39,29 @@
 
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
-{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+{% if configuration_global and configuration_global.release %}
 
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.13"></script>
+    {% if configuration_global.release.checkout_as_guest_home_jp or configuration_global.release.checkout_as_guest %}
+
+        <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.13"></script>
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.13"></script>
+
+    {% else %}
+
+        {% if stripe_version and stripe_version == 'v2' %}
+
+        <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.6.0"></script>
+
+        {% else %}
+
+        <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.8"></script>
+
+        {% endif %}
+
+    {% endif %}
 
 {% elif query_json and query_json.for_qa_only %}
 
@@ -65,9 +85,21 @@
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
 <script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.6.0"></script>
 <script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.6.1"></script>
-{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+{% if configuration_global and configuration_global.release %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.14"></script>
+    {% if configuration_global.release.checkout_as_guest_home_jp or configuration_global.release.checkout_as_guest %}
+
+        <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.14"></script>
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.14"></script>
+
+    {% else %}
+
+        <script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=0.7"></script>
+
+    {% endif %}
 
 {% elif query_json and query_json.for_qa_only %}
 
