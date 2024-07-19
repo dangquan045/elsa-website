@@ -48,7 +48,7 @@ website:
     PAYOO_API: https://www.payoo.vn/v2/paynow/order/create
     VIP_WAITING_TABLE: vip-waiting-list
     USER_TABLE_DYNAMO: users
-    PAYMENT_URL: https://payment.elsanow.io
+    PAYMENT_URL: https://pool.elsanow.io/payment
     SHOPEE_PAYMENT_URL: https://api.wallet.airpay.vn
     SHOPEE_CLIENT_ID_WEB: "11000299"
     SHOPEE_CLIENT_ID_APP: "11000300"
