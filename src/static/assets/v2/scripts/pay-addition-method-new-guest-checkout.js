@@ -408,7 +408,7 @@ var getVariant = function () {
     initAccount();
 
     // QA purpose
-    if (window.location.href.indexOf('variant') > -1) {
+    if (window.location.href.indexOf('variant') > -1 && $(".continue-as-guest").length > 0) {
 
       $('#change2-signup-btn').on('click', showSignupContainer);
       $('#change2-login-btn').on('click', showLoginPopup);
