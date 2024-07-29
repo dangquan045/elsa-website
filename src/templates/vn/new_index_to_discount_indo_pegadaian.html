@@ -1,0 +1,941 @@
+{% load static %}
+{% load humanize %}
+{% load ui_filters %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ELSA PREMIUM</title>
+        <link rel="shortcut icon" href="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/favicon.png" type="image/ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://id.elsaspeak.com/wp-content/themes/elsawebsite/dist/css/kol-premium.css?v=1715672910">
+        {% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
+
+        {% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
+
+        {% include "vn/ad_channel_tracking/linkedin.html" %}
+        <style>
+            .form-control {
+                box-shadow: none;
+            }
+
+            .header .header__partner {
+                margin-left: auto;
+            }
+
+            .banner .common-btn {
+                width: 520px;
+            }
+
+            @media (max-width: 767px) {
+                .banner {
+                    padding-top: 30px;
+                }
+                
+                .banner .common-btn {
+                    width: 300px;
+                }
+            }
+        </style>
+    </head>
+    <body class="light-theme">
+        <div class="wrapper">
+            <header class="header">
+                <div class="container">
+                    <div class="header__logo"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo.svg" width="110" alt="ELSA"></div>
+                    <div class="header__partner"><img src="{% static "assets/vn/images/pegadaian-logo.png" %}" width="100" alt="Pegadaian"></div>
+                </div>
+            </header>
+            <main class="main">
+                <section class="banner">
+                    <picture class="banner__bg">
+                        <source srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/banner/bg-banner.jpg" media="(min-width: 768px)">
+                        <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/banner/bg-banner-sm.jpg" alt="" width="375" height="650">
+                    </picture>
+                    <div class="container">
+                        <div class="banner__content">
+                            <h1 class="banner__title">Kini, pegawai Pegadaian memiliki AI Speaking Coach pribadi!</h1>
+                            <h2 class="banner__subtitle">Berbicara dan presentasi dalam bahasa Inggris menjadi lebih percaya diri</h2>
+                            <p class="banner__description">Cara efektif kuasai bahasa Inggris kapan saja dan di mana saja!</p>
+                            <a href="#form-register" class="common-btn js-scroll">Mulai Gunakan <br class="mobile">AI Speaking Coach pribadimu</a>
+                        </div>
+                    </div>
+                </section>
+                <section class="assessment-test">
+                    <h2 class="section-title">Coba dan Cek Nilaimu Pakai <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo-white.svg" alt="ELSA" height="42"></h2>
+                    <div id="app" :class="(state == 'result') ? 'assessment-test__content no-background' : 'assessment-test__content'">
+                        <div class="questionContainer" v-if="state != 'complete' && step != 'conversation'" v-bind:key="sIndex">
+                            <header class="header-bar">
+                                <b>Level Pengucapan</b>
+                                <div class="step-list">
+                                    <div class="step" :class="(step == 'word')? 'current':''">Kata</div>
+                                    -
+                                    <div class="step" :class="(step == 'sentence')? 'current':''">Kalimat</div>
+                                    -
+                                    <div class="step" :class="(step == 'conversation')? 'current':''">Percakapan</div>
+                                </div>
+                            </header>
+                
+                            <!-- question -->
+                            <div class="note" v-if="state == 'viewing'"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/assessment/icon-micro.svg" alt=""> Ucapkan kata berikut ini untuk mendapatkan nilai dari pengucapanmu</div>
+                            <div class="note" v-else-if="state == 'result'"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/assessment/icon-cursor.svg" alt=""> Klik kata untuk melihat hasil secara detail</div>
+                            <div class="note" v-else>&nbsp;</div>
+                            <div class="sentence">
+                                <div class="title-container">
+                                    <span v-if="state != 'result'">[[ sentences[sIndex].text ]]</span>
+                                    <word-detail v-if="state == 'result'" v-for="(wordDetail, i) in detailFeedback[sIndex]" :word="wordDetail.word" :word-ipa="wordDetail.wordIpa" :details="wordDetail.details"></word-detail>
+                                </div>
+                            </div>
+                
+                            <div class="view-container" :class="(state == 'viewing')?'':'hidden'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback disable" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="recorder css-tooltip" title="Click to start recording!" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">
+                                    <elsa-speech :input="sentences[sIndex]" :is-active="speechActive" v-on:start="startRecording" v-on:result="scored" ref="speech"></elsa-speech>
+                                </div>
+                                <div class="footnote">
+                                    <p>Tekan mikrofon untuk berbicara</p>
+                                </div>
+                            </div>
+                
+                            <div class="play-container" v-if="state == 'playing'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback disable" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="recorder css-tooltip" v-on:click="stopRecording" title="Recording... Click to stop!"></div>
+                                <div class="footnote">
+                                    <p>Tekan mikrofon untuk berbicara</p>
+                                </div>
+                            </div>
+                
+                            <div class="finish-container" v-if="state == 'finish'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback disable" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="recorder" title="Processing...">
+                                    <img src="https://d1t11jpd823i7r.cloudfront.net/assessment/button/waiting.gif" alt="loading">
+                                </div>
+                            </div>
+                
+                            <div class="resultContainer" v-if="state == 'result'">
+                                <div class="result-playback">
+                                    <div class="playback" v-on:click="playback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                    <div style="display: inline-block; width: 30px;"></div>
+                                    <div class="hearback" v-on:click="hearback" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')"></div>
+                                </div>
+                                <div class="result">
+                                    <img :src="level.thumb" alt="" width="40" height="40">
+                                    <div class="text">
+                                        <div class="level" :class="level.color">[[level.level]]</div>
+                                        <div class="percent">You sound [[completedSteps]]% like a native speaker!</div>
+                                    </div>
+                                </div>
+                                <!--Footer: navigation and progress-->
+                                <footer>
+                                    <!--pagination-->
+                                    <nav class="pagination" role="navigation" aria-label="pagination">
+                                        <!-- back button -->
+                                        <!-- next button -->
+                                        <div id="btncontinue" class="continue common-btn btn-outline" v-on:click="retry();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Ulangi lagi</div>
+                                        <div id="btnretry" class="retry common-btn btn-default" v-on:click="next();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Selanjutnya</div>
+                                    </nav>
+                                    <!--/pagination-->
+                                </footer>
+                                <!--/Footer-->
+                            </div>
+                        </div>
+                        <div class="conversation-container" v-if="state != 'complete' && step == 'conversation'">
+                            <header class="header-bar">
+                                <b>Level Pengucapan</b>
+                                <div class="step-list">
+                                    <div class="step" :class="(step == 'word')? 'current':''">Kata</div>
+                                    -
+                                    <div class="step" :class="(step == 'sentence')? 'current':''">Kalimat</div>
+                                    -
+                                    <div class="step" :class="(step == 'conversation')? 'current':''">Percakapan</div>
+                                </div>
+                            </header>
+                            <div :class="{'image-blurred-edge':conversationPos > 0}">
+                                <div class="chat-box" id="chat-box" ref="chatbox">
+                                    <div class="qna-item" v-for="(p, i) in conversationSpeech">
+                                        <div v-show="i <= conversationPos">
+                                            <chat-message :audio_disabled="!(activeButton == '')" :data="p" :playback_audio="p.audio_url"  :icon="icon_elsa" :right_avatar="false" />
+                                        </div>
+                
+                                        <div v-show="show_user_chat(i)">
+                                            <chat-message
+                                                :audio_disabled="!(activeButton == '')"
+                                                :score="userResults[i + 2]?.nativeness_score_percentage_user"
+                                                :hearback_audio="userResponses[i + 2]" :playback_audio="sentences[i + 2]?.audio_url"
+                                                :data="detailFeedback[i + 2] || sentences[i + 2]"
+                                                :icon="icon_user" :right_avatar="true"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                
+                            <div class="view-container" :class="(state == 'viewing')?'':'hidden'">
+                                <div class="recorder css-tooltip" title="Click to start recording!" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">
+                                    <elsa-speech :input="sentences[sIndex]" :is-active="speechActive" v-on:start="startRecording" v-on:result="scored" ref="speech"></elsa-speech>
+                                </div>
+                                <div class="footnote">
+                                    <p>Tekan mikrofon untuk berbicara</p>
+                                </div>
+                            </div>
+                
+                            <div class="play-container" v-if="state == 'playing'">
+                                <div class="recorder css-tooltip" v-on:click="stopRecording" title="Recording... Click to stop!"></div>
+                                <div class="footnote">
+                                    <p>Tekan mikrofon untuk berbicara</p>
+                                </div>
+                            </div>
+                
+                            <div class="finish-container" v-if="state == 'finish'">
+                                <div class="recorder" title="Processing...">
+                                    <img src="https://d1t11jpd823i7r.cloudfront.net/assessment/button/waiting.gif" alt="loading">
+                                </div>
+                                <div class="footnote">
+                                    <p>Tekan mikrofon untuk berbicara</p>
+                                </div>
+                            </div>
+                
+                            <div v-if="state == 'result' && sIndex < sentences.length - 1">
+                                <div class="nextContainer">
+                                    <div class="recorder css-tooltip" title="Click to start recording!" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">
+                                        <elsa-speech :input="sentences[sIndex]" :is-active="speechActive" v-on:start="startRecording" v-on:result="scored" ref="speech"></elsa-speech>
+                                    </div>
+                                    <div class="common-btn btn-default" v-on:click="next();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Next</div>
+                                </div>
+                                <div class="footnote">
+                                    <p>Tekan mikrofon untuk berbicara</p>
+                                </div>
+                            </div>
+                
+                            <div class="resultContainer" v-if="state == 'result' && sIndex == sentences.length - 1">
+                                <footer>
+                                    <nav class="pagination" role="navigation" aria-label="pagination">
+                                        <div id="btncontinue" class="continue common-btn btn-outline" v-on:click="retry_conversation();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Ulangi lagi</div>
+                                        <div id="btnretry" class="retry common-btn btn-default" v-on:click="next();" :class="(activeButton == '')?'':'inactive'" :disabled="!(activeButton == '')">Selesai</div>
+                                    </nav>
+                                </footer>
+                            </div>
+                        </div>
+                        <div class="quiz-completed" v-show="state == 'complete'" v-bind:key="sIndex">
+                            <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/assessment/assessment-thumb.png" alt="" width="460">
+                            <p>Dapatkan akses pembelajaran ELSA secara lengkap 40k latihan, hasil analisa detail dan pembelajaran yang terkostumisasi, ELSA AI - percakapan dua arah dengan AI dan mendapatkan hasil analisa detail dan Speech Analyzer - latihan percakapan bebas tanpa teks untuk presentasi, IELTS, TOEFL dan TOEIC.</p>
+                            <a href="#form-register" class="js-scroll common-btn btn-default">Klik di sini</a>
+                            <p>Untuk mendapatkan diskon terbatas ELSA Premium!</p>
+                        </div>
+                    </div>
+                
+                    <h2 class="section-footer"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo-white.svg" alt="ELSA" height="42">  |  This technology is developed by ELSA</h2>
+                </section>   
+                <div class="wrapper-blur">
+                    <div class="wrapper-blur__bg">
+                        <div class="circle1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="130" height="259" viewBox="0 0 130 259" fill="none">
+                                <path d="M-112.333 171.988C-135.889 148.523 -135.889 110.477 -112.333 87.0117L-42.6523 17.5992C-19.0961 -5.86642 19.0961 -5.8664 42.6523 17.5992L112.333 87.0117C135.889 110.477 135.889 148.523 112.333 171.988L42.6523 241.401C19.0961 264.866 -19.0961 264.866 -42.6523 241.401L-112.333 171.988Z" fill="url(#paint0_linear_437_141)"/>
+                                <defs>
+                                    <linearGradient id="paint0_linear_437_141" x1="-7.64642e-08" y1="3.23751" x2="-6.14662e-06" y2="262.238" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FAC84E"/>
+                                    <stop offset="1" stop-color="#F07C33"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="circle2"></div>
+                        <div class="circle3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="227" height="281" viewBox="0 0 227 281" fill="none">
+                                <path d="M101.09 259.678L217.508 93.5636C239.805 63.1889 219.003 21.3971 182.005 16.9576L-18.7404 0.416521C-55.393 -2.68033 -82.6686 36.2051 -66.9706 69.3171L17.3562 251.973C33.4 286.428 80.1351 289.693 101.09 259.678Z" fill="url(#paint0_linear_437_144)"/>
+                                <defs>
+                                    <linearGradient id="paint0_linear_437_144" x1="230.597" y1="147.385" x2="-13.3445" y2="23.9076" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#17ACFF"/>
+                                    <stop offset="1" stop-color="#1CF0DB"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="circle4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="223" height="223" viewBox="0 0 223 223" fill="none">
+                                <path d="M41.4657 197.178C11.816 189.295 -5.73642 158.893 2.26118 129.274L25.9185 41.6595C33.9161 12.0404 64.4352 -5.57976 94.0848 2.30364L181.79 25.6231C211.44 33.5065 228.992 63.9083 220.994 93.5273L197.337 181.142C189.34 210.761 158.82 228.381 129.171 220.498L41.4657 197.178Z" fill="url(#paint0_linear_437_142)"/>
+                                <defs>
+                                    <linearGradient id="paint0_linear_437_142" x1="79.8456" y1="-8.22655" x2="200.831" y2="201.326" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFB33A"/>
+                                    <stop offset="1" stop-color="#FF576A"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="container">
+                        <div class="premium-feature">
+                            <h2 class="title text-center"><span class="premium-feature__badge"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-premium-black.png" width="282" alt="ELSA Premium"> Sudah Termasuk</span></h2>
+                            <section class="elsa-pro">
+                                <h3 class="title mobile">ELSA <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/badge-pro.svg" alt="Pro" width="50"> membantumu melatih pengucapan seperti natif</h3>
+                                <div class="row flex-md-reverse">
+                                    <div class="col-lg-7">
+                                        <div class="elsa-pro__slides">
+                                            <div class="elsa-pro__slide-item">
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/elsa-pro-slide01.png" width="276" alt=""></figure>
+                                                <div class="slide-desc">
+                                                    <p>Lebih dari 8000+ pelajaran berbicara dengan semua keterampilan berbicara, termasuk pengucapan, tekanan, dan intonasi.</p>
+                                                    <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Digunakan di HP</div>
+                                                </div>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/elsa-pro-slide02.png" width="276" alt=""></figure>
+                                                <div class="slide-desc">
+                                                    <p>Membantu Anda fokus dan menyelesaikan pelajaran lebih cepat.</p>
+                                                    <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Digunakan di HP</div>
+                                                </div>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/elsa-pro-slide03.png" width="276" alt=""></figure>
+                                                <div class="slide-desc">
+                                                    <p>Teknologi AI akan mendeteksi kemampuan dan kelemahanmu, sehingga kamu akan belajar lebih mudah.</p>
+                                                    <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Digunakan di HP</div>
+                                                </div>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/elsa-pro-slide01.png" width="276" alt=""></figure>
+                                                <div class="slide-desc">
+                                                    <p>ELSA Pro akan MEMBUAT PEMBELAJARAN YANG DIPERSONALISASI  berdasarkan tes masuk Anda.</p>
+                                                    <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Digunakan di HP</div>
+                                                </div>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/elsa-pro-slide01.png" width="276" alt=""></figure>
+                                                <div class="slide-desc">
+                                                    <p>Mengetahui hasil yang telah didapatkan dan melihat kemajuan pembelajaran</p>
+                                                    <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Digunakan di HP</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <h3 class="title desktop">ELSA <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-pro/badge-pro.svg" alt="Pro" width="50"> membantumu melatih pengucapan seperti natif</h3>
+                                        <div class="elsa-pro__nav">
+                                            <ul>
+                                                <li data-slide="0" class="active">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg class="icon-fill" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                            <path d="M24.2357 26.8519H4.24153C3.59418 26.8519 2.94972 26.3349 2.94972 25.56C2.94972 24.8371 3.53045 24.2563 4.24153 24.2563H24.2357C24.9043 24.2563 25.4209 23.6967 25.4209 23.0712C25.4209 22.9267 25.4091 3.86142 25.409 3.71707C25.409 2.09337 24.0934 0.777832 22.4697 0.777832C17.6462 0.777832 8.75315 0.777832 4.24153 0.777832C2.27985 0.777832 0.579346 2.38345 0.579346 4.44009V25.56C0.579346 27.6449 2.27961 29.2223 4.24153 29.2223H24.2357C24.8875 29.2223 25.4209 28.6889 25.4209 28.0371C25.4209 27.3853 24.8875 26.8519 24.2357 26.8519ZM2.94972 4.44009C2.94972 3.7408 3.54231 3.1482 4.24153 3.1482H5.33195V21.886C4.58658 21.9326 3.95968 21.7593 2.94972 22.123V4.44009ZM11.4949 10.3423C11.4949 9.7141 11.8386 9.13337 12.3838 8.83708C12.929 8.52892 13.6045 8.55264 14.1379 8.89632L17.5275 11.0771C18.0252 11.3853 18.3215 11.9304 18.3215 12.523C18.3215 13.1038 18.0252 13.6489 17.5275 13.9571L14.1379 16.1379C13.6366 16.472 12.954 16.5081 12.3838 16.1971C11.8386 15.9008 11.4949 15.3201 11.4949 14.6919V10.3423Z" fill="url(#paint0_linear_508_30)"/>
+                                                            <defs>
+                                                                <linearGradient id="paint0_linear_508_30" x1="18.5125" y1="6.66675" x2="18.5125" y2="25.5667" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#FFB33A"/>
+                                                                <stop offset="1" stop-color="#FF576A"/>
+                                                                </linearGradient>
+                                                                <linearGradient id="icon-active" x1="-10.9662" y1="-12.3369" x2="-10.9662" y2="44.0057" gradientUnits="userSpaceOnUse">
+                                                                    <stop stop-color="#29F4FF"></stop>
+                                                                    <stop offset="1" stop-color="#5257FF"></stop>
+                                                                </linearGradient>
+                                                            </defs>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">Pelajaran yang beragam</div>
+                                                </li>
+                                                <li data-slide="1">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                            <path d="M25.3334 6.66675V25.3334M10.1328 23.8939L17.9178 17.6659C18.6296 17.0965 18.9855 16.8118 19.1143 16.4678C19.2273 16.1662 19.2273 15.8339 19.1143 15.5324C18.9855 15.1884 18.6296 14.9037 17.9178 14.3342L10.1328 8.10623C9.0232 7.21858 8.46842 6.77475 8.00152 6.77425C7.59547 6.77381 7.21134 6.95843 6.95802 7.27578C6.66675 7.64068 6.66675 8.35115 6.66675 9.77208V22.2281C6.66675 23.649 6.66675 24.3595 6.95802 24.7244C7.21134 25.0417 7.59547 25.2264 8.00152 25.2259C8.46842 25.2254 9.0232 24.7816 10.1328 23.8939Z" stroke="url(#paint0_linear_437_194)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <defs>
+                                                                <linearGradient id="paint0_linear_437_194" x1="18.5125" y1="6.66675" x2="18.5125" y2="25.5667" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#FFB33A"/>
+                                                                <stop offset="1" stop-color="#FF576A"/>
+                                                                </linearGradient>
+                                                            </defs>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">Bebas dari iklan</div>
+                                                </li>
+                                                <li data-slide="2">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                            <path d="M16.0001 21.3333V28M16.0001 21.3333L24.0001 28M16.0001 21.3333L8.00008 28M28.0001 4V14.9333C28.0001 17.1735 28.0001 18.2936 27.5641 19.1493C27.1806 19.9019 26.5687 20.5139 25.816 20.8974C24.9604 21.3333 23.8403 21.3333 21.6001 21.3333H10.4001C8.15987 21.3333 7.03977 21.3333 6.18412 20.8974C5.43147 20.5139 4.81955 19.9019 4.43606 19.1493C4.00008 18.2936 4.00008 17.1735 4.00008 14.9333V4M10.6667 12V16M16.0001 9.33333V16M21.3334 14.6667V16M29.3334 4H2.66675" stroke="url(#paint0_linear_437_206)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <defs>
+                                                                <linearGradient id="paint0_linear_437_206" x1="16.0001" y1="4.3" x2="16.0001" y2="28.3" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#FAC84E"/>
+                                                                <stop offset="1" stop-color="#F07C33"/>
+                                                                </linearGradient>
+                                                            </defs>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">Hasil dan penilaian yang detail</div>
+                                                </li>
+                                                <li data-slide="3">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                            <path d="M17.3334 18.6667L13.3334 14.6667M20.0138 4.66675V2.66675M25.2663 6.74763L26.6805 5.33341M25.2663 17.3334L26.6805 18.7476M14.6805 6.74763L13.2663 5.33341M27.3472 12.0001H29.3472M8.1752 27.8249L20.4915 15.5086C21.0196 14.9806 21.2836 14.7165 21.3825 14.4121C21.4695 14.1443 21.4695 13.8558 21.3825 13.5881C21.2836 13.2836 21.0196 13.0196 20.4915 12.4916L19.5085 11.5086C18.9805 10.9806 18.7165 10.7165 18.4121 10.6176C18.1443 10.5306 17.8558 10.5306 17.588 10.6176C17.2836 10.7165 17.0196 10.9806 16.4915 11.5086L4.1752 23.8249C3.64718 24.3529 3.38317 24.617 3.28425 24.9214C3.19724 25.1892 3.19724 25.4776 3.28425 25.7454C3.38317 26.0499 3.64718 26.3139 4.1752 26.8419L5.15821 27.8249C5.68624 28.3529 5.95025 28.617 6.25469 28.7159C6.52248 28.8029 6.81094 28.8029 7.07873 28.7159C7.38317 28.617 7.64718 28.3529 8.1752 27.8249Z" stroke="url(#paint0_linear_437_218)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <defs>
+                                                                <linearGradient id="paint0_linear_437_218" x1="16.2831" y1="2.99318" x2="16.2831" y2="29.1076" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#E558E7"/>
+                                                                <stop offset="1" stop-color="#6773F8"/>
+                                                                </linearGradient>
+                                                            </defs>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">Jalur pembelajaran yang dipersonalisasi</div>
+                                                </li>
+                                                <li data-slide="4">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                            <path d="M18.6666 14.6666H10.6666M13.3333 20H10.6666M21.3333 9.33329H10.6666M26.6666 14V9.06663C26.6666 6.82642 26.6666 5.70631 26.2306 4.85066C25.8471 4.09802 25.2352 3.48609 24.4825 3.1026C23.6269 2.66663 22.5068 2.66663 20.2666 2.66663H11.7333C9.49304 2.66663 8.37294 2.66663 7.51729 3.1026C6.76464 3.48609 6.15272 4.09802 5.76923 4.85066C5.33325 5.70631 5.33325 6.82642 5.33325 9.06663V22.9333C5.33325 25.1735 5.33325 26.2936 5.76923 27.1493C6.15272 27.9019 6.76464 28.5138 7.51729 28.8973C8.37294 29.3333 9.49304 29.3333 11.7333 29.3333H15.3333M29.3333 29.3333L27.3333 27.3333M28.6666 24C28.6666 26.5773 26.5772 28.6666 23.9999 28.6666C21.4226 28.6666 19.3333 26.5773 19.3333 24C19.3333 21.4226 21.4226 19.3333 23.9999 19.3333C26.5772 19.3333 28.6666 21.4226 28.6666 24Z" stroke="url(#paint0_linear_437_227)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <defs>
+                                                                <linearGradient id="paint0_linear_437_227" x1="18.2333" y1="29.3333" x2="18.2333" y2="2.99996" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#FD4AA9"/>
+                                                                <stop offset="1" stop-color="#FF926E"/>
+                                                                </linearGradient>
+                                                            </defs>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">Memantau kemajuan Anda</div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="elsa-ai">
+                                <h3 class="title mobile"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-ai/elsa-ai-black.png" alt="ELSA AI" width="289">Berbicara Langsung Dengan AI</h3>
+                                <div class="row flex-md-reverse">
+                                    <div class="col-md-5">
+                                        <div class="elsa-ai__slider">
+                                            <div class="elsa-ai__item">
+                                                <figure><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-ai/slide-elsa-ai01.png" width="262" alt=""></figure>
+                                            </div>
+                                            <div class="elsa-ai__item">
+                                                <figure><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-ai/slide-elsa-ai02.png" width="262" alt=""></figure>
+                                            </div>
+                                            <div class="elsa-ai__item">
+                                                <figure><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-ai/slide-elsa-ai03.png" width="262" alt=""></figure>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <h3 class="title desktop"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-ai/elsa-ai-black.png" alt="ELSA AI" width="289">Cakap Langsung Dengan AI</h3>
+                                        <ul class="elsa-ai__nav">
+                                            <li data-slide="0" class="active">
+                                                <h4 class="nav-title">Pilih skenario</h4>
+                                                <p class="nav-desc">Pilih situasi yang tersedia atau bisa buat situasi sendiri dari kehidupan sehari-hari.</p>
+                                            </li>
+                                            <li data-slide="1">
+                                                <h4 class="nav-title">Bermain peran dan "ngobrol" dengan ELSA AI</h4>
+                                                <p class="nav-desc">Berkomunikasi secara alami dengan ELSA AI dengan cara Anda sendiri.</p>
+                                            </li>
+                                            <li data-slide="2">
+                                                <h4 class="nav-title">Dapat hasil dan analisa detail</h4>
+                                                <p class="nav-desc">Sama seperti seorang guru bahasa Inggris, ELSA AI memberikan penilaian praktis terperinci dan menyesuaikan pelajaran praktik hanya untuk Anda.</p>
+                                            </li>
+                                        </ul>
+                                        <div class="device-support"><span class="device-support__icon device-support__icon--mobile"></span> Digunakan di HP</div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="elsa-sa">
+                                <h2 class="title">Meningkatkan keterampilan berbicara<br>Anda secara komprehensif dengan <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/elsa-sa.png" alt="Speech Analyzer" height="48"></h2>
+                                <p class="elsa-sa__desc">Mengoreksi detail pengucapanmu untuk rapat, presentasi, wawancara ataupun ujian.</p>
+                                <div class="elsa-sa__content">
+                                    <div class="elsa-sa__slider">
+                                        <div class="elsa-sa__slide current">
+                                            <picture>
+                                                <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-pronounce.png">
+                                                <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-pronounce-mb.png" alt="">
+                                            </picture>
+                                        </div>
+                                        <div class="elsa-sa__slide">
+                                            <picture>
+                                                <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-intonation.png">
+                                                <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-intonation-mb.png" alt="">
+                                            </picture>
+                                        </div>
+                                        <div class="elsa-sa__slide">
+                                            <picture>
+                                                <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-fluency.png">
+                                                <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-fluency-mb.png" alt="">
+                                            </picture>
+                                        </div>
+                                        <div class="elsa-sa__slide">
+                                            <picture>
+                                                <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-grammar.png">
+                                                <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-grammar-mb.png" alt="">
+                                            </picture>
+                                        </div>
+                                        <div class="elsa-sa__slide">
+                                            <picture>
+                                                <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-vocabulary.png">
+                                                <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-vocabulary-mb.png" alt="">
+                                            </picture>
+                                        </div>
+                                    </div>
+                                    <div class="elsa-sa__nav">
+                                        <ul>
+                                            <li class="elsa-sa__nav--pronunciation active" data-slide="0">
+                                                <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-mic-start.svg" alt="Pengucapan" width="32" height="32"></div><div class="elsa-sa__nav-text">Pengucapan</div>
+                                            </li>
+                                            <li class="elsa-sa__nav--intonation" data-slide="1">
+                                                <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-intonation.svg" alt="Intonasi" width="32" height="32"></div><div class="elsa-sa__nav-text">Intonasi</div>
+                                            </li>
+                                            <li class="elsa-sa__nav--fluency" data-slide="2">
+                                                <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-fluency.svg" alt="Kefasihan" width="32" height="32"></div><div class="elsa-sa__nav-text">Kefasihan</div>
+                                            </li>
+                                            <li class="elsa-sa__nav--grammar" data-slide="3">
+                                                <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-grammar.svg" alt="Tata bahasa" width="32" height="32"></div><div class="elsa-sa__nav-text">Tata bahasa</div>
+                                            </li>
+                                            <li class="elsa-sa__nav--vocabulary" data-slide="4">
+                                                <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-vocabulary.svg" alt="Kosa kata" width="32" height="32"></div><div class="elsa-sa__nav-text">Kosa kata</div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="device-support"><span class="device-support__icon device-support__icon--desktop"></span> Digunakan di situs web</div>
+                            </section>
+
+                            <section class="elsa-certificate">
+                                <h2 class="title">Persiapkan diri Anda untuk tes internasional dan kuasai bahasa Inggris bisnis dengan <span class="title__badge">Kursus Sertifikasi</span></h2>
+                                <p class="elsa-certificate__desc">Setiap kursus menawarkan pelajaran-pelajaran yang dirancang khusus untuk membekali Anda dalam meraih beragam tujuan. Selesaikan kursus dan dapatkan Sertifikat Keahlian dari ELSA.</p>
+                                <div class="elsa-certificate__content">
+                                    <div class="elsa-certificate__nav">
+                                        <ul>
+                                            <li class="elsa-certificate__nav--pronunciation active" data-slide="0">Oxford Business Result</li>
+                                            <li class="elsa-certificate__nav--intonation" data-slide="1">HarperCollins Exam Preparation Series</li>
+                                            <li class="elsa-certificate__nav--fluency" data-slide="2">Introduction to IELTS</li>
+                                            <li class="elsa-certificate__nav--grammar" data-slide="3">Pearson PTE Prep</li>
+                                            <li class="elsa-certificate__nav--vocabulary" data-slide="4">Prepare for EIKEN</li>
+                                        </ul>
+                                    </div>
+                                    <div class="elsa-certificate__wrapper">
+                                        <div class="elsa-certificate__slider">
+                                            <div class="elsa-certificate__slide current">
+                                                <h3 class="elsa-certificate__title">Oxford Business Result</h3>
+                                                <p class="elsa-certificate__text">Business Result Edisi Kedua dari Oxford University Press adalah kursus bahasa Inggris bisnis yang terdiri dari enam tingkatan, dilengkapi dengan keterampilan komunikasi praktis untuk aplikasi langsung di lingkungan kerja.</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/certificate/oxford-business-result.png" width="570" alt="Oxford Business Result"></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>Program eksklusif ELSA, terpadu sempurna dalam aplikasi</li>
+                                                    <li>Mulai dari pemula hingga mahir, sesuai untuk semua kalangan</li>
+                                                    <li>Raih sertifikat prestisius dari ELSA</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">English Exam Preparation Series by HarperCollins</h3>
+                                                <p class="elsa-certificate__text">Persiapkan diri Anda untuk ujian TOEIC, TOEFL, dan IELTS.</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/certificate/harper-collins-exam.png" width="232" alt="HarperCollins Exam Preparation Series"></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>Kembangkan pengetahuan ujian Anda</li>
+                                                    <li>Tingkatkan keakuratan & kepercayaan diri</li>
+                                                    <li>Dapatkan sertifikat berharga dari ELSA</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">Introduction to IELTS</h3>
+                                                <p class="elsa-certificate__text">IELTS band 6, 7, dan 9: Persiapkan diri Anda untuk tes berbicara IELTS.</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/certificate/introduction-ielts.png" width="482" alt="Introduction to IELTS"></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>Dirancang oleh para ahli ELSA</li>
+                                                    <li>Menguasai format ujian & topik umum</li>
+                                                    <li>Dapatkan sertifikat berharga dari ELSA</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">Pearson PTE Prep</h3>
+                                                <p class="elsa-certificate__text">Dengan teliti disusun oleh tim ELSA dan Pearson, kursus ini mencakup topik dan keterampilan yang diperlukan untuk lulus PTE. Kosakata esensial dan keterampilan yang diperlukan diajarkan melalui latihan dan percakapan yang dirancang dengan baik, yang akan meningkatkan bahasa Inggris Anda dan meningkatkan kepercayaan diri.</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/certificate/pearson-pte-prep.png" width="206" alt="Pearson PTE Prep"></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>Membahas topik umum PTE</li>
+                                                    <li>Memperluas kosakata dan meningkatkan keterampilan penting</li>
+                                                    <li>Dapatkan sertifikat berharga dari ELSA</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">Prepare for EIKEN</h3>
+                                                <p class="elsa-certificate__text">Bersiaplah untuk ujian EIKEN Anda dengan kursus persiapan ujian ini! Pelajari kosakata dan asah keterampilan berbicara Anda dengan permainan dan latihan yang dirancang eksklusif untuk EIKEN!</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/certificate/prepare-for-eiken.png" width="222" alt="Prepare for EIKEN"></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>Jelajahi topik ujian EIKEN</li>
+                                                    <li>Perluas bank kosakata</li>
+                                                    <li>Dapatkan sertifikat berharga dari ELSA</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <div class="premium-feature__btn"><a href="#form-register" class="common-btn js-scroll">Ambil Promo Terbatas</a></div>
+                        </div>
+                    </div>
+                </div>
+                <section class="kol-video">
+                    <div class="container">
+                        <h2 class="title">Ngobrol Dengan ELSA AI Selayaknya Teman</h2>
+                        <div class="kol-video__video">
+                            <div class="kol-video__video-inner">
+                                <iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Felsaspeakid%2Fvideos%2F1453683228535005%2F&show_text=false&width=560&t=0" width="500" height="281" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="comparison">
+                    <div class="container">
+                        <h2 class="title">Bandingkan ELSA Free - Pro - Premium</h2>
+                        <div class="comparison__wrapper">
+                            <div class="comparison__head">
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">&nbsp;</div>
+                                    <div class="comparison__col">Free</div>
+                                    <div class="comparison__col">Pro</div>
+                                    <div class="comparison__col comparison__col--premium">Premium</div>
+                                </div>
+                            </div>
+                            <div class="comparison__body">
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Pelajaran mencakup 44 alfabet fonetik IPA dan topik yang beragam</div>
+                                    <div class="comparison__col">Membatasi</div>
+                                    <div class="comparison__col">8000+</div>
+                                    <div class="comparison__col">8000+</div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Al menganalisis pengucapan pengguna</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Jalur pembelajaran yang dipersonalisasi</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Latih percakapan dalam situasi nyata dan dapat respon instan tentang pengucapan, stres, kelancaran, tata bahasa, kosa kata</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Simulasikan wawancara, presentasi, tes berbicara, dan percakapan sehari-hari</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Memprediksi nilai tes untuk sertifikat internasional lELTS, TOEFL, CEFR, PTE dan TOEIC</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Akses ke Kursus Persiapan Tes Kewarganegaraan AS</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Rekaman langsung pidato dan saran cara perbaikan</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Kalimat dan kosa kata alternatif akademis yang disarankan oleh Al</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Dapatkan kursus sertifikat untuk mempersiapkan tes kemahiran bahasa Inggris (IELTS, TOEFL, TOEIC, PTE, dan EIKEN) dan menguasai bahasa Inggris bisnis dengan Oxford Business Result</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-time.svg" width="30" alt></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/partials/comparison/images/icon-tick.svg" width="30" alt></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center"><a href="#form-register" class="common-btn js-scroll">Daftar sekarang</a></div>
+                    </div>
+                </section>
+                <section class="user-review">
+                    <div class="container">
+                        <h2 class="section-title desktop">Pendapat Content Creator Tentang ELSA Premium</h2>
+                        <div class="user-review__slider">
+                            <div class="user-review__item">
+                                <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-2.jpg" alt></div>
+                                <h3 class="user-review__name">Sandhika Galih</h3>
+                                <p class="user-review__title">Programmer Tutor & Content Creator</p>
+                                <p class="user-review__desc">“Kalo masih belajar dan gak pede dengan kemampuan bahasa inggris nya, tapi bingung harus mulai darimana, mending cobain dulu belajar bareng ELSA SPEAK. Karena berdasarkan pengalaman saya pake, ELSA Speak ini canggih dan lengkap banget.”</p>
+                            </div>
+                            <div class="user-review__item">
+                                <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-3.jpg" alt></div>
+                                <h3 class="user-review__name">Eza Hazami</h3>
+                                <p class="user-review__title">Human Resource Expert & Content Creator</p>
+                                <p class="user-review__desc">“ELSA Speak itu solusinya untuk yang mau belajar bahasa Inggris dimana aja dan kapan aja, bisa pas pulang kantor, pulang kampus, dan pas lagi nyantai-nyantai juga. Terus bisa banget jadi personal assistent buat belajar bahasa Inggris karena ada fitur speech recognitionnya. Menurut gue, app ini juga cocok buat yang mau belajar interview pake bahasa Inggris!”</p>
+                            </div>
+                            <div class="user-review__item">
+                                <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-4.jpg" alt></div>
+                                <h3 class="user-review__name">Primawan</h3>
+                                <p class="user-review__title">Global Recruitment Consultant</p>
+                                <p class="user-review__desc">“Buat yang mau belajar bahasa Inggris untuk pekerjaan atau interview, aku saranin buat coba pake ELSA Speak. Soalnya di ELSA Speak kamu bisa nyesuain kebutuhan mu untuk apa, dan bisa di setting untuk kebutuhan job interview kalau diperluin. Dan yang lumayan mind blowing adalah Elsa Speak bisa ngecek clarity ngomong mu sudah semirip apa sama native speaker. Yang dimana ini aku butuh banget ketika latihan untuk ngecek, "ini ngomong ku udah jelas didenger nya apa belum ya?”</p>
+                            </div>
+                            <div class="user-review__item">
+                                <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-1.jpg" alt></div>
+                                <h3 class="user-review__name">Andrian Permadi</h3>
+                                <p class="user-review__title">English Teacher & Content Creator</p>
+                                <p class="user-review__desc">"Keren. Jadi omongan saya terdeteksi dengan akurat, padahal saya pakai kosakata yg spesifik seperti test-driven courses, standardized english test dll. Tapi si ELSA AI nya menangkap dengan akurat"</p>
+                            </div>
+                            <div class="user-review__item">
+                                <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-3.jpg" alt></div>
+                                <h3 class="user-review__name">Naila Farhana</h3>
+                                <p class="user-review__title">English Teacher & Content Creator</p>
+                                <p class="user-review__desc">"Speech Analyzer ini unik. Seandainya fitur ini sudah ada pas aku belajar bahasa inggris. Tingkat akurasi dan hasil analisanya detail dan bisa kasih tau bagian mana yang harus diperbaiki"</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="register" id="register">
+                    <div class="container">
+                        <div class="form-wrapper">
+                            <div class="form-intro">
+                                <h2 class="title">Baru! Belajar Komunikasi Bahasa Inggris Dengan ELSA Premium.</h2>
+                                <figure class="thumb-devices"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/register/elsa-premium-app.png" alt="ELSA Apps"></figure>
+                            </div>
+                            <div class="form-input">
+                                <form class="form form-registers" method="post" action="" novalidate="novalidate" id="form-register">
+                                    <h3 class="form-title">Ayo latih bicara bahasa inggrismu biar tambah percaya diri!</h3>
+                                    <div class="form-group js-form-group">
+                                        <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" id="name" class="form-control" name="fullname" value placeholder="Nama lengkap *" required></div>
+                                    </div>
+                                    <div class="form-group js-form-group">
+                                        <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" id="phone" class="form-control" name="phone" value placeholder="Nomor telepon *" required></div>
+                                    </div>
+                                    <div class="form-group js-form-group">
+                                        <div class="input-group"><span class="input-icon input-icon--email"></span><input type="email" id="email" class="form-control" name="email" value placeholder="Email *" required></div>
+                                    </div>
+                                    <div class="current-packages js-form-group">
+                                        <h4 class="package-title">Paket ELSA Premium</h4>
+                                        <ul class="list-form-checkboxes">
+                                            {% language 'id' %}
+                                            <li>
+                                                <input type="radio" name="membership_name" value="one_year_credit_premium" id="one_year_credit_premium">
+                                                <label for="one_year_credit_premium">ELSA Premium 1 tahun<span class="price"><strong>Rp{{ prices.discount_prices|get_item:'one_year_credit_premium'|floatformat:0|intcomma }}</strong></span></label>
+                                            </li>
+                                            <li>
+                                                <input type="radio" name="membership_name" value="six_months_credit_premium" id="six_months_credit_premium">
+                                                <label for="six_months_credit_premium">ELSA Premium 6 bulan<span class="price"><strong>Rp{{ prices.discount_prices|get_item:'six_months_credit_premium'|floatformat:0|intcomma }}</strong></span></label>
+                                            </li>
+                                            <li>
+                                                <input type="radio" name="membership_name" value="three_months_credit_premium" id="three_months_credit_premium">
+                                                <label for="three_months_credit_premium">ELSA Premium 3 bulan<span class="price"><strong>Rp{{ prices.discount_prices|get_item:'three_months_credit_premium'|floatformat:0|intcomma }}</strong></span></label>
+                                            </li>
+                                            {% endlanguage %}
+                                        </ul>
+                                    </div>
+                                    <div class="js-form-errors form-error-message"></div>
+                                    <div class="form-submit">
+                                        <button type="submit" class="common-btn">Ambil Promo Terbatas</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="footer-logo"><a href="https://id.elsaspeak.com"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo-white.svg" alt="ELSA" width="150" height="49"></a><a class="footer-logo__sa" href="https://www.producthunt.com/posts/elsa-speech-analyzer?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-elsa-speech-analyzer" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=364950&theme=neutral" alt="SA"></a></div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="company-profile">
+                                <h3>ELSA, Corp.</h3>
+                                <p class="company-profile__mail"><strong>Konsultan:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ce9e0ffedfcfee3cce9e0ffede2e3fba2e5e3">[email&#160;protected]</a></p>
+                                <p class="company-profile__address"><strong>Alamat:</strong> 139 Old Orchard Dr, Los Gatos, CA 95032</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row justify-content-between">
+                                <div class="col-md-6 col-7 offset-md-2">
+                                    <div class="menu-footer">
+                                        <ul id="menu-footer-nav-left" class="menu-list-item"><li id="menu-item-59" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-59"><a href="#">Panduan Penggunaan</a></li>
+                                            <li id="menu-item-58" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-58"><a href="https://id.elsaspeak.com/faq/">Pertanyaan umum</a></li>
+                                            <li id="menu-item-62" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-62"><a href="https://id.elsaspeak.com/pengembalian-dana-di-elsa-speak/">Kebijakan penukaran, pengembalikan, pembatalan</a></li>
+                                        </ul>
+                                    </div> 
+                                </div>
+                                <div class="col-4">
+                                    <div class="menu-footer">
+                                        <ul id="menu-footer-nav-right" class="menu-list-item"><li id="menu-item-63" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-63"><a href="https://id.elsaspeak.com/about-us/">Perusahaan</a></li>
+                                            <li id="menu-item-402" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-402"><a href="https://id.elsaspeak.com/indo-elsa-shop/">Shop</a></li>
+                                            <li id="menu-item-65" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-65"><a href="https://id.elsaspeak.com/contact/">Kontak</a></li>
+                                        </ul>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="sns-share">
+                                <h4 class="footer-title">Ikuti kami di:</h4>
+                                <ul class="sns-share__list">
+                                    <li><a href="https://wa.me/message/JB646HIMNQKJP1 " target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-ft-whatsapp.png" width="32" alt="Whatsapp"></a></li>
+                                    <li><a href="https://www.instagram.com/elsaspeakindonesia/" target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-ig.png" width="32" alt="Instagram"></a></li>
+                                    <li><a href="https://www.facebook.com/elsaspeakid" target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-facebook.png" width="32" alt="Facebook"></a></li>
+                                    <li><a href="https://www.linkedin.com/company/elsa-corp/" target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-linkedin.png" width="32" alt="Linkedin"></a></li>
+                                </ul>
+                            </div>
+                            <div class="download-app">
+                                <h4 class="footer-title">Download gratis di:</h4>
+                                <a href="https://vnelsaspeak.onelink.me/CAwv/68de7264" target="_blank" rel="noopender" class="download-app__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/app-store.png" width="94" alt="App store"></a>
+                                <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=vi&gl=US" target="_blank" rel="noopender" class="download-app__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/google-play.png" width="94" alt="App store"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+        <script src="https://d1t11jpd823i7r.cloudfront.net/js/recorder.js"></script>
+        <script src="https://d1t11jpd823i7r.cloudfront.net/js/ConcatenateBlobs.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/2.7.13/vue.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vue-radial-progress@0.3.2/dist/vue-radial-progress.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jleskovar/vue-native-websocket@2.0.5/dist/build.min.js"></script>
+        <script src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/dist/js/kol-premium.js"></script>
+        {% include "vn/payment/section/modal_xendit_bs.html" %}
+        <script>
+            var seac_membership = "";
+            var payment_seac = {}
+            payment_seac.information = {
+                name: '',
+                email: '',
+                phone: '',
+                membership: '',
+                discount_code: DISCOUNT_CODE,
+                lead_source: LEAD_SOURCE || DISCOUNT_CODE,
+                search: window.location.search,
+                language_current: prices.lang.toUpperCase(),
+                currency: prices.currency.toUpperCase()
+            }
+
+            payment_seac.isPhoneValid = function () {
+                var flag = false;
+                var phone = payment_seac.information.phone;
+                phone = phone.replace(/ /g, '');
+                if (phone != '') {
+                    if (phone.match(/^\d{7,13}/)) {
+                        flag = true;
+                    }
+                    if (phone.startsWith('+62')) {
+                        phone = phone.replace(/^[+62]/g, '');
+                        if (phone.match(/^\d{7,13}/)) {
+                            flag = true;
+                        }
+                    }
+                }
+                return flag;
+            }
+            payment_seac.isEmailValid = function () {
+                var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
+                return (payment_seac.information.email == "") ? "" : (reg.test(payment_seac.information.email)) ? true : false;
+            }
+            function getDataForm() {
+                payment_seac.information.name = $('input[name="fullname"]').val()
+                payment_seac.information.email = $('input[name="email"]').val()
+                payment_seac.information.phone = $('input[name="phone"]').val()
+            }
+            var submited_emails = []
+            $('#form-register').on('submit', function(e) {
+                e.preventDefault();
+                payment_seac.information.membership = $('input[name="membership_name"]:checked').val()
+                seac_membership = $('input[name="membership_name"]:checked').val()
+                var msg_error = ''
+                getDataForm()
+                let err_html_messages = {
+                    "empty_package": '<p>- Please select a package</p>',
+                    'empty_name': '<p>- Name is empty</p>',
+                    'max_name': '<p>- Name is longer then 80 characters</p>',
+                    "wrong_phone_format": '<p>- Phone is not correct</p>',
+                    'wrong_email_format': '<p>- Email is not correct</p>'
+                };
+                if (!payment_seac.isPhoneValid()) {
+                    msg_error += err_html_messages['wrong_phone_format']
+                }
+                if (!payment_seac.information.name) {
+                    msg_error += err_html_messages['empty_name']
+                }
+                if(payment_seac.information.name.length > 80) {
+                    msg_error += err_html_messages['max_name']
+                }
+                if (!payment_seac.isEmailValid()) {
+                    msg_error += err_html_messages['wrong_email_format']
+                }
+                if (!payment_seac.information.membership) {
+                    msg_error += err_html_messages['empty_package']
+                }
+                if (msg_error) {
+                    $('.js-form-errors').html(msg_error).show();
+                    return
+                }
+                $('.js-form-errors').html('').hide();
+                
+                if ($('#crm_id').val()) {
+                    if (submited_emails.indexOf(payment_seac.information.email) > -1) {
+                        $("#js-elsa-information").modal("hide")
+                        return xendit(seac_membership);
+                    }
+                }
+                if (localStorage.getItem("elsa-phone") && localStorage.getItem("elsa-phone")==payment_seac.information.phone) {
+                    $("#js-elsa-information").modal("hide")
+                    return xendit(seac_membership);
+                } else {
+                    localStorage.setItem("elsa-phone", payment_seac.information.phone);
+                }
+                loadingL();
+                $.ajax({
+                    type: "POST",
+                    url: '/payment/ajax-id-lead',
+                    data: payment_seac.information,
+                    dataType: 'json',
+                    success: function (result) {
+                        if (result.record_id) {
+                            stopLoadingL();
+                            $("#js-elsa-information").modal("hide")
+                            $('#crm_id').val(result.record_id);
+                            submited_emails.push(payment_seac.information.email);
+                            xendit(seac_membership);
+                        }else{
+                            stopLoadingL();
+                            // var html_error = '<div class="alert alert-danger">' +
+                            // 		'Register Unsuccessful' +
+                            // 		'</div>';
+                            // 	$('#msg-err').html(html_error);
+                            xendit(seac_membership);
+                        }
+                    },
+                    error: function() {
+                        stopLoadingL();
+                        // var html_error = '<div class="alert alert-danger">' +
+                        // 		'Server Error' +
+                        // 		'</div>';
+                        // 	$('#msg-err').html(html_error);
+                        xendit(seac_membership);
+                    }
+                });
+                
+            })
+	    </script>
+    </body>
+</html>
