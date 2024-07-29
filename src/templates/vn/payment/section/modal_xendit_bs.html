@@ -64,9 +64,10 @@
     </style>
     <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script> -->
 
+    {{ prices|json_script:"price-data" }}
 <script>
     {% autoescape off %}
-    var prices = {{prices}};
+    var prices = JSON.parse(document.getElementById('price-data').textContent);
     var order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     var DISCOUNT_CODE = "{{discount_code}}";
@@ -100,6 +101,8 @@
             membership = 'lifetime_membership';
         } else if (package === 'two_years') {
             membership = 'two_years_credit';
+        } else {
+            membership = package;
         }
 
         var e=$(this).data("type");
@@ -109,7 +112,7 @@
         if (!e) {
             e = 'lifetime_membership';
         }
-        $("#name_membership").text(order_description?order_description[membership]:membership);
+        $("#name_membership").text(order_description?.[membership] ? order_description[membership] : membership);
         $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
         $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
 
