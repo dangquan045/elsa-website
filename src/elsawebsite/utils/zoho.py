@@ -937,6 +937,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             logger.info(f"lead record {record_id} is converted.")
 
         elif response.status_code == 400:
+            logger.warning(f"debug code key error {json.loads(response.text)}")
             if json.loads(response.text)['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
                 logger.warning(f'Convert_lead_to_deal::: {record_id} - {msg}')
