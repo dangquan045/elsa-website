@@ -862,6 +862,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             "Amount": int(amount),
             "Code": str(code),
             "voucher_code": str(voucher_code),
+            "Pipeline": "Standard (Standard)",
         }
         if 'price_reducing_code' in kwargs:
             _data['Discount_Code'] = kwargs['price_reducing_code']
