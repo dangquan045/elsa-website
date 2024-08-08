@@ -17,7 +17,7 @@ DEFAULT_PREFIX = 'VNTEL'
 class LandingPageInf(LandingPageByLanguage):
     # Base View that's using language to determine (currency, prefix)
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "Affiliate"
+    lead_source = "Affiliate_general"
     payment_url = VN_AFFILIATE_PAYMENT
     prefix = 'INFEN'
     prefixes = {
@@ -123,7 +123,7 @@ class LandingPageStudent(LandingPageInf):
 @elsa_cache
 class LandingPageBaseInf(LandingPageInf):
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "Affiliate"
+    lead_source = "Affiliate_general"
     payment_url = VN_AFFILIATE_PAYMENT
     prefix = 'INFENBA'
     prefixes = {
