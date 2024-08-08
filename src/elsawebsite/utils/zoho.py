@@ -850,6 +850,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         """
         voucher_code = ', '.join(voucher_list)
         code = voucher_code
+        membership_str = ""
         SUBFORM_DATA = None
 
         if len(voucher_code) > 125:
@@ -873,7 +874,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             if not package_data:
                 raise ValueError("No package data from json!")
             """
-            package_data = {
+            package_dict = {
                 'one_year_credit': {
                     'quantity': 1, 
                     'price': 1800, 
@@ -888,8 +889,13 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             }
             """
             if len(package_dict) > 0:
+                _mem = []
+                for _package in package_dict.keys():
+                    _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
+                membership_str = ' and '.join(_mem)
                 SUBFORM_DATA = {
-                    "Order_Information" : []
+                    "Order_Information" : [],
+                    "Order_info_by_products" : [],
                 }
 
                 for package_name, package_detail in package_dict.items():
@@ -903,6 +909,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
                     }
                     SUBFORM_DATA["Order_Information"].append(pre_data)
+                    SUBFORM_DATA["Order_info_by_products"].append(pre_data)
 
         data = {
             "data": [
@@ -956,6 +963,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         if deal_info:
                             subform_info = deal_info.get("Order_info_by_products", [])
                     data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
+                    if membership_str:
+                        data_tracking_map['Package'] = membership_str 
+                        data_tracking_map['Package_Name'] = membership_str 
                     deal_data = {
                         "data": [
                             {
@@ -966,7 +976,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                 "crm_lead_id": record_id,
                                 "Stage": "Proposal",
                                 "Pipeline": "Standard (Standard)",
-                                "Order_info_by_products": subform_info,
+                                "Order_info_by_products": SUBFORM_DATA["Order_info_by_products"] if SUBFORM_DATA["Order_info_by_products"] else subform_info,
                                 **data_tracking_map
                             }]}
 
