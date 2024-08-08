@@ -890,8 +890,14 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             """
             if len(package_dict) > 0:
                 _mem = []
-                for _package in package_dict.keys():
-                    _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
+                if len(package_dict) == 1:
+                    if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
+                        _mem.append(f"{package_dict[next(iter(package_dict.keys()))].get('quantity')} x {next(iter(package_dict.keys()))}")
+                    else:
+                        _mem.append(f"{next(iter(package_dict.keys()))}")
+                else:
+                    for _package in package_dict.keys():
+                        _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
                 membership_str = ' and '.join(_mem)
                 SUBFORM_DATA = {
                     "Order_Information" : [],
