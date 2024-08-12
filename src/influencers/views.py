@@ -304,7 +304,7 @@ class JapanHomePageView(BaseLandingView):
                 memberships = influencer.extra_info.get('memberships', self.memberships)
                 partner_logo = influencer.extra_info.get('partner_logo', '')
                 self.prefix_2nd = influencer.extra_info.get('discount_code_2nd', '')
-                campaign_text = influencer.extra_info.get('campaign_text', {}).get(self.user_language.lower(), {})   
+                campaign_text = influencer.extra_info.get('campaign_text', {}).get(self.user_language.lower(), {})
             else:
                 memberships = self.memberships
                 partner_logo = ''
