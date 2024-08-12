@@ -16,7 +16,7 @@
                             {{ order_description|get_item:membership|default:''|safe }}
                         {% endif %}
                     </p>
-                    {% if not extra_info.hide_base_price %}
+                    {% if not extra_info.hide_base_price or discount_percent == 0 %}
                     <p class="{% if discount_percent and discount_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
                         {{ price|intcomma:False|currency:prices.currency }}
                     </p>
@@ -42,7 +42,7 @@
                             {{ order_description|get_item:membership|default:''|safe }}
                         {% endif %}
                     </p>
-                    {% if not extra_info.hide_base_price %}
+                    {% if not extra_info.hide_base_price or discount_percent == 0 %}
                     <p class="{% if first_cycle_percent == 0 and discount_percent == 0 %} price no-offer {% else %} normal-price {% endif %}">
                         {{ price|intcomma:False|currency:prices.currency }}
                     </p>
