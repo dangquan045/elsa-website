@@ -57,4 +57,14 @@ resetPassword.showError = function (isShowError = false, msg = '') {
 $(document).ready(function () {
     $('.alert-danger').hide();
     resetPassword.hash = $('.hash').val();
+    $('.js-toggle-password').on('click', function(e) {
+        $(this).toggleClass('show');
+        const formInput = $(this).closest('.form-input');
+        const input = formInput.find('input');
+        if( $(input).attr('type') == 'password' ) {
+            $(input).attr('type', 'text');
+        } else {
+            $(input).attr('type', 'password');
+        }
+    })
 });
