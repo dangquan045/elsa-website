@@ -35,7 +35,7 @@ resetPassword.submitReset = function () {
                 200: function () {
                     let url = new URL(window.location.href);
                     let redirect_url = url.searchParams.get("redirect_url") || '/login';
-                    $('#login-screen').html(new EJS({url: '/assets/v2/tpl/resetpass.ejs?v=1.0.0'}).render({url: redirect_url}));
+                    $('#login-screen').html(new EJS({url: '/assets/v2/tpl/resetpass.ejs?v=20240815'}).render({url: redirect_url}));
                 },
                 500: function (event) {
                     const newDoc = document.open("text/html", "replace");
