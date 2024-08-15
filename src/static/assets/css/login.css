@@ -49,7 +49,23 @@ input:-webkit-autofill {
 		/*-webkit-text-fill-color:  white !important;*/
 }
 
+.form-input {
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
 
+.form-input .eye {
+	width: 20px;
+	margin-block: 10px;
+	background: url("../img/hide-pass.svg") no-repeat center/contain;
+	border-bottom: 1px solid white;
+	cursor: pointer;
+}
+
+.form-input .eye.show {
+	background-image: url("../img/show-pass.svg");
+}
 
 ::-webkit-input-placeholder { color: white; }
 
