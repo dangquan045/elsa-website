@@ -193,7 +193,9 @@
       {% include "promo_campaigns/growth/premium_pro_feature.html" %}
     {% endif %}
     
-    {% include "promo_campaigns/growth/benefits.html" %}
+    {% if not info.hide_premium_benefit %}
+      {% include "promo_campaigns/growth/benefits.html" %}
+    {% endif %}
 
     {% include "promo_campaigns/growth/testimonial.html" %}
 
