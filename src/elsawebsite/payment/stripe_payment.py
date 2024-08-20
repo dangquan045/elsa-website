@@ -198,7 +198,7 @@ class StripeSubNotify(BaseStripePayment):
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
                 if len(list(voucher_dict_bogo.keys())) > 0:
                     # subject, email_template = self.get_bogo_email_template(kwargs.get('product_type'))
-                    if discount_code.lower().startswith('bogostu'):
+                    if discount_code.lower().startswith('bogostu1y') or discount_code.lower().startswith('smbogo'):
                         self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
                                                         customer_country,
                                                         email_text_template_file=f'emails/bogo/bogo-student-en.txt',
