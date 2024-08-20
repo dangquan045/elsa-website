@@ -198,11 +198,18 @@ class StripeSubNotify(BaseStripePayment):
                 voucher_list_bogo = self.list_from_dict(voucher_dict_bogo, add_membership_info=True, lang='en')
                 if len(list(voucher_dict_bogo.keys())) > 0:
                     # subject, email_template = self.get_bogo_email_template(kwargs.get('product_type'))
-                    self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
-                                                    customer_country,
-                                                    email_text_template_file=f'emails/bogo/bogo-en.txt',
-                                                    email_html_template_file=f'emails/bogo/bogo-en.html',
-                                                    subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
+                    if discount_code.lower().startswith('bogostu'):
+                        self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
+                                                        customer_country,
+                                                        email_text_template_file=f'emails/bogo/bogo-student-en.txt',
+                                                        email_html_template_file=f'emails/bogo/bogo-student-en.html',
+                                                        subject='Your Premium Upgrade + 2 Free Gift Codes Inside!')
+                    else:
+                        self.send_email_custom_template(customer_name, customer_email, voucher_list_bogo, discount_code,
+                                                        customer_country,
+                                                        email_text_template_file=f'emails/bogo/bogo-en.txt',
+                                                        email_html_template_file=f'emails/bogo/bogo-en.html',
+                                                        subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
                     # self.send_email(customer_name, customer_email, voucher_list_bogo, discount_code, customer_country)
                     for name in voucher_dict_bogo:
                         if name not in package_dict:
