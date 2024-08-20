@@ -1,0 +1,30 @@
+{% load ui_filters %}
+
+Hi there, 
+
+Congratulations on upgrading your English skills with 3X Learning Boost! ELSA Premium sets you up for success with powerful tools to fast-track your progress and help you communicate with confidence!
+
+Ready to share the power of learning? Here are two free gift codes – perfect for sharing with friends or extending your own subscription! Remember, voucher codes expire 30 days from the date you receive this email.
+
+{% for voucher in voucher_list %}
+    {{ voucher|remove_description }}
+{% endfor %}
+
+Want to Gift ELSA?
+
+ - Copy the code above.
+ - Send the code and redemption instructions below to your lucky recipient!
+
+How to Redeem
+
+ - Visit: https://elsaspeak.com/app/activate-voucher-code
+ - Log into the ELSA account where you want the membership applied.
+ - Enter your code and click "Redeem".
+ - For help, see this video: https://www.youtube.com/watch?v=Dot6ihyk7l8
+
+Outro
+
+Thank you for choosing ELSA! We're excited to be part of your English learning journey. If you have any questions, please contact us at support@elsanow.io at any time.
+
+The ELSA Team
+
