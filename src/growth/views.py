@@ -112,10 +112,15 @@ class GrowthLandingPage(BaseLandingView):
             discount_code = prices.get('discount_code') or self.prefix
             if not discount_code:
                 raise ValueError('Missing price setting!')
-            for _membership in config.info.get('pricing_boxes_setting', {}):
-                if prices.get('product_type', {}).get(_membership) == 'premium':
+            pricing_boxes_setting = config.info.get('pricing_boxes_setting', {})
+            if pricing_boxes_setting.get('free_trial'):
+                if prices.get('product_type', {}).get(pricing_boxes_setting.get('free_trial').get('package')) == 'premium':
                     benefit_product_type = 'premium'
-                    break
+            else:
+                for _membership in pricing_boxes_setting:
+                    if prices.get('product_type', {}).get(_membership) == 'premium':
+                        benefit_product_type = 'premium'
+                        break
             context = {
                 'elsa_info': get_elsa_info(),
                 'prices': prices,
