@@ -1149,9 +1149,6 @@ msgstr "ELSA PRO: Ömür Boyu Üyelik"
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
 msgstr "Ömür boyu üyelikte %(discount)s%% indirim kazanın <br>!"
 
-msgid "\n                            <p>\n                                After completing payment transaction, Elsa team would send you a confirmation email\n                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                            </p>\n                            <p>\n                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                regularly.\n                            </p>\n                            "
-msgstr "Ödeme işlemi tamamlandıktan sonra, Elsa ekibi size 24 saat içinde (hafta sonu/tatil hariç) 'aktivasyon kodu' içeren bir onay e-postası gönderecek ve ELSA uygulamasını kullanmaya devam edebilirsiniz. Lütfen POSTA KUTUNUZ/SPAM'ı düzenli olarak kontrol etmeyi unutmayın."
-
 msgid "1st Annual Membership"
 msgstr "1. Yıllık Üyelik"
 
@@ -1232,10 +1229,6 @@ msgstr "ELSA PRO 1 gün paketi"
 
 msgid "Purchase 1-day pack"
 msgstr "1 GÜNLÜK PAKET SATIN AL"
-
-#, fuzzy
-msgid "\n                                <p>\n                                    After completing payment transaction, Elsa team would send you a confirmation email\n                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                    <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                                </p>\n                                <p>\n                                    Please remember to check your <span\n                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                    regularly.\n                                </p>\n                            "
-msgstr ""
 
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
 msgstr "Telaffuzunuzu daha kolay bir şekilde pratik yapın,<br/>Elsa Speak ile %100 doğrulukla"

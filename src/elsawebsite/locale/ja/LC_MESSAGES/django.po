@@ -191,11 +191,9 @@ msgstr "^product-b2b/"
 msgid "Documentation"
 msgstr ""
 
-#, fuzzy
 msgid "Change password"
 msgstr "パスワードを入力してください。"
 
-#, fuzzy
 msgid "Log out"
 msgstr "ログイン"
 
@@ -203,7 +201,6 @@ msgstr "ログイン"
 msgid "B2B Solution"
 msgstr ""
 
-#, fuzzy
 msgid "About us"
 msgstr "ELSAについて"
 
@@ -466,22 +463,18 @@ msgstr ""
 msgid "India"
 msgstr ""
 
-#, fuzzy
 msgid "Product"
 msgstr "製品"
 
-#, fuzzy
 msgid "Company"
 msgstr "企業情報"
 
 msgid "Contact"
 msgstr "お問い合わせ"
 
-#, fuzzy
 msgid "FAQs"
 msgstr "FAQs"
 
-#, fuzzy
 msgid "Careers"
 msgstr "採用情報"
 
@@ -543,7 +536,6 @@ msgstr "お問い合わせ"
 msgid "Blogs"
 msgstr "ブログ"
 
-#, fuzzy
 msgid "Privacy"
 msgstr "個人情報保護方針"
 
