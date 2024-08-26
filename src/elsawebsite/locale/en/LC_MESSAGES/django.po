@@ -1489,10 +1489,6 @@ msgid "Get %(discount)s%% off <br>Lifetime membership!"
 msgstr ""
 
 #, fuzzy
-msgid "\n                            <p>\n                                After completing payment transaction, Elsa team would send you a confirmation email\n                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                            </p>\n                            <p>\n                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                regularly.\n                            </p>\n                            "
-msgstr ""
-
-#, fuzzy
 msgid "1st Annual Membership"
 msgstr ""
 
@@ -1598,10 +1594,6 @@ msgstr ""
 
 #, fuzzy
 msgid "Purchase 1-day pack"
-msgstr ""
-
-#, fuzzy
-msgid "\n                                <p>\n                                    After completing payment transaction, Elsa team would send you a confirmation email\n                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                    <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                                </p>\n                                <p>\n                                    Please remember to check your <span\n                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                    regularly.\n                                </p>\n                            "
 msgstr ""
 
 #, fuzzy
