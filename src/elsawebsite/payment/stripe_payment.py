@@ -623,10 +623,17 @@ class StripeNotify(BaseStripePayment):
                         if name == '':
                             name = self.get_name('')
                         # self.send_email(name, c_email, voucher_list, discount_code, '', method=self._method)
-                        self.send_email_custom_template(name, c_email, voucher_list, discount_code, '',
-                                                        email_text_template_file=f'emails/bogo/bogo-en.txt',
-                                                        email_html_template_file=f'emails/bogo/bogo-en.html',
-                                                        subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
+                        if discount_code.lower().startswith('bogostu1y') or discount_code.lower().startswith('smbogo'):
+                            self.send_email_custom_template(name, c_email, voucher_list, discount_code,
+                                                            '',
+                                                            email_text_template_file=f'emails/bogo/bogo-student-en.txt',
+                                                            email_html_template_file=f'emails/bogo/bogo-student-en.html',
+                                                            subject='Your Premium Upgrade + 2 Free Gift Codes Inside!')
+                        else:
+                            self.send_email_custom_template(name, c_email, voucher_list, discount_code, '',
+                                                            email_text_template_file=f'emails/bogo/bogo-en.txt',
+                                                            email_html_template_file=f'emails/bogo/bogo-en.html',
+                                                            subject='Thanks for Your BOGO Purchase: Activate Voucher Inside')
 
                     package_dict = {
                         membership: {
