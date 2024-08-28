@@ -277,13 +277,13 @@
 	})(window,document,'script','dataLayer','GTM-N2M8XH49');</script>
 	<!-- End Google Tag Manager -->
 <script>
-    //{{voucher_list}}
+    var membership = '{{voucher_list.0|split_description|lower}}'.replaceAll(' ', '_');
     window.dataLayer.push({
         event: "Purchase_successful", forminput: {
             phone: "{{phone}}",
             email: "{{email}}",
             package_name: "{{voucher_list.0|split_description|upper}}",
-            package:'{{voucher_list.0|split_description|replace:" ":"_"|lower}}',
+            package: membership,
             amount: {{ amt }},
             payment_method: "{{method}}"
         }
