@@ -943,6 +943,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "product_types": product_types,
                           "package_dict": package_dict,
                           "is_upgrade": is_upgrade,
+                          "membership": membership,
                       })
 
 

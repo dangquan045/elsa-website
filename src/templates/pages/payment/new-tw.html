@@ -13,6 +13,22 @@
     {% endif %}
 </script>
 {% endblock %}
+{% block scriptGTM %}
+<script>
+    //{{package_dict}}
+    window.dataLayer.push({
+        event: "Purchase_successful", forminput: {
+            full_name: "{{name}}",
+            phone: "{{phone}}",
+            email: "{{email}}",
+            package_name: "{{voucher_list.0|split_description|upper}}",
+            package:"{{membership}}",
+            amount: {{ amt }},
+            payment_method: "{{method}}"
+        }
+    });
+</script>
+{% endblock %}
 {% block style %}
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
