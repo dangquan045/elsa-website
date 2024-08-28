@@ -276,6 +276,19 @@
 	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 	})(window,document,'script','dataLayer','GTM-N2M8XH49');</script>
 	<!-- End Google Tag Manager -->
+<script>
+    var membership = '{{voucher_list.0|split_description|lower}}'.replaceAll(' ', '_');
+    window.dataLayer.push({
+        event: "Purchase_successful", forminput: {
+            phone: "{{phone}}",
+            email: "{{email}}",
+            package_name: "{{voucher_list.0|split_description|upper}}",
+            package: membership,
+            amount: {{ amt }},
+            payment_method: "{{method}}"
+        }
+    });
+</script>
 {%endblock%}
 {%block content%}
 <!-- Google Tag Manager (noscript) -->
