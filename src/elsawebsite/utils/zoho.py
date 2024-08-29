@@ -948,7 +948,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
             update_deal_on_zoho(deal_id, voucher_list, **kwargs)
-            logger.info(f"lead record {record_id} is converted.")
+            logger.warning(f"lead record {record_id} is converted. Status: 200")
 
         elif response.status_code == 400:
             logger.warning(f"debug code key error {json.loads(response.text)}")
