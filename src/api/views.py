@@ -852,6 +852,7 @@ class LandingPageB2BView(BaseLandingPageView):
                 else:
                     raise ee
             """
+
             if json_resp is not None:
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
@@ -862,8 +863,13 @@ class LandingPageB2BView(BaseLandingPageView):
                                               type_of_contact, lead_source, promotion_package, job_function,
                                               website_url, fanpage_url, distributor_experience,
                                               contact_id, company_id, need=need, industry=industry)
+            country_locale = 'Global'
+            mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
+            if "japan" in country.lower() or phone_number.startswith("81"):
+                country_locale = "Japan"
+                mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
 
-            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Request Confirmation - Your ELSA demo is on its way!")
+            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject=mail_subject, country=country_locale)
             """
             # TODO: remove
             plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
@@ -938,9 +944,13 @@ class LandingPageB2BView(BaseLandingPageView):
             html_body=html_content
         )
 
-    def send_email_to_client(self, contact_name: str, contact_email: str, subject: str):
-        plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
-        htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
+    def send_email_to_client(self, contact_name: str, contact_email: str, subject: str, country: str):
+        if country == 'Japan':
+            plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-ja.txt')
+            htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-ja.html')
+        else:
+            plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
+            htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
         email_fill_dict = {
             "contact_name": contact_name,
         }
