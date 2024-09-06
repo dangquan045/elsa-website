@@ -1,4 +1,4 @@
-
+{% load static %}
 <style>
     .section-15 {
         background: #F5F5F5;
@@ -57,6 +57,25 @@
         padding: 0 64px;
         margin: 0;
     }
+
+    .section-15 .button {
+        background: #D2D2D2;
+        color: #fff !important;
+        text-decoration: none;
+        border: none;
+        transition: background-color 0.3s ease;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 60px;
+        border-radius: 50px;
+        padding-inline: 20px;
+    }
+    
+    
+    .section-15 .button:hover {
+        background-color: #848484;
+    }
+
     @media (max-width: 768px) {
         .section-15 {
             padding: 54px 16px;
@@ -93,8 +112,10 @@
         <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-sec-15.png">
         <p class="text-1">聖光学院中学校高等学校</p>
         <p class="text-2">導入学校一覧</p>
-        <p class="text-3">ライス大学／南洋理工大学／京都大学／同志社中学校／
-            立命館大学／近畿大学附属高等学校／栄光学園高等学校
-            その他多数</p>
+        <picture>
+            <source srcset="{% static "assets/img/jp_homepage/section-15.png" %}" media="(min-width: 992px)">
+            <img src="{% static "assets/img/jp_homepage/section-15-mb.png" %}" width="970">
+        </picture>
+        <a href="https://media.elsaspeak.com/IgMuTr1r/IroeMWmm" target="_blank" class="button">導入学校のインタビュー記事はこちら</a>
     </section> 
     
