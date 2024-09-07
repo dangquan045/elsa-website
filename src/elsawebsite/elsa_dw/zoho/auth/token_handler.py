@@ -138,9 +138,9 @@ class TokenHandler(metaclass=Singleton):
         created_time = now.to_datetime_string()
         expired_time = now.add(minutes=30).int_timestamp
         dict_obj = {
-            'created_time': created_time,
-            'access_token': access_token,
-            'expired_time': str(expired_time)
+            "created_time": created_time,
+            "access_token": access_token,
+            "expired_time": str(expired_time)
         }
 
         try:
