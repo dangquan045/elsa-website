@@ -1,0 +1,99 @@
+{% load static %}
+<style>
+  .navbar {
+    margin: 0;
+    background-color: #221C69;
+    border: none;
+  }
+  
+  .navbar__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1220px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .navbar img {
+    margin: 0;
+  }
+
+  .navbar-toggler {
+    padding: 10px;
+    background-color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 40px;
+  } 
+
+  .navbar-toggler span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: #333;
+    margin: 2px 0;
+    transition: 0.4s;
+  }
+
+  .navbar-toggler span {opacity: 0;}
+
+  .navbar-toggler span:first-child {
+    opacity: 1;
+    transform: translate(0, 3px) rotate(-45deg);
+  }
+
+  .navbar-toggler span:last-child {
+    opacity: 1;
+    transform: translate(0, -5px) rotate(45deg);
+  }
+
+  .navbar-toggler.collapsed span {
+    transform: none;
+    opacity: 1;
+  }
+
+  .navbar-collapse .nav-link {
+    color: #fff !important;
+  }
+
+  @media (max-width: 992px) { 
+
+  }
+</style>
+<nav class="navbar navbar-expand-lg">
+  <div class="navbar__container">
+    <a class="navbar-brand" href="#"><img class="logo-img" src="https://d1t11jpd823i7r.cloudfront.net/homepage/logo-japan.png" alt="Logo"></a>
+    <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarText">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="https://elsaspeak.com/en/english-for-schools/homepage" target="_blank">法人の方</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://media.elsaspeak.com/IgMuTr1r/IroeMWmm" target="_blank">教育機関の方</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://media.elsaspeak.com/" target="_blank">ELSA活用ブログ</a>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="https://elsaspeak.com/ja/about-us/" target="_blank">会社概要</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://media.elsaspeak.com/IgMuTr1r/lBLmcWDB" target="_blank">料金プラン</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://media.elsaspeak.com/IgMuTr1r/1wxvrkrq" target="_blank">お客様の声</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<script>
+    function changeLanguage(lang) {
+        document.getElementById('lang').value = lang;
+        document.getElementById('languageForm').submit();
+    }
+</script>

@@ -1,3 +1,4 @@
+{% load static %}
 <style>
     .banner {
         background-color: #221C69;
@@ -199,17 +200,16 @@
     <section class="banner">
         <div class="banner__container">
             <a href="https://elsaspeak.com/inf/japantwp/?cache=no" target="_blank" class="banner__button banner__mobile">今すぐ <span>ELSA Premium</span> をはじめる</a>
-            <img class="banner__numbers banner__mobile" src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-6-new.png">
+            <img class="banner__numbers banner__mobile" src="{% static "assets/img/jp_homepage/hero.png" %}">
             <div class="banner__image-container">
                 <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/phone-japan-b.png" alt="ELSA - AI English conversation app" class="banner__image">
             </div>
             <div class="banner__content">
                 <div class="green-line1 banner__desktop"></div>
                 <div class="green-line2 banner__desktop"></div>
-                <img class="logo-img" src="https://d1t11jpd823i7r.cloudfront.net/homepage/logo-japan.png" alt="Logo">
-                <p class="banner__text"><span>月</span><span>1,748</span><span>円</span><span>で</span><br><span>英会話受け放題</span><span>を</span><br><span>実現しました。</span></p>
+                <p class="banner__text"><span>月</span><span>2,316</span><span>円</span><span>で</span><br><span>英会話受け放題</span><span>を</span><br><span>実現しました。</span></p>
                 <a href="https://elsaspeak.com/inf/japantwp/?cache=no" target="_blank" class="banner__button banner__desktop">今すぐ <span>ELSA Premium</span> をはじめる</a>
-                <img class="banner__numbers banner__desktop" src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-6-new.png">
+                <img class="banner__numbers banner__desktop" src="{% static "assets/img/jp_homepage/hero.png" %}">
             </div>
         </div>
     </section>

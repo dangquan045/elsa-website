@@ -1,7 +1,6 @@
-
+{% load static %}
 <style>
     .section-13 {
-        background: #F5F5F5;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -32,6 +31,10 @@
         align-items: center;
         gap: 54px;
     }
+
+    .section-13 .logos img {
+        max-width: 100%;
+    }
     
     @media (max-width: 768px) {
         .section-13 {
@@ -55,8 +58,9 @@
         <h1>メディア掲載</h1>
         <div class="saperator"></div>
         <div class="logos">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-sec-13-3.png">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-sec-13-1.png">
-            <img src="https://d1t11jpd823i7r.cloudfront.net/homepage/japan-sec-13-2.png">
+            <picture>
+                <source srcset="{% static "assets/img/jp_homepage/section-13.png" %}" media="(min-width: 992px)">
+                <img src="{% static "assets/img/jp_homepage/section-13-mb.png" %}" width="1040">
+            </picture>
         </div>
     </section>       
