@@ -899,10 +899,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     for _package in package_dict.keys():
                         _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
                 membership_str = ' and '.join(_mem)
-                SUBFORM_DATA = {
-                    "Order_Information" : [],
-                    "Order_info_by_products" : [],
-                }
+                SUBFORM_DATA = []
 
                 for package_name, package_detail in package_dict.items():
                     _price = package_detail.get('price')
@@ -914,8 +911,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         "Quantity": package_detail.get('quantity', 1),
                         "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
                     }
-                    SUBFORM_DATA["Order_Information"].append(pre_data)
-                    SUBFORM_DATA["Order_info_by_products"].append(pre_data)
+                    SUBFORM_DATA.append(pre_data)
 
         data = {
             "data": [
@@ -927,14 +923,14 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             ]
         }
         data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": payment_method}]}
-        if SUBFORM_DATA is not None and SUBFORM_DATA.get("Order_Information"):
+        if SUBFORM_DATA is not None and len(SUBFORM_DATA) > 0:
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
-            data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA.get("Order_Information")
+            data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
 
-        crm_client = crm_client_handler()
-        crm_update_record(record_id=record_id,
-                          data=data_update_lead,
-                          module="LEAD")
+            crm_client = crm_client_handler()
+            crm_update_record(record_id=record_id,
+                            data=data_update_lead,
+                            module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"convert_lead_to_deal for {response.status_code} response info: {response.text}")
 
@@ -982,7 +978,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                 "crm_lead_id": record_id,
                                 "Stage": "Proposal",
                                 "Pipeline": "Standard (Standard)",
-                                "Order_info_by_products": SUBFORM_DATA["Order_info_by_products"] if SUBFORM_DATA["Order_info_by_products"] else subform_info,
+                                "Order_info_by_products": SUBFORM_DATA if len(SUBFORM_DATA) > 0 else subform_info,
                                 **data_tracking_map
                             }]}
 
