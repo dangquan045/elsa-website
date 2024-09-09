@@ -927,10 +927,10 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
             data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
 
-            crm_client = crm_client_handler()
             crm_update_record(record_id=record_id,
                             data=data_update_lead,
                             module="LEAD")
+        crm_client = crm_client_handler()
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"convert_lead_to_deal for {response.status_code} response info: {response.text}")
 
