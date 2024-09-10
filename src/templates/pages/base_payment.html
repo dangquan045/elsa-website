@@ -66,6 +66,14 @@
             });
         }
     }
+    function tiktokEvent(amt, currency, is_trial, method, is_global=false) {
+        if (is_trial) {
+            ttq.track('StartTrial', {
+                value: 0,
+                currency: currency.toUpperCase(),
+            });
+        } 
+    }
     {%if facebook_pixel %}
         {% for p in facebook_pixel %}
             fbq('init', '{{p}}');
