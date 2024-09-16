@@ -253,7 +253,7 @@ class CheckMomo(View):
                 except:
                     pass
                 context['data'] = data
-                context['success'] = success
+                context['success'] = True
                 context['message'] = 'The user paid successfully'
                 return render(request, self.template_path, context)
             else:
