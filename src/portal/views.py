@@ -240,13 +240,12 @@ class CheckMomo(View):
         if order_id:
             data = check_momo_order(order_id)
             if data and data[1].get('resultCode') == 0:
-                success = True
                 order_id = data[0]
                 try:
                     vouchers = self.get_voucher_data(order_id)
                     if vouchers:
                         context['data'] = data
-                        context['success'] = True
+                        context['success'] = False
                         context['voucher'] = vouchers
                         context['message'] = 'This is a successful payment. Vouchers were generated, no need to re-run'
                         return render(request, self.template_path, context)
