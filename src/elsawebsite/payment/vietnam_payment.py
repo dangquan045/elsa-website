@@ -573,7 +573,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
         return plaintext_file, htmly_file
 
-    def get_template(self, country, discount_code=None, method=None):
+    def get_template(self, country, discount_code='', method=None):
         if discount_code in ('THTEL', 'THEXT6M', 'THEXT1Y', 'THREMKT'):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
