@@ -370,6 +370,7 @@ class JapanHomePageView(BaseLandingView):
                 'lang': self.user_language,
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
+                'domain': settings.DOMAIN,
                 # ----
                 'currency': self.currency,
                 'memberships': memberships,
