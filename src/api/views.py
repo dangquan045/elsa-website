@@ -728,7 +728,7 @@ class LandingPageB2BView(BaseLandingPageView):
 
         country = json_data.get('country', '')
         job_title = json_data.get("job_title") or 'optional'
-        note = json_data.get("note") or 'hello'
+        note = json_data.get("note") or ''
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
         company_size = json_data.get('organization_size', 0)
         portal_type = json_data.get('type', 'Business')
@@ -781,6 +781,7 @@ class LandingPageB2BView(BaseLandingPageView):
             "need": need,
             "industry": industry,
             "calls_to_action": calls_to_action,
+            "company_size": company_size
         }
 
         # new fields
@@ -790,7 +791,7 @@ class LandingPageB2BView(BaseLandingPageView):
             contact_kwargs['code'] = code
 
         cross_object = {
-            "country": country,
+            "country_dropdown": country,
             "promotion_package": promotion_package,
             "lead_source": lead_source,
             "sub_lead_source": sub_lead_source
