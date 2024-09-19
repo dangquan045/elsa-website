@@ -737,6 +737,8 @@ class LandingPageB2BView(BaseLandingPageView):
         type_of_contact = json_data.get("type_of_contact", "")
         job_function = json_data.get("job_function", "")
         number_of_accounts = json_data.get("number_of_accounts", 0)
+        number_of_students = json_data.get("number_of_students", "")
+        number_of_employees = json_data.get("number_of_employees", "")
         type_account = json_data.get("type_account", "")
         need = json_data.get("need", "")
         industry = json_data.get("industry", "")
@@ -769,7 +771,7 @@ class LandingPageB2BView(BaseLandingPageView):
 
         company_kwargs = {
             "expected_number_of_learner": expected_number_of_learner,
-            "numberofemployees": company_size,
+            "company_size": number_of_employees,
         }
 
         contact_kwargs = {
@@ -781,7 +783,7 @@ class LandingPageB2BView(BaseLandingPageView):
             "need": need,
             "industry": industry,
             "calls_to_action": calls_to_action,
-            "company_size": company_size
+            "number_of_students": number_of_students
         }
 
         # new fields
