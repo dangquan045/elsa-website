@@ -791,7 +791,7 @@ class LandingPageB2BView(BaseLandingPageView):
             contact_kwargs['code'] = code
 
         cross_object = {
-            "country_dropdown": country,
+            "country": country,
             "promotion_package": promotion_package,
             "lead_source": lead_source,
             "sub_lead_source": sub_lead_source
