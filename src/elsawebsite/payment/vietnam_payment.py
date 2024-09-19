@@ -2454,6 +2454,7 @@ class My2C2PNotify(My2C2PReturn):
         try:
             # voucher_created = self.check_voucher_created(order_no)
             voucher_list = voucher_util.get_voucher_list(order_no)
+            logger.warning(f"{self._method} - order no: {order_no} pass validation. Data: {data_post}")
         except Exception as e:
             logger.exception(f"No voucher created for: {order_no}. Will create new one.")
             voucher_list = False
