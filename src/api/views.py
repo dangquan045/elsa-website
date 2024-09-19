@@ -771,7 +771,7 @@ class LandingPageB2BView(BaseLandingPageView):
 
         company_kwargs = {
             "expected_number_of_learner": expected_number_of_learner,
-            "company_size": number_of_employees,
+            "numberofemployees": number_of_employees,
         }
 
         contact_kwargs = {
@@ -783,6 +783,7 @@ class LandingPageB2BView(BaseLandingPageView):
             "need": need,
             "industry": industry,
             "calls_to_action": calls_to_action,
+            "number_of_employees": number_of_employees,
             "number_of_students": number_of_students
         }
 
