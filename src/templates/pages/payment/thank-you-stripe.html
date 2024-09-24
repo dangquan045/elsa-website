@@ -773,10 +773,11 @@
             $('.navig-bar').addClass('none');
             $('#proLT-CB').removeClass('none');
             $('#premium-qr-text').removeClass('none');
-            $('#premium-cta-text').removeClass('none');
             $('title').html('Welcome To ELSA Premium')
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
+            if(OS != 'unknown')
+                $('#premium-cta-text').removeClass('none');
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
@@ -789,10 +790,11 @@
             $('.navig-bar').addClass('none');
             $('#free-pre').removeClass('none');
             $('#premium-qr-text').removeClass('none');
-            $('#premium-cta-text').removeClass('none');
             $('title').html('Welcome To ELSA Premium');
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
+            if(OS != 'unknown')
+                $('#premium-cta-text').removeClass('none');
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
@@ -807,10 +809,11 @@
             $('#speech-analyzer').addClass('none');
             $('#payment_success').addClass('none');
             $('#pro-qr-text').removeClass('none');
-            $('#pro-cta-text').removeClass('none');
             $('#pro_payment_success').removeClass('none');
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
+            if(OS != 'unknown')
+                $('#pro-cta-text').removeClass('none');
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
