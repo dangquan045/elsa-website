@@ -521,8 +521,11 @@
                     <p class="black text list-item m-0 mx-16 qr-text none" id="pro-qr-text">
                         {% blocktrans %}To practice English, scan the QR code.{% endblocktrans %}
                     </p>
-                    <p class="black text list-item m-0 mx-16 cta-text none">
+                    <p class="black text list-item m-0 mx-16 cta-text none" id="premium-cta-text">
                         {% blocktrans %}To practice with <b>ELSA AI</b>, click this button.{% endblocktrans %}
+                    </p>
+                    <p class="black text list-item m-0 mx-16 cta-text none" id="pro-cta-text">
+                        {% blocktrans %}To practice English, click this button.{% endblocktrans %}
                     </p>
                     <p class="black text list-item m-0 mx-16">
                         {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
@@ -749,7 +752,6 @@
             }
             else {
                 $('#download-app').removeClass('none');
-                $('.cta-text').removeClass('none');
                 $('.qr-text').addClass('none');
             }
         }
@@ -774,6 +776,8 @@
             $('title').html('Welcome To ELSA Premium')
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
+            if(OS != 'unknown')
+                $('#premium-cta-text').removeClass('none');
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
@@ -789,6 +793,8 @@
             $('title').html('Welcome To ELSA Premium');
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
+            if(OS != 'unknown')
+                $('#premium-cta-text').removeClass('none');
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
@@ -806,6 +812,8 @@
             $('#pro_payment_success').removeClass('none');
             DynamicQRcodeGeneratorNew();
             var OS = getMobileOperatingSystem();
+            if(OS != 'unknown')
+                $('#pro-cta-text').removeClass('none');
             if(OS == 'iOS') 
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
