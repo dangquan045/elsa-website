@@ -151,6 +151,9 @@ button.submit-btn:hover {
 .download-links:hover {
 	opacity: .60;
 }
+#result-screen .note {
+	color: white;
+}
 /*captcha */
 div.g-recaptcha {
 	width: 60%;
