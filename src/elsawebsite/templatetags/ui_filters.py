@@ -93,7 +93,7 @@ def currency(value, _currency):
         else:
             currency_string = f'{value}{gap}{currency_obj["symbol"]}'
     else:
-        currency_string = f'{value} {_currency}'
+        currency_string = f'{value} {_currency.upper()}'
 
     return currency_string
 
