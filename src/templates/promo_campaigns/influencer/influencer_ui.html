@@ -2163,7 +2163,7 @@
                                         <p class="{% if discount_percent and discount_percent != 0 %} normal-price {% else %} price no-offer {% endif %}">
                                             {{ price|intcomma:False|currency:prices.currency }}
                                             {% if prefix_2nd and prices_2nd|length %}
-                                                <small>({{ prices_2nd.base_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})</small>
+                                                <small>({{ prices_2nd.base_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency|currency }})</small>
                                             {% endif %}
                                         </p>
                                         {% if discount_percent and discount_percent != 0 %}
@@ -2173,7 +2173,7 @@
                                             <p class="price">
                                                 {{ discount_prices|intcomma:False|currency:prices.currency }}
                                                 {% if prefix_2nd and prices_2nd|length %}
-                                                    <small>({{ prices_2nd.discount_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency }})</small>
+                                                    <small>({{ prices_2nd.discount_prices|get_item:membership|intcomma:True|currency:prices_2nd.currency|currency }})</small>
                                                 {% endif %}
                                             </p>
                                         {% endif %}
