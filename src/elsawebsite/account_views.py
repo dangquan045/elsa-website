@@ -746,10 +746,10 @@ class Dashboard(View):
                 login_context['error'] = sorry_message
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message,
-                               'captcha_invalid': ugettext_lazy('Invalid captcha')})
+                               'captcha_invalid': ugettext_lazy('Invalid captcha')}, status=response.status_code)
             else:  # or response.status_code == 404
                 login_context['error'] = sorry_message
-                return render(request, 'pages/user-dash.html', login_context)
+                return render(request, 'pages/user-dash.html', login_context, status=response.status_code)
 
         # handle delete request form. This elif allows using post as a faux delete request
         elif request_type == 'delete':
