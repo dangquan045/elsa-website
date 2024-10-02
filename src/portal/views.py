@@ -13,7 +13,7 @@ from api.views_payment_integration import BotCakeMomo
 from django.conf import settings
 from elsawebsite.utils import zoho
 from payoo.models import MomoOrder
-from elsawebsite.payment.vietnam_payment import MomoFix
+from elsawebsite.payment.vietnam_payment import MomoFix, PaypalVietnamReturn
 from api.models import Gsheet
 from elsawebsite.utils.gsheet import GsheetReport
 
@@ -205,6 +205,41 @@ class RerunBotcakeMomo(View):
         else:
             context['error_message'] = 'Please input lead id or deal id to run the process'
             return render(request, self._template, context)
+
+class RerunPayPalLocal(View):
+    _template = 'vn/payment-portal/views/rerun-paypal.html'
+    title = 'Re-run PayPal fail cases'
+    def get(self, request):
+        return render(request, self._template)
+
+    def handle(self, request, order_id, amount, currency):
+        data_post = {
+            "status": "COMPLETED",
+            "details": [],
+            "purchase_units": [{
+                "payments": {
+                    "captures": [{
+                        "id": "5RL51782N7948633S",
+                        "status": "COMPLETED",
+                        "amount": {
+                            "currency_code": currency,
+                            "value": amount
+                        },
+                        "invoice_id": order_id
+                    }]
+                }
+            }]
+        }
+        res = PaypalVietnamReturn().process(request, data_post, form_data={})
+        return render(request, self._template)
+    
+    def post(self, request):
+        order_id = request.POST.get('order_id')
+        amount = request.POST.get('amount')
+        currency = request.POST.get('currency')
+        if not order_id or not amount:
+            return HttpResponse('Order ID and amount could not be empty.')
+        self.handle(request, order_id, amount, currency)
 
 
 class CheckMomo(View):

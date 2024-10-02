@@ -1,0 +1,38 @@
+{% extends "vn/payment-portal/base.html" %}
+{% load static %}
+{% load ui_filters %}
+
+{% block body_content %}
+  <h2 class="h4 mb-4">{{ title }}</h2>
+  <p>Docs: https://elsacorp.atlassian.net/wiki/spaces/ENG/pages/2698969114/Check+and+Re-Run+Botcake+Momo+payment+case</p>
+  <form method="POST">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Re-run the fail case</h3>
+        <hr>
+
+        <div class="form-group">
+          <label for="lead-id">Order ID</label>
+          <input type="text" class="form-control" id="lead-id" name="order_id" value="">
+        </div>
+        <div class="form-group">
+          <label for="amount-id">Amount</label>
+          <input type="text" class="form-control" id="amount-id" name="amount" value="">
+        </div>
+        <div class="form-group">
+          <label for="currency-id">Currency</label>
+          <input type="text" class="form-control" id="currency-id" name="currency" value="">
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-info px-5">Submit</button>
+        </div>
+        {% if error_message %}
+        <p class="text-danger">{{ error_message }}</p>
+        {% endif %}
+        {% if msg %}
+        <p class="text-success">{{ msg }}</p>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+{% endblock %}
