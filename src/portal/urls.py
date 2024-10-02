@@ -11,4 +11,5 @@ urlpatterns = [
     url(r"check-momo$", login_required(views.CheckMomo.as_view()), name="get_check_momo"),
     url(r"^gsheet$", views.GsheetFailCases.as_view(), name="gsheet_report"),
     url(r"^fundiin-order$", login_required(views_fundiin.FundiinOrderView.as_view()), name="fundiin_view"),
+    url(r"^rerun-paypal-local$", login_required(views.RerunPayPalLocal.as_view()), name="rerun_paypal"),
 ]
