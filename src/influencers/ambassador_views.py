@@ -12,6 +12,7 @@ class AmbassadorView(LandingPageByCountry):
 	prefixes = {
 		'VN': 'AMBVN',
 		# 'EN': 'INFEN',  # Global
+		'IN': 'AMBIN',
 		'BR': 'AMBBR',
 		'US': 'AMBUS',
 	}
