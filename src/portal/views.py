@@ -13,7 +13,7 @@ from api.views_payment_integration import BotCakeMomo
 from django.conf import settings
 from elsawebsite.utils import zoho
 from payoo.models import MomoOrder
-from elsawebsite.payment.vietnam_payment import MomoFix, PaypalVietnamReturn
+from elsawebsite.payment.vietnam_payment import MomoFix, PaypalVietnamReturn, PaypalIndoReturn, PaypalHongkongReturn, PaypalTaiwanReturn, PaypalSingaporeReturn, PaypalMalaysiaReturn, PaypalPhilippinesReturn, PaypalLaosReturn
 from api.models import Gsheet
 from elsawebsite.utils.gsheet import GsheetReport
 
@@ -209,10 +209,23 @@ class RerunBotcakeMomo(View):
 class RerunPayPalLocal(View):
     _template = 'vn/payment-portal/views/rerun-paypal.html'
     title = 'Re-run PayPal fail cases'
+    def get_class(self, local_name):
+        _ = {
+            'HK': PaypalHongkongReturn(),
+            'ID': PaypalIndoReturn(),
+            'LA': PaypalLaosReturn(),
+            'TW': PaypalTaiwanReturn(),
+            'SG': PaypalSingaporeReturn(),
+            'MY': PaypalMalaysiaReturn(),
+            'PH': PaypalPhilippinesReturn(),
+            'TH': PaypalVietnamReturn()
+        }
+        return _.get(local_name)
+
     def get(self, request):
         return render(request, self._template)
 
-    def handle(self, request, order_id, amount, currency):
+    def handle(self, request, local_name, order_id, amount, currency):
         data_post = {
             "status": "COMPLETED",
             "details": [],
@@ -230,16 +243,19 @@ class RerunPayPalLocal(View):
                 }
             }]
         }
-        res = PaypalVietnamReturn().process(request, data_post, form_data={})
-        return render(request, self._template)
+        _ = self.get_class(local_name)
+        if _:
+            res = _.process(request, data_post, form_data={})
+            return render(request, self._template)
     
     def post(self, request):
+        local_name = request.POST.get('local_name')
         order_id = request.POST.get('order_id')
         amount = request.POST.get('amount')
         currency = request.POST.get('currency')
-        if not order_id or not amount:
-            return HttpResponse('Order ID and amount could not be empty.')
-        self.handle(request, order_id, amount, currency)
+        if not order_id or not amount or not local_name:
+            return HttpResponse('Local name, Order ID and amount could not be empty.')
+        self.handle(request, local_name, order_id, amount, currency)
 
 
 class CheckMomo(View):
