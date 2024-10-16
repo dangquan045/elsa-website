@@ -772,6 +772,7 @@ class LandingPageB2BView(BaseLandingPageView):
         company_kwargs = {
             "expected_number_of_learner": expected_number_of_learner,
             "numberofemployees": number_of_employees,
+            "company_size": company_size
         }
 
         contact_kwargs = {
