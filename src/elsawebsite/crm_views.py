@@ -190,13 +190,13 @@ class BaseLeadView(BasePaymentMultiVN):
                       })
 
     @staticmethod
-    def check_phone_submit(phone, lead_source=''):
+    def check_phone_submit(phone, email):
         """
         Check if this phone has submit today
         2022/08/08: https://elsacorp.atlassian.net/browse/WB-1563: new leadsource - new lead
         """
-        check = Leads.objects.filter(phone=phone, lead_source=lead_source).last()
-        if check and lead_source != 'AT':
+        check = Leads.objects.filter(phone=phone, email=email).last()
+        if check:
             now = timezone.now()
             try:
                 time_check = now - check.created
@@ -417,7 +417,7 @@ class BaseLeadView(BasePaymentMultiVN):
 
         if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
             try:
-                lead = self.check_phone_submit(phone, lead_source)
+                lead = self.check_phone_submit(phone, email)
                 if lead:
                     crm_id = lead.CRMID
                     self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
@@ -564,8 +564,9 @@ class BaseLeadView(BasePaymentMultiVN):
             'Discount_Code_Selling_Price': discount_code,
         }
         order_info = {
-            'Lead_source': lead_source,
+            'Lead_Source': lead_source,
             'Discount_Code': discount_code,
+            'Discount_Code_Selling_Price': discount_code,
             'Amount': int(amount_order - self.unused_money * _ratio),
             'Package': membership,
             'quantity_package': membership,
@@ -800,7 +801,7 @@ class AjaxPayment(BaseLeadView):
                   post_data={}, query_dict={}, order_info={}, cookie={},  request_id=None,
                   **kwargs):
         user_ip = real_ip(request)
-        lead = self.check_phone_submit(phone, lead_source)
+        lead = self.check_phone_submit(phone, email)
         if lead:
             self.update_lead_package(lead, membership, order_info=order_info)
             return self.crm_response(lead.CRMID)

@@ -227,7 +227,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         user_agent = user_agent[0:255]
 
     TRACKING_PARAMETERS = {
-        "Lead_Source": post_data.get("lead_source") or order_info.get("Lead_source") or lead_source,
+        "Lead_Source": post_data.get("lead_source") or order_info.get("Lead_Source") or lead_source,
         "UTM_Medium_1": query_dict.get("utm_medium") or post_data.get("utm_medium") or "",
         "UTM_Source": query_dict.get("utm_source") or post_data.get("utm_source") or "",
         "Source_List": query_dict.get("utm_source") or post_data.get("utm_source") or "",
