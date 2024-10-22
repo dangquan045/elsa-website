@@ -1451,9 +1451,24 @@ class GetPriceByCode(View):
             from elsawebsite.utils.s3 import price
             data = price()
             codes = request.GET.get('code')
+            memberships = request.GET.get('memberships')
             for code in codes.split(','):
                 if code in data['ALL_DISCOUNT_PLAN']:
-                    obj[code] = data['ALL_DISCOUNT_PLAN'][code]
+                    price_of_code = data['ALL_DISCOUNT_PLAN'][code]
+                    if memberships:
+                        list_membership = memberships.split(',')
+                        filtered_prices = {
+                            "lang": price_of_code["lang"],
+                            "currency": price_of_code["currency"],
+                            "base_prices": {key: price_of_code["base_prices"][key] for key in list_membership},
+                            "discount_percent": {key: price_of_code["discount_percent"][key] for key in list_membership},
+                            "discount_prices": {key: price_of_code["discount_prices"][key] for key in list_membership},
+                            "base_usd": {key: price_of_code["base_usd"][key] for key in list_membership},
+                            "usd": {key: price_of_code["usd"][key] for key in list_membership}
+                        }
+                        obj[code] = filtered_prices
+                    else:
+                        obj[code] = price_of_code
             return HttpResponse(json.dumps({
                 'data': obj,
             }), content_type='application/json', status=200)
