@@ -150,7 +150,7 @@ class HubSpotTool:
                         "phone": client_phone_number,
                         "jobtitle": job_title,
                         "message": message,
-                        "number_of_employees": company_kwargs.get("company_size", 0),
+                        # "number_of_employees": company_kwargs.get("company_size", 0),
                         **contact_kwargs,
                         **ads_kwargs,
                         **cross_object,
