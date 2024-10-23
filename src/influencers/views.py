@@ -291,7 +291,7 @@ class JapanHomePageView(BaseLandingView):
                     return redirect(
                         influencer.inactive_redirect_link, permanent=True
                     )
-                return HttpResponseNotFound('<h1>Promotion stopped</h1>')
+                return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
     
             logging.info(f'influencer_id home {self.user_language}')
             self.prefix = influencer.default_discount_code
