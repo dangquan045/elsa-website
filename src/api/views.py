@@ -784,8 +784,7 @@ class LandingPageB2BView(BaseLandingPageView):
             "industry": industry,
             "calls_to_action": calls_to_action,
             "number_of_employees": number_of_employees,
-            "number_of_students": number_of_students,
-            "company_size": company_size
+            "number_of_students": number_of_students
         }
 
         # new fields
