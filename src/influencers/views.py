@@ -264,7 +264,7 @@ class InfluencerView(BaseLandingView):
             # logging.info(f'Influencer context {context}')
             return render(request, template, context)
         except Influencer.DoesNotExist:
-            return HttpResponseNotFound('<h1>Page not found</h1>')
+            return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
         except Exception as e:
             logging.info(f'Influencer Exception {e}')
             logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
@@ -291,7 +291,7 @@ class JapanHomePageView(BaseLandingView):
                     return redirect(
                         influencer.inactive_redirect_link, permanent=True
                     )
-                return HttpResponseNotFound('<h1>Promotion stopped</h1>')
+                return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
     
             logging.info(f'influencer_id home {self.user_language}')
             self.prefix = influencer.default_discount_code
@@ -389,7 +389,7 @@ class JapanHomePageView(BaseLandingView):
             # logging.info(f'Influencer context {context}')
             return render(request, self.template, context)
         except Influencer.DoesNotExist:
-            return HttpResponseNotFound('<h1>Page not found</h1>')
+            return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
         except Exception as e:
             logging.info(f'Influencer Exception {e}')
             logging.exception("Failed to retrieve influencer with id %s" % self.influencer_id)
