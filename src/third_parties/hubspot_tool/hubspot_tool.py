@@ -1,12 +1,14 @@
-import hubspot
+from hubspot import HubSpot
 import logging
 from hubspot.crm.companies import (
     PublicObjectSearchRequest,
     Filter,
     FilterGroup,
     SimplePublicObject,
-    SimplePublicObjectInput,
+    SimplePublicObjectInputForCreate as SimplePublicObjectInputForCreateCompany,
 )
+
+from hubspot.crm.contacts import SimplePublicObjectInputForCreate as SimplePublicObjectInputForCreateContact
 
 from hubspot.crm import ObjectType, AssociationType
 from hubspot.crm.associations import (
@@ -26,13 +28,12 @@ logger = logging.getLogger(__name__)
 
 
 class HubSpotTool:
-    client: hubspot.Client
 
     def __init__(self):
         if not HUBSPOT_ACCESS_TOKEN:
             raise MissingConfiguration("Missing HUBSPOT_ACCESS_TOKEN configuration")
-        self.client = hubspot.Client.create(
-            # api_key=HUBSPOT_API_KEY,
+        self.client = HubSpot(
+            api_key=HUBSPOT_API_KEY,
             access_token=HUBSPOT_ACCESS_TOKEN,
         )
 
@@ -115,16 +116,17 @@ class HubSpotTool:
         # Create company
         logger.info(f"Create new Hubspot company: email: {client_email}, phone: {client_phone_number},"
                     f"{ads_kwargs}, {cross_object}")
-        company = self.client.crm.companies.basic_api.create(
-            simple_public_object_input={
-                "properties": {
+        simple_public_object_input_for_create_company = SimplePublicObjectInputForCreateCompany(
+                properties = {
                     "name": company_name,
                     "lifecyclestage": "marketingqualifiedlead",
                     **company_kwargs,
                     **ads_kwargs,
                     **cross_object,
                 }
-            }
+        )
+        company = self.client.crm.companies.basic_api.create(
+            simple_public_object_input_for_create = simple_public_object_input_for_create_company
         )
 
         contacts = self.search_by_contact_email(client_email)
@@ -140,9 +142,8 @@ class HubSpotTool:
             # Create contact
             logger.info(f"Create new Hubspot contact: email: {client_email}, phone: {client_phone_number},"
                         f"{ads_kwargs}, {cross_object}")
-            contact = self.client.crm.contacts.basic_api.create(
-                simple_public_object_input={
-                    "properties": {
+            simple_public_object_input_for_create_contact = SimplePublicObjectInputForCreateContact(
+                properties = {
                         "email": client_email,
                         "firstname": first_name,
                         "lastname": last_name,
@@ -155,7 +156,9 @@ class HubSpotTool:
                         **ads_kwargs,
                         **cross_object,
                     }
-                }
+            )
+            contact = self.client.crm.contacts.basic_api.create(
+                simple_public_object_input_for_create = simple_public_object_input_for_create_contact
             )
         else:
             contact = contacts[0]
