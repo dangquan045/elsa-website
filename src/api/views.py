@@ -949,7 +949,7 @@ class LandingPageB2BView(BaseLandingPageView):
             html_body=html_content
         )
 
-    def send_email_to_client(self, contact_name: str, contact_email: str, subject: str, country: str):
+    def send_email_to_client(self, contact_name: str, contact_email: str, subject: str, country=''):
         if country == 'Japan':
             plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-ja.txt')
             htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-ja.html')
