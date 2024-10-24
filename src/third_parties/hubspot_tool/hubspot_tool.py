@@ -26,11 +26,12 @@ logger = logging.getLogger(__name__)
 
 
 class HubSpotTool:
+    client: hubspot.Client
 
     def __init__(self):
         if not HUBSPOT_ACCESS_TOKEN:
             raise MissingConfiguration("Missing HUBSPOT_ACCESS_TOKEN configuration")
-        self.client =  hubspot.Client.create(
+        self.client = hubspot.Client.create(
             # api_key=HUBSPOT_API_KEY,
             access_token=HUBSPOT_ACCESS_TOKEN,
         )
