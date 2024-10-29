@@ -71,9 +71,9 @@
                     {% if distance_status == 1 and settings.show_discount  %}
                       {% if settings.price_per and settings.price_per == "m" %}
                         {% if info.display_type == "intro" %}
-                          <p class="plan-price blue"> {{ intro_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                          <p class="plan-price blue"> {{ intro_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/month</span></p>
                         {% else %}
-                          <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span></p>
+                          <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/month</span></p>
                         {% endif %} 
                       {% else %} 
                         {% if info.display_type == "intro" %}
@@ -84,7 +84,7 @@
                       {% endif %} 
                     {% else %} 
                       {% if settings.price_per and settings.price_per == "m" %}
-                        <p class="plan-price">{{ price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/m</span> </p>
+                        <p class="plan-price">{{ price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/month</span> </p>
                       {% else %} 
                         <p class="plan-price-2">{{ price|intcomma:False|currency:prices.currency }}</p>
                       {% endif %} 
