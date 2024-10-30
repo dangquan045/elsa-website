@@ -231,6 +231,21 @@
             justify-content: center;
             column-gap: 0.66em;
         }
+        .header-intro-text {
+            color: #fff;
+            padding: 10px 15px;
+            clear: both;
+        }
+        @media (min-width: 768px) {
+            .header-intro-text {
+                padding-top: 30px;
+                clear: none;
+                max-width: 800px;
+                margin: 0 auto;
+                text-align: center;
+                font-size: 18px;
+            }
+        }
     </style>
     <!-- Section Hero Banner / pricing -->
     <style type="text/css">
@@ -315,6 +330,7 @@
 
 <body>
 {% include "pages/lang/lang_filter.html" %}
+{% include "promo_campaigns/influencer/section/head-intro-text.html" %}
 {% include "promo_campaigns/influencer/section/premium_hero.html" %}
 {% include "promo_campaigns/influencer/section/new/what_is_premium.html" %}
 {% include "promo_campaigns/influencer/section/new/benefit.html" %}
