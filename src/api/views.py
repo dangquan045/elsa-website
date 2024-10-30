@@ -730,7 +730,7 @@ class LandingPageB2BView(BaseLandingPageView):
         job_title = json_data.get("job_title") or 'optional'
         note = json_data.get("note") or ''
         expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
-        company_size = json_data.get('organization_size', 0)
+        company_size = json_data.get('organization_size', '')
         portal_type = json_data.get('type', 'Business')
 
         # request demo form
