@@ -780,12 +780,13 @@ class LandingPageB2BView(BaseLandingPageView):
             "website": website_url,
             "fanpage_url": fanpage_url,
             "distributor_experience": distributor_experience,
+            "country_dropdown": country,
             "need": need,
             "industry": industry,
+            "company_size": company_size,
             "calls_to_action": calls_to_action,
             "number_of_employees": number_of_employees,
             "number_of_students": number_of_students,
-            "company_size": company_size
         }
 
         # new fields
