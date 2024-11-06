@@ -113,19 +113,19 @@ class HubSpotTool:
         #     raise DuplicateDataError("Duplicate company with name: {}".format(company_name))
 
         # Create company
-        logger.info(f"Create new Hubspot company: email: {client_email}, phone: {client_phone_number},"
-                    f"{ads_kwargs}, {cross_object}")
-        company = self.client.crm.companies.basic_api.create(
-            simple_public_object_input={
-                "properties": {
-                    "name": company_name,
-                    "lifecyclestage": "marketingqualifiedlead",
-                    **company_kwargs,
-                    **ads_kwargs,
-                    **cross_object,
-                }
-            }
-        )
+        # logger.info(f"Create new Hubspot company: email: {client_email}, phone: {client_phone_number},"
+        #             f"{ads_kwargs}, {cross_object}")
+        # company = self.client.crm.companies.basic_api.create(
+        #     simple_public_object_input={
+        #         "properties": {
+        #             "name": company_name,
+        #             "lifecyclestage": "marketingqualifiedlead",
+        #             **company_kwargs,
+        #             **ads_kwargs,
+        #             **cross_object,
+        #         }
+        #     }
+        # )
 
         contacts = self.search_by_contact_email(client_email)
         if len(contacts) == 0:
@@ -160,18 +160,18 @@ class HubSpotTool:
             contact = contacts[0]
 
         # Associate company and contact
-        association = PublicAssociation(
-            _from=PublicObjectId(id=company.id),
-            to=PublicObjectId(id=contact.id),
-            type=AssociationType.COMPANY_TO_CONTACT,
-        )
-        batch_input_public_association = BatchInputPublicAssociation(inputs=[association])
-        self.client.crm.associations.batch_api.create(
-            ObjectType.COMPANIES,
-            ObjectType.CONTACTS,
-            batch_input_public_association=batch_input_public_association,
-        )
-        return company
+        # association = PublicAssociation(
+        #     _from=PublicObjectId(id=company.id),
+        #     to=PublicObjectId(id=contact.id),
+        #     type=AssociationType.COMPANY_TO_CONTACT,
+        # )
+        # batch_input_public_association = BatchInputPublicAssociation(inputs=[association])
+        # self.client.crm.associations.batch_api.create(
+        #     ObjectType.COMPANIES,
+        #     ObjectType.CONTACTS,
+        #     batch_input_public_association=batch_input_public_association,
+        # )
+        return contact
 
 
 def lead_source_mapper(o: str):
