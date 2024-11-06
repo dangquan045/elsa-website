@@ -780,7 +780,6 @@ class LandingPageB2BView(BaseLandingPageView):
             "website": website_url,
             "fanpage_url": fanpage_url,
             "distributor_experience": distributor_experience,
-            "country_dropdown": country,
             "need": need,
             "industry": industry,
             "company_size": company_size,
@@ -863,7 +862,7 @@ class LandingPageB2BView(BaseLandingPageView):
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
             if company_obj is not None:
-                company_id = company_obj.id
+                company_id = "" #company_obj.id
                 self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
                                               company_size, job_title, contact_email, country, phone_number, message,
                                               type_of_contact, lead_source, promotion_package, job_function,
@@ -940,7 +939,7 @@ class LandingPageB2BView(BaseLandingPageView):
             "need": need,
             "industry": industry,
             "contact_hubspot_url": self.base_hubspot_contact_url.format(contact_id),
-            "company_hubspot_url": self.base_hubspot_company_url.format(company_id),
+            "company_hubspot_url": "" #self.base_hubspot_company_url.format(company_id),
         }
         text_content = plaintext.render(email_fill_dict)
         html_content = htmly.render(email_fill_dict)
@@ -1310,7 +1309,7 @@ class PartnerRegistry(View):
         json_resp = {
             "success": True
         }
-        self.create_partnership(json_data, {**json_resp, "company_id": company_obj.id})
+        self.create_partnership(json_data, {**json_resp, "company_id": ""})
         self.send_email_to_b2bsupport(name, job_title, company_name, city, country, detail_inquiry, contact_email)
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
@@ -1838,7 +1837,7 @@ class RequestAPIKey(LandingPageB2BView):
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
             if company_obj is not None:
-                company_id = company_obj.id
+                company_id = "" #company_obj.id
                 self.send_email_to_support(company_name=company_name,
                                            contact_name=name,
                                            contact_email=contact_email,
