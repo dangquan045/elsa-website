@@ -1,6 +1,11 @@
 {% load static %}
 {% load i18n %}
 <style>
+    .is-combo table th:nth-child(3),
+    .is-combo table td:nth-child(3) {
+        display: none;
+    }
+
     .feature-table-1 {
         position: relative;
         display: flex;
@@ -222,7 +227,11 @@
         background-color: unset !important;
     }
 </style>
+{% if 'lifetime_membership_combo_elsa_pro_ai_role_play_sa' in info.pricing_boxes_setting %}
+<section class="text-center feature-table-1 is-combo">
+{% else %}
 <section class="text-center feature-table-1">
+{% endif %}
     {% if content.feature.premium_title %}
     <h1>{{content.feature.pro_premium_title|safe}}</h1>
     {% else %}
@@ -319,6 +328,7 @@
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
             <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
         </tr>
+        {% if lifetime_membership_combo_elsa_pro_ai_role_play_sa not in pricing_boxes_setting %}
         <tr>
             <td class="text-left td">
                 {% trans "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE" %}
@@ -332,7 +342,8 @@
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no2.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no2.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
             <td class="table-inner-box-middle"><p><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/yes.svg" width="20" height="20" alt="yes" loading="lazy"/></p></td> 
-         </tr>
+        </tr>
+        {% endif %}
         <tr>
             <td class="text-left td">{% trans "AI-Powered feedback on fluency, grammar, vocabulary, and much more" %}</td>
             <td><img src="https://d1t11jpd823i7r.cloudfront.net/dlp/no2.svg" width="20" height="20" alt="no" loading="lazy"/></td> 
