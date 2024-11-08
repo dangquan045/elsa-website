@@ -280,7 +280,7 @@
 
 <!-- { include "promo_campaigns/influencer/section/new/benefit.html" } -->
 <section id="section-benefit" class="section section-benefit text-center">
-    {% if 'lifetime_membership_combo_elsa_pro_ai_role_play_sa' in pricing_boxes_setting %}
+    {% if benefit_product_type == 'combo_lt_cb' %}
     <div class="section__text text-center"><h1>What’s included?</h1></div>
     {% else %}
     <div class="section__text text-center">
@@ -289,7 +289,9 @@
         {% elif benefit_product_type == 'premium' %}
         <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium?</span>{% endblocktrans %}</h1>
         {% elif benefit_product_type == 'pro' %}
-        <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Proo?</span>{% endblocktrans %}</h1>
+        <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Pro?</span>{% endblocktrans %}</h1>
+        {% elif benefit_product_type == 'combo_lt_cb' %}
+        <h1>{% blocktrans trimmed %}What’s included{% endblocktrans %}?</h1>
         {% endif %}
     </div>
     {% endif %}
@@ -300,6 +302,9 @@
         {% include "promo_campaigns/growth/benefit-ai.html" %}
         {% include "promo_campaigns/growth/benefit-sa.html" %}
     {% elif info and info.benefit_product_type == 'conversation' %}
+        {% include "promo_campaigns/growth/benefit-ai.html" %}
+        {% include "promo_campaigns/growth/benefit-sa.html" %}
+    {% elif benefit_product_type == 'combo_lt_cb' %}
         {% include "promo_campaigns/growth/benefit-ai.html" %}
         {% include "promo_campaigns/growth/benefit-sa.html" %}
     {% endif %}
@@ -321,7 +326,7 @@
         <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-conversation-mb.svg" alt=""  width="347" height="2560" >
         <img alt="" class="section__image1" width="347" height="2560" src="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-conversation-mb.svg"/>
     </picture>
-    {% elif benefit_product_type == 'premium' %}
+    {% elif benefit_product_type == 'premium' or benefit_product_type == 'combo_lt_cb' %}
     <picture>
         <source media="(min-width:769px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame.svg" alt=""  width="1158" height="2155" >
         <source media="(max-width:768px)" srcset="https://d1t11jpd823i7r.cloudfront.net/new-inf/border-frame-mb.svg" alt=""  width="347" height="3570" >
@@ -334,7 +339,7 @@
         <img alt="" class="section__image1" width="347" height="1165" src="https://d1t11jpd823i7r.cloudfront.net/promo/border-frame-pro-mb.svg"/>
     </picture>
     {% endif %}
-    {% if benefit_product_type == 'premium'%}
+    {% if benefit_product_type == 'premium' %}
     <img class="section__image2" src="https://d1t11jpd823i7r.cloudfront.net/new-inf/cai-no.svg" width="72" height="58" alt="">
     {% endif %}
 </section>

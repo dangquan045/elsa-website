@@ -89,7 +89,8 @@
     border: 6px solid #292846;
     color: #121131;
     border-radius: 24px 24px 0 0;
-    height: 405px;
+   /* height: 405px; */
+    padding-bottom: 30px;
     width: 405px;
     margin: auto;
     margin-top: 2.5rem;
@@ -111,6 +112,7 @@
     width: 166px;
 }
 .membership-box .button {
+    display: inline-block;
     cursor: pointer;
     background: #D45745;
     border-radius: 70px;
@@ -129,10 +131,7 @@
     font-weight: 700;
     text-align: left;
     color: white;
-    -webkit-transform: rotate(16.02deg);
-    -moz-transform: rotate(16.02deg);
-    -ms-transform: rotate(16.02deg);
-    -o-transform: rotate(16.02deg);
+    transform: rotate(16.02deg);
 }
 .coupon-price {
     width: 32%;
@@ -179,9 +178,9 @@
     text-decoration: none;
 }
 .price-text {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1.875rem;
-    height: 50px;
+    /* height: 50px; */
 }
 .price-text-1 {
     font-size: 2.675rem;
@@ -189,11 +188,11 @@
     margin-top: -2.5rem;
 }
 .price {
-    font-size: 4rem;
+    font-size: 3.75rem;
     font-weight: 700;
     font-family: 'SF Pro Display Heavy';
     color: #292846;
-    margin-top: -2rem;
+    margin-top: -1rem;
 }
 .plan-info {
     height: 30px;
@@ -250,7 +249,7 @@
     margin: 0 -10px;
 }
 .select-div {
-    margin-top: 3rem;
+    margin-top: 1.5rem;
     position: relative;
     align-items: center;
     align-self: center;

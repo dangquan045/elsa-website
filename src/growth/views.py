@@ -121,6 +121,9 @@ class GrowthLandingPage(BaseLandingView):
                     if prices.get('product_type', {}).get(_membership) == 'premium':
                         benefit_product_type = 'premium'
                         break
+
+            if pricing_boxes_setting.get('lifetime_membership_combo_elsa_pro_ai_role_play_sa'):
+                benefit_product_type = 'combo_lt_cb'
             context = {
                 'elsa_info': get_elsa_info(),
                 'prices': prices,
