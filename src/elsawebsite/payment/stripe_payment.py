@@ -754,6 +754,9 @@ class StripeNotify(BaseStripePayment):
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'
                         subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
+                    elif product_type == 'combo_elsa_pro_ai_role_play_sa':
+                        template = 'stripe-purchase/lifetime-cb-combo'
+                        subject = 'Lifetime Access Granted: Lifetime Pro + Conversation Bundle Combo Unlocked!'
                     self.send_email_sub_stripe(name, c_email, template, subject,
                                                **{
                                                'product_type': product_type,
