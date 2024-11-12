@@ -286,7 +286,8 @@ class StripeSubNotify(BaseStripePayment):
             'elsa_speak': 'Elsa Pro',
             'speech_analyzer': 'Speech Analyzer',
             'ai_role_play': 'AI Role Play',
-            'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
+            'ai_role_play_sa': 'ELSA AI & Speech Analyzer',
+            'combo_elsa_pro_ai_role_play_sa': 'Lifetime Pro + Conversation Bundle combo'
         }
         if event == 'TrialStarted':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
@@ -301,13 +302,16 @@ class StripeSubNotify(BaseStripePayment):
             elif product_type == 'ai_role_play_sa':
                 template = 'stripe-purchase/cb'
                 subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
+            elif product_type == 'combo_elsa_pro_ai_role_play_sa':
+                template = 'stripe-purchase/lifetime-cb-combo'
+                subject = 'Lifetime Access Granted: Lifetime Pro + Conversation Bundle Combo Unlocked!'
             else:
                 template = 'stripe-purchase/pro-sub'
         return subject, template
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
-        # logger.info(f'[StripeSubNotify] {body}')
+        logger.info(f'[StripeSubNotify] {body}')
         event = body.get('event', '')
         data = body.get('data', {})
         payment_request_id = data.get('order_id')
