@@ -3336,3 +3336,12 @@ msgstr "Zugang zum Vorbereitungskurs für den US-Staatsbürgerschaftstest"
 
 msgid "NEW"
 msgstr "NEU"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro Lebenslang"
+
+msgid "Conversation Bundle"
+msgstr "Konversationspaket"
+
+msgid "What’s in it for you?"
+msgstr "Was ist für Sie drin?"

@@ -2759,3 +2759,12 @@ msgstr "Mới"
 
 msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
 msgstr "ELSA AI chân thực đến mức khó tin. Cứ như bạn đang nói chuyện với một người thật... một người thật nói tiếng Anh hoàn hảo và có đủ kiên nhẫn để luyện tập, dạy bạn và cho bạn những lời khuyên trong các cuộc trò chuyện trực tiếp theo thời gian thực."
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro trọn đời"
+
+msgid "Conversation Bundle"
+msgstr "Gói hội thoại"
+
+msgid "What’s in it for you?"
+msgstr "Bạn sẽ có những gì?"

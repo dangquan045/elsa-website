@@ -2994,3 +2994,12 @@ msgstr "NOVA"
 
 msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
 msgstr "ELSA AI é tão real que você mal vai acreditar. É como conversar com uma pessoa real... uma pessoa real que fala um inglês perfeito e tem paciência para praticar com você, ensinar e dar dicas em conversas ao vivo e em tempo real."
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro vitalício"
+
+msgid "Conversation Bundle"
+msgstr "Pacote de conversa"
+
+msgid "What’s in it for you?"
+msgstr "O que há para você?"

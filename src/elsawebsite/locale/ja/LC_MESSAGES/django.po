@@ -2908,3 +2908,12 @@ msgstr "新"
 
 msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
 msgstr "ELSA AIは信じられないほどリアルです。まるで本物の人と話しているようです。完璧な英語を話し,ライブでリアルタイムの会話であなたと一緒に練習し,教え,ヒントを与える忍耐力のある実際の人と話しているようなものです。"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro 生涯"
+
+msgid "Conversation Bundle"
+msgstr "会話バンドル"
+
+msgid "What’s in it for you?"
+msgstr "あなたにとって何のメリットがありますか?"

@@ -2772,3 +2772,12 @@ msgstr "미국 시민권 시험 준비 과정 접근"
 
 msgid "NEW"
 msgstr "새로운"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro 평생"
+
+msgid "Conversation Bundle"
+msgstr "대화 번들"
+
+msgid "What’s in it for you?"
+msgstr "당신에게는 무슨 이익이 있나요?"

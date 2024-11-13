@@ -3083,3 +3083,12 @@ msgstr "Editar e-mail"
 
 msgid "Why do we need your email?"
 msgstr "Por que precisamos do seu e-mail?"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro Vitalício"
+
+msgid "Conversation Bundle"
+msgstr "Pacote de Conversação"
+
+msgid "What’s in it for you?"
+msgstr "O que há para você?"

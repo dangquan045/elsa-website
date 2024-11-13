@@ -2768,3 +2768,12 @@ msgstr "यूएस नागरिकता परीक्षा तैया
 
 msgid "NEW"
 msgstr "नया"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA प्रो लाइफ़टाइम"
+
+msgid "Conversation Bundle"
+msgstr "वार्तालाप बंडल"
+
+msgid "What’s in it for you?"
+msgstr "इसमें आपके लिए क्या है?"

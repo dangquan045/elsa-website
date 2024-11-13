@@ -280,9 +280,6 @@
 
 <!-- { include "promo_campaigns/influencer/section/new/benefit.html" } -->
 <section id="section-benefit" class="section section-benefit text-center">
-    {% if benefit_product_type == 'combo_lt_cb' %}
-    <div class="section__text text-center"><h1>What’s included?</h1></div>
-    {% else %}
     <div class="section__text text-center">
         {% if info and info.benefit_product_type == 'conversation' %}
         <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Conversation?</span>{% endblocktrans %}</h1>
@@ -291,10 +288,10 @@
         {% elif benefit_product_type == 'pro' %}
         <h1>{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Pro?</span>{% endblocktrans %}</h1>
         {% elif benefit_product_type == 'combo_lt_cb' %}
-        <h1>{% blocktrans trimmed %}What’s included{% endblocktrans %}?</h1>
+        <h1>{% blocktrans trimmed %}What’s in it for you?{% endblocktrans %}</h1>
         {% endif %}
     </div>
-    {% endif %}
+
     {% if not info or info.benefit_product_type != 'conversation' %}
         {% include "promo_campaigns/growth/benefit-pro.html" %}
     {% endif %}

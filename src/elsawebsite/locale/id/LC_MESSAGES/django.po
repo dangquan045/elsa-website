@@ -2872,3 +2872,12 @@ msgstr ""
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
 msgstr ""
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro Seumur Hidup"
+
+msgid "Conversation Bundle"
+msgstr "Paket Percakapan"
+
+msgid "What’s in it for you?"
+msgstr "Apa keuntungan bagi Anda?"

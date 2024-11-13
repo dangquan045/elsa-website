@@ -102,3 +102,12 @@ msgstr "注意：您的代码是否已自动兑换？如果是，请注意您无
 
 msgid "How to login to my account?"
 msgstr "如何登录我的账户？"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro终身版"
+
+msgid "Conversation Bundle"
+msgstr "对话包"
+
+msgid "What’s in it for you?"
+msgstr "这对你有什么好处？"
