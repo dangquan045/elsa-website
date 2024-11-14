@@ -308,7 +308,7 @@
 
     {% if not content or not content.benefit_cta_button %}
     <button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">
-        {% if benefit_product_type == 'premium' %}
+        {% if benefit_product_type == 'premium' or benefit_product_type == 'combo_lt_cb' %}
         {% trans "SAVE ON PREMIUM TODAY" %}
         {% else %}
         {% trans "SAVE ON PRO TODAY" %}
