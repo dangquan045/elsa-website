@@ -54,30 +54,39 @@
     opacity: 0.5;
 }
 .giftbox {
-    position: absolute;
-    border-radius: 98px;
-    top: 35px;
+    margin-top: 6rem;
+    position: relative;
+    border-radius: 100px;
     background-color: #F2F7FF;
     border: 1px solid #121131;
 }
+.giftbox::before, .giftbox::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 100px;
+    background: #121231;
+    top: 50%;
+}
+.giftbox::after {
+    right: 100%;
+}
+.giftbox::before {
+    left: 100%;
+}
 .giftbox img {
+    display: block;
     width: 71px;
     margin: 27px;
 }
-#pricing-section hr {
-    width: 322px;
-    position: absolute;
-    background-color: #121131;
-    margin-top: 6rem;
-}
 .pricing-title{
-    position: absolute;
+    margin-top: 2rem;
     color: #021131;
     font-size: 3.125rem;
     font-weight: 700;
     line-height: 3.675rem;
     top: 175px;
-    width: 992px;
+    max-width: 992px;
 }
 .package-box {
     position: absolute;
@@ -91,7 +100,7 @@
     border-radius: 24px 24px 0 0;
    /* height: 405px; */
     padding-bottom: 30px;
-    width: 405px;
+    width: 410px;
     margin: auto;
     margin-top: 2.5rem;
 }
@@ -188,7 +197,7 @@
     margin-top: -2.5rem;
 }
 .price {
-    font-size: 3.75rem;
+    font-size: 3.475rem;
     font-weight: 700;
     font-family: 'SF Pro Display Heavy';
     color: #292846;
@@ -208,9 +217,6 @@
 }
 #countdown-text b {
     font-family: 'SF Pro Display Heavy';
-}
-.pricing-section-head {
-    height: 300px;
 }
 .pricing-boxes { 
     margin-bottom: 60px!important;
@@ -333,9 +339,6 @@
     .membership-box .button {
         left: 15%;
     }
-    .pricing-section-head {
-        height: 300px;
-    }
 }
 @media (max-width: 992px) {
     .plan-info {
@@ -362,9 +365,6 @@
         margin-top: 28px;
         position: relative;
         top: 15px;
-    }
-    .pricing-section-head {
-        height: 120px;
     }
     .pricing-boxes { 
         margin-bottom: 40px!important;
@@ -421,22 +421,17 @@
         width: 116px;
     }
     .giftbox {
-        top: 30px;
+        margin-top: 30px;
     }
     .giftbox img {
         width: 26px;
         margin: 9px;
     }
-    #pricing-section hr {
-        width: 116px;
-        margin-top: 3.25rem;
-    }
     .pricing-title {
-        font-size: 1.125rem;
-        line-height: 1.375rem;
-        top: 80px;
-        padding: 0 3rem;
-        width: 370px;
+        margin: 20px 0 0;
+        padding: 0 30px;
+        font-size: 1.5rem;
+        line-height: 1.333;
     }
     .membership-box h2 {
         border-radius: 12px 12px 0 0;
@@ -496,11 +491,10 @@
         font-size: 1rem;
         line-height: 1.125rem;
         margin-top: 0.5rem;
-        height: 20px;
     }
     .price {
         font-size: 2rem;
-        margin-top: -1.5rem;
+        margin-top: 0;
     }
     .price span {
         font-size: 1.5rem;

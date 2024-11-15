@@ -4,26 +4,737 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: lokalise.com\n"
-"Project-Id-Version: web-staging\n"
-"PO-Revision-Date: 2024-05-10 04:07\n"
+"Project-Id-Version: web-django\n"
+"PO-Revision-Date: 2024-11-15 03:28\n"
 "Last-Translator: lokalise.com\n"
 "Language-Team: lokalise.com\n\n"
 "Language: zh_CN\n"
 
+msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
+msgstr "服务不可用！我们为此不便向您道歉。请稍后再试。"
+
+msgid "Sorry, we can not find your account, please try again later!"
+msgstr "我们找不到您的账户。请稍后再试。"
+
+msgid "Fail to login with facebook, please try again!"
+msgstr "使用 Facebook 登录失败，请重试。"
+
+msgid "Missing email or password"
+msgstr "缺少电子邮件或密码"
+
+msgid "Email already exists. Please sign in."
+msgstr "该邮箱已存在。请登录。"
+
+msgid "Please try again without special characters in your password."
+msgstr "请再试一次，密码中不要包含特殊字符。"
+
+#, fuzzy
+msgid "Losing session, please login again!"
+msgstr "会话已过期，请重新登录！"
+
+#, fuzzy
 msgid "Invalid captcha"
 msgstr "验证码无效"
 
+msgid "Missing voucher"
+msgstr "缺少券"
+
+msgid "Guest user are not allowed to perform this action, please login again!"
+msgstr "访客用户不允许执行此操作，请重新登录。"
+
+msgid "Sorry, you already redeem a free voucher recently, you can not redeem more"
+msgstr "您最近已经兑换了一个优惠券代码。您不能再兑换其他的。"
+
+msgid "Invalid Code or expired %(voucher)s"
+msgstr "代码 %(voucher)s 无效或已过期。"
+
+#, fuzzy
+msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
+msgstr "代金券 %(voucher)s 已被兑换。如果您需要帮助，请联系 support@elsanow.io"
+
+msgid "Voucher %(voucher)s does not exist"
+msgstr "该优惠券代码 %(voucher)s 不存在。"
+
+msgid "Invalid Code"
+msgstr "无效代码"
+
+msgid "Invalid email/password"
+msgstr "无效的电子邮件或密码"
+
+#, fuzzy
 msgid "Welcome to Elsa!"
-msgstr "欢迎来到Elsa！"
+msgstr "欢迎来到ELSA!"
+
+msgid "Missing email"
+msgstr "缺少电子邮件"
+
+msgid "Invalid Email Address"
+msgstr "无效的电子邮件地址"
+
+msgid "Only humans allowed!"
+msgstr "只允许人类!"
+
+msgid "A link to download your data has been sent to your email"
+msgstr "下载您数据的链接已发送到您的电子邮件。"
+
+msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
+msgstr "您的账户已成功删除。如果您改变主意，请重新注册。"
+
+msgid "Your account was not deleted. Please try again."
+msgstr "您的账户未被删除。请再试一次。"
+
+msgid "Wrong number! Please try again!"
+msgstr "错误号码！请再试一次！"
+
+msgid "Lack of information"
+msgstr "缺乏信息"
+
+msgid "Please confirm you are not a robot"
+msgstr "请确认您不是机器人"
+
+msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
+msgstr "感谢您的提交。请检查您的电子邮件并按照指示获取免费券。"
+
+#, fuzzy
+msgid "This email already got a voucher. You can not get more with it. Thanks!"
+msgstr "该电子邮件已经获得了一张优惠券。您不能再用它来获取更多。谢谢！"
+
+#, fuzzy
+msgid "This phone already got a voucher. You can not get more with it. Thanks!"
+msgstr "这部手机已经获得了一张优惠券。您不能再获得更多。谢谢！"
+
+msgid "Your email is invalid!"
+msgstr "您的电子邮件无效！"
+
+#, fuzzy
+msgid "Your phone is invalid!"
+msgstr "您的电话无效！"
+
+msgid "Server Error"
+msgstr "服务器错误"
+
+msgid "English"
+msgstr "英语"
+
+msgid "表示言語"
+msgstr "显示语言"
+
+msgid "Tiếng Việt"
+msgstr "越南语"
+
+msgid "bahasa Indonesia"
+msgstr "印尼语"
+
+msgid "ภาษาไทย Thailand"
+msgstr "泰语 泰国"
+
+msgid "Indian"
+msgstr "印度"
+
+msgid "Español"
+msgstr "西班牙语"
+
+msgid "Brazilian"
+msgstr "巴西语"
+
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+msgid "American"
+msgstr "美式"
+
+msgid "^career/"
+msgstr "^职业生涯/"
+
+msgid "^faq/"
+msgstr "^常见问题/"
+
+#, fuzzy
+msgid "^introduce/"
+msgstr "^介绍/"
+
+msgid "^contact"
+msgstr "^联系/"
+
+msgid "^contact/"
+msgstr "^联系/"
+
+msgid "^product-b2b/"
+msgstr "^产品-B2B/"
+
+msgid "^product-learn-english-elsa-speak/"
+msgstr "^产品-学习英语-ELSA-speak/"
+
+msgid "^products/"
+msgstr "^产品/"
+
+msgid "Documentation"
+msgstr "文件"
+
+msgid "Change password"
+msgstr "更改密码"
+
+msgid "Log out"
+msgstr "登出"
+
+msgid "B2B Solution"
+msgstr "B2B 解决方案"
+
+msgid "About us"
+msgstr "关于我们"
+
+msgid "REQUEST A DEMO"
+msgstr "请求演示"
+
+msgid "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
+msgstr "不要让英语阻碍<br/>您的业务增长！"
+
+msgid "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-in-1 English training solution."
+msgstr "增加收入、生产力和人员能力<br/>借助ELSA的三合一英语培训解决方案。"
+
+msgid "Request A Demo"
+msgstr "请求演示"
+
+msgid "Did you know"
+msgstr "你知道吗"
+
+msgid "English training is a smart investment in career development and business growth!"
+msgstr "英语培训是职业发展和业务增长的明智投资！"
+
+msgid "ENGLISH TRAINING IS NOT EASY!"
+msgstr "英语培训不容易！"
+
+msgid "Is your company facing any of these challenges?"
+msgstr "贵公司是否面临以下挑战之一？"
+
+#, fuzzy
+msgid "Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?"
+msgstr "您的员工能够接受地写和阅读英语，但在英语口语<br>沟通方面却遇到困难吗？"
+
+#, fuzzy
+msgid "Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities."
+msgstr "导致生产力下降、沟通无效和商机丧失。"
+
+msgid "Is there a large number of <br>employees that require <br>English training?<br><br>"
+msgstr "是否有大量员工需要<br>英语培训？<br><br>"
+
+msgid "Resulting in high Training & <br>Development costs or leaving <br>many employees untrained."
+msgstr "导致高昂的培训与发展成本，或使许多员工未受训。"
+
+msgid "Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?"
+msgstr "评估员工在工作相关环境中<br>学习或提高英语能力的程度是否困难？"
+
+#, fuzzy
+msgid "Resulting in difficulty in measuring <br>ROI of Training & Development."
+msgstr "导致难以衡量培训与发展的 <br>ROI。"
+
+msgid "EXPERIENCE A UNIQUE"
+msgstr "体验独一无二的"
+
+msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
+msgstr "ELSA的3合1 B2B英语培训方法 <br/>"
+
+msgid "1. Elsa Pro"
+msgstr "1. Elsa Pro"
+
+#, fuzzy
+msgid "Mobile learning. Anytime, anywhere"
+msgstr "随时随地学习"
+
+msgid "Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!"
+msgstr "个性化学习课程，让学习者每天只需10分钟的练习即可提高！"
+
+msgid "Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch."
+msgstr "专有语音识别技术，位列前五大人工智能应用，能精确识别并指出在单个音素、语调、节奏和音高方面的改进点。"
+
+msgid "6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience."
+msgstr "超过6,000个引人入胜的练习，涵盖40个热门话题，包括工作与商业。所有课程都采用游戏化设计，让学习体验更加有趣。"
+
+#, fuzzy
+msgid "It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S."
+msgstr "非常有效！与ELSA学习27小时相当于美国大学一个学期的口语和发音课程。"
+
+msgid "2. Company Dashboard"
+msgstr "公司仪表板"
+
+msgid "Live progress updates of each employee,"
+msgstr "每位员工的实时进度更新"
+
+msgid "each department, and the whole company"
+msgstr "每个部门和整个公司"
+
+msgid "It’s easy to track the learning progress of your employees."
+msgstr "轻松跟踪员工的学习进度。"
+
+#, fuzzy
+msgid "Significant improvement in pronunciation skills and confidence after 3-6 months."
+msgstr "3-6个月后，发音技能和自信显著提高。"
+
+#, fuzzy
+msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
+msgstr "9-12个月后，口语流利度和沟通能力显著提高。"
+
+msgid "3. Customized Content"
+msgstr "定制内容"
+
+msgid "Vocabulary and speaking lessons <br >tailored to your business needs"
+msgstr "为您的商业需求量身定制的词汇和口语课程"
+
+msgid "Co-create learning modules for your company with our <br>world-class linguists."
+msgstr "与我们世界级的语言学家共同为您的公司创建学习模块。"
+
+msgid "Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable to <br>their daily work context."
+msgstr "通过学习适用于他们日常工作环境的词汇和表达，为您的员工提供额外的优势。"
+
+#, fuzzy
+msgid "ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE THEIR SPOKEN ENGLISH"
+msgstr "ELSA 自豪地帮助来自 101 个国家的 500 万学习者 <br/>提高他们的英语口语能力"
+
+#, fuzzy
+msgid "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
+msgstr "2016年 Reimagine Education 颁发的<br>“最佳数字<br>学习应用”奖"
+
+msgid "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
+msgstr "Top 5 <br>最佳人工智能应用 <br>(由 Research Snipers 提供)"
+
+msgid "Featured app on <br>Apple’s App Store <br>in 30+ countries"
+msgstr "在 30 多个国家的 <br>Apple App Store 上的 <br>特色应用"
+
+msgid "Winner of <br>SXSWEdu Launch 2016"
+msgstr "2016年 <br>SXSWEdu Launch 的赢家"
+
+msgid "Invested by Gradient Ventures - <br>Google’s AI fund"
+msgstr "由Gradient Ventures投资 - <br>谷歌的AI基金"
+
+msgid "#1 Education App <br>on ProductHunt"
+msgstr "#1 教育应用 <br>在 ProductHunt"
+
+msgid "HEAR FROM"
+msgstr "听自"
+
+#, fuzzy
+msgid "OUR CLIENTS AND USERS"
+msgstr "我们的客户和用户"
+
+msgid "ELSA not only makes the students' pronunciation"
+msgstr "ELSA不仅仅是让学生的发音"
+
+msgid "about learning pronunciation but also saves"
+msgstr "不仅有助于学习发音，还能节省"
+
+msgid "teacher's time on correcting the students"
+msgstr "老师纠正学生的时间"
+
+msgid "pronunciation homework."
+msgstr "发音作业"
+
+msgid "Le Thi Ngoc Diem"
+msgstr "黎氏玉蝶"
+
+msgid "Probably the most useful application of"
+msgstr "可能是最有用的应用之一"
+
+msgid "machine learning that I have ever seen apart from the ones"
+msgstr "我见过的最好的机器学习，除了那些"
+
+msgid "related to learning. People can now practice"
+msgstr "学习者现在可以练习发音"
+
+msgid "their pronunciation at home and receive"
+msgstr "在家练习发音并接受"
+
+msgid "a detailed feedback on what they need to improve."
+msgstr "关于他们需要改进的方面的详细反馈。"
+
+#, fuzzy
+msgid "Lovely, trendy and perfect partner."
+msgstr "可爱、时尚、完美的伙伴。"
+
+#, fuzzy
+msgid "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
+msgstr "这是我第一次使用手机应用程序来轻松有效地练习英语。谢谢你，ELSA！"
+
+msgid "Bao Thinh"
+msgstr "保挺"
+
+#, fuzzy
+msgid "I LOVE IT!"
+msgstr "我爱它！"
+
+msgid "Amazing technology"
+msgstr "惊人的技术"
+
+#, fuzzy
+msgid "I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way."
+msgstr ""
+
+msgid "OUR TRUSTED"
+msgstr "我们信赖的"
+
+#, fuzzy
+msgid "PARTNERS & CLIENTS"
+msgstr "合作伙伴与客户"
+
+#, fuzzy
+msgid "Ready to grow your business outcomes and make a breakthrough in English language training?"
+msgstr "准备好提升您的业务成果并在英语培训中实现突破了吗？"
+
+msgid "Anyone can speak English!"
+msgstr "任何人都可以说英语！"
+
+msgid "Follow us"
+msgstr "关注我们"
+
+msgid "US"
+msgstr "美国"
+
+msgid "Vietnam"
+msgstr "越南"
+
+msgid "Portugal"
+msgstr "葡萄牙"
+
+msgid "India"
+msgstr "印度"
+
+msgid "Product"
+msgstr "产品"
+
+msgid "Company"
+msgstr "公司"
+
+msgid "Contact"
+msgstr "联系"
 
 msgid "FAQs"
 msgstr "常见问题"
 
-msgid "Languages:"
-msgstr "语言"
+msgid "Careers"
+msgstr "职业生涯"
 
+msgid "English Learning"
+msgstr "学习英语"
+
+msgid "Daily Conversations"
+msgstr "日常对话"
+
+#, fuzzy
+msgid "Listening"
+msgstr "听"
+
+msgid "Speaking"
+msgstr "说话"
+
+msgid "ELSA Speak"
+msgstr "ELSA 说话"
+
+msgid "News - promotion"
+msgstr "新闻 - 促销"
+
+msgid "News"
+msgstr "新闻"
+
+msgid "Promotion"
+msgstr "促销"
+
+msgid "Features and New Updates"
+msgstr "功能和新更新"
+
+msgid "Pro Memberships"
+msgstr "专业会员"
+
+msgid "For Business"
+msgstr "商务用途"
+
+msgid "Languages:"
+msgstr "语言:"
+
+msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
+msgstr "工作时间 (GMT+7): 上午 9:00 - 下午 6:00 (周一 - 周五)"
+
+msgid "Office in Vietnam:"
+msgstr "越南办公室："
+
+msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
+msgstr "ELSA Co.Ltd, 453/123 Le Van Sy, 第12区, 第3区, 胡志明市"
+
+#, fuzzy
 msgid "Home"
 msgstr "首页"
+
+msgid "Terms"
+msgstr "条款"
+
+msgid "Contact us"
+msgstr "联系我们"
+
+msgid "Blogs"
+msgstr "博客"
+
+msgid "Privacy"
+msgstr "隐私"
+
+msgid "Newsletter"
+msgstr "电子报"
+
+msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
+msgstr "如果您希望接收有关我们进展的更新，请输入您的电子邮件。我们永远不会发送垃圾邮件。"
+
+msgid " Your Email "
+msgstr "您的电子邮件"
+
+msgid "ELSA © 2018 All rights reserved"
+msgstr "ELSA © 2018 保留所有权利"
+
+msgid "Keep Learning with ELSA"
+msgstr "继续与ELSA一起学习"
+
+#, fuzzy
+msgid "Free access to English language app for K-12 students"
+msgstr "K-12学生免费使用英语学习应用"
+
+#, fuzzy
+msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
+msgstr "自从推出以来，ELSA的使命一直是帮助学生提高他们的英语口语能力。无论是通过考试、找到工作，还是在全球范围内交新朋友，ELSA都旨在帮助您实现目标。在这些不确定的时期，我们仍然坚持不懈地致力于以最佳方式支持学生。"
+
+#, fuzzy
+msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
+msgstr "由于学校持续关闭且教育持续受到干扰，我们向全球所有 K-12 学生免费提供<b>ELSA PRO</b>。尽管这对我们所有人来说都是一个充满挑战的时期，我们认为勇敢地以我们的价值观为先导是非常重要的。"
+
+#, fuzzy
+msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
+msgstr "如果您是一名<b>学生</b>，您可以使用您的学生电子邮件地址兑换ELSA订阅。"
+
+#, fuzzy
+msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
+msgstr "如果您是<b>教育者</b>，并希望为您的学生免费提供ELSA PRO访问，请发送电子邮件至<a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a>。"
+
+#, fuzzy
+msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
+msgstr "如果您是一名<b>教育工作者</b>，并希望为您的学生免费提供ELSA PRO访问权限，请通过<a href=\"%(teach_google_form)s\" target=\"_blank\">此表格</a>提交您的兴趣，我们的团队将与您联系。"
+
+msgid "Let's #Keeplearning together"
+msgstr "让我们一起 #Keeplearning"
+
+msgid "Request free ELSA PRO access"
+msgstr "请求免费 ELSA PRO 访问"
+
+msgid "New to ELSA?"
+msgstr "新来的ELSA？"
+
+#, fuzzy
+msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
+msgstr "ELSA（English Learning Speaking Assistant）是全球最先进的英语发音 AI 应用之一。自2016年推出以来，我们已帮助超过700万人自然而自信地说美式英语。"
+
+#, fuzzy
+msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
+msgstr "ELSA对所有人免费，并可在AppStore和Google Play上下载。"
+
+#, fuzzy
+msgid "Discover Your Proficiency Level"
+msgstr "发现您的熟练程度"
+
+#, fuzzy
+msgid "Take an assessment test to find your English pronunciation level."
+msgstr "进行评估测试以找出您的英语发音水平。"
+
+#, fuzzy
+msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
+msgstr "完成后，您将获得专为您定制的学习计划！"
+
+msgid "Learn with <br>Thousands of Lessons"
+msgstr "通过<br>数千课程学习"
+
+#, fuzzy
+msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
+msgstr "想要练习那个棘手的 /r/ 音或是模拟在电影院点餐的对话练习吗？"
+
+#, fuzzy
+msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
+msgstr "我们提供超过1600节课程，涵盖所有英语发音和40多个主题，从旅行101到求职面试。"
+
+#, fuzzy
+msgid "ELSA will help you be conversational in no time! "
+msgstr "ELSA将帮助您很快就能进行对话!"
+
+msgid "Practice with Specific Feedback"
+msgstr "通过具体反馈进行练习"
+
+#, fuzzy
+msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
+msgstr "我们屡获殊荣的语音识别AI将能在几秒钟内为您提供具体的纠正指导。从音频到视频支持显示舌头和嘴巴的动作，每天练习让您听起来像母语者。"
+
+#, fuzzy
+msgid "The secret to success is never giving up and practicing with meaningful feedback!"
+msgstr "成功的秘诀是永不放弃并且通过有意义的反馈来练习!"
+
+#, fuzzy
+msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
+msgstr "我们都是相互联系的，这个时候团结一致非常重要。跨文化交流从未像现在这样急需，我们很自豪能帮助您参与到这场对话中。"
+
+#, fuzzy
+msgid "ELSA hopes you and your loved ones stay safe and healthy."
+msgstr "ELSA 希望您和您所爱的人都能保持安全和健康。"
+
+#, fuzzy
+msgid "We will get through this and come out stronger."
+msgstr "我们将一起度过这个难关，并变得更加坚强。"
+
+#, fuzzy
+msgid "Thank you for joining “Keep learning with ELSA”"
+msgstr "感谢您加入“与ELSA一起继续学习”"
+
+#, fuzzy
+msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
+msgstr "尽管活动已经结束，您仍然可以免费下载并享受我们最先进的语音识别技术的数千课程。"
+
+#, fuzzy
+msgid "We wish you and your family safe and sound!"
+msgstr "祝您和您的家人安全健康！"
+
+msgid "Keep Learning English with ELSA!"
+msgstr "继续与ELSA一起学习英语！"
+
+#, fuzzy
+msgid "Thank you for your interest in ELSA! Please submit your information to receive a free ELSA Pro account through June 30, 2020. After submitting this form, you will receive an email from ELSA with your ELSA PRO activation code within 24 hours (excluding weekends) - please be sure to check your spam folder!"
+msgstr "感谢您对ELSA的兴趣！请提交您的信息以便在2020年6月30日之前获得免费的ELSA Pro账户。提交此表格后，您将在24小时内（周末除外）收到一封包含ELSA PRO激活码的ELSA电子邮件，请务必检查您的垃圾邮件文件夹！"
+
+msgid "- For K-12 students: please use your school email address. For elementary school students, please have a parent sign up using their email address and your school name."
+msgstr "- 针对 K-12 学生：请使用您的学校电子邮件地址。对于小学生，请让家长使用他们的电子邮件地址和您的学校名称进行注册。"
+
+#, fuzzy
+msgid "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university \".edu\" email address and we will get back to you."
+msgstr "- 如果您是大学生并希望免费使用ELSA Pro，请使用您的大学“.edu”电子邮件地址填写表格，我们将与您联系。"
+
+#, fuzzy
+msgid "Thanks for learning with ELSA!"
+msgstr "感谢您与ELSA一起学习！"
+
+msgid "Required"
+msgstr "必需"
+
+msgid "Student Name"
+msgstr "学生姓名"
+
+msgid "School Name"
+msgstr "学校名称"
+
+msgid "Parent Name (if elementary school student)"
+msgstr "家长姓名（如果是小学生）"
+
+msgid "Email Address"
+msgstr "电子邮件地址"
+
+msgid "Phone number"
+msgstr "电话号码"
+
+msgid "Grade Level"
+msgstr "年级"
+
+msgid "Elememetary School"
+msgstr "小学"
+
+msgid "Middle School"
+msgstr "初中"
+
+msgid "High School"
+msgstr "高中"
+
+msgid "Other (College)"
+msgstr "其他（大学）"
+
+#, fuzzy
+msgid "Proof of enrollment - please submit a photo of your student ID"
+msgstr "报名证明 - 请提交您的学生证照片"
+
+msgid "Select Image"
+msgstr "选择图片"
+
+msgid "How did you hear about us?"
+msgstr "您是怎么听说我们的？"
+
+msgid "Social Media"
+msgstr "社交媒体"
+
+msgid "Friend / classmate referral"
+msgstr "朋友 / 同学推荐"
+
+msgid "Google search"
+msgstr "Google 搜索"
+
+msgid "Online article or website"
+msgstr "在线文章或网站"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "Check Information"
+msgstr "检查信息"
+
+msgid "Phone number is not in correct format!"
+msgstr "电话号码格式不正确！"
+
+msgid "Email is not in correct format!"
+msgstr "电子邮件格式不正确！"
+
+msgid "You forgot to upload image!"
+msgstr "您忘记上传图片了！"
+
+msgid "You forgot to check Captcha!"
+msgstr "您忘记检查验证码了！"
+
+msgid "You forgot "
+msgstr "你忘了"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Re-check"
+msgstr "重新检查"
+
+msgid "Are you sure to input information correctly?"
+msgstr "您确定已正确输入信息吗？"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Ok"
+msgstr "好的"
+
+msgid "Verify your phone number and get the activation code for ELSA app"
+msgstr "验证您的电话号码并获取ELSA应用的激活码"
+
+msgid "A verification code is sent to your phone, please fill it here and submit."
+msgstr "验证码已发送至您的手机，请在此填写并提交。"
+
+msgid "Verification code"
+msgstr "验证码"
+
+msgid "Warning"
+msgstr "警告"
+
+#, fuzzy
+msgid "Please fill your sms verification number"
+msgstr "请填写您的短信验证码"
+
+#, fuzzy
+msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
+msgstr "欢迎！你的朋友喜欢与ELSA一起练习英语。现在就加入他们吧。"
+
+msgid "users"
+msgstr "用户"
+
+msgid "lessons covered"
+msgstr "涵盖的课程"
+
+msgid "users rating"
+msgstr "用户评分"
+
+msgid "ELSA - Your virtual pronunciation coach"
+msgstr "ELSA - 您的虚拟发音教练"
 
 msgid "Login"
 msgstr "登录"
@@ -31,21 +742,26 @@ msgstr "登录"
 msgid "Login with facebook"
 msgstr "使用Facebook登录"
 
+#, fuzzy
 msgid "Email"
 msgstr "电子邮件"
 
+#, fuzzy
 msgid "Password"
 msgstr "密码"
 
+#, fuzzy
 msgid "Forgot your password?"
 msgstr "忘记密码了吗？"
 
+#, fuzzy
 msgid "Log In"
 msgstr "登录"
 
 msgid "Sign Up"
 msgstr "注册"
 
+#, fuzzy
 msgid "Welcome! Sign up now to start learning!"
 msgstr "欢迎！立即注册开始学习！"
 
@@ -65,13 +781,2065 @@ msgid "Your password"
 msgstr "您的密码"
 
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
-msgstr "注册即表示您同意我们的<a href=\"/terms\">服务条款。</a>"
+msgstr "注册即表示您同意我们的<a href=\"/terms\">服务条款</a>。"
 
+msgid "Send"
+msgstr "发送"
+
+msgid "Email didn't match. Please try again."
+msgstr "电子邮件不匹配。请再试一次。"
+
+msgid "Enter your credit card information"
+msgstr "请输入您的信用卡信息"
+
+msgid "Why do we ask for your payment now?"
+msgstr "为什么我们现在要求您付款？"
+
+msgid "Select a payment method"
+msgstr "选择支付方式"
+
+msgid "Email (Add email address to receives invoices)"
+msgstr "电子邮件（添加电子邮件地址以接收发票）"
+
+msgid "Name (as appears on your card)"
+msgstr "姓名（如卡上所示）"
+
+msgid "Card details"
+msgstr "卡片详情"
+
+#, fuzzy
+msgid "Start My Free 7 Day Trial"
+msgstr "开始我的7天免费试用"
+
+msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "%(price)s 的重复费用将在您的试用期结束时自动开始，从 <span class=\"pro-date\"></span> 起。您可以在下一个账单日期之前随时取消。点击 '开始我的 %(days)s 天免费试用'，即表示您同意我们的<a href=\"https://elsaspeak.com/terms\">服务条款</a>并授权此重复费用。"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Please login and try again later."
+msgstr "请登录后再试一次。"
+
+msgid "Congratulations on your commitment to improve your English speaking skills!"
+msgstr "祝贺您致力于提高您的英语口语技能！"
+
+msgid "Your subscription is not created successfully yet. Please try again later."
+msgstr "您的订阅尚未成功创建。请稍后再试。"
+
+#, fuzzy
+msgid "Your payment didn't go through. Please try a different payment method or try again later."
+msgstr "您的付款未能成功。请尝试其他支付方式或稍后再试。"
+
+msgid "We are processing your order. Please take the time to download the app to your device."
+msgstr "我们正在处理您的订单。请抽空下载应用程序到您的设备。"
+
+msgid "You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now."
+msgstr "您已成功获得[ELSA Pro]的访问权限。<br/>立即下载应用并开始练习。"
+
+msgid "You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now."
+msgstr "您现在已经可以访问ELSA Pro了。<br/>请检查您的收件箱以获取您的礼品代码。<br/>打开应用程序并开始现在就练习。"
+
+msgid "CLICK TO<br>DOWNLOAD"
+msgstr "点击下载<br>"
+
+msgid "ELSA - Redeem Your Voucher!"
+msgstr "ELSA - 兑换您的优惠券！"
+
+msgid "Have a voucher? Redeem it here!"
+msgstr "您有优惠代码吗？ 在此兑换。"
+
+msgid "Voucher Code: "
+msgstr "优惠代码："
+
+#, fuzzy
 msgid "Enter your code here"
 msgstr "在此输入您的代码"
 
+#, fuzzy
 msgid "Redeem"
 msgstr "兑换"
+
+msgid "World's Best English<br/>Pronunciation App"
+msgstr "全球最佳英语<br/>发音应用"
+
+msgid "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology."
+msgstr "通过简短有趣的对话练习英语口语。从专有的人工智能技术获得即时反馈。"
+
+msgid "Who we are"
+msgstr "关于我们"
+
+msgid "ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities."
+msgstr "ELSA Corp.是一家在旧金山成立的新兴初创公司，在里斯本设有工程办公室。我们的愿景是让每个人都能自信地说外语，从而获得更好的生活和职业机会。"
+
+msgid "Meet Our Team"
+msgstr "认识我们的团队"
+
+#, fuzzy
+msgid "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs experience in international ops Engagement Manager, Booz & Co"
+msgstr "斯坦福大学MBA与M.Ed<br/>共同创办了一家拥有8年国际运营经验的应用程序外包机构 任职于Booz & Co的参与经理"
+
+#, fuzzy
+msgid "PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a senior Speech Scientist at Telefonica research"
+msgstr "语音处理博士，拥有15年经验/发表超过100篇论文。<br/> 曾任西班牙电信研究院高级语音科学家。"
+
+#, fuzzy
+msgid "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international cultures and startups."
+msgstr "斯坦福大学电气工程硕士。<br/> 30多篇工程出版物。前谷歌产品经理。YCombinator校友。撰写关于国际文化和创业公司的博客。"
+
+msgid "PhD in Audio Processing<br/> Passionate about humane applications of machine learning. Book worm and devoted yoga practitioner"
+msgstr "音频处理博士<br/> 热衷于机器学习的人性化应用。 书虫，忠实的瑜伽练习者。"
+
+msgid "PhD in Speech Processing / University of Coimbra. Interested in language learning and proficiency assessment. Has a mean slice serve, less mean at board games"
+msgstr "语音处理博士 / 科英布拉大学。对语言学习和能力评估感兴趣。有一个强力的切片发球，但在棋盘游戏中不那么强。"
+
+msgid "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 minutes"
+msgstr "应用统计学 / 里斯本大学<br/> 与Mozilla共同创建了Frappe推荐引擎<br/> 可以屏住呼吸近2分钟"
+
+msgid "MSc in Software Engineering from the Technical University of Vienna.<br/> 15yrs of experience in IT.<br/> Published a book on Python in 2002."
+msgstr "维也纳技术大学软件工程硕士。<br/> IT行业15年经验。<br/> 2002年出版了一本关于Python的书。"
+
+#, fuzzy
+msgid "BE Information Technology at Cochin University. 7+yrs experience in developing android apps. Love helping people | executive member of a charity organization"
+msgstr "在科钦大学学习信息技术学士。拥有7年以上开发Android应用的经验。喜欢帮助人们 | 慈善组织的执行成员"
+
+#, fuzzy
+msgid "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
+msgstr "在伦敦大学伯克贝克学院获得计算机科学硕士学位。热衷于人工智能的软件开发者。专业外籍人士。在7年内居住过4个国家的6个城市。"
+
+msgid "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer"
+msgstr "科钦大学计算机科学学士<br/>拥有5年以上经验的热情Android开发者。音乐爱好者 | 技术探索者"
+
+#, fuzzy
+msgid "World-leading speech recognition expert<br/> PhD Speech Recognition (Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
+msgstr "全球领先的语音识别专家<br/> 剑桥大学语音识别博士<br/> 约翰霍普金斯大学教授<br/> KALDI创造者"
+
+msgid "World-class accent reduction coach<br/> 35+ yrs training executives and Hollywood stars. Founder of International Dialects of English Archive"
+msgstr "世界级的口音减少教练<br/> 35年以上培训行政人员和好莱坞明星的经验。International Dialects of English Archive的创始人。"
+
+msgid "Our Culture"
+msgstr "我们的文化"
+
+msgid "Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and even code and products add up to something greater than simply the sum of each part. It spills over and invigorates us."
+msgstr "文化是众所周知难以定义的。但是我们的价值观、人们、行为、言语，甚至代码和产品的集合，加起来是远超过各部分总和的。它溢出并激励着我们。"
+
+msgid "Join the Elsa team"
+msgstr "加入ELSA团队"
+
+msgid "Open Positions"
+msgstr "空缺职位"
+
+msgid "JOB TITLE"
+msgstr "职称"
+
+msgid "DEPARTMENT"
+msgstr "部门"
+
+msgid "LOCATION"
+msgstr "位置"
+
+msgid "Hotline:"
+msgstr "热线:"
+
+msgid "Your Full Name"
+msgstr "全名"
+
+msgid "Your Phone Number"
+msgstr "您的电话号码"
+
+msgid "Message"
+msgstr "消息"
+
+msgid "I am a teacher or manager of a school"
+msgstr "我是学校的教师或管理者。"
+
+msgid "What can we help you with?"
+msgstr "我们能帮您做什么？"
+
+msgid "Download app"
+msgstr "下载应用"
+
+#, fuzzy
+msgid "We help people to improve your English pronunciation instantly with ELSA!"
+msgstr "我们帮助人们立即用ELSA改善您的英语发音！"
+
+msgid "Your Personal Virtual<br/> Pronunciation Coach"
+msgstr "您的个人虚拟<br/> 发音教练"
+
+#, fuzzy
+msgid "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
+msgstr "学习像母语一样清晰、流利、自信地说英语。"
+
+msgid "Artificial Intelligence<br/>technology."
+msgstr "人工智能<br/>技术"
+
+#, fuzzy
+msgid "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps."
+msgstr "最先进的语音识别技术，位列最佳人工智能应用前五名。"
+
+msgid "users <br> all over the world"
+msgstr "全球的用户 <br>"
+
+#, fuzzy
+msgid "Enabling 1.5 billion global English learners to increase language fluency."
+msgstr "使全球15亿英语学习者提高语言流利度。"
+
+#, fuzzy
+msgid "pronounce <br/> more clearly"
+msgstr "更清晰地 <br/> 发音"
+
+#, fuzzy
+msgid "Instant and precise feedbacks on every sound you make"
+msgstr "对您发出的每个声音提供即时且准确的反馈"
+
+msgid " Free interactive pronunciation dictionary"
+msgstr "免费互动式发音词典"
+
+msgid "speak <br/> more easily"
+msgstr "更轻松地 <br/> 说话"
+
+msgid " fun lessons"
+msgstr "有趣的课程"
+
+msgid "Learn common idioms in English"
+msgstr "学习英语中的常用习语"
+
+#, fuzzy
+msgid "feel more <br/> confident"
+msgstr "感觉更有<br/>自信"
+
+#, fuzzy
+msgid "See instant improvement with 10 minute practice daily"
+msgstr "每天练习10分钟，立即看到改善"
+
+#, fuzzy
+msgid "Gain confidence to grab opportunities in life and career"
+msgstr "增强信心，抓住生活和职业中的机会"
+
+msgid "New Feature"
+msgstr "新功能"
+
+msgid "For Schools and Companies"
+msgstr "适用于学校和公司"
+
+#, fuzzy
+msgid "Give your employees or your students the fluency to succeed. ELSA is now available for your businesses and schools. Your employees or students can learn anytime, anywhere. Track their learning progress in real-time from your organization’s dashboard."
+msgstr "为您的员工或学生提供成功所需的流利度。ELSA现已适用于您的企业和学校。您的员工或学生可以随时随地学习。从您组织的仪表板实时跟踪他们的学习进度。"
+
+#, fuzzy
+msgid "Learn more"
+msgstr "了解更多"
+
+#, fuzzy
+msgid "What our users are saying"
+msgstr "用户怎么说"
+
+#, fuzzy
+msgid "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
+msgstr "惊人的技术能识别您的声音并与正确的发音进行比较。这将彻底改变语言教学的方式。"
+
+msgid "Vinh Pham"
+msgstr "永范"
+
+msgid "Google Play Store"
+msgstr "Google Play 商店"
+
+msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
+msgstr "这是我第一次使用可以帮助我轻松有效地练习英语的手机应用程序。谢谢你，Elsa！"
+
+msgid "Digital Media Specialist"
+msgstr "数字媒体专家"
+
+msgid "I love it!"
+msgstr "我喜欢它！"
+
+msgid "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
+msgstr "Elsa确实是一个很棒的应用程序。在练习Elsa之后，我的口语技能日益提高！"
+
+msgid "Mai Nguyen"
+msgstr "麦阮"
+
+msgid "Brand Manager, P&G"
+msgstr "P&G 品牌经理"
+
+msgid "pronounced <br/> more clearly"
+msgstr "发音更清晰"
+
+msgid "more <br/> confident"
+msgstr "更自信<br/>"
+
+msgid "Learning English has never been<br/> this interesting."
+msgstr "学习英语从未如此<br/> 有趣。"
+
+msgid "Register now"
+msgstr "立即注册"
+
+#, fuzzy
+msgid "Learn to English clearly, fluently, and confidently like your own mother tongue."
+msgstr "学习像母语一样清晰、流利且自信地说英语。"
+
+msgid "Neutral American English Pronunciation"
+msgstr "中性美式英语发音"
+
+msgid "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology."
+msgstr "ELSA是全球最佳的发音教练，可以帮助您使用先进的语音识别技术，以中立和全球通用的美国口音说英语。"
+
+msgid "Free Assessment Test"
+msgstr "免费评估测试"
+
+#, fuzzy
+msgid "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'."
+msgstr "这是您可以进行的最准确、最有用的测试，以发现您的英语口语能力水平。Elsa会识别您最大的发音挑战，如'schwa'和'dipthong'。"
+
+#, fuzzy
+msgid " Most Practical Topics and "
+msgstr "最实用的主题和 "
+
+msgid " Fun Lessons"
+msgstr "有趣的课程"
+
+msgid "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
+msgstr "ELSA教你如何发音常用成语、表达方式、英语日常对话，甚至是俗气的搭讪台词。"
+
+msgid "Upgrade to ELSA PRO"
+msgstr "升级到 ELSA PRO"
+
+msgid "72 HOUR FLASH SALE!"
+msgstr "72小时闪购！"
+
+#, fuzzy
+msgid "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
+msgstr "用 <span class=\"text-success\">ELSA PRO</span> 讲更好的英语"
+
+#, fuzzy
+msgid "Hurry! Offer expires in"
+msgstr "快点！优惠即将结束"
+
+msgid "Hours"
+msgstr "小时"
+
+msgid "Minutes"
+msgstr "分钟"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Discount"
+msgstr "折扣"
+
+msgid "Favorite pack"
+msgstr "最爱包"
+
+msgid "ELSA PRO <br>pack for lifetime"
+msgstr "ELSA PRO <br>终身会员"
+
+#, fuzzy
+msgid "Purchase lifetime pack"
+msgstr "购买终身套餐"
+
+msgid "Elsa dictionary"
+msgstr "ELSA词典"
+
+msgid "Lessons' contents are updated constantly"
+msgstr "课程内容持续更新"
+
+msgid "lessons"
+msgstr "课程数量"
+
+msgid "ELSA PRO <br>pack for 1-year"
+msgstr "ELSA PRO<br>一年包"
+
+msgid "Purchase 1-year pack"
+msgstr "购买一年包"
+
+msgid "%(number)s+ lessons"
+msgstr "%(number)s+ 课程涵盖 37 个主题"
+
+#, fuzzy
+msgid "Learn English 100%% more effectively with ELSA PRO"
+msgstr "使用ELSA PRO使您的英语学习效率提高100%%"
+
+msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
+msgstr "通过ELSA PRO，我们帮助您更准确地发音<span class=\"font-weight-semibold\">单词</span>，使人们<span class=\"font-weight-semibold\">更好地理解您</span>，增强您的<span class=\"font-weight-semibold\">自信</span>。"
+
+msgid "Upgrade now"
+msgstr "立即升级"
+
+msgid "Functions"
+msgstr "功能"
+
+msgid "Free"
+msgstr "免费"
+
+msgid "PRO"
+msgstr "专业"
+
+msgid "Lessons"
+msgstr "课程"
+
+msgid "Pronounce<br /> more clearly"
+msgstr "发音更清晰"
+
+msgid "Easier<br /> to talk"
+msgstr "更容易<br /> 交谈"
+
+msgid "More confident"
+msgstr "更自信"
+
+msgid "Practice your pronunciation more easily,<br />100%% accurately with Elsa Speak"
+msgstr "更轻松地练习您的发音，<br />使用 Elsa Speak 达到100%%的准确度"
+
+msgid "Elsa Speak"
+msgstr "ELSA 说话"
+
+#, fuzzy
+msgid "Support"
+msgstr "支持"
+
+msgid "Activate Elsa code"
+msgstr "激活Elsa代码"
+
+msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
+msgstr "完成支付交易后，Elsa团队将在24小时内（周末/节假日除外）发送包含“激活码”的确认邮件，以继续使用ELSA应用程序。"
+
+msgid "Please remember to check your MAILBOX/ SPAM regularly."
+msgstr "请记得定期检查您的邮箱/垃圾邮件。"
+
+#, fuzzy
+msgid "Select the ELSA PRO package"
+msgstr "选择 ELSA PRO 套餐"
+
+msgid "ELSA PRO pack for lifetime"
+msgstr "ELSA PRO 终身套餐"
+
+msgid "Saving"
+msgstr "保存中"
+
+msgid "ELSA PRO pack for 1-year"
+msgstr "1年ELSA PRO包"
+
+msgid "Pay with PayPal"
+msgstr "用 PayPal 支付"
+
+#, fuzzy
+msgid "Please don't refresh the page after you make your purchase"
+msgstr "购买后请不要刷新页面。"
+
+msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
+msgstr "注意：周末转账付款由于银行关闭，Elsa 只能在周一收到付款。请预计最迟在周一下午2点前收到您的激活码。"
+
+msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
+msgstr "<strong class=\"free-membership\">一次性 %(discount)s%% 折扣</strong> ELSA Pro 终身会员！<br>仅限<strong class=\"free-membership\">前300名幸运用户！</strong>"
+
+#, fuzzy
+msgid "One-time offer<br> for the first 300 users!"
+msgstr "一次性优惠<br> 首300名用户专享!"
+
+msgid "ELSA Pro Lifetime membership"
+msgstr "ELSA PRO: 终身会员"
+
+msgid "Get %(discount)s%% off <br>Lifetime membership!"
+msgstr "获得 %(discount)s%% 折扣 <br>终身会员资格!"
+
+#, fuzzy
+msgid "1st Annual Membership"
+msgstr "第一届年度会员"
+
+#, fuzzy
+msgid "2nd Annual Membership"
+msgstr "第二届年度会员"
+
+msgid "1 year free"
+msgstr "免费一年"
+
+msgid "Total billed today"
+msgstr "今日总账单"
+
+msgid "Plus applicable taxes"
+msgstr "加计适用税费"
+
+#, fuzzy
+msgid "Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak"
+msgstr "更轻松地练习你的发音，<br/>使用Elsa Speak达到100%的准确度"
+
+msgid "Buy 1 year, Get 1 year Free"
+msgstr "买一年，送一年"
+
+#, fuzzy
+msgid "Give the gift of ELSA Pro"
+msgstr "赠送ELSA Pro礼物"
+
+msgid "Limited Time Only!"
+msgstr "限时优惠!"
+
+#, fuzzy
+msgid "2 annual ELSA Pro membership"
+msgstr "ELSA PRO: 两年会员"
+
+msgid "claim my gift"
+msgstr "领取我的礼物"
+
+#, fuzzy
+msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Annual membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
+msgstr "<strong class=\"free-membership\">一次性 %(discount)s%% 折扣</strong> ELSA Pro 年度会员！<br>仅限<strong class=\"free-membership\">前 300 名幸运用户！</strong>"
+
+msgid "ELSA Pro Annual membership"
+msgstr "ELSA PRO: 一年会员"
+
+msgid "Get %(discount)s%% off <br>Annual membership!"
+msgstr "享受 %(discount)s%% 折扣 <br>年度会员资格！"
+
+#, fuzzy
+msgid "ELSA PRO pack for one year"
+msgstr "ELSA PRO 一年包"
+
+#, fuzzy
+msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
+msgstr "提高您的英语口语 <br/>使用 <span class=\"text-success\">ELSA PRO</span>"
+
+msgid "ELSA dictionary"
+msgstr "ELSA 词典"
+
+msgid "Constantly updated lesson content"
+msgstr "不断更新的课程内容"
+
+msgid "Activate ELSA code"
+msgstr "激活ELSA代码"
+
+msgid "GET ELSA PRO"
+msgstr "购买ELSA PRO"
+
+msgid "Practice your pronunciation"
+msgstr "练习你的发音"
+
+msgid "improve your accuracy with ELSA PRO"
+msgstr "使用 ELSA PRO 提高您的准确性"
+
+msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
+msgstr "注意：周末转账由于银行休息，ELSA只能在周一收到付款。请预计最迟在周一下午2点前收到您的激活码。"
+
+msgid "ELSA PRO pack for 1-month"
+msgstr "1个月ELSA PRO包"
+
+msgid "Purchase 1-month pack"
+msgstr "购买1个月套餐"
+
+msgid "ELSA PRO pack for 1-day"
+msgstr "ELSA PRO 一天包"
+
+msgid "Purchase 1-day pack"
+msgstr "购买1日包"
+
+msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
+msgstr "更轻松地练习您的发音，<br/>使用 Elsa Speak 达到 100%% 的准确度"
+
+msgid "Days"
+msgstr "天数"
+
+msgid "Mins"
+msgstr "分钟"
+
+msgid "Why ELSA Pro?"
+msgstr "为什么选择 ELSA Pro？"
+
+msgid "Features"
+msgstr "特点"
+
+msgid "ELSA Free"
+msgstr "ELSA 免费版"
+
+msgid "ELSA Pro"
+msgstr "ELSA 专业版"
+
+#, fuzzy
+msgid "Ad-Free to Stay Focuses on Your Learning"
+msgstr "无广告，专注于学习"
+
+msgid "Detailed Analysis of Your Speaking Score"
+msgstr "针对您口语的详细反馈"
+
+msgid "Daily Customized Coaching Program"
+msgstr "每日定制辅导计划"
+
+msgid "Track Your Progress and Achievements"
+msgstr "跟踪进展和成就"
+
+msgid "ELSA Pro Benefits"
+msgstr "ELSA Pro 优势"
+
+msgid "Make faster progress with full access to the latest and greatest from ELSA"
+msgstr "全面访问 ELSA 的最新和最佳内容，取得更快的进展"
+
+msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
+msgstr "我们创建了超过7,100节课程，这些课程被组织成22个关键技能，以掌握英语发音。我们的团队正在不断开发更多课程！"
+
+msgid "Ad-Free"
+msgstr "无广告"
+
+msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
+msgstr "您的时间很宝贵。ELSA Pro的无广告体验将帮助您保持专注并更快完成课程。"
+
+msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
+msgstr "通过使用ELSA Pro，您将深入了解自己在口语方面的优势和不足。利用我们的AI技术，您将能够迅速识别出需要改进的主要领域。"
+
+msgid "Daily Customized Learning Plans"
+msgstr "每日个性化学习计划"
+
+msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
+msgstr "ELSA 不断评估你的英语发音。每天，ELSA 都会为你量身定制学习计划，帮助你快速取得进步。"
+
+msgid "Track Your Progress"
+msgstr "跟踪进度"
+
+msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
+msgstr "ELSA 跟踪您的学习进度，让您看到自己的进步。您会惊讶于自己的成长速度。"
+
+msgid "Anybody can speak English confidently"
+msgstr "每个人都能自信地讲英语"
+
+msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
+msgstr "在发现这个应用程序之前，我从来没想过能摆脱我浓重的中国口音......它指出了我没有意识到的发音问题……我的口语进步显著。"
+
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
+msgstr "我爱这个应用程序!! 它帮助我流利地说英语并改正我的浓重口音。使用三个月后，我可以清楚地看到我的进步...当我尝试在谷歌翻译中说话时，准确率几乎达到85%，这比以前高得多。"
+
+msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
+msgstr "这个应用程序太棒了。虽然我是那种从来不写评论的人，但它实在太好了...令人惊叹的简易界面，适合日常使用，折扣力度也很大；我买了一年的完整版。为你们的开发团队点赞 ❤️"
+
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
+msgstr "我的英语老师推荐了这款应用程序。我试了一下，真的很有用！我的发音非常糟糕。但用了这个软件后，我的口语水平一天比一天好。感谢你们的团队！"
+
+msgid "Join millions speaking English more confidently with ELSA"
+msgstr "有数百万人通过 ELSA 更自信地讲英语，快来成为其中一员吧"
+
+msgid "Average rating"
+msgstr "平均得分"
+
+msgid "On iOS and Google Play"
+msgstr "在 iOS 和 Google Play 上"
+
+msgid "The best way to improve your English speaking skills"
+msgstr "提高英语口语能力的最佳方法"
+
+msgid "Copyright ©2021 ELSA, All rights reserved"
+msgstr "版权 ©2021 ELSA，保留所有权利"
+
+msgid "Let's improve your <br>English pronunciation instantly!"
+msgstr "立即改善您的<br>英语发音！"
+
+msgid "Claim your gift and improve your English pronunciation instantly!"
+msgstr "领取礼物，立即改善英语发音！"
+
+#, fuzzy
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\nRedeem it before it expires in ..."
+msgstr "您的<b>%(coupon_price)s 优惠券</b>已应用到您的账户。</br>请在过期前兑换..."
+
+msgid "off"
+msgstr "关闭"
+
+msgid "SELECT"
+msgstr "选择"
+
+msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sounds and Various Topics.</span>"
+msgstr "课程 <span class=\"desktop-inline\">涵盖44种英语语音和各种主题。</span>"
+
+msgid "Limited"
+msgstr "有限制"
+
+msgid "Progress Tracking"
+msgstr "进度跟踪"
+
+msgid "Tools to Track Your Progress and Achievements"
+msgstr "跟踪您的进展和成就的工具"
+
+msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "超过%(elsa_info.number_of_lessons)s课程被组织成22个关键技能，这些技能是掌握英语发音所必需的，并且定期增加新课程。"
+
+msgid "Ad-Free Experience"
+msgstr "无广告体验"
+
+msgid "Detailed Speech Analysis"
+msgstr "详细的语音分析"
+
+msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
+msgstr "我们的AI技术能够洞察您在口语方面的优势和劣势，以便您能够确定最需要改进的领域。"
+
+msgid "Customized Learning Plans"
+msgstr "个性化学习计划"
+
+msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
+msgstr "我们不断地重新评估您的英语发音，并每天提供定制的学习计划，帮助您迅速提高。"
+
+msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
+msgstr "ELSA 跟踪您的学习进度，让您看到自己的进步。您会惊讶于自己的成长速度。"
+
+msgid "ELSA by the Numbers"
+msgstr "以数字看ELSA"
+
+msgid "27 hours of studying with ELSA is equivalent to an ESL speaking course at an American university."
+msgstr "与ELSA学习27小时相当于在美国大学的ESL口语课程。"
+
+msgid "see an improvement in<br>pronunciation"
+msgstr "看到发音的<br>改善"
+
+msgid "express higher confidence<br>in speaking English"
+msgstr "表达更高的自信<br>说英语"
+
+msgid "feel they speak<br>more clearly"
+msgstr "觉得他们说话<br>更清楚"
+
+msgid "Based on learners who use ELSA for 10 minutes a day for three months."
+msgstr "基于每天使用ELSA 10分钟，持续三个月的学习者。"
+
+msgid "Stars"
+msgstr "星"
+
+msgid "Average Rating"
+msgstr "平均得分"
+
+msgid "Ratings"
+msgstr "评分"
+
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Start Learning"
+msgstr "开始学习"
+
+msgid "Take advantage of the exclusive discount and kick start your learning right away!"
+msgstr "利用独家折扣，立即开始学习！"
+
+msgid "Start Subscription"
+msgstr "开始订阅"
+
+msgid "Not ready to subscribe?"
+msgstr "还没准备好订阅吗？"
+
+msgid "Try the app FREE for 7 days instead."
+msgstr "尝试该应用程序免费7天。"
+
+msgid "Full price applied after 7 days"
+msgstr "7天后全价生效"
+
+msgid "Start Free Trial"
+msgstr "开始免费试用"
+
+msgid "Try 7-day ELSA Pro for free"
+msgstr "免费试用 ELSA Pro 七天"
+
+msgid "Start your subscription"
+msgstr "开始您的订阅"
+
+msgid "Claim Your Special Offer"
+msgstr "领取您的特别优惠"
+
+msgid "Select a plan"
+msgstr "选择一个计划"
+
+msgid "Sign out and use another account."
+msgstr "登出并使用另一个账户。"
+
+msgid "Subscribe"
+msgstr "订阅"
+
+msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "从<span class=\"date\"></span>开始，将自动适用%(price)s的周期性费用。您可以在下一个账单日期之前随时取消。点击'订阅'，即表示您同意我们的<a href=\"https://elsaspeak.com/terms\">服务条款</a>并授权此周期性费用。"
+
+msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
+msgstr "请在试用期最后一天前24小时通过<a href=\"mailto:support@elsanow.io\">support@elsanow.io</a>与我们联系以取消订阅。"
+
+msgid "You already had an account as <span id=\"uemail\"></span>. Do you want to continue with this?"
+msgstr "您已经拥有一个账户，账户名为<span id=\"uemail\"></span>。您想要继续使用这个账户吗？"
+
+msgid "No"
+msgstr "不"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "This field is required."
+msgstr "该字段必填。"
+
+msgid "Enter at least {0} characters"
+msgstr "输入至少 {0} 个字符"
+
+msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
+msgstr "密码必须至少包含八个字符，至少一个数字以及大小写字母。"
+
+msgid "The password can not contain any part of you provided email address."
+msgstr "密码中不能包含您提供的电子邮件信息。"
+
+msgid "Please enter a valid email address."
+msgstr "请输入有效电子邮件地址。"
+
+msgid "Please enter the same value again."
+msgstr "请再次输入相同的数值。"
+
+msgid "CVC is invalid!"
+msgstr "CVC 无效！"
+
+msgid "Credit card is invalid!"
+msgstr "信用卡无效！"
+
+msgid "Card Expired!"
+msgstr "卡已过期！"
+
+msgid "ADD CREDIT OR DEBIT CARD"
+msgstr "添加信用卡或借记卡"
+
+msgid "Start my 7-day Free Trial"
+msgstr "开始 7 天免费试用"
+
+msgid "3000+"
+msgstr "3000+"
+
+msgid "Anyone can"
+msgstr "任何人都可以"
+
+msgid "speak English"
+msgstr "说英语"
+
+msgid "REGISTER NOW"
+msgstr "立即注册"
+
+#, fuzzy
+msgid "Save up to %(discount)s%% on fees today"
+msgstr "今天节省高达 %(discount)s%% 的费用"
+
+#, fuzzy
+msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
+msgstr "使用折扣码 %(show_discount)s 可额外享受 %(show_discount_percent)s%% 的折扣"
+
+#, fuzzy
+msgid "Rated #1 Education App on Product Hunt"
+msgstr "在Product Hunt上评为第一名的教育应用"
+
+#, fuzzy
+msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
+msgstr "最佳人工智能应用前五名（来自Research Snipers）"
+
+msgid "%(number)s+ users from 101 countries"
+msgstr "来自101个国家的%(number)s+用户"
+
+#, fuzzy
+msgid "HURRY UP! TIME LEFT"
+msgstr "快点！剩余时间"
+
+#, fuzzy
+msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
+msgstr "输入优惠券代码以获得折扣"
+
+msgid "discount"
+msgstr "折扣"
+
+#, fuzzy
+msgid "Super saving"
+msgstr "超级省钱"
+
+#, fuzzy
+msgid "ELSA PRO: Lifetime membership"
+msgstr "ELSA PRO: 终身会员"
+
+msgid "BUY"
+msgstr "购买"
+
+msgid "ELSA PRO: 2 years membership"
+msgstr "ELSA PRO: 2年会员"
+
+msgid "ELSA PRO: 1 year membership"
+msgstr "ELSA PRO: 1年会员"
+
+msgid "ELSA PRO: 6 months membership"
+msgstr "ELSA PRO: 6个月会员"
+
+msgid "ELSA PRO: 3 months membership"
+msgstr "ELSA PRO: 三个月会员"
+
+#, fuzzy
+msgid "ELSA PRO: 1 month membership"
+msgstr "ELSA PRO: 1个月会员"
+
+#, fuzzy
+msgid "BUY ELSA PRO LIFETIME"
+msgstr "购买ELSA PRO终身版"
+
+#, fuzzy
+msgid "BUY ELSA PRO 1 YEAR"
+msgstr "购买ELSA PRO一年"
+
+#, fuzzy
+msgid "BUY ELSA PRO 6 MONTHS"
+msgstr "购买ELSA PRO 6个月"
+
+#, fuzzy
+msgid "BUY ELSA PRO 3 MONTHS"
+msgstr "购买ELSA PRO三个月"
+
+#, fuzzy
+msgid "BUY ELSA PRO 1 MONTH"
+msgstr "购买 ELSA PRO 一个月"
+
+#, fuzzy
+msgid "BUY ELSA PRO 2 YEARs"
+msgstr "购买ELSA PRO两年"
+
+msgid "ELSA Dictionary"
+msgstr "ELSA 字典"
+
+#, fuzzy
+msgid "The lessons are always updated"
+msgstr "课程总是最新的"
+
+msgid "%(number)s+ lessons covering 37 topics"
+msgstr "%(number)s+课程涵盖37个话题"
+
+#, fuzzy
+msgid "Individual learning plan"
+msgstr "个人学习计划"
+
+msgid "FILL IN YOUR INFORMATION TO REGISTER"
+msgstr "填写您的信息以注册"
+
+msgid "name"
+msgstr "姓名"
+
+msgid "DO YOU KNOW"
+msgstr "你知道吗"
+
+#, fuzzy
+msgid "People with advanced English communication skills have <br/>48&#37; higher income than those with basic English skills?"
+msgstr "具有高级英语沟通技能的人比具有基本英语技能的人<br/>收入高出48%？"
+
+msgid "Only 22&#37; of Vietnamese staff have high English proficiency?"
+msgstr "只有22%的越南员工具有高英语能力？"
+
+#, fuzzy
+msgid "People with advanced English communication skills have 48&#37; higher income than those with basic English skills?"
+msgstr "具有高级英语沟通技能的人比具有基础英语技能的人收入高48%吗？"
+
+msgid "Are you in the 22&#37;, or in the remaining 78&#37;?"
+msgstr "您属于22%还是剩余的78%？"
+
+msgid "YOU ALWAYS"
+msgstr "你总是"
+
+#, fuzzy
+msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
+msgstr "在使用英语交流时，您感到自卑、不安或尴尬吗？"
+
+#, fuzzy
+msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
+msgstr "您是否太忙，无法承诺固定时间表和费用来学习传统的英语课程？"
+
+#, fuzzy
+msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
+msgstr "在全球化中落后，因英语沟通能力有限而错失职业或商机吗？"
+
+#, fuzzy
+msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
+msgstr "想要“打包走人”，但害怕在国外交流出现问题？"
+
+#, fuzzy
+msgid "AND YOU WANT"
+msgstr "而你想要的是"
+
+#, fuzzy
+msgid "Speak English fluently and confidently."
+msgstr "流利自信地说英语。"
+
+#, fuzzy
+msgid "Study anytime, anywhere you like, with optimal cost."
+msgstr "随时随地学习，成本最优。"
+
+#, fuzzy
+msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48&#37; - 100&#37;; make international sales calls for investment."
+msgstr "抓住晋升机会；为大型公司或跨国公司工作；将收入增加48%至100%；进行国际销售电话以吸引投资。"
+
+#, fuzzy
+msgid "Travel the world and explore new horizons across the continents."
+msgstr "环游世界，探索各大洲的新地平线。"
+
+#, fuzzy
+msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
+msgstr "别落后了，用ELSA Speak实现你的梦想！"
+
+msgid "ABOUT ELSA SPEAK"
+msgstr "关于ELSA SPEAK"
+
+#, fuzzy
+msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
+msgstr "ELSA Speak是全球最聪明的英语发音教练，能够聆听语言学习者发音单词、句子或对话的方式，精确指出错误并实时提供准确反馈，对其发音错误提供具体建议以助于改进。"
+
+#, fuzzy
+msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
+msgstr "由专有的最先进人工智能（AI）和语音识别技术提供动力。"
+
+#, fuzzy
+msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
+msgstr "您的24/7 A.I. 英语口语教练。通过简短有趣的对话练习英语，并获得即时反馈。"
+
+#, fuzzy
+msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
+msgstr "由专有的最先进人工智能（AI）和语音识别技术提供动力。"
+
+#, fuzzy
+msgid "MEET OUR TEAM"
+msgstr "认识我们的团队"
+
+msgid "Vu Van"
+msgstr "武文"
+
+msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
+msgstr "联合创始人 & CEO<br/>MBA & M.Ed @ 斯坦福"
+
+msgid "Xavier Anguera"
+msgstr "萨维尔·安格拉"
+
+#, fuzzy
+msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
+msgstr "语音处理博士<br/>15年以上经验/100篇以上论文"
+
+msgid "Paul Meier"
+msgstr "保罗·迈尔"
+
+#, fuzzy
+msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
+msgstr "世界级的口音减少教练<br/>35年以上培训高管和好莱坞明星。"
+
+#, fuzzy
+msgid "And top experts from Silicon Valley, Europe & Asia"
+msgstr "以及来自硅谷、欧洲和亚洲的顶尖专家"
+
+#, fuzzy
+msgid "STUDY PLAN WITH ELSA"
+msgstr "与ELSA的学习计划"
+
+msgid "Free entrance test"
+msgstr "免费入学测试"
+
+msgid "Get your customized learning path"
+msgstr "定制您的学习路径"
+
+msgid "Choose your favorite topic"
+msgstr "选择你喜欢的主题"
+
+msgid "Practice speaking and improving your vocabulary"
+msgstr "练习口语并丰富你的词汇"
+
+msgid "Ten minutes a day"
+msgstr "每天十分钟"
+
+msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
+msgstr "每天重复第二步，每天十分钟，在熟悉的时间段"
+
+msgid "ELSA’s dictionary"
+msgstr "感受全新的自信"
+
+msgid "Check your pronunciation instantly!"
+msgstr "立即检查您的发音！"
+
+#, fuzzy
+msgid "Advance your English speaking skill with ELSA everyday!"
+msgstr "每天使用ELSA提升您的英语口语技能！"
+
+msgid "HEAR FROM OUR USERS"
+msgstr "来自我们用户的声音"
+
+#, fuzzy
+msgid "ELSA is currently used daily by 7+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
+msgstr "ELSA目前每天被来自世界各地101个国家的700多万学生、<br/>教师、学校和组织使用。"
+
+msgid "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
+msgstr "ELSA目前每天被来自全球101个国家的700万以上学生、教师、学校和组织使用。"
+
+#, fuzzy
+msgid "Brand Manager P&G"
+msgstr "P&G 品牌经理"
+
+#, fuzzy
+msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
+msgstr "ELSA确实是一个很棒的应用程序。每天练习后，我的英语口语技能逐日提高！"
+
+msgid "Anh Tran"
+msgstr "安传"
+
+msgid "Founder DigiSuccess"
+msgstr "DigiSuccess创始人"
+
+msgid "AMAZING TECHNOLOGY"
+msgstr "惊人的技术"
+
+#, fuzzy
+msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
+msgstr "我一直以为我的英语很好，但当我尝试了ELSA后，我意识到我的英语有多糟糕。我喜欢ELSA，因为它以一种愉快的方式帮助我显著提高我的英语。"
+
+msgid "Digital Media Specialist, Nestlé"
+msgstr "数字媒体专家, Nestlé"
+
+#, fuzzy
+msgid "LOVELY, TRENDY AND PERFECT PARTNER"
+msgstr "可爱的、时尚的、完美的伙伴"
+
+msgid "SPECIAL OFFER!"
+msgstr "特别优惠！"
+
+#, fuzzy
+msgid "With ELSA Speak, anyone can speak English"
+msgstr "使用ELSA Speak，任何人都可以说英语"
+
+msgid "day"
+msgstr "天"
+
+msgid "hour"
+msgstr "小时"
+
+msgid "minute"
+msgstr "分钟"
+
+#, fuzzy
+msgid "second"
+msgstr "秒"
+
+msgid "ELSA is currently used daily by 11+ million students, teachers, schools, and organizations from 101 countries around the world."
+msgstr "ELSA目前每天被来自全球101个国家的1100万+学生、教师、学校和组织使用。"
+
+#, fuzzy
+msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
+msgstr "为什么ELSA是最佳应用程序 <br/> 让您学习英语发音？"
+
+#, fuzzy
+msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
+msgstr "为什么ELSA是您学习英语发音的最佳应用程序？"
+
+msgid "OUR ACHIEVEMENTS"
+msgstr "我们的成就"
+
+#, fuzzy
+msgid "Winner of the SXSWedu® 2016 Launch Competition."
+msgstr "SXSWedu® 2016 启动比赛的获胜者。"
+
+#, fuzzy
+msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
+msgstr "由 Gradient Ventures 投资，Google 专注于 AI 的风险投资基金。"
+
+#, fuzzy
+msgid "Winner of “Best digital learning app” by Reimagine Education"
+msgstr "由Reimagine Education颁发的“最佳数字学习应用”获奖者"
+
+msgid "Top 4 AI companies that could change the world by Forbes."
+msgstr "福布斯评选的可能改变世界的四大AI公司。"
+
+#, fuzzy
+msgid "Have your curriculum tailored to your level of English proficiency, enabling you to improve faster with only 10 minutes of practice a day!"
+msgstr "根据您的英语水平定制课程，每天只需练习10分钟即可更快提高！"
+
+#, fuzzy
+msgid "6,000+ engaging exercises to practise, ranging across 40+ popular topics. All lessons are gamified for a fun learning experience."
+msgstr "超过6,000个引人入胜的练习，涵盖40多个热门话题。所有课程都采用游戏化设计，以增添学习乐趣。"
+
+#, fuzzy
+msgid "Track your progress and come back to practice any words you’re still stuck on from your prior sessions."
+msgstr "跟踪您的进度，并返回练习您在之前课程中仍然遇到困难的单词。"
+
+#, fuzzy
+msgid "New lessons and content are updated on a regular basis for free."
+msgstr "新课程和内容会定期免费更新。"
+
+#, fuzzy
+msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
+msgstr "3-6个月后，发音技能和自信显著提升："
+
+#, fuzzy
+msgid "Improve their pronunciation"
+msgstr "提高他们的发音"
+
+msgid "Speak more clearly"
+msgstr "说话更清楚"
+
+#, fuzzy
+msgid "Feel more confidence"
+msgstr "感受更多自信"
+
+msgid "FAQ"
+msgstr "常见问题"
+
+#, fuzzy
+msgid "Once I purchase ELSA PRO, what access do I have?"
+msgstr "购买ELSA PRO后，我将获得什么权限？"
+
+msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
+msgstr "您将可以访问ELSA上的所有功能和所有内容，并且可以无限制地进行练习课程。您还将可以访问我们定期发布的新内容。"
+
+#, fuzzy
+msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
+msgstr "购买ELSA PRO后，我可以访问内容多长时间？"
+
+#, fuzzy
+msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
+msgstr "这取决于您选择的会员套餐。当您的会员资格到期时，您对内容的访问也将到期。如果您购买终身会员，您将永久享有终身访问权和终身客户支持。"
+
+#, fuzzy
+msgid "When will new lessons and new content be available on ELSA?"
+msgstr "ELSA何时会有新课程和新内容？"
+
+#, fuzzy
+msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
+msgstr "我们每两周发布新内容，每次发布约有10-15课新课程，涵盖多个主题。如果您有想要练习的主题，请发送电子邮件至support@elsanow.io，如果对同一主题有足够的需求，我们将尽力满足您的请求。"
+
+#, fuzzy
+msgid "Does ELSA have a PC/Laptop version?"
+msgstr "ELSA有PC/笔记本电脑版本吗？"
+
+#, fuzzy
+msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
+msgstr "目前ELSA仅支持在Android/iOS上运行。我们不支持PC/笔记本电脑、黑莓或Windows手机等操作系统。"
+
+#, fuzzy
+msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
+msgstr "如何关注ELSA的闪购/假日活动？如何从ELSA获得折扣？"
+
+#, fuzzy
+msgid "Please visit our website, or follow us on Facebook and Twitter:"
+msgstr "请访问我们的网站，或在Facebook和Twitter上关注我们:"
+
+#, fuzzy
+msgid "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
+msgstr "更换新设备后，我还能继续使用ELSA Pro吗？如果我卸载了应用，我还能恢复我购买的内容吗？"
+
+#, fuzzy
+msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
+msgstr "是的。请重新安装ELSA，使用您的Pro账户登录，点击恢复按钮（个人资料 => 获取ELSA Pro => 恢复购买）并按照指示操作。"
+
+#, fuzzy
+msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
+msgstr "我购买后，ELSA会自动更新为Pro版吗？付款后我能得到什么？"
+
+#, fuzzy
+msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
+msgstr "如果您通过 iTunes/Google/Viettel 商店直接购买 ELSA：您的账户应该会自动激活。如果您通过 Paypal/银行转账购买 ELSA：一旦您提交付款，ELSA 团队将在 24 小时内通过电子邮件发送激活码和详细说明来解锁 ELSA。"
+
+#, fuzzy
+msgid "Can I use ELSA on iPad or Android Tablet?"
+msgstr "我可以在iPad或Android平板上使用ELSA吗？"
+
+#, fuzzy
+msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
+msgstr "是的，您可以。但是请注意，对于iPad，您仍然需要在iTunes商店下载。ELSA可能不完全支持大型设备，因此一些设计元素可能会变形。"
+
+msgid "Input your Gotit vouchers (voucher1,voucher2...)"
+msgstr "输入您的 Gotit 优惠券（优惠券1，优惠券2...）"
+
+msgid "Input your discount code"
+msgstr "输入您的折扣码"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Create a free account"
+msgstr "创建免费账户"
+
+msgid "This is the same account you use for the ELSA app."
+msgstr "这是您用于ELSA应用程序的同一个账户。"
+
+msgid "Already have an account?"
+msgstr "已经有账户了吗？"
+
+msgid "OR"
+msgstr "或"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Confirm your password"
+msgstr "确认您的密码"
+
+msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
+msgstr "继续使用即表示您同意ELSA的<a href=\"/terms\">使用条款</a>和<a href=\"/privacy\">隐私政策</a>。"
+
+msgid "Create My Free Account"
+msgstr "创建我的免费账户"
+
+msgid "Login to your account"
+msgstr "登录到您的账户"
+
+msgid "Don't have an account?"
+msgstr "还没有账户吗？"
+
+msgid "Payment Information"
+msgstr "支付信息"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "Pay with Instamojo"
+msgstr "使用Instamojo支付"
+
+msgid "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction"
+msgstr "完成购买后，请稍候，不要关闭或刷新页面，直到我们显示结果和指示。"
+
+msgid "Pay with paypal, debit or credit card"
+msgstr "使用 PayPal、借记卡或信用卡支付"
+
+msgid "Pay with xendit"
+msgstr "通过Xendit支付"
+
+msgid "Start your %(trial_days)s-day Free Trial"
+msgstr "开始您的 %(trial_days)s 天免费试用"
+
+msgid "Next billing cycle price %(dprice)s"
+msgstr "下一个计费周期的价格是 %(dprice)s"
+
+#, fuzzy
+msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "今天将收取 %(intro_price)s 的费用。之后从 <span class=\"date\"></span> 开始的下一个账单日期将收取 %(price)s 的周期性费用。您可以随时取消。点击‘订阅’即表示您同意我们的<a href=\"https://elsaspeak.com/terms\">服务条款</a>并授权此周期性费用。"
+
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
+msgstr "密码必须至少包含8个字符，至少一个大写字母以及至少一个数字或特殊字符 @!\"#$%&'()*+,-./:;<=>?"
+
+msgid "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focused.</span>"
+msgstr "无广告体验 <span class=\"desktop-inline\">帮助您保持专注。</span>"
+
+#, fuzzy
+msgid "The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account."
+msgstr "这个 Facebook 账户的邮箱已经被注册。请使用这个邮箱账户登录，或使用另一个 Facebook 账户。"
+
+msgid "This email address is already linked to a Facebook account. Please login via Facebook."
+msgstr "此电子邮件地址已经与一个Facebook账户链接。请通过Facebook登录。"
+
+msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "密码必须包含至少 8 个字符，至少一个大写字符和至少一个数字或一个特殊字符 @!\"#$%&'()*+,-./:;<=>?"
+
+msgid "User update failed."
+msgstr "用户更新失败。"
+
+msgid "Session expired, please login again!"
+msgstr "会话已过期，请重新登录！"
+
+msgid "Contact Us"
+msgstr "联系我们"
+
+#, fuzzy
+msgid "Working Hours:"
+msgstr "工作时间:"
+
+msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
+msgstr "(GMT+7) 9:00 - 18:00 周一至周五"
+
+msgid "Lessons cover 44 English Language Sounds and Various Topics"
+msgstr "课程涵盖 44 个英语音标和各种主题"
+
+msgid "4.6 Stars"
+msgstr "4.6 星"
+
+msgid "175K+ Ratings"
+msgstr "175K+ 评价"
+
+msgid "13M+ Downloads"
+msgstr "13M+ 下载"
+
+msgid "<span class=\"desktop\">ELSA</span> Free"
+msgstr "<span class=\"desktop\">ELSA</span> 免费"
+
+msgid "<span class=\"desktop\">ELSA</span> Pro"
+msgstr "ELSA 专业版"
+
+#, fuzzy
+msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "超过%(number)s课程被组织在22个关键技能中，这些技能是掌握英语发音所必需的，并且会定期添加新课程。"
+
+msgid "Anybody Can Speak English Confidently"
+msgstr "任何人都可以自信地说英语"
+
+msgid "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
+msgstr "这款应用程序非常适合提高发音水平。我总是向我的学生推荐这款软件，帮助他们学习词汇和提高语音水平。"
+
+msgid "ELSA Speak is an amazing app. It helps you improve your english. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
+msgstr "ELSA Speak 是一款出色的应用程序。它能帮助你提高英语水平。您可以学习和练习发音，因为它会测试您的水平并指出您可以改进的地方！"
+
+msgid "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn english no matter what level you're at."
+msgstr "ELSA 帮我们纠正了不曾察觉的错误。无论你的英语如何，它都是一款绝佳的应用程序。"
+
+msgid "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
+msgstr "有了 ELSA 就像有了一位母语为英语的朋友，它会全天候向你展示单词的正确发音。ELSA会告诉我发音的正确程度，我可以反复练习，直到感觉舒服为止！ELSA 提供全面的发音反馈，让我知道自己擅长什么，哪些方面需要改进。ELSA 的发音反馈令人印象深刻。"
+
+msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
+msgstr "英语学习者最大的困难是缺乏口语练习。ELSA，不仅能让你开口说，而且能够说得好。我和学生都用ELSA！"
+
+msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
+msgstr "ELSA Speak 非常出色，帮助我学会了一些特殊单词的发音。"
+
+msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
+msgstr "ELSA Speak ，一言以蔽之，就是 \"实用\"。我可以随时随地练习英语。"
+
+msgid "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
+msgstr "发现 ELSA真幸运！ELSA棒极了！它提供多种功能，帮助改善英语发音。随时随地的练习模式，简洁易懂的操作界面，真让人爱不释手。"
+
+msgid "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
+msgstr "利用ELSA，你可以随时随地练习英语，每天只需要20分钟。ELSA 可以纠正发音，指出错误，对改善口语非常有用。"
+
+msgid "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
+msgstr "ELSA 提供改善发音所需的一切资源。在没有母语教师的情况下，如果你想获得英语个性化反馈的话，ELSA无疑是最佳选择。"
+
+msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
+msgstr "我总是对我的粉丝说，要想学好英语，必须敢于说。ELSA 使我更加坚信这一理念。坚持在ELSA上练习，你也能说一口流利的英语！"
+
+msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
+msgstr "ELSA是我使用的第一款英语学习小程序。它帮助我正确练习英语发音，尤其是医学术语发音。以低廉的价格就可以随时随地学习众多术语。"
+
+msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
+msgstr "课程涵盖44种英语语音和各种主题。"
+
+msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "今天将收取 %(intro_price)s 的费用。之后从 <span class=\"date\"></span> 开始的下一个账单日期将收取 %(price)s 的周期性费用。您可以随时取消。点击'订阅'，即表示您同意我们的 <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">服务条款</a>并授权此周期性费用。"
+
+msgid "templates::payment-form::ELSA PRO pack for lifetime"
+msgstr "终身 ELSA PRO 套餐"
+
+msgid "templates::payment-form::ELSA PRO pack for 2-years"
+msgstr "ELSA PRO 包 两年"
+
+msgid "templates::payment-form::ELSA PRO pack for 1-year"
+msgstr "ELSA PRO 套餐 1 年"
+
+msgid "templates::payment-form::ELSA PRO pack for 6-months"
+msgstr "ELSA PRO 包六个月"
+
+msgid "templates::payment-form::ELSA PRO pack for 3-months"
+msgstr "ELSA PRO 包三个月"
+
+msgid "templates::payment-form::ELSA PRO pack for 1-month"
+msgstr "ELSA PRO 包 1个月"
+
+msgid "templates::payment-form::ELSA PRO pack for 1-day"
+msgstr "ELSA PRO 一天包"
+
+msgid "templates::payment-form::ELSA Pro - 1 Month"
+msgstr "ELSA Pro - 1个月"
+
+msgid "templates::payment-form::billed"
+msgstr "已开票"
+
+msgid "templates::payment-form::monthly"
+msgstr "每月"
+
+msgid "templates::payment-form::ELSA Pro - 3 Months"
+msgstr "ELSA Pro - 3个月"
+
+msgid "templates::payment-form::quarterly"
+msgstr "季度"
+
+msgid "templates::payment-form::ELSA Pro - 6 Months"
+msgstr "ELSA Pro - 6个月"
+
+msgid "templates::payment-form::biannually"
+msgstr "每两年"
+
+msgid "templates::payment-form::ELSA Pro - 1 Year"
+msgstr "ELSA Pro - 1年"
+
+msgid "templates::payment-form::annually"
+msgstr "每年"
+
+msgid "templates::payment-form::Start your free days"
+msgstr "开始您的免费 \\"
+
+msgid "templates::payment-form::Your plan after day free trial"
+msgstr "免费试用后的计划 \\"
+
+msgid "templates::payment-form::Please reach out to us at"
+msgstr "请在试用期最后一天前24小时通过<a href=\"mailto:support@elsanow.io\">support@elsanow.io</a>与我们联系以取消订阅。"
+
+msgid "Learn English"
+msgstr "学习英语"
+
+msgid "How to Pronounce"
+msgstr "如何发音"
+
+msgid "Experience ELSA"
+msgstr "体验ELSA"
+
+msgid "English for Companies"
+msgstr "公司英语"
+
+msgid "Plans"
+msgstr "计划"
+
+msgid "Partner Login"
+msgstr "合作伙伴登录"
+
+msgid "English for Schools"
+msgstr "学校英语"
+
+msgid "Free Gifts for Educators"
+msgstr "教育者的免费礼物"
+
+msgid "Blog"
+msgstr "博客"
+
+msgid "monthly"
+msgstr "每月"
+
+msgid "quarterly"
+msgstr "季度"
+
+msgid "annually"
+msgstr "每年"
+
+msgid "Start Free 7-Day Trial"
+msgstr "开始7天免费试用"
+
+msgid "Compare"
+msgstr "比较"
+
+msgid "Covering 44 English Language Sounds and Various Topics."
+msgstr "涵盖44种英语语音和各种主题。"
+
+msgid "to Help You Stay Focused."
+msgstr "帮助您保持专注"
+
+msgid "ELSA Pro Plans"
+msgstr "ELSA 专业计划"
+
+msgid "1 month"
+msgstr "1个月"
+
+msgid "month"
+msgstr "月"
+
+msgid "Billed"
+msgstr "已开票"
+
+msgid "Best Value"
+msgstr "最佳价值"
+
+msgid "1 year"
+msgstr "1年"
+
+msgid "3 months"
+msgstr "3个月"
+
+msgid "Over %(elsa_info.number_of_lessons_format)s lessons are organized into the 22 key\n                            skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "超过%(elsa_info.number_of_lessons_format)s课程被组织成22个关键技能，这些技能是掌握英语发音所必需的，并且会定期添加新课程。"
+
+msgid "Improve Your English skills with ELSA Pro"
+msgstr "使用ELSA Pro提升您的英语技能"
+
+msgid "Sign up for our newsletter"
+msgstr "注册我们的通讯"
+
+msgid "Please check your inbox for confirmation."
+msgstr "请检查您的收件箱以确认。"
+
+msgid "This email address is not available.Choose a different address."
+msgstr "此电子邮件地址不可用。请选择其他地址。"
+
+msgid "For Individuals"
+msgstr "针对个人"
+
+msgid "ELSA Pro Subscription"
+msgstr "ELSA Pro 订阅"
+
+msgid "ELSA as a Gift"
+msgstr "ELSA作为礼物"
+
+msgid "For Organizations"
+msgstr "为组织"
+
+msgid "ELSA API"
+msgstr "ELSA API"
+
+msgid "About Us"
+msgstr "关于我们"
+
+msgid "Affiliates"
+msgstr "联盟"
+
+msgid "Customer Help"
+msgstr "客户帮助"
+
+msgid "Redeem Code"
+msgstr "兑换代码"
+
+msgid "© 2021 ELSA. All Rights Reserved"
+msgstr "© 2021 ELSA. 保留所有权利"
+
+msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
+msgstr "ELSA Pro 是提高英语发音的最快方式，包括完全访问课程，随时间进展与您共同发展的定制学习计划 - 以及更多。"
+
+msgid "One of the few apps that I’ve ever bought. It’s really helpful, even the free version you can practice pronunciation with “Dictionary” or “Study Plans”. If you buy it, it tailors lessons for your needs."
+msgstr "我购买过的少数几个应用程序之一。它确实非常有帮助，即使是免费版本，您也可以使用“字典”或“学习计划”练习发音。如果您购买它，它会根据您的需求定制课程。"
+
+msgid "The best app I’ve ever used. I really improved my English with it. Not only pronunciation, fluency, intonation, word stress and listening. But also vocabulary and grammar in an active learning way that makes me feel better and more confident when I speak."
+msgstr "这是我用过的最好的应用程序。它真的帮助我提高了我的英语。不仅仅是发音、流利度、语调、词汇重音和听力。还有词汇和语法的积极学习方式，使我在说话时感觉更好、更自信。"
+
+msgid "My English teacher recommended this app to me. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
+msgstr "我的英语老师向我推荐了这个应用程序。我尝试了一下，它真的有效！我的发音非常糟糕。使用这个应用程序后，我发现我的口语技能每天都在提高。感谢团队！"
+
+msgid "ELSA feels 5 years ahead of the competition. I’ve been using it for months and made lots of progress on both my ability to perceive some nuances of the American accent I couldn’t quite grasp before, and of course in producing the sounds more natively."
+msgstr "ELSA似乎领先竞争对手5年。我已经使用它几个月了，并在感知我之前无法完全掌握的美国口音的一些细微差别方面取得了很多进展，当然还有更自然地产生声音。"
+
+msgid "The app is simply amazing. It has a lot of different tools to help you learn everything about the language. I almost didn’t believe when I saw how many lessons it has. It has a gorgeous layout, and the voice that helps you don’t seem like a robot."
+msgstr "这个应用程序简直太棒了。它有很多不同的工具帮助你学习语言的一切。当我看到它有多少课程时，我几乎不敢相信。它有一个华丽的布局，帮助你的声音不像机器人。"
+
+msgid "Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!"
+msgstr "使用ELSA Pro提升您的英语技能 - 一个全面的平台，提供定制的学习计划和动态课程，旨在加速您的学习旅程！"
+
+#, fuzzy
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
+msgstr "我爱这个应用！！它帮助我流利地说英语并改正我的浓重口音。使用三个月后，我可以清楚地看到我的进步...当我尝试在谷歌翻译上说话时，它几乎有85%的时间是正确的，这比以前多得多。"
+
+msgid "ELSA PRO pack for 2-years"
+msgstr "2年ELSA PRO包"
+
+msgid "ELSA PRO pack for 6-months"
+msgstr "6个月ELSA PRO包"
+
+msgid "ELSA PRO pack for 3-months"
+msgstr "3个月ELSA PRO包"
+
+#, fuzzy
+msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
+msgstr "从<span class=\"date\"></span>开始，将自动适用%(price)s的周期性费用。您可以在下一个账单日期之前随时取消。点击'订阅'，即表示您同意我们的<a href=\"https://elsaspeak.com/terms\">服务条款</a>并授权此周期性费用。"
+
+#, fuzzy
+msgid "ELSA Pro - 1 Month"
+msgstr "ELSA Pro - 1个月"
+
+msgid "billed"
+msgstr "已开票"
+
+#, fuzzy
+msgid "ELSA Pro - 3 Months"
+msgstr "ELSA Pro - 3个月"
+
+#, fuzzy
+msgid "ELSA Pro - 6 Months"
+msgstr "ELSA Pro - 6个月"
+
+msgid "biannually"
+msgstr "每两年一次"
+
+#, fuzzy
+msgid "ELSA Pro - 1 Year"
+msgstr "ELSA Pro - 1 年"
+
+#, fuzzy
+msgid "Start your free"
+msgstr "开始您的免费"
+
+msgid "days"
+msgstr "天"
+
+#, fuzzy
+msgid "Your plan after"
+msgstr "您之后的计划"
+
+#, fuzzy
+msgid "-day free trial"
+msgstr "-天免费试用"
+
+#, fuzzy
+msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "超过%(number_format)s课程被组织在22个关键技能中，这些技能是掌握英语发音所必需的，并且会定期添加新课程。"
+
+#, fuzzy
+msgid "Improve your pronunciation with ELSA Pro"
+msgstr "使用ELSA Pro改善您的发音"
+
+msgid "© %(year)s ELSA. All Rights Reserved"
+msgstr "© %(year)s ELSA. 保留所有权利。"
+
+msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
+msgstr "我喜欢这个应用程序！有了它，我的英语说得更流利了，浓重的口音也纠正掉了。使用 3 个月后，进步非常明显...使用谷歌翻译说话时，识别的正确率高达 %(percentage)s，这比以前要高得多。"
+
+msgid "What is the ELSA Bundle?"
+msgstr "什么是ELSA套餐？"
+
+msgid "The ELSA Bundle gives you access to two amazing products"
+msgstr "ELSA 捆绑包为您提供两款惊人的产品"
+
+msgid "Bundle"
+msgstr "捆绑包"
+
+msgid "Record work meetings and receive immediate feedback"
+msgstr "录制会议，获得即时反馈"
+
+msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
+msgstr "在发音、语调、流畅性、语法和词汇方面获得有用的反馈意见"
+
+msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
+msgstr "自动提供 CEFR建议，祝您备考雅思、托业和托福等"
+
+msgid "Speech Analyzer Benefits"
+msgstr "语音分析器的优势"
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
+msgstr "一边在线会议、演示、访谈或与客户通话，一边获得实时反馈"
+
+msgid "Pronunciation"
+msgstr "发音"
+
+msgid "Intonation"
+msgstr "语调"
+
+msgid "Fluency"
+msgstr "流利度"
+
+msgid "Grammar"
+msgstr "语法"
+
+msgid "Vocabulary"
+msgstr "词汇"
+
+msgid "Practice real-life English"
+msgstr "练习现实生活中的英语"
+
+msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
+msgstr "无论您是为了工作、学习还是日常使用而学习英语，我们都能满足您的需求。我们的内容始终侧重于现实生活中的对话和场景！"
+
+msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it`s an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
+msgstr "ELSA是一个应用程序，它巩固了我一直在印度尼西亚教导我的追随者们 - 勇敢自信地说英语。尽管它是一个应用程序，但通过ELSA应用程序的学习，如果您持续使用，可以帮助您流利地说英语！"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgstr "请访问我们的网站 www.elsaspeak.com/holidaySpecial，或在 Facebook 和 Twitter 上关注我们："
+
+msgid "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
+msgstr "已经有账号了吗？<a href=\"#\" id=\"change2-login-btn\">登录</a>"
+
+msgid "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
+msgstr "还没有账户？<a href=\"#\" id=\"change2-signup-btn\">注册</a>"
+
+msgid "CARD NUMBER"
+msgstr "卡号"
+
+msgid "please enter number only"
+msgstr "请只输入数字"
+
+msgid "MM"
+msgstr "说话"
+
+#, fuzzy
+msgid "YY"
+msgstr ""
+
+msgid "CVC"
+msgstr "CVC"
+
+msgid "Your payment didn"
+msgstr "您的付款未完成。"
+
+msgid "Start your free %(trial_days)s days"
+msgstr "开始您的免费 %(trial_days)s 天"
+
+msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
+msgstr "版权所有 ©%(year)s ELSA.版权所有"
+
+msgid "This email address is already linked to a Google account. Please login via Google."
+msgstr "此电子邮件地址已经与一个 Google 账户链接。请通过 Google 登录。"
+
+#, fuzzy
+msgid "This email address is already linked to a Apple account. Please login via Apple."
+msgstr "此电子邮件地址已经与一个Apple账户链接。请通过Apple登录。"
+
+msgid "Hindi"
+msgstr "印地语"
+
+#, fuzzy
+msgid "Congratulations on starting your journey to improve your English speaking skills with ELSA!"
+msgstr "恭喜您开始使用ELSA提升您的英语口语能力的旅程！"
+
+msgid "Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\"> see the instruction here.</a>"
+msgstr "请点击下面的按钮在您的移动设备上安装ELSA Speak应用程序并开始学习。您的登录账户将是您用于注册ELSA的同一个账户。如果您不确定如何登录，请<a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\">在这里查看指南。</a>"
+
+msgid "You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now."
+msgstr "您现在已经可以使用ELSA Pro和ELSA Speech Analyzer了。<br/>下载应用程序，立即开始练习。"
+
+msgid "If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content."
+msgstr "如果您的账户未成功升级，请尝试登出后重新登录以刷新内容。"
+
+msgid "Just a heads-up!"
+msgstr "提醒一下！"
+
+msgid "If you previously subscribed to a different subscription or to a free trial of ELSA Pro (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals."
+msgstr "如果您之前已订阅其他订阅方案或ELSA Pro的免费试用（Google Play/iTunes/ELSA网站），请注意您必须取消这些订阅以停止自动续订。"
+
+msgid "To cancel your in-app subscriptions, <a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">click here for Apple</a> and <a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">here for Google.</a>"
+msgstr "要取消您的应用内订阅，请<a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">点击此处查看Apple</a>和<a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">此处查看Google。</a>"
+
+msgid "To cancel a subscription subscribed from ELSA website, contact <a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a> with your account information for further assistance."
+msgstr "要取消从ELSA网站订阅的订阅，请带着您的账户信息联系<a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a>以获取更多帮助。"
+
+msgid "Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback."
+msgstr "Speech Analyzer 是一款 AI 驱动的会话英语流利度教练，它能听取您的语音并提供即时反馈。"
+
+msgid "CLICK TO<br>ACCESS"
+msgstr "点击以<br>访问"
+
+msgid "HURRY UP!"
+msgstr "快点!"
+
+msgid "From Satisfied"
+msgstr "来自满意用户"
+
+msgid "By Global Learners"
+msgstr "基于全球用户"
+
+msgid "Why ELSA Premium?"
+msgstr "为什么选择 ELSA Premium？"
+
+msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
+msgstr "我的英语老师向我推荐了这个应用程序。我尝试了一下，真的很有效！我的发音很差。使用这个应用程序后，我发现我的口语技能每天都在提高。感谢团队！"
+
+msgid "Input your vouchers (voucher1,voucher2...)"
+msgstr "输入您的优惠券（优惠券1，优惠券2...）"
+
+msgid "Copyright ©%(year)s ELSA, All rights reserved"
+msgstr "版权所有 ©%(year)s ELSA, 保留所有权利"
+
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgstr "<b>%(coupon_price)s 优惠券</b>已添加至账户。</br>请在过期前使用..."
+
+msgid "What is ELSA <span>Premium?<span>"
+msgstr "什么是ELSA <span>Premium?<span>"
+
+msgid "New AI-powered feature plus all the benefits of Pro and Speech Analyzer Web."
+msgstr "新的 AI 驱动功能加上 Pro 和 Speech Analyzer Web 的所有优势。"
+
+msgid "Make rapid progress with <span>ELSA</span> <span>Premium?<span>"
+msgstr "使用<span>ELSA</span> <span>Premium</span>快速进步？"
+
+msgid "<span>Pro</span> benefits to meet basic learning needs"
+msgstr "<span> Pro </span>能够满足您的基本学习需求"
+
+msgid "Available on mobile app"
+msgstr "移动程序版可用"
+
+msgid "Real conversations, real progress"
+msgstr "对话真实，进步显著"
+
+msgid "Choose a scenario"
+msgstr "选择一个场景"
+
+msgid "Practice recommended scenarios, or create your own by describing the context and the situation of the role play to ELSA AI."
+msgstr "练习推荐的场景，或通过向ELSA AI描述角色扮演的背景和情况来创建自己的场景。"
+
+msgid "Speak!"
+msgstr "说话！"
+
+msgid "Have a realistic conversation with ELSA AI on a topic of your choice!"
+msgstr "选择主题，与 ELSA AI 对话！"
+
+msgid "Get feedback"
+msgstr "获取反馈"
+
+msgid "Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
+msgstr "角色扮演后，ELSA AI 导师会提供详细反馈。"
+
+msgid "Develop your communication skills with <span>Speech Analyzer</span>"
+msgstr "使用<span>语音分析器</span>提高沟通技巧"
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
+msgstr "一边在线会议、演示、访谈或与客户通话，一边获得实时反馈。"
+
+msgid "Available on website"
+msgstr "网页版可用"
+
+msgid "Download the ELSA Speak App"
+msgstr "下载 ELSA Speak 应用程序"
+
+msgid "All your ELSA tools in one!"
+msgstr "集 ELSA 各种工具于一身！"
+
+msgid "New generative AI tutor: ELSA AI"
+msgstr "新型人工智能导师：ELSA AI"
+
+msgid "All the benefits of ELSA Pro"
+msgstr "ELSA Pro 的优点"
+
+msgid "Live Speech Analyzer"
+msgstr "实时语音分析器"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
+msgstr "<br><span>ELSA</span> <span>Premium</span>包括哪些内容<span>？</span>"
+
+msgid "ELSA <span>Pro</span> features for everyday learning"
+msgstr "ELSA<span>Pro</span>日常学习功能"
+
+msgid "<span>%(number)s+</span> lessons"
+msgstr "<span>%(number)s+</span> 课"
+
+msgid "Select a real-life scenario or situation"
+msgstr "选择真实生活场景"
+
+msgid "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
+msgstr "练习求职面试、闲聊等场景。立即使用 ELSA AI 创建自定义情境，进行角色扮演。"
+
+msgid "Start speaking English in minutes"
+msgstr "说几分钟英语"
+
+msgid "Keep getting better with live feedback"
+msgstr "获取实时反馈，改善发音"
+
+msgid "Get feedback live or from a recording with <span>Speech Analyzer</span>"
+msgstr "<span>语音分析仪</span>可以提供实时或录音反馈"
+
+msgid "This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation."
+msgstr "这款工具功能强大，可以评估您在视频通话、演讲、访谈或聊天时的语音。"
+
+msgid "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence"
+msgstr "准确指出您的发音难点，助您清晰自信讲英语"
+
+msgid "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease"
+msgstr "为什么说英语会磕磕绊绊呢？ 多思考一下，您便可以轻松应对挑战。"
+
+msgid "Make yourself understood in the way you intend to and build your credibility"
+msgstr "心口合一，提高准确度"
+
+msgid "Expand your vocabulary and beyond"
+msgstr "扩展词汇量"
+
+msgid "SAVE ON PREMIUM TODAY"
+msgstr "PREMIUM更节省"
+
+msgid "Back to top"
+msgstr "回到顶部"
+
+msgid "It"
+msgstr "它"
+
+msgid "New AI-powered feature"
+msgstr "新的 AI 功能"
+
+msgid "All the benefits of Pro"
+msgstr "Pro 的所有好处"
+
+msgid "Speech Analyzer"
+msgstr "语音分析器"
+
+msgid "Over <span>%(number)s</span> lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "超过<span>%(number)s</span>课程被组织成22个关键技能，这些技能是掌握英语发音所必需的，并且会定期添加新课程。"
+
+msgid "SAVE ON PREMIUM"
+msgstr "PREMIUM更节省"
+
+msgid "<span>22</span> key skill categories"
+msgstr "<span>22</span> 关键技能类别"
+
+msgid "Pronunciation lessons"
+msgstr "发音课"
+
+msgid "<span>NEW</span> lessons regularly"
+msgstr "定期的<span>新</span>课程"
+
+msgid "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
+msgstr "强调关键词，表达观点时务要做到吸引听众"
+
+msgid "Speak English Confidently with Ease"
+msgstr "轻松自信讲英语"
+
+msgid "<span>%(number)s+</span> bite-sized lessons"
+msgstr "<span> %(number)s + </span>微型课程"
+
+msgid "ELSA Pro is ad-free to keep you focused and save time."
+msgstr "ELSA Pro 不含广告。您可以集中精力，节省时间。"
+
+msgid "ELSA’s AI can assess your skill level to help focus your areas for improvement."
+msgstr "ELSA 人工智能可以评估您的技能水平，帮助您专注于待改进领域。"
+
+msgid "ELSA constantly reassesses your English to customize daily learning plans."
+msgstr "ELSA 不断评估您的英语水平，为您量身定制每日学习计划。"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Pro?</span>"
+msgstr "<br><span>ELSA</span> <span>Pro</span>包括哪些内容<span>？</span>"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Conversation?</span>"
+msgstr "<br><span>ELSA</span> <span>会话</span>包括哪些内容<span>？</span>"
+
+msgid "Pro"
+msgstr "专业版"
+
+#, fuzzy
+msgid "Voice-enabled role-play"
+msgstr "语音角色扮演<span>新</span>"
+
+msgid "Unlimited"
+msgstr "无限制"
+
+#, fuzzy
+msgid "Realistic speaking practice"
+msgstr "真实口语练习<span>新</span>"
+
+msgid "Thousands of bite-sized lessons on various skills and topics"
+msgstr "数以千计的微型课程，涵盖各种技能和主题"
+
+msgid "Daily recommended practice"
+msgstr "每日推荐练习"
+
+msgid "Progress tracking & rewards"
+msgstr "进度跟踪&奖励"
+
+msgid "Guided practice for interviews, presentations, and exams"
+msgstr "面试、演讲和考试指导练习"
+
+msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+msgstr "ELSA AI 是您的良师益友，可以帮助您学习英语。您可以和它练习日常对话，为面试、演讲等场合做准备。"
+
+msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgstr "ELSA AI 逼真的令人难以置信！它的英语完美，发音简直和真人一样，可以在实时对话中耐心地给出提示。"
+
+msgid "<span>22</span> key skill categories</span>"
+msgstr "<span>22 个</span>关键技能类别</span>"
+
+msgid "<span>NEW</span> lessons regularly</span>"
+msgstr "定期<span>更新</span>课程</span>"
+
+msgid "Polyglot & Content Creator (Mexico)"
+msgstr "通晓多语言的内容创作者（墨西哥）"
+
+msgid "Personal Finance Content Creators (Chile/Spain)"
+msgstr "个人理财内容创作者（智利/西班牙）"
+
+msgid "Content Creator, English Teacher, Entrepreneur (Indonesia)"
+msgstr "内容创作者、英语教师、企业家（印度尼西亚）"
+
+msgid "Certified English Coach & Content Creator (Mexico)"
+msgstr "认证英语教练、内容创作者（墨西哥）"
+
+msgid "Housekeeper (Brazil)"
+msgstr "管家（巴西）"
+
+msgid "HR (Brazil)"
+msgstr "人力资源（巴西）"
+
+msgid "Content Creator (Brazil)"
+msgstr "内容创作者（巴西）"
+
+msgid "Student (Indonesia)"
+msgstr "学生（印度尼西亚）"
+
+msgid "Content Creator, Native English Teacher (Indonesia)"
+msgstr "内容创作者、英语母语教师（印度尼西亚）"
+
+msgid "Doctor (Indonesia)"
+msgstr "医生（印度尼西亚）"
+
+msgid "Back to Top"
+msgstr "回到顶部"
+
+#, fuzzy
+msgid "\"Create your own scenario\" feature"
+msgstr "“创建专属对话场景”功能<span>新</span>"
+
+msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+msgstr "由人工智能提供的流利度、语法、词汇等方面的反馈"
+
+msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+msgstr "动态转录、释义功能、词汇推荐"
 
 msgid "Login with Google"
 msgstr "使用Google登录"
@@ -88,20 +2856,124 @@ msgstr "使用Apple注册"
 msgid "Loading"
 msgstr "加载中"
 
-msgid "Have a voucher? Redeem it here!"
-msgstr "您有优惠码吗？在此处兑换。"
-
-msgid "Voucher Code: "
-msgstr "优惠码："
-
 msgid "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
-msgstr "嗨！此网页仅用于兑换代码。要访问您的Elsa账户并学习，请在您的移动设备上安装Elsa应用程序。"
+msgstr "您好！ 此网页仅供代码兑换使用。 若要访问您的 ELSA 帐户并学习，请在您的移动设备上安装 ELSA 应用程式。"
 
 msgid "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
-msgstr "注意：您的代码是否已自动兑换？如果是，请注意您无法再次兑换代码。请尝试下载Elsa应用程序并登录您的账户进行学习。"
+msgstr "备注：您的代码是否已自动兑换？如果是，请注意您无法再次兑换代码。请尝试下载ELSA应用程序并登录您的账户进行学习。"
 
 msgid "How to login to my account?"
 msgstr "如何登录我的账户？"
+
+#, fuzzy
+msgid "Languages"
+msgstr "语言"
+
+#, fuzzy
+msgid "By signing up, you agree tonour terms of service."
+msgstr "注册即表示您同意我们的服务条款。"
+
+msgid "Do you have a voucher code? Redeem it here."
+msgstr "您有优惠代码吗？ 在此兑换。"
+
+#, fuzzy
+msgid "Voucher code:"
+msgstr "优惠代码："
+
+#, fuzzy
+msgid "Code {code} is invalid or expired."
+msgstr "代码 {code} 无效或已过期。"
+
+msgid "Claim My Offer"
+msgstr "领取我的优惠"
+
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
+msgstr "访问证书课程：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE"
+
+msgid "coupon"
+msgstr "优惠券"
+
+msgid "Sign in for faster checkout"
+msgstr "登录以便更快结账"
+
+msgid "Sign in"
+msgstr "登录"
+
+msgid "Have an account already?"
+msgstr "已经有账户了吗？"
+
+msgid "Continue to Checkout"
+msgstr "继续结账"
+
+msgid "Guest Checkout"
+msgstr "访客结账"
+
+msgid "Proceed and create an account later."
+msgstr "继续并稍后创建账户。"
+
+msgid "Continue as Guest"
+msgstr "以访客身份继续"
+
+msgid "Sign in to your account"
+msgstr "登录到您的账户"
+
+msgid "Or sign in with email"
+msgstr "或使用电子邮件登录"
+
+msgid "Remember"
+msgstr "记住"
+
+msgid "Or sign up with email"
+msgstr "或者用电子邮件注册"
+
+msgid "Enter your Email"
+msgstr "输入您的电子邮件"
+
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr "请注意，您将来会使用此电子邮件登录ELSA应用程序。"
+
+msgid "Enter email"
+msgstr "输入电子邮件"
+
+msgid "Re-enter email"
+msgstr "重新输入电子邮件"
+
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr "以访客身份结账仅适用于免费用户或尚未拥有ELSA账户的用户。"
+
+msgid "Both emails are not matching!"
+msgstr "两个电子邮件不匹配！"
+
+msgid "* this field is mandatory"
+msgstr "* 此字段为必填项"
+
+msgid "Checkout information"
+msgstr "结账信息"
+
+msgid "Not sure?"
+msgstr "不确定？"
+
+msgid "Edit email"
+msgstr "编辑电子邮件"
+
+msgid "Why do we need your email?"
+msgstr "为什么我们需要您的电子邮件？"
+
+#, fuzzy
+msgid "Checkout as a Guest"
+msgstr "以访客身份继续"
+
+msgid "Access to the US Citizenship Test Preparation Course"
+msgstr "进入美国公民身份测试准备课程"
+
+msgid "NEW"
+msgstr "新的"
+
+msgid "us-citizenship-test-preparation-course"
+msgstr "进入美国公民身份测试准备课程"
+
+msgid "After completing the payment transaction, the Elsa team would send you a confirmation email with an 'activation code' within 24 hours (except weekends/holidays) to continue using the ELSA application. Please remember to check your MAILBOX/SPAM regularly."
+msgstr "完成支付交易后，Elsa 团队将在 24 小时内（周末/节假日除外）发送包含“激活码”的确认邮件，以继续使用 ELSA 应用程序。请记得定期检查您的邮箱/垃圾邮件。"
 
 msgid "ELSA Pro Lifetime"
 msgstr "ELSA Pro终身版"
@@ -111,3 +2983,7 @@ msgstr "对话包"
 
 msgid "What’s in it for you?"
 msgstr "这对你有什么好处？"
+
+#, fuzzy
+msgid "Why this deal is perfect for you?"
+msgstr ""

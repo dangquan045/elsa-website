@@ -5,7 +5,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: lokalise.com\n"
 "Project-Id-Version: web-django\n"
-"PO-Revision-Date: 2024-07-09 02:45\n"
+"PO-Revision-Date: 2024-11-15 03:28\n"
 "Last-Translator: lokalise.com\n"
 "Language-Team: lokalise.com\n\n"
 "Language: de\n"
@@ -58,7 +58,6 @@ msgstr "Gutschein %(voucher)s wurde eingelöst. Wenn Sie Unterstützung benötig
 msgid "Voucher %(voucher)s does not exist"
 msgstr "Dieser Gutscheincode %(voucher)s existiert nicht."
 
-#, fuzzy
 msgid "Invalid Code"
 msgstr "Ungültiger Code"
 
@@ -81,7 +80,6 @@ msgstr "Ungültige E-Mail-Adresse"
 msgid "Only humans allowed!"
 msgstr "NUR MENSCHEN ERLAUBT!"
 
-#, fuzzy
 msgid "A link to download your data has been sent to your email"
 msgstr "Ein Link zum Herunterladen Ihrer Daten wurde an Ihre E-Mail gesendet."
 
@@ -105,7 +103,6 @@ msgstr "Information fehlt"
 msgid "Please confirm you are not a robot"
 msgstr "Bitte bestätigen Sie, dass Sie kein Roboter sind"
 
-#, fuzzy
 msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
 msgstr "Vielen Dank für Ihre Einreichung. Bitte überprüfen Sie Ihre E-Mails und folgen Sie den Anweisungen, um einen kostenlosen Gutschein zu erhalten."
 
@@ -117,7 +114,6 @@ msgstr "Diese E-Mail hat bereits einen Gutschein erhalten. Sie können keinen we
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr "Dieses Telefon hat bereits einen Gutschein erhalten. Sie können keinen weiteren erhalten. Danke!"
 
-#, fuzzy
 msgid "Your email is invalid!"
 msgstr "Ihre E-Mail ist ungültig!"
 
@@ -300,7 +296,6 @@ msgstr "Personalisiertes Lernprogramm, das es Lernenden ermöglicht, sich mit nu
 msgid "Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch."
 msgstr "Eigene Spracherkennungstechnologie, unter den Top 5 der Künstlichen Intelligenz Apps eingestuft, die genau erkennen kann, wo Sie sich auf der Ebene einzelner Laute, Intonation, Rhythmus und Tonhöhe verbessern müssen."
 
-#, fuzzy
 msgid "6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience."
 msgstr "Über 6.000 spannende Übungen zum Üben, die sich über 40 beliebte Themen erstrecken, einschließlich Arbeit & Geschäft. Alle Lektionen sind spielerisch gestaltet für ein unterhaltsames Lernerlebnis."
 
@@ -444,7 +439,6 @@ msgstr "ICH LIEBE ES!"
 msgid "Amazing technology"
 msgstr "ERSTAUNLICHE TECHNOLOGIE"
 
-#, fuzzy
 msgid "I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way."
 msgstr "Ich dachte immer, mein Englisch <br> sei gut, aber als ich ELSA ausprobierte, <br> wurde mir klar, wie schlecht mein Englisch wirklich war. <br> Ich mag ELSA, weil es mir hilft, <br> mein Englisch deutlich <br> auf angenehme Weise zu verbessern."
 
@@ -544,6 +538,7 @@ msgstr "PRO-MITGLIEDSCHAFTEN"
 msgid "For Business"
 msgstr "FÜR GESCHÄFT"
 
+#, fuzzy
 msgid "Languages:"
 msgstr "Sprachen:"
 
@@ -582,11 +577,9 @@ msgstr "Datenschutz"
 msgid "Newsletter"
 msgstr "NEWSLETTER"
 
-#, fuzzy
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr "Bitte geben Sie Ihre E-Mail-Adresse ein, wenn Sie Updates zu unserem Fortschritt erhalten möchten. Wir werden Ihnen niemals Spam senden."
 
-#, fuzzy
 msgid " Your Email "
 msgstr "Ihre E-Mail"
 
@@ -919,14 +912,12 @@ msgstr "Willkommen! Melden Sie sich jetzt an, um mit dem Lernen zu beginnen!"
 msgid "Sign up with facebook"
 msgstr "Mit Facebook anmelden"
 
-#, fuzzy
 msgid "Your name"
 msgstr "Ihr Name"
 
 msgid "Your email"
 msgstr "Ihre E-Mail"
 
-#, fuzzy
 msgid "Confirm your email"
 msgstr "Bestätigen Sie Ihre E-Mail"
 
@@ -1483,10 +1474,6 @@ msgid "Get %(discount)s%% off <br>Lifetime membership!"
 msgstr "Erhalten Sie %(discount)s%% Rabatt <br>auf die lebenslange Mitgliedschaft!"
 
 #, fuzzy
-msgid "\n                            <p>\n                                After completing payment transaction, Elsa team would send you a confirmation email\n                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                            </p>\n                            <p>\n                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                regularly.\n                            </p>\n                            "
-msgstr "Nach Abschluss der Zahlungstransaktion wird das Elsa-Team Ihnen innerhalb von 24 Stunden (außer am Wochenende/Feiertag) eine Bestätigungs-E-Mail mit einem 'Aktivierungscode' senden, um die ELSA-Anwendung weiterhin zu nutzen. Bitte denken Sie daran, Ihr POSTFACH/SPAM regelmäßig zu überprüfen."
-
-#, fuzzy
 msgid "1st Annual Membership"
 msgstr "1. Jahresmitgliedschaft"
 
@@ -1593,10 +1580,6 @@ msgstr "ELSA PRO Paket für 1 Tag"
 #, fuzzy
 msgid "Purchase 1-day pack"
 msgstr "1-TAGES-PACK KAUFEN"
-
-#, fuzzy
-msgid "\n                                <p>\n                                    After completing payment transaction, Elsa team would send you a confirmation email\n                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                    <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                                </p>\n                                <p>\n                                    Please remember to check your <span\n                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                    regularly.\n                                </p>\n                            "
-msgstr "Nach Abschluss der Zahlungstransaktion wird das Elsa-Team Ihnen innerhalb von 24 Stunden (außer an Wochenenden/Feiertagen) eine Bestätigungs-E-Mail mit einem 'Aktivierungscode' senden, um die Nutzung der ELSA-Anwendung fortzusetzen. Bitte denken Sie daran, Ihr POSTFACH/SPAM regelmäßig zu überprüfen."
 
 #, fuzzy
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
@@ -2440,7 +2423,6 @@ msgstr "Diese E-Mail-Adresse ist bereits mit einem Facebook-Konto verknüpft. Bi
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
 msgstr "Das Passwort muss aus mindestens acht Zeichen bestehen und mindestens einen Großbuchstaben, eine Zahl oder ein Sonderzeichen wie @!&#34;#$&#37;&'()*+,-./:;<=>? enthalten."
 
-#, fuzzy
 msgid "User update failed."
 msgstr "AKTUALISIERUNG DES BENUTZERS FEHLGESCHLAGEN."
 
@@ -2789,7 +2771,6 @@ msgstr "Über %(number_format)s Lektionen sind in den 22 Schlüsselkompetenzen o
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr "Verbessern Sie Ihre Aussprache mit ELSA Pro"
 
-#, fuzzy
 msgid "© %(year)s ELSA. All Rights Reserved"
 msgstr "© %(year)s ELSA. Alle Rechte vorbehalten."
 
@@ -2884,11 +2865,9 @@ msgstr ""
 msgid "CVC"
 msgstr "CVC"
 
-#, fuzzy
 msgid "Your payment didn"
 msgstr "Ihre Zahlung wurde nicht abgeschlossen."
 
-#, fuzzy
 msgid "Start your free %(trial_days)s days"
 msgstr "Starten Sie Ihre kostenlose %(trial_days)s Tage"
 
@@ -2947,7 +2926,6 @@ msgstr "Speech Analyzer ist ein KI-gestützter Konversations-Englisch-Fluency-Co
 msgid "CLICK TO<br>ACCESS"
 msgstr "KLICKEN SIE ZUM<br>ZUGRIFF"
 
-#, fuzzy
 msgid "HURRY UP!"
 msgstr "BEEIL DICH!"
 
@@ -2960,7 +2938,6 @@ msgstr "Von Lernenden weltweit"
 msgid "Why ELSA Premium?"
 msgstr "Warum ELSA Premium?"
 
-#, fuzzy
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
 msgstr "Mein Englischlehrer hat mir diese App empfohlen. Ich habe sie ausprobiert und sie funktioniert wirklich! Meine Aussprache war sehr schlecht. Nachdem ich die App benutzt habe, stelle ich fest, dass sich meine Sprechfähigkeit von Tag zu Tag verbessert. Danke, Team!"
 
@@ -3241,7 +3218,6 @@ msgstr "SPRACHEN"
 msgid "By signing up, you agree tonour terms of service."
 msgstr "Durch die Anmeldung stimmen Sie unseren Nutzungsbedingungen zu."
 
-#, fuzzy
 msgid "Do you have a voucher code? Redeem it here."
 msgstr "Haben Sie einen Gutscheincode? Lösen Sie ihn hier ein."
 
@@ -3337,6 +3313,12 @@ msgstr "Zugang zum Vorbereitungskurs für den US-Staatsbürgerschaftstest"
 msgid "NEW"
 msgstr "NEU"
 
+msgid "us-citizenship-test-preparation-course"
+msgstr "Zugang zum Vorbereitungskurs für den US-Staatsbürgerschaftstest"
+
+msgid "After completing the payment transaction, the Elsa team would send you a confirmation email with an 'activation code' within 24 hours (except weekends/holidays) to continue using the ELSA application. Please remember to check your MAILBOX/SPAM regularly."
+msgstr "Nach Abschluss der Zahlungstransaktion wird das Elsa-Team Ihnen innerhalb von 24 Stunden (außer am Wochenende/Feiertag) eine Bestätigungs-E-Mail mit einem 'Aktivierungscode' senden, um die ELSA-Anwendung weiterhin zu nutzen. Bitte denken Sie daran, Ihr POSTFACH/SPAM regelmäßig zu überprüfen."
+
 msgid "ELSA Pro Lifetime"
 msgstr "ELSA Pro Lebenslang"
 
@@ -3345,3 +3327,7 @@ msgstr "Konversationspaket"
 
 msgid "What’s in it for you?"
 msgstr "Was ist für Sie drin?"
+
+#, fuzzy
+msgid "Why this deal is perfect for you?"
+msgstr ""
