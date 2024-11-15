@@ -221,7 +221,8 @@
 .pricing-boxes { 
     margin-bottom: 60px!important;
     justify-content: center;
-    width: 1024px;
+    max-width: 1024px;
+    margin: 0 auto;
 }
 #countdown {
     position: relative!important;
