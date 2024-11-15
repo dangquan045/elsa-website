@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
-msgstr "現在サービスは利用できません！ご不便をおかけして申し訳ありません。後でもう一度試してください。"
+msgstr "サービスは利用できません！ご不便をおかけして申し訳ございません。 後でもう一度試してください。"
 
 #, fuzzy
 msgid "Sorry, we can not find your account, please try again later!"
@@ -23,6 +23,7 @@ msgstr "お客様のアカウントが見つかりません。後日、もう一
 msgid "Fail to login with facebook, please try again!"
 msgstr "Facebookでのログインに失敗しました、もう一度お試しください。"
 
+#, fuzzy
 msgid "Missing email or password"
 msgstr "メールアドレスまたはパスワードが不明"
 
@@ -30,19 +31,21 @@ msgstr "メールアドレスまたはパスワードが不明"
 msgid "Email already exists. Please sign in."
 msgstr "このメールはすでに存在しています。サインインしてください。"
 
+#, fuzzy
 msgid "Please try again without special characters in your password."
 msgstr "パスワードに特殊文字を使用しないで、もう一度お試しください。"
 
+#, fuzzy
 msgid "Losing session, please login again!"
 msgstr "セッションが終了しました。もう一度ログインしてください。"
 
 #, fuzzy
 msgid "Invalid captcha"
-msgstr ""
+msgstr "無効なCAPTCHA"
 
 #, fuzzy
 msgid "Missing voucher"
-msgstr ""
+msgstr "バウチャーがありません"
 
 #, fuzzy
 msgid "Guest user are not allowed to perform this action, please login again!"
@@ -56,6 +59,7 @@ msgstr "最近、クーポンコードを利用しました。別のクーポン
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "コード %(voucher)s は無効または期限切れです。"
 
+#, fuzzy
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 msgstr "バウチャー %(voucher)s は利用されました。サポートが必要な場合は、support@elsanow.io までご連絡ください。"
 
@@ -70,475 +74,523 @@ msgstr "無効なコード"
 msgid "Invalid email/password"
 msgstr "メールアドレスまたはパスワードが無効です"
 
+#, fuzzy
 msgid "Welcome to Elsa!"
 msgstr "エルサへようこそ!"
 
 #, fuzzy
 msgid "Missing email"
-msgstr ""
+msgstr "メールアドレスがありません"
 
+#, fuzzy
 msgid "Invalid Email Address"
 msgstr "メールアドレスが無効です"
 
 #, fuzzy
 msgid "Only humans allowed!"
-msgstr ""
+msgstr "人間のみ許可!"
 
 #, fuzzy
 msgid "A link to download your data has been sent to your email"
-msgstr ""
+msgstr "データをダウンロードするためのリンクがあなたのメールに送信されました。"
 
 #, fuzzy
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
-msgstr ""
+msgstr "アカウントは正常に削除されました。気が変わった場合は、再度サインアップしてください。"
 
 #, fuzzy
 msgid "Your account was not deleted. Please try again."
-msgstr ""
+msgstr "アカウントは削除されていません。もう一度お試しください。"
 
+#, fuzzy
 msgid "Wrong number! Please try again!"
 msgstr "電話番号が違います。再度、ご確認ください"
 
+#, fuzzy
 msgid "Lack of information"
 msgstr "全ての情報を入力してください"
 
+#, fuzzy
 msgid "Please confirm you are not a robot"
 msgstr "ロボットの操作ではないことを確認してください"
 
 msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
 msgstr "フォームの送信ありがとうございました。メールを確認し、指示に従って無料クーポンを取得してください。"
 
+#, fuzzy
 msgid "This email already got a voucher. You can not get more with it. Thanks!"
 msgstr "このメールアドレスはすでに使用されています。クーポンは１アカウントに付き、１回の発行です"
 
+#, fuzzy
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr "この携帯電話はすでに使用されております。クーポンを取得しています。クーポンは１携帯番号に付き、１回の発行です。"
 
 msgid "Your email is invalid!"
 msgstr "無効なメールアドレスです"
 
+#, fuzzy
 msgid "Your phone is invalid!"
 msgstr "無効な携帯番号です"
 
+#, fuzzy
 msgid "Server Error"
 msgstr "サーバーエラーです。大変、ご迷惑をおかけしております。お手数ですが、しばらく時間を置いてから、再度操作していただけますようお願いいたします。"
 
 #, fuzzy
 msgid "English"
-msgstr ""
+msgstr "英語"
 
 #, fuzzy
 msgid "表示言語"
-msgstr ""
+msgstr "表示言語"
 
 #, fuzzy
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "ベトナム語"
 
 #, fuzzy
 msgid "bahasa Indonesia"
-msgstr ""
+msgstr "インドネシア語"
 
 #, fuzzy
 msgid "ภาษาไทย Thailand"
-msgstr ""
+msgstr "タイ語 タイ"
 
 #, fuzzy
 msgid "Indian"
-msgstr ""
+msgstr "インド"
 
 #, fuzzy
 msgid "Español"
-msgstr ""
+msgstr "スペイン語"
 
 #, fuzzy
 msgid "Brazilian"
-msgstr ""
+msgstr "ブラジル語"
 
 #, fuzzy
 msgid "Portuguese"
-msgstr ""
+msgstr "ポルトガル語"
 
 #, fuzzy
 msgid "American"
-msgstr ""
+msgstr "アメリカン"
 
+#, fuzzy
 msgid "^career/"
 msgstr "^career/"
 
+#, fuzzy
 msgid "^faq/"
 msgstr "^faq/"
 
+#, fuzzy
 msgid "^introduce/"
 msgstr "introduce/"
 
+#, fuzzy
 msgid "^contact"
 msgstr "^contact/"
 
+#, fuzzy
 msgid "^contact/"
 msgstr "^contact/"
 
+#, fuzzy
 msgid "^product-b2b/"
 msgstr "^product-b2b/"
 
+#, fuzzy
 msgid "^product-learn-english-elsa-speak/"
 msgstr "^product-learn-english-elsa-speak/"
 
+#, fuzzy
 msgid "^products/"
 msgstr "^product-b2b/"
 
 #, fuzzy
 msgid "Documentation"
-msgstr ""
+msgstr "ドキュメンテーション"
 
+#, fuzzy
 msgid "Change password"
 msgstr "パスワードを入力してください。"
 
+#, fuzzy
 msgid "Log out"
 msgstr "ログイン"
 
 #, fuzzy
 msgid "B2B Solution"
-msgstr ""
+msgstr "B2Bソリューション"
 
+#, fuzzy
 msgid "About us"
 msgstr "ELSAについて"
 
 #, fuzzy
 msgid "REQUEST A DEMO"
-msgstr ""
+msgstr "デモをリクエスト"
 
 #, fuzzy
 msgid "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
-msgstr ""
+msgstr "英語をあなたのビジネスの成長の妨げに<br/>しないでください！"
 
 #, fuzzy
 msgid "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-in-1 English training solution."
-msgstr ""
+msgstr "収益、生産性、および人材能力を向上させる<br/>ELSAの3-in-1英語トレーニングソリューションで。"
 
 #, fuzzy
 msgid "Request A Demo"
-msgstr ""
+msgstr "デモをリクエスト"
 
 #, fuzzy
 msgid "Did you know"
-msgstr ""
+msgstr "ご存知でしたか"
 
 #, fuzzy
 msgid "English training is a smart investment in career development and business growth!"
-msgstr ""
+msgstr "英語トレーニングはキャリア開発とビジネス成長への賢明な投資です！"
 
 #, fuzzy
 msgid "ENGLISH TRAINING IS NOT EASY!"
-msgstr ""
+msgstr "英語のトレーニングは簡単ではありません！"
 
 #, fuzzy
 msgid "Is your company facing any of these challenges?"
-msgstr ""
+msgstr "貴社はこれらの課題のいずれかに直面していますか？"
 
 #, fuzzy
 msgid "Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?"
-msgstr ""
+msgstr "従業員は英語の読み書きがまあまあですが、<br>英語の口頭での<br>コミュニケーションに苦労していますか？"
 
 #, fuzzy
 msgid "Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities."
-msgstr ""
+msgstr "生産性の低下、効果的でないコミュニケーション、ビジネスチャンスの損失につながります。"
 
 #, fuzzy
 msgid "Is there a large number of <br>employees that require <br>English training?<br><br>"
-msgstr ""
+msgstr "英語研修が必要な<br>従業員は多いですか？<br><br>"
 
 #, fuzzy
 msgid "Resulting in high Training & <br>Development costs or leaving <br>many employees untrained."
-msgstr ""
+msgstr "結果として高い研修・開発コストがかかるか、多くの従業員が未研修のままになります。"
 
 #, fuzzy
 msgid "Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?"
-msgstr ""
+msgstr "職場関連の文脈で、<br>従業員が英語スキルをどれだけ<br>学んだり向上させたりしたかを<br>評価するのは難しいですか？"
 
 #, fuzzy
 msgid "Resulting in difficulty in measuring <br>ROI of Training & Development."
-msgstr ""
+msgstr "その結果、トレーニングおよび開発の <br>ROI 測定が困難になります。"
 
 #, fuzzy
 msgid "EXPERIENCE A UNIQUE"
-msgstr ""
+msgstr "ユニークな体験を"
 
 #, fuzzy
 msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
-msgstr ""
+msgstr "ELSAの3-IN-1 B2Bソリューションを使用した<br/>英語トレーニング方法"
 
 #, fuzzy
 msgid "1. Elsa Pro"
-msgstr ""
+msgstr "1. Elsa Pro"
 
 #, fuzzy
 msgid "Mobile learning. Anytime, anywhere"
-msgstr ""
+msgstr "モバイル学習。いつでも、どこでも"
 
 #, fuzzy
 msgid "Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!"
-msgstr ""
+msgstr "パーソナライズされた学習カリキュラムで、毎日たった10分の練習で学習者が向上できます！"
 
 #, fuzzy
 msgid "Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch."
-msgstr ""
+msgstr "独自の音声認識技術で、個々の音、イントネーション、リズム、ピッチのレベルで改善が必要な正確な箇所を特定できる、トップ5人工知能アプリにランクされています。"
 
-#, fuzzy
 msgid "6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience."
-msgstr ""
+msgstr "仕事とビジネスを含む40の人気トピックをカバーする6,000以上の魅力的な練習問題。すべてのレッスンはゲーム化されており、楽しい学習体験ができます。"
 
 #, fuzzy
 msgid "It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S."
-msgstr ""
+msgstr "効果的です！ELSAでの27時間は、アメリカの大学の1セメスターのスピーキングと発音のコースに相当します。"
 
 #, fuzzy
 msgid "2. Company Dashboard"
-msgstr ""
+msgstr "会社のダッシュボード"
 
 #, fuzzy
 msgid "Live progress updates of each employee,"
-msgstr ""
+msgstr "各従業員の進捗状況のライブアップデート"
 
 #, fuzzy
 msgid "each department, and the whole company"
-msgstr ""
+msgstr "各部門と全社"
 
 #, fuzzy
 msgid "It’s easy to track the learning progress of your employees."
-msgstr ""
+msgstr "従業員の学習進捗を追跡するのは簡単です。"
 
 #, fuzzy
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months."
-msgstr ""
+msgstr "3-6ヶ月後に発音スキルと自信が大幅に向上します。"
 
 #, fuzzy
 msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
-msgstr ""
+msgstr "9-12ヶ月後に話す流暢さとコミュニケーション能力が大幅に向上します。"
 
 #, fuzzy
 msgid "3. Customized Content"
-msgstr ""
+msgstr "カスタマイズされたコンテンツ"
 
 #, fuzzy
 msgid "Vocabulary and speaking lessons <br >tailored to your business needs"
-msgstr ""
+msgstr "ビジネスニーズに合わせた語彙とスピーキングのレッスン"
 
 #, fuzzy
 msgid "Co-create learning modules for your company with our <br>world-class linguists."
-msgstr ""
+msgstr "当社の世界クラスの言語学者と一緒に貴社の学習モジュールを共同作成しましょう。"
 
 #, fuzzy
 msgid "Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable to <br>their daily work context."
-msgstr ""
+msgstr "従業員が日常の業務コンテキストに適用可能な語彙と表現を学ぶことで、追加のアドバンテージを提供します。"
 
 #, fuzzy
 msgid "ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE THEIR SPOKEN ENGLISH"
-msgstr ""
+msgstr "ELSAは、世界の101カ国からの500万人の学習者が <br/>話す英語を向上させるお手伝いをすることを誇りに思っています"
 
 #, fuzzy
 msgid "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
-msgstr ""
+msgstr "2016年 Reimagine Education が選ぶ<br>「最優秀デジタル<br>学習アプリ」受賞"
 
 #, fuzzy
 msgid "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
-msgstr ""
+msgstr "Top 5 <br>最高の人工知能アプリ <br>(Research Snipersによる)"
 
 #, fuzzy
 msgid "Featured app on <br>Apple’s App Store <br>in 30+ countries"
-msgstr ""
+msgstr "30カ国以上で<br>AppleのApp Storeで<br>注目のアプリ"
 
 #, fuzzy
 msgid "Winner of <br>SXSWEdu Launch 2016"
-msgstr ""
+msgstr "2016年 <br>SXSWEdu Launch の勝者"
 
 #, fuzzy
 msgid "Invested by Gradient Ventures - <br>Google’s AI fund"
-msgstr ""
+msgstr "Gradient Venturesによる投資 - <br>GoogleのAIファンド"
 
 #, fuzzy
 msgid "#1 Education App <br>on ProductHunt"
-msgstr ""
+msgstr "#1 教育アプリ <br>ProductHuntで"
 
 #, fuzzy
 msgid "HEAR FROM"
-msgstr ""
+msgstr "からの声"
 
 #, fuzzy
 msgid "OUR CLIENTS AND USERS"
-msgstr ""
+msgstr "私たちのクライアントとユーザー"
 
 #, fuzzy
 msgid "ELSA not only makes the students' pronunciation"
-msgstr ""
+msgstr "ELSAは生徒の発音をただ向上させるだけではありません"
 
 #, fuzzy
 msgid "about learning pronunciation but also saves"
-msgstr ""
+msgstr "発音の学習だけでなく、時間も節約します"
 
 #, fuzzy
 msgid "teacher's time on correcting the students"
-msgstr ""
+msgstr "生徒を訂正する先生の時間"
 
 #, fuzzy
 msgid "pronunciation homework."
-msgstr ""
+msgstr "発音の宿題"
 
 #, fuzzy
 msgid "Le Thi Ngoc Diem"
-msgstr ""
+msgstr "レー・ティー・ンゴック・ディエム"
 
 #, fuzzy
 msgid "Probably the most useful application of"
-msgstr ""
+msgstr "おそらく最も有用なアプリケーションの"
 
 #, fuzzy
 msgid "machine learning that I have ever seen apart from the ones"
-msgstr ""
+msgstr "私が見た中で最も優れた機械学習、それ以外のものを除いて"
 
 #, fuzzy
 msgid "related to learning. People can now practice"
-msgstr ""
+msgstr "学習者は今、発音練習ができるようになりました"
 
 #, fuzzy
 msgid "their pronunciation at home and receive"
-msgstr ""
+msgstr "自宅での発音練習を受けています"
 
 #, fuzzy
 msgid "a detailed feedback on what they need to improve."
-msgstr ""
+msgstr "改善が必要な点についての詳細なフィードバック。"
 
+#, fuzzy
 msgid "Lovely, trendy and perfect partner."
 msgstr "頼もしい完璧なパートナー"
 
+#, fuzzy
 msgid "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
 msgstr "モバイルアプリでもここまで手軽に効率よく英会話を学べたのは今回が初めてです。ありがとう、ELSA!"
 
+#, fuzzy
 msgid "Bao Thinh"
 msgstr "バオ・ティンさん"
 
+#, fuzzy
 msgid "I LOVE IT!"
 msgstr "大好き！"
 
+#, fuzzy
 msgid "Amazing technology"
 msgstr "卓越した技術"
 
-#, fuzzy
 msgid "I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way."
-msgstr ""
+msgstr "私はいつも自分の英語が<br>上手だと思っていましたが、ELSAを試してみて<br>自分の英語がいかに悪いかを実感しました。<br>ELSAが楽しい方法で<br>大幅に英語を改善するのを助けてくれるので<br>好きです。"
 
 #, fuzzy
 msgid "OUR TRUSTED"
-msgstr ""
+msgstr "私たちの信頼できる"
 
 #, fuzzy
 msgid "PARTNERS & CLIENTS"
-msgstr ""
+msgstr "パートナー & クライアント"
 
 #, fuzzy
 msgid "Ready to grow your business outcomes and make a breakthrough in English language training?"
-msgstr ""
+msgstr "ビジネスの成果を向上させ、英語トレーニングでブレークスルーを達成する準備はできていますか？"
 
 #, fuzzy
 msgid "Anyone can speak English!"
-msgstr ""
+msgstr "誰でも英語を話せます！"
 
 #, fuzzy
 msgid "Follow us"
-msgstr ""
+msgstr "フォローしてください"
 
 #, fuzzy
 msgid "US"
-msgstr ""
+msgstr "アメリカ合衆国"
 
 #, fuzzy
 msgid "Vietnam"
-msgstr ""
+msgstr "ベトナム"
 
 #, fuzzy
 msgid "Portugal"
-msgstr ""
+msgstr "ポルトガル"
 
 #, fuzzy
 msgid "India"
-msgstr ""
+msgstr "インド"
 
+#, fuzzy
 msgid "Product"
 msgstr "製品"
 
+#, fuzzy
 msgid "Company"
 msgstr "企業情報"
 
+#, fuzzy
 msgid "Contact"
 msgstr "お問い合わせ"
 
+#, fuzzy
 msgid "FAQs"
 msgstr "FAQs"
 
+#, fuzzy
 msgid "Careers"
 msgstr "採用情報"
 
+#, fuzzy
 msgid "English Learning"
 msgstr "英語学習"
 
+#, fuzzy
 msgid "Daily Conversations"
 msgstr "日常会話"
 
+#, fuzzy
 msgid "Listening"
 msgstr "聞いている"
 
+#, fuzzy
 msgid "Speaking"
 msgstr "話し中"
 
+#, fuzzy
 msgid "ELSA Speak"
 msgstr "ELSAスピーク"
 
+#, fuzzy
 msgid "News - promotion"
 msgstr "ニュース-プロモーション"
 
+#, fuzzy
 msgid "News"
 msgstr "ニュース"
 
+#, fuzzy
 msgid "Promotion"
 msgstr "昇進"
 
+#, fuzzy
 msgid "Features and New Updates"
 msgstr "機能と新しいアップデート"
 
+#, fuzzy
 msgid "Pro Memberships"
 msgstr "PRO会員"
 
+#, fuzzy
 msgid "For Business"
 msgstr "ビジネス用"
 
+#, fuzzy
 msgid "Languages:"
 msgstr "表示言語"
 
 #, fuzzy
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
-msgstr ""
+msgstr "勤務時間 (GMT+7): 09:00 AM - 18:00 PM (月曜日 - 金曜日)"
 
+#, fuzzy
 msgid "Office in Vietnam:"
 msgstr "VNのオフィス"
 
+#, fuzzy
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
 
+#, fuzzy
 msgid "Home"
 msgstr "HOME"
 
+#, fuzzy
 msgid "Terms"
 msgstr "利用規約"
 
+#, fuzzy
 msgid "Contact us"
 msgstr "お問い合わせ"
 
+#, fuzzy
 msgid "Blogs"
 msgstr "ブログ"
 
+#, fuzzy
 msgid "Privacy"
 msgstr "個人情報保護方針"
 
+#, fuzzy
 msgid "Newsletter"
 msgstr "ニュースレター"
 
@@ -550,234 +602,300 @@ msgstr "Eメール"
 
 #, fuzzy
 msgid "ELSA © 2018 All rights reserved"
-msgstr ""
+msgstr "ELSA © 2018 全著作権所有"
 
+#, fuzzy
 msgid "Keep Learning with ELSA"
 msgstr "ELSAと共に英語を学び、そして成長しよう"
 
+#, fuzzy
 msgid "Free access to English language app for K-12 students"
 msgstr " "
 
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
 msgstr "ELSAの設立以来のミッションの一つは、いかなる時でも、生徒のみなさんの英会話学習を支援する、ということです。試験に合格するため、仕事にのため、オンラインで世界中にお友達を作りたいなど、目的は様々ですが、あなたの目標達成をサポートするために、出来る限りのことをするという強い決心があります。"
 
+#, fuzzy
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
 msgstr "学校が閉鎖され、教育が中断され続ける中、私たちは、すべての小学生、中学生、高校生にELSA PROを無料で提供していきます。こんな大変な時期だからこそ、私たちがコミュニティに貢献できる価値が何であるかを熟考し、大胆に行動に移すべきだと感じたのです。"
 
+#, fuzzy
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
 msgstr "学生のみなさまは、自身やご家族のメールアドレスを使用して、ELSA PROをご利用することができます。"
 
+#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
 msgstr "教育者の方で、学生のためにELSA PROへの無料アクセスをご希望の方は、support@elsanow.io までご連絡ください。"
 
+#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
 msgstr "教育者の方で、学生のためにELSA PROへの無料アクセスをご希望の方は、<a href=\"%(teach_google_form)s\"  target=\"_blank\">support@elsanow.io</a> までご連絡ください。"
 
 #, fuzzy
 msgid "Let's #Keeplearning together"
-msgstr ""
+msgstr "一緒に #Keeplearning しよう"
 
+#, fuzzy
 msgid "Request free ELSA PRO access"
 msgstr "ELSA PROへの無料アクセスに登録する"
 
+#, fuzzy
 msgid "New to ELSA?"
 msgstr "ELSAとは？"
 
+#, fuzzy
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
 msgstr "ELSAは、英語学習者が、より綺麗な発音で自信を持って話せるように、「ピンポイントで発音改善」を提案するAIを搭載したアプリです。いつでもどこからでもアクセスでき、自宅での遠隔学習に最適です。詳しくは紹介ビデオをご覧ください。"
 
+#, fuzzy
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
 msgstr "Google Play もしくは Apple の App Store から ELSA アプリをダウンロードして無料レッスンをお楽しみください。"
 
+#, fuzzy
 msgid "Discover Your Proficiency Level"
 msgstr "今の発音のレベルを判定して、レッスンを自動作成"
 
+#, fuzzy
 msgid "Take an assessment test to find your English pronunciation level."
 msgstr "簡単な発音テストを受け、自分の英語の発音レベルを確認します。"
 
+#, fuzzy
 msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
 msgstr "テストの結果を元に、あなたにカスタマイズされた学習プランがお楽しみできます。"
 
+#, fuzzy
 msgid "Learn with <br>Thousands of Lessons"
 msgstr "1600以上の英会話レッスンで学ぼう"
 
+#, fuzzy
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
 msgstr "厄介な<b>R</b>の発音矯正をしたり、レストランで注文するような日常英会話の練習をしてみませんか？"
 
+#, fuzzy
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
 msgstr "40以上の異なるトピックをカバーする1,600以上のレッスンにアクセスできます。"
 
+#, fuzzy
 msgid "ELSA will help you be conversational in no time! "
 msgstr "ELSAを使えば、あっという間に綺麗な発音で会話ができるようになります!"
 
+#, fuzzy
 msgid "Practice with Specific Feedback"
 msgstr "あなたの発音の改善ポイントが具体的にわかります"
 
+#, fuzzy
 msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
 msgstr "過去にテクノロジーアワードを獲得した音声認識AIが、数秒以内に具体的な発音改善ポイントを提案します。 日々の練習で、正しい発音の復習や、正確な発音を生み出す舌や口の動きが確認できる動画などを活用しながら、 ネイティブスピーカーのような発音で喋れるようになります"
 
+#, fuzzy
 msgid "The secret to success is never giving up and practicing with meaningful feedback!"
 msgstr "成功の秘訣は、１にギブアップしないこと。２に、自分で確認しながら、効果的な発音練習を繰り返し実践することです"
 
+#, fuzzy
 msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
 msgstr "世界的な課題に直面した時に、私たちが、いかに国境を超えて相互に結びついているか、そして、異文化コミュニケーションがいかに重要であるかを教えてくれます。その会話の輪の中に参加できることをお手伝いする。それが、ELSAの存在意義なのです"
 
+#, fuzzy
 msgid "ELSA hopes you and your loved ones stay safe and healthy."
 msgstr "そして、最後に。ステイセーフ！あなたとあなたの家族が健康でありますように。"
 
+#, fuzzy
 msgid "We will get through this and come out stronger."
 msgstr "みんなでこの困難を乗り越えれば、さらに強くなるはずです"
 
+#, fuzzy
 msgid "Thank you for joining “Keep learning with ELSA”"
 msgstr "ELSAと一緒に学ぶ “のプログラムにご参加いただきありがとうございました。”"
 
+#, fuzzy
 msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
 msgstr "キャンペーンは終了しましたが、引き続き、無料でダウンロードでき、最新の音声認識技術を使った数千回のレッスンを楽しむことができます。"
 
+#, fuzzy
 msgid "We wish you and your family safe and sound!"
 msgstr "先を見通しづらい状況につき、引き続きご自愛ください。"
 
+#, fuzzy
 msgid "Keep Learning English with ELSA!"
 msgstr "ELSAと共に英語を学び、そして成長しよう"
 
+#, fuzzy
 msgid "Thank you for your interest in ELSA! Please submit your information to receive a free ELSA Pro account through June 30, 2020. After submitting this form, you will receive an email from ELSA with your ELSA PRO activation code within 24 hours (excluding weekends) - please be sure to check your spam folder!"
 msgstr "AI搭載の英会話アプリELSAに、ご興味をお持ちいただきありがとうございます! 2020年6月30日までのELSA PRO無料キャンペーンに参加するために、必要な登録情報を記入しお送りください。このフォームを送信後、通常１営業日以内に、ELSAからクーポン・アクティベーションコードを記載したメールが届きます。"
 
+#, fuzzy
 msgid "- For K-12 students: please use your school email address. For elementary school students, please have a parent sign up using their email address and your school name."
 msgstr "- もし、中高校生の学生の方で、学校のメールアドレスをお持ちの方は、学校のメールアドレスをご利用ください。お持ちでない場合は、保護者の方のメールアドレスと学校名を使ってサインアップしてください。"
 
+#, fuzzy
 msgid "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university \".edu\" email address and we will get back to you."
 msgstr "- 大学生でELSA Proへの無料アクセスをご希望の方は、大学の「.edu」メールアドレスをフォームにご記入ください。"
 
+#, fuzzy
 msgid "Thanks for learning with ELSA!"
 msgstr "ご質問などは、support@elsanow.io まで、お問い合わせください。<br>ELSAと一緒に英会話をどこでも勉強しよう！"
 
+#, fuzzy
 msgid "Required"
 msgstr "必須"
 
+#, fuzzy
 msgid "Student Name"
 msgstr "おなまえ"
 
+#, fuzzy
 msgid "School Name"
 msgstr "学校名"
 
+#, fuzzy
 msgid "Parent Name (if elementary school student)"
 msgstr "保護者名"
 
+#, fuzzy
 msgid "Email Address"
 msgstr "メールアドレス"
 
+#, fuzzy
 msgid "Phone number"
 msgstr "電話番号"
 
+#, fuzzy
 msgid "Grade Level"
 msgstr "学校区分"
 
+#, fuzzy
 msgid "Elememetary School"
 msgstr "小学校"
 
+#, fuzzy
 msgid "Middle School"
 msgstr "中学校"
 
+#, fuzzy
 msgid "High School"
 msgstr "高校"
 
+#, fuzzy
 msgid "Other (College)"
 msgstr "その他(大学、専門学校)"
 
 #, fuzzy
 msgid "Proof of enrollment - please submit a photo of your student ID"
-msgstr ""
+msgstr "在籍証明 - 学生証の写真を提出してください"
 
 #, fuzzy
 msgid "Select Image"
-msgstr ""
+msgstr "画像を選択"
 
 #, fuzzy
 msgid "How did you hear about us?"
 msgstr "その他(大学、専門学校)"
 
+#, fuzzy
 msgid "Social Media"
 msgstr "SNS"
 
+#, fuzzy
 msgid "Friend / classmate referral"
 msgstr "友人・知人"
 
+#, fuzzy
 msgid "Google search"
 msgstr "Google/Yahoo検索"
 
+#, fuzzy
 msgid "Online article or website"
 msgstr "オンラインの記事"
 
+#, fuzzy
 msgid "Other"
 msgstr "その他"
 
+#, fuzzy
 msgid "Submit"
 msgstr "送信"
 
+#, fuzzy
 msgid "Check Information"
 msgstr "フォームの確認"
 
+#, fuzzy
 msgid "Phone number is not in correct format!"
 msgstr "電話番号の形式が正しくありません"
 
+#, fuzzy
 msgid "Email is not in correct format!"
 msgstr "メールアドレスの形式が正しくありません"
 
 #, fuzzy
 msgid "You forgot to upload image!"
-msgstr ""
+msgstr "画像のアップロードを忘れました！"
 
+#, fuzzy
 msgid "You forgot to check Captcha!"
 msgstr "Captcha(画像認証)を確認してください"
 
+#, fuzzy
 msgid "You forgot "
 msgstr "無効な"
 
 #, fuzzy
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
+#, fuzzy
 msgid "Re-check"
 msgstr "再確認する"
 
+#, fuzzy
 msgid "Are you sure to input information correctly?"
 msgstr "全て正しい情報を入力しましたか？"
 
+#, fuzzy
 msgid "Success"
 msgstr "フォームが無事に送信されました"
 
 #, fuzzy
 msgid "Ok"
-msgstr ""
+msgstr "OK"
 
+#, fuzzy
 msgid "Verify your phone number and get the activation code for ELSA app"
 msgstr "携帯番号の認証後、ELSAのアクティベーションコードが発行されます"
 
+#, fuzzy
 msgid "A verification code is sent to your phone, please fill it here and submit."
 msgstr "携帯電話に確認コードが送られてきますので、ここに記入して送信してください"
 
+#, fuzzy
 msgid "Verification code"
 msgstr "確認コード"
 
+#, fuzzy
 msgid "Warning"
 msgstr "ご確認ください"
 
+#, fuzzy
 msgid "Please fill your sms verification number"
 msgstr "携帯認証番号を記入してください"
 
+#, fuzzy
 msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
 msgstr "あなたの友達もElsaで英語を練習しています。さっそくはじめましょう！"
 
+#, fuzzy
 msgid "users"
 msgstr "ユーザー"
 
+#, fuzzy
 msgid "lessons covered"
 msgstr "習得済みレッスン"
 
+#, fuzzy
 msgid "users rating"
 msgstr "ユーザー評価"
 
+#, fuzzy
 msgid "ELSA - Your virtual pronunciation coach"
 msgstr "ELSA - あなただけのバーチャル発音矯正コーチ"
 
@@ -789,18 +907,24 @@ msgstr "Facebookでログイン"
 
 #, fuzzy
 msgid "Email"
-msgstr ""
+msgstr "メール"
 
 #, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
+#, fuzzy
+msgid "Forgot your password?"
+msgstr "パスワードをお忘れですか？"
+
+#, fuzzy
 msgid "Log In"
 msgstr "ログイン"
 
 msgid "Sign Up"
 msgstr "サインアップ"
 
+#, fuzzy
 msgid "Welcome! Sign up now to start learning!"
 msgstr "ようこそ。今すぐ登録して、学習を始めましょう。"
 
@@ -811,27 +935,30 @@ msgid "Your name"
 msgstr "氏名"
 
 msgid "Your email"
-msgstr "あなたのメールアドレス"
+msgstr "メールアドレス"
 
 msgid "Confirm your email"
 msgstr "メールアドレスの確認"
 
 msgid "Your password"
-msgstr "あなたのパスワード"
+msgstr "パスワード"
 
+#, fuzzy
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
 msgstr "ご登録いただくと、当社の<a href=\"/terms\">利用規約</a>に同意したものとみなされます。"
 
+#, fuzzy
 msgid "Send"
 msgstr "送信"
 
 #, fuzzy
 msgid "Email didn't match. Please try again."
-msgstr ""
+msgstr "メールが一致しません。もう一度お試しください。"
 
 msgid "Enter your credit card information"
 msgstr "クレジットカード情報を入力してください"
 
+#, fuzzy
 msgid "Why do we ask for your payment now?"
 msgstr "支払いを今する理由"
 
@@ -845,11 +972,13 @@ msgid "Name (as appears on your card)"
 msgstr "名前（カードに記載されている名前）"
 
 msgid "Card details"
-msgstr "カードの詳細"
+msgstr "カード詳細"
 
+#, fuzzy
 msgid "Start My Free 7 Day Trial"
 msgstr "7日間の無料トライアルを開始する"
 
+#, fuzzy
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "%(price)s 定期的に発生する料金は、<span class=\"pro-date\"></span> から自動的に適用されます。無料トライアル期間が終了する前であれば、いつでも『購読と支払いの設定』からキャンセルすることができます。『 %(days)s 日間の無料トライアルを開始する』をクリックすると、当社の利用規約に同意し、この定期的な支払いを承認したことになります。"
 
@@ -865,31 +994,29 @@ msgstr "英語スピーキング力を向上させるための最適な方法"
 
 #, fuzzy
 msgid "Your subscription is not created successfully yet. Please try again later."
-msgstr ""
+msgstr "あなたのサブスクリプションはまだ成功して作成されていません。後で再試行してください。"
 
 #, fuzzy
 msgid "Your payment didn't go through. Please try a different payment method or try again later."
-msgstr ""
+msgstr "お支払いが完了しませんでした。別の支払い方法をお試しいただくか、後ほど再度お試しください。"
 
 #, fuzzy
 msgid "We are processing your order. Please take the time to download the app to your device."
-msgstr ""
+msgstr "ご注文を処理中です。デバイスにアプリをダウンロードする時間を取ってください。"
 
-#, fuzzy
 msgid "You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now."
-msgstr ""
+msgstr "[ELSA Pro]へのアクセスが正常に許可されました。<br/>アプリをダウンロードして、今すぐ練習を始めましょう。"
 
 #, fuzzy
 msgid "You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now."
-msgstr ""
+msgstr "ELSA Proへのアクセスが可能になりました。<br/>ギフトコードについては、受信トレイを確認してください。<br/>アプリを開いて、今すぐ練習を始めましょう。"
 
-#, fuzzy
 msgid "CLICK TO<br>DOWNLOAD"
-msgstr ""
+msgstr "クリックして<br>ダウンロード"
 
 #, fuzzy
 msgid "ELSA - Redeem Your Voucher!"
-msgstr ""
+msgstr "ELSA - バウチャーを利用してください！"
 
 #, fuzzy
 msgid "Have a voucher? Redeem it here!"
@@ -899,282 +1026,361 @@ msgstr "クーポンコードをお持ちですか？こちらからご利用く
 msgid "Voucher Code: "
 msgstr "クーポンコード:"
 
+#, fuzzy
 msgid "Enter your code here"
 msgstr "コードを入力してください。"
 
+#, fuzzy
 msgid "Redeem"
 msgstr "交換する"
 
+#, fuzzy
 msgid "World's Best English<br/>Pronunciation App"
 msgstr "世界で最も優れた<br/>英語発音矯正アプリ"
 
+#, fuzzy
 msgid "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology."
 msgstr "英会話レッスンをもっと手軽に楽しく。人工知能を駆使した技術で発音の改善に役立つヒントがすぐにもらえます。"
 
+#, fuzzy
 msgid "Who we are"
 msgstr "私たちについて"
 
+#, fuzzy
 msgid "ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities."
 msgstr "ELSA Corp. はサンフランシスコで発足した将来性のあるスタートアップでエンジニアのオフィスをリスボンに構えています。私たちのビジョンは、誰にでも将来やキャリアの為に自信を持って外国語を話してもらうことです。"
 
+#, fuzzy
 msgid "Meet Our Team"
 msgstr "スタッフ紹介"
 
+#, fuzzy
 msgid "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs experience in international ops Engagement Manager, Booz & Co"
 msgstr "MBAとM.Ed/スタンフォード大学<br/> Booz & Coにてインターナショナル・オペレーション・エンゲージメントマネージャーとして８年就任した後、アプリケーション・アウトソーシングのエージェンシーを共同で立ち上げる。"
 
+#, fuzzy
 msgid "PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a senior Speech Scientist at Telefonica research"
 msgstr "音声処理の分野で博士号取得。経験は15年以上、100以上の小論文を執筆。<br/> 以前はテレフォニカ・リサーチにてシニア音声科学者として従事。"
 
+#, fuzzy
 msgid "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international cultures and startups."
 msgstr "MS Electrical Engineering/スタンフォード大学 <br/>エンジニアリングにおける記事を30本以上執筆。以前はGoogleのプロジェクト・マネジャー。<br/>YCombinatorにても経験を積む。国際文化やスタートアップについてブログも書いている。"
 
+#, fuzzy
 msgid "PhD in Audio Processing<br/> Passionate about humane applications of machine learning. Book worm and devoted yoga practitioner"
 msgstr "音声情報処理における博士号をもつ。<br/> 人道的な機械学習の応用に夢中。 <br/>ヨガに熱心な本の虫でもある。"
 
+#, fuzzy
 msgid "PhD in Speech Processing / University of Coimbra. Interested in language learning and proficiency assessment. Has a mean slice serve, less mean at board games"
 msgstr "博士号(音声処理)/コインブラ大学言語学習とその上達に興味を持つ。鋭いスライスサーブを打つがボードゲームではそうでもない。"
 
+#, fuzzy
 msgid "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 minutes"
 msgstr "応用統計学/リスボン大学 <br/> Mozillaに使われるFrappe Recommendationエンジンを共同製作。<br/>２分間近く息をらせる。"
 
 #, fuzzy
 msgid "MSc in Software Engineering from the Technical University of Vienna.<br/> 15yrs of experience in IT.<br/> Published a book on Python in 2002."
-msgstr ""
+msgstr "ウィーン工科大学でソフトウェアエンジニアリングの修士号を取得。<br/> IT分野で15年の経験。<br/> 2002年にPythonについての本を出版。"
 
+#, fuzzy
 msgid "BE Information Technology at Cochin University. 7+yrs experience in developing android apps. Love helping people | executive member of a charity organization"
 msgstr "BE Information Technology/コチン科学技術大学。Android向けアプリを7年以上開発。人助けが好きでチャリティー団体の執行メンバーも勤めている。"
 
+#, fuzzy
 msgid "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
 msgstr "MSc Comp Sci/バークベックカレッジ(ロンドン大学)。人工技能に夢中なソフトウエア開発者。7年で、4ヵ国の6都市に住んだことがある。"
 
+#, fuzzy
 msgid "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer"
 msgstr "BE Computer Science/コチン科学技術大学 <br/>5以上の経験を持つ熱心なAndroid開発者。音楽が好きなテクノロジー冒険者。"
 
+#, fuzzy
 msgid "World-leading speech recognition expert<br/> PhD Speech Recognition (Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
 msgstr "世界有数の音声認識エキスパート<br/> 音声認識(博士号)/ケンブリッジ大学<br/> ジョンズホプキンズ大学教授<br/>KALDI製作者"
 
+#, fuzzy
 msgid "World-class accent reduction coach<br/> 35+ yrs training executives and Hollywood stars. Founder of International Dialects of English Archive"
 msgstr "世界的な発音矯正コーチ<br/> 35年以上に渡りハリウッドスターや経営者をトレーニング。International Dialects of English Archiveの設立者。"
 
+#, fuzzy
 msgid "Our Culture"
 msgstr "私たちの社風"
 
+#, fuzzy
 msgid "Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and even code and products add up to something greater than simply the sum of each part. It spills over and invigorates us."
 msgstr "社風や文化は捉えがたいものですが、私たちの様々な価値観、人間性、行動、言葉、更にはプログラミングのコードや製品なども掛け合わせることにより、今までになかった可能性を見いだせると信じています。"
 
+#, fuzzy
 msgid "Join the Elsa team"
 msgstr "ELSAで働きませんか？"
 
+#, fuzzy
 msgid "Open Positions"
 msgstr "募集要項"
 
 #, fuzzy
 msgid "JOB TITLE"
-msgstr ""
+msgstr "職名"
 
 #, fuzzy
 msgid "DEPARTMENT"
-msgstr ""
+msgstr "部門"
 
 #, fuzzy
 msgid "LOCATION"
-msgstr ""
+msgstr "位置"
 
 #, fuzzy
 msgid "Hotline:"
-msgstr ""
+msgstr "ホットライン:"
 
+#, fuzzy
 msgid "Your Full Name"
 msgstr "氏名"
 
+#, fuzzy
 msgid "Your Phone Number"
 msgstr "電話番号"
 
+#, fuzzy
 msgid "Message"
 msgstr "メッセージ"
 
+#, fuzzy
 msgid "I am a teacher or manager of a school"
 msgstr "私は学校の教師・職員です。"
 
+#, fuzzy
 msgid "What can we help you with?"
 msgstr "こんにちは。なにかお困りですか？"
 
+#, fuzzy
 msgid "Download app"
 msgstr "アプリをダウンロード"
 
+#, fuzzy
 msgid "We help people to improve your English pronunciation instantly with ELSA!"
 msgstr "ELSAが英語発音の上達をお手伝い！"
 
+#, fuzzy
 msgid "Your Personal Virtual<br/> Pronunciation Coach"
 msgstr "あなただけのバ<br/>ーチャル発音矯正コーチ"
 
+#, fuzzy
 msgid "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
 msgstr "ネイティブスピーカーのようにスムーズではっきりとした英語を自信を持って話せるようになりましょう。"
 
+#, fuzzy
 msgid "Artificial Intelligence<br/>technology."
 msgstr "人工<br/>知能"
 
+#, fuzzy
 msgid "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps."
 msgstr "人工知能を駆使したアプリの中でもトップ５に入る最先端の音声認識技術"
 
+#, fuzzy
 msgid "users <br> all over the world"
 msgstr "<br>世界中のユーザー"
 
+#, fuzzy
 msgid "Enabling 1.5 billion global English learners to increase language fluency."
 msgstr "世界各国1.5兆人の英語学習を可能に"
 
+#, fuzzy
 msgid "pronounce <br/> more clearly"
 msgstr "以上がはっき<br/>りと発音できるように"
 
+#, fuzzy
 msgid "Instant and precise feedbacks on every sound you make"
 msgstr "あなたの発音の正確さを一瞬で判断します。"
 
+#, fuzzy
 msgid " Free interactive pronunciation dictionary"
 msgstr "無料で使える対話型の発音辞書"
 
+#, fuzzy
 msgid "speak <br/> more easily"
 msgstr "以上が気軽<br/>に話せるように"
 
+#, fuzzy
 msgid " fun lessons"
 msgstr "以上の楽しいレッスン"
 
+#, fuzzy
 msgid "Learn common idioms in English"
 msgstr "英語でよく使われる慣用語なども学習"
 
+#, fuzzy
 msgid "feel more <br/> confident"
 msgstr "自信<br/>がつく"
 
+#, fuzzy
 msgid "See instant improvement with 10 minute practice daily"
 msgstr "毎日たった10分の練習で成果を実感"
 
+#, fuzzy
 msgid "Gain confidence to grab opportunities in life and career"
 msgstr "自信をつけて新たなチャンスやキャリアを掴もう"
 
+#, fuzzy
 msgid "New Feature"
 msgstr "新機能"
 
+#, fuzzy
 msgid "For Schools and Companies"
 msgstr "学校法人向け"
 
+#, fuzzy
 msgid "Give your employees or your students the fluency to succeed. ELSA is now available for your businesses and schools. Your employees or students can learn anytime, anywhere. Track their learning progress in real-time from your organization’s dashboard."
 msgstr "次の成功へ繋がる英会話力を生徒や社員へ〜ELSAが学校や企業でも利用いただけるようになりました。英会話をいつでも手軽に学べるだけではなく、法人アカウントのダッシュボードからは進歩状況もリアルタイムで確認することができます。"
 
+#, fuzzy
 msgid "Learn more"
 msgstr "もっと詳しく知る"
 
+#, fuzzy
 msgid "What our users are saying"
 msgstr "ユーザーの声"
 
+#, fuzzy
 msgid "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
 msgstr "卓越した技術で言語学習に革命を。音声認識があなたの発音と正しい発音を比較します。"
 
 #, fuzzy
 msgid "Vinh Pham"
-msgstr ""
+msgstr "ヴィン・ファム"
 
+#, fuzzy
 msgid "Google Play Store"
 msgstr "Google Play ストア"
 
+#, fuzzy
 msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
 msgstr "モバイルアプリでもここまで手軽に効率よく英会話を学べたのは今回が初めてです。ありがとう、ELSA!"
 
+#, fuzzy
 msgid "Digital Media Specialist"
 msgstr "Nestleのデジタルメディア・スペシャリスト"
 
+#, fuzzy
 msgid "I love it!"
 msgstr "最高！"
 
+#, fuzzy
 msgid "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
 msgstr "ELSAは本当に最高のアプリです。ELSAのレッスンで英会話スキルが日々上達するのが実感できます！"
 
+#, fuzzy
 msgid "Mai Nguyen"
 msgstr "マイ・ニューイェンさん"
 
+#, fuzzy
 msgid "Brand Manager, P&G"
 msgstr "P&Gのブランドマネージャー"
 
+#, fuzzy
 msgid "pronounced <br/> more clearly"
 msgstr "以上がはっき<br/>りと発音できるように"
 
+#, fuzzy
 msgid "more <br/> confident"
 msgstr "自信<br/>がつく"
 
+#, fuzzy
 msgid "Learning English has never been<br/> this interesting."
 msgstr "英会話レッスンがこれま<br/>で以上に楽しめるように。"
 
+#, fuzzy
 msgid "Register now"
 msgstr "今すぐ登録"
 
+#, fuzzy
 msgid "Learn to English clearly, fluently, and confidently like your own mother tongue."
 msgstr "Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ của mình"
 
+#, fuzzy
 msgid "Neutral American English Pronunciation"
 msgstr "一般アメリカ英語の発音"
 
+#, fuzzy
 msgid "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology."
 msgstr "先進的な音声認識技術を駆使したELSAは、標準的な一般アメリカ英語を学ぶ上で、世界で最も優れた発音コーチです。"
 
+#, fuzzy
 msgid "Free Assessment Test"
 msgstr "無料発音診断テスト"
 
+#, fuzzy
 msgid "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'."
 msgstr "これまでにない的確さであなたの英会話レベルを診断。ELSAが 'schwa' や、'dipthong'など練習が必要な箇所を特定します。"
 
+#, fuzzy
 msgid " Most Practical Topics and "
 msgstr "の実用的なトピックに"
 
+#, fuzzy
 msgid " Fun Lessons"
 msgstr "以上の楽しいレッスン"
 
+#, fuzzy
 msgid "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
 msgstr "よく使われる慣用句、表現、日常会話、さらには口説き文句までをELSAがレッスン。"
 
 #, fuzzy
 msgid "Upgrade to ELSA PRO"
-msgstr ""
+msgstr "ELSA PRO にアップグレード"
 
 #, fuzzy
 msgid "72 HOUR FLASH SALE!"
-msgstr ""
+msgstr "72時間限定セール！"
 
 #, fuzzy
 msgid "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
-msgstr ""
+msgstr "<span class=\"text-success\">ELSA PRO</span> でより上手に英語を話す"
 
+#, fuzzy
 msgid "Hurry! Offer expires in"
 msgstr "お急ぎください！もうすぐ終了"
 
 msgid "Hours"
 msgstr "時間"
 
+#, fuzzy
 msgid "Minutes"
 msgstr "分"
 
+#, fuzzy
 msgid "Seconds"
 msgstr "秒"
 
 msgid "Discount"
 msgstr "割引"
 
+#, fuzzy
 msgid "Favorite pack"
 msgstr "オススメのプラ"
 
+#, fuzzy
 msgid "ELSA PRO <br>pack for lifetime"
 msgstr "ELSA PRO ライフタイム会員"
 
+#, fuzzy
 msgid "Purchase lifetime pack"
 msgstr "生涯プランの購入"
 
+#, fuzzy
 msgid "Elsa dictionary"
 msgstr "ELSA辞書"
 
+#, fuzzy
 msgid "Lessons' contents are updated constantly"
 msgstr "レッスン内容の自動更新・追加"
 
+#, fuzzy
 msgid "lessons"
 msgstr "以上の楽しいレッスン"
 
+#, fuzzy
 msgid "ELSA PRO <br>pack for 1-year"
 msgstr "ELSA PRO ライフタイム会員"
 
@@ -1186,202 +1392,223 @@ msgstr "ELSA PRO 年間会員"
 msgid "%(number)s+ lessons"
 msgstr "37個のトピックスを含むレッスンが%(number)s+以上"
 
+#, fuzzy
 msgid "Learn English 100%% more effectively with ELSA PRO"
 msgstr "ELSA PROで、もっと効率的に英語を学ぼう！"
 
 #, fuzzy
 msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
-msgstr ""
+msgstr "ELSA PROで、<span class=\"font-weight-semibold\">言葉をより上手に発音</span>するお手伝いをし、人々に<span class=\"font-weight-semibold\">より理解される</span>ようになり、より多くの<span class=\"font-weight-semibold\">自信</span>を持つことができます。"
 
+#, fuzzy
 msgid "Upgrade now"
 msgstr "今すぐアップグレード"
 
+#, fuzzy
 msgid "Functions"
 msgstr "関数"
 
 msgid "Free"
 msgstr "無料"
 
+#, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
 msgid "Lessons"
 msgstr "レッスン"
 
+#, fuzzy
 msgid "Pronounce<br /> more clearly"
 msgstr "より明確に<br/>発音する"
 
+#, fuzzy
 msgid "Easier<br /> to talk"
 msgstr "話しやすい"
 
+#, fuzzy
 msgid "More confident"
 msgstr "自信<br/>がつく"
 
 #, fuzzy
 msgid "Practice your pronunciation more easily,<br />100%% accurately with Elsa Speak"
-msgstr ""
+msgstr "発音をもっと簡単に練習しましょう。<br />Elsa Speakで100%%正確に"
 
+#, fuzzy
 msgid "Elsa Speak"
 msgstr "ELSAスピーク"
 
 #, fuzzy
 msgid "Support"
-msgstr ""
+msgstr "サポート"
 
 #, fuzzy
 msgid "Activate Elsa code"
-msgstr ""
+msgstr "エルサのコードを有効にする"
 
 #, fuzzy
 msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
-msgstr ""
+msgstr "支払い取引を完了した後、ELSAチームは24時間以内（週末/祝日を除く）に「アクティベーションコード」を含む確認メールを送信し、ELSAアプリケーションの使用を続けることができます。"
 
 #, fuzzy
 msgid "Please remember to check your MAILBOX/ SPAM regularly."
-msgstr ""
+msgstr "メールボックス/スパムを定期的に確認することを忘れないでください。"
 
+#, fuzzy
 msgid "Select the ELSA PRO package"
 msgstr "ELSA PROへの無料アクセスに登録する"
 
+#, fuzzy
 msgid "ELSA PRO pack for lifetime"
 msgstr "ELSA PRO ライフタイム会員"
 
+#, fuzzy
 msgid "Saving"
 msgstr "スーパー割引"
 
+#, fuzzy
 msgid "ELSA PRO pack for 1-year"
 msgstr "ELSA PRO パック 1 年間"
 
 #, fuzzy
 msgid "Pay with PayPal"
-msgstr ""
+msgstr "PayPalで支払う"
 
+#, fuzzy
 msgid "Please don't refresh the page after you make your purchase"
 msgstr "購入後はページを更新しないでください"
 
+#, fuzzy
 msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr " "
 
 #, fuzzy
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
-msgstr ""
+msgstr "<strong class=\"free-membership\">一回限りの%(discount)s%%オフ</strong> ELSA Pro ライフタイムメンバーシップ！<br><strong class=\"free-membership\">最初の300人の幸運なユーザー</strong>のみに提供されます！"
 
 #, fuzzy
 msgid "One-time offer<br> for the first 300 users!"
-msgstr ""
+msgstr "一度限りのオファー<br> 最初の300ユーザーのための!"
 
+#, fuzzy
 msgid "ELSA Pro Lifetime membership"
 msgstr "ELSA PRO: ライフタイム会員"
 
 #, fuzzy
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
-msgstr ""
+msgstr "%(discount)s%% オフ <br>終身会員権!"
 
 #, fuzzy
-msgid "\n                            <p>\n                                After completing payment transaction, Elsa team would send you a confirmation email\n                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                            </p>\n                            <p>\n                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                regularly.\n                            </p>\n                            "
-msgstr ""
-
 msgid "1st Annual Membership"
 msgstr "PRO会員"
 
+#, fuzzy
 msgid "2nd Annual Membership"
 msgstr "PRO会員"
 
 #, fuzzy
 msgid "1 year free"
-msgstr ""
+msgstr "1年間無料"
 
 #, fuzzy
 msgid "Total billed today"
-msgstr ""
+msgstr "本日の請求合計"
 
 #, fuzzy
 msgid "Plus applicable taxes"
-msgstr ""
+msgstr "適用税金別途"
 
 #, fuzzy
 msgid "Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak"
-msgstr ""
+msgstr "発音をもっと簡単に練習しましょう<br/>Elsa Speakで100%正確に"
 
+#, fuzzy
 msgid "Buy 1 year, Get 1 year Free"
 msgstr "年間メンバーシップを一つ購入して、もう一つタダでゲット"
 
+#, fuzzy
 msgid "Give the gift of ELSA Pro"
 msgstr "ELSA Proメンバーシップのプレゼント"
 
 #, fuzzy
 msgid "Limited Time Only!"
-msgstr ""
+msgstr "期間限定!"
 
+#, fuzzy
 msgid "2 annual ELSA Pro membership"
 msgstr "ELSA PRO: 2年会員"
 
 #, fuzzy
 msgid "claim my gift"
-msgstr ""
+msgstr "私のギフトを請求する"
 
 #, fuzzy
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Annual membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
-msgstr ""
+msgstr "<strong class=\"free-membership\">一回限りの%(discount)s%%オフ</strong> ELSA Pro 年間メンバーシップ！<br><strong class=\"free-membership\">最初の300人の幸運なユーザーにのみ</strong>提供されます！"
 
+#, fuzzy
 msgid "ELSA Pro Annual membership"
 msgstr "ELSA PRO: 1年会員"
 
 #, fuzzy
 msgid "Get %(discount)s%% off <br>Annual membership!"
-msgstr ""
+msgstr "%(discount)s%% オフ <br>年間メンバーシップ！"
 
+#, fuzzy
 msgid "ELSA PRO pack for one year"
 msgstr "ELSA PRO ライフタイム会員"
 
 #, fuzzy
 msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
-msgstr ""
+msgstr "あなたの英会話を向上させましょう <br/><span class=\"text-success\">ELSA PRO</span>で"
 
+#, fuzzy
 msgid "ELSA dictionary"
 msgstr "ELSA辞書"
 
 #, fuzzy
 msgid "Constantly updated lesson content"
-msgstr ""
+msgstr "常に更新されるレッスン内容"
 
 #, fuzzy
 msgid "Activate ELSA code"
-msgstr ""
+msgstr "ELSAコードを有効にする"
 
 #, fuzzy
 msgid "GET ELSA PRO"
-msgstr ""
+msgstr "ELSA PROを購入"
 
+#, fuzzy
 msgid "Practice your pronunciation"
 msgstr "の方が発音を改善できました"
 
 #, fuzzy
 msgid "improve your accuracy with ELSA PRO"
-msgstr ""
+msgstr "ELSA PROで精度を向上させましょう"
 
+#, fuzzy
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr " "
 
+#, fuzzy
 msgid "ELSA PRO pack for 1-month"
 msgstr "ELSA PRO ライフタイム会員"
 
+#, fuzzy
 msgid "Purchase 1-month pack"
 msgstr "ELSA PRO 年間会員"
 
+#, fuzzy
 msgid "ELSA PRO pack for 1-day"
 msgstr "ELSA PRO ライフタイム会員"
 
+#, fuzzy
 msgid "Purchase 1-day pack"
 msgstr "ELSA PRO 年間会員"
 
 #, fuzzy
-msgid "\n                                <p>\n                                    After completing payment transaction, Elsa team would send you a confirmation email\n                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                    <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                                </p>\n                                <p>\n                                    Please remember to check your <span\n                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                    regularly.\n                                </p>\n                            "
-msgstr ""
-
-#, fuzzy
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
-msgstr ""
+msgstr "発音の練習をもっと簡単に、<br/>Elsa Speakで100%% 正確に"
 
 msgid "Days"
 msgstr "日"
@@ -1396,90 +1623,91 @@ msgid "Features"
 msgstr "特徴"
 
 msgid "ELSA Free"
-msgstr "ELSA無料版"
+msgstr "ELSAフリー"
 
 msgid "ELSA Pro"
 msgstr "ELSAプロ"
 
+#, fuzzy
 msgid "Ad-Free to Stay Focuses on Your Learning"
-msgstr "広告なしで英語学習に集中できる"
+msgstr "広告なしで学習に集中"
 
 msgid "Detailed Analysis of Your Speaking Score"
 msgstr "スピーキングスコアの詳細な分析"
 
 msgid "Daily Customized Coaching Program"
-msgstr "毎日カスタマイズされる指導プログラム"
+msgstr "毎日のカスタマイズされたコーチングプログラム"
 
 msgid "Track Your Progress and Achievements"
-msgstr "英語の学習状況や学習成果の把握が可能"
+msgstr "進捗状況と成果を追跡"
 
 msgid "ELSA Pro Benefits"
-msgstr "ELSAプロの利点"
+msgstr "ELSAプロのメリット"
 
 msgid "Make faster progress with full access to the latest and greatest from ELSA"
-msgstr "ELSAの最新・最高の機能をフル活用してぐんぐん上達"
+msgstr "ELSAの最新かつ最高の機能にフルアクセスして,より速く進歩しましょう"
 
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
-msgstr "英語の発音をマスターするために必要な22の主要なスキルに編成された7,100以上のレッスンを作成しました。私たちのチームは常により多くのレッスンを開発しています!"
+msgstr "英語の発音を習得するために必要な,22の重要なスキルにまとめられた7,100以上のレッスンを作成しました。また,私たちのチームは常により多くのレッスンを開発しています！"
 
 msgid "Ad-Free"
-msgstr "無料"
+msgstr "広告無し"
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
-msgstr "あなたの時間は貴重です。ELSA Proの広告なしの体験は,集中力を維持し,レッスンをより速く完了するのに役立ちます。"
+msgstr "あなたの時間は貴重です。ELSAプロの広告なしの体験は,集中力を維持し,レッスンをより速く完了するのに役立ちます。"
 
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
-msgstr "ELSA プロ では、あなたのスピーキングの「強み」と「弱み」を知ることができます。またELSAのAI技術を活用し、改善すべくスキルを素早く特定し、効率よく理想の発音を手に入れることができます。"
+msgstr "ELSAプロを使用すると,自分のスピーキングの長所と短所についての深い洞察が得られます。私たちのAIテクノロジーを活用することで,改善が必要な主な領域を迅速に特定できるようになります。"
 
 msgid "Daily Customized Learning Plans"
-msgstr "あなたに合ったコーチングプログラム"
+msgstr "毎日のカスタマイズされた学習プラン"
 
 msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELSA delivers a customized learning plan developed uniquely for you to help you make progress quickly."
-msgstr "常にELSAはあなたの英語の発音を分析しています。毎日あなた専用の学習プランを提供し、効果的に、且つ効率的に学習を続けることが可能です。"
+msgstr "ELSAはあなたの英語の発音を常に見直しています。ELSA は学習者が迅速に上達できるよう,独自に開発されたカスタマイズされた学習プランを毎日提供します。"
 
 msgid "Track Your Progress"
 msgstr "進捗状況を追跡"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
-msgstr "ELSAはあなたの学習進捗状況を記録しているので、どれだけ進歩したかを確認することができます。自分でも驚くほどの速さで成長らせるかもしれません。"
+msgstr "ELSAは進捗状況を追跡するので,どこまで到達したかを確認できます。あなた自身の成長の速さに驚くかもしれません。"
 
 msgid "Anybody can speak English confidently"
-msgstr "誰でも自信を持って英語を話すことができます。"
+msgstr "誰でも自信を持って英語を話せるようになります"
 
 msgid "I never thought I would be able to get rid of my strong Chinese accent... Then I discovered this app. It helped me identify issues with my pronunciation that I was not aware of... There’s already a vast improvement with my speech."
-msgstr "英語を喋っている時に、自分の強い中国語のアクセントを消すことはできないと思っていました。そんな時にこのアプリに出会いました。自分では気づけない発音の問題点を指摘してくれます。おかげで私の話し方は大幅に改善されています。"
+msgstr "まさか,自分の強い中国語なまりを克服できるとは思ってもいませんでした。そんな時にこのアプリを見つけましたのです。ELSAは,私が気づいていなかった自分の発音の問題を特定するのに役立ちました。私の英語のスピーキングはすでに大幅に改善されています。"
 
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
 msgstr "このアプリが大好きです。英語を流暢に話せるようになり、強い訛りを直すのに役立ちました。3ヶ月間使っただけで、自分の上達がはっきりとわかります。Google翻訳を使って話しても、85％の確率で正しく翻訳され、以前よりもスムーズに多くのことができるようになりました。"
 
 msgid "This app is great. I’m that person that NEVER writes reviews. It’s that good... Amazing easy interface for everyday use, and great discounts; I bought the full version for a year. God bless you developers ❤️"
-msgstr "このアプリは素晴らしいです。いつもは絶対にレビューは書かないのですが、つい書いてしまうほどに良いアプリだと思います。アプリの操作は簡単で、毎日スキマ時間に使えますし、割引もありがたいです。アプリ開発者の皆様にとても感謝しています ❤️"
+msgstr "このアプリは素晴らしいです。私は普段は決してレビューを書かない人間です。そのくらい素晴らしいアプリなんです。毎日の使用に適した驚くほど簡単なインターフェースで,大幅な割引でお得に利用できます。私は1年間のフルバージョンを購入しました。開発者のみなさんに神のご加護がありますように❤️"
 
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speaking skill improves day by day. Thank you team!"
-msgstr "英語の先生がこのアプリを勧めてくれて使いましたが、本当に効果がありました。以前の私の発音は、独特の訛りが強かったのですが、このアプリを使用した後は、訛りも改善され日に日に成長しているのが実感できます。本当にありがとうございます。"
+msgstr "英語の先生が私にこのアプリを勧めてくれました。試してみましたが,本当に効果がありました！それまで私の発音はとても下手でしたが,アプリを使用してからスピーキングスキルが日に日に向上していることに気づきました。ELSAの開発チームに感謝します！"
 
 msgid "Join millions speaking English more confidently with ELSA"
-msgstr "ELSAの何百万ものユーザーに仲間入りし,もっと自信を持って英語を話せるようになりましょう"
+msgstr "ELSAを使用して,より自信を持って英語を話す何百万人もの人たちに加わりましょう"
 
 msgid "Average rating"
 msgstr "平均評価"
 
 msgid "On iOS and Google Play"
-msgstr "iOSおよびGoogle Playにて"
+msgstr "iOSおよびGoogle Play"
 
 msgid "The best way to improve your English speaking skills"
-msgstr "英語スピーキング力を向上させるための最適な方法"
+msgstr "英語のスピーキングスキルを向上させる最良の方法"
 
-#, fuzzy
 msgid "Copyright ©2021 ELSA, All rights reserved"
-msgstr ""
+msgstr "著作権 ©2021 ELSA、全ての権利を保有"
 
 msgid "Let's improve your <br>English pronunciation instantly!"
-msgstr "英語の発音を今すぐ改善しよう！"
+msgstr "英語の発音を<br>すぐに上達させましょう！"
 
 msgid "Claim your gift and improve your English pronunciation instantly!"
-msgstr "この特典を使って、より綺麗な英語の発音を手に入れよう！"
+msgstr "ギフトを受け取って,すぐに英語の発音を上達させましょう！"
 
+#, fuzzy
 msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\nRedeem it before it expires in ..."
 msgstr "<b> %(coupon_price)s </b>円分のお得なクーポンがあなたのアカウントに付与されています。</br>"
 "有効期限が切れる前に是非ご利用ください ..."
@@ -1494,7 +1722,7 @@ msgid "Lessons <span class=\"desktop-inline\">Covering 44 English Language Sound
 msgstr "<span class=\"desktop-inline\">44種類の英語の発音と様々なトピックを扱う</span>レッスン。"
 
 msgid "Limited"
-msgstr "一部のみ"
+msgstr "制限"
 
 msgid "Progress Tracking"
 msgstr "進捗状況の確認"
@@ -1506,22 +1734,22 @@ msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 ke
 msgstr "英語の発音を身につけるために必要な22の大切なスキルを網羅した%(elsa_info.number_of_lessons)s以上のレッスン。新しいレッスンも定期的に追加。"
 
 msgid "Ad-Free Experience"
-msgstr "広告ゼロで利用可能"
+msgstr "広告なしの体験"
 
 msgid "Detailed Speech Analysis"
-msgstr "高精度な音声分析"
+msgstr "詳細なスピーチ分析"
 
 msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
-msgstr "私たちのAIテクノロジーは,あなたのスピーキングの長所と短所を把握し,改善のための最も重要な分野を特定することができます。"
+msgstr "私たちのAIテクノロジーは,あなたのスピーキングの長所と短所をに関する洞察を提供することで,改善のための最も重要な領域を特定することができます。"
 
 msgid "Customized Learning Plans"
-msgstr "学習プランを個別にカスタマイズ"
+msgstr "カスタマイズされた学習プラン"
 
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
-msgstr "あなたの英語力を常に分析しながら、毎日の学習プランを個別にカスタマイズ。あなただけのレッスンプランを構築します。"
+msgstr "私たちはあなたの英語の発音を常に再評価し,迅速な上達に役立つカスタマイズされた学習プランを毎日提供します。"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
-msgstr "進捗状況を把握できるので、あなたの英語レベルがどのように成長しているかをリアルタイムで把握できます。成長の早さに驚くかも？"
+msgstr "ELSAは進捗状況を追跡するので,どこまで到達したかを確認できます。自分自身成長の早さに驚くかもしれません。"
 
 msgid "ELSA by the Numbers"
 msgstr "数字で見るELSA"
@@ -1542,7 +1770,7 @@ msgid "Based on learners who use ELSA for 10 minutes a day for three months."
 msgstr "ELSAを1日10分,3ヶ月間使用した学習者を基準とする。"
 
 msgid "Stars"
-msgstr "スター"
+msgstr "星"
 
 msgid "Average Rating"
 msgstr "平均評価"
@@ -1578,7 +1806,7 @@ msgid "Try 7-day ELSA Pro for free"
 msgstr "ELSAプロを7日間無料で試してみる。"
 
 msgid "Start your subscription"
-msgstr "サブスクリプションを開始"
+msgstr "サブスクリプションを開始する"
 
 msgid "Claim Your Special Offer"
 msgstr "特別オファーを利用"
@@ -1593,13 +1821,13 @@ msgid "Subscribe"
 msgstr "サブスクライブ"
 
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "<span class=\"date\"></span> から %(price)s の定期的な料金が自動的に適用されます。 次回の請求日まではいつでもキャンセルできます。「サブスクライブ」をクリックすると,<a href=\"https://elsaspeak.com/terms\"> 利用規約 </a> に同意し,この定期的な請求を承認したことになります。 "
+msgstr "<span class=\"date\"></span> から %(price)s の定期的な料金が自動的に適用されます。 次回の請求日まではいつでもキャンセルできます。「サブスクライブ」をクリックすると,<a href=\"https://elsaspeak.com/terms\">利用規約</a> に同意し,この定期的な料金の請求を承認したことになります。 "
 
 msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
 msgstr "サブスクリプションのキャンセルについては,トライアル最終日の24時間前までに <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> までご連絡ください。"
 
 msgid "You already had an account as <span id=\"uemail\"></span>. Do you want to continue with this?"
-msgstr "すでに <span id=\"uemail\"></span> というアカウントをお持ちです。このまま続けますか？"
+msgstr "すでに <span id=\"uemail\"></span> というアカウントをお持ちです。このアカウントで続けますか？"
 
 msgid "No"
 msgstr "いいえ"
@@ -1607,9 +1835,8 @@ msgstr "いいえ"
 msgid "Yes"
 msgstr "はい"
 
-#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "確認"
 
 msgid "This field is required."
 msgstr "この項目は必須です。"
@@ -1619,7 +1846,7 @@ msgstr "少なくとも {0} 文字を入力してください"
 
 #, fuzzy
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
-msgstr ""
+msgstr "パスワードは、少なくとも8文字、1つの数字、および大文字と小文字を含む必要があります。"
 
 msgid "The password can not contain any part of you provided email address."
 msgstr "パスワードには,入力したメールアドレスの一部を含めることはできません。"
@@ -1637,355 +1864,467 @@ msgid "Credit card is invalid!"
 msgstr "クレジットカードが無効です！"
 
 msgid "Card Expired!"
-msgstr "カードの有効期限が切れています！"
+msgstr "カードの有効期限が切れました！"
 
 msgid "ADD CREDIT OR DEBIT CARD"
 msgstr "クレジットカードまたはデビットカードを追加"
 
 msgid "Start my 7-day Free Trial"
-msgstr "無料トライアルを開始する"
+msgstr "7日間の無料トライアルを開始する"
 
 #, fuzzy
 msgid "3000+"
-msgstr ""
+msgstr "3000+"
 
+#, fuzzy
 msgid "Anyone can"
 msgstr "誰でも"
 
+#, fuzzy
 msgid "speak English"
 msgstr "英語が話せる"
 
+#, fuzzy
 msgid "REGISTER NOW"
 msgstr "今すぐ登録"
 
+#, fuzzy
 msgid "Save up to %(discount)s%% on fees today"
 msgstr "最高%(discount)s%%まで割引"
 
+#, fuzzy
 msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
 msgstr "学割クーポンでさらに%(show_discount_percent)s%%オフ！学生さんを応援します！ショッピングカートにて、クーポンコード「%(show_discount)s」を入力ください。"
 
+#, fuzzy
 msgid "Rated #1 Education App on Product Hunt"
 msgstr "Product Huntでランキングナンバーワンの教育アプリ"
 
+#, fuzzy
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr "A.I.アプリのトップ５に 入る(Research Snipers)"
 
+#, fuzzy
 msgid "%(number)s+ users from 101 countries"
 msgstr "101か国から%(number)s+のユーザー"
 
+#, fuzzy
 msgid "HURRY UP! TIME LEFT"
 msgstr "期間限定オファーです！期限まで"
 
+#, fuzzy
 msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
 msgstr "割引クーポンコードを入力してください"
 
+#, fuzzy
 msgid "discount"
 msgstr "割引"
 
+#, fuzzy
 msgid "Super saving"
 msgstr "スーパー割引"
 
+#, fuzzy
 msgid "ELSA PRO: Lifetime membership"
 msgstr "ELSA PRO: ライフタイム会員"
 
+#, fuzzy
 msgid "BUY"
 msgstr "今買う"
 
+#, fuzzy
 msgid "ELSA PRO: 2 years membership"
 msgstr "ELSA PRO: 2年会員"
 
+#, fuzzy
 msgid "ELSA PRO: 1 year membership"
 msgstr "ELSA PRO: 1年会員"
 
+#, fuzzy
 msgid "ELSA PRO: 6 months membership"
 msgstr "ELSA PRO: 6ヶ月会員"
 
+#, fuzzy
 msgid "ELSA PRO: 3 months membership"
 msgstr "ELSA PRO: 3ヶ月会員"
 
+#, fuzzy
 msgid "ELSA PRO: 1 month membership"
 msgstr "ELSA PRO: 1ヶ月会員"
 
+#, fuzzy
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "のライフタイムメンバーシップを購入"
 
+#, fuzzy
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "の1年メンバーシップを購入"
 
+#, fuzzy
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr "の6ヶ月メンバーシップを購入"
 
+#, fuzzy
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "ELSA PRO の3ヶ月メンバーシップを購入"
 
+#, fuzzy
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr "の1ヶ月メンバーシップを購入"
 
+#, fuzzy
 msgid "BUY ELSA PRO 2 YEARs"
 msgstr "の2年メンバーシップを購入"
 
+#, fuzzy
 msgid "ELSA Dictionary"
 msgstr "ELSA辞書"
 
+#, fuzzy
 msgid "The lessons are always updated"
 msgstr "常に最新のレッスン"
 
+#, fuzzy
 msgid "%(number)s+ lessons covering 37 topics"
 msgstr "37個のトピックスを含むレッスンが%(number)s+以上"
 
+#, fuzzy
 msgid "Individual learning plan"
 msgstr "あなただけの学習計画"
 
+#, fuzzy
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr "NHẬP THÔNG TIN ĐỂ ĐĂNG KÝ"
 
+#, fuzzy
 msgid "name"
 msgstr "Họ tên"
 
+#, fuzzy
 msgid "DO YOU KNOW"
 msgstr "知っていました"
 
+#, fuzzy
 msgid "People with advanced English communication skills have <br/>48&#37; higher income than those with basic English skills?"
 msgstr "英語が流暢の人の方がお給料が48%高いです"
 
+#, fuzzy
 msgid "Only 22&#37; of Vietnamese staff have high English proficiency?"
 msgstr "ベトナムの社会人で英語が流暢に話せるのは22%だけです"
 
+#, fuzzy
 msgid "People with advanced English communication skills have 48&#37; higher income than those with basic English skills?"
 msgstr "高度な英語コミュニケーション能力を持つ人々は基本的な英語力のある人より48％高い収入？"
 
+#, fuzzy
 msgid "Are you in the 22&#37;, or in the remaining 78&#37;?"
 msgstr "あなたはこの22%に入りますか？それとも話せない78%に入りますか？"
 
+#, fuzzy
 msgid "YOU ALWAYS"
 msgstr "あなたはいつも..."
 
+#, fuzzy
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
 msgstr "英語でコミュニケーションを取るとき、劣等感を感じたり、恥ずかしい思いをする"
 
+#, fuzzy
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
 msgstr "決められたスケジュールと一定料金で英語のレッスンを受けるには忙しすぎる。"
 
+#, fuzzy
 msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
 msgstr "英語の能力が限られているため、グローバリゼーションについていけなかったり、キャリアでの機会を見逃してしまう。"
 
+#, fuzzy
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
 msgstr "すぐにでも旅行へ旅立ちたいけど、英語でコミュニケーションができるかどうか心配でなかなか行けない。"
 
+#, fuzzy
 msgid "AND YOU WANT"
 msgstr "あなたが求めているのは..."
 
+#, fuzzy
 msgid "Speak English fluently and confidently."
 msgstr "自信を持って英語を流暢に話す。"
 
+#, fuzzy
 msgid "Study anytime, anywhere you like, with optimal cost."
 msgstr "求めやすい価格でいつでも、どこでも勉強する。"
 
+#, fuzzy
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48&#37; - 100&#37;; make international sales calls for investment."
 msgstr "昇格する機会を手に入れる。多国籍企業で働く。お給料を48%-100%上げる。投資をするために英語で国際電話ができるようになる。"
 
+#, fuzzy
 msgid "Travel the world and explore new horizons across the continents."
 msgstr "世界を旅して、世界を広めていく。"
 
+#, fuzzy
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
 msgstr "乗り遅れないで、今すぐELSA Speakで夢を追おう！"
 
+#, fuzzy
 msgid "ABOUT ELSA SPEAK"
 msgstr "ELSA SPEAKについて"
 
+#, fuzzy
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
 msgstr "ELSA Speakは世界１明晰な英語の発音コーチです。ユーザーの話し声を聴き、誤った発音をピンポイントで直し、発音を改善するために必要なフィードバックをリアルタイムで正確に提供します。"
 
+#, fuzzy
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "​​最新式のA.I.と音声認識技術を使用しています。"
 
+#, fuzzy
 msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
 msgstr "​​いつでもどこでも対応してくれる、あなただけのA.I.英語のスピーキングコーチ。短くて楽しい英語の会話をして、すぐにフィードバックをもらえます。"
 
+#, fuzzy
 msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "最新式のA.I.と音声認識技術を使用しています。"
 
+#, fuzzy
 msgid "MEET OUR TEAM"
 msgstr "我々のチームの紹介"
 
+#, fuzzy
 msgid "Vu Van"
 msgstr "ヴー・ヴァン"
 
+#, fuzzy
 msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
 msgstr "共同創業者＆CEO <br/>MBA&M.Ed @ スタンフォード大学"
 
+#, fuzzy
 msgid "Xavier Anguera"
 msgstr "ハビエル・アンゲーラ"
 
+#, fuzzy
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
 msgstr "音声処理の博士号<br/>15年以上の経験歴/100以上の論文を出版"
 
+#, fuzzy
 msgid "Paul Meier"
 msgstr "ポール・マイヤー"
 
+#, fuzzy
 msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
 msgstr "世界的な発音矯正コーチ<br/>35年以上経営者やハリウッドスターのトレーニング"
 
+#, fuzzy
 msgid "And top experts from Silicon Valley, Europe & Asia"
 msgstr "また、シリコンバレー、ヨーロッパ、アジアからのトップエキスパートもチームの一員です。"
 
+#, fuzzy
 msgid "STUDY PLAN WITH ELSA"
 msgstr "ELSAの学習プラン"
 
+#, fuzzy
 msgid "Free entrance test"
 msgstr "無料のレベル試験"
 
+#, fuzzy
 msgid "Get your customized learning path"
 msgstr "あなただけの学習プランを作成"
 
+#, fuzzy
 msgid "Choose your favorite topic"
 msgstr "お気に入りのトピックスを選択"
 
+#, fuzzy
 msgid "Practice speaking and improving your vocabulary"
 msgstr "ELSAの手順に従って、英語を話す練習"
 
+#, fuzzy
 msgid "Ten minutes a day"
 msgstr "一日10分"
 
+#, fuzzy
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "ステップ２を毎日10分、あなたのお好きな時間に"
 
+#, fuzzy
 msgid "ELSA’s dictionary"
 msgstr "新しい自信を持つ"
 
+#, fuzzy
 msgid "Check your pronunciation instantly!"
 msgstr "キャリアでいろんな機会を手に入れて、成功に繋げていく"
 
+#, fuzzy
 msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr "英語を上手く話せたいという夢を叶えるー毎日ELSAがあなたの手元に！"
 
+#, fuzzy
 msgid "HEAR FROM OUR USERS"
 msgstr "ユーザーの声"
 
+#, fuzzy
 msgid "ELSA is currently used daily by 7+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
 msgstr "ELSAは現在101か国に渡り、生徒や先生、学校や組織を含む650万人以上の方々に日々活用されています。"
 
+#, fuzzy
 msgid "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr "ELSAは現在101か国に渡り、生徒や先生、学校や組織を含む650万人以上の方々に日々活用されています。"
 
+#, fuzzy
 msgid "Brand Manager P&G"
 msgstr "P&Gのブランドマネージャー"
 
+#, fuzzy
 msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
 msgstr "ELSAはとてもいいアプリです。ELSAと毎日練習をしているお陰で、英語で話すスキルがどんどん上がってます！"
 
+#, fuzzy
 msgid "Anh Tran"
 msgstr "アン・トランさん"
 
+#, fuzzy
 msgid "Founder DigiSuccess"
 msgstr "DigiSuccessの創業者"
 
+#, fuzzy
 msgid "AMAZING TECHNOLOGY"
 msgstr "素晴らしい技術"
 
+#, fuzzy
 msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
 msgstr "今まで自分の英語に問題はないと思っていたが、ELSAを試したらどれだけ改善が必要か初めて気付きました。ELSAは楽しく英語を学ばせてくれるので、とても面白いです。"
 
+#, fuzzy
 msgid "Digital Media Specialist, Nestlé"
 msgstr "デジタルメディア・スペシャリスト"
 
+#, fuzzy
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr "素敵で流行りの完璧なパートナー"
 
+#, fuzzy
 msgid "SPECIAL OFFER!"
 msgstr "特別価格！"
 
 #, fuzzy
 msgid "With ELSA Speak, anyone can speak English"
-msgstr ""
+msgstr "ELSA Speakを使えば誰でも英語を話せるようになります"
 
+#, fuzzy
 msgid "day"
 msgstr "日"
 
+#, fuzzy
 msgid "hour"
 msgstr "時"
 
+#, fuzzy
 msgid "minute"
 msgstr "分"
 
+#, fuzzy
 msgid "second"
 msgstr "第二"
 
+#, fuzzy
 msgid "ELSA is currently used daily by 11+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr "ELSAは現在101か国に渡り、生徒や先生、学校や組織を含む650万人以上の方々に日々活用されています。"
 
+#, fuzzy
 msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
 msgstr "なぜ英語の発音を勉強するあなたにELSAが1番のアプリか"
 
+#, fuzzy
 msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
 msgstr "なぜ英語の発音を勉強するあなたにELSAが1番のアプリか"
 
+#, fuzzy
 msgid "OUR ACHIEVEMENTS"
 msgstr "我々の成果"
 
+#, fuzzy
 msgid "Winner of the SXSWedu® 2016 Launch Competition."
 msgstr "SXSWedu® 2016 Launch Competitionを優勝。"
 
+#, fuzzy
 msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
 msgstr "Gradient Ventures より投資、GoogleのAI専用ベンチャーファンド。"
 
+#, fuzzy
 msgid "Winner of “Best digital learning app” by Reimagine Education"
 msgstr "Reimagine Educationから“1番のデジタル学習アプリ”を受賞。"
 
+#, fuzzy
 msgid "Top 4 AI companies that could change the world by Forbes."
 msgstr "Forbesから世界を変えられるトップ４のA.I.企業に選ばれる。"
 
+#, fuzzy
 msgid "Have your curriculum tailored to your level of English proficiency, enabling you to improve faster with only 10 minutes of practice a day!"
 msgstr "あなたの英語のレベルに添ったカリキュラムなので、毎日たったの10分で英語を上達！"
 
+#, fuzzy
 msgid "6,000+ engaging exercises to practise, ranging across 40+ popular topics. All lessons are gamified for a fun learning experience."
 msgstr "40以上の人気のトピックスを含むレッスンが6000+。どのレッスンもお楽しみいただけるよう、ゲームのコンセプトを利用。"
 
+#, fuzzy
 msgid "Track your progress and come back to practice any words you’re still stuck on from your prior sessions."
 msgstr "進度を追跡し、練習し直したい言葉があれば、いつでも前のレッスンに戻れる。"
 
+#, fuzzy
 msgid "New lessons and content are updated on a regular basis for free."
 msgstr "無料で定期的に新しいレッスンやコンテンツがアップデートされる。"
 
+#, fuzzy
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 msgstr "3−６ヶ月で発音の改善ができ、自信を持って話せるようになります："
 
+#, fuzzy
 msgid "Improve their pronunciation"
 msgstr "の方が発音を改善できました"
 
+#, fuzzy
 msgid "Speak more clearly"
 msgstr "の方がしっかりと話せるようになりました"
 
+#, fuzzy
 msgid "Feel more confidence"
 msgstr "の方が自信を持って話せるようになリました"
 
+#, fuzzy
 msgid "FAQ"
 msgstr "よくある質問"
 
+#, fuzzy
 msgid "Once I purchase ELSA PRO, what access do I have?"
 msgstr "ELSA PROを購入後、どういった機能にアクセスできますか？"
 
+#, fuzzy
 msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
 msgstr "全てのELSAの機能とコンテンツにアクセスできるようになり、練習できるレッスンが無制限になります。また、常に最新のコンテンツにアクセスできます。"
 
+#, fuzzy
 msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
 msgstr "ELSA PROを購入後、どれくらいの期間コンテンツを利用可能ですか？"
 
+#, fuzzy
 msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
 msgstr "ご購入いただいたプランによります。メンバーシップの有効期限が切れた場合、コンテンツにはアクセスできなくなります。ライフタイム会員をご購入いただいた場合のみ、有効期限を気にせず、カスタマーサポート込みでご利用いただけます。"
 
+#, fuzzy
 msgid "When will new lessons and new content be available on ELSA?"
 msgstr "いつELSAのレッスンやコンテンツは更新されるのですか？"
 
+#, fuzzy
 msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
 msgstr "二週間に一度新しいコンテンツを更新いたします。新しいコンテンツは10−15レッスンを含み、多数のトピックスでご用意いたします。ご希望のトピックスがございましたら、support@elsanow.ioまでメールでお知らせください。可能な範囲で対応させていただきます。"
 
+#, fuzzy
 msgid "Does ELSA have a PC/Laptop version?"
 msgstr "ELSAのパソコン版はありますか？"
 
+#, fuzzy
 msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
 msgstr "只今の段階では、ELSA は Android か iOs でしかご利用いただけません。PC/Laptop、Blackberry、Windows の携帯は対応しておりません。"
 
+#, fuzzy
 msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
 msgstr "ELSAのセールや祝日キャンペーンをどのように知らせてもらえますか？ELSAからどのように割引をもらえますか？"
 
@@ -1993,31 +2332,39 @@ msgstr "ELSAのセールや祝日キャンペーンをどのように知らせ�
 msgid "Please visit our website, or follow us on Facebook and Twitter:"
 msgstr "ELSAのプロモーションについては、ELSAソーシャルメディアチャンネルにアクセスして詳細情報を入手できます:"
 
+#, fuzzy
 msgid "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
 msgstr "新しいデバイスに変えても、ELSA PROの利用は続けられますか？アプリをアンインストールしてからも、購入したコンテンツはまた手に入りますか？"
 
+#, fuzzy
 msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
 msgstr "ご利用いただけます。ELSAを再インストールして、ELSA Proのアカウントに再度ログインしてください。Restore (Profile→Get ELSA Pro→Restore Purchase) を押して、指示に従ってください。"
 
+#, fuzzy
 msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
 msgstr "ELSA PROを購入後、すぐにPROにアップデートされますか？購入後、何が変わりますか？"
 
+#, fuzzy
 msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
 msgstr "ELSAをiTunes/Google/Viettelストアでご購入いただいた場合：アカウントは自動的に有効になります。ELSAをPaypal/銀行振込でご購入いただいた場合：ご購入後、24時間以内にELSAチームからメールにてアクティベーション・コードをお送りします。そのメールの指示に従って、ELSAを開いてください。"
 
+#, fuzzy
 msgid "Can I use ELSA on iPad or Android Tablet?"
 msgstr "ELSAはiPadかAndroidのタブレットでも利用可能ですか？"
 
+#, fuzzy
 msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
 msgstr "ご利用いただけます。しかしながら、iPadの場合はiTunesからダウンロードする必要があります。ELSAは大きめのデバイスにはまだ対応していないため、デサインが歪んで切る可能性があります。どうぞご了承ください。"
 
 #, fuzzy
 msgid "Input your Gotit vouchers (voucher1,voucher2...)"
-msgstr ""
+msgstr "Gotitのバウチャーを入力してください（バウチャー1、バウチャー2、...）"
 
+#, fuzzy
 msgid "Input your discount code"
 msgstr "割引コードを入力してください"
 
+#, fuzzy
 msgid "Apply"
 msgstr "適用する"
 
@@ -2040,37 +2387,40 @@ msgid "Confirm your password"
 msgstr "パスワードを確認"
 
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
-msgstr "続行すると,ELSAの <a href=\"/terms\">利用規約</a> および <a href=\"/privacy\">プライバシーポリシー</a>に同意したことになります。"
+msgstr "続行すると,ELSAの <a href=\"/terms\">利用規約</a>および<a href=\"/privacy\">プライバシー ポリシー</a>に同意したことになります。 "
 
 msgid "Create My Free Account"
 msgstr "無料アカウントを作成する"
 
 msgid "Login to your account"
-msgstr "アカウントにログインしてください"
+msgstr "アカウントにログイン"
 
 msgid "Don't have an account?"
 msgstr "アカウントをお持ちでないですか？"
 
+#, fuzzy
 msgid "Payment Information"
 msgstr "支払情報"
 
+#, fuzzy
 msgid "Total"
 msgstr "合計"
 
 #, fuzzy
 msgid "Pay with Instamojo"
-msgstr ""
+msgstr "Instamojoで支払う"
 
 #, fuzzy
 msgid "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction"
-msgstr ""
+msgstr "購入完了後、結果と指示を表示するまで、ページを閉じたり更新したりしないでお待ちください。"
 
+#, fuzzy
 msgid "Pay with paypal, debit or credit card"
 msgstr "PayPal、デビットカードまたはクレジットカードでのお支払い"
 
 #, fuzzy
 msgid "Pay with xendit"
-msgstr ""
+msgstr "Xenditで支払う"
 
 msgid "Start your %(trial_days)s-day Free Trial"
 msgstr "%(trial_days)s 日間の無料トライアルを開始"
@@ -2078,6 +2428,7 @@ msgstr "%(trial_days)s 日間の無料トライアルを開始"
 msgid "Next billing cycle price %(dprice)s"
 msgstr "割引されたお試し価格は %(dprice)s です"
 
+#, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "本日、 %(intro_price)s が課金されます。その後、<span class=\"date\"></span>から次回請求日まで、定期的に %(price)s が課金されます。いつでも解約は可能です。「購読する」をクリックすると、<a target=\"_blank\" href=\"https://elsaspeak.com/terms\">利用規約</a> に同意したこととなり、この定期的に発生する課金を承認したことになります。"
 
@@ -2089,18 +2440,17 @@ msgstr "広告を非表示し集中力を保つ。"
 
 #, fuzzy
 msgid "The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account."
-msgstr ""
+msgstr "このFacebookアカウントのメールは既に登録されています。そのメールアカウントでサインインするか、別のFacebookアカウントを使用してください。"
 
 #, fuzzy
 msgid "This email address is already linked to a Facebook account. Please login via Facebook."
-msgstr ""
+msgstr "このメールアドレスはすでにFacebookアカウントにリンクされています。Facebook経由でログインしてください。"
 
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
-msgstr "パスワードは少なくとも8文字で,少なくとも1つの大文字,少なくとも1つの数字または以下の特殊文字「@!&#34;#$&#37;&'()*+,-./:;<=>?」が含まれている必要があります。"
+msgstr "パスワードは少なくとも8文字で,少なくとも1つの大文字,1つの数字,または特殊文字「 @!&#34;#$&#37;&'()*+,-./:;<=>?」が含まれている必要があります。"
 
-#, fuzzy
 msgid "User update failed."
-msgstr ""
+msgstr "ユーザー更新に失敗しました。"
 
 #, fuzzy
 msgid "Session expired, please login again!"
@@ -2111,15 +2461,16 @@ msgstr "お問い合わせ"
 
 #, fuzzy
 msgid "Working Hours:"
-msgstr ""
+msgstr "勤務時間:"
 
 #, fuzzy
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
-msgstr ""
+msgstr "(GMT+7) 9:00 - 18:00 月曜日から金曜日"
 
 msgid "Lessons cover 44 English Language Sounds and Various Topics"
-msgstr "レッスンはさまざまなトピックをカバーしています"
+msgstr "レッスンでは44の英語の音とさまざまなトピックをカバーします"
 
+#, fuzzy
 msgid "4.6 Stars"
 msgstr "4.6 評価"
 
@@ -2127,17 +2478,19 @@ msgstr "4.6 評価"
 msgid "175K+ Ratings"
 msgstr "175K+ レビュー"
 
+#, fuzzy
 msgid "13M+ Downloads"
 msgstr "13M+ ダウンロード"
 
 #, fuzzy
 msgid "<span class=\"desktop\">ELSA</span> Free"
-msgstr ""
+msgstr "<span class=\"desktop\">ELSA</span> 無料"
 
 #, fuzzy
 msgid "<span class=\"desktop\">ELSA</span> Pro"
-msgstr ""
+msgstr "ELSA プロ"
 
+#, fuzzy
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr "英語の発音を身につけるために必要な22の大切なスキルを網羅した%(number)s以上のレッスン。新しいレッスンも定期的に追加。"
 
@@ -2145,50 +2498,46 @@ msgid "Anybody Can Speak English Confidently"
 msgstr "誰でも自信を持って英語を話せるようになります"
 
 msgid "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
-msgstr "このアプリは発音を上達させるのに最適です。私は生徒たちに語彙を学び,発音を上達させるために,いつも生徒に勧めています。"
+msgstr "このアプリは発音を向上させるのに最適です。私は生徒たちに語彙を学び,音声学を向上させるためにいつもこのプログラムを勧めています。"
 
-#, fuzzy
 msgid "ELSA Speak is an amazing app. It helps you improve your english. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
-msgstr "ELSA Speakは素晴らしいアプリで,英語の上達に役立ちます。自分のスキルをテストし,改善できる箇所を正確に示してくれるので,発音を学習して練習することができます！"
+msgstr "ELSA Speakは素晴らしいアプリです。英語力の向上に役立ちます。自分のスキルをテストし,改善できる箇所を正確に示してくれるので,発音を学習し練習することができます！"
 
-#, fuzzy
 msgid "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn english no matter what level you're at."
-msgstr "ELSAは,自分でも気づいていなかった間違いを見つけて修正するのに役立ちました。あなたのレベルに関係なく,英語を学ぶのに最適なアプリです。"
+msgstr "ELSA は,自分でも気づいていなかった間違いを見つけて修正するのに役立ちました。レベルに関係なく,英語を学ぶのに最適なアプリです。"
 
 msgid "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
-msgstr "ELSAを利用することは,24時間年中無休で単語の正しい発音を教えてくれるネイティブの友達が1人いるようなものです。ELSAは,私がどこまで正しく発音できているかを教えてくれるので,納得できるまで何度でもセリフを繰り返すことができます。またELSAは発音を徹底的にチェックしてくれるので,自分が何が得意で,どの分野に取り組む必要があるかを知ることができます。ELSAの発音フィードバックは本当に素晴らしいです。"
+msgstr "ELSAを使っていることは,24時間年中無休で単語の正しい発音を教えてくれるネイティブの友達が1人いるようなものです。ELSA は私がどこまで正しく発音できているかを教えてくれるので,満足するまで何度でもセリフを繰り返すことができます。ELSA は発音を徹底的にレビューしてくれるので,自分がどの分野が得意で,どの分野に取り組む必要があるかを知ることができます。ELSAの発音のフィードバックは本当に素晴らしいです。"
 
-#, fuzzy
 msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
-msgstr "英語を学習している人にとっての主な問題は,話す練習ができないことです。ELSAは,英語学習者が話すだけでなく,上手に話せるようにするための理想的なツールです。生徒全員に使ってもらっています！"
+msgstr "英語を学習している人にとっての主な問題は,話す練習が不足していることです。ELSAは,英語学習者が話すだけでなく,上手に話せるようにするための理想的なツールです。生徒全員で使ってます！"
 
 msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
-msgstr "ELSA Speakは素晴らしいアプリで,どう言えばいいかわからない特定の単語の発音方法を知るのに役立ちます。"
+msgstr "ELSA Speakは非常に素晴らしいアプリで,どう言えばいいかわからない特定の単語の発音方法を知るのに役立ちます。"
 
 msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
-msgstr "ELSA Speakを一言で表すと,「実用的」です。好きな時間に,好きな場所で練習できます。"
+msgstr "ELSA Speakを一言で表すのなら,「実用的」です。好きな時間に,好きな場所で練習できます。"
 
 msgid "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
-msgstr "ELSAに出会えたことをうれしく思います。このアプリは素晴らしく,英語の発音を練習したり改善したりするために使用できるさまざまな機能がたくさんあります。いつでも好きな時間に練習できるのが嬉しいですね。インターフェイスは操作しやすく,どんなにエクササイズをしても飽きることがありません。"
+msgstr "ELSAを見つけることができてうれしく思います。このアプリは素晴らしく,英語の発音を練習したり改善したりするために使用できるさまざまな機能がたくさんあります。いつでも好きな時間に練習できるのが嬉しいですね。インターフェイスは操作しやすく,何回でも飽きずにエクササイズを行うことができます。"
 
 msgid "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
-msgstr "ELSAを使用することの最も良い点は,どこでも勉強できること,時間を自分のスケジュールに調整できること,そして1日あたりわずか20分しかかからないことだと思います。 ELSA は私たちの発音を修正し,どこが間違っているかを指摘してくれるので,私たちが直接話すときに非常に役立ちます。"
+msgstr "ELSAを使用することの最も良い点は,どこでも勉強できること,時間を自分のスケジュールに調整できること,そして1日あたりわずか20分しかかからないことだと思います。ELSA は私たちの発音を修正し,どこが間違っているかを指摘してくれるので,私たちが直接話すときに非常に役立ちます。"
 
 msgid "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
-msgstr "ELSAには,発音を一歩ずつ改善するために必要なものがすべてそろっています。 ネイティブの英語教師に接することなく,自分の英語についての正直で個人的なフィードバックをもらうには,これ以上便利な方法は思いつきません。"
+msgstr "ELSAには,発音を一歩ずつ改善するために必要なものがすべて揃っています。ネイティブの英語教師に教えてもらわずに,あなたの英語についての正直でパーソナライズされたフィードバックを得るには,これ以上便利な方法は思いつきません。"
 
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
-msgstr "ELSAは,私がインドネシアのフォロワーたちに教えてきたこと,つまり自信を持って英語を話すことを確固たるものにするアプリです。ELSAはアプリとはいえ,ELSAを通してコンスタントに学習することで,英語を流暢に話すことができるようになります！"
+msgstr "ELSAは,私がインドネシアのフォロワーたちに教えてきたこと,つまり自信を持って英語を話すことを確固たるものにするアプリです。ELSAは1つの英語学習アプリとはいえ,継続的に使用することで,ELSAを通じて学習し英語を流暢に話せるようになります！"
 
 msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
-msgstr "スマートフォンで英語学習アプリを使うのは今回が初めてなのですが,特に医学用語など,正しい英語の発音を練習するのにとても役立っています。非常に様々な分野の用語がたくさんあり,それらをすべて,非常に手頃な費用で手のひらで学ぶことができます。"
+msgstr "私はスマートフォンで英語学習アプリを使うのは初めてですが,特に医学用語など,正しい英語の発音を練習するのにとても役立ちます。非常に多様な用語がたくさんありますが,それらをすべて非常に手頃な費用で,手のひらの中で学ぶことができます。"
 
-#, fuzzy
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
-msgstr ""
+msgstr "レッスンは44の英語の音とさまざまなトピックをカバーしています。"
 
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "本日は %(intro_price)s の料金が適用されます。 その後,<span class=\"date\"></span> から始まる次回の請求日に %(price)s の定期的な料金が適用されます。いつでもキャンセルすることが可能です。「サブスクライブ」をクリックすると,<a target=\"_blank\" href=\"https://elsaspeak.com/terms\"> 利用規約 </a> に同意し,この定期的な請求を承認したこととなります。"
+msgstr "本日は %(intro_price)s の料金が適用されます。 その後,<span class=\"date\"></span> から始まる次回の請求日に %(price)s の定期的な料金が適用されます。いつでもキャンセル可能です。「サブスクライブ」をクリックすると,<a target=\"_blank\" href=\"https://elsaspeak.com/terms\">利用規約</a>に同意し,この定期的な請求を承認したこととなります。"
 
 msgid "templates::payment-form::ELSA PRO pack for lifetime"
 msgstr "一生使える ELSA PRO パック"
@@ -2358,9 +2707,8 @@ msgstr "カスタマー ヘルプ"
 msgid "Redeem Code"
 msgstr "コードを利用"
 
-#, fuzzy
 msgid "© 2021 ELSA. All Rights Reserved"
-msgstr ""
+msgstr "© 2021 ELSA. すべての権利を保有"
 
 msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
 msgstr "ELSA Proは、英語の発音を上達させる最速の方法です。レッスンへのフルアクセス、時間の経過とともに進化するカスタム学習プランなど、さまざまな機能を備えています。"
@@ -2385,89 +2733,104 @@ msgstr "ELSA Proで英語スキルをブーストしましょう - カスタマ�
 
 #, fuzzy
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
-msgstr ""
+msgstr "このアプリが大好きです!! 英語を流暢に話す手助けをしてくれて、強いアクセントを修正することができます。使用して3ヶ月後には、私の改善がはっきりと見えます... Google 翻訳で話そうとすると、ほぼ85%の時間で正確ですが、それは以前よりもずっと多いです。"
 
+#, fuzzy
 msgid "ELSA PRO pack for 2-years"
 msgstr "ELSA PRO パック 2 年間"
 
+#, fuzzy
 msgid "ELSA PRO pack for 6-months"
 msgstr "ELSA PRO パック 6 か月分"
 
+#, fuzzy
 msgid "ELSA PRO pack for 3-months"
 msgstr "ELSA PRO パック 3 か月分"
 
 #, fuzzy
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "<span class=\"date\"></span>から%(price)sの定期的な請求が自動的に適用されます。次の請求日前にいつでもキャンセルすることができます。'購読する'をクリックすると、<a href=\"https://elsaspeak.com/terms\">利用規約</a>に同意し、この定期的な請求を承認することになります。"
 
+#, fuzzy
 msgid "ELSA Pro - 1 Month"
 msgstr "ELSA プロ - 1 か月"
 
+#, fuzzy
 msgid "billed"
 msgstr "請求済み"
 
+#, fuzzy
 msgid "ELSA Pro - 3 Months"
 msgstr "ELSA プロ - 3 か月"
 
+#, fuzzy
 msgid "ELSA Pro - 6 Months"
 msgstr "ELSA プロ - 6 か月"
 
+#, fuzzy
 msgid "biannually"
 msgstr "隔年"
 
+#, fuzzy
 msgid "ELSA Pro - 1 Year"
 msgstr "ELSA プロ - 1 年"
 
+#, fuzzy
 msgid "Start your free"
 msgstr "無料で始める"
 
+#, fuzzy
 msgid "days"
 msgstr "日"
 
+#, fuzzy
 msgid "Your plan after"
 msgstr "その後のあなたの計画"
 
+#, fuzzy
 msgid "-day free trial"
 msgstr "当日無料お試し"
 
+#, fuzzy
 msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr "英語の発音を身につけるために必要な22の大切なスキルを網羅した%(number_format)s以上のレッスン。新しいレッスンも定期的に追加。"
 
+#, fuzzy
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr "ELSA Proで発音を改善"
 
-#, fuzzy
 msgid "© %(year)s ELSA. All Rights Reserved"
-msgstr ""
+msgstr "© %(year)s ELSA. 全ての権利を保有。"
 
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
-msgstr "このアプリが大好きです。英語を流暢に話せるようになり、強い訛りを直すのに役立ちました。3ヶ月間使っただけで、自分の上達がはっきりとわかります。Google翻訳を使って話しても、%(percentage)sの確率で正しく翻訳され、以前よりもスムーズに多くのことができるようになりました。"
+msgstr "このアプリが本当に気に入りました！私が英語を流暢に話すのに役立ち,私の強いなまりを直すのに役立ちます。3か月使用した後,明らかに改善が見られました。Google翻訳で話そうとすると,ほぼ %(percentage)s の確率で正しい発音になり,以前よりもはるかに精度が高くなりました。"
 
 #, fuzzy
 msgid "What is the ELSA Bundle?"
-msgstr ""
+msgstr "ELSAバンドルとは何ですか？"
 
+#, fuzzy
 msgid "The ELSA Bundle gives you access to two amazing products"
 msgstr "ELSA Bundle バンドルでは、2 つのすばらしい製品にアクセスできます"
 
 #, fuzzy
 msgid "Bundle"
-msgstr ""
+msgstr "バンドル"
 
 msgid "Record work meetings and receive immediate feedback"
-msgstr "会議を記録し、すぐにフィードバックを受け取る"
+msgstr "仕事の会議を記録し,すぐにフィードバックを受け取る"
 
 msgid "Get valuable feedback on Pronunciation, Intonation, Fluency, as well as Grammar, and Vocabulary"
-msgstr "発音、イントネーション、流暢さ、文法、語彙に関するフィードバックを得る"
+msgstr "発音,イントネーション,流暢さ,文法,語彙に関する貴重なフィードバックを得る"
 
 msgid "Automated CEFR recommendations to prepare for exams such as IELTS, TOEIC, and TOEFL"
-msgstr "IELTS、TOEIC、TOEFLに対応したCEFR推奨の自動提供教材"
+msgstr "IELTS,TOEIC,TOEFLなどの試験の準備のための CEFRの推奨レベルの自動化"
 
 msgid "Speech Analyzer Benefits"
 msgstr "スピーチアナライザーの利点"
 
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
-msgstr "オンライン会議、プレゼンテーション、インタビュー、顧客との通話中に、リアルタイムでスピーチに対するフィードバックを受け取ります"
+msgstr "オンライン会議,プレゼンテーション,面接,または顧客との電話中のスピーチについてリアルタイムのフィードバックを取得しましょう"
 
 msgid "Pronunciation"
 msgstr "発音"
@@ -2479,48 +2842,48 @@ msgid "Fluency"
 msgstr "流暢さ"
 
 msgid "Grammar"
-msgstr "グラマー"
+msgstr "文法"
 
 msgid "Vocabulary"
 msgstr "語彙"
 
 msgid "Practice real-life English"
-msgstr "実生活で使える英語を練習"
+msgstr "生きた英語を練習する"
 
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
-msgstr "仕事、勉強、日常生活で使う英語を学ぶなら、私たちにお任せください。私たちの学習内容は、常に実際の会話やシチュエーションが中心になっています。"
+msgstr "仕事,勉強,または日常生活で英語を学習している場合でも,ELSAはあなたをサポートします。私たちのコンテンツは常に現実の会話やシナリオに焦点を当てています。"
 
 #, fuzzy
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it`s an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
-msgstr ""
+msgstr "ELSAは、インドネシアのフォロワーに自信を持って英語を話す勇気を教えることを強化するアプリケーションです。アプリケーションであるにもかかわらず、ELSAアプリケーションを通じて学習することで、一貫して使用すれば英語が流暢になるのに役立ちます！"
 
 #, fuzzy
 msgid "seconds"
-msgstr ""
+msgstr "秒"
 
 #, fuzzy
 msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
-msgstr ""
+msgstr "当社のウェブサイト www.elsaspeak.com/holidaySpecial を訪問するか、Facebook や Twitter でフォローしてください："
 
 #, fuzzy
 msgid "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
-msgstr ""
+msgstr "すでにアカウントをお持ちですか？<a href=\"#\" id=\"change2-login-btn\">ログイン</a>"
 
 #, fuzzy
 msgid "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
-msgstr ""
+msgstr "アカウントをお持ちではありませんか？<a href=\"#\" id=\"change2-signup-btn\">サインアップ</a>"
 
 #, fuzzy
 msgid "CARD NUMBER"
-msgstr ""
+msgstr "カード番号"
 
 #, fuzzy
 msgid "please enter number only"
-msgstr ""
+msgstr "数字のみを入力してください"
 
 #, fuzzy
 msgid "MM"
-msgstr ""
+msgstr "話す"
 
 #, fuzzy
 msgid "YY"
@@ -2528,74 +2891,70 @@ msgstr ""
 
 #, fuzzy
 msgid "CVC"
-msgstr ""
+msgstr "CVC"
 
-#, fuzzy
 msgid "Your payment didn"
-msgstr ""
+msgstr "お支払いが完了していません。"
 
-#, fuzzy
 msgid "Start your free %(trial_days)s days"
-msgstr ""
+msgstr "%(trial_days)s日間の無料トライアルを開始"
 
 msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
 msgstr "著作権 ©%(year)s ELSA。無断転載を禁じます"
 
 #, fuzzy
 msgid "This email address is already linked to a Google account. Please login via Google."
-msgstr ""
+msgstr "このメールアドレスはすでにGoogleアカウントにリンクされています。Google経由でログインしてください。"
 
 #, fuzzy
 msgid "This email address is already linked to a Apple account. Please login via Apple."
-msgstr ""
+msgstr "このメールアドレスはすでにAppleアカウントにリンクされています。Apple経由でログインしてください。"
 
 #, fuzzy
 msgid "Hindi"
-msgstr ""
+msgstr "ヒンディー語"
 
 #, fuzzy
 msgid "Congratulations on starting your journey to improve your English speaking skills with ELSA!"
-msgstr ""
+msgstr "ELSAで英語の話し方を向上させる旅を始めることをお祝いします！"
 
 #, fuzzy
 msgid "Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\"> see the instruction here.</a>"
-msgstr ""
+msgstr "以下のボタンをクリックして、モバイルデバイスにELSA Speakアプリケーションをインストールし、学習を開始してください。ログインアカウントはELSAにサインアップした際に使用したものと同じです。ログイン方法がわからない場合は、<a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\">こちらの指示をご覧ください。</a>"
 
 #, fuzzy
 msgid "You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now."
-msgstr ""
+msgstr "ELSA ProとELSA Speech Analyzerへのアクセスが可能になりました。<br/>アプリをダウンロードして、今すぐ練習を始めましょう。"
 
 #, fuzzy
 msgid "If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content."
-msgstr ""
+msgstr "アカウントのアップグレードが成功していない場合は、ログアウトしてから再度ログインしてコンテンツを更新してください。"
 
 #, fuzzy
 msgid "Just a heads-up!"
-msgstr ""
+msgstr "ちょっと注意してください！"
 
 #, fuzzy
 msgid "If you previously subscribed to a different subscription or to a free trial of ELSA Pro (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals."
-msgstr ""
+msgstr "以前に異なるサブスクリプションまたはELSA Proの無料トライアル（Google Play/iTunes/ELSAウェブサイト）に加入していた場合、自動更新を停止するにはサブスクリプションをキャンセルする必要があります。"
 
 #, fuzzy
 msgid "To cancel your in-app subscriptions, <a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">click here for Apple</a> and <a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">here for Google.</a>"
-msgstr ""
+msgstr "アプリ内サブスクリプションをキャンセルするには、<a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">こちらをクリックしてApple</a>、<a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">こちらをクリックしてGoogle。</a>"
 
 #, fuzzy
 msgid "To cancel a subscription subscribed from ELSA website, contact <a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a> with your account information for further assistance."
-msgstr ""
+msgstr "ELSAのウェブサイトから購読したサブスクリプションをキャンセルするには、アカウント情報を添えて<a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a>に連絡してください。"
 
 #, fuzzy
 msgid "Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback."
-msgstr ""
+msgstr "Speech Analyzerは、AI駆動の会話英語の流暢さを向上させるコーチで、あなたの話を聞いて即時のフィードバックを提供します。"
 
-#, fuzzy
 msgid "CLICK TO<br>ACCESS"
-msgstr ""
+msgstr "クリックして<br>アクセス"
 
-#, fuzzy
 msgid "HURRY UP!"
-msgstr ""
+msgstr "急いで!"
 
 msgid "From Satisfied"
 msgstr "満足した"
@@ -2603,36 +2962,31 @@ msgstr "満足した"
 msgid "By Global Learners"
 msgstr "世界中の学習者"
 
-#, fuzzy
 msgid "Why ELSA Premium?"
-msgstr ""
+msgstr "ELSAプレミアムを選ぶ理由"
 
-#, fuzzy
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
-msgstr ""
+msgstr "私の英語の先生がこのアプリを推薦してくれました。私も試してみて、本当に効果がありました！私の発音はとても悪かったです。このアプリを使った後、私の話すスキルが日々向上していることがわかります。チームに感謝します！"
 
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
-msgstr ""
+msgstr "バウチャーを入力してください（バウチャー1、バウチャー2...）"
 
-#, fuzzy
 msgid "Copyright ©%(year)s ELSA, All rights reserved"
-msgstr ""
+msgstr "著作権 ©%(year)s ELSA。無断転載を禁じます"
 
 msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
 msgstr "<b>%(coupon_price)s クーポン </b> がアカウントに適用されました。</br> 有効期限が切れる前に利用してください。"
 
-#, fuzzy
 msgid "What is ELSA <span>Premium?<span>"
-msgstr ""
+msgstr "ELSA<span>Premium<span>とは？"
 
-#, fuzzy
 msgid "New AI-powered feature plus all the benefits of Pro and Speech Analyzer Web."
-msgstr ""
+msgstr "AIを活用した新しい機能に,Proおよびスピーチアナライザー・ウェブのすべての利点を加えました。"
 
 #, fuzzy
 msgid "Make rapid progress with <span>ELSA</span> <span>Premium?<span>"
-msgstr ""
+msgstr "<span>ELSA</span> <span>Premium</span>で急速に進歀しませんか？"
 
 msgid "<span>Pro</span> benefits to meet basic learning needs"
 msgstr "基本的な学習ニーズを満たす <span>プロ</span> のメリット"
@@ -2641,27 +2995,22 @@ msgid "Available on mobile app"
 msgstr "モバイルアプリで利用可能"
 
 msgid "Real conversations, real progress"
-msgstr "「AI英会話講師」"
-"英会話レッスンを、最も手軽に"
+msgstr "本当の会話,本当の進歩"
 
-#, fuzzy
 msgid "Choose a scenario"
-msgstr ""
+msgstr "シナリオを選択してください"
 
-#, fuzzy
 msgid "Practice recommended scenarios, or create your own by describing the context and the situation of the role play to ELSA AI."
-msgstr ""
+msgstr "推奨されるシナリオを練習するか,ロールプレイのコンテキストと状況をELSA AIに説明して独自のシナリオを作成します。"
 
-#, fuzzy
 msgid "Speak!"
-msgstr ""
+msgstr "話しましょう！"
 
 msgid "Have a realistic conversation with ELSA AI on a topic of your choice!"
-msgstr "選択したトピックについて,ELSA AIとリアルな会話をしましょう！"
+msgstr "選択したトピックについてELSA AIとリアルな会話をしましょう！"
 
-#, fuzzy
 msgid "Get feedback"
-msgstr ""
+msgstr "フィードバックをもらう"
 
 msgid "Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
 msgstr "ロールプレイが終了すると,ELSA AIが英語の家庭教師に変わり,あなたのパフォーマンスについて詳細なフィードバックを与えてくれます。"
@@ -2669,95 +3018,89 @@ msgstr "ロールプレイが終了すると,ELSA AIが英語の家庭教師に�
 msgid "Develop your communication skills with <span>Speech Analyzer</span>"
 msgstr "<span>スピーチアナライザー</span> でコミュニケーションスキルを磨きましょう"
 
-#, fuzzy
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
-msgstr ""
+msgstr "オンライン会議,プレゼンテーション,面接,または顧客との電話中のスピーチについてリアルタイムのフィードバックを取得しましょう。"
 
 msgid "Available on website"
-msgstr "ウェブサイトで入手可能"
+msgstr "ウェブサイトで利用可能"
 
 msgid "Download the ELSA Speak App"
 msgstr "ELSA Speakアプリをダウンロード"
 
 msgid "All your ELSA tools in one!"
-msgstr "英会話学習の常識を変える「３つの機能」"
+msgstr "すべてのELS ツールが1つに！"
 
 msgid "New generative AI tutor: ELSA AI"
-msgstr "AIが英会話の先生に「ELSA AI」"
+msgstr "新しい生成AI家庭教師:ELSA AI"
 
 msgid "All the benefits of ELSA Pro"
-msgstr "業界No1の発音矯正「ELSA PRO」"
+msgstr "ELSA プロのすべての利点"
 
 msgid "Live Speech Analyzer"
-msgstr "スピーチの分析に「スピーチアナライザー」"
+msgstr "ライブスピーチアナライザー"
 
 msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
-msgstr "<span>ELSA</span> <span>プレミアム</span><br>に含まれる機能"
+msgstr "<br><span>ELSA</span> <span>プレミアムには何が含まれますか？</span>"
 
 msgid "ELSA <span>Pro</span> features for everyday learning"
-msgstr "業界No1の発音矯正機能ELSA <span>Pro</span> "
+msgstr "日常学習のための ELSA <span>プロ</span> の機能"
 
 msgid "<span>%(number)s+</span> lessons"
-msgstr "<span>%(number)s+</span> レッスン"
+msgstr "<span>%(number)s以上の</span>レッスン"
 
 msgid "Select a real-life scenario or situation"
-msgstr "実際に英語を使うシーンを疑似体験。実践力を磨きます。"
+msgstr "実際のシナリオまたは状況を選択してください"
 
 msgid "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
-msgstr "カフェでの注文、就職面接や世間話など、実際に英語を使うシーンを何度でも練習可能。実践の英会話力が向上します。"
+msgstr "就職面接や世間話など,何でも練習しましょう。ELSA AIを使用して今すぐカスタムの状況を作成し,ロールプレイを行ってください。"
 
 msgid "Start speaking English in minutes"
 msgstr "数分で英語を話し始めましょう"
 
 msgid "Keep getting better with live feedback"
-msgstr "ライブフィードバックで上達し続けましょう"
+msgstr "ライブフィードバックで改善を続ける"
 
 msgid "Get feedback live or from a recording with <span>Speech Analyzer</span>"
-msgstr "録音の添削も使い放題！ELSAの<span>スピーチアナライザー</span> で、あなたの英語を上達させましょう"
+msgstr "<span>スピーチアナライザー</span> を使用して,ライブまたは録音からフィードバックを取得しましょう"
 
 msgid "This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation."
-msgstr "このパワフルなツールは,ビデオ通話,プレゼンテーション,インタビュー,または単なる会話中にあなたのスピーチを聞いて評価します。"
+msgstr "このパワフルなツールは,ビデオ通話,プレゼンテーション,面接,または単なる会話中にあなたのスピーチを聞いて評価します。"
 
 msgid "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence"
 msgstr "最も難しい音を正確に特定し,明瞭かつ自信を持って英語を話すことを学びましょう"
 
 msgid "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease"
-msgstr "何がスピーチの流れを妨げているかに注意してください。課題に取り組み,アイデアを簡単に実現しましょう"
+msgstr "何があなたのスピーチの流れを妨げているかに注意してください。課題に取り組み,アイデアを簡単に実現しましょう"
 
 msgid "Make yourself understood in the way you intend to and build your credibility"
-msgstr "あなたの意図した方法であなた自身を理解してもらい,信頼を築きましょう"
+msgstr "自分の意図した方法で自分を理解してもらい,信頼性を築く"
 
 msgid "Expand your vocabulary and beyond"
 msgstr "語彙をさらに広げてください"
 
 msgid "SAVE ON PREMIUM TODAY"
-msgstr "ELSAプレミアムに含まれる機能"
+msgstr "今すぐプレミアムをお得に利用"
 
 msgid "Back to top"
-msgstr "ELSAプレミアムをお得に始める"
+msgstr "トップに戻る"
 
-#, fuzzy
 msgid "It"
-msgstr ""
+msgstr "それ"
 
-#, fuzzy
 msgid "New AI-powered feature"
-msgstr ""
+msgstr "新しいAI機能"
 
-#, fuzzy
 msgid "All the benefits of Pro"
-msgstr ""
+msgstr "Proのすべての利点"
 
-#, fuzzy
 msgid "Speech Analyzer"
-msgstr ""
+msgstr "スピーチアナライザー"
 
-#, fuzzy
 msgid "Over <span>%(number)s</span> lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr ""
+msgstr "<span>%(number)s</span>以上のレッスンが、英語の発音をマスターするために必要な22の重要スキルに分類されており、定期的に新しいレッスンが追加されます。"
 
 msgid "SAVE ON PREMIUM"
-msgstr "はじめてみる"
+msgstr "プレミアムをお得に利用"
 
 msgid "<span>22</span> key skill categories"
 msgstr "<span>22種類</span>の発音レッスン"
@@ -2769,26 +3112,159 @@ msgid "<span>NEW</span> lessons regularly"
 msgstr "定期的に追加される新レッスン"
 
 msgid "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
-msgstr "重要な言葉を強調し,聴衆の関心を引きつける方法であなた自身を表現しましょう。"
+msgstr "重要な言葉を強調し,オーディエンスの関心を引きつける方法で自分自身を表現しましょう。"
 
 msgid "Speak English Confidently with Ease"
-msgstr "自信をもって話せる英語力を、あなたに"
+msgstr "自信を持って簡単に英語を話しましょう"
 
 msgid "<span>%(number)s+</span> bite-sized lessons"
-msgstr "<span>%(number)s+</span> 種類以上のミニレッスン"
+msgstr "<span>%(number)s + </span> 一口サイズのレッスン"
 
 msgid "ELSA Pro is ad-free to keep you focused and save time."
-msgstr "集中していただくために、広告が一切表示されません。隙間時間で高いクオリティの英会話学習が可能です。"
+msgstr "ELSAプロには広告が表示されないため,集中力を維持して時間を節約できます。"
 
 msgid "ELSA’s AI can assess your skill level to help focus your areas for improvement."
-msgstr "発音の専門家も認める、高度な発音分析機能。"
-"あなたの英会話レベルを分析し、改善するためのポイントを提示します。"
+msgstr "ELSA の AIはあなたのスキル レベルを評価し,改善すべき領域に焦点を当てるのに役立ちます。"
 
 msgid "ELSA constantly reassesses your English to customize daily learning plans."
-msgstr "あなたの英語力を常に分析しながら、毎日の学習プランを個別にカスタマイズ。あなただけのレッスンプランを構築します。"
+msgstr "ELSAはあなたの英語を常に再評価し,毎日の学習プランをカスタマイズします。"
 
-msgid "Forgot your password?"
-msgstr "パスワードをお忘れですか？"
+msgid "What’s included in <br><span>ELSA</span> <span>Pro?</span>"
+msgstr "<br><span>ELSA</span> <span> プロには何が含まれていますか？</span>"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Conversation?</span>"
+msgstr "<br><span>ELSA</span> <span>カンバセーションには何が含まれていますか？</span>"
+
+msgid "Pro"
+msgstr "プロ"
+
+msgid "Voice-enabled role-play"
+msgstr "音声対応ロールプレイ"
+
+msgid "Unlimited"
+msgstr "無制限"
+
+msgid "Realistic speaking practice"
+msgstr "リアルなスピーキングの練習"
+
+msgid "Thousands of bite-sized lessons on various skills and topics"
+msgstr "さまざまなスキルやトピックに関する数千の簡単なレッスン"
+
+msgid "Daily recommended practice"
+msgstr "毎日のおすすめエクササイズ"
+
+msgid "Progress tracking & rewards"
+msgstr "進捗状況の追跡と報酬"
+
+msgid "Guided practice for interviews, presentations, and exams"
+msgstr "面接,プレゼンテーション,試験のガイド付き練習"
+
+msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+msgstr "ELSA AIは,英語の学習を手助けしてくれる実在の人物,家庭教師,友人のようなものです。ELSA AIは直観的な生成AIを活用して日常会話を練習し,面接,プレゼンテーション,その他の現実の状況に備えることができます。"
+
+msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgstr "ELSA AIは信じられないほどリアルです。まるで本物の人と話しているようです。完璧な英語を話し,ライブでリアルタイムの会話であなたと一緒に練習し,教え,ヒントを与える忍耐力のある実際の人と話しているようなものです。"
+
+msgid "<span>22</span> key skill categories</span>"
+msgstr "<span>22</span> の主要なスキルカテゴリ"
+"ー</span>"
+
+msgid "<span>NEW</span> lessons regularly</span>"
+msgstr "<span>新しい</span> レッスンが定期的に追加</span>"
+
+msgid "Polyglot & Content Creator (Mexico)"
+msgstr "ポリグロット＆コンテンツクリエイター（メキシコ）"
+
+msgid "Personal Finance Content Creators (Chile/Spain)"
+msgstr "パーソナルファイナンス・コンテンツクリエイター（ チリ/スペイン）"
+
+msgid "Content Creator, English Teacher, Entrepreneur (Indonesia)"
+msgstr "コンテンツクリエイター,英語教師,起業家（インドネシア）"
+
+msgid "Certified English Coach & Content Creator (Mexico)"
+msgstr "認定英語コーチ兼コンテンツクリエイター（メキシコ）"
+
+msgid "Housekeeper (Brazil)"
+msgstr "ハウスキーパー（ブラジル）"
+
+msgid "HR (Brazil)"
+msgstr "人事担当（ブラジル）"
+
+msgid "Content Creator (Brazil)"
+msgstr "コンテンツクリエイター（ブラジル）"
+
+msgid "Student (Indonesia)"
+msgstr "学生（インドネシア）"
+
+msgid "Content Creator, Native English Teacher (Indonesia)"
+msgstr "コンテンツクリエイター,ネイティブ英語講師（インドネシア）"
+
+msgid "Doctor (Indonesia)"
+msgstr "医師（インドネシア）"
+
+msgid "Back to Top"
+msgstr "トップに戻る"
+
+msgid "\"Create your own scenario\" feature"
+msgstr "「独自のシナリオの作成」機能"
+
+msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+msgstr "流暢さ,文法,語彙などに関するAIを活用したフィードバック"
+
+msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+msgstr "ダイナミックな文字起こし,言い換え機能,語彙の推奨事項"
+
+msgid "Login with Google"
+msgstr "Googleでログイン"
+
+msgid "Login with Apple"
+msgstr "Appleでログイン"
+
+msgid "Sign up with Google"
+msgstr "Googleでサインアップ"
+
+msgid "Sign up with Apple"
+msgstr "Appleでサインアップ"
+
+msgid "Loading"
+msgstr "読み込み中"
+
+msgid "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
+msgstr "こんにちは！このウェブページはコードの引き換え専用です。ELSAアカウントにアクセスして学習するには、モバイルデバイスにELSAアプリケーションをインストールしてください。"
+
+msgid "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
+msgstr "注意：あなたのコードは自動的に引き換えられましたか？もし引き換えられた場合、再度コードを引き換えることはできません。ELSAアプリケーションをダウンロードして、アカウントにログインして勉強してください。"
+
+msgid "How to login to my account?"
+msgstr "私のアカウントにログインする方法は？"
+
+#, fuzzy
+msgid "Languages"
+msgstr "言語"
+
+#, fuzzy
+msgid "By signing up, you agree tonour terms of service."
+msgstr "サインアップすることで、あなたは私たちの利用規約に同意することになります。"
+
+msgid "Do you have a voucher code? Redeem it here."
+msgstr "バウチャーコードをお持ちですか？ここで引き換えてください。"
+
+#, fuzzy
+msgid "Voucher code:"
+msgstr "バウチャーコード："
+
+#, fuzzy
+msgid "Code {code} is invalid or expired."
+msgstr "コード %1$s は無効または期限切れです。"
+
+msgid "Claim My Offer"
+msgstr "私のオファーを受け取る"
+
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
+msgstr "認定コースへのアクセス：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE"
+
+msgid "coupon"
+msgstr "クーポン"
 
 msgid "Sign in for faster checkout"
 msgstr "より速いチェックアウトのためにサインインしてください"
@@ -2810,9 +3286,6 @@ msgstr "続けて後でアカウントを作成してください。"
 
 msgid "Continue as Guest"
 msgstr "ゲストとして続行"
-
-msgid "Checkout as a Guest"
-msgstr "ゲストとしてチェックアウトする"
 
 msgid "Sign in to your account"
 msgstr "アカウントにサインイン"
@@ -2858,53 +3331,30 @@ msgstr "メールを編集"
 
 msgid "Why do we need your email?"
 msgstr "なぜメールアドレスが必要なのですか？"
-msgid "Voice-enabled role-play"
-msgstr "音声対応ロールプレイ"
 
-msgid "Unlimited"
-msgstr "無制限"
+msgid "Checkout as a Guest"
+msgstr "ゲストとしてチェックアウトする"
 
-msgid "Realistic speaking practice"
-msgstr "リアルなスピーキングの練習"
-
-msgid "Thousands of bite-sized lessons on various skills and topics"
-msgstr "さまざまなスキルやトピックに関する数千の簡単なレッスン"
-
-msgid "Daily recommended practice"
-msgstr "毎日のおすすめエクササイズ"
-
-msgid "Progress tracking & rewards"
-msgstr "進捗状況の追跡と報酬"
-
-msgid "Guided practice for interviews, presentations, and exams"
-msgstr "面接,プレゼンテーション,試験のガイド付き練習"
-
-msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
-msgstr "ELSA AIは,英語の学習を手助けしてくれる実在の人物,家庭教師,友人のようなものです。ELSA AIは直観的な生成AIを活用して日常会話を練習し,面接,プレゼンテーション,その他の現実の状況に備えることができます。"
-
-msgid "\"Create your own scenario\" feature"
-msgstr "「独自のシナリオの作成」機能"
-
-msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
-msgstr "流暢さ,文法,語彙などに関するAIを活用したフィードバック"
-
-msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
-msgstr "ダイナミックな文字起こし,言い換え機能,語彙の推奨事項"
-
-msgid "us-citizenship-test-preparation-course"
+msgid "Access to the US Citizenship Test Preparation Course"
 msgstr "米国市民権試験準備コースへのアクセス"
-
-msgid "Claim My Offer"
-msgstr "私のオファーを受け取る"
-
-msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
-msgstr "認定コースへのアクセス：IELTS、Oxford、HarperCollins、EIKEN、Pearson PTE"
-
-msgid "coupon"
-msgstr "クーポン"
 
 msgid "NEW"
 msgstr "新"
 
-msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
-msgstr "ELSA AIは信じられないほどリアルです。まるで本物の人と話しているようです。完璧な英語を話し,ライブでリアルタイムの会話であなたと一緒に練習し,教え,ヒントを与える忍耐力のある実際の人と話しているようなものです。"
+msgid "us-citizenship-test-preparation-course"
+msgstr "米国市民権試験準備コースへのアクセス"
+
+msgid "After completing the payment transaction, the Elsa team would send you a confirmation email with an 'activation code' within 24 hours (except weekends/holidays) to continue using the ELSA application. Please remember to check your MAILBOX/SPAM regularly."
+msgstr "支払い取引を完了した後、Elsaチームは24時間以内（週末/祝日を除く）に「アクティベーションコード」を含む確認メールを送信し、ELSAアプリケーションの使用を続けることができます。定期的にメールボックス/スパムを確認してください。"
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro 生涯"
+
+msgid "Conversation Bundle"
+msgstr "会話バンドル"
+
+msgid "What’s in it for you?"
+msgstr "どんなメリットがある？"
+
+msgid "Why this deal is perfect for you?"
+msgstr "あなたにとって、なぜこのキャンペーンが最適なのか？"

@@ -20,6 +20,7 @@
 }
 
 .section-benefit-sa .section__text h1 span{
+    display: inline-block;
     background: var(--button-gradient-sa, linear-gradient(314deg, #4E4AFE 0%, #0501B3 100%));
     font-weight: 500;
     padding: 0.15em 0.4em;

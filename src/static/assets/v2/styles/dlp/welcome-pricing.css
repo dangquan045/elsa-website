@@ -54,30 +54,39 @@
     opacity: 0.5;
 }
 .giftbox {
-    position: absolute;
-    border-radius: 98px;
-    top: 35px;
+    margin-top: 6rem;
+    position: relative;
+    border-radius: 100px;
     background-color: #F2F7FF;
     border: 1px solid #121131;
 }
+.giftbox::before, .giftbox::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 100px;
+    background: #121231;
+    top: 50%;
+}
+.giftbox::after {
+    right: 100%;
+}
+.giftbox::before {
+    left: 100%;
+}
 .giftbox img {
+    display: block;
     width: 71px;
     margin: 27px;
 }
-#pricing-section hr {
-    width: 322px;
-    position: absolute;
-    background-color: #121131;
-    margin-top: 6rem;
-}
 .pricing-title{
-    position: absolute;
+    margin-top: 2rem;
     color: #021131;
     font-size: 3.125rem;
     font-weight: 700;
     line-height: 3.675rem;
     top: 175px;
-    width: 992px;
+    max-width: 992px;
 }
 .package-box {
     position: absolute;
@@ -89,8 +98,9 @@
     border: 6px solid #292846;
     color: #121131;
     border-radius: 24px 24px 0 0;
-    height: 405px;
-    width: 405px;
+   /* height: 405px; */
+    padding-bottom: 30px;
+    width: 410px;
     margin: auto;
     margin-top: 2.5rem;
 }
@@ -111,6 +121,7 @@
     width: 166px;
 }
 .membership-box .button {
+    display: inline-block;
     cursor: pointer;
     background: #D45745;
     border-radius: 70px;
@@ -129,10 +140,7 @@
     font-weight: 700;
     text-align: left;
     color: white;
-    -webkit-transform: rotate(16.02deg);
-    -moz-transform: rotate(16.02deg);
-    -ms-transform: rotate(16.02deg);
-    -o-transform: rotate(16.02deg);
+    transform: rotate(16.02deg);
 }
 .coupon-price {
     width: 32%;
@@ -179,9 +187,9 @@
     text-decoration: none;
 }
 .price-text {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1.875rem;
-    height: 50px;
+    /* height: 50px; */
 }
 .price-text-1 {
     font-size: 2.675rem;
@@ -189,11 +197,11 @@
     margin-top: -2.5rem;
 }
 .price {
-    font-size: 4rem;
+    font-size: 3.475rem;
     font-weight: 700;
     font-family: 'SF Pro Display Heavy';
     color: #292846;
-    margin-top: -2rem;
+    margin-top: -1rem;
 }
 .plan-info {
     height: 30px;
@@ -209,9 +217,6 @@
 }
 #countdown-text b {
     font-family: 'SF Pro Display Heavy';
-}
-.pricing-section-head {
-    height: 300px;
 }
 .pricing-boxes { 
     margin-bottom: 60px!important;
@@ -250,7 +255,7 @@
     margin: 0 -10px;
 }
 .select-div {
-    margin-top: 3rem;
+    margin-top: 1.5rem;
     position: relative;
     align-items: center;
     align-self: center;
@@ -334,9 +339,6 @@
     .membership-box .button {
         left: 15%;
     }
-    .pricing-section-head {
-        height: 300px;
-    }
 }
 @media (max-width: 992px) {
     .plan-info {
@@ -363,9 +365,6 @@
         margin-top: 28px;
         position: relative;
         top: 15px;
-    }
-    .pricing-section-head {
-        height: 120px;
     }
     .pricing-boxes { 
         margin-bottom: 40px!important;
@@ -422,22 +421,17 @@
         width: 116px;
     }
     .giftbox {
-        top: 30px;
+        margin-top: 30px;
     }
     .giftbox img {
         width: 26px;
         margin: 9px;
     }
-    #pricing-section hr {
-        width: 116px;
-        margin-top: 3.25rem;
-    }
     .pricing-title {
-        font-size: 1.125rem;
-        line-height: 1.375rem;
-        top: 80px;
-        padding: 0 5rem;
-        width: 370px;
+        margin: 20px 0 0;
+        padding: 0 30px;
+        font-size: 1.5rem;
+        line-height: 1.333;
     }
     .membership-box h2 {
         border-radius: 12px 12px 0 0;
@@ -446,8 +440,8 @@
         padding: 0.5rem;
     }
     .membership-box {
-        height: 220px;
-        width: 250px;
+        /* height: 220px; */
+        width: 270px;
         border: 2px solid #292846;
         margin-top:3rem;
     }
@@ -497,11 +491,10 @@
         font-size: 1rem;
         line-height: 1.125rem;
         margin-top: 0.5rem;
-        height: 20px;
     }
     .price {
-        font-size: 2.5rem;
-        margin-top: -1.5rem;
+        font-size: 2rem;
+        margin-top: 0;
     }
     .price span {
         font-size: 1.5rem;
@@ -529,7 +522,7 @@
 }
 @media (max-width: 768px) {
     .membership-box {
-        width: 243px;
+        /* width: 243px; */
         margin: auto;
         margin-top: 3rem;
     }

@@ -5,7 +5,6 @@
 {% load ui_filters %}
 <div id="pricing" class="pricing-section" style="display: flex; flex-direction:column;">
   <div class="pricing-section-head" style="position: relative; width: 100%; display: flex; flex-direction:column; justify-content: center; align-items: center;">
-    <hr style="top: 0;">
     <div class="giftbox">
       <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/giftbox.png" alt="giftbox"/>
     </div>
@@ -26,7 +25,7 @@
           <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/coupon-paper.svg" class="lazy" loading="lazy">
           <p class="coupon-text">COUPON</p><p class="coupon-price">{{ price|subtract:discount_price|currency_v2:prices.currency}}</p>
           {% endif %}
-          <p class="price-strike">{{ price|currency_v2:prices.currency}}</p>
+          <p class="price-strike">{{ price|currency_v2:prices.currency }}</p>
           <p class="price-text">{{ texts.terms }}</p>
           <p class="price" style="margin-bottom: 0px!important;">{{ discount_price|currency_v2:prices.currency}}</p>
           <div class="select-div">

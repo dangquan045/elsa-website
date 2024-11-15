@@ -286,7 +286,8 @@ class StripeSubNotify(BaseStripePayment):
             'elsa_speak': 'Elsa Pro',
             'speech_analyzer': 'Speech Analyzer',
             'ai_role_play': 'AI Role Play',
-            'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
+            'ai_role_play_sa': 'ELSA AI & Speech Analyzer',
+            'combo_elsa_pro_ai_role_play_sa': 'Lifetime Pro + Conversation Bundle combo'
         }
         if event == 'TrialStarted':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
@@ -301,6 +302,9 @@ class StripeSubNotify(BaseStripePayment):
             elif product_type == 'ai_role_play_sa':
                 template = 'stripe-purchase/cb'
                 subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
+            elif product_type == 'combo_elsa_pro_ai_role_play_sa':
+                template = 'stripe-purchase/lifetime-cb-combo'
+                subject = 'Lifetime Access Granted: Lifetime Pro + Conversation Bundle Combo Unlocked!'
             else:
                 template = 'stripe-purchase/pro-sub'
         return subject, template
@@ -750,6 +754,9 @@ class StripeNotify(BaseStripePayment):
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'
                         subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
+                    elif product_type == 'combo_elsa_pro_ai_role_play_sa':
+                        template = 'stripe-purchase/lifetime-cb-combo'
+                        subject = 'Lifetime Access Granted: Lifetime Pro + Conversation Bundle Combo Unlocked!'
                     self.send_email_sub_stripe(name, c_email, template, subject,
                                                **{
                                                'product_type': product_type,

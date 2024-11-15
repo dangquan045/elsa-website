@@ -179,6 +179,9 @@ class BaseLandingView(View):
         return res.json()
 
     def get_prices_from_json_paywall(self, catalog_json_paywall, lang='en', country='US'):
+        def remove_trailing_zero(num):
+            return int(num) if num.is_integer() else num
+
         prices = {
             "version": "catalog",
             "lang": lang,
@@ -244,11 +247,11 @@ class BaseLandingView(View):
                     prices['interval'][_type][source_package] = v['interval']
                     prices['extra'][_type][source_package] = v['extra']
                     prices['currency'] = v['currency']
-                    prices['base_prices'][source_package] = v['base_price']
-                    prices['discount_prices'][source_package] = v['price']
+                    prices['base_prices'][source_package] = remove_trailing_zero(v['base_price'])
+                    prices['discount_prices'][source_package] = remove_trailing_zero(v['price'])
                     prices['discount_percent'][source_package] = v['discount_percent']
                     prices['first_cycle_percent'][source_package] = v['first_cycle_percent']
-                    prices['first_cycle_prices'][source_package] = v['first_cycle_price']
+                    prices['first_cycle_prices'][source_package] = remove_trailing_zero(v['first_cycle_price'])
                     prices['trial_period_days'][source_package] = v['trial_period_days']
                     prices['discount_code'] = v['code'].upper()
         # convert usd

@@ -22,26 +22,22 @@ msgid "Fail to login with facebook, please try again!"
 msgstr "Fail to login with facebook, please try again."
 
 msgid "Missing email or password"
-msgstr ""
+msgstr "MISSING EMAIL OR PASSWORD"
 
 msgid "Email already exists. Please sign in."
 msgstr "This email already exists. Please sign in."
 
-#, fuzzy
 msgid "Please try again without special characters in your password."
-msgstr ""
+msgstr "Please try again without special characters in your password."
 
-#, fuzzy
 msgid "Losing session, please login again!"
-msgstr ""
+msgstr "SESSION EXPIRED, PLEASE LOGIN AGAIN!"
 
-#, fuzzy
 msgid "Invalid captcha"
-msgstr ""
+msgstr "INVALID CAPTCHA"
 
-#, fuzzy
 msgid "Missing voucher"
-msgstr ""
+msgstr "MISSING VOUCHER"
 
 msgid "Guest user are not allowed to perform this action, please login again!"
 msgstr "Guest users are not allowed to perform this action, please login again."
@@ -52,438 +48,332 @@ msgstr "You already redeemed a voucher code recently. You can not redeem another
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "Code %(voucher)s is invalid or expired."
 
-#, fuzzy
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
-msgstr ""
+msgstr "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 
 msgid "Voucher %(voucher)s does not exist"
 msgstr "This voucher code %(voucher)s does not exist."
 
-#, fuzzy
 msgid "Invalid Code"
-msgstr ""
+msgstr "INVALID CODE"
 
 msgid "Invalid email/password"
 msgstr "Invalid email or password"
 
-#, fuzzy
 msgid "Welcome to Elsa!"
-msgstr ""
+msgstr "Welcome to Elsa!"
 
-#, fuzzy
 msgid "Missing email"
-msgstr ""
+msgstr "MISSING EMAIL"
 
-#, fuzzy
 msgid "Invalid Email Address"
-msgstr ""
+msgstr "INVALID EMAIL ADDRESS"
 
-#, fuzzy
 msgid "Only humans allowed!"
-msgstr ""
+msgstr "ONLY HUMANS ALLOWED!"
 
-#, fuzzy
 msgid "A link to download your data has been sent to your email"
-msgstr ""
+msgstr "A link to download your data has been sent to your email."
 
-#, fuzzy
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
-msgstr ""
+msgstr "Your account was successfully deleted. If you changed your mind, please sign up again."
 
-#, fuzzy
 msgid "Your account was not deleted. Please try again."
-msgstr ""
+msgstr "Your account was not deleted. Please try again."
 
-#, fuzzy
 msgid "Wrong number! Please try again!"
-msgstr ""
+msgstr "WRONG NUMBER! Please try again!"
 
-#, fuzzy
 msgid "Lack of information"
-msgstr ""
+msgstr "LACK OF INFORMATION"
 
-#, fuzzy
 msgid "Please confirm you are not a robot"
-msgstr ""
+msgstr "Please confirm you are not a robot"
 
-#, fuzzy
 msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
-msgstr ""
+msgstr "Thank you for submission. Please check your email and follow instruction to get free voucher."
 
-#, fuzzy
 msgid "This email already got a voucher. You can not get more with it. Thanks!"
-msgstr ""
+msgstr "This email already got a voucher. You can not get more with it. Thanks!"
 
-#, fuzzy
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
-msgstr ""
+msgstr "This phone already got a voucher. You can not get more with it. Thanks!"
 
-#, fuzzy
 msgid "Your email is invalid!"
-msgstr ""
+msgstr "YOUR EMAIL IS INVALID!"
 
-#, fuzzy
 msgid "Your phone is invalid!"
-msgstr ""
+msgstr "YOUR PHONE IS INVALID!"
 
-#, fuzzy
 msgid "Server Error"
-msgstr ""
+msgstr "SERVER ERROR"
 
-#, fuzzy
 msgid "English"
-msgstr ""
+msgstr "English"
 
-#, fuzzy
 msgid "表示言語"
-msgstr ""
+msgstr "DISPLAY LANGUAGE"
 
-#, fuzzy
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Vietnamese"
 
-#, fuzzy
 msgid "bahasa Indonesia"
-msgstr ""
+msgstr "Bahasa Indonesia"
 
-#, fuzzy
 msgid "ภาษาไทย Thailand"
-msgstr ""
+msgstr "Thai Thailand"
 
-#, fuzzy
 msgid "Indian"
-msgstr ""
+msgstr "India"
 
-#, fuzzy
 msgid "Español"
-msgstr ""
+msgstr "Spanish"
 
-#, fuzzy
 msgid "Brazilian"
-msgstr ""
+msgstr "Brazilian"
 
-#, fuzzy
 msgid "Portuguese"
-msgstr ""
+msgstr "Portuguese"
 
-#, fuzzy
 msgid "American"
-msgstr ""
+msgstr "American"
 
-#, fuzzy
 msgid "^career/"
-msgstr ""
+msgstr "^CAREER/"
 
-#, fuzzy
 msgid "^faq/"
-msgstr ""
+msgstr "^FAQ/"
 
-#, fuzzy
 msgid "^introduce/"
-msgstr ""
+msgstr "^introduce/"
 
-#, fuzzy
 msgid "^contact"
-msgstr ""
+msgstr "^CONTACT/"
 
-#, fuzzy
 msgid "^contact/"
-msgstr ""
+msgstr "^CONTACT/"
 
-#, fuzzy
 msgid "^product-b2b/"
-msgstr ""
+msgstr "^product-B2B/"
 
-#, fuzzy
 msgid "^product-learn-english-elsa-speak/"
-msgstr ""
+msgstr "^product-learn-english-elsa-speak/"
 
-#, fuzzy
 msgid "^products/"
-msgstr ""
+msgstr "^PRODUCTS/"
 
-#, fuzzy
 msgid "Documentation"
-msgstr ""
+msgstr "DOCUMENTATION"
 
-#, fuzzy
 msgid "Change password"
-msgstr ""
+msgstr "CHANGE PASSWORD"
 
-#, fuzzy
 msgid "Log out"
-msgstr ""
+msgstr "LOG OUT"
 
-#, fuzzy
 msgid "B2B Solution"
-msgstr ""
+msgstr "B2B SOLUTION"
 
 msgid "About us"
 msgstr "About us"
 
-#, fuzzy
 msgid "REQUEST A DEMO"
-msgstr ""
+msgstr "REQUEST A DEMO"
 
-#, fuzzy
 msgid "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
-msgstr ""
+msgstr "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
 
-#, fuzzy
 msgid "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-in-1 English training solution."
-msgstr ""
+msgstr "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-in-1 English training solution."
 
-#, fuzzy
 msgid "Request A Demo"
-msgstr ""
+msgstr "REQUEST A DEMO"
 
-#, fuzzy
 msgid "Did you know"
-msgstr ""
+msgstr "Did you know"
 
-#, fuzzy
 msgid "English training is a smart investment in career development and business growth!"
-msgstr ""
+msgstr "English training is a smart investment in career development and business growth!"
 
-#, fuzzy
 msgid "ENGLISH TRAINING IS NOT EASY!"
-msgstr ""
+msgstr "ENGLISH TRAINING IS NOT EASY!"
 
-#, fuzzy
 msgid "Is your company facing any of these challenges?"
-msgstr ""
+msgstr "Is your company facing any of these challenges?"
 
-#, fuzzy
 msgid "Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?"
-msgstr ""
+msgstr "Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?"
 
-#, fuzzy
 msgid "Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities."
-msgstr ""
+msgstr "Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities."
 
-#, fuzzy
 msgid "Is there a large number of <br>employees that require <br>English training?<br><br>"
-msgstr ""
+msgstr "Is there a large number of <br>employees that require <br>English training?<br><br>"
 
-#, fuzzy
 msgid "Resulting in high Training & <br>Development costs or leaving <br>many employees untrained."
-msgstr ""
+msgstr "Resulting in high Training & Development costs or leaving many employees untrained."
 
-#, fuzzy
 msgid "Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?"
-msgstr ""
+msgstr "Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?"
 
-#, fuzzy
 msgid "Resulting in difficulty in measuring <br>ROI of Training & Development."
-msgstr ""
+msgstr "Resulting in difficulty in measuring <br>ROI of Training & Development."
 
-#, fuzzy
 msgid "EXPERIENCE A UNIQUE"
-msgstr ""
+msgstr "EXPERIENCE A UNIQUE"
 
-#, fuzzy
 msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
-msgstr ""
+msgstr "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
 
-#, fuzzy
 msgid "1. Elsa Pro"
-msgstr ""
+msgstr "1. Elsa Pro"
 
-#, fuzzy
 msgid "Mobile learning. Anytime, anywhere"
-msgstr ""
+msgstr "Mobile learning. Anytime, anywhere"
 
-#, fuzzy
 msgid "Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!"
-msgstr ""
+msgstr "Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!"
 
-#, fuzzy
 msgid "Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch."
-msgstr ""
+msgstr "Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch."
 
-#, fuzzy
 msgid "6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience."
-msgstr ""
+msgstr "Over 6,000 engaging exercises to practice, covering 40 popular topics, including work & business. All lessons are gamified for a fun learning experience."
 
-#, fuzzy
 msgid "It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S."
-msgstr ""
+msgstr "It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S."
 
-#, fuzzy
 msgid "2. Company Dashboard"
-msgstr ""
+msgstr "COMPANY DASHBOARD"
 
-#, fuzzy
 msgid "Live progress updates of each employee,"
-msgstr ""
+msgstr "Live progress updates of each employee"
 
-#, fuzzy
 msgid "each department, and the whole company"
-msgstr ""
+msgstr "each department, and the whole company"
 
-#, fuzzy
 msgid "It’s easy to track the learning progress of your employees."
-msgstr ""
+msgstr "It’s easy to track the learning progress of your employees."
 
-#, fuzzy
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months."
-msgstr ""
+msgstr "Significant improvement in pronunciation skills and confidence after 3-6 months."
 
-#, fuzzy
 msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
-msgstr ""
+msgstr "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
 
-#, fuzzy
 msgid "3. Customized Content"
-msgstr ""
+msgstr "Customized Content"
 
-#, fuzzy
 msgid "Vocabulary and speaking lessons <br >tailored to your business needs"
-msgstr ""
+msgstr "Vocabulary and speaking lessons tailored to your business needs"
 
-#, fuzzy
 msgid "Co-create learning modules for your company with our <br>world-class linguists."
-msgstr ""
+msgstr "Co-create learning modules for your company with our world-class linguists."
 
-#, fuzzy
 msgid "Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable to <br>their daily work context."
-msgstr ""
+msgstr "Give your employees that extra advantage by learning the vocabulary and expressions that are applicable to their daily work context."
 
-#, fuzzy
 msgid "ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE THEIR SPOKEN ENGLISH"
-msgstr ""
+msgstr "ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE THEIR SPOKEN ENGLISH"
 
-#, fuzzy
 msgid "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
-msgstr ""
+msgstr "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
 
-#, fuzzy
 msgid "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
-msgstr ""
+msgstr "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
 
-#, fuzzy
 msgid "Featured app on <br>Apple’s App Store <br>in 30+ countries"
-msgstr ""
+msgstr "Featured app on <br>Apple’s App Store <br>in 30+ countries"
 
-#, fuzzy
 msgid "Winner of <br>SXSWEdu Launch 2016"
-msgstr ""
+msgstr "Winner of <br>SXSWEdu Launch 2016"
 
-#, fuzzy
 msgid "Invested by Gradient Ventures - <br>Google’s AI fund"
-msgstr ""
+msgstr "Invested by Gradient Ventures - <br>Google’s AI fund"
 
-#, fuzzy
 msgid "#1 Education App <br>on ProductHunt"
-msgstr ""
+msgstr "#1 Education App <br>on ProductHunt"
 
-#, fuzzy
 msgid "HEAR FROM"
-msgstr ""
+msgstr "HEAR FROM"
 
-#, fuzzy
 msgid "OUR CLIENTS AND USERS"
-msgstr ""
+msgstr "OUR CLIENTS AND USERS"
 
-#, fuzzy
 msgid "ELSA not only makes the students' pronunciation"
-msgstr ""
+msgstr "ELSA not only makes the students' pronunciation"
 
-#, fuzzy
 msgid "about learning pronunciation but also saves"
-msgstr ""
+msgstr "is not only about learning pronunciation but also saves"
 
-#, fuzzy
 msgid "teacher's time on correcting the students"
-msgstr ""
+msgstr "teacher's time on correcting the students"
 
-#, fuzzy
 msgid "pronunciation homework."
-msgstr ""
+msgstr "PRONUNCIATION HOMEWORK"
 
-#, fuzzy
 msgid "Le Thi Ngoc Diem"
-msgstr ""
+msgstr "Lê Thị Ngọc Diễm"
 
-#, fuzzy
 msgid "Probably the most useful application of"
-msgstr ""
+msgstr "Probably the most useful application of"
 
-#, fuzzy
 msgid "machine learning that I have ever seen apart from the ones"
-msgstr ""
+msgstr "the best machine learning that I have ever seen apart from the ones"
 
-#, fuzzy
 msgid "related to learning. People can now practice"
-msgstr ""
+msgstr "Learners can now practice pronunciation"
 
-#, fuzzy
 msgid "their pronunciation at home and receive"
-msgstr ""
+msgstr "their pronunciation at home and receive"
 
-#, fuzzy
 msgid "a detailed feedback on what they need to improve."
-msgstr ""
+msgstr "a detailed feedback on what they need to improve."
 
-#, fuzzy
 msgid "Lovely, trendy and perfect partner."
-msgstr ""
+msgstr "Lovely, trendy and perfect partner."
 
-#, fuzzy
 msgid "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
-msgstr ""
+msgstr "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
 
-#, fuzzy
 msgid "Bao Thinh"
-msgstr ""
+msgstr "Bao Thinh"
 
-#, fuzzy
 msgid "I LOVE IT!"
-msgstr ""
+msgstr "I LOVE IT!"
 
-#, fuzzy
 msgid "Amazing technology"
-msgstr ""
+msgstr "AMAZING TECHNOLOGY"
 
-#, fuzzy
 msgid "I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way."
-msgstr ""
+msgstr "I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way."
 
-#, fuzzy
 msgid "OUR TRUSTED"
-msgstr ""
+msgstr "OUR TRUSTED"
 
-#, fuzzy
 msgid "PARTNERS & CLIENTS"
-msgstr ""
+msgstr "PARTNERS & CLIENTS"
 
-#, fuzzy
 msgid "Ready to grow your business outcomes and make a breakthrough in English language training?"
-msgstr ""
+msgstr "Ready to grow your business outcomes and make a breakthrough in English language training?"
 
-#, fuzzy
 msgid "Anyone can speak English!"
-msgstr ""
+msgstr "ANYONE CAN SPEAK ENGLISH!"
 
-#, fuzzy
 msgid "Follow us"
-msgstr ""
+msgstr "FOLLOW US"
 
-#, fuzzy
 msgid "US"
-msgstr ""
+msgstr "USA"
 
-#, fuzzy
 msgid "Vietnam"
-msgstr ""
+msgstr "Vietnam"
 
-#, fuzzy
 msgid "Portugal"
-msgstr ""
+msgstr "PORTUGAL"
 
-#, fuzzy
 msgid "India"
-msgstr ""
+msgstr "INDIA"
 
 msgid "Product"
 msgstr "Product"
@@ -491,9 +381,8 @@ msgstr "Product"
 msgid "Company"
 msgstr "Company"
 
-#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "CONTACT"
 
 msgid "FAQs"
 msgstr "FAQs"
@@ -501,395 +390,299 @@ msgstr "FAQs"
 msgid "Careers"
 msgstr "Careers"
 
-#, fuzzy
 msgid "English Learning"
-msgstr ""
+msgstr "English Learning"
 
-#, fuzzy
 msgid "Daily Conversations"
-msgstr ""
+msgstr "DAILY CONVERSATIONS"
 
-#, fuzzy
 msgid "Listening"
-msgstr ""
+msgstr "LISTENING"
 
-#, fuzzy
 msgid "Speaking"
-msgstr ""
+msgstr "SPEAKING"
 
-#, fuzzy
 msgid "ELSA Speak"
-msgstr ""
+msgstr "ELSA SPEAK"
 
-#, fuzzy
 msgid "News - promotion"
-msgstr ""
+msgstr "NEWS - PROMOTION"
 
-#, fuzzy
 msgid "News"
-msgstr ""
+msgstr "NEWS"
 
-#, fuzzy
 msgid "Promotion"
-msgstr ""
+msgstr "PROMOTION"
 
-#, fuzzy
 msgid "Features and New Updates"
-msgstr ""
+msgstr "FEATURES AND NEW UPDATES"
 
-#, fuzzy
 msgid "Pro Memberships"
-msgstr ""
+msgstr "PRO MEMBERSHIPS"
 
-#, fuzzy
 msgid "For Business"
-msgstr ""
+msgstr "FOR BUSINESS"
 
-#, fuzzy
 msgid "Languages:"
-msgstr ""
+msgstr "LANGUAGES:"
 
-#, fuzzy
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
-msgstr ""
+msgstr "WORKING HOURS (GMT+7): 09:00 AM - 18:00 PM (MONDAY - FRIDAY)"
 
-#, fuzzy
 msgid "Office in Vietnam:"
-msgstr ""
+msgstr "OFFICE IN VIETNAM:"
 
-#, fuzzy
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
-msgstr ""
+msgstr "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 
-#, fuzzy
 msgid "Home"
-msgstr ""
+msgstr "HOME"
 
-#, fuzzy
 msgid "Terms"
-msgstr ""
+msgstr "TERMS"
 
-#, fuzzy
 msgid "Contact us"
-msgstr ""
+msgstr "CONTACT US"
 
-#, fuzzy
 msgid "Blogs"
-msgstr ""
+msgstr "BLOGS"
 
 msgid "Privacy"
 msgstr "Privacy"
 
-#, fuzzy
 msgid "Newsletter"
-msgstr ""
+msgstr "NEWSLETTER"
 
-#, fuzzy
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
-msgstr ""
+msgstr "Please enter your email if you want to receive updates on our progress. We won't spam you, ever."
 
-#, fuzzy
 msgid " Your Email "
-msgstr ""
+msgstr "Your Email"
 
-#, fuzzy
 msgid "ELSA © 2018 All rights reserved"
-msgstr ""
+msgstr "ELSA © 2018 ALL RIGHTS RESERVED"
 
-#, fuzzy
 msgid "Keep Learning with ELSA"
-msgstr ""
+msgstr "Keep Learning with ELSA"
 
-#, fuzzy
 msgid "Free access to English language app for K-12 students"
-msgstr ""
+msgstr "Free access to English language app for K-12 students"
 
-#, fuzzy
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
-msgstr ""
+msgstr "Since its launch, ELSA's mission has always been to help students improve their English speaking skills. Whether it's passing an exam, landing a job, or making new friends around the world, ELSA is designed to help you achieve your goals. In these uncertain times, we maintain our unwavering commitment to supporting students in the best way we can."
 
-#, fuzzy
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
-msgstr ""
+msgstr "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
 
-#, fuzzy
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
-msgstr ""
+msgstr "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
 
-#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
-msgstr ""
+msgstr "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
 
-#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
-msgstr ""
+msgstr "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\" target=\"_blank\">this form</a> and our team will get back to you."
 
-#, fuzzy
 msgid "Let's #Keeplearning together"
-msgstr ""
+msgstr "Let's #Keeplearning together"
 
-#, fuzzy
 msgid "Request free ELSA PRO access"
-msgstr ""
+msgstr "REQUEST FREE ELSA PRO ACCESS"
 
-#, fuzzy
 msgid "New to ELSA?"
-msgstr ""
+msgstr "New to ELSA?"
 
-#, fuzzy
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
-msgstr ""
+msgstr "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
 
-#, fuzzy
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
-msgstr ""
+msgstr "ELSA is free for everyone and available for download on the AppStore and on Google Play."
 
-#, fuzzy
 msgid "Discover Your Proficiency Level"
-msgstr ""
+msgstr "Discover Your Proficiency Level"
 
-#, fuzzy
 msgid "Take an assessment test to find your English pronunciation level."
-msgstr ""
+msgstr "Take an assessment test to find your English pronunciation level."
 
-#, fuzzy
 msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
-msgstr ""
+msgstr "When you’re done, you’ll get a learning plan that’s customized just for you!"
 
-#, fuzzy
 msgid "Learn with <br>Thousands of Lessons"
-msgstr ""
+msgstr "Learn with <br>Thousands of Lessons"
 
-#, fuzzy
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
-msgstr ""
+msgstr "Want to drill that pesky /r/ sound or practice conversations that simulate ordering food at the movie theater?"
 
-#, fuzzy
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
-msgstr ""
+msgstr "We have over 1,600 lessons covering all English sounds and more than 40 topics, from travel 101 to job interviews."
 
-#, fuzzy
 msgid "ELSA will help you be conversational in no time! "
-msgstr ""
+msgstr "ELSA will help you be conversational in no time!"
 
-#, fuzzy
 msgid "Practice with Specific Feedback"
-msgstr ""
+msgstr "Practice with Specific Feedback"
 
-#, fuzzy
 msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
-msgstr ""
+msgstr "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
 
-#, fuzzy
 msgid "The secret to success is never giving up and practicing with meaningful feedback!"
-msgstr ""
+msgstr "The secret to success is never giving up and practicing with meaningful feedback!"
 
-#, fuzzy
 msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
-msgstr ""
+msgstr "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
 
-#, fuzzy
 msgid "ELSA hopes you and your loved ones stay safe and healthy."
-msgstr ""
+msgstr "ELSA hopes you and your loved ones stay safe and healthy."
 
-#, fuzzy
 msgid "We will get through this and come out stronger."
-msgstr ""
+msgstr "We will get through this and come out stronger."
 
-#, fuzzy
 msgid "Thank you for joining “Keep learning with ELSA”"
-msgstr ""
+msgstr "Thank you for joining 'Keep learning with ELSA'"
 
-#, fuzzy
 msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
-msgstr ""
+msgstr "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
 
-#, fuzzy
 msgid "We wish you and your family safe and sound!"
-msgstr ""
+msgstr "We wish you and your family safe and sound!"
 
-#, fuzzy
 msgid "Keep Learning English with ELSA!"
-msgstr ""
+msgstr "Keep Learning English with ELSA!"
 
-#, fuzzy
 msgid "Thank you for your interest in ELSA! Please submit your information to receive a free ELSA Pro account through June 30, 2020. After submitting this form, you will receive an email from ELSA with your ELSA PRO activation code within 24 hours (excluding weekends) - please be sure to check your spam folder!"
-msgstr ""
+msgstr "Thank you for your interest in ELSA! Please submit your information to receive a free ELSA Pro account through June 30, 2020. After submitting this form, you will receive an email from ELSA with your ELSA PRO activation code within 24 hours (excluding weekends) - please be sure to check your spam folder!"
 
-#, fuzzy
 msgid "- For K-12 students: please use your school email address. For elementary school students, please have a parent sign up using their email address and your school name."
-msgstr ""
+msgstr "- For K-12 students: please use your school email address. For elementary school students, please have a parent sign up using their email address and your school name."
 
-#, fuzzy
 msgid "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university \".edu\" email address and we will get back to you."
-msgstr ""
+msgstr "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university '.edu' email address and we will get back to you."
 
-#, fuzzy
 msgid "Thanks for learning with ELSA!"
-msgstr ""
+msgstr "Thanks for learning with ELSA!"
 
-#, fuzzy
 msgid "Required"
-msgstr ""
+msgstr "REQUIRED"
 
-#, fuzzy
 msgid "Student Name"
-msgstr ""
+msgstr "STUDENT NAME"
 
-#, fuzzy
 msgid "School Name"
-msgstr ""
+msgstr "SCHOOL NAME"
 
-#, fuzzy
 msgid "Parent Name (if elementary school student)"
-msgstr ""
+msgstr "Parent Name (if elementary school student)"
 
-#, fuzzy
 msgid "Email Address"
-msgstr ""
+msgstr "EMAIL ADDRESS"
 
-#, fuzzy
 msgid "Phone number"
-msgstr ""
+msgstr "PHONE NUMBER"
 
-#, fuzzy
 msgid "Grade Level"
-msgstr ""
+msgstr "GRADE LEVEL"
 
-#, fuzzy
 msgid "Elememetary School"
-msgstr ""
+msgstr "Elementary School"
 
-#, fuzzy
 msgid "Middle School"
-msgstr ""
+msgstr "Middle School"
 
-#, fuzzy
 msgid "High School"
-msgstr ""
+msgstr "HIGH SCHOOL"
 
-#, fuzzy
 msgid "Other (College)"
-msgstr ""
+msgstr "Other (College)"
 
-#, fuzzy
 msgid "Proof of enrollment - please submit a photo of your student ID"
-msgstr ""
+msgstr "Proof of enrollment - please submit a photo of your student ID"
 
-#, fuzzy
 msgid "Select Image"
-msgstr ""
+msgstr "SELECT IMAGE"
 
 msgid "How did you hear about us?"
 msgstr "How did you hear about us?"
 
-#, fuzzy
 msgid "Social Media"
-msgstr ""
+msgstr "SOCIAL MEDIA"
 
-#, fuzzy
 msgid "Friend / classmate referral"
-msgstr ""
+msgstr "Friend / Classmate Referral"
 
-#, fuzzy
 msgid "Google search"
-msgstr ""
+msgstr "GOOGLE SEARCH"
 
-#, fuzzy
 msgid "Online article or website"
-msgstr ""
+msgstr "ONLINE ARTICLE OR WEBSITE"
 
-#, fuzzy
 msgid "Other"
-msgstr ""
+msgstr "Other"
 
-#, fuzzy
 msgid "Submit"
-msgstr ""
+msgstr "SUBMIT"
 
-#, fuzzy
 msgid "Check Information"
-msgstr ""
+msgstr "CHECK INFORMATION"
 
-#, fuzzy
 msgid "Phone number is not in correct format!"
-msgstr ""
+msgstr "PHONE NUMBER IS NOT IN CORRECT FORMAT!"
 
-#, fuzzy
 msgid "Email is not in correct format!"
-msgstr ""
+msgstr "EMAIL IS NOT IN CORRECT FORMAT!"
 
-#, fuzzy
 msgid "You forgot to upload image!"
-msgstr ""
+msgstr "You forgot to upload image!"
 
-#, fuzzy
 msgid "You forgot to check Captcha!"
-msgstr ""
+msgstr "You forgot to check Captcha!"
 
-#, fuzzy
 msgid "You forgot "
-msgstr ""
+msgstr "You forgot"
 
-#, fuzzy
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
-#, fuzzy
 msgid "Re-check"
-msgstr ""
+msgstr "RE-CHECK"
 
-#, fuzzy
 msgid "Are you sure to input information correctly?"
-msgstr ""
+msgstr "Are you sure to input information correctly?"
 
-#, fuzzy
 msgid "Success"
-msgstr ""
+msgstr "SUCCESS"
 
-#, fuzzy
 msgid "Ok"
-msgstr ""
+msgstr "OK"
 
-#, fuzzy
 msgid "Verify your phone number and get the activation code for ELSA app"
-msgstr ""
+msgstr "Verify your phone number and get the activation code for ELSA app"
 
-#, fuzzy
 msgid "A verification code is sent to your phone, please fill it here and submit."
-msgstr ""
+msgstr "A verification code is sent to your phone, please fill it here and submit."
 
-#, fuzzy
 msgid "Verification code"
-msgstr ""
+msgstr "VERIFICATION CODE"
 
-#, fuzzy
 msgid "Warning"
-msgstr ""
+msgstr "WARNING"
 
-#, fuzzy
 msgid "Please fill your sms verification number"
-msgstr ""
+msgstr "Please fill your SMS verification number"
 
-#, fuzzy
 msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
-msgstr ""
+msgstr "Welcome! Your friend loves practicing English with ELSA. Join them now."
 
-#, fuzzy
 msgid "users"
-msgstr ""
+msgstr "USERS"
 
-#, fuzzy
 msgid "lessons covered"
-msgstr ""
+msgstr "LESSONS COVERED"
 
-#, fuzzy
 msgid "users rating"
-msgstr ""
+msgstr "USERS RATING"
 
-#, fuzzy
 msgid "ELSA - Your virtual pronunciation coach"
-msgstr ""
+msgstr "ELSA - Your virtual pronunciation coach"
 
 msgid "Login"
 msgstr "Login"
@@ -897,53 +690,47 @@ msgstr "Login"
 msgid "Login with facebook"
 msgstr "Login with Facebook"
 
-#, fuzzy
 msgid "Email"
-msgstr ""
+msgstr "EMAIL"
 
-#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "PASSWORD"
 
-#, fuzzy
+msgid "Forgot your password?"
+msgstr "Forgot your password?"
+
 msgid "Log In"
-msgstr ""
+msgstr "LOG IN"
 
 msgid "Sign Up"
 msgstr "Sign Up"
 
-#, fuzzy
 msgid "Welcome! Sign up now to start learning!"
-msgstr ""
+msgstr "Welcome! Sign up now to start learning!"
 
 msgid "Sign up with facebook"
 msgstr "Sign up with Facebook"
 
-#, fuzzy
 msgid "Your name"
-msgstr ""
+msgstr "Your name"
 
 msgid "Your email"
 msgstr "Your email"
 
-#, fuzzy
 msgid "Confirm your email"
-msgstr ""
+msgstr "CONFIRM YOUR EMAIL"
 
 msgid "Your password"
 msgstr "Your password"
 
-#, fuzzy
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
-msgstr ""
+msgstr "By signing up, you agree to our <a href=\"/terms\">terms of service</a>."
 
-#, fuzzy
 msgid "Send"
-msgstr ""
+msgstr "SEND"
 
-#, fuzzy
 msgid "Email didn't match. Please try again."
-msgstr ""
+msgstr "Email didn't match. Please try again."
 
 msgid "Enter your credit card information"
 msgstr "Enter your credit card information"
@@ -955,7 +742,7 @@ msgid "Select a payment method"
 msgstr "Select a payment method"
 
 msgid "Email (Add email address to receives invoices)"
-msgstr "Email (Add email address to receive invoices)"
+msgstr "Email (Add email address to receives invoices)"
 
 msgid "Name (as appears on your card)"
 msgstr "Name (as appears on your card)"
@@ -963,9 +750,8 @@ msgstr "Name (as appears on your card)"
 msgid "Card details"
 msgstr "Card details"
 
-#, fuzzy
 msgid "Start My Free 7 Day Trial"
-msgstr ""
+msgstr "START MY FREE 7 DAY TRIAL"
 
 msgid "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "A recurring charge of %(price)s will automatically apply at the end of your trial, starting on <span class=\"pro-date\"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free %(days)s Day Trial’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
@@ -976,37 +762,29 @@ msgstr "Error"
 msgid "Please login and try again later."
 msgstr "Please log in and try again later."
 
-#, fuzzy
 msgid "Congratulations on your commitment to improve your English speaking skills!"
-msgstr ""
+msgstr "Congratulations on your commitment to improve your English speaking skills!"
 
-#, fuzzy
 msgid "Your subscription is not created successfully yet. Please try again later."
-msgstr ""
+msgstr "Your subscription is not created successfully yet. Please try again later."
 
-#, fuzzy
 msgid "Your payment didn't go through. Please try a different payment method or try again later."
-msgstr ""
+msgstr "Your payment didn't go through. Please try a different payment method or try again later."
 
-#, fuzzy
 msgid "We are processing your order. Please take the time to download the app to your device."
-msgstr ""
+msgstr "We are processing your order. Please take the time to download the app to your device."
 
-#, fuzzy
 msgid "You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now."
-msgstr ""
+msgstr "You have successfully been granted access to ELSA Pro.<br/>Download the app and start practicing now."
 
-#, fuzzy
 msgid "You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now."
-msgstr ""
+msgstr "You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now."
 
-#, fuzzy
 msgid "CLICK TO<br>DOWNLOAD"
-msgstr ""
+msgstr "CLICK TO<br>DOWNLOAD"
 
-#, fuzzy
 msgid "ELSA - Redeem Your Voucher!"
-msgstr ""
+msgstr "ELSA - REDEEM YOUR VOUCHER!"
 
 msgid "Have a voucher? Redeem it here!"
 msgstr "Do you have a voucher code? Redeem it here."
@@ -1014,599 +792,452 @@ msgstr "Do you have a voucher code? Redeem it here."
 msgid "Voucher Code: "
 msgstr "Voucher code: "
 
-#, fuzzy
 msgid "Enter your code here"
-msgstr ""
+msgstr "Enter your code here"
 
-#, fuzzy
 msgid "Redeem"
-msgstr ""
+msgstr "REDEEM"
 
-#, fuzzy
 msgid "World's Best English<br/>Pronunciation App"
-msgstr ""
+msgstr "World's Best English<br/>Pronunciation App"
 
-#, fuzzy
 msgid "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology."
-msgstr ""
+msgstr "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology."
 
-#, fuzzy
 msgid "Who we are"
-msgstr ""
+msgstr "WHO WE ARE"
 
-#, fuzzy
 msgid "ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities."
-msgstr ""
+msgstr "ELSA Corp. is a rising star startup founded in San Francisco with an engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities."
 
-#, fuzzy
 msgid "Meet Our Team"
-msgstr ""
+msgstr "MEET OUR TEAM"
 
-#, fuzzy
 msgid "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs experience in international ops Engagement Manager, Booz & Co"
-msgstr ""
+msgstr "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency with 8 years experience in international ops Engagement Manager, Booz & Co"
 
-#, fuzzy
 msgid "PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a senior Speech Scientist at Telefonica research"
-msgstr ""
+msgstr "PhD in Speech Processing, 15 years of experience/over 100 papers published.<br/> Previously a Senior Speech Scientist at Telefonica Research."
 
-#, fuzzy
 msgid "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international cultures and startups."
-msgstr ""
+msgstr "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international cultures and startups."
 
-#, fuzzy
 msgid "PhD in Audio Processing<br/> Passionate about humane applications of machine learning. Book worm and devoted yoga practitioner"
-msgstr ""
+msgstr "PhD in Audio Processing<br/> Passionate about humane applications of machine learning. Book worm and devoted yoga practitioner."
 
-#, fuzzy
 msgid "PhD in Speech Processing / University of Coimbra. Interested in language learning and proficiency assessment. Has a mean slice serve, less mean at board games"
-msgstr ""
+msgstr "PhD in Speech Processing / University of Coimbra. Interested in language learning and proficiency assessment. Has a mean slice serve, less mean at board games."
 
-#, fuzzy
 msgid "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 minutes"
-msgstr ""
+msgstr "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 minutes"
 
-#, fuzzy
 msgid "MSc in Software Engineering from the Technical University of Vienna.<br/> 15yrs of experience in IT.<br/> Published a book on Python in 2002."
-msgstr ""
+msgstr "MSc in Software Engineering from the Technical University of Vienna.<br/> 15yrs of experience in IT.<br/> Published a book on Python in 2002."
 
-#, fuzzy
 msgid "BE Information Technology at Cochin University. 7+yrs experience in developing android apps. Love helping people | executive member of a charity organization"
-msgstr ""
+msgstr "BE Information Technology at Cochin University. 7+ years experience in developing Android apps. Love helping people | executive member of a charity organization"
 
-#, fuzzy
 msgid "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
-msgstr ""
+msgstr "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years."
 
-#, fuzzy
 msgid "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer"
-msgstr ""
+msgstr "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience. Music Lover | Technology explorer"
 
-#, fuzzy
 msgid "World-leading speech recognition expert<br/> PhD Speech Recognition (Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
-msgstr ""
+msgstr "World-leading speech recognition expert<br/> PhD Speech Recognition (Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
 
-#, fuzzy
 msgid "World-class accent reduction coach<br/> 35+ yrs training executives and Hollywood stars. Founder of International Dialects of English Archive"
-msgstr ""
+msgstr "World-class accent reduction coach<br/> 35+ yrs training executives and Hollywood stars. Founder of International Dialects of English Archive."
 
-#, fuzzy
 msgid "Our Culture"
-msgstr ""
+msgstr "OUR CULTURE"
 
-#, fuzzy
 msgid "Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and even code and products add up to something greater than simply the sum of each part. It spills over and invigorates us."
-msgstr ""
+msgstr "Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and even code and products add up to something greater than simply the sum of each part. It spills over and invigorates us."
 
-#, fuzzy
 msgid "Join the Elsa team"
-msgstr ""
+msgstr "JOIN THE ELSA TEAM"
 
-#, fuzzy
 msgid "Open Positions"
-msgstr ""
+msgstr "OPEN POSITIONS"
 
-#, fuzzy
 msgid "JOB TITLE"
-msgstr ""
+msgstr "JOB TITLE"
 
-#, fuzzy
 msgid "DEPARTMENT"
-msgstr ""
+msgstr "DEPARTMENT"
 
-#, fuzzy
 msgid "LOCATION"
-msgstr ""
+msgstr "LOCATION"
 
-#, fuzzy
 msgid "Hotline:"
-msgstr ""
+msgstr "HOTLINE:"
 
-#, fuzzy
 msgid "Your Full Name"
-msgstr ""
+msgstr "YOUR FULL NAME"
 
-#, fuzzy
 msgid "Your Phone Number"
-msgstr ""
+msgstr "YOUR PHONE NUMBER"
 
-#, fuzzy
 msgid "Message"
-msgstr ""
+msgstr "MESSAGE"
 
-#, fuzzy
 msgid "I am a teacher or manager of a school"
-msgstr ""
+msgstr "I am a teacher or manager of a school"
 
-#, fuzzy
 msgid "What can we help you with?"
-msgstr ""
+msgstr "What can we help you with?"
 
-#, fuzzy
 msgid "Download app"
-msgstr ""
+msgstr "DOWNLOAD APP"
 
-#, fuzzy
 msgid "We help people to improve your English pronunciation instantly with ELSA!"
-msgstr ""
+msgstr "We help people to improve your English pronunciation instantly with ELSA!"
 
-#, fuzzy
 msgid "Your Personal Virtual<br/> Pronunciation Coach"
-msgstr ""
+msgstr "Your Personal Virtual<br/> Pronunciation Coach"
 
-#, fuzzy
 msgid "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
-msgstr ""
+msgstr "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
 
-#, fuzzy
 msgid "Artificial Intelligence<br/>technology."
-msgstr ""
+msgstr "Artificial Intelligence<br/>technology"
 
-#, fuzzy
 msgid "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps."
-msgstr ""
+msgstr "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps."
 
-#, fuzzy
 msgid "users <br> all over the world"
-msgstr ""
+msgstr "users <br> all over the world"
 
-#, fuzzy
 msgid "Enabling 1.5 billion global English learners to increase language fluency."
-msgstr ""
+msgstr "Enabling 1.5 billion global English learners to increase language fluency."
 
-#, fuzzy
 msgid "pronounce <br/> more clearly"
-msgstr ""
+msgstr "pronounce <br/> more clearly"
 
-#, fuzzy
 msgid "Instant and precise feedbacks on every sound you make"
-msgstr ""
+msgstr "Instant and precise feedbacks on every sound you make"
 
-#, fuzzy
 msgid " Free interactive pronunciation dictionary"
-msgstr ""
+msgstr "Free interactive pronunciation dictionary"
 
-#, fuzzy
 msgid "speak <br/> more easily"
-msgstr ""
+msgstr "speak <br/> more easily"
 
-#, fuzzy
 msgid " fun lessons"
-msgstr ""
+msgstr "fun lessons"
 
-#, fuzzy
 msgid "Learn common idioms in English"
-msgstr ""
+msgstr "Learn common idioms in English"
 
-#, fuzzy
 msgid "feel more <br/> confident"
-msgstr ""
+msgstr "feel more<br/> confident"
 
-#, fuzzy
 msgid "See instant improvement with 10 minute practice daily"
-msgstr ""
+msgstr "See instant improvement with 10 minute practice daily"
 
-#, fuzzy
 msgid "Gain confidence to grab opportunities in life and career"
-msgstr ""
+msgstr "Gain confidence to grab opportunities in life and career"
 
-#, fuzzy
 msgid "New Feature"
-msgstr ""
+msgstr "NEW FEATURE"
 
-#, fuzzy
 msgid "For Schools and Companies"
-msgstr ""
+msgstr "FOR SCHOOLS AND COMPANIES"
 
-#, fuzzy
 msgid "Give your employees or your students the fluency to succeed. ELSA is now available for your businesses and schools. Your employees or students can learn anytime, anywhere. Track their learning progress in real-time from your organization’s dashboard."
-msgstr ""
+msgstr "Give your employees or your students the fluency to succeed. ELSA is now available for your businesses and schools. Your employees or students can learn anytime, anywhere. Track their learning progress in real-time from your organization’s dashboard."
 
-#, fuzzy
 msgid "Learn more"
-msgstr ""
+msgstr "Learn more"
 
-#, fuzzy
 msgid "What our users are saying"
-msgstr ""
+msgstr "What our users are saying"
 
-#, fuzzy
 msgid "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
-msgstr ""
+msgstr "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
 
-#, fuzzy
 msgid "Vinh Pham"
-msgstr ""
+msgstr "Vinh Pham"
 
-#, fuzzy
 msgid "Google Play Store"
-msgstr ""
+msgstr "GOOGLE PLAY STORE"
 
-#, fuzzy
 msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
-msgstr ""
+msgstr "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
 
-#, fuzzy
 msgid "Digital Media Specialist"
-msgstr ""
+msgstr "Digital Media Specialist"
 
-#, fuzzy
 msgid "I love it!"
-msgstr ""
+msgstr "I love it!"
 
-#, fuzzy
 msgid "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
-msgstr ""
+msgstr "Elsa is truly a great app. My speaking skill improves day by day after practicing with Elsa!"
 
-#, fuzzy
 msgid "Mai Nguyen"
-msgstr ""
+msgstr "Mai Nguyen"
 
-#, fuzzy
 msgid "Brand Manager, P&G"
-msgstr ""
+msgstr "Brand Manager, P&G"
 
-#, fuzzy
 msgid "pronounced <br/> more clearly"
-msgstr ""
+msgstr "pronounced <br/> more clearly"
 
-#, fuzzy
 msgid "more <br/> confident"
-msgstr ""
+msgstr "more <br/> confident"
 
-#, fuzzy
 msgid "Learning English has never been<br/> this interesting."
-msgstr ""
+msgstr "Learning English has never been<br/> this interesting."
 
-#, fuzzy
 msgid "Register now"
-msgstr ""
+msgstr "REGISTER NOW"
 
-#, fuzzy
 msgid "Learn to English clearly, fluently, and confidently like your own mother tongue."
-msgstr ""
+msgstr "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
 
-#, fuzzy
 msgid "Neutral American English Pronunciation"
-msgstr ""
+msgstr "Neutral American English Pronunciation"
 
-#, fuzzy
 msgid "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology."
-msgstr ""
+msgstr "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology."
 
-#, fuzzy
 msgid "Free Assessment Test"
-msgstr ""
+msgstr "FREE ASSESSMENT TEST"
 
-#, fuzzy
 msgid "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'."
-msgstr ""
+msgstr "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'."
 
-#, fuzzy
 msgid " Most Practical Topics and "
-msgstr ""
+msgstr "Most Practical Topics and "
 
-#, fuzzy
 msgid " Fun Lessons"
-msgstr ""
+msgstr "FUN LESSONS"
 
-#, fuzzy
 msgid "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
-msgstr ""
+msgstr "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
 
-#, fuzzy
 msgid "Upgrade to ELSA PRO"
-msgstr ""
+msgstr "UPGRADE TO ELSA PRO"
 
-#, fuzzy
 msgid "72 HOUR FLASH SALE!"
-msgstr ""
+msgstr "72 HOUR FLASH SALE!"
 
-#, fuzzy
 msgid "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
-msgstr ""
+msgstr "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 
-#, fuzzy
 msgid "Hurry! Offer expires in"
-msgstr ""
+msgstr "Hurry! Offer expires in"
 
-#, fuzzy
 msgid "Hours"
-msgstr ""
+msgstr "Hours"
 
-#, fuzzy
 msgid "Minutes"
-msgstr ""
+msgstr "MINUTES"
 
-#, fuzzy
 msgid "Seconds"
-msgstr ""
+msgstr "SECONDS"
 
-#, fuzzy
 msgid "Discount"
-msgstr ""
+msgstr "Discount"
 
-#, fuzzy
 msgid "Favorite pack"
-msgstr ""
+msgstr "FAVORITE PACK"
 
-#, fuzzy
 msgid "ELSA PRO <br>pack for lifetime"
-msgstr ""
+msgstr "ELSA PRO <br>lifetime pack"
 
-#, fuzzy
 msgid "Purchase lifetime pack"
-msgstr ""
+msgstr "PURCHASE LIFETIME PACK"
 
-#, fuzzy
 msgid "Elsa dictionary"
-msgstr ""
+msgstr "ELSA Dictionary"
 
-#, fuzzy
 msgid "Lessons' contents are updated constantly"
-msgstr ""
+msgstr "Lessons' contents are updated constantly"
 
-#, fuzzy
 msgid "lessons"
-msgstr ""
+msgstr "Number of Lessons"
 
-#, fuzzy
 msgid "ELSA PRO <br>pack for 1-year"
-msgstr ""
+msgstr "ELSA PRO<br>pack for 1-year"
 
 msgid "Purchase 1-year pack"
 msgstr "Subscribe to ELSA Pro"
 
-#, fuzzy
 msgid "%(number)s+ lessons"
-msgstr ""
+msgstr "%(number)s+ lessons covering 37 topics"
 
-#, fuzzy
 msgid "Learn English 100%% more effectively with ELSA PRO"
-msgstr ""
+msgstr "Learn English 100%% more effectively with ELSA PRO"
 
-#, fuzzy
 msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
-msgstr ""
+msgstr "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
 
-#, fuzzy
 msgid "Upgrade now"
-msgstr ""
+msgstr "UPGRADE NOW"
 
-#, fuzzy
 msgid "Functions"
-msgstr ""
+msgstr "FUNCTIONS"
 
-#, fuzzy
 msgid "Free"
-msgstr ""
+msgstr "Free"
 
-#, fuzzy
 msgid "PRO"
-msgstr ""
+msgstr "PRO"
 
 msgid "Lessons"
 msgstr "Lessons"
 
-#, fuzzy
 msgid "Pronounce<br /> more clearly"
-msgstr ""
+msgstr "Pronounce<br /> more clearly"
 
-#, fuzzy
 msgid "Easier<br /> to talk"
-msgstr ""
+msgstr "Easier<br /> to talk"
 
-#, fuzzy
 msgid "More confident"
-msgstr ""
+msgstr "More confident"
 
-#, fuzzy
 msgid "Practice your pronunciation more easily,<br />100%% accurately with Elsa Speak"
-msgstr ""
+msgstr "Practice your pronunciation more easily,<br />100%% accurately with Elsa Speak"
 
-#, fuzzy
 msgid "Elsa Speak"
-msgstr ""
+msgstr "ELSA SPEAK"
 
-#, fuzzy
 msgid "Support"
-msgstr ""
+msgstr "SUPPORT"
 
-#, fuzzy
 msgid "Activate Elsa code"
-msgstr ""
+msgstr "ACTIVATE ELSA CODE"
 
-#, fuzzy
 msgid "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
-msgstr ""
+msgstr "After completing payment transaction, Elsa team would send you a confirmation email with \"activation code\" within 24 hours (except weekend/holiday) to continue using ELSA application"
 
-#, fuzzy
 msgid "Please remember to check your MAILBOX/ SPAM regularly."
-msgstr ""
+msgstr "Please remember to check your MAILBOX/ SPAM regularly."
 
-#, fuzzy
 msgid "Select the ELSA PRO package"
-msgstr ""
+msgstr "SELECT THE ELSA PRO PACKAGE"
 
-#, fuzzy
 msgid "ELSA PRO pack for lifetime"
-msgstr ""
+msgstr "ELSA PRO pack for lifetime"
 
-#, fuzzy
 msgid "Saving"
-msgstr ""
+msgstr "SAVING"
 
-#, fuzzy
 msgid "ELSA PRO pack for 1-year"
-msgstr ""
+msgstr "ELSA PRO pack for 1-year"
 
-#, fuzzy
 msgid "Pay with PayPal"
-msgstr ""
+msgstr "PAY WITH PAYPAL"
 
-#, fuzzy
 msgid "Please don't refresh the page after you make your purchase"
-msgstr ""
+msgstr "Please don't refresh the page after you make your purchase."
 
-#, fuzzy
 msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
-msgstr ""
+msgstr "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 
-#, fuzzy
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
-msgstr ""
+msgstr "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
 
-#, fuzzy
 msgid "One-time offer<br> for the first 300 users!"
-msgstr ""
+msgstr "One-time offer<br> for the first 300 users!"
 
-#, fuzzy
 msgid "ELSA Pro Lifetime membership"
-msgstr ""
+msgstr "ELSA PRO: Lifetime Membership"
 
-#, fuzzy
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
-msgstr ""
+msgstr "Get %(discount)s%% off <br>Lifetime membership!"
 
-#, fuzzy
 msgid "1st Annual Membership"
-msgstr ""
+msgstr "1st Annual Membership"
 
-#, fuzzy
 msgid "2nd Annual Membership"
-msgstr ""
+msgstr "2nd Annual Membership"
 
-#, fuzzy
 msgid "1 year free"
-msgstr ""
+msgstr "1 YEAR FREE"
 
-#, fuzzy
 msgid "Total billed today"
-msgstr ""
+msgstr "TOTAL BILLED TODAY"
 
-#, fuzzy
 msgid "Plus applicable taxes"
-msgstr ""
+msgstr "PLUS APPLICABLE TAXES"
 
-#, fuzzy
 msgid "Practice your pronunciation more easily,<br/>100&#37; accurately with Elsa Speak"
-msgstr ""
+msgstr "Practice your pronunciation more easily,<br/>100% accurately with Elsa Speak"
 
-#, fuzzy
 msgid "Buy 1 year, Get 1 year Free"
-msgstr ""
+msgstr "BUY 1 YEAR, GET 1 YEAR FREE"
 
-#, fuzzy
 msgid "Give the gift of ELSA Pro"
-msgstr ""
+msgstr "GIVE THE GIFT OF ELSA PRO"
 
-#, fuzzy
 msgid "Limited Time Only!"
-msgstr ""
+msgstr "LIMITED TIME ONLY!"
 
-#, fuzzy
 msgid "2 annual ELSA Pro membership"
-msgstr ""
+msgstr "ELSA PRO: 2-Year Membership"
 
-#, fuzzy
 msgid "claim my gift"
-msgstr ""
+msgstr "CLAIM MY GIFT"
 
-#, fuzzy
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Annual membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
-msgstr ""
+msgstr "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Annual membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
 
-#, fuzzy
 msgid "ELSA Pro Annual membership"
-msgstr ""
+msgstr "ELSA PRO: Annual Membership"
 
-#, fuzzy
 msgid "Get %(discount)s%% off <br>Annual membership!"
-msgstr ""
+msgstr "Get %(discount)s%% off <br>Annual membership!"
 
-#, fuzzy
 msgid "ELSA PRO pack for one year"
-msgstr ""
+msgstr "ELSA PRO pack for one year"
 
-#, fuzzy
 msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
-msgstr ""
+msgstr "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 
-#, fuzzy
 msgid "ELSA dictionary"
-msgstr ""
+msgstr "ELSA DICTIONARY"
 
-#, fuzzy
 msgid "Constantly updated lesson content"
-msgstr ""
+msgstr "Constantly updated lesson content"
 
-#, fuzzy
 msgid "Activate ELSA code"
-msgstr ""
+msgstr "ACTIVATE ELSA CODE"
 
-#, fuzzy
 msgid "GET ELSA PRO"
-msgstr ""
+msgstr "GET ELSA PRO"
 
-#, fuzzy
 msgid "Practice your pronunciation"
-msgstr ""
+msgstr "Practice your pronunciation"
 
-#, fuzzy
 msgid "improve your accuracy with ELSA PRO"
-msgstr ""
+msgstr "Improve your accuracy with ELSA PRO"
 
-#, fuzzy
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
-msgstr ""
+msgstr "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 
-#, fuzzy
 msgid "ELSA PRO pack for 1-month"
-msgstr ""
+msgstr "ELSA PRO pack for 1-month"
 
-#, fuzzy
 msgid "Purchase 1-month pack"
-msgstr ""
+msgstr "PURCHASE 1-MONTH PACK"
 
-#, fuzzy
 msgid "ELSA PRO pack for 1-day"
-msgstr ""
+msgstr "ELSA PRO pack for 1 day"
 
-#, fuzzy
 msgid "Purchase 1-day pack"
-msgstr ""
+msgstr "PURCHASE 1-DAY PACK"
 
-#, fuzzy
 msgid "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
-msgstr ""
+msgstr "Practice your pronunciation more easily,<br/>100%% accurately with Elsa Speak"
 
-#, fuzzy
 msgid "Days"
-msgstr ""
+msgstr "Days"
 
-#, fuzzy
 msgid "Mins"
-msgstr ""
+msgstr "Mins"
 
 msgid "Why ELSA Pro?"
 msgstr "Why ELSA Pro?"
@@ -1641,9 +1272,8 @@ msgstr "Make faster progress with full access to the latest and greatest from EL
 msgid "We’ve created over 3,000 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 msgstr "We’ve created over 7,100 lessons that are organized into the 22 key skills needed to master English pronunciation. Our team is constantly developing more lessons!"
 
-#, fuzzy
 msgid "Ad-Free"
-msgstr ""
+msgstr "Ad-Free"
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
 msgstr "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
@@ -1687,23 +1317,19 @@ msgstr "Average rating"
 msgid "On iOS and Google Play"
 msgstr "On iOS and Google Play"
 
-#, fuzzy
 msgid "The best way to improve your English speaking skills"
-msgstr ""
+msgstr "The best way to improve your English speaking skills"
 
-#, fuzzy
 msgid "Copyright ©2021 ELSA, All rights reserved"
-msgstr ""
+msgstr "Copyright ©2021 ELSA, All rights reserved"
 
-#, fuzzy
 msgid "Let's improve your <br>English pronunciation instantly!"
-msgstr ""
+msgstr "Let's improve your <br>English pronunciation instantly!"
 
-#, fuzzy
 msgid "Claim your gift and improve your English pronunciation instantly!"
-msgstr ""
+msgstr "Claim your gift and improve your English pronunciation instantly!"
 
-msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>\nRedeem it before it expires in ..."
 msgstr "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
 
 msgid "off"
@@ -1811,9 +1437,8 @@ msgstr "Select a plan"
 msgid "Sign out and use another account."
 msgstr "Sign out and use another account."
 
-#, fuzzy
 msgid "Subscribe"
-msgstr ""
+msgstr "Subscribe"
 
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
@@ -1830,549 +1455,413 @@ msgstr "No"
 msgid "Yes"
 msgstr "Yes"
 
-#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirm"
 
-#, fuzzy
 msgid "This field is required."
-msgstr ""
+msgstr "This field is required."
 
-#, fuzzy
 msgid "Enter at least {0} characters"
-msgstr ""
+msgstr "Enter at least {0} characters"
 
-#, fuzzy
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
-msgstr ""
+msgstr "The password must contain at least eight characters, at least one number and both lower and uppercase letters."
 
-#, fuzzy
 msgid "The password can not contain any part of you provided email address."
-msgstr ""
+msgstr "The password can not contain any part of you provided email address."
 
-#, fuzzy
 msgid "Please enter a valid email address."
-msgstr ""
+msgstr "Please enter a valid email address."
 
-#, fuzzy
 msgid "Please enter the same value again."
-msgstr ""
+msgstr "Please enter the same value again."
 
-#, fuzzy
 msgid "CVC is invalid!"
-msgstr ""
+msgstr "CVC is invalid!"
 
-#, fuzzy
 msgid "Credit card is invalid!"
-msgstr ""
+msgstr "Credit card is invalid!"
 
-#, fuzzy
 msgid "Card Expired!"
-msgstr ""
+msgstr "Card Expired!"
 
-#, fuzzy
 msgid "ADD CREDIT OR DEBIT CARD"
-msgstr ""
+msgstr "ADD CREDIT OR DEBIT CARD"
 
-#, fuzzy
 msgid "Start my 7-day Free Trial"
-msgstr ""
+msgstr "Start my 7-day Free Trial"
 
-#, fuzzy
 msgid "3000+"
-msgstr ""
+msgstr "3000+"
 
-#, fuzzy
 msgid "Anyone can"
-msgstr ""
+msgstr "Anyone can"
 
-#, fuzzy
 msgid "speak English"
-msgstr ""
+msgstr "SPEAK ENGLISH"
 
-#, fuzzy
 msgid "REGISTER NOW"
-msgstr ""
+msgstr "REGISTER NOW"
 
-#, fuzzy
 msgid "Save up to %(discount)s%% on fees today"
-msgstr ""
+msgstr "Save up to %(discount)s%% on fees today"
 
-#, fuzzy
 msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
-msgstr ""
+msgstr "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
 
-#, fuzzy
 msgid "Rated #1 Education App on Product Hunt"
-msgstr ""
+msgstr "Rated #1 Education App on Product Hunt"
 
-#, fuzzy
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
-msgstr ""
+msgstr "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 
-#, fuzzy
 msgid "%(number)s+ users from 101 countries"
-msgstr ""
+msgstr "%(number)s+ users from 101 countries"
 
-#, fuzzy
 msgid "HURRY UP! TIME LEFT"
-msgstr ""
+msgstr "HURRY UP! TIME LEFT"
 
-#, fuzzy
 msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
-msgstr ""
+msgstr "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
 
-#, fuzzy
 msgid "discount"
-msgstr ""
+msgstr "DISCOUNT"
 
-#, fuzzy
 msgid "Super saving"
-msgstr ""
+msgstr "SUPER SAVING"
 
-#, fuzzy
 msgid "ELSA PRO: Lifetime membership"
-msgstr ""
+msgstr "ELSA PRO: Lifetime membership"
 
-#, fuzzy
 msgid "BUY"
-msgstr ""
+msgstr "BUY"
 
-#, fuzzy
 msgid "ELSA PRO: 2 years membership"
-msgstr ""
+msgstr "ELSA PRO: 2 years membership"
 
-#, fuzzy
 msgid "ELSA PRO: 1 year membership"
-msgstr ""
+msgstr "ELSA PRO: 1 year membership"
 
-#, fuzzy
 msgid "ELSA PRO: 6 months membership"
-msgstr ""
+msgstr "ELSA PRO: 6 months membership"
 
-#, fuzzy
 msgid "ELSA PRO: 3 months membership"
-msgstr ""
+msgstr "ELSA PRO: 3 months membership"
 
-#, fuzzy
 msgid "ELSA PRO: 1 month membership"
-msgstr ""
+msgstr "ELSA PRO: 1 month membership"
 
-#, fuzzy
 msgid "BUY ELSA PRO LIFETIME"
-msgstr ""
+msgstr "BUY ELSA PRO LIFETIME"
 
-#, fuzzy
 msgid "BUY ELSA PRO 1 YEAR"
-msgstr ""
+msgstr "BUY ELSA PRO 1 YEAR"
 
-#, fuzzy
 msgid "BUY ELSA PRO 6 MONTHS"
-msgstr ""
+msgstr "BUY ELSA PRO 6 MONTHS"
 
-#, fuzzy
 msgid "BUY ELSA PRO 3 MONTHS"
-msgstr ""
+msgstr "BUY ELSA PRO 3 MONTHS"
 
-#, fuzzy
 msgid "BUY ELSA PRO 1 MONTH"
-msgstr ""
+msgstr "BUY ELSA PRO 1 MONTH"
 
-#, fuzzy
 msgid "BUY ELSA PRO 2 YEARs"
-msgstr ""
+msgstr "BUY ELSA PRO 2 YEARS"
 
-#, fuzzy
 msgid "ELSA Dictionary"
-msgstr ""
+msgstr "ELSA Dictionary"
 
-#, fuzzy
 msgid "The lessons are always updated"
-msgstr ""
+msgstr "The lessons are always updated"
 
-#, fuzzy
 msgid "%(number)s+ lessons covering 37 topics"
-msgstr ""
+msgstr "%(number)s+ lessons covering 37 topics"
 
-#, fuzzy
 msgid "Individual learning plan"
-msgstr ""
+msgstr "Individual learning plan"
 
-#, fuzzy
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
-msgstr ""
+msgstr "FILL IN YOUR INFORMATION TO REGISTER"
 
-#, fuzzy
 msgid "name"
-msgstr ""
+msgstr "Name"
 
-#, fuzzy
 msgid "DO YOU KNOW"
-msgstr ""
+msgstr "DO YOU KNOW"
 
-#, fuzzy
 msgid "People with advanced English communication skills have <br/>48&#37; higher income than those with basic English skills?"
-msgstr ""
+msgstr "People with advanced English communication skills have <br/>48% higher income than those with basic English skills?"
 
-#, fuzzy
 msgid "Only 22&#37; of Vietnamese staff have high English proficiency?"
-msgstr ""
+msgstr "Only 22% of Vietnamese staff have high English proficiency?"
 
-#, fuzzy
 msgid "People with advanced English communication skills have 48&#37; higher income than those with basic English skills?"
-msgstr ""
+msgstr "Do people with advanced English communication skills earn 48% more than those with basic English skills?"
 
-#, fuzzy
 msgid "Are you in the 22&#37;, or in the remaining 78&#37;?"
-msgstr ""
+msgstr "Are you in the 22%, or in the remaining 78%?"
 
-#, fuzzy
 msgid "YOU ALWAYS"
-msgstr ""
+msgstr "YOU ALWAYS"
 
-#, fuzzy
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
-msgstr ""
+msgstr "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
 
-#, fuzzy
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
-msgstr ""
+msgstr "Are you too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
 
-#, fuzzy
 msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
-msgstr ""
+msgstr "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
 
-#, fuzzy
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
-msgstr ""
+msgstr "Want to “pack up and go” but scared of miscommunication while abroad?"
 
-#, fuzzy
 msgid "AND YOU WANT"
-msgstr ""
+msgstr "AND YOU WANT"
 
-#, fuzzy
 msgid "Speak English fluently and confidently."
-msgstr ""
+msgstr "Speak English fluently and confidently."
 
-#, fuzzy
 msgid "Study anytime, anywhere you like, with optimal cost."
-msgstr ""
+msgstr "Study anytime, anywhere you like, with optimal cost."
 
-#, fuzzy
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48&#37; - 100&#37;; make international sales calls for investment."
-msgstr ""
+msgstr "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48% - 100%; make international sales calls for investment."
 
-#, fuzzy
 msgid "Travel the world and explore new horizons across the continents."
-msgstr ""
+msgstr "Travel the world and explore new horizons across the continents."
 
-#, fuzzy
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
-msgstr ""
+msgstr "Don't be left behind, fulfill your dream with ELSA Speak!"
 
-#, fuzzy
 msgid "ABOUT ELSA SPEAK"
-msgstr ""
+msgstr "ABOUT ELSA SPEAK"
 
-#, fuzzy
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
-msgstr ""
+msgstr "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
 
-#, fuzzy
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
-msgstr ""
+msgstr "Powered by proprietary state-of-the-art Artificial Intelligence (AI) and speech recognition technology."
 
-#, fuzzy
 msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
-msgstr ""
+msgstr "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
 
-#, fuzzy
 msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
-msgstr ""
+msgstr "Powered by proprietary state-of-the-art Artificial Intelligence (AI) and speech recognition technology."
 
-#, fuzzy
 msgid "MEET OUR TEAM"
-msgstr ""
+msgstr "MEET OUR TEAM"
 
-#, fuzzy
 msgid "Vu Van"
-msgstr ""
+msgstr "Vu Van"
 
-#, fuzzy
 msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
-msgstr ""
+msgstr "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
 
-#, fuzzy
 msgid "Xavier Anguera"
-msgstr ""
+msgstr "Xavier Anguera"
 
-#, fuzzy
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
-msgstr ""
+msgstr "Ph.D. in Speech Processing;<br/>15+ years of experience/100+ papers"
 
-#, fuzzy
 msgid "Paul Meier"
-msgstr ""
+msgstr "Paul Meier"
 
-#, fuzzy
 msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
-msgstr ""
+msgstr "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
 
-#, fuzzy
 msgid "And top experts from Silicon Valley, Europe & Asia"
-msgstr ""
+msgstr "And top experts from Silicon Valley, Europe & Asia"
 
-#, fuzzy
 msgid "STUDY PLAN WITH ELSA"
-msgstr ""
+msgstr "STUDY PLAN WITH ELSA"
 
-#, fuzzy
 msgid "Free entrance test"
-msgstr ""
+msgstr "Free entrance test"
 
-#, fuzzy
 msgid "Get your customized learning path"
-msgstr ""
+msgstr "Get your customized learning path"
 
-#, fuzzy
 msgid "Choose your favorite topic"
-msgstr ""
+msgstr "Choose your favorite topic"
 
-#, fuzzy
 msgid "Practice speaking and improving your vocabulary"
-msgstr ""
+msgstr "Practice speaking and improving your vocabulary"
 
-#, fuzzy
 msgid "Ten minutes a day"
-msgstr ""
+msgstr "Ten minutes a day"
 
-#, fuzzy
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
-msgstr ""
+msgstr "Repeat step 2, ten minutes a day, at a familiar time frame"
 
-#, fuzzy
 msgid "ELSA’s dictionary"
-msgstr ""
+msgstr "Feel completely confident"
 
-#, fuzzy
 msgid "Check your pronunciation instantly!"
-msgstr ""
+msgstr "CHECK YOUR PRONUNCIATION INSTANTLY!"
 
-#, fuzzy
 msgid "Advance your English speaking skill with ELSA everyday!"
-msgstr ""
+msgstr "Advance your English speaking skill with ELSA everyday!"
 
-#, fuzzy
 msgid "HEAR FROM OUR USERS"
-msgstr ""
+msgstr "HEAR FROM OUR USERS"
 
-#, fuzzy
 msgid "ELSA is currently used daily by 7+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
-msgstr ""
+msgstr "ELSA is currently used daily by 7+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
 
-#, fuzzy
 msgid "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
-msgstr ""
+msgstr "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
 
-#, fuzzy
 msgid "Brand Manager P&G"
-msgstr ""
+msgstr "BRAND MANAGER P&G"
 
-#, fuzzy
 msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
-msgstr ""
+msgstr "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
 
-#, fuzzy
 msgid "Anh Tran"
-msgstr ""
+msgstr "Anh Tran"
 
-#, fuzzy
 msgid "Founder DigiSuccess"
-msgstr ""
+msgstr "Founder of DigiSuccess"
 
-#, fuzzy
 msgid "AMAZING TECHNOLOGY"
-msgstr ""
+msgstr "AMAZING TECHNOLOGY"
 
-#, fuzzy
 msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
-msgstr ""
+msgstr "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
 
-#, fuzzy
 msgid "Digital Media Specialist, Nestlé"
-msgstr ""
+msgstr "Digital Media Specialist, Nestlé"
 
-#, fuzzy
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
-msgstr ""
+msgstr "LOVELY, TRENDY AND PERFECT PARTNER"
 
-#, fuzzy
 msgid "SPECIAL OFFER!"
-msgstr ""
+msgstr "SPECIAL OFFER!"
 
-#, fuzzy
 msgid "With ELSA Speak, anyone can speak English"
-msgstr ""
+msgstr "With ELSA Speak, anyone can speak English"
 
-#, fuzzy
 msgid "day"
-msgstr ""
+msgstr "DAY"
 
-#, fuzzy
 msgid "hour"
-msgstr ""
+msgstr "hour"
 
-#, fuzzy
 msgid "minute"
-msgstr ""
+msgstr "minute"
 
-#, fuzzy
 msgid "second"
-msgstr ""
+msgstr "second"
 
-#, fuzzy
 msgid "ELSA is currently used daily by 11+ million students, teachers, schools, and organizations from 101 countries around the world."
-msgstr ""
+msgstr "ELSA is currently used daily by 11+ million students, teachers, schools, and organizations from 101 countries around the world."
 
-#, fuzzy
 msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
-msgstr ""
+msgstr "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
 
-#, fuzzy
 msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
-msgstr ""
+msgstr "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
 
-#, fuzzy
 msgid "OUR ACHIEVEMENTS"
-msgstr ""
+msgstr "OUR ACHIEVEMENTS"
 
-#, fuzzy
 msgid "Winner of the SXSWedu® 2016 Launch Competition."
-msgstr ""
+msgstr "Winner of the SXSWedu® 2016 Launch Competition."
 
-#, fuzzy
 msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
-msgstr ""
+msgstr "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
 
-#, fuzzy
 msgid "Winner of “Best digital learning app” by Reimagine Education"
-msgstr ""
+msgstr "Winner of “Best digital learning app” by Reimagine Education"
 
-#, fuzzy
 msgid "Top 4 AI companies that could change the world by Forbes."
-msgstr ""
+msgstr "Top 4 AI companies that could change the world by Forbes."
 
-#, fuzzy
 msgid "Have your curriculum tailored to your level of English proficiency, enabling you to improve faster with only 10 minutes of practice a day!"
-msgstr ""
+msgstr "Have your curriculum tailored to your level of English proficiency, enabling you to improve faster with only 10 minutes of practice a day!"
 
-#, fuzzy
 msgid "6,000+ engaging exercises to practise, ranging across 40+ popular topics. All lessons are gamified for a fun learning experience."
-msgstr ""
+msgstr "Over 6,000 engaging exercises to practice, covering more than 40 popular topics. All lessons are gamified for a fun learning experience."
 
-#, fuzzy
 msgid "Track your progress and come back to practice any words you’re still stuck on from your prior sessions."
-msgstr ""
+msgstr "Track your progress and come back to practice any words you’re still stuck on from your prior sessions."
 
-#, fuzzy
 msgid "New lessons and content are updated on a regular basis for free."
-msgstr ""
+msgstr "New lessons and content are updated on a regular basis for free."
 
-#, fuzzy
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
-msgstr ""
+msgstr "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 
-#, fuzzy
 msgid "Improve their pronunciation"
-msgstr ""
+msgstr "Improve their pronunciation"
 
-#, fuzzy
 msgid "Speak more clearly"
-msgstr ""
+msgstr "Speak more clearly"
 
-#, fuzzy
 msgid "Feel more confidence"
-msgstr ""
+msgstr "Feel more confident"
 
-#, fuzzy
 msgid "FAQ"
-msgstr ""
+msgstr "FAQ"
 
-#, fuzzy
 msgid "Once I purchase ELSA PRO, what access do I have?"
-msgstr ""
+msgstr "Once I purchase ELSA PRO, what access do I have?"
 
-#, fuzzy
 msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
-msgstr ""
+msgstr "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
 
-#, fuzzy
 msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
-msgstr ""
+msgstr "Once I purchase ELSA PRO, how long do I have access to the content for?"
 
-#, fuzzy
 msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
-msgstr ""
+msgstr "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
 
-#, fuzzy
 msgid "When will new lessons and new content be available on ELSA?"
-msgstr ""
+msgstr "When will new lessons and new content be available on ELSA?"
 
-#, fuzzy
 msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
-msgstr ""
+msgstr "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
 
-#, fuzzy
 msgid "Does ELSA have a PC/Laptop version?"
-msgstr ""
+msgstr "Does ELSA have a PC/Laptop version?"
 
-#, fuzzy
 msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
-msgstr ""
+msgstr "For now, ELSA only runs on Android/iOS. We are not available on operating systems such as PC/Laptop, Blackberry, or Windows Phone."
 
-#, fuzzy
 msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
-msgstr ""
+msgstr "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
 
-#, fuzzy
 msgid "Please visit our website, or follow us on Facebook and Twitter:"
-msgstr ""
+msgstr "Please visit our website, or follow us on Facebook and Twitter:"
 
-#, fuzzy
 msgid "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
-msgstr ""
+msgstr "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
 
-#, fuzzy
 msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
-msgstr ""
+msgstr "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
 
-#, fuzzy
 msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
-msgstr ""
+msgstr "Will ELSA be automatically updated to Pro right after I purchase? What do I get after the payment?"
 
-#, fuzzy
 msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
-msgstr ""
+msgstr "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/bank transfer: Once you submit your payment, the ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
 
-#, fuzzy
 msgid "Can I use ELSA on iPad or Android Tablet?"
-msgstr ""
+msgstr "Can I use ELSA on an iPad or Android Tablet?"
 
-#, fuzzy
 msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
-msgstr ""
+msgstr "Yes, you can. However, please note that for iPad, you still need to download it on the iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted."
 
-#, fuzzy
 msgid "Input your Gotit vouchers (voucher1,voucher2...)"
-msgstr ""
+msgstr "Input your Gotit vouchers (voucher1, voucher2...)"
 
-#, fuzzy
 msgid "Input your discount code"
-msgstr ""
+msgstr "INPUT YOUR DISCOUNT CODE"
 
-#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "APPLY"
 
 msgid "Create a free account"
 msgstr "Create a free account"
@@ -2383,9 +1872,8 @@ msgstr "This is the same account you use for the ELSA app."
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
-#, fuzzy
 msgid "OR"
-msgstr ""
+msgstr "OR"
 
 msgid "Name"
 msgstr "Name"
@@ -2405,41 +1893,33 @@ msgstr "Login to your account"
 msgid "Don't have an account?"
 msgstr "Don't have an account?"
 
-#, fuzzy
 msgid "Payment Information"
-msgstr ""
+msgstr "PAYMENT INFORMATION"
 
-#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "TOTAL"
 
-#, fuzzy
 msgid "Pay with Instamojo"
-msgstr ""
+msgstr "PAY WITH INSTAMOJO"
 
-#, fuzzy
 msgid "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction"
-msgstr ""
+msgstr "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction."
 
-#, fuzzy
 msgid "Pay with paypal, debit or credit card"
-msgstr ""
+msgstr "Pay with PayPal, debit or credit card"
 
-#, fuzzy
 msgid "Pay with xendit"
-msgstr ""
+msgstr "Pay with xendit"
 
-#, fuzzy
 msgid "Start your %(trial_days)s-day Free Trial"
-msgstr ""
+msgstr "Start your %(trial_days)s-day Free Trial"
 
 #, fuzzy
 msgid "Next billing cycle price %(dprice)s"
 msgstr "Discounted introductory price is %(dprice)s"
 
-#, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
 msgstr "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!\"#$%&'()*+,-./:;<=>?"
@@ -2447,21 +1927,17 @@ msgstr "Password must contain at least 8 characters, at least one uppercase char
 msgid "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focused.</span>"
 msgstr "Ad-Free Experience <span class=\"desktop-inline\"> to Help You Stay Focused.</span>"
 
-#, fuzzy
 msgid "The email of this Facebook account is already registered. Please sign in with the email account, or use a different facebook account."
-msgstr ""
+msgstr "The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account."
 
-#, fuzzy
 msgid "This email address is already linked to a Facebook account. Please login via Facebook."
-msgstr ""
+msgstr "This email address is already linked to a Facebook account. Please login via Facebook."
 
-#, fuzzy
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
-msgstr ""
+msgstr "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
 
-#, fuzzy
 msgid "User update failed."
-msgstr ""
+msgstr "USER UPDATE FAILED."
 
 #, fuzzy
 msgid "Session expired, please login again!"
@@ -2470,89 +1946,71 @@ msgstr "Session expired, please login again."
 msgid "Contact Us"
 msgstr "Contact Us"
 
-#, fuzzy
 msgid "Working Hours:"
-msgstr ""
+msgstr "WORKING HOURS:"
 
-#, fuzzy
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
-msgstr ""
+msgstr "(GMT+7) 9:00 - 18:00 Monday to Friday"
 
 msgid "Lessons cover 44 English Language Sounds and Various Topics"
 msgstr "Lessons cover 44 English Language Sounds and Various Topics"
 
-#, fuzzy
 msgid "4.6 Stars"
-msgstr ""
+msgstr "4.6 Stars"
 
 msgid "175K+ Ratings"
 msgstr "175+ Ratings"
 
-#, fuzzy
 msgid "13M+ Downloads"
-msgstr ""
+msgstr "13M+ DOWNLOADS"
 
-#, fuzzy
 msgid "<span class=\"desktop\">ELSA</span> Free"
-msgstr ""
+msgstr "<span class=\"desktop\">ELSA</span> Free"
 
-#, fuzzy
 msgid "<span class=\"desktop\">ELSA</span> Pro"
-msgstr ""
+msgstr "ELSA Pro"
 
-#, fuzzy
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr ""
+msgstr "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 
 msgid "Anybody Can Speak English Confidently"
 msgstr "Anybody Can Speak English Confidently"
 
-#, fuzzy
 msgid "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
-msgstr ""
+msgstr "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
 
-#, fuzzy
 msgid "ELSA Speak is an amazing app. It helps you improve your english. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
-msgstr ""
+msgstr "ELSA Speak is an amazing app. It helps you improve your English. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
 
-#, fuzzy
 msgid "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn english no matter what level you're at."
-msgstr ""
+msgstr "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn English no matter what level you're at."
 
-#, fuzzy
 msgid "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
-msgstr ""
+msgstr "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
 
-#, fuzzy
 msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
-msgstr ""
+msgstr "The main problem for people who are learning English is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
 
-#, fuzzy
 msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
-msgstr ""
+msgstr "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
 
-#, fuzzy
 msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
-msgstr ""
+msgstr "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
 
-#, fuzzy
 msgid "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
-msgstr ""
+msgstr "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
 
 msgid "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
 msgstr "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
 
-#, fuzzy
 msgid "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
-msgstr ""
+msgstr "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
 
-#, fuzzy
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
-msgstr ""
+msgstr "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
 
-#, fuzzy
 msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
-msgstr ""
+msgstr "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
 
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Lessons cover 44 English Languague Sounds and Various Topics"
@@ -2729,9 +2187,8 @@ msgstr "Customer Help"
 msgid "Redeem Code"
 msgstr "Redeem Code"
 
-#, fuzzy
 msgid "© 2021 ELSA. All Rights Reserved"
-msgstr ""
+msgstr "© 2021 ELSA. All Rights Reserved"
 
 msgid "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
 msgstr "ELSA Pro is the fastest way to improve English pronunciation, complete with full access to lessons, custom learning plans that evolve with you over time - and more."
@@ -2754,93 +2211,71 @@ msgstr "The app is simply amazing. It has a lot of different tools to help you l
 msgid "Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!"
 msgstr "Boost your English skills with ELSA Pro - a comprehensive platform that delivers customized learning plans and dynamic lessons, engineered to accelerate your learning journey!"
 
-#, fuzzy
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
-msgstr ""
+msgstr "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85% of the time, which is much more than before."
 
-#, fuzzy
 msgid "ELSA PRO pack for 2-years"
-msgstr ""
+msgstr "ELSA PRO pack for 2 years"
 
-#, fuzzy
 msgid "ELSA PRO pack for 6-months"
-msgstr ""
+msgstr "ELSA PRO pack for 6 months"
 
-#, fuzzy
 msgid "ELSA PRO pack for 3-months"
-msgstr ""
+msgstr "ELSA PRO pack for 3 months"
 
-#, fuzzy
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 
-#, fuzzy
 msgid "ELSA Pro - 1 Month"
-msgstr ""
+msgstr "ELSA Pro - 1 Month"
 
-#, fuzzy
 msgid "billed"
-msgstr ""
+msgstr "BILLED"
 
-#, fuzzy
 msgid "ELSA Pro - 3 Months"
-msgstr ""
+msgstr "ELSA Pro - 3 Months"
 
-#, fuzzy
 msgid "ELSA Pro - 6 Months"
-msgstr ""
+msgstr "ELSA Pro - 6 Months"
 
-#, fuzzy
 msgid "biannually"
-msgstr ""
+msgstr "biannually"
 
-#, fuzzy
 msgid "ELSA Pro - 1 Year"
-msgstr ""
+msgstr "ELSA PRO - 1 YEAR"
 
-#, fuzzy
 msgid "Start your free"
-msgstr ""
+msgstr "Start your free"
 
-#, fuzzy
 msgid "days"
-msgstr ""
+msgstr "DAYS"
 
-#, fuzzy
 msgid "Your plan after"
-msgstr ""
+msgstr "Your plan after"
 
-#, fuzzy
 msgid "-day free trial"
-msgstr ""
+msgstr "-day free trial"
 
-#, fuzzy
 msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
-msgstr ""
+msgstr "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 
-#, fuzzy
 msgid "Improve your pronunciation with ELSA Pro"
-msgstr ""
+msgstr "Improve your pronunciation with ELSA Pro"
 
-#, fuzzy
 msgid "© %(year)s ELSA. All Rights Reserved"
-msgstr ""
+msgstr "© %(year)s ELSA. ALL RIGHTS RESERVED."
 
-#, fuzzy
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
-msgstr ""
+msgstr "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
 
-#, fuzzy
 msgid "What is the ELSA Bundle?"
-msgstr ""
+msgstr "What is the ELSA Bundle?"
 
-#, fuzzy
 msgid "The ELSA Bundle gives you access to two amazing products"
-msgstr ""
+msgstr "The ELSA Bundle gives you access to two amazing products"
 
-#, fuzzy
 msgid "Bundle"
-msgstr ""
+msgstr "Bundle"
 
 msgid "Record work meetings and receive immediate feedback"
 msgstr "Record work meetings and receive immediate feedback"
@@ -2857,25 +2292,20 @@ msgstr "Speech Analyzer Benefits"
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
 msgstr "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
 
-#, fuzzy
 msgid "Pronunciation"
-msgstr ""
+msgstr "Pronunciation"
 
-#, fuzzy
 msgid "Intonation"
-msgstr ""
+msgstr "Intonation"
 
-#, fuzzy
 msgid "Fluency"
-msgstr ""
+msgstr "Fluency"
 
-#, fuzzy
 msgid "Grammar"
-msgstr ""
+msgstr "Grammar"
 
-#, fuzzy
 msgid "Vocabulary"
-msgstr ""
+msgstr "Vocabulary"
 
 msgid "Practice real-life English"
 msgstr "Practice real-life English"
@@ -2883,114 +2313,87 @@ msgstr "Practice real-life English"
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
 msgstr "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
 
-#, fuzzy
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it`s an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
-msgstr ""
+msgstr "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
 
-#, fuzzy
 msgid "seconds"
-msgstr ""
+msgstr "SECONDS"
 
-#, fuzzy
 msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
-msgstr ""
+msgstr "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
 
-#, fuzzy
 msgid "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
-msgstr ""
+msgstr "Already have an account?<a href=\"#\" id=\"change2-login-btn\">Login</a>"
 
-#, fuzzy
 msgid "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
-msgstr ""
+msgstr "Don't have an account?<a href=\"#\" id=\"change2-signup-btn\">Sign Up</a>"
 
-#, fuzzy
 msgid "CARD NUMBER"
-msgstr ""
+msgstr "CARD NUMBER"
 
-#, fuzzy
 msgid "please enter number only"
-msgstr ""
+msgstr "Please enter numbers only"
 
-#, fuzzy
 msgid "MM"
-msgstr ""
+msgstr "SPEAKING"
 
 #, fuzzy
 msgid "YY"
 msgstr ""
 
-#, fuzzy
 msgid "CVC"
-msgstr ""
+msgstr "CVC"
 
-#, fuzzy
 msgid "Your payment didn"
-msgstr ""
+msgstr "Your payment didn't go through."
 
 msgid "Start your free %(trial_days)s days"
-msgstr ""
+msgstr "Start your free %(trial_days)s days"
 
 msgid "Copyright ©%(year)s ELSA. All Rights Reserved"
-msgstr "Copyright ©%(year)s ELSA. All rights reserved"
+msgstr "Copyright ©%(year)s ELSA. All Rights Reserved"
 
-#, fuzzy
 msgid "This email address is already linked to a Google account. Please login via Google."
-msgstr ""
+msgstr "This email address is already linked to a Google account. Please login via Google."
 
-#, fuzzy
 msgid "This email address is already linked to a Apple account. Please login via Apple."
-msgstr ""
+msgstr "This email address is already linked to an Apple account. Please login via Apple."
 
-#, fuzzy
 msgid "Hindi"
-msgstr ""
+msgstr "Hindi"
 
-#, fuzzy
 msgid "Congratulations on starting your journey to improve your English speaking skills with ELSA!"
-msgstr ""
+msgstr "Congratulations on starting your journey to improve your English speaking skills with ELSA!"
 
-msgid "Back to top"
-msgstr "Back to Top"
-
-#, fuzzy
 msgid "Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\"> see the instruction here.</a>"
-msgstr ""
+msgstr "Please click the button below to install the ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href=\"https://www.youtube.com/watch?v=y47q6wwvGwA\" target=\"_blank\">see the instruction here.</a>"
 
-#, fuzzy
 msgid "You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now."
-msgstr ""
+msgstr "You now have access to ELSA Pro and ELSA Speech Analyzer.<br/>Download the app and start practicing now."
 
-#, fuzzy
 msgid "If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content."
-msgstr ""
+msgstr "If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content."
 
-#, fuzzy
 msgid "Just a heads-up!"
-msgstr ""
+msgstr "Just a heads-up!"
 
-#, fuzzy
 msgid "If you previously subscribed to a different subscription or to a free trial of ELSA Pro (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals."
-msgstr ""
+msgstr "If you previously subscribed to a different subscription or to a free trial of ELSA Pro (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals."
 
-#, fuzzy
 msgid "To cancel your in-app subscriptions, <a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">click here for Apple</a> and <a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">here for Google.</a>"
-msgstr ""
+msgstr "To cancel your in-app subscriptions, <a href=\"https://support.apple.com/en-us/HT202039\" target=\"_blank\">click here for Apple</a> and <a href=\"https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%%3DAndroid&hl=en\" target=\"_blank\">here for Google.</a>"
 
-#, fuzzy
 msgid "To cancel a subscription subscribed from ELSA website, contact <a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a> with your account information for further assistance."
-msgstr ""
+msgstr "To cancel a subscription subscribed from ELSA website, contact <a href=\"mailto:support@elsanow.io\" target=\"_blank\">support@elsanow.io</a> with your account information for further assistance."
 
-#, fuzzy
 msgid "Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback."
-msgstr ""
+msgstr "Speech Analyzer is an AI-powered conversational English fluency coach that listens to your speech and provides you with immediate feedback."
 
-#, fuzzy
 msgid "CLICK TO<br>ACCESS"
-msgstr ""
+msgstr "CLICK TO<br>ACCESS"
 
-#, fuzzy
 msgid "HURRY UP!"
-msgstr ""
+msgstr "HURRY UP!"
 
 msgid "From Satisfied"
 msgstr "From Satisfied"
@@ -2998,20 +2401,302 @@ msgstr "From Satisfied"
 msgid "By Global Learners"
 msgstr "By Global Learners"
 
-#, fuzzy
 msgid "Why ELSA Premium?"
-msgstr ""
+msgstr "Why ELSA Premium?"
 
-#, fuzzy
 msgid "My English teacher recommend me this app. I tried and it really works! My pronunciation was very bad. After using the app, I find that my speking skill improves day by day. Thank you team!"
-msgstr ""
+msgstr "My English teacher recommended this app to me. I tried it and it really works! My pronunciation was very bad. After using the app, I find that my speaking skills improve day by day. Thank you, team!"
 
-#, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
-msgstr ""
+msgstr "Input your vouchers (voucher1, voucher2...)"
 
-msgid "Forgot your password?"
-msgstr "Forgot your password?"
+msgid "Copyright ©%(year)s ELSA, All rights reserved"
+msgstr "Copyright ©%(year)s ELSA, All rights reserved"
+
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgstr "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+
+msgid "What is ELSA <span>Premium?<span>"
+msgstr "What is ELSA <span>Premium?<span>"
+
+msgid "New AI-powered feature plus all the benefits of Pro and Speech Analyzer Web."
+msgstr "New AI-powered feature plus all the benefits of Pro and Speech Analyzer Web."
+
+msgid "Make rapid progress with <span>ELSA</span> <span>Premium?<span>"
+msgstr "Make rapid progress with <span>ELSA</span> <span>Premium?</span>"
+
+msgid "<span>Pro</span> benefits to meet basic learning needs"
+msgstr "<span>Pro</span> benefits to meet basic learning needs"
+
+msgid "Available on mobile app"
+msgstr "Available on mobile app"
+
+msgid "Real conversations, real progress"
+msgstr "Real conversations, real progress"
+
+msgid "Choose a scenario"
+msgstr "Choose a scenario"
+
+msgid "Practice recommended scenarios, or create your own by describing the context and the situation of the role play to ELSA AI."
+msgstr "Practice recommended scenarios, or create your own by describing the context and the situation of the role play to ELSA AI."
+
+msgid "Speak!"
+msgstr "Speak!"
+
+msgid "Have a realistic conversation with ELSA AI on a topic of your choice!"
+msgstr "Have a realistic conversation with ELSA AI on a topic of your choice!"
+
+msgid "Get feedback"
+msgstr "Get feedback"
+
+msgid "Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
+msgstr "Once the role-play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
+
+msgid "Develop your communication skills with <span>Speech Analyzer</span>"
+msgstr "Develop your communication skills with <span>Speech Analyzer</span>"
+
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
+msgstr "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
+
+msgid "Available on website"
+msgstr "Available on website"
+
+msgid "Download the ELSA Speak App"
+msgstr "Download the ELSA Speak App"
+
+msgid "All your ELSA tools in one!"
+msgstr "All your ELSA tools in one!"
+
+msgid "New generative AI tutor: ELSA AI"
+msgstr "New generative AI tutor: ELSA AI"
+
+msgid "All the benefits of ELSA Pro"
+msgstr "All the benefits of ELSA Pro"
+
+msgid "Live Speech Analyzer"
+msgstr "Live Speech Analyzer"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
+msgstr "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
+
+msgid "ELSA <span>Pro</span> features for everyday learning"
+msgstr "ELSA <span>Pro</span> features for everyday learning"
+
+msgid "<span>%(number)s+</span> lessons"
+msgstr "<span>%(number)s+</span> lessons"
+
+msgid "Select a real-life scenario or situation"
+msgstr "Select a real-life scenario or situation"
+
+msgid "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
+msgstr "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
+
+msgid "Start speaking English in minutes"
+msgstr "Start speaking English in minutes"
+
+msgid "Keep getting better with live feedback"
+msgstr "Keep getting better with live feedback"
+
+msgid "Get feedback live or from a recording with <span>Speech Analyzer</span>"
+msgstr "Get feedback live or from a recording with <span>Speech Analyzer</span>"
+
+msgid "This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation."
+msgstr "This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation."
+
+msgid "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence"
+msgstr "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence"
+
+msgid "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease"
+msgstr "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease"
+
+msgid "Make yourself understood in the way you intend to and build your credibility"
+msgstr "Make yourself understood in the way you intend to and build your credibility"
+
+msgid "Expand your vocabulary and beyond"
+msgstr "Expand your vocabulary and beyond"
+
+msgid "SAVE ON PREMIUM TODAY"
+msgstr "SAVE ON PREMIUM TODAY"
+
+msgid "Back to top"
+msgstr "Back to top"
+
+msgid "It"
+msgstr "It"
+
+msgid "New AI-powered feature"
+msgstr "New AI-powered feature"
+
+msgid "All the benefits of Pro"
+msgstr "All the benefits of Pro"
+
+msgid "Speech Analyzer"
+msgstr "Speech Analyzer"
+
+msgid "Over <span>%(number)s</span> lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr "Over <span>%(number)s</span> lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+
+msgid "SAVE ON PREMIUM"
+msgstr "SAVE ON PREMIUM"
+
+msgid "<span>22</span> key skill categories"
+msgstr "<span>22</span> key skill categories"
+
+msgid "Pronunciation lessons"
+msgstr "Pronunciation lessons"
+
+msgid "<span>NEW</span> lessons regularly"
+msgstr "<span>NEW</span> lessons regularly"
+
+msgid "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
+msgstr "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
+
+msgid "Speak English Confidently with Ease"
+msgstr "Speak English Confidently with Ease"
+
+msgid "<span>%(number)s+</span> bite-sized lessons"
+msgstr "<span>%(number)s+</span> bite-sized lessons"
+
+msgid "ELSA Pro is ad-free to keep you focused and save time."
+msgstr "ELSA Pro is ad-free to keep you focused and save time."
+
+msgid "ELSA’s AI can assess your skill level to help focus your areas for improvement."
+msgstr "ELSA’s AI can assess your skill level to help focus your areas for improvement."
+
+msgid "ELSA constantly reassesses your English to customize daily learning plans."
+msgstr "ELSA constantly reassesses your English to customize daily learning plans."
+
+msgid "What’s included in <br><span>ELSA</span> <span>Pro?</span>"
+msgstr "What’s included in <br><span>ELSA</span> <span>Pro?</span>"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Conversation?</span>"
+msgstr "What’s included in <br><span>ELSA</span> <span>Conversation?</span>"
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Voice-enabled role-play"
+msgstr "Voice-enabled role-play"
+
+msgid "Unlimited"
+msgstr "Unlimited"
+
+msgid "Realistic speaking practice"
+msgstr "Realistic speaking practice"
+
+msgid "Thousands of bite-sized lessons on various skills and topics"
+msgstr "Thousands of bite-sized lessons on various skills and topics"
+
+msgid "Daily recommended practice"
+msgstr "Daily recommended practice"
+
+msgid "Progress tracking & rewards"
+msgstr "Progress tracking & rewards"
+
+msgid "Guided practice for interviews, presentations, and exams"
+msgstr "Guided practice for interviews, presentations, and exams"
+
+msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+msgstr "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+
+msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgstr "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+
+msgid "<span>22</span> key skill categories</span>"
+msgstr "<span>22</span> key skill categories</span>"
+
+msgid "<span>NEW</span> lessons regularly</span>"
+msgstr "<span>NEW</span> lessons regularly</span>"
+
+msgid "Polyglot & Content Creator (Mexico)"
+msgstr "Polyglot & Content Creator (Mexico)"
+
+msgid "Personal Finance Content Creators (Chile/Spain)"
+msgstr "Personal Finance Content Creators (Chile/Spain)"
+
+msgid "Content Creator, English Teacher, Entrepreneur (Indonesia)"
+msgstr "Content Creator, English Teacher, Entrepreneur (Indonesia)"
+
+msgid "Certified English Coach & Content Creator (Mexico)"
+msgstr "Certified English Coach & Content Creator (Mexico)"
+
+msgid "Housekeeper (Brazil)"
+msgstr "Housekeeper (Brazil)"
+
+msgid "HR (Brazil)"
+msgstr "HR (Brazil)"
+
+msgid "Content Creator (Brazil)"
+msgstr "Content Creator (Brazil)"
+
+msgid "Student (Indonesia)"
+msgstr "Student (Indonesia)"
+
+msgid "Content Creator, Native English Teacher (Indonesia)"
+msgstr "Content Creator, Native English Teacher (Indonesia)"
+
+msgid "Doctor (Indonesia)"
+msgstr "Doctor (Indonesia)"
+
+msgid "Back to Top"
+msgstr "Back to Top"
+
+msgid "\"Create your own scenario\" feature"
+msgstr "\"Create your own scenario\" feature"
+
+msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+msgstr "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+
+msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+msgstr "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+
+msgid "Login with Google"
+msgstr "Login with Google"
+
+msgid "Login with Apple"
+msgstr "Login with Apple"
+
+msgid "Sign up with Google"
+msgstr "Sign up with Google"
+
+msgid "Sign up with Apple"
+msgstr "Sign up with Apple"
+
+msgid "Loading"
+msgstr "Loading"
+
+msgid "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
+msgstr "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
+
+msgid "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
+msgstr "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
+
+msgid "How to login to my account?"
+msgstr "How to login to my account?"
+
+msgid "Languages"
+msgstr "LANGUAGES"
+
+msgid "By signing up, you agree tonour terms of service."
+msgstr "By signing up, you agree to our terms of service."
+
+msgid "Do you have a voucher code? Redeem it here."
+msgstr "Do you have a voucher code? Redeem it here."
+
+msgid "Voucher code:"
+msgstr "VOUCHER CODE:"
+
+msgid "Code {code} is invalid or expired."
+msgstr "Code %1$s is invalid or expired."
+
+msgid "Claim My Offer"
+msgstr "Claim My Offer"
+
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
+msgstr "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
+
+msgid "coupon"
+msgstr "COUPON"
 
 msgid "Sign in for faster checkout"
 msgstr "Sign in for faster checkout"
@@ -3033,9 +2718,6 @@ msgstr "Proceed and create an account later."
 
 msgid "Continue as Guest"
 msgstr "Continue as Guest"
-
-msgid "Checkout as a Guest"
-msgstr "Checkout as a Guest"
 
 msgid "Sign in to your account"
 msgstr "Sign in to your account"
@@ -3062,7 +2744,7 @@ msgid "Re-enter email"
 msgstr "Re-enter email"
 
 msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
-msgstr "Checkout as a guest is only for free users or users who haven’t got ELSA account yet."
+msgstr "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
 
 msgid "Both emails are not matching!"
 msgstr "Both emails are not matching!"
@@ -3081,59 +2763,30 @@ msgstr "Edit email"
 
 msgid "Why do we need your email?"
 msgstr "Why do we need your email?"
-msgid "<span>Pro</span> benefits to meet basic learning needs"
-msgstr "<span>Pro</span> benefits to meet basic learning needs"
 
-msgid "Develop your communication skills with <span>Speech Analyzer</span>"
-msgstr "Develop your communication skills with <span>Speech Analyzer</span>"
+msgid "Checkout as a Guest"
+msgstr "Checkout as a Guest"
 
-msgid "Voice-enabled role-play"
-msgstr "Voice-enabled role-play"
-
-msgid "Unlimited"
-msgstr "Unlimited"
-
-msgid "Realistic speaking practice"
-msgstr "Realistic speaking practice"
-
-msgid "Thousands of bite-sized lessons on various skills and topics"
-msgstr "Thousands of bite-sized lessons on various skills and topics"
-
-msgid "Daily recommended practice"
-msgstr "Daily recommended practice"
-
-msgid "Progress tracking & rewards"
-msgstr "Progress tracking & rewards"
-
-msgid "Guided practice for interviews, presentations, and exams"
-msgstr "Guided practice for interviews, presentations, and exams"
-
-msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
-msgstr "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
-
-msgid "\"Create your own scenario\" feature"
-msgstr "\"Create your own scenario\" feature"
-
-msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
-msgstr "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
-
-msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
-msgstr "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
-
-msgid "us-citizenship-test-preparation-course"
+msgid "Access to the US Citizenship Test Preparation Course"
 msgstr "Access to the US Citizenship Test Preparation Course"
-
-msgid "Claim My Offer"
-msgstr "Claim My Offer"
-
-msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
-msgstr "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
-
-msgid "coupon"
-msgstr "COUPON"
 
 msgid "NEW"
 msgstr "NEW"
 
-msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
-msgstr "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgid "us-citizenship-test-preparation-course"
+msgstr "Access to the US Citizenship Test Preparation Course"
+
+msgid "After completing the payment transaction, the Elsa team would send you a confirmation email with an 'activation code' within 24 hours (except weekends/holidays) to continue using the ELSA application. Please remember to check your MAILBOX/SPAM regularly."
+msgstr "After completing the payment transaction, the Elsa team would send you a confirmation email with an 'activation code' within 24 hours (except weekends/holidays) to continue using the ELSA application. Please remember to check your MAILBOX/SPAM regularly."
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro Lifetime"
+
+msgid "Conversation Bundle"
+msgstr "Conversation Bundle"
+
+msgid "What’s in it for you?"
+msgstr "What’s in it for you?"
+
+msgid "Why this deal is perfect for you?"
+msgstr "Why this deal is perfect for you?"

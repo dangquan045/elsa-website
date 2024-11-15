@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Service is not available! We are sorry for this inconvenient. Please try again later."
-msgstr "Layanan tidak tersedia! Mohon maaf atas ketidaknyamanan ini. Silakan mencoba lagi nanti."
+msgstr "Layanan tidak tersedia! Kami mohon maaf atas ketidaknyamanan ini. Harap coba lagi nanti."
 
 #, fuzzy
 msgid "Sorry, we can not find your account, please try again later!"
@@ -23,6 +23,7 @@ msgstr "Kami tidak dapat menemukan akun Anda. Silakan coba lagi nanti."
 msgid "Fail to login with facebook, please try again!"
 msgstr "Gagal login dengan facebook, silakan coba lagi."
 
+#, fuzzy
 msgid "Missing email or password"
 msgstr "Email atau kata sandi hilang"
 
@@ -30,12 +31,15 @@ msgstr "Email atau kata sandi hilang"
 msgid "Email already exists. Please sign in."
 msgstr "Email ini sudah ada. Silakan masuk."
 
+#, fuzzy
 msgid "Please try again without special characters in your password."
 msgstr "Silakan coba lagi tanpa karakter khusus di kata sandi Anda."
 
+#, fuzzy
 msgid "Losing session, please login again!"
 msgstr "Sesi kedaluwarsa, silakan masuk lagi."
 
+#, fuzzy
 msgid "Invalid captcha"
 msgstr "Kode salah"
 
@@ -55,6 +59,7 @@ msgstr "Anda telah menukarkan kode voucher baru-baru ini. Anda tidak dapat berbi
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "Kode %(voucher)s tidak valid atau kedaluwarsa."
 
+#, fuzzy
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 msgstr "Voucher %(voucher)s telah ditukarkan. Jika Anda membutuhkan dukungan, silakan hubungi support@elsanow.io"
 
@@ -70,9 +75,11 @@ msgstr ""
 msgid "Invalid email/password"
 msgstr "Email atau kata sandi tidak valid"
 
+#, fuzzy
 msgid "Welcome to Elsa!"
 msgstr "Selamat datang di Elsa!"
 
+#, fuzzy
 msgid "Missing email"
 msgstr "alamat email salah"
 
@@ -84,7 +91,6 @@ msgstr ""
 msgid "Only humans allowed!"
 msgstr ""
 
-#, fuzzy
 msgid "A link to download your data has been sent to your email"
 msgstr ""
 
@@ -120,7 +126,6 @@ msgstr ""
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-#, fuzzy
 msgid "Your email is invalid!"
 msgstr ""
 
@@ -208,9 +213,11 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
+#, fuzzy
 msgid "Change password"
 msgstr "Kata sandi Anda"
 
+#, fuzzy
 msgid "Log out"
 msgstr "Gabung"
 
@@ -325,9 +332,11 @@ msgstr ""
 msgid "It’s easy to track the learning progress of your employees."
 msgstr ""
 
+#, fuzzy
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months."
 msgstr "Peningkatan signifikan dalam kemampuan berbicara dan kepercayaan diri setelah 3-6 bulan:"
 
+#, fuzzy
 msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
 msgstr "Peningkatan signifikan dalam kemampuan berbicara dan kepercayaan diri setelah 9-12 bulan:"
 
@@ -543,6 +552,7 @@ msgstr ""
 msgid "For Business"
 msgstr ""
 
+#, fuzzy
 msgid "Languages:"
 msgstr "Bahasa"
 
@@ -581,7 +591,6 @@ msgstr "Privasi"
 msgid "Newsletter"
 msgstr ""
 
-#, fuzzy
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr ""
 
@@ -592,6 +601,7 @@ msgstr "Email Anda"
 msgid "ELSA © 2018 All rights reserved"
 msgstr ""
 
+#, fuzzy
 msgid "Keep Learning with ELSA"
 msgstr "Jangan Berhenti Belajar dan Berkembang"
 
@@ -602,15 +612,19 @@ msgstr ""
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
 msgstr "Sejak pertama hadir, ELSA memiliki misi untuk membantu para pengguna meningkatkan kemampuan  berbicara bahasa Inggris mereka. Baik untuk lulus ujian, mendapatkan pekerjaan, atau membangun pertemanan baru, ELSA hadir untuk membantu mencapai tujuan Anda. Pada masa yang tidak pasti ini, kami mempertahankan komitmen kami untuk mendukung Anda dan pendidikan Anda dengan cara terbaik yang kami ketahui."
 
+#, fuzzy
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
 msgstr "Dengan ditutupnya sekolah dan terganggunya kegiatan belajar, kami menawarkan <b>ELSA PRO gratis untuk seluruh pelajar</b>. Meskipun ini adalah waktu yang tidak pasti bagi kita semua, dengan nilai-nilai yang kami percaya bahwa penting bagi kita untuk memimpin secara berani."
 
+#, fuzzy
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
 msgstr "Jika Anda seorang pelajar, Anda dapat menebus langganan ELSA Anda menggunakan alamat e-mail pelajar Anda."
 
+#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
 msgstr "Jika Anda adalah seorang guru dan ingin memberikan akses ELSA PRO kepada murid Anda secara gratis, kirimkan email ke tim kami: <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students Indo\">support@elsanow.io</a>."
 
+#, fuzzy
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
 msgstr "Jika Anda adalah seorang guru dan ingin memberikan akses ELSA PRO kepada murid Anda secara gratis, kirimkan email ke tim kami: <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students Indo\">support@elsanow.io</a>. <a hidden href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a>"
 
@@ -626,60 +640,79 @@ msgstr ""
 msgid "New to ELSA?"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
 msgstr "ELSA (English Learning Speaking Assistant) adalah salah satu aplikasi belajar pelafalan bahasa Inggris tercanggih di dunia. Sejak diluncurkan pada tahun 2016, kami telah membantu lebih dari 7 juta orang berbicara bahasa Inggris seperti native speaker."
 
+#, fuzzy
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
 msgstr "ELSA dapat di download melalui AppStore dan Google Play secara gratis."
 
+#, fuzzy
 msgid "Discover Your Proficiency Level"
 msgstr "Temukan Tingkat Pengucapan Anda"
 
+#, fuzzy
 msgid "Take an assessment test to find your English pronunciation level."
 msgstr "Ikuti tes penilaian untuk menemukan tingkat pengucapan bahasa Inggris Anda."
 
+#, fuzzy
 msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
 msgstr "Setelah selesai, Anda akan mendapatkan pembelajaran khusus  hanya untuk Anda!"
 
+#, fuzzy
 msgid "Learn with <br>Thousands of Lessons"
 msgstr "Belajar dengan <br>Ribuan Pelajaran"
 
+#, fuzzy
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
 msgstr "Ingin memperbaiki pengucapan atau berlatih percakapan saat memesan makanan di bioskop?"
 
+#, fuzzy
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
 msgstr "Kami memiliki 1.600+ pelajaran yang mencakup semua suara bahasa Inggris dan 40+ topik dari 'traveling' hingga wawancara kerja."
 
+#, fuzzy
 msgid "ELSA will help you be conversational in no time! "
 msgstr "ELSA akan membantu Anda berkomunikasi dalam waktu singkat!"
 
+#, fuzzy
 msgid "Practice with Specific Feedback"
 msgstr "Berlatihlah dengan Penilaian Langsung"
 
+#, fuzzy
 msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
 msgstr "AI pengenal ucapan kami yang memenangkan penghargaan  dapat memberikan Anda instruksi perbaikan khusus dalam berapa detik. Dari dukungan audio ke video yang menunjukkan gerakan lidah dan mulut, Anda akan terdengar seperti ‘native speaker ‘dengan latihan harian."
 
+#, fuzzy
 msgid "The secret to success is never giving up and practicing with meaningful feedback!"
 msgstr "Rahasia sukses adalah tidak pernah menyerah dan berlatih setiap hari!"
 
+#, fuzzy
 msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
 msgstr "Kita semua saling berhubungan dan penting untuk bersatu saat ini. Komunikasi lintas budaya tidak pernah lebih dibutuhkan daripada sekarang. Dan kami senang membantu Anda untuk berkontribusi dalam berbagai percakapan."
 
+#, fuzzy
 msgid "ELSA hopes you and your loved ones stay safe and healthy."
 msgstr "ELSA berharap Anda dan semua orang yang Anda cintai tetap aman dan sehat."
 
+#, fuzzy
 msgid "We will get through this and come out stronger."
 msgstr "Kami akan melewati ini bersama-sama."
 
+#, fuzzy
 msgid "Thank you for joining “Keep learning with ELSA”"
 msgstr "Terima kasih sudah mengikuti “Keep Learning with ELSA”"
 
+#, fuzzy
 msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
 msgstr "Walaupun kegiatan telah berakhir, Anda masih bisa mengunduh secara gratis dan menikmati ribuan pelajaran menggunakan teknologi pengenal suara kami"
 
+#, fuzzy
 msgid "We wish you and your family safe and sound!"
 msgstr "Kami berharap Anda dan keluarga Anda tetap aman dimanapun berada!"
 
+#, fuzzy
 msgid "Keep Learning English with ELSA!"
 msgstr "Jangan Berhenti Belajar dan Berkembang"
 
@@ -695,6 +728,7 @@ msgstr ""
 msgid "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university \".edu\" email address and we will get back to you."
 msgstr ""
 
+#, fuzzy
 msgid "Thanks for learning with ELSA!"
 msgstr "Jangan Berhenti Belajar dan Berkembang"
 
@@ -862,10 +896,10 @@ msgid "ELSA - Your virtual pronunciation coach"
 msgstr ""
 
 msgid "Login"
-msgstr "Login"
+msgstr "Masuk"
 
 msgid "Login with facebook"
-msgstr "Login dengan Facebook"
+msgstr "Masuk dengan Facebook"
 
 #, fuzzy
 msgid "Email"
@@ -875,20 +909,23 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
+#, fuzzy
 msgid "Forgot your password?"
 msgstr "lupa kata sandi Anda?"
 
+#, fuzzy
 msgid "Log In"
 msgstr "Gabung"
 
 msgid "Sign Up"
-msgstr "Mendaftar"
+msgstr "Daftar"
 
+#, fuzzy
 msgid "Welcome! Sign up now to start learning!"
 msgstr "Selamat datang. Daftar sekarang untuk mulai belajar."
 
 msgid "Sign up with facebook"
-msgstr "Mendaftar dengan Facebook"
+msgstr "Daftar dengan Facebook"
 
 msgid "Your name"
 msgstr "Namamu"
@@ -902,9 +939,11 @@ msgstr "Konfirmasi email Anda"
 msgid "Your password"
 msgstr "Kata sandi Anda"
 
+#, fuzzy
 msgid "By signing up, you agree to our <a href=\"/terms\">terms of service.</a>"
 msgstr "Dengan mendaftar, Anda menyetujui <a href=\"/terms\">persyaratan layanan</a> kami."
 
+#, fuzzy
 msgid "Send"
 msgstr "Mengirim"
 
@@ -922,14 +961,15 @@ msgid "Select a payment method"
 msgstr "Pilih metode pembayaran"
 
 msgid "Email (Add email address to receives invoices)"
-msgstr "Email (Tambahkan alamat email untuk menerima invois)"
+msgstr "Email (Tambahkan alamat email untuk menerima tagihan)"
 
 msgid "Name (as appears on your card)"
-msgstr "Nama (sesuai yang tercantum pada kartu Anda)"
+msgstr "Nama (sesuai yang tertera pada kartu Anda)"
 
 msgid "Card details"
-msgstr "Rincian kartu"
+msgstr "Detail kartu"
 
+#, fuzzy
 msgid "Start My Free 7 Day Trial"
 msgstr "Mulai Uji Coba Gratis 7 Hari"
 
@@ -937,10 +977,10 @@ msgid "A recurring charge of %(price)s will automatically apply at the end of yo
 msgstr "Tagihan berulang sebesar %(price)s akan diterapkan secara otomatis di akhir uji coba Anda, mulai <span class=\"pro-date\"></span>. Anda dapat membatalkan kapan saja sebelum tanggal penagihan berikutnya. Dengan mengklik \"Mulai Uji Coba Gratis %(days)s Hari Saya\", Anda menyetujui <a href=\"https://elsaspeak.com/terms\">Ketentuan Layanan</a> kami dan mengesahkan tagihan berulang ini."
 
 msgid "Error"
-msgstr "Masalah"
+msgstr "Eror"
 
 msgid "Please login and try again later."
-msgstr "Silakan login dan coba lagi nanti."
+msgstr "Harap masuk dan coba lagi nanti."
 
 #, fuzzy
 msgid "Congratulations on your commitment to improve your English speaking skills!"
@@ -982,9 +1022,11 @@ msgstr "Apakah Anda memiliki kode voucher? Tebus di sini."
 msgid "Voucher Code: "
 msgstr "Kode Voucher: "
 
+#, fuzzy
 msgid "Enter your code here"
 msgstr "Masukkan kodemu di sini"
 
+#, fuzzy
 msgid "Redeem"
 msgstr "Menukarkan"
 
@@ -1308,9 +1350,8 @@ msgstr ""
 msgid "Seconds"
 msgstr ""
 
-#, fuzzy
 msgid "Discount"
-msgstr ""
+msgstr "Diskon"
 
 #, fuzzy
 msgid "Favorite pack"
@@ -1324,6 +1365,7 @@ msgstr ""
 msgid "Purchase lifetime pack"
 msgstr ""
 
+#, fuzzy
 msgid "Elsa dictionary"
 msgstr "Kamus ELSA"
 
@@ -1343,6 +1385,7 @@ msgstr ""
 msgid "Purchase 1-year pack"
 msgstr ""
 
+#, fuzzy
 msgid "%(number)s+ lessons"
 msgstr "%(number)s+ pelajaran yang mencakup 37 topik"
 
@@ -1373,6 +1416,7 @@ msgstr ""
 msgid "Lessons"
 msgstr "Pelajaran"
 
+#, fuzzy
 msgid "Pronounce<br /> more clearly"
 msgstr "berbicara Bahasa Inggris lebih jelas"
 
@@ -1380,6 +1424,7 @@ msgstr "berbicara Bahasa Inggris lebih jelas"
 msgid "Easier<br /> to talk"
 msgstr ""
 
+#, fuzzy
 msgid "More confident"
 msgstr "merasa lebih percaya diri"
 
@@ -1411,6 +1456,7 @@ msgstr ""
 msgid "Select the ELSA PRO package"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO pack for lifetime"
 msgstr "Paket ELSA PRO seumur hidup"
 
@@ -1418,6 +1464,7 @@ msgstr "Paket ELSA PRO seumur hidup"
 msgid "Saving"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO pack for 1-year"
 msgstr "Paket ELSA PRO selama 1 tahun"
 
@@ -1441,15 +1488,12 @@ msgstr ""
 msgid "One-time offer<br> for the first 300 users!"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA Pro Lifetime membership"
 msgstr "ELSA Pro: Langganan Permanen"
 
 #, fuzzy
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
-msgstr ""
-
-#, fuzzy
-msgid "\n                            <p>\n                                After completing payment transaction, Elsa team would send you a confirmation email\n                                with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                            </p>\n                            <p>\n                                Please remember to check your <span class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                regularly.\n                            </p>\n                            "
 msgstr ""
 
 #, fuzzy
@@ -1488,6 +1532,7 @@ msgstr ""
 msgid "Limited Time Only!"
 msgstr ""
 
+#, fuzzy
 msgid "2 annual ELSA Pro membership"
 msgstr "ELSA PRO: Langganan 2 Tahun"
 
@@ -1499,6 +1544,7 @@ msgstr ""
 msgid "<strong class=\"free-membership\">One-time only %(discount)s%% off</strong> ELSA Pro Annual membership!<br>Available only <strong class=\"free-membership\">for the first 300 lucky users!</strong>"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA Pro Annual membership"
 msgstr "ELSA PRO: Langganan 1 Tahun"
 
@@ -1514,6 +1560,7 @@ msgstr ""
 msgid "Improve your spoken English <br/>with <span class=\"text-success\">ELSA PRO</span>"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA dictionary"
 msgstr "Kamus ELSA"
 
@@ -1529,6 +1576,7 @@ msgstr ""
 msgid "GET ELSA PRO"
 msgstr ""
 
+#, fuzzy
 msgid "Practice your pronunciation"
 msgstr "meningkatkan kemampuan berbicaranya"
 
@@ -1540,6 +1588,7 @@ msgstr ""
 msgid "Note: For payment transfer over the weekend, due to bank closure, ELSA can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO pack for 1-month"
 msgstr "Paket ELSA PRO selama 1 bulan"
 
@@ -1547,15 +1596,12 @@ msgstr "Paket ELSA PRO selama 1 bulan"
 msgid "Purchase 1-month pack"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO pack for 1-day"
 msgstr "Paket ELSA PRO untuk 1 hari"
 
 #, fuzzy
 msgid "Purchase 1-day pack"
-msgstr ""
-
-#, fuzzy
-msgid "\n                                <p>\n                                    After completing payment transaction, Elsa team would send you a confirmation email\n                                    with<span class=\"font-weight-semibold\">\"activation code\"</span>\n                                    <span class=\"text-danger\">\n                                    <span class=\"font-weight-semibold\">within 24 hours (except weekend/\n                                        holiday)</span></span> to continue using ELSA application\n                                </p>\n                                <p>\n                                    Please remember to check your <span\n                                        class=\"font-weight-semibold\">MAILBOX/ SPAM</span>\n                                    regularly.\n                                </p>\n                            "
 msgstr ""
 
 #, fuzzy
@@ -1582,6 +1628,7 @@ msgstr "ELSA Gratis"
 msgid "ELSA Pro"
 msgstr "ELSA Pro"
 
+#, fuzzy
 msgid "Ad-Free to Stay Focuses on Your Learning"
 msgstr "Bebas Iklan untuk Tetap Fokus pada Pembelajaran Anda"
 
@@ -1608,7 +1655,7 @@ msgid "Ad-Free"
 msgstr ""
 
 msgid "Your time is valuable. ELSA Pro’s ad-free experience will help you stay focused and complete lessons faster."
-msgstr "Waktu Anda sangat berharga. Pengalaman tanpa iklan ELSA Pro akan membantu Anda tetap fokus dan menyelesaikan pelajaran lebih cepat."
+msgstr "Waktu Anda berharga. Pengalaman bebas iklan ELSA Pro akan membantu Anda tetap fokus dan menyelesaikan pelajaran lebih cepat."
 
 msgid "With ELSA Pro, you will gain deep insights into your speaking strengths and weaknesses. Leveraging our AI technology, you will be able to quickly identify your top areas for improvement."
 msgstr "Teknologi AI kami memberikan wawasan tentang kekuatan dan kelemahan berbicara Anda sehingga Anda dapat mengidentifikasi bidang perbaikan terpenting."
@@ -1620,7 +1667,7 @@ msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELS
 msgstr "Kami terus menilai ulang pengucapan bahasa Inggris Anda, memberikan rencana pembelajaran harian terkustomisasi untuk membantu Anda meningkatkan kemampuan dengan cepat."
 
 msgid "Track Your Progress"
-msgstr "Lacak Kemajuan Anda"
+msgstr "Lacak Progres Anda"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA melacak kemajuan Anda sehingga Anda dapat melihat seberapa jauh perkembangan Anda. Anda mungkin akan terkejut melihat seberapa cepat Anda berkembang."
@@ -1657,9 +1704,11 @@ msgstr ""
 msgid "Copyright ©2021 ELSA, All rights reserved"
 msgstr ""
 
+#, fuzzy
 msgid "Let's improve your <br>English pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
+#, fuzzy
 msgid "Claim your gift and improve your English pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
@@ -1689,22 +1738,22 @@ msgid "Over %(elsa_info.number_of_lessons)s lessons are organized into the 22 ke
 msgstr "Lebih dari %(elsa_info.number_of_lessons)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
 
 msgid "Ad-Free Experience"
-msgstr "Pengalaman Tanpa Iklan"
+msgstr "Pengalaman Bebas Iklan"
 
 msgid "Detailed Speech Analysis"
-msgstr "Analisis Bicara Terperinci"
+msgstr "Analisis Ucapan yang Detail"
 
 msgid "Our AI technology provides insight into your speaking strengths and weaknesses so you can identify top areas for improvement."
-msgstr "Teknologi AI kami memberikan wawasan tentang kekuatan dan kelemahan berbicara Anda sehingga Anda dapat mengidentifikasi bidang perbaikan terpenting."
+msgstr "Teknologi AI kami memberikan wawasan tentang kelebihan dan kekurangan pengucapan Anda sehingga Anda dapat mengidentifikasi area-area utama yang perlu ditingkatkan."
 
 msgid "Customized Learning Plans"
-msgstr "Rencana Pembelajaran Terkustomisasi"
+msgstr "Program Belajar Kustom"
 
 msgid "We are constantly reassessing your English pronunciation, delivering daily customized learning plans to help you improve quickly."
-msgstr "Kami menguji pengucapan bahasa inggris Anda, menyediakan pembelajaran yang terkustomisasi untuk membantu Anda meningkatkan kemampuan lebih cepat."
+msgstr "Kami secara konstan menilai kembali pelafalan bahasa Inggris Anda, dan memberikan program belajar kustom harian guna membantu Anda meningkatkan kemampuan dengan cepat."
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You may be surprised by how quickly you’ll grow."
-msgstr "ELSA melacak kemajuan dan perkembangan Anda. Anda akan terkejut betapa cepatnya Anda berkembang."
+msgstr "ELSA melacak progres Anda agar Anda dapat melihat sejauh mana perkembangan Anda. Anda mungkin terkejut dengan seberapa cepatnya Anda akan berkembang."
 
 msgid "ELSA by the Numbers"
 msgstr "ELSA dalam Angka"
@@ -1764,83 +1813,69 @@ msgid "Start your subscription"
 msgstr "Mulai langganan Anda"
 
 msgid "Claim Your Special Offer"
-msgstr "Ambil Penawaran Khusus Bagi Anda"
+msgstr "Klaim Penawaran Khusus Anda"
 
 msgid "Select a plan"
-msgstr "Pilih paket langganan"
+msgstr "Pilih paket"
 
 msgid "Sign out and use another account."
 msgstr "Keluar dan gunakan akun lain."
 
-#, fuzzy
 msgid "Subscribe"
-msgstr ""
+msgstr "Berlangganan"
 
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr "Tagihan berulang sebesar %(price)s akan diberlakukan secara otomatis, dimulai pada tanggal <span class=\"date\"></span>. Anda dapat membatalkan kapan saja sebelum tanggal penagihan berikutnya. Dengan mengklik 'Berlangganan' , Anda menyatakan setuju terhadap <a href=\"https://elsaspeak.com/terms\">Ketentuan Layanan</a> dan memberikan otorisasi atas penagihan berulang ini."
+msgstr "Tagihan berulang sebesar %(price)s akan otomatis berlaku, dimulai pada <span class=\"date\"></span>. Anda dapat membatalkan kapan saja sebelum tanggal penagihan berikutnya. Dengan mengeklik \"Berlangganan\", Anda menyetujui <a href=\"https://elsaspeak.com/terms\">Syarat Layanan</a> kami dan mengotorisasi tagihan berulang ini."
 
 msgid "Please reach out to us at <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial."
-msgstr "Silakan hubungi kami di <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> untuk pembatalan berlangganan 24 jam sebelum hari terakhir uji coba."
+msgstr "Harap menghubungi kami di <a href=\"mailto:support@elsanow.io\">support@elsanow.io</a> untuk pembatalan langganan 24 jam sebelum hari terakhir masa uji coba."
 
-#, fuzzy
 msgid "You already had an account as <span id=\"uemail\"></span>. Do you want to continue with this?"
-msgstr ""
+msgstr "Anda sudah memiliki akun sebagai <span id=\"uemail\"></span>. Anda ingin melanjutkan dengan ini?"
 
-#, fuzzy
 msgid "No"
-msgstr ""
+msgstr "Tidak"
 
-#, fuzzy
 msgid "Yes"
-msgstr ""
+msgstr "Ya"
 
 #, fuzzy
 msgid "Confirm"
 msgstr ""
 
-#, fuzzy
 msgid "This field is required."
-msgstr ""
+msgstr "Kolom ini wajib diisi."
 
-#, fuzzy
 msgid "Enter at least {0} characters"
-msgstr ""
+msgstr "Masukkan setidaknya {0} karakter"
 
 #, fuzzy
 msgid "The password must contain at least eight characters, at least one number and both lower and uppercase letters"
 msgstr ""
 
-#, fuzzy
 msgid "The password can not contain any part of you provided email address."
-msgstr ""
+msgstr "Kata sandi tidak boleh berisi bagian mana pun dari alamat email yang Anda berikan."
 
-#, fuzzy
 msgid "Please enter a valid email address."
-msgstr ""
+msgstr "Harap masukkan alamat email yang valid."
 
-#, fuzzy
 msgid "Please enter the same value again."
-msgstr ""
+msgstr "Harap masukkan nilai yang sama lagi."
 
-#, fuzzy
 msgid "CVC is invalid!"
-msgstr ""
+msgstr "CVC salah!"
 
-#, fuzzy
 msgid "Credit card is invalid!"
-msgstr ""
+msgstr "Kartu kredit salah!"
 
-#, fuzzy
 msgid "Card Expired!"
-msgstr ""
+msgstr "Kartu Sudah Hangus!"
 
-#, fuzzy
 msgid "ADD CREDIT OR DEBIT CARD"
-msgstr ""
+msgstr "TAMBAHKAN KARTU KREDIT ATAU DEBIT"
 
-#, fuzzy
 msgid "Start my 7-day Free Trial"
-msgstr ""
+msgstr "Mulai Uji Coba Gratis 7 hari saya"
 
 #, fuzzy
 msgid "3000+"
@@ -1854,21 +1889,27 @@ msgstr ""
 msgid "speak English"
 msgstr ""
 
+#, fuzzy
 msgid "REGISTER NOW"
 msgstr "Daftar Sekarang"
 
+#, fuzzy
 msgid "Save up to %(discount)s%% on fees today"
 msgstr "Hemat hingga %(discount)s%%"
 
+#, fuzzy
 msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
 msgstr "Gunakan kode promo %(show_discount)s untuk dapatkan diskon tambahan %(show_discount_percent)s%% "
 
+#, fuzzy
 msgid "Rated #1 Education App on Product Hunt"
 msgstr "Peringkat #1 Aplikasi Pendidikan pada Product Hunt"
 
+#, fuzzy
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr "1 dari 5 Aplikasi Artificial Intelligence terbaik berdasarkan Research Snipers"
 
+#, fuzzy
 msgid "%(number)s+ users from 101 countries"
 msgstr "Digunakan oleh %(number)s+ pengguna dari 101 negara"
 
@@ -1888,6 +1929,7 @@ msgstr ""
 msgid "Super saving"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO: Lifetime membership"
 msgstr "ELSA Pro: Langganan Permanen"
 
@@ -1895,9 +1937,11 @@ msgstr "ELSA Pro: Langganan Permanen"
 msgid "BUY"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO: 2 years membership"
 msgstr "ELSA PRO: Langganan 2 Tahun"
 
+#, fuzzy
 msgid "ELSA PRO: 1 year membership"
 msgstr "ELSA PRO: Langganan 1 Tahun"
 
@@ -1905,15 +1949,19 @@ msgstr "ELSA PRO: Langganan 1 Tahun"
 msgid "ELSA PRO: 6 months membership"
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO: 3 months membership"
 msgstr "ELSA PRO: Langganan 3 Bulan"
 
+#, fuzzy
 msgid "ELSA PRO: 1 month membership"
 msgstr "ELSA PRO: Langganan 1 Bulan"
 
+#, fuzzy
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "Berlangganan Secara Permanen"
 
+#, fuzzy
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "Berlangganan selama 1 Tahun"
 
@@ -1921,24 +1969,31 @@ msgstr "Berlangganan selama 1 Tahun"
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr ""
 
+#, fuzzy
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "Berlangganan selama 3 Bulan"
 
+#, fuzzy
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr "Berlangganan selama 1 Bulan"
 
+#, fuzzy
 msgid "BUY ELSA PRO 2 YEARs"
 msgstr "Berlangganan selama 2 Tahun"
 
+#, fuzzy
 msgid "ELSA Dictionary"
 msgstr "Kamus ELSA"
 
+#, fuzzy
 msgid "The lessons are always updated"
 msgstr "Pelajaran terbaru"
 
+#, fuzzy
 msgid "%(number)s+ lessons covering 37 topics"
 msgstr "%(number)s+ pelajaran yang mencakup 37 topik"
 
+#, fuzzy
 msgid "Individual learning plan"
 msgstr "Program Pembelajaran Khusus"
 
@@ -1950,9 +2005,11 @@ msgstr ""
 msgid "name"
 msgstr ""
 
+#, fuzzy
 msgid "DO YOU KNOW"
 msgstr "Do you know"
 
+#, fuzzy
 msgid "People with advanced English communication skills have <br/>48&#37; higher income than those with basic English skills?"
 msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
 
@@ -1960,6 +2017,7 @@ msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memi
 msgid "Only 22&#37; of Vietnamese staff have high English proficiency?"
 msgstr ""
 
+#, fuzzy
 msgid "People with advanced English communication skills have 48&#37; higher income than those with basic English skills?"
 msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
 
@@ -1967,54 +2025,71 @@ msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memi
 msgid "Are you in the 22&#37;, or in the remaining 78&#37;?"
 msgstr ""
 
+#, fuzzy
 msgid "YOU ALWAYS"
 msgstr "kamu selalu"
 
+#, fuzzy
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
 msgstr "merasa tidak percaya diri, gelisah atau malu ketika berkomunikasi menggunakan Bahasa Inggris?"
 
+#, fuzzy
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
 msgstr "Terlalu sibuk untuk memiliki jadwal tetap dan membayar biaya untuk kursus Bahasa Inggris?"
 
+#, fuzzy
 msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
 msgstr "Kehilangan peluang karir atau bisnis karena keahlian berbicara Bahasa Inggris yang terbatas?"
 
+#, fuzzy
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
 msgstr "Ingin memiliki pengalaman Internasional tetapi takut mengalami miskomunikasi saat berada di luar negri?"
 
+#, fuzzy
 msgid "AND YOU WANT"
 msgstr "dan kamu ingin.."
 
+#, fuzzy
 msgid "Speak English fluently and confidently."
 msgstr "berbicara Bahasa Inggris dengan lancar dan percaya diri"
 
+#, fuzzy
 msgid "Study anytime, anywhere you like, with optimal cost."
 msgstr "Belajar kapan saja, di mana saja, dengan biaya yang terjangkau."
 
+#, fuzzy
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48&#37; - 100&#37;; make international sales calls for investment."
 msgstr "Mendapat peluang karir yang lebih baik; bekerja untuk perusahaan besar atau multinasional; meningkatkan pendapatan dari 48&#37; - 100&#37;;"
 
+#, fuzzy
 msgid "Travel the world and explore new horizons across the continents."
 msgstr "Pergi keliling dunia dan menjelajahi budaya baru"
 
+#, fuzzy
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
 msgstr "Jangan ketinggalan dan penuhi impian kamu dengan ELSA Speak!"
 
+#, fuzzy
 msgid "ABOUT ELSA SPEAK"
 msgstr "Mengenai ELSA Speak"
 
+#, fuzzy
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
 msgstr "ELSA Speak adalah pelatih pengucapan Bahasa Inggris paling cerdas di dunia yang dapat mendengarkan cara kamu mengucapkan kata-kata dan kalimat untuk menunjukkan kesalahan secara tepat dan memberikan penilaian yang akurat. ELSA dapat memberi saran yang spesifik untuk meningkatkan kemampuan Bahasa Inggris kamu."
 
+#, fuzzy
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "didukung oleh Artificial Intelligence (AI) yang eksklusif dan teknologi speech recognition."
 
+#, fuzzy
 msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
 msgstr "Your 24/7 A.I. English Speaking Coach. Speak English in short fun dialogues and get instant feedback."
 
+#, fuzzy
 msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "didukung oleh Artificial Intelligence (AI) yang eksklusif dan teknologi speech recognition."
 
+#, fuzzy
 msgid "MEET OUR TEAM"
 msgstr "MEET OUR TEAM"
 
@@ -2050,33 +2125,43 @@ msgstr ""
 msgid "STUDY PLAN WITH ELSA"
 msgstr ""
 
+#, fuzzy
 msgid "Free entrance test"
 msgstr "Tes Gratis"
 
+#, fuzzy
 msgid "Get your customized learning path"
 msgstr "Sesuaikan program pembelajaran kamu"
 
+#, fuzzy
 msgid "Choose your favorite topic"
 msgstr "Pilih topik favorit kamu"
 
+#, fuzzy
 msgid "Practice speaking and improving your vocabulary"
 msgstr "Latihan berbicara dengan bantuan ELSA"
 
+#, fuzzy
 msgid "Ten minutes a day"
 msgstr "10 menit setiap hari"
 
+#, fuzzy
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "lakukan langkah ke 2, berlatih 10 menit setiap hari secara rutin"
 
+#, fuzzy
 msgid "ELSA’s dictionary"
 msgstr "Rasakan peningkatan kepercayaan diri"
 
+#, fuzzy
 msgid "Check your pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
+#, fuzzy
 msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr "Bermimpi untuk berbicara Bahasa Inggris dengan baik - belajar dengan ELSA setiap hari!"
 
+#, fuzzy
 msgid "HEAR FROM OUR USERS"
 msgstr "Hear from our users"
 
@@ -2120,6 +2205,7 @@ msgstr ""
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr ""
 
+#, fuzzy
 msgid "SPECIAL OFFER!"
 msgstr "Special Offer"
 
@@ -2147,48 +2233,63 @@ msgstr ""
 msgid "ELSA is currently used daily by 11+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr ""
 
+#, fuzzy
 msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
 msgstr "Mengapa ELSA menjadi Aplikasi Terbaik untuk kamu belajar berbicara Bahasa Inggris?"
 
+#, fuzzy
 msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
 msgstr "Mengapa ELSA menjadi Aplikasi Terbaik untuk kamu belajar berbicara Bahasa Inggris?"
 
+#, fuzzy
 msgid "OUR ACHIEVEMENTS"
 msgstr "OUR ACHIEVEMENTS"
 
+#, fuzzy
 msgid "Winner of the SXSWedu® 2016 Launch Competition."
 msgstr "Pemenang Kompetisi Peluncuran SXSWedu® 2016"
 
+#, fuzzy
 msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
 msgstr "Diinvestasikan oleh Gradient Ventures, dana ventura khusus untuk AI Google."
 
+#, fuzzy
 msgid "Winner of “Best digital learning app” by Reimagine Education"
 msgstr "Pemenang “Best Digital Learning App” oleh Reimagine Education"
 
+#, fuzzy
 msgid "Top 4 AI companies that could change the world by Forbes."
 msgstr "4 Perusahaan AI teratas yang dapat membawa perubahan di dunia oleh Forbes."
 
+#, fuzzy
 msgid "Have your curriculum tailored to your level of English proficiency, enabling you to improve faster with only 10 minutes of practice a day!"
 msgstr "Sesuaikan kurikulum pelajaran dengan tingkat kemahiran  Bahasa Inggris kamu, memungkinkan kamu untuk mengalami peningkatan lebih cepat hanya dengan berlatih 10 menit setiap hari!"
 
+#, fuzzy
 msgid "6,000+ engaging exercises to practise, ranging across 40+ popular topics. All lessons are gamified for a fun learning experience."
 msgstr "6,000+ pelajaran yang menarik untuk dilatih, mencakup 40+ topik yang populer. Semua pelajaran disesuaikan untuk pengalaman belajar yang menyenangkan."
 
+#, fuzzy
 msgid "Track your progress and come back to practice any words you’re still stuck on from your prior sessions."
 msgstr "Lacak kemajuan kamu dan kembali berlatih kata-kata yang belum kamu kuasai di sesi sebelumnya."
 
+#, fuzzy
 msgid "New lessons and content are updated on a regular basis for free."
 msgstr "Pelajaran dan konten selalu diperbarui  dan gratis."
 
+#, fuzzy
 msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
 msgstr "Peningkatan signifikan dalam kemampuan berbicara dan kepercayaan diri setelah 3-6 bulan:"
 
+#, fuzzy
 msgid "Improve their pronunciation"
 msgstr "meningkatkan kemampuan berbicaranya"
 
+#, fuzzy
 msgid "Speak more clearly"
 msgstr "berbicara Bahasa Inggris lebih jelas"
 
+#, fuzzy
 msgid "Feel more confidence"
 msgstr "merasa lebih percaya diri"
 
@@ -2196,51 +2297,67 @@ msgstr "merasa lebih percaya diri"
 msgid "FAQ"
 msgstr ""
 
+#, fuzzy
 msgid "Once I purchase ELSA PRO, what access do I have?"
 msgstr "Setelah saya berlangganan ELSA Pro, akses apa yang saya dapatkan?"
 
+#, fuzzy
 msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
 msgstr "Anda akan memiliki akses ke semua fitur dan semua konten di ELSA, dengan jumlah pelajaran yang tidak terbatas untuk dipelajari. Anda juga akan memiliki akses ke konten baru yang sedang berlangsung yang kami rilis secara rutin."
 
+#, fuzzy
 msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
 msgstr "Setelah saya berlangganan ELSA PRO, berapa lama saya memiliki akses ke konten?"
 
+#, fuzzy
 msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
 msgstr "Itu akan bergantung pada paket membership yang Anda pilih. Akses Anda ke konten akan kedaluwarsa saat membership Anda berakhir. Jika Anda membeli langganan permanen, Anda akan selalu memiliki akses seumur hidup dengan lifetime customer support."
 
+#, fuzzy
 msgid "When will new lessons and new content be available on ELSA?"
 msgstr "Kapan pelajaran dan konten baru tersedia di ELSA?"
 
+#, fuzzy
 msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
 msgstr "Kami merilis konten baru setiap dua minggu, dengan sekitar 10-15 pelajaran baru per rilis, di berbagai topik. Jika Anda memiliki topik apa pun yang ingin Anda praktikkan, silakan kirim email kepada kami di support@elsanow.io dan kami akan melakukan yang terbaik untuk memenuhi permintaan Anda (jika ada permintaan yang cukup untuk topik yang sama)."
 
+#, fuzzy
 msgid "Does ELSA have a PC/Laptop version?"
 msgstr "Apakah ELSA memiliki versi untuk PC / Laptop?"
 
+#, fuzzy
 msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
 msgstr "Untuk saat ini, ELSA hanya dapat dioperasikan melalui Androis/iOs. Kami tidak tersedia di sistem operasi seperti PC/Laptop, Blackberry atau Window Phone."
 
+#, fuzzy
 msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
 msgstr "Bagaimana cara mengikuti flash sales / holiday campaign ELSA? Bagaimana cara mendapatkan diskon dari ELSA?"
 
+#, fuzzy
 msgid "Please visit our website, or follow us on Facebook and Twitter:"
 msgstr "Anda dapat mengunjungin website kami, atau follow kami di Facebook, Twitter dan Instagram:"
 
+#, fuzzy
 msgid "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
 msgstr "Apa saya bisa tetap menggunakan ELSA Pro setelah mengganti perangkat? Jika sama uninstall aplikasinya, bisakah saya tetap menggunakan konten ELSA Pro?"
 
+#, fuzzy
 msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
 msgstr "Iya. Silakan instal ELSA lagi, gunakan akun Pro Anda untuk login, tekan tombol restore (Profile => Dapatkan ELSA Pro => Pulihkan pembelian) dan ikuti instruksi."
 
+#, fuzzy
 msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
 msgstr "apakah ELSA akan diperbarui ke ELSA Pro secara otomatis setelah saya berlangganan? Apa yang saya dapatkan setelah membayar?"
 
+#, fuzzy
 msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
 msgstr "Jika Anda membeli ELSA langsung melalui iTunes / Google / Viettel store: akun Anda harus diaktifkan secara otomatis. Jika Anda membeli ELSA melalui Paypal / bank transfer: Setelah Anda mengirimkan pembayaran, tim ELSA akan mengirimi Anda email kode aktivasi dalam waktu 24 jam dan instruksi untuk pakai langganan ELSA Pro."
 
+#, fuzzy
 msgid "Can I use ELSA on iPad or Android Tablet?"
 msgstr "Bisakah saya menggunakan ELSA di iPad atau Android Tablet?"
 
+#, fuzzy
 msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
 msgstr "Ya Anda bisa. Untuk iPad, Anda masih perlu mengunduhnya melalui iTunes store. ELSA belum didukung sepenuhnya pada perangkat besar sehingga beberapa elemen desain mungkin terdistorsi."
 
@@ -2265,9 +2382,8 @@ msgstr "Ini adalah akun yang sama dengan yang Anda gunakan untuk aplikasi ELSA."
 msgid "Already have an account?"
 msgstr "Sudah punya akun?"
 
-#, fuzzy
 msgid "OR"
-msgstr ""
+msgstr "ATAU"
 
 msgid "Name"
 msgstr "Nama"
@@ -2276,13 +2392,13 @@ msgid "Confirm your password"
 msgstr "Konfirmasikan kata sandi Anda"
 
 msgid "By continuing, you agree to ELSA’s <a href=\"/terms\">Terms of Use</a> and <a href=\"/privacy\">Privacy Policy.</a>"
-msgstr "Dengan melanjutkan, Anda menyatakan setuju atas <a href=\"/terms\">Ketentuan Penggunaan</a> dan <a href=\"/privacy\">Kebijakan Privasi</a> ELSA."
+msgstr "Dengan melanjutkan, Anda menyetujui <a href=\"/terms\">Syarat Penggunaan</a> dan <a href=\"/privacy\">Kebijakan Privasi ELSA.</a>"
 
 msgid "Create My Free Account"
 msgstr "Buat Akun Gratis Saya"
 
 msgid "Login to your account"
-msgstr "Login ke akun Anda"
+msgstr "Masuk ke akun Anda"
 
 msgid "Don't have an account?"
 msgstr "Belum punya akun?"
@@ -2311,13 +2427,11 @@ msgstr ""
 msgid "Pay with xendit"
 msgstr ""
 
-#, fuzzy
 msgid "Start your %(trial_days)s-day Free Trial"
-msgstr ""
+msgstr "Mulai Uji Coba Gratis %(trial_days)s hari Anda"
 
-#, fuzzy
 msgid "Next billing cycle price %(dprice)s"
-msgstr ""
+msgstr "Harga perkenalan dengan diskon adalah %(dprice)s"
 
 #, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
@@ -2338,7 +2452,7 @@ msgid "This email address is already linked to a Facebook account. Please login 
 msgstr ""
 
 msgid "Password must contain at least 8 characters, at least one uppercase character and at least one number or one special character @!&#34;#$&#37;&'()*+,-./:;<=>?"
-msgstr "Kata sandi harus berisi paling sedikit 8 karakter, setidaknya satu karakter huruf besar dan paling sedikit satu angka atau satu karakter khusus @!&#34;#$&#37;&'()*+,-./:;<=>?"
+msgstr "Kata sandi harus berisi setidaknya 8 karakter, setidaknya satu karakter huruf besar, dan setidaknya satu angka atau satu karakter khusus @!&#34;#$&#37;&'()*+,-./:;<=>?"
 
 #, fuzzy
 msgid "User update failed."
@@ -2382,63 +2496,55 @@ msgstr ""
 msgid "<span class=\"desktop\">ELSA</span> Pro"
 msgstr ""
 
+#, fuzzy
 msgid "Over %(number)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr "Lebih dari %(number)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
 
 msgid "Anybody Can Speak English Confidently"
-msgstr "Siapa Pun Dapat Berbahasa Inggris Dengan Percaya Diri"
+msgstr "Siapa pun Dapat Belajar Bahasa Inggris dengan Percaya Diri"
 
-#, fuzzy
 msgid "The app is excellent to enhance your pronunciation. I always recommend it to my students to learn vocabulary and improve phonetics."
-msgstr ""
+msgstr "Aplikasi ini sangat bagus untuk meningkatkan pelafalan Anda. Saya selalu merekomendasikannya kepada para siswa saya untuk mempelajari kosakata dan meningkatkan fonetik."
 
-#, fuzzy
 msgid "ELSA Speak is an amazing app. It helps you improve your english. You can learn and practice your pronunciation since it tests your skills and pinpoints where you can improve!"
-msgstr ""
+msgstr "ELSA Speak adalah aplikasi yang hebat. Ini membantu Anda meningkatkan bahasa Inggris Anda. Anda dapat belajar dan melatih pelafalan Anda karena aplikasi ini menguji kemampuan Anda dan menunjukkan area yang bisa Anda tingkatkan!"
 
-#, fuzzy
 msgid "ELSA has helped us find and correct mistakes that we didn’t even know we were making. It’s an excellent app to learn english no matter what level you're at."
-msgstr ""
+msgstr "ELSA telah membantu kami menemukan dan memperbaiki kesalahan yang bahkan kami tidak tahu telah kami lakukan. Ini adalah aplikasi yang sangat bagus untuk belajar bahasa Inggris tanpa memandang tingkat kemampuan Anda."
 
 msgid "Having ELSA is like having one native friend, who’s willing to show you the correct way to pronounce words 24/7. ELSA will show me how far I get the pronunciations right, and I can repeat the lines over and over again as many times as I want till I feel comfortable! ELSA gives me thorough pronunciation reviews that allow me to know what I’m good at and which areas that I need to work on. ELSA’s pronunciation feedback is impressive."
-msgstr "Memiliki ELSA seperti memiliki satu teman asli, yang bersedia menunjukkan cara mengucapkan kata yang benar 24/7. ELSA akan menunjukkan kepada saya seberapa jauh saya mendapatkan pengucapan yang benar, dan saya dapat mengulangi berulang kali sebanyak yang saya inginkan sampai saya merasa nyaman dan paham!ELSA memberi saya ulasan pengucapan menyeluruh yang memungkinkan saya mengetahui apa yang saya kuasai dan area mana yang perlu saya tingkatkan. Feedback pengucapan ELSA sangat mengesankan"
+msgstr "Memiliki ELSA ibarat memiliki seorang teman penutur asli, yang bersedia menunjukkan kepada Anda cara yang benar untuk melafalkan kata-kata 24/7. ELSA akan menunjukkan kepada saya seberapa benar pelafalan saya, dan saya bisa mengulang kalimatnya lagi dan lagi sebanyak yang saya inginkan sampai saya merasa nyaman! ELSA memberi saya ulasan pelafalan yang mendalam dan memungkinkan saya untuk tahu di bagian mana saya unggul dan bagian mana yang perlu saya tingkatkan. Masukan ELSA untuk pelafalan sungguh mengagumkan."
 
-#, fuzzy
 msgid "The main problem for people who are learning english is the lack of speaking practice. ELSA is the ideal tool not only to enable people to speak but to speak well. I use it with all of my students!"
-msgstr ""
+msgstr "Masalah utama bagi mereka yang mempelajari bahasa Inggris adalah kurangnya latihan berbicara. ELSA adalah alat ideal yang memungkinkan kita untuk tidak sekadar bicara tetapi bicara dengan baik. Saya menggunakannya bersama semua siswa saya!"
 
-#, fuzzy
 msgid "ELSA Speak is excellent, it helps me to know how to pronounce some specific words that I don't know how to say."
-msgstr ""
+msgstr "ELSA Speak sangat bagus, ia membantu saya mengetahui cara melafalkan beberapa kata tertentu yang saya tidak tahu cara mengucapkannya."
 
-#, fuzzy
 msgid "The word that describe ELSA Speak is practicality, I can practice at the time and place that I want."
-msgstr ""
+msgstr "Satu kata yang mendefinisikan ELSA Speak adalah praktikalitas, saya bisa berlatih pada waktu dan tempat yang saya inginkan."
 
-#, fuzzy
 msgid "I am delighted to have discovered ELSA. The App is amazing, it offers a lot of different features that I can use to practice my English pronunciation and also to improve it. I love that I can practice at the time I want, whenever I want. The interface is nice to navigate and I can't get enough of the exercises."
-msgstr ""
+msgstr "Saya sangat senang telah menemukan ELSA. Aplikasi ini menakjubkan, menawarkan berbagai fitur yang bisa saya gunakan untuk melatih pelafalan bahasa Inggris saya dan juga meningkatkannya. Saya suka karena dapat berlatih pada waktu yang saya inginkan, kapan pun saya mau. Antarmukanya mudah dinavigasi dan saya sangat menyukai latihan-latihannya."
 
 msgid "I think the best thing about using ELSA is that I can study anywhere, that the time can be adjusted to my schedule, and that it only takes 20 minutes a day. ELSA will also correct our pronunciation and point out where we are going wrong, which is extremely helpful when we speak directly."
-msgstr "Saya pikir hal terbaik tentang menggunakan ELSA adalah saya dapat belajar di mana saja, bahwa waktunya dapat disesuaikan dengan jadwal saya, dan hanya membutuhkan waktu 20 menit sehari. ELSA juga akan memperbaiki pengucapan kita dan menunjukkan di mana kesalahan kita, yang sangat membantu ketika kita berbicara langsung."
+msgstr "Menurut saya, hal terbaik dalam menggunakan ELSA adalah bahwa saya dapat belajar di mana pun dan waktunya dapat disesuaikan dengan jadwal saya, dan hanya butuh 20 menit sehari. ELSA juga akan mengoreksi pelafalan kita dan menunjukkan letak kesalahan kita, hal ini amat membantu saat kita berbicara langsung."
 
 msgid "ELSA has everything you need to improve your pronunciation one step at a time. I can’t think of a better, more convenient way to get honest personalized feedback on your English without having access to a native English Teacher."
-msgstr "ELSA memiliki semua yang Anda butuhkan untuk meningkatkan pengucapan Anda selangkah demi selangkah. Saya tidak bisa memikirkan cara yang lebih baik dan lebih nyaman untuk mendapatkan feedback pribadi yang jujur ​​​​tentang bahasa Inggris Anda tanpa memiliki akses ke guru bahasa Inggris asli."
+msgstr "ELSA memiliki segalanya yang Anda butuhkan untuk meningkatkan pelafalan Anda secara bertahap. Saya tidak dapat memikirkan cara yang lebih baik dan praktis untuk mendapatkan masukan personal dan jujur untuk kemampuan bahasa Inggris kita tanpa memiliki akses ke guru bahasa Inggris yang merupakan penutur asli."
 
-#, fuzzy
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it's an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
-msgstr ""
+msgstr "ELSA adalah aplikasi yang menegaskan hal yang telah saya ajarkan kepada para pengikut saya di Indonesia—berani berbicara dalam bahasa Inggris dengan percaya diri. Bahkan meski ini adalah sebuah aplikasi, belajar melalui ELSA dapat membantu Anda menjadi fasih berbahasa Inggris jika Anda menggunakannya secara konsisten!"
 
 msgid "This is my first time using an English learning application on a smartphone and it really helps me practice correct English pronunciation, especially in medical terms. There are many very varied terms, all of which I learn from the palm of my hand at a very affordable cost."
-msgstr "ini pertama kali saya menggunakan aplikasi belajar bahasa inggris di smartphone dan sangat membantu saya melatih pengucapan Bahasa Inggris yang benar, apalagi di medical banyak istilah yang sangat bervariasi semua saya belajar dari genggaman tangan saya dengan biaya yang sangat terjangkau."
+msgstr "Ini adalah kali pertama saya menggunakan aplikasi belajar bahasa Inggris di ponsel pintar dan ini sungguh membantu saya melatih pelafalan Inggris dengan benar, terutama untuk istilah-istilah medis. Ada begitu banyak istilah yang sangat bervariasi, kesemuanya saya pelajari dari genggaman tangan saya dengan biaya yang sangat terjangkau."
 
 #, fuzzy
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr ""
 
-#, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
-msgstr ""
+msgstr "Tagihan sebesar %(intro_price)s akan berlaku hari ini. Setelah itu, tagihan berulang sebesar %(price)s akan berlaku untuk tanggal penagihan berikutnya mulai <span class=\"date\"></span>. Anda dapat membatalkan kapan saja. Dengan mengeklik \"Berlangganan\", Anda menyetujui <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Syarat Layanan</a> kami dan mengotorisasi tagihan berulang ini."
 
 msgid "templates::payment-form::ELSA PRO pack for lifetime"
 msgstr "Paket ELSA PRO seumur hidup"
@@ -2637,12 +2743,15 @@ msgstr "Tingkatkan keterampilan bahasa Inggris Anda dengan ELSA Pro - platform k
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly 85&#37; of the time, which is much more than before."
 msgstr ""
 
+#, fuzzy
 msgid "ELSA PRO pack for 2-years"
 msgstr "Paket ELSA PRO selama 2 tahun"
 
+#, fuzzy
 msgid "ELSA PRO pack for 6-months"
 msgstr "Paket ELSA PRO selama 6 bulan"
 
+#, fuzzy
 msgid "ELSA PRO pack for 3-months"
 msgstr "Paket ELSA PRO selama 3 bulan"
 
@@ -2650,39 +2759,51 @@ msgstr "Paket ELSA PRO selama 3 bulan"
 msgid "A recurring charge of %(price)s will automatically apply, starting on <span class=\"date\"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe’, you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr ""
 
+#, fuzzy
 msgid "ELSA Pro - 1 Month"
 msgstr "ELSA Pro - 1 Bulan"
 
+#, fuzzy
 msgid "billed"
 msgstr "ditagih"
 
+#, fuzzy
 msgid "ELSA Pro - 3 Months"
 msgstr "ELSA Pro - 3 Bulan"
 
+#, fuzzy
 msgid "ELSA Pro - 6 Months"
 msgstr "ELSA Pro - 6 Bulan"
 
+#, fuzzy
 msgid "biannually"
 msgstr "dua kali setahun"
 
+#, fuzzy
 msgid "ELSA Pro - 1 Year"
 msgstr "ELSA Pro - 1 Tahun"
 
+#, fuzzy
 msgid "Start your free"
 msgstr "Mulai Mulai  gratis Anda"
 
+#, fuzzy
 msgid "days"
 msgstr "hari"
 
+#, fuzzy
 msgid "Your plan after"
 msgstr "Paket Anda setelah"
 
+#, fuzzy
 msgid "-day free trial"
 msgstr "hari uji coba gratis"
 
+#, fuzzy
 msgid "Over %(number_format)s lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
 msgstr "Lebih dari %(number_format)s pelajaran dikumpulkan dalam 22 keterampilan utama untuk menguasai pengucapan bahasa inggris, dengan penambahan pelajaran baru secara reguler."
 
+#, fuzzy
 msgid "Improve your pronunciation with ELSA Pro"
 msgstr "Tingkatkan pengucapan Anda dengan ELSA Pro"
 
@@ -2690,6 +2811,7 @@ msgstr "Tingkatkan pengucapan Anda dengan ELSA Pro"
 msgid "© %(year)s ELSA. All Rights Reserved"
 msgstr ""
 
+#, fuzzy
 msgid "I love this app!! It helps me speak English fluently and fix my strong accent. I can see my improvement clearly after 3 months of use... when I try to speak in Google Translate, it is correct nearly %(percentage)s of the time, which is much more than before."
 msgstr "Saya suka aplikasi ini! Membantu saya berbicara bahasa Inggris dengan fasih dan memperbaiki logat saya yang kental. Saya bisa merasakan perubahan dengan jelas setelah 3 bulan penggunaan... Saat saya coba berbicara di Google Translate, ucapannya nyaris %(percentage)s selalu benar, jauh lebih baik dibandingkan sebelumnya."
 
@@ -2720,25 +2842,20 @@ msgstr "Manfaat Speech Analyzer"
 msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls"
 msgstr "Dapatkan umpan balik real-time tentang ucapan Anda saat rapat online, presentasi, wawancara, atau panggilan pelanggan"
 
-#, fuzzy
 msgid "Pronunciation"
-msgstr ""
+msgstr "Pelafalan"
 
-#, fuzzy
 msgid "Intonation"
-msgstr ""
+msgstr "Intonasi"
 
-#, fuzzy
 msgid "Fluency"
-msgstr ""
+msgstr "Kefasihan"
 
-#, fuzzy
 msgid "Grammar"
-msgstr ""
+msgstr "Tata Bahasa"
 
-#, fuzzy
 msgid "Vocabulary"
-msgstr ""
+msgstr "Kosakata"
 
 msgid "Practice real-life English"
 msgstr "Berlatih bahasa Inggris di kehidupan nyata"
@@ -2746,6 +2863,7 @@ msgstr "Berlatih bahasa Inggris di kehidupan nyata"
 msgid "Whether you’re learning English for work, studies, or everyday use, we’ve got you covered. Our content always focuses on real-life conversations and scenarios!"
 msgstr "Baik Anda belajar bahasa Inggris untuk bekerja, belajar, atau penggunaan sehari-hari, kami siap membantu Anda. Konten kami selalu berfokus pada percakapan dan skenario kehidupan nyata!"
 
+#, fuzzy
 msgid "ELSA is an application that solidifies what I have been teaching my followers in Indonesia - to dare to speak English confidently. Even though it`s an application, learning through the ELSA application can help you become fluent in English if you use it consistently!"
 msgstr "ELSA bisa dibilang suatu aplikasi yang menyempurnakan apa yang selama ini aku ajarkan kepada followersku di Indonesia untuk berani bicara Bahasa Inggris dengan pede tanpa takut salah atau dikatain sok inggris. Meskipun sama aplikasi, tapi belajar lewat aplikasi ELSA kalau terus konsisten dipakai bisa bikin makin lancar Bahasa Inggris!"
 
@@ -2871,4 +2989,474 @@ msgstr ""
 
 #, fuzzy
 msgid "Input your vouchers (voucher1,voucher2...)"
+msgstr ""
+
+#, fuzzy
+msgid "Copyright ©%(year)s ELSA, All rights reserved"
+msgstr ""
+
+#, fuzzy
+msgid "Your <b>%(coupon_price)s coupon</b> has been applied to your account.</br>Redeem it before it expires in ..."
+msgstr ""
+
+#, fuzzy
+msgid "What is ELSA <span>Premium?<span>"
+msgstr ""
+
+#, fuzzy
+msgid "New AI-powered feature plus all the benefits of Pro and Speech Analyzer Web."
+msgstr ""
+
+#, fuzzy
+msgid "Make rapid progress with <span>ELSA</span> <span>Premium?<span>"
+msgstr ""
+
+#, fuzzy
+msgid "<span>Pro</span> benefits to meet basic learning needs"
+msgstr ""
+
+msgid "Available on mobile app"
+msgstr "Tersedia di aplikasi seluler"
+
+msgid "Real conversations, real progress"
+msgstr "Percakapan nyata, progres nyata"
+
+#, fuzzy
+msgid "Choose a scenario"
+msgstr ""
+
+#, fuzzy
+msgid "Practice recommended scenarios, or create your own by describing the context and the situation of the role play to ELSA AI."
+msgstr ""
+
+#, fuzzy
+msgid "Speak!"
+msgstr ""
+
+msgid "Have a realistic conversation with ELSA AI on a topic of your choice!"
+msgstr "Lakukan percakapan realistis bersama ELSA AI dengan topik pilihan Anda!"
+
+#, fuzzy
+msgid "Get feedback"
+msgstr ""
+
+msgid "Once the role play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance."
+msgstr "Setelah permainan peran selesai, ELSA AI berubah menjadi tutor bahasa Inggris dan memberi Anda masukan detail tentang performa Anda."
+
+#, fuzzy
+msgid "Develop your communication skills with <span>Speech Analyzer</span>"
+msgstr ""
+
+#, fuzzy
+msgid "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls."
+msgstr ""
+
+msgid "Available on website"
+msgstr "Tersedia di situs web"
+
+msgid "Download the ELSA Speak App"
+msgstr "Unduh Aplikasi ELSA Speak"
+
+msgid "All your ELSA tools in one!"
+msgstr "Semua alat ELSA Anda di satu tempat!"
+
+msgid "New generative AI tutor: ELSA AI"
+msgstr "Tutor AI generatif baru: ELSA AI"
+
+msgid "All the benefits of ELSA Pro"
+msgstr "Semua manfaat ELSA Pro"
+
+msgid "Live Speech Analyzer"
+msgstr "Penganalisis Ucapan Langsung"
+
+msgid "What’s included in <br><span>ELSA</span> <span>Premium?</span>"
+msgstr "Apa saja yang termasuk dalam <br><span>ELSA</span> <span>Premium?</span>"
+
+msgid "ELSA <span>Pro</span> features for everyday learning"
+msgstr "Aneka fitur ELSA <span>Pro</span> untuk pembelajaran tiap hari"
+
+msgid "<span>%(number)s+</span> lessons"
+msgstr "<span>%(number)s+</span> pelajaran"
+
+msgid "Select a real-life scenario or situation"
+msgstr "Pilih skenario atau situasi sungguhan"
+
+msgid "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI."
+msgstr "Latih wawancara kerja, obrolan ringan, atau apa pun yang Anda inginkan. Ciptakan situasi kustom Anda dan mainkan peran hari ini bersama ELSA AI."
+
+msgid "Start speaking English in minutes"
+msgstr "Mulai berbicara dalam bahasa Inggris dalam hitungan menit"
+
+msgid "Keep getting better with live feedback"
+msgstr "Terus tingkatkan kemampuan dengan masukan langsung"
+
+msgid "Get feedback live or from a recording with <span>Speech Analyzer</span>"
+msgstr "Dapatkan masukan langsung atau dari rekaman dengan <span>Penganalisis Ucapan</span>"
+
+msgid "This powerful tool listens to and assesses your speech during video calls, presentations, interviews, or just conversation."
+msgstr "Alat yang andal ini mendengarkan dan menilai ucapan Anda saat panggilan video, presentasi, wawancara, atau sekadar percakapan."
+
+msgid "Pinpoint your most challenging sounds and learn to speak English with clarity and confidence"
+msgstr "Tunjukkan suara yang paling menantang bagi Anda dan belajar berbicara dalam bahasa Inggris dengan jelas dan percaya diri"
+
+msgid "Become aware of what disrupts the flow of your speech. Tackle your challenges and deliver your ideas with ease"
+msgstr "Wawas tentang apa yang menghambat aliran ucapan Anda. Hadapi tantangan Anda dan sampaikan ide-ide Anda dengan mudah"
+
+msgid "Make yourself understood in the way you intend to and build your credibility"
+msgstr "Jadikan maksud Anda tersampaikan dengan cara yang Anda inginkan dan bangun kredibilitas Anda"
+
+msgid "Expand your vocabulary and beyond"
+msgstr "Perluas kosakata Anda sebanyak mungkin"
+
+msgid "SAVE ON PREMIUM TODAY"
+msgstr "DAPATKAN DISKON UNTUK PREMIUM HARI INI"
+
+msgid "Back to top"
+msgstr "Kembali ke atas"
+
+#, fuzzy
+msgid "It"
+msgstr ""
+
+#, fuzzy
+msgid "New AI-powered feature"
+msgstr ""
+
+#, fuzzy
+msgid "All the benefits of Pro"
+msgstr ""
+
+#, fuzzy
+msgid "Speech Analyzer"
+msgstr ""
+
+#, fuzzy
+msgid "Over <span>%(number)s</span> lessons are organized into the 22 key skills needed to master English pronunciation, with new lessons added regularly."
+msgstr ""
+
+msgid "SAVE ON PREMIUM"
+msgstr "DAPATKAN DISKON UNTUK PREMIUM"
+
+msgid "<span>22</span> key skill categories"
+msgstr "<span>22</span> kategori kemampuan kunci"
+
+msgid "Pronunciation lessons"
+msgstr "Pelajaran pelafalan"
+
+msgid "<span>NEW</span> lessons regularly"
+msgstr "Pelajaran <span>BARU</span> secara rutin"
+
+msgid "Put emphasis on words that matter and express yourself in a way that'll keep your audience engaged"
+msgstr "Beri penekanan khusus pada kata-kata yang penting dan ekspresikan diri Anda dengan cara yang membuat audiens Anda tetap tertarik"
+
+msgid "Speak English Confidently with Ease"
+msgstr "Berbicara dalam Bahasa Inggris dengan Mudah"
+
+msgid "<span>%(number)s+</span> bite-sized lessons"
+msgstr "<span>%(number)s+</span> pelajaran singkat"
+
+msgid "ELSA Pro is ad-free to keep you focused and save time."
+msgstr "ELSA Pro bebas dari iklan agar Anda tetap fokus dan menghemat waktu."
+
+msgid "ELSA’s AI can assess your skill level to help focus your areas for improvement."
+msgstr "AI ELSA mampu menilai tingkat kemampuan Anda untuk membantu berfokus pada area-area yang perlu Anda tingkatkan."
+
+msgid "ELSA constantly reassesses your English to customize daily learning plans."
+msgstr "ELSA secara konstan menilai kembali kemampuan bahasa Inggris Anda untuk mengustomisasi program belajar harian."
+
+#, fuzzy
+msgid "What’s included in <br><span>ELSA</span> <span>Pro?</span>"
+msgstr ""
+
+#, fuzzy
+msgid "What’s included in <br><span>ELSA</span> <span>Conversation?</span>"
+msgstr ""
+
+#, fuzzy
+msgid "Pro"
+msgstr ""
+
+#, fuzzy
+msgid "Voice-enabled role-play"
+msgstr ""
+
+#, fuzzy
+msgid "Unlimited"
+msgstr ""
+
+#, fuzzy
+msgid "Realistic speaking practice"
+msgstr ""
+
+#, fuzzy
+msgid "Thousands of bite-sized lessons on various skills and topics"
+msgstr ""
+
+#, fuzzy
+msgid "Daily recommended practice"
+msgstr ""
+
+#, fuzzy
+msgid "Progress tracking & rewards"
+msgstr ""
+
+#, fuzzy
+msgid "Guided practice for interviews, presentations, and exams"
+msgstr ""
+
+#, fuzzy
+msgid "ELSA AI is like a real person, tutor, and friend helping you learn English. ELSA AI will practice with you in everyday conversation, to prepare you for interviews, presentations, or any real-life situation, powered by intuitive generative AI."
+msgstr ""
+
+#, fuzzy
+msgid "ELSA AI is so real, you will barely believe it. It's like talking to a real person... a real person that speaks perfect English and has the patience to practice with you, teach you, and give you tips in live, real-time conversations."
+msgstr ""
+
+#, fuzzy
+msgid "<span>22</span> key skill categories</span>"
+msgstr ""
+
+#, fuzzy
+msgid "<span>NEW</span> lessons regularly</span>"
+msgstr ""
+
+#, fuzzy
+msgid "Polyglot & Content Creator (Mexico)"
+msgstr ""
+
+#, fuzzy
+msgid "Personal Finance Content Creators (Chile/Spain)"
+msgstr ""
+
+#, fuzzy
+msgid "Content Creator, English Teacher, Entrepreneur (Indonesia)"
+msgstr ""
+
+#, fuzzy
+msgid "Certified English Coach & Content Creator (Mexico)"
+msgstr ""
+
+#, fuzzy
+msgid "Housekeeper (Brazil)"
+msgstr ""
+
+#, fuzzy
+msgid "HR (Brazil)"
+msgstr ""
+
+#, fuzzy
+msgid "Content Creator (Brazil)"
+msgstr ""
+
+#, fuzzy
+msgid "Student (Indonesia)"
+msgstr ""
+
+#, fuzzy
+msgid "Content Creator, Native English Teacher (Indonesia)"
+msgstr ""
+
+#, fuzzy
+msgid "Doctor (Indonesia)"
+msgstr ""
+
+#, fuzzy
+msgid "Back to Top"
+msgstr ""
+
+#, fuzzy
+msgid "\"Create your own scenario\" feature"
+msgstr ""
+
+#, fuzzy
+msgid "AI-Powered feedback on fluency, grammar, vocabulary, and much more"
+msgstr ""
+
+#, fuzzy
+msgid "Dynamic transcript, paraphrasing feature & vocabulary recommendations"
+msgstr ""
+
+#, fuzzy
+msgid "Login with Google"
+msgstr ""
+
+#, fuzzy
+msgid "Login with Apple"
+msgstr ""
+
+#, fuzzy
+msgid "Sign up with Google"
+msgstr ""
+
+#, fuzzy
+msgid "Sign up with Apple"
+msgstr ""
+
+#, fuzzy
+msgid "Loading"
+msgstr ""
+
+#, fuzzy
+msgid "Hi there! this webpage is only for code redemption. To access your ELSA account and study, please install ELSA application on your mobile device"
+msgstr ""
+
+#, fuzzy
+msgid "Note: Was your code redeemed automatically? If yes, you cannot redeem the code again. Please try to download ELSA application and log in to your account to study."
+msgstr ""
+
+#, fuzzy
+msgid "How to login to my account?"
+msgstr ""
+
+#, fuzzy
+msgid "Languages"
+msgstr ""
+
+#, fuzzy
+msgid "By signing up, you agree tonour terms of service."
+msgstr ""
+
+#, fuzzy
+msgid "Do you have a voucher code? Redeem it here."
+msgstr ""
+
+#, fuzzy
+msgid "Voucher code:"
+msgstr ""
+
+#, fuzzy
+msgid "Code {code} is invalid or expired."
+msgstr ""
+
+#, fuzzy
+msgid "Claim My Offer"
+msgstr ""
+
+#, fuzzy
+msgid "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE"
+msgstr ""
+
+#, fuzzy
+msgid "coupon"
+msgstr ""
+
+#, fuzzy
+msgid "Sign in for faster checkout"
+msgstr ""
+
+#, fuzzy
+msgid "Sign in"
+msgstr ""
+
+#, fuzzy
+msgid "Have an account already?"
+msgstr ""
+
+#, fuzzy
+msgid "Continue to Checkout"
+msgstr ""
+
+#, fuzzy
+msgid "Guest Checkout"
+msgstr ""
+
+#, fuzzy
+msgid "Proceed and create an account later."
+msgstr ""
+
+#, fuzzy
+msgid "Continue as Guest"
+msgstr ""
+
+#, fuzzy
+msgid "Sign in to your account"
+msgstr ""
+
+#, fuzzy
+msgid "Or sign in with email"
+msgstr ""
+
+#, fuzzy
+msgid "Remember"
+msgstr ""
+
+#, fuzzy
+msgid "Or sign up with email"
+msgstr ""
+
+#, fuzzy
+msgid "Enter your Email"
+msgstr ""
+
+#, fuzzy
+msgid "Note that you will use this email to login in the ELSA app later."
+msgstr ""
+
+#, fuzzy
+msgid "Enter email"
+msgstr ""
+
+#, fuzzy
+msgid "Re-enter email"
+msgstr ""
+
+#, fuzzy
+msgid "Checkout as A Guest is only for Free Users or Users who haven’t got ELSA account yet."
+msgstr ""
+
+#, fuzzy
+msgid "Both emails are not matching!"
+msgstr ""
+
+#, fuzzy
+msgid "* this field is mandatory"
+msgstr ""
+
+#, fuzzy
+msgid "Checkout information"
+msgstr ""
+
+#, fuzzy
+msgid "Not sure?"
+msgstr ""
+
+#, fuzzy
+msgid "Edit email"
+msgstr ""
+
+#, fuzzy
+msgid "Why do we need your email?"
+msgstr ""
+
+#, fuzzy
+msgid "Checkout as a Guest"
+msgstr ""
+
+#, fuzzy
+msgid "Access to the US Citizenship Test Preparation Course"
+msgstr ""
+
+#, fuzzy
+msgid "NEW"
+msgstr ""
+
+#, fuzzy
+msgid "us-citizenship-test-preparation-course"
+msgstr ""
+
+#, fuzzy
+msgid "After completing the payment transaction, the Elsa team would send you a confirmation email with an 'activation code' within 24 hours (except weekends/holidays) to continue using the ELSA application. Please remember to check your MAILBOX/SPAM regularly."
+msgstr ""
+
+msgid "ELSA Pro Lifetime"
+msgstr "ELSA Pro Seumur Hidup"
+
+msgid "Conversation Bundle"
+msgstr "Paket Percakapan"
+
+msgid "What’s in it for you?"
+msgstr "Apa keuntungan bagi Anda?"
+
+#, fuzzy
+msgid "Why this deal is perfect for you?"
 msgstr ""
