@@ -186,7 +186,7 @@
 {% endwith %}
 <script>
   try {
-    document.getElementById('HaveAPromoCode').href=`/{{LANGUAGE_CODE}}/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
+    document.getElementById('HaveAPromoCode').href=`/en/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
   } catch (error) {
     
   }
@@ -195,7 +195,7 @@
     try {
       if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('promo_option_click');
       if (window.sendGTMEvent) sendGTMEvent('promo_option_click');
-      location.href = `/{{LANGUAGE_CODE}}/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
+      location.href = `/en/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
     } catch (error) {
       
     }
