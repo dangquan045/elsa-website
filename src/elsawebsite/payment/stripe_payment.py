@@ -420,7 +420,8 @@ class StripeSubNotify(BaseStripePayment):
                         alternative_next_billing_date = alternative_start_date + relativedelta(days=+1)
 
                 self.send_email_sub_stripe(customer_name, customer_email, template, subject,
-                                           **{'currency': currency,
+                                           **{'membership': membership,
+                                               'currency': currency,
                                               'product_type': product_type,
                                               'next_bill_date': alternative_next_billing_date.strftime("%B %d, %Y"),
                                               'start_date': alternative_start_date.strftime("%B %d, %Y")})
@@ -747,7 +748,7 @@ class StripeNotify(BaseStripePayment):
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
                     if product_type == 'premium':
-                        if 'lifetime' in package_name.lower():
+                        if 'lifetime' in membership:
                             template =  'stripe-purchase/premium-lifetime'
                         else:
                             template = 'stripe-purchase/premium-onetime'
