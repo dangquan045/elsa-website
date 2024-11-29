@@ -223,6 +223,7 @@ class DiscountCode(models.Model):
             'one_month_credit_premium': [self.one_month_premium_percent, self.one_month_premium_money],
             'three_months_credit_premium': [self.three_months_premium_percent, self.three_months_premium_money],
             'one_year_credit_premium': [self.one_year_premium_percent, self.one_year_premium_money],
+            'lifetime_membership_premium': [self.lifetime_membership_premium_percent, self.lifetime_membership_premium_money],
             'lifetime_membership_ai_role_play_sa': [self.lifetime_membership_ai_role_play_sa_percent, self.lifetime_membership_ai_role_play_sa_money],
             'lifetime_membership_combo_elsa_pro_ai_role_play_sa': [self.lifetime_membership_combo_elsa_pro_ai_role_play_sa_percent, self.lifetime_membership_combo_elsa_pro_ai_role_play_sa_money],
             # --------
