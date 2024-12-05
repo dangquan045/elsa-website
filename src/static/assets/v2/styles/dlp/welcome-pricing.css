@@ -1,5 +1,5 @@
 @font-face {
-    font-family: 'SF Pro Display Heavy';
+    font-family: 'SF Pro Display Heavy', sans-serif;
     font-weight: 900;
     font-style: normal;
     src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Heavy.ttf');
@@ -152,17 +152,17 @@
     color: white;
     -webkit-transform: rotate(16.02deg);
     font-size: 1.5rem;
-    font-family: 'SF Pro Display Heavy';
+    font-family: 'SF Pro Display Heavy', sans-serif;
     line-height: 1;
 }
 .coupon-text b {
     font-size: 2.25rem;
-    font-family: 'SF Pro Display Heavy';
+    font-family: 'SF Pro Display Heavy', sans-serif;
 }
 .price-strike {
     font-size: 2.25rem;
     font-weight: 700;
-    font-family: 'SF Pro Display Heavy';
+    font-family: 'SF Pro Display Heavy', sans-serif;
     margin-top: 4rem;
     color: #272643;
     text-decoration-line: line-through;
@@ -199,7 +199,7 @@
 .price {
     font-size: 3.475rem;
     font-weight: 700;
-    font-family: 'SF Pro Display Heavy';
+    font-family: 'SF Pro Display Heavy', sans-serif;
     color: #292846;
     margin-top: -1rem;
 }
@@ -216,7 +216,7 @@
     line-height: 3rem;
 }
 #countdown-text b {
-    font-family: 'SF Pro Display Heavy';
+    font-family: 'SF Pro Display Heavy', sans-serif;
 }
 .pricing-boxes { 
     margin-bottom: 60px!important;
