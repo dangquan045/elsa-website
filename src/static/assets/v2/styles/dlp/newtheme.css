@@ -24,7 +24,7 @@
 
 body {
     background: #ffffff;
-    font-family: 'SF Pro Display' !important;
+    font-family: 'SF Pro Display', sans-serif !important;
     font-style: normal;
     font-weight: normal;
     height: 100%;

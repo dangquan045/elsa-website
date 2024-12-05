@@ -6,7 +6,7 @@
 }
 .section-courses h1 {
     color: #FFF;
-    font-family: "SF Pro Display";
+    font-family: "SF Pro Display", sans-serif;
     font-size: 2em;
     font-style: normal;
     font-weight: 600;
@@ -17,7 +17,7 @@
 .section-courses p {
     color: var(--dark-neutral-typography-content-icons-primary, #FFF);
     text-align: center;
-    font-family: "SF Pro Display";
+    font-family: "SF Pro Display", sans-serif;
     font-size: 1.25em;
     font-style: normal;
     font-weight: 500;
