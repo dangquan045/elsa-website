@@ -281,9 +281,10 @@ class StripeSubNotify(BaseStripePayment):
     def get_email_confirmation_template(self, event, product_type):
         subject, template = '', ''
         mapp = {
-            'premium': 'Elsa Premium',
-            'elsa_pro': 'Elsa Pro',
-            'elsa_speak': 'Elsa Pro',
+            'premium': 'ELSA Premium',
+            'nova_premium': 'ELSA NOVA Premium',
+            'elsa_pro': 'ELSA Pro',
+            'elsa_speak': 'ELSA Pro',
             'speech_analyzer': 'Speech Analyzer',
             'ai_role_play': 'AI Role Play',
             'ai_role_play_sa': 'ELSA AI & Speech Analyzer',
@@ -291,13 +292,13 @@ class StripeSubNotify(BaseStripePayment):
         }
         if event == 'TrialStarted':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
-            if product_type == 'premium':
+            if product_type == 'premium' or product_type == 'nova_premium':
                 template = 'stripe-purchase/premium-trial'
             else:
                 template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
-            if product_type == 'premium':
+            if product_type == 'premium' or product_type == 'nova_premium':
                 template = 'stripe-purchase/premium-sub'
             elif product_type == 'ai_role_play_sa':
                 template = 'stripe-purchase/cb'
@@ -747,7 +748,7 @@ class StripeNotify(BaseStripePayment):
                         template = 'stripe-purchase/pro-onetime'
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
-                    if product_type == 'premium':
+                    if product_type == 'premium' or product_type == 'nova_premium':
                         if 'lifetime' in membership:
                             template =  'stripe-purchase/premium-lifetime'
                         else:

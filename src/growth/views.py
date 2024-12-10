@@ -113,12 +113,14 @@ class GrowthLandingPage(BaseLandingView):
             if not discount_code:
                 raise ValueError('Missing price setting!')
             pricing_boxes_setting = config.info.get('pricing_boxes_setting', {})
+            product_type = prices.get('product_type', {})
             if pricing_boxes_setting.get('free_trial'):
-                if prices.get('product_type', {}).get(pricing_boxes_setting.get('free_trial').get('package')) == 'premium':
+                if product_type.get(pricing_boxes_setting.get('free_trial').get('package')) == 'premium' \
+                or product_type.get(pricing_boxes_setting.get('free_trial').get('package')) == 'nova_premium':
                     benefit_product_type = 'premium'
             else:
                 for _membership in pricing_boxes_setting:
-                    if prices.get('product_type', {}).get(_membership) == 'premium':
+                    if product_type.get(_membership) == 'premium' or product_type.get(_membership) == 'nova_premium':
                         benefit_product_type = 'premium'
                         break
 
