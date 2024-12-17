@@ -430,6 +430,7 @@ class BaseLeadView(BasePaymentMultiVN):
             try:
                 if len(name) > 40 or ".com" in name:
                     crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+                    logger.warning(f"Lead name incorrect. Using fake lead id: {crm_id}")
                 else:
                     crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
                                                 membership=membership, post_data=post_data, query_dict=query_dict,
