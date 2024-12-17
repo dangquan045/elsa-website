@@ -544,6 +544,7 @@ CURRENCY_RATIO = 'catalog/ratio.json'
 CURRENCY_FILE = os.path.join(MAIN_DIR, 'ratio.json')
 PRICE_S3_KEY = 'website/price.json'
 PRICE_FILE = os.path.join(MAIN_DIR, 'price.json')
+ELSA_CONFIG_CDN = os.getenv('ELSA_CONFIG_CDN')
 REDIS_DB_FILE = os.path.join(MAIN_DIR, 'redis.db')
 REDIS_DB_HOST = os.getenv('REDIS_DB_HOST', '172.31.0.106')
 REDIS_DB_PORT = os.getenv('REDIS_DB_PORT', 6379)
