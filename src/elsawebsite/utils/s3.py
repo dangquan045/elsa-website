@@ -1,7 +1,7 @@
 import os
 import time
 from datetime import datetime
-
+from urllib.request import urlopen
 import boto3
 import json
 import logging
@@ -12,11 +12,11 @@ from elsawebsite.utils.redis import mem_cache
 
 logger = logging.getLogger(__name__)
 price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
-with open(settings.PRICE_FILE, 'r') as _data:
-    try:
-        price_data = json.load(_data)
-    except:
-        raise
+try:
+    res = urlopen(f"{settings.ELSA_CONFIG_CDN}/{settings.PRICE_S3_KEY}")
+    price_data = json.loads(res.read())
+except:
+    raise
 
 s3 = None
 if settings.AWS_SECRET_ACCESS_KEY:
@@ -184,7 +184,7 @@ class Converter:
 
 
 def update_data():
-    _currency_ratio = get_file(settings.CURRENCY_FILE, settings.ELSA_CONFIG_BUCKET, settings.CURRENCY_RATIO)
+    _currency_ratio = get_file_from_cloudfront(settings.CURRENCY_RATIO, settings.CURRENCY_FILE)
     if _currency_ratio and _currency_ratio.get('quotes'):
         mem_cache.hmset('currency_ratio_quotes', _currency_ratio['quotes'])
     update_price_data()
@@ -268,7 +268,8 @@ def update_usd_to_product_data(obj):
 def update_price_data():
     global price_cache_last_time
     global price_data
-    _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KEY)
+
+    _price_data = get_file_from_cloudfront(settings.PRICE_S3_KEY, settings.PRICE_FILE)
     if _price_data:
         update_usd_to_price_data(_price_data)
         _price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
@@ -286,7 +287,7 @@ def get_file(filename, bucket, key):
         if s3:
             s3.download_file(bucket, key, filename)
     except:
-        logger.exception('download s3 file')
+        logger.exception(f'download file {filename} from S3 failed. Trying to get the file in the server.')
     with open(filename, 'r') as data:
         try:
             return json.load(data)
@@ -294,6 +295,20 @@ def get_file(filename, bucket, key):
             logger.exception('s3 config bad json')
             return {}
 
+def get_file_from_cloudfront(s3_key, filename):
+    try:
+        response = urlopen(f"{settings.ELSA_CONFIG_CDN}/{s3_key}")
+        return json.loads(response.read())
+    except Exception as e:
+        logger.exception(str(e))
+        if filename is not None:
+            with open(filename, 'r') as data:
+                try:
+                    return json.load(data)
+                except:
+                    logger.exception('Can not get file or file is not exist')
+                    return {}
+        return {}
 
 def upload_to_s3(bucket_name, object_key, data):
     try:
@@ -302,7 +317,6 @@ def upload_to_s3(bucket_name, object_key, data):
     except Exception:
         logger.exception(f"upload_to_s3")
         return False
-
 
 
 try:
