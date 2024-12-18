@@ -12,11 +12,11 @@ from elsawebsite.utils.redis import mem_cache
 
 logger = logging.getLogger(__name__)
 price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
-try:
-    res = urlopen(f"{settings.ELSA_CONFIG_CDN}/{settings.PRICE_S3_KEY}")
-    price_data = json.loads(res.read())
-except:
-    raise
+with open(settings.PRICE_FILE, 'r') as _data:
+    try:
+        price_data = json.load(_data)
+    except:
+        raise
 
 s3 = None
 if settings.AWS_SECRET_ACCESS_KEY:
@@ -184,7 +184,7 @@ class Converter:
 
 
 def update_data():
-    _currency_ratio = get_file_from_cloudfront(settings.CURRENCY_RATIO, settings.CURRENCY_FILE)
+    _currency_ratio = get_file(settings.CURRENCY_FILE, settings.ELSA_CONFIG_BUCKET, settings.CURRENCY_RATIO)
     if _currency_ratio and _currency_ratio.get('quotes'):
         mem_cache.hmset('currency_ratio_quotes', _currency_ratio['quotes'])
     update_price_data()
@@ -269,7 +269,7 @@ def update_price_data():
     global price_cache_last_time
     global price_data
 
-    _price_data = get_file_from_cloudfront(settings.PRICE_S3_KEY, settings.PRICE_FILE)
+    _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KEY)
     if _price_data:
         update_usd_to_price_data(_price_data)
         _price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
