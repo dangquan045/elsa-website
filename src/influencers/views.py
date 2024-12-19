@@ -151,7 +151,7 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', False)
+            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', True)
             catalog_json_paywall = {}
             available_langs = ''
             promo_code_check = {}
