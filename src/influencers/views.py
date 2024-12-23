@@ -1,4 +1,4 @@
-import requests
+import json
 from django.conf import settings
 from django.shortcuts import render, redirect
 from django.http import HttpResponseNotFound
@@ -151,7 +151,7 @@ class InfluencerView(BaseLandingView):
                 memberships = self.memberships
                 partner_logo = ''
                 campaign_text = {}
-            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', False)
+            price_catalog = request.GET.get('_price_catalog_') or influencer.extra_info.get('price_catalog', True)
             catalog_json_paywall = {}
             available_langs = ''
             promo_code_check = {}
@@ -223,6 +223,7 @@ class InfluencerView(BaseLandingView):
                 'elsa_info': get_elsa_info(),
                 'configuration_global': configuration(),
                 'prices': prices,
+                'prices_json': json.dumps(prices),
                 'prices_2nd': prices_2nd,
                 'prefix_2nd': self.prefix_2nd,
                 'order_description': order_description,
