@@ -1,7 +1,6 @@
 import os
-import time
+import requests
 from datetime import datetime
-from urllib.request import urlopen
 import boto3
 import json
 import logging
@@ -12,11 +11,11 @@ from elsawebsite.utils.redis import mem_cache
 
 logger = logging.getLogger(__name__)
 price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
-try:
-    res = urlopen(f"{settings.ELSA_CONFIG_CDN}/{settings.PRICE_S3_KEY}")
-    price_data = json.loads(res.read())
-except:
-    raise
+with open(settings.PRICE_FILE, 'r') as _data:
+    try:
+        price_data = json.load(_data)
+    except:
+        raise
 
 s3 = None
 if settings.AWS_SECRET_ACCESS_KEY:
@@ -297,18 +296,19 @@ def get_file(filename, bucket, key):
 
 def get_file_from_cloudfront(s3_key, filename):
     try:
-        response = urlopen(f"{settings.ELSA_CONFIG_CDN}/{s3_key}")
-        return json.loads(response.read())
-    except Exception as e:
-        logger.exception(str(e))
-        if filename is not None:
-            with open(filename, 'r') as data:
-                try:
-                    return json.load(data)
-                except:
-                    logger.exception('Can not get file or file is not exist')
-                    return {}
-        return {}
+        response = requests.get(f"{settings.ELSA_CONFIG_CDN}/{s3_key}")
+        response.raise_for_status()
+        with open(filename, 'w') as file:
+            file.write(response.text)
+    except requests.exceptions.RequestException as e:
+        logger.exception(f"Error downloading the file: {e}")
+
+    with open(filename, 'r') as data:
+        try:
+            return json.load(data)
+        except:
+            logger.exception("Can not open file.")
+            return {}
 
 def upload_to_s3(bucket_name, object_key, data):
     try:
