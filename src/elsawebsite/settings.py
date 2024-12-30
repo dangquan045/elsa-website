@@ -53,7 +53,7 @@ REGION_NAME = os.getenv('REGION_NAME')
 TABLE_NAME = os.getenv('TABLE_NAME')
 
 ALLOWED_HOSTS = ["*"]
-ADMINS = [("quan", "quan.nguyen@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
+ADMINS = [("quan", "quan.nguyen@elsanow.io"), ('huy', 'huy.doan@elsanow.io')]
 ADMIN_MAILS = [_[1] for _ in ADMINS]
 MANAGERS = [('hung', 'hung.vu@elsanow.io'), ('webteam', 'webteam@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
