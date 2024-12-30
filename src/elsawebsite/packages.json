@@ -37,6 +37,10 @@
   "three_months_credit_premium": "ELSA Premium 3 Months",
   "one_year_credit_premium": "ELSA Premium 1 Year",
   "lifetime_membership_premium": "ELSA Premium Lifetime",
+  "one_month_credit_nova_premium": "ELSA Nova Premium 1 Month",
+  "three_months_credit_nova_premium": "ELSA Nova Premium 3 Months",
+  "one_year_credit_nova_premium": "ELSA Nova Premium 1 Year",
+  "lifetime_membership_nova_premium": "ELSA Nova Premium Lifetime",
   "lifetime_membership_ai_role_play_sa": "Conversation Bundle Lifetime Membership (ELSA AI +ELSA Speech Analyzer)",
   "lifetime_membership_combo_elsa_pro_ai_role_play_sa": "Lifetime Membership (ELSA Pro + ELSA AI + ELSA Speech Analyzer)",
   "yola": "Yola"
