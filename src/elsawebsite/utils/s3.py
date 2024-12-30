@@ -268,7 +268,7 @@ def update_price_data():
     global price_cache_last_time
     global price_data
 
-    _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KE)
+    _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KEY)
     if _price_data:
         update_usd_to_price_data(_price_data)
         _price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
