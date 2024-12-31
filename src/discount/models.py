@@ -86,20 +86,6 @@ class DiscountCode(models.Model):
     hpc_all_books_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     combo_ielts_band_6_7_9_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
-    one_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    three_month_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    six_months_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    one_year_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    lifetime_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    two_years_sa_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-
-    one_month_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    three_month_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    six_months_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    one_year_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    lifetime_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    two_years_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-
     one_month_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     three_months_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
@@ -114,6 +100,14 @@ class DiscountCode(models.Model):
     lifetime_membership_combo_elsa_pro_ai_role_play_sa_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_membership_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    one_month_nova_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    three_months_nova_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    one_year_nova_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+
+    one_month_nova_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    three_months_nova_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    one_year_nova_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    
     combo_ielts_band_6_7_9_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
@@ -220,19 +214,16 @@ class DiscountCode(models.Model):
         return {
             'combo_ielts_band_6_7_9': [self.combo_ielts_band_6_7_9_percent, self.combo_ielts_band_6_7_9_money],
             # --------
+            'one_month_credit_nova_premium': [self.one_month_nova_premium_percent, self.one_month_nova_premium_money],
+            'three_months_credit_nova_premium': [self.three_months_nova_premium_percent, self.three_months_nova_premium_money],
+            'one_year_credit_nova_premium': [self.one_year_nova_premium_percent, self.one_year_nova_premium_money],
+            # --------
             'one_month_credit_premium': [self.one_month_premium_percent, self.one_month_premium_money],
             'three_months_credit_premium': [self.three_months_premium_percent, self.three_months_premium_money],
             'one_year_credit_premium': [self.one_year_premium_percent, self.one_year_premium_money],
             'lifetime_membership_premium': [self.lifetime_membership_premium_percent, self.lifetime_membership_premium_money],
             'lifetime_membership_ai_role_play_sa': [self.lifetime_membership_ai_role_play_sa_percent, self.lifetime_membership_ai_role_play_sa_money],
             'lifetime_membership_combo_elsa_pro_ai_role_play_sa': [self.lifetime_membership_combo_elsa_pro_ai_role_play_sa_percent, self.lifetime_membership_combo_elsa_pro_ai_role_play_sa_money],
-            # --------
-            'one_year_credit_sa': [self.one_year_sa_percent, self.one_year_sa_money],
-            'six_months_credit_sa': [self.six_months_sa_percent, self.six_months_sa_money],
-            'three_months_credit_sa': [self.three_month_sa_percent, self.three_month_sa_money],
-            'one_month_credit_sa': [self.one_month_sa_percent, self.one_month_sa_money],
-            'lifetime_membership_sa': [self.lifetime_sa_percent, self.lifetime_sa_money],
-            'two_years_credit_sa': [self.two_years_sa_percent, self.two_years_sa_money],
             # --------
             'one_year_credit': [self.one_year_percent, self.one_year_money],
             'six_months_credit': [self.six_months_percent, self.six_months_money],
