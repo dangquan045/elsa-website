@@ -548,7 +548,7 @@
                                 <figure class="thumb-devices"><img src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://sg.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-premium-en/images/register/form-thumb.png" alt="ELSA Apps"></figure>
                             </div>
                             <div class="form-input">
-                                <form class="form form-register js-form-register" method="post" action="https://my.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
+                                <form class="form form-register js-form-register" method="post" action="{{ extra_info.payment_url|default:'https://my.elsaspeak.com/payment/' }}" novalidate="novalidate" id="form-register">
                                     <h3 class="form-title">Enhance your English to<br>boost your career<br>opportunities!</h3>
                                     <div class="form-group js-form-group js-form-error">
                                         <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" class="form-control" name="fullname" id="name" value placeholder="Name" required></div>
@@ -560,28 +560,21 @@
                                         <div class="input-group"><span class="input-icon input-icon--email"></span><input type="email" class="form-control" name="email" id="email" value placeholder="Email" required></div>
                                     </div>
                                     <div class="current-packages js-form-group js-form-error">
-                                        <h4 class="package-title">ELSA Premium</h4>
-                                        <ul class="list-form-checkboxes">
-                                            <li>
-                                                <input type="radio" name="membership_name" value="three_months_credit_premium" id="three_months_credit_premium">
-                                                <label for="three_months_credit_premium">Premium 3-month<span class="price">Only: <del>{{ prices.base_prices|get_item:'three_months_credit_premium'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'three_months_credit_premium'|intcomma:False }} USD</strong></span></label>
-                                            </li>
-                                            <li>
-                                                <input type="radio" name="membership_name" value="one_year_credit_premium" id="one_year_credit_premium">
-                                                <label for="one_year_credit_premium">Premium 1-year<span class="price">Only: <del>{{ prices.base_prices|get_item:'one_year_credit_premium'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'one_year_credit_premium'|intcomma:False }} USD</strong></span></label>
-                                            </li>
-                                        </ul>
+                                        {% for catalog in catalog_json_paywall.catalogs %}
+                                        {% if catalog.code == 'elsa_speak' %}
                                         <h4 class="package-title">ELSA Pro</h4>
+                                        {% else %}
+                                        <h4 class="package-title">ELSA Premium</h4>
+                                        {% endif %}
                                         <ul class="list-form-checkboxes">
+                                            {% for variant in catalog.variants %}
                                             <li>
-                                                <input type="radio" name="membership_name" value="one_year_credit" id="one_year_credit">
-                                                <label for="one_year_credit">Pro 1-year<span class="price">Only: <del>{{ prices.base_prices|get_item:'one_year_credit'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'one_year_credit'|intcomma:False }} USD</strong></span></label>
+                                                <input type="radio" name="membership_name" value="{{ variant.interface.package }}" id="{{ variant.interface.package }}">
+                                                <label for="{{ variant.interface.package }}">{{ variant.interface.package_name }}<span class="price">Only: <del>{{ variant.base_price|remove_trailing_zero|currency:variant.currency }}</del><strong>{{ variant.price|remove_trailing_zero|currency:variant.currency }}</strong></span></label>
                                             </li>
-                                            <li>
-                                                <input type="radio" name="membership_name" value="six_months_credit" id="six_months_credit">
-                                                <label for="six_months_credit">Pro 6-month<span class="price">Only: <del>{{ prices.base_prices|get_item:'six_months_credit'|intcomma:False }} USD</del><strong>{{ prices.discount_prices|get_item:'six_months_credit'|intcomma:False }} USD</strong></span></label>
-                                            </li>
+                                            {% endfor %}
                                         </ul>
+                                        {% endfor %}
                                     </div>
                                     <div class="form-submit">
                                         <button type="submit" class="common-btn">Sign-up now</button>
