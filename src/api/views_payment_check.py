@@ -239,3 +239,6 @@ class Rerun2c2pIndo(My2C2PNotifyID):
         }
         result = self.process(request, data_post, is_rerun=True)
         return HttpResponse(result.content)
+    
+class Rerun2C2PThailand(Rerun2c2pIndo):
+    pass

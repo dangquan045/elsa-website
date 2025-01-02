@@ -86,7 +86,10 @@
                                 </td>
                                 <td>
                                     {% if row.method == 'id2cp2' and value.respCode == '4093' %}
-                                    <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-currency="IDR" href="javascript:;">Re-run</a>
+                                    <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-method="id2cp2" data-currency="IDR" href="javascript:;">Re-run</a>
+                                    {% endif %}
+                                    {% if row.method == '2cp2' and value.respCode == '4093' %}
+                                    <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-method="2cp2" data-currency="THB" href="javascript:;">Re-run</a>
                                     {% endif %}
                                 </td>
                                 {% endfor %}
@@ -152,6 +155,7 @@
                             <input type="text" class="form-control" id="currency" name="currency" value="IDR">
                             </div>
                         </div>
+                        <input type="hidden" name="method" value="">
                         <div class="form-group text-center"><button type="submit" class="btn btn-light px-5">Submit</button></div>
                     </form>
                 </div>
@@ -185,6 +189,7 @@
                 $('#order_id').val(item.data('order_id'));
                 $('#amount').val(item.data('amount'));
                 $('#currency').val(item.data('currency'));
+                $('[name="method"]').val(item.data('method'));
             });
 
             $('#frm-rerun').on('submit', function (e) {
@@ -193,8 +198,13 @@
                 var order_id = $('#order_id').val();
                 var amount = $('#amount').val();
                 var currency = $('#currency').val();
+                var method = $('[name="method"]').val();
+                var url = '/api/rerun/2c2p-indo';
+                if (method === '2cp2') {
+                    url = '/api/rerun/2c2p-thailand';
+                }
 
-                $.post('/api/rerun/2c2p-indo', {
+                $.post(url, {
                     order_id, amount, currency
                 }).done(function (res) {
                     if (res) {
