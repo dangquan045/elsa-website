@@ -119,6 +119,11 @@ def get_currency_json():
 
 
 @register.filter()
+def remove_trailing_zero(value):
+    return int(value) if value.is_integer() else value
+
+
+@register.filter()
 def get_item(obj, field_name):
     try:
         return obj[field_name]
