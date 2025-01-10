@@ -5,7 +5,9 @@ from django.conf import settings
 from django.http import JsonResponse, HttpResponse
 from django.views import View
 from elsawebsite.utils import zoho
+from datetime import datetime, timezone, timedelta
 from elsawebsite.utils.affiliate_tracking import get_class_cpql
+import pytz
 
 logger = logging.getLogger(__name__)
 
@@ -79,3 +81,30 @@ class SubformPackages(View):
             except:
                 package_data = {}
         return JsonResponse(package_data)
+    
+class SearchIchannelsLeads(View):
+    def get(self, request):
+        try:
+            _date_start = request.GET.get('date_start')
+            _date_end = request.GET.get('date_end')
+            if not _date_start and not _date_end:
+                _date_end = datetime.now(timezone.utc).replace(tzinfo=pytz.utc).replace(microsecond=0)
+                _date_start = _date_end - timedelta(days=1)
+                date_start = _date_start.isoformat()
+                date_end = _date_end.isoformat()
+            else:
+                date_start = self.format_iso_date(_date_start)
+                date_end = self.format_iso_date(_date_end)
+
+            res = zoho.get_ichannels_lead(date_start, date_end)
+            if res:
+                return JsonResponse(json.loads(res))
+            return JsonResponse({})
+        except:
+            return JsonResponse(json.dumps({"message": "No data found."}))
+    
+    def format_iso_date(self, input_date: str):
+        date_obj = datetime.strptime(input_date, "%Y-%m-%d")
+        utc_date = date_obj.replace(tzinfo=pytz.UTC)
+        my_date = utc_date + timedelta(hours=23, minutes=59, seconds=59)
+        return my_date.isoformat()
