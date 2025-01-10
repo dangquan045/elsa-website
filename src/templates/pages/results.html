@@ -160,7 +160,13 @@
                         </h3>
                         <h3><small style="color: black;">
                             {% if country == 'VN' %}
-                                (Có thể sẽ mất một lúc để số ngày sử dụng Pro hiển thị trong tài khoản của bạn)
+                                (Có thể sẽ mất một lúc để số ngày sử dụng 
+                                {% if 'PREMIUM' in product_type %}
+                                Premium
+                                {% else %}
+                                Pro 
+                                {% endif %}
+                                hiển thị trong tài khoản của bạn)
                             {% else %}
                                 (It may take a few moments for the credit to reflect in your account)
                             {% endif %}
