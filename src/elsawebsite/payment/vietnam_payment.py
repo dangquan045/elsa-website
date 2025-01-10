@@ -555,7 +555,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-tw.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-tw.html'
-        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA':
+        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA' or country == 'All':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-sea.html'
         else:
