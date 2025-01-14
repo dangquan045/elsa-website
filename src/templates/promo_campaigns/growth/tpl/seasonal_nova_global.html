@@ -1,0 +1,165 @@
+{% extends "promo_campaigns/growth/tpl/nova_base.html" %}
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+{% block CustomStyle %}
+<style>
+    .card-header {
+        padding: .75rem 1.25rem;
+        margin-bottom: 0;
+        background-color: transparent;
+    }
+    .elsa-plan-chooser .item {
+        margin-bottom: 15px;
+        -webkit-border-radius: .5rem;
+        -moz-border-radius: .5rem;
+        border-radius: .5rem;
+        background-color: rgba(67, 99, 201, .05);
+        border: 1px solid #d1d8e0;
+        padding: 1rem 1.25rem;
+        position: relative;
+        cursor: pointer;
+        display: block;
+        color: inherit;
+        -webkit-transition: all .2s ease-in-out;
+        -o-transition: all .2s ease-in-out;
+        -moz-transition: all .2s ease-in-out;
+        transition: all .2s ease-in-out
+    }
+
+    @media (max-width:991.98px) {
+        .elsa-plan-chooser .item.item-success {
+            margin-bottom: 1rem
+        }
+    }
+
+    .elsa-plan-chooser .item.active,
+    .elsa-plan-chooser .item:hover {
+        -webkit-box-shadow: 5px 9px 54px 0 rgba(50, 51, 57, .09);
+        -moz-box-shadow: 5px 9px 54px 0 rgba(50, 51, 57, .09);
+        box-shadow: 5px 9px 54px 0 rgba(50, 51, 57, .09)
+    }
+
+    .elsa-plan-chooser .item .plan-checkbox {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        background-color: #fff;
+        border: 1px solid #d1d8e0;
+        -webkit-border-radius: .25rem;
+        -moz-border-radius: .25rem;
+        border-radius: .25rem
+    }
+
+    .elsa-plan-chooser .item .plan-checkbox .elsa-icon {
+        text-align: center;
+        font-size: .5rem;
+        float: left;
+        height: 100%;
+        width: 100%;
+        line-height: 1.25rem;
+        visibility: hidden;
+        opacity: 0;
+        -webkit-transition: all .2s ease-in-out;
+        -o-transition: all .2s ease-in-out;
+        -moz-transition: all .2s ease-in-out;
+        transition: all .2s ease-in-out
+    }
+
+    .elsa-plan-chooser .item .text {
+        font-size: .875rem
+    }
+
+    .elsa-plan-chooser .item .price {
+        line-height: 1.5625rem;
+        margin-top: .75rem
+    }
+
+    .elsa-plan-chooser .item .sale-price {
+        font-size: 1.25rem
+    }
+
+    .elsa-plan-chooser .item .original-price {
+        font-size: .875rem
+    }
+
+    .elsa-plan-chooser .item.item-success.active {
+        border-color: #20af57;
+        background-color: rgba(32, 175, 87, .05)
+    }
+
+    .elsa-plan-chooser .item.item-info.active {
+        border-color: #4363c9;
+        background-color: rgba(67, 99, 201, .05)
+    }
+
+    .elsa-plan-chooser .item.active .plan-checkbox .elsa-icon {
+        visibility: visible;
+        opacity: 1
+    }
+
+    .elsa-upgrade-container>.title {
+        margin: 0;
+        font-size: 1.125rem;
+        margin-bottom: 1.125rem
+    }
+
+    .elsa-upgrade-container .subtitle {
+        font-size: 1rem;
+        margin: 0
+    }
+
+    .elsa-upgrade-container .hint {
+        font-size: .875rem;
+        margin-top: 1.25rem
+    }
+
+    @media (max-width:767.98px) {
+        .elsa-upgrade-container .hint {
+            margin-top: 1rem
+        }
+    }
+</style>
+{% endblock %}
+{% block PricingBoxes %}
+{% include "promo_campaigns/growth/pricing_boxes.html" %}
+{% endblock %}
+{%block Payment%}
+<!-- Modal Login-->
+
+{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/upgrade_payment_form.html" %}
+
+{% elif query_json and query_json.for_qa_only %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/upgrade_payment_form.html" %}
+
+{% else %}
+
+    {% include "vn/payment/section/login_api_form.html" %}
+
+    {% include "vn/payment/section/upgrade_payment_form.html" %}
+
+{% endif %}
+
+<!-- Modal Payment -->
+
+
+{% include "promo_campaigns/section/stripe_section_growth.html" %}
+{%endblock%}

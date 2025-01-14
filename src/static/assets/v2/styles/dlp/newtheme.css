@@ -64,7 +64,6 @@ body {
 #body-section-3 {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg);
     background-size: cover;
-    height: 710px;
 }
 
 #body-section {
@@ -511,7 +510,6 @@ padding: 0.25rem 1rem;
     font-size: 2.5rem;
     line-height: 3.75rem;
     padding: 3.4rem 5rem 0 5rem;
-    position: absolute;
 }
 
 #body-section-4 h2 {
@@ -690,11 +688,6 @@ tr:first-child {
     bottom: -35px;
 }
 
-#body-section-3 .container-fluid {
-    position: absolute;
-    padding-top: 9rem;
-}
-
 .double-quote {
     width: auto !important;
     object-fit: none !important;
@@ -735,12 +728,22 @@ tr:first-child {
     font-weight: 600;
     text-align: left;
 }
+.post-slide .post-title {
+    font-size: 1.25rem;
+    text-align: left;
+    font-weight: bold;
+}
 
 .post-slide .post-description {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     line-height: 2rem;
     text-align: left;
     min-height: 290px;
+}
+
+.post-slide .post-title + .post-description {
+    font-size: 1.125rem;
+    line-height: 1.6;
 }
 
 .owl-controls .owl-buttons {
@@ -869,10 +872,6 @@ tr:first-child {
         min-height: 260px;
     }
 
-    #body-section-3 {
-        height: 675px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 400px;
     }
@@ -902,10 +901,6 @@ tr:first-child {
         min-height: 355px;
     }
 
-    #body-section-3 {
-        height: 780px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 500px;
     }
@@ -932,10 +927,6 @@ tr:first-child {
         min-height: 325px;
     }
 
-    #body-section-3 {
-        height: 750px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 460px;
     }
@@ -948,10 +939,6 @@ tr:first-child {
 @media (min-width: 2100px) {
     .post-slide .post-description {
         min-height: 260px;
-    }
-
-    #body-section-3 {
-        height: 690px;
     }
 
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
@@ -974,10 +961,6 @@ tr:first-child {
 
     .margin-left-side {
         margin-left: 50%;
-    }
-
-    #body-section-3 {
-        height: 610px;
     }
 
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
@@ -1006,10 +989,6 @@ tr:first-child {
         min-height: 320px;
     }
 
-    #body-section-3 {
-        height: 740px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 460px;
     }
@@ -1030,10 +1009,6 @@ tr:first-child {
 
     .join {
         padding: 1.5rem 2rem;
-    }
-
-    #body-section-3 {
-        height: 775px;
     }
 
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
@@ -1068,10 +1043,6 @@ tr:first-child {
 
     .slider-img {
         height: 1400px;
-    }
-
-    #body-section-3 {
-        height: 850px;
     }
 
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
@@ -1132,16 +1103,8 @@ tr:first-child {
         margin-top: 6rem;
     }
 
-    #body-section-3 {
-        height: 700px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 400px;
-    }
-
-    #body-section-3 .container-fluid {
-        padding-top: 11rem;
     }
 
     .post-slide .post-content {
@@ -1295,10 +1258,6 @@ tr:first-child {
         opacity: 1 !important;
     }
 
-    #body-section-3 {
-        height: 825px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 525px;
     }
@@ -1347,7 +1306,6 @@ tr:first-child {
     #body-section-3 {
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg);
         background-size: cover;
-        height: 760px;
     }
 
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
@@ -1610,10 +1568,6 @@ tr:first-child {
         min-height: 205px;
     }
 
-    #body-section-3 {
-        height: 620px;
-    }
-
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
         top: 340px;
     }
@@ -1640,10 +1594,6 @@ tr:first-child {
 
     .join-box {
         margin: 0 1rem 1rem;
-    }
-
-    #body-section-3 {
-        height: 670px;
     }
 
     .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
