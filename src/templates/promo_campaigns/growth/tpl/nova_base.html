@@ -415,7 +415,7 @@
       </div>
     </section>
     {% if info.show_campaign_explain and content.campaign_explain %}
-      {% include "promo_campaigns/growth/campaign_explain.html" %}
+      {% include "promo_campaigns/growth/nova_campaign_explain.html" %}
     {% endif %}
 
     {% if info.show_nova_comparison %}
@@ -632,7 +632,7 @@
       $('.js-feature-nav li').on('click', function () {
         const slideIndex = $(this).data('slide');
         $('.js-feature-nav li').removeClass('active');
-        $('.js-feature-slider').slick('slickGoTo', slideIndex);
+        $('.js-feature-slider').slick('slickGoTo', slideIndex - 1);
         $(this).addClass('active');
       });
 
