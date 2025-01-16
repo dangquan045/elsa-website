@@ -3358,3 +3358,186 @@ msgstr "どんなメリットがある？"
 
 msgid "Why this deal is perfect for you?"
 msgstr "あなたにとって、なぜこのキャンペーンが最適なのか？"
+
+msgid "ai_role_play"
+msgstr "AIロールプレイ"
+
+msgid "advanced_ai_coach"
+msgstr "高度なAIコーチ"
+
+msgid "live_ai_feedback_progress_tracking"
+msgstr "リアルタイムAIフィードバック＆進捗管理"
+
+msgid "%(number_of_lesson)s bite_sized_lessons"
+msgstr "%(number_of_lesson)s 以上のミニレッスン"
+
+msgid "personalized_ai_learning_path"
+msgstr "カスタマイズされたAI学習コース"
+
+msgid "bilingual_ai_tutor"
+msgstr "バイリンガルAI個人講師"
+
+msgid "guided_practice"
+msgstr "ガイド付き学習<small>面接、プレゼンテーション、試験</small>"
+
+msgid "transcripts_vocabulary_suggestions"
+msgstr "文字起こし＆語彙のアドバイス"
+
+msgid "all_certificate_courses"
+msgstr "IELTS、TOEFL、TOEIC、オックスフォード、英検、ピアソンPTE、米国市民権"
+
+msgid "all_certificate_courses_included"
+msgstr "すべての認定コースを含む"
+
+msgid "ads_free"
+msgstr "広告なし"
+
+msgid "hyper_personalized_learning_path"
+msgstr "ハイパーパーソナライズされた学習パス"
+
+msgid "hyper_personalized_learning_path_subtitle"
+msgstr "あなた専用の学習プランを作成し、エキサイティングなゲームやチャレンジを楽しみましょう。"
+
+msgid "hyper_personalized_learning_path_desc"
+msgstr "目標とレベルに基づいた個別の学習パスを作成します。私たちの適応システムはあなたの進捗に合わせて調整され、あなたのペースで学び、自信を持ってコミュニケーションスキルを向上させることができます。"
+
+msgid "learn_with_fun_and_interactive_games"
+msgstr "楽しくインタラクティブなゲームで学ぶ"
+
+msgid "learn_with_fun_and_interactive_games_subtitle"
+msgstr "レッスンを楽しくやりがいのある新しい挑戦に変えましょう"
+
+msgid "learn_with_fun_and_interactive_games_desc"
+msgstr "ポイント、レベル、リーダーボードを備えたゲームベースのレッスンは、学習時間をやる気を引き出す学習体験に変えます。文法、語彙、発音、会話、単語の強調などの重要なスキルを魅力的な環境で練習しましょう。"
+
+msgid "choose_your_accent_and_speaking_style"
+msgstr "アクセントと話し方を選ぶ"
+
+msgid "choose_your_accent_and_speaking_style_subtitle"
+msgstr "お好みの方法で英語を話す"
+
+msgid "choose_your_accent_and_speaking_style_desc"
+msgstr "アメリカ、イギリス、オーストラリアなど、さまざまなアクセントから選択できます。好みに合わせて声の性別とトーンをカスタマイズしてください。これにより、異なる文化の人々と自信を持ってつながることができます。"
+
+msgid "bilingual_ai_tutor_subtitle"
+msgstr "母国語を通じて英語を学ぶ"
+
+msgid "bilingual_ai_tutor_desc"
+msgstr "この機能により、母国語で説明や難しい単語を理解でき、最初から英語に対する自信を高めることができます。"
+
+msgid "real_time_feedback_to_track_your_growth"
+msgstr "成長を追跡するためのリアルタイムフィードバック"
+
+msgid "real_time_feedback_to_track_your_growth_subtitle"
+msgstr "即時フィードバックを受け取り、どれだけ改善したかを確認するために進捗を監視します"
+
+msgid "real_time_feedback_to_track_your_growth_desc"
+msgstr "流暢さ、イントネーション、発音、文法、語彙を向上させるためにリアルタイムの修正を受け取ります。詳細なパフォーマンスデータと A1（初心者）から C1（上級者）までの CEFR レベル予測を使用して進捗を追跡します。"
+
+msgid "liu_jianjun_review_title"
+msgstr "ELSAは、私の英語の発音と流暢さを向上させるという目標を達成するための重要なツールでした。"
+
+msgid "liu_jianjun_review_desc"
+msgstr "アプリのカスタマイズされたフィードバックは、特定の発音の課題を特定するのに役立ち、最も改善が必要な領域に集中することができました。ELSAを定期的に使用することで、プロフェッショナルな環境でより明確に話す自信と能力において大きな進歩を感じました。さらに、ビジネス会話のような実際のシナリオで練習する能力は、私の学習をより関連性があり実用的なものにしました。"
+
+msgid "yuliia_sukhovii_review_title"
+msgstr "2022年まで、私は生活でも仕事でも英語を全く使っていませんでした。しかし、ロシアが私の国を攻撃したとき、私の人生は変わりました。"
+
+msgid "yuliia_sukhovii_review_desc"
+msgstr "難民として、私たちは素晴らしいアメリカ人家族と一緒にスイスで8か月間暮らしました。その時、私は英語学習の第一歩を踏み出しました。私は長い間英語学習のアシスタントを探していて、ELSAを見つけてとても嬉しいです。私の英語はまだ完璧には程遠いですが、一生懸命働く準備ができています。まだ多くの間違いを犯しますが、外国人と恐れずにコミュニケーションできることを嬉しく思います。ELSAチームの素晴らしい仕事に感謝したいです。"
+
+msgid "mauro_gnassi_review_title"
+msgstr "私は、ELSAが私の目標に対するその効果を完全に評価することを可能にする寛大な無料トライアルオファーを持っていたので、ELSAを選びました。"
+
+msgid "mauro_gnassi_review_desc"
+msgstr "AIベースの会話練習の導入は非常に貴重な追加であると感じ、機会があればすぐにAIベースの会話拡張を購入しました。現在、英語を第二言語として学ぶことが終わりのない旅であることを理解しながら、アメリカのネイティブスピーカーと効率的にコミュニケーションをとることができ、毎回これを楽しみにしています。"
+
+msgid "valfran_de_almeida_review_title"
+msgstr "ELSAは私の目標達成を助けてくれました！"
+
+msgid "valfran_de_almeida_review_desc"
+msgstr "ELSAは単語の発音方法を示し、イントネーションを改善する必要がある部分について貴重なフィードバックを提供してくれます。アプリの視覚的な手がかりは、単語の正しい発音を理解するのを非常に簡単にしてくれ、とても役立ちました。この詳細なフィードバックと視覚的サポートの組み合わせは、私の学習プロセスをより効果的で楽しいものにしました。"
+
+msgid "aki_downing_review_title"
+msgstr "AIが私の発音を特定し修正する正確さが大好きです。"
+
+msgid "aki_downing_review_desc"
+msgstr "ELSAのおかげで、特にプロフェッショナルな場面で英語を話すことに自信が持てるようになりました。小さなレッスンは忙しいスケジュールにぴったりです。いつでもどこでも練習でき、なおかつ大きな進歩を感じられるのが気に入っています。ELSAは私の発音を大幅に改善しました。ビジネス会議でより自然に聞こえることが目標でしたが、今では生徒やクライアントと英語で話すことにずっと自信が持てるようになりました。"
+
+msgid "ayaka_tsukahara_review_title"
+msgstr "診断テストを初めて受けたときは70%でした。"
+
+msgid "ayaka_tsukahara_review_desc"
+msgstr "そこから、1年で13%上昇して83%になりました。中級から上級に移行するのは簡単ではありませんが、引き続き最善を尽くしたいと思います。発音の音声認識は他のアプリよりもはるかに正確で、どの音が出ていないかを明確に見ることができます。日本の販売促進チームはインフルエンサーと共に様々なプロジェクトを実施しており、ELSAを継続して使用する方法についても長期ユーザーにとって有用です。"
+
+msgid "francisco_alfonso_turga_review_title"
+msgstr "ELSA Speakは発音スキルを向上させるのに役立ち、それが英語のリスニングスキルを向上させるのに役立っています。"
+
+msgid "francisco_alfonso_turga_review_desc"
+msgstr "私はELSA Speakを使い始めてほぼ1年になり、英語のスキルを着実に向上させてきました。アプリの興味深く楽しいツールを強調することができ、世界中の人々に挑戦する選択肢がモチベーションになります。今年は、アプリで利用可能なすべてのエクササイズとトピックの間に話すルーチンを守ることで、特にリスニングスキルを向上させ、英語を話すことに自信を持つようになりました。"
+
+msgid "gavriil_biryulin_review_title"
+msgstr "私は1日100分練習しており、アプリの素晴らしくやる気を起こさせる統計セクションが私を軌道に乗せ続けています。"
+
+msgid "gavriil_biryulin_review_desc"
+msgstr "私はアプリのほとんどすべてが好きで、特にAI駆動の対話が好きです。私はウェブサイトでより高度な対話タスクがあるセクションを見つけ、それらをアプリに持ち込んでさらに発展させることを望んでいます。アプリには膨大な数のレッスンがあり、75時間の練習後、私はそのうち約20％しか完了していません。学習プロセス中に、私は常に新しいスキルを発見し、習得しています。"
+
+msgid "eugene_batura_review_title"
+msgstr "ELSA Speakは私の英語を向上させただけでなく、毎日成長し続ける自信とモチベーションを与えてくれました 🌟"
+
+msgid "eugene_batura_review_desc"
+msgstr "アプリのデザインは、モチベーションを維持しやすくし 💪、進捗を追跡するのに役立ちます。私にとって最も驚くべき発見は、発音が英語を理解する能力にどれほど影響を与えるかを知ったことでした。会話がより自然に感じられ、従来の学習方法で何十年もかけて得たよりも速く進歩を経験しました 🚀 ELSAの小さなレッスン、インタラクティブな練習、特にAI駆動の対話は純粋な天才です 💡 アプリは私の日常の仲間となり、言語の旅の重要な部分となりました。"
+
+msgid "stefano_del_furia_review_title"
+msgstr "最も役立つ機能の一つは、アプリが私の初期の言語レベルを分析し、個別の学習パスを作成する方法です。"
+
+msgid "stefano_del_furia_review_desc"
+msgstr "私はマイクに向かって話すだけで、AIが即座にフィードバックを提供し、改善が必要な音を強調します。さらに、アプリは現実的に応答するチャットボットとの模擬会話を提供します。これにより、判断されることを恐れずに練習できるため、話すことへの恐怖を克服するのに非常に役立ちました。"
+
+#, fuzzy
+msgid "product_hero_title"
+msgstr ""
+
+#, fuzzy
+msgid "product_video_title"
+msgstr ""
+
+#, fuzzy
+msgid "product_video_subtitle"
+msgstr ""
+
+#, fuzzy
+msgid "access_all_advanced_features"
+msgstr ""
+
+#, fuzzy
+msgid "unlock_tailored_learning_paths"
+msgstr ""
+
+#, fuzzy
+msgid "take_your_english_skills_to_the_next_level"
+msgstr ""
+
+#, fuzzy
+msgid "product_testimonial_title"
+msgstr ""
+
+#, fuzzy
+msgid "product_testimonial_subtitle"
+msgstr ""
+
+#, fuzzy
+msgid "try_premium_now"
+msgstr ""
+
+#, fuzzy
+msgid "real_life_role_plays_and_conversations"
+msgstr ""
+
+#, fuzzy
+msgid "real_time_personalized_ai_feedback"
+msgstr ""
+
+#, fuzzy
+msgid "product_pricing_title"
+msgstr ""
