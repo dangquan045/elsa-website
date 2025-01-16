@@ -3263,6 +3263,8 @@ msgstr "Juegos de roles y conversaciones reales"
 msgid "real_time_personalized_ai_feedback"
 msgstr "Retroalimentación personalizada e instantánea con IA"
 
-#, fuzzy
 msgid "product_pricing_title"
-msgstr ""
+msgstr "Elige tu plan"
+
+msgid "product_pricing_subtitle"
+msgstr "Mejora tu inglés conversacional con planes flexibles a tu medida"

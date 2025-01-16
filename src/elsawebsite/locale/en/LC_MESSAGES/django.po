@@ -2961,3 +2961,6 @@ msgstr "Real-time & Personalized AI Feedback"
 
 msgid "product_pricing_title"
 msgstr "Choose your plan"
+
+msgid "product_pricing_subtitle"
+msgstr "Advance your conversational English skills with flexible plans that suit your needs"
