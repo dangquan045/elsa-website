@@ -2867,61 +2867,61 @@ msgid "real_time_feedback_to_track_your_growth_desc"
 msgstr "Receive real-time corrections to improve your fluency, intonation, pronunciation, grammar, and vocabulary. Track your progress with detailed performance data and CEFR-level predictions from A1 (Beginner) to C1 (Advanced)."
 
 msgid "liu_jianjun_review_title"
-msgstr "ELSA has been a key tool in helping me achieve my goal of improving my English pronunciation and fluency."
+msgstr "ELSA has been a key tool in helping me improve my English pronunciation and fluency."
 
 msgid "liu_jianjun_review_desc"
-msgstr "The app’s tailored feedback has helped me pinpoint specific pronunciation challenges, allowing me to focus on areas that need the most improvement. By using ELSA regularly, I’ve noticed significant progress in my confidence and ability to speak more clearly in professional settings. Additionally, the ability to practice with real-life scenarios, like business conversations, has made my learning more relevant and practical."
+msgstr "ELSA’s tailored feedback has helped me pinpoint specific pronunciation challenges, allowing me to focus on areas for improvement. Regular practice with real-life scenarios, like business conversations, made my learning more relevant and practical, boosting my confidence and clarity in professional settings."
 
 msgid "yuliia_sukhovii_review_title"
-msgstr "Until 2022 I did not use English at all, neither in my life nor at work. But my life changed when Russia attacked my country."
+msgstr "Until 2022, I never used English, either in my personal life or at work. But everything changed when my country was attacked."
 
 msgid "yuliia_sukhovii_review_desc"
-msgstr "As a refugees, we lived in Switzerland for eight months with a wonderful American family. At that time, I took my first steps in learning English. I have been looking for a long time for an assistant in learning English, and I am very glad that I found ELSA. My English is still far from perfect, but I am ready to work hard. I am glad that I can communicate with foreigners without fear, although I still make many mistakes. I would like to thank ELSA’s team for their good work."
+msgstr "I started learning English while living as a refugee for eight months with an American family. I was looking for a learning assistant, and I’m so glad I found ELSA. My English is far from perfect, but I can communicate with foreigners without fear, even though I still make many mistakes. Thank you, ELSA team, for your great work!"
 
 msgid "mauro_gnassi_review_title"
-msgstr "I chose ELSA because it had a generous free trial offer that allowed me to fully evaluate its effectiveness for my goals."
+msgstr "I chose ELSA for its generous free trial, which let me fully assess how well it met my goals."
 
 msgid "mauro_gnassi_review_desc"
-msgstr "I found the introduction of AI-based conversation practice to be an invaluable addition and purchased a lifetime AI-based conversation extension as soon as I had the opportunity. Currently, while I understand that learning English as a second language is a never-ending journey, I am able to communicate efficiently with native American English speakers and look forward to doing this on every occasion."
+msgstr "I found the AI-based conversation practice invaluable and decided to upgrade to the lifetime version. While learning English is an ongoing journey, I can now communicate efficiently with native speakers and look forward to every opportunity."
 
 msgid "valfran_de_almeida_review_title"
 msgstr "ELSA has helped me achieve my goals!"
 
 msgid "valfran_de_almeida_review_desc"
-msgstr "ELSA has showing me how words should be pronounced and providing valuable feedback on areas where I need to improve my intonation. The app’s visual cues make it much easier to understand the correct pronunciation of words, which has been incredibly helpful. This combination of detailed feedback and visual support has made my learning process more effective and enjoyable."
+msgstr "ELSA has taught me how to pronounce correctly and provided valuable feedback to improve my intonation. Combined with the app’s visual cues, pronunication became much clearer. As a result, my learning process is more effective and enjoyable."
 
 msgid "aki_downing_review_title"
 msgstr "I love how accurate the AI is in identifying and correcting my pronunciation."
 
 msgid "aki_downing_review_desc"
-msgstr "Thanks to ELSA, I feel much more confident speaking English, especially in professional settings. The bite-sized lessons are perfect for my busy schedule. I love how I can practice anytime, anywhere, and still see significant progress. ELSA has significantly improved my pronunciation. My goal was to sound more natural during business meetings, and now I feel much more confident speaking English with my students and clients."
+msgstr "Thanks to ELSA, I feel more confident speaking English, especially in professional settings. The bite-sized lessons are perfect for my busy schedule, allowing me to practice anytime, anywhere, and see real progress. ELSA has helped me sound more natural and at ease in business meetings and with my students."
 
 msgid "ayaka_tsukahara_review_title"
-msgstr "It was 70% when I first took a diagnostic test."
+msgstr "I started with a 70% score when I first took the assessment test."
 
 msgid "ayaka_tsukahara_review_desc"
-msgstr "From there, it rose 13% over a year to 83%. It's not easy to move from intermediate to advanced, but I want to continue to do my best.. The voice recognition of pronunciation is much more accurate than other apps, so you can clearly see what sound is not being made. The Japanese sales promotion team is carrying out various projects with influencers, and it is also useful for long-term users on how to continue using ELSA."
+msgstr "In just a year, it rose by 13% to 83%. Moving from intermediate to advanced isn’t easy, but ELSA’s voice recognition is more accurate than other apps and clearly shows where I need to improve. The Japanese team’s work with influencers is very helpful for keeping long-term users engaged with ELSA."
 
 msgid "francisco_alfonso_turga_review_title"
-msgstr "ELSA Speak is helping me improve my pronunciation skills, which in turn helps me develop my listening skills in English."
+msgstr "ELSA Speak is helping me improve my pronunciation, which in turn boosts my listening skills in English."
 
 msgid "francisco_alfonso_turga_review_desc"
-msgstr "I've been using ELSA Speak for nearly a year now, and I've been steadily improving my English skills. I could highlight the interesting and enjoyable tools of the app, and the alternative of challenging people around the world is motivating. This year, I have developed my listening skills specifically by following the routine of speaking during all the exercises and topics available on the app, and I feel more confident speaking in English."
+msgstr "I've been using ELSA Speak for almost a year. The app’s fun tools and competing with others around the world keep me motivated. This year, I’ve developed my listening skills by speaking through all the exercises and topics available on the app, and now I feel more confident speaking English."
 
 msgid "gavriil_biryulin_review_title"
-msgstr "I practice for 100 minutes a day, and the app’s amazing and motivating statistics section keeps me on track."
+msgstr "I practice 100 minutes a day, and the app’s motivating statistics keep me on track."
 
 msgid "gavriil_biryulin_review_desc"
-msgstr "I love almost everything about the app, especially the AI-powered dialogues. I even found a section on the website with more advanced dialogue tasks, and I’m hoping they’ll bring those to the app for further development. There’s a vast number of lessons in the app—after 75 hours of practice, I’ve only completed about 20% of them. During the learning process, I’m constantly discovering and mastering new skills."
+msgstr "I love the AI-powered dialogues! I found more advanced speaking tasks on the website, and I’m hoping they’ll be added to the app. With so many lessons, after 75 hours of practice, I’ve only completed about 20%. I’m always discovering and mastering new skills."
 
 msgid "eugene_batura_review_title"
-msgstr "ELSA Speak hasn’t just improved my English—it’s given me the confidence and motivation to keep growing every day 🌟"
+msgstr "ELSA Speak hasn’t just improved my English—it’s boosted my confidence and motivation to keep growing 🌟"
 
 msgid "eugene_batura_review_desc"
-msgstr "The app’s design makes it easy to stay motivated 💪 and track progress, and the most surprising breakthrough for me was discovering how much my pronunciation impacted my ability to understand spoken English. Conversations felt more natural, and I experienced progress faster than I had in decades of traditional learning methods 🚀 ELSA’s bite-sized lessons, interactive exercises, and especially the AI-driven dialogues, are pure genius 💡 The app has become my daily companion and a key part of my language journey."
+msgstr "The app’s design makes it easy to stay motivated 💪 and track progress. I was surprised by how much my pronunciation affected my listening skills. I’ve made faster progress than with years of traditional methods 🚀. ELSA’s bite-sized lessons, interactive exercises, and especially the AI-driven dialogues are pure genius 💡. It’s now a key part of my language journey."
 
 msgid "stefano_del_furia_review_title"
-msgstr "One of the most useful feature is how the app analyzes my initial language level and creates a personalized learning path."
+msgstr "One of the most useful features is how the app analyzes my initial language level and creates a personalized learning path."
 
 msgid "stefano_del_furia_review_desc"
-msgstr "I just speak into the microphone, and the AI provides immediate feedback, highlighting the sounds I need to improve.  Additionally, the app offers simulated conversations with a chatbot that responds realistically. This has helped me a lot to overcome my fear of speaking because I can practice without the fear of being judged."
+msgstr "I just speak into the microphone, and the AI provides immediate feedback, highlighting areas to improve. The realistic chatbot conversations helped practice without the fear of being judged."

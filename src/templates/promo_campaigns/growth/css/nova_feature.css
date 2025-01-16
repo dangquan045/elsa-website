@@ -8,7 +8,7 @@
 .elsa-feature .title {
   margin-bottom: 50px;
   text-align: center;
-  font-size: 2.4em;
+  font-size: 2em;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -17,6 +17,7 @@
   font-weight: 500;
   padding: 0.15em 0.4em;
   border-radius: 0.4em;
+  font-size: 0.85em;
   color: #fff;
 }
 @media (min-width: 768px) {
@@ -27,14 +28,14 @@
     padding: 60px 0 40px;
   }
   .elsa-feature .title {
-    font-size: 3em;
+    font-size: 2.5em;
   }
 }
 @media (min-width: 768px) {
   .elsa-feature__container {
     display: flex;
     justify-content: center;
-    gap: 0 30px;
+    gap: 0 10px;
     flex-direction: row-reverse;
     margin-bottom: 30px;
   }
@@ -46,7 +47,7 @@
 }
 @media (min-width: 768px) {
   .feature-slider {
-    width: 320px;
+    width: 350px;
     margin: 0;
   }
 }
@@ -61,6 +62,9 @@
   border: 0;
   text-indent: -999px;
   overflow: hidden;
+}
+.feature-slider .slick-slide img {
+  width: 100%;
 }
 .feature-slider .slick-arrow.slick-next {
   transform: rotate(180deg);
@@ -153,7 +157,7 @@
 .feature-nav__wrap {
   background: #1c173e;
   border-radius: 12px;
-  padding: 20px;
+  padding: 15px;
   display: flex;
   position: relative;
   z-index: 1;
@@ -176,7 +180,7 @@
 }
 .feature-title {
   margin-bottom: 8px;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   line-height: 1.333;
   color: #fff;
   font-weight: bold;
@@ -191,8 +195,7 @@
   color: #bec4d0;
 }
 .feature-description {
-  margin-bottom: 5px;
-  font-size: 1.125rem;
+  margin-bottom: 0;
 }
 .feature-detail {
   font-style: italic;
@@ -201,12 +204,14 @@
   .feature-detail {
     max-height: 0;
     transform: scaleY(0);
+    position: absolute;
     transition: transform 0.5s, max-height 0.3s;
   }
   .active .feature-detail {
     margin: 10px 0 0;
     max-height: 13em;
     transform: scaleY(1);
+    position: static;
     transition-delay: 0.4s, 0s;
   }
 }

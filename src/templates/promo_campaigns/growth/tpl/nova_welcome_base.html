@@ -29,8 +29,8 @@
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927"></noscript>
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20241205" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20241205"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20250116" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20250116"></noscript>
     <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20241205" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20241205"></noscript>
@@ -144,6 +144,20 @@
             padding:2rem 2rem;
           }
       {% endif %}
+      .btn-cta-benefit {
+        border-radius: 2.2em;
+        width:  fit-content;
+        margin: auto;
+        padding: 0.8em 2.5em;
+        border: none;
+        background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+        color: white;
+        font-size: 1.5em;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.33;
+        z-index: 2;
+    }
   </style>
   {% if info.show_nova_comparison %}
   <style>
