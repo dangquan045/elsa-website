@@ -2925,3 +2925,42 @@ msgstr "One of the most useful feature is how the app analyzes my initial langua
 
 msgid "stefano_del_furia_review_desc"
 msgstr "I just speak into the microphone, and the AI provides immediate feedback, highlighting the sounds I need to improve.  Additionally, the app offers simulated conversations with a chatbot that responds realistically. This has helped me a lot to overcome my fear of speaking because I can practice without the fear of being judged."
+
+msgid "product_hero_title"
+msgstr "Meet the New ELSA: The world’s smartest Personal English AI Coach"
+
+msgid "product_video_title"
+msgstr "Discover the ultimate AI-powered English coach"
+
+msgid "product_video_subtitle"
+msgstr "Real-world conversations. Real-time personalized feedback. Real Progress."
+
+msgid "access_all_advanced_features"
+msgstr "Access all advanced features"
+
+msgid "unlock_tailored_learning_paths"
+msgstr "Unlock tailored learning paths"
+
+msgid "take_your_english_skills_to_the_next_level"
+msgstr "Take your English skills to the next level"
+
+msgid "product_testimonial_title"
+msgstr "Loved by 15 Millions Worldwide"
+
+msgid "product_testimonial_subtitle"
+msgstr "See what our users are saying about their English journey with ELSA."
+
+msgid "try_premium_now"
+msgstr "Try Premium now"
+
+msgid "real_time_personalized_ai_feedback"
+msgstr "Real-time & Personalized AI Feedback"
+
+msgid "real_life_role_plays_and_conversations"
+msgstr "Real-life role-plays and conversations"
+
+msgid "product_pricing_title"
+msgstr "Choose your plan"
+
+msgid "product_pricing_subtitle"
+msgstr "Advance your conversational English skills with flexible plans that suit your needs"

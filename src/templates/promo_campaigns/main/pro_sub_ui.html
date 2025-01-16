@@ -35,6 +35,7 @@
     <noscript>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     </noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
     <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=20241205" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=20241205">
@@ -56,24 +57,14 @@
     <script>
         {% include "promo_campaigns/influencer/js/appsflyer.js" %}
     </script>
-    <style type="text/css">
-        {% include "promo_campaigns/main/css/compare.css" %}
+    <style>
+        {% include "promo_campaigns/growth/css/nova_comparison.css" %}
+        {% include "promo_campaigns/growth/css/nova_feature.css" %}
         {% include "promo_campaigns/main/css/hero-banner.css" %}
-        {% include "promo_campaigns/main/css/benefit.css" %}
-        {% include "promo_campaigns/main/css/benefit-courses.css" %}
-        {% include "promo_campaigns/main/css/benefit-pro.css" %}
-        {% include "promo_campaigns/main/css/benefit-ai.css" %}
-        {% include "promo_campaigns/main/css/benefit-sa.css" %}
         {% include "promo_campaigns/main/css/back-to-top.css" %}
     </style>
-    <style type="text/css">
-        {% include "promo_campaigns/main/css/compare-mb.css" %}
+    <style>
         {% include "promo_campaigns/main/css/hero-banner-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-courses-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-pro-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-ai-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-sa-mb.css" %}
     </style>
     <style>
         /* .td {
@@ -124,7 +115,7 @@
 
     {% block Compare %}{% endblock %}
     {% block Pricing %}{% endblock %}
-    {% include "promo_campaigns/main/section/benefit.html" %}
+    {% include "promo_campaigns/growth/nova_feature.html" %}
 
 <section id="body-section-3" class="text-center">
     <h2>{% trans 'Anybody Can Speak English Confidently' %}</h2>
@@ -392,7 +383,8 @@
     </div>
 </footer>
 {% include "pieces/loader.html" %}
-<script src="{% static "assets/v2/scripts/pro-sub/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/jquery.lazy.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/owl.carousel.min.js" %}?t=1539184848"></script>
@@ -406,26 +398,41 @@
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
         });
-        $('#slider').on('slide.bs.carousel', function () {
-            var toIndex = $('div.active').index();
-            var selected = $('.item-' + toIndex);
-            selected.removeClass("back-ground-active");
-            selected.find('.title-item').removeClass("title-active");
-            selected.find('.slider-text').css("opacity", 0.8);
-            selected.find('.icon-active').hide();
-            selected.find('.icon-inactive').show();
-        });
-        /*
-        $('#slider').on('slid.bs.carousel', function () {
-            var fromIndex = $('div.active').index();
-            var selected = $('.item-' + fromIndex);
-            selected.addClass("back-ground-active");
-            selected.find('.title-item').addClass('title-active');
-            selected.find('.slider-text').css("opacity", 1);
-            selected.find('.icon-active').show();
-            selected.find('.icon-inactive').hide();
-        });
-        */
+        if ($('.js-feature-slider').length) {
+            $('.js-feature-slider').slick({
+                autoplay: true,
+                autoplaySpeed: 5000,
+                infinite: true,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                fade: true,
+                arrows: false,
+                dots: false,
+                pauseOnFocus: false,
+                pauseOnHover: false,
+                responsive: [
+                {
+                    breakpoint: 767,
+                    settings: {
+                    arrows: true,
+                    },
+                },
+                ],
+            });
+
+            $('.js-feature-nav li').on('click', function () {
+                const slideIndex = $(this).data('slide');
+                $('.js-feature-nav li').removeClass('active');
+                $('.js-feature-slider').slick('slickGoTo', slideIndex - 1);
+                $(this).addClass('active');
+            });
+
+            $('.js-feature-slider').on('afterChange', function (event, slick, currentSlide) {
+                $('.js-feature-nav li').removeClass('active');
+                const targetItem = $('.js-feature-nav li').eq(currentSlide);
+                targetItem.addClass('active');
+            });
+        }
         $(function () {
             $('.lazy').Lazy();
         });

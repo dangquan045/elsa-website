@@ -12,14 +12,14 @@
 }
 .section-hero .section__text {
     text-align: left;
+    max-width: 500px;
 }
 .section-hero .section__text h1 {
     color: #FFF;
-    font-size: 2.5em;
+    font-size: 2em;
     font-style: normal;
     font-weight: 600;
     line-height: 1.2; /* 120% */
-    letter-spacing: -0.03125em;
     margin-bottom: 0.4em;
 }
 .section-hero .section__text p{

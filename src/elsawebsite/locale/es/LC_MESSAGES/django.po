@@ -3095,3 +3095,42 @@ msgstr "¿Qué obtienes?"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr "¿Por qué elegir Premium?"
+
+msgid "product_hero_title"
+msgstr "Conoce la nueva ELSA: El coach de inglés con IA más avanzado del mundo"
+
+msgid "product_video_title"
+msgstr "Descubre el mejor coach de inglés con IA"
+
+msgid "product_video_subtitle"
+msgstr "Conversaciones auténticas. Retroalimentación inmediata. Progreso tangible."
+
+msgid "access_all_advanced_features"
+msgstr "Accede a todas las funciones avanzadas"
+
+msgid "unlock_tailored_learning_paths"
+msgstr "Desbloquea rutas de aprendizaje personalizadas"
+
+msgid "take_your_english_skills_to_the_next_level"
+msgstr "Lleva tu inglés al siguiente nivel"
+
+msgid "product_testimonial_title"
+msgstr "¡50 millones de personas en todo el mundo lo recomiendan!"
+
+msgid "product_testimonial_subtitle"
+msgstr "Descubre lo que dicen nuestros usuarios sobre su experiencia con ELSA"
+
+msgid "try_premium_now"
+msgstr "Prueba Premium ahora"
+
+msgid "real_time_personalized_ai_feedback"
+msgstr "Retroalimentación personalizada e instantánea con IA"
+
+msgid "real_life_role_plays_and_conversations"
+msgstr "Juegos de roles y conversaciones reales"
+
+msgid "product_pricing_title"
+msgstr "Elige tu plan"
+
+msgid "product_pricing_subtitle"
+msgstr "Mejora tu inglés conversacional con planes flexibles a tu medida"

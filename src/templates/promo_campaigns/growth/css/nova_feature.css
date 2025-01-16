@@ -1,6 +1,11 @@
 .elsa-feature {
   padding: 40px 0 20px;
 }
+
+.elsa-feature img {
+  max-width: 100%;
+  height: auto;
+}
 .elsa-feature.dark {
   background: #1c173e;
   color: #fff;
