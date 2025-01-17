@@ -353,7 +353,8 @@
 
 {% block payment %}
 {% include "pieces/loader.html" %}
-<script src="{% static "assets/v2/scripts/pro-sub/jquery-3.6.0.min.js" %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/bootstrap.bundle.min.js" %}"></script>
 <!-- load price from BE-->
 <input type="hidden" id="life_base_price" name="life_base_price">
@@ -702,6 +703,41 @@
     }
 
     $("document").ready(function () {
+        if ($('.js-feature-slider').length) {
+            $('.js-feature-slider').slick({
+                autoplay: true,
+                autoplaySpeed: 5000,
+                infinite: true,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                fade: true,
+                arrows: false,
+                dots: false,
+                pauseOnFocus: false,
+                pauseOnHover: false,
+                responsive: [
+                {
+                    breakpoint: 767,
+                    settings: {
+                    arrows: true,
+                    },
+                },
+                ],
+            });
+
+            $('.js-feature-nav li').on('click', function () {
+                const slideIndex = $(this).data('slide');
+                $('.js-feature-nav li').removeClass('active');
+                $('.js-feature-slider').slick('slickGoTo', slideIndex - 1);
+                $(this).addClass('active');
+            });
+
+            $('.js-feature-slider').on('afterChange', function (event, slick, currentSlide) {
+                $('.js-feature-nav li').removeClass('active');
+                const targetItem = $('.js-feature-nav li').eq(currentSlide);
+                targetItem.addClass('active');
+            });
+            }
         $('body').on('click', '.dropdown-packages .package-info', function () {
             package_selected = $(this).data('package');
             $("#package-form select").val(package_selected).change();

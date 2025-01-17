@@ -29,6 +29,7 @@
     
     <!-- Defer js -->
     <!-- <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
     <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184854"></script>
 
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" media="print" onload="this.media='all'"/>
@@ -180,17 +181,17 @@
         /*------------------------------------------------*/
         .btn-cta-benefit {
             border-radius: 2.2em;
-            width: -moz-fit-content;
             width:  fit-content;
             margin: auto;
             padding: 0.9em 3.1em;
             border: none;
-            background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+            background: linear-gradient(314deg, #713FF4 0%, #CD55FF 100%);
             color: white;
             font-size: 1.8em;
             font-style: normal;
             font-weight: 600;
             line-height: 1.33;
+            text-transform: uppercase;
             z-index: 2;
         }
         .mouse-up {
@@ -252,25 +253,17 @@
         {% include "pages/lang/lang_filter.css" %}
         {% include "promo_campaigns/influencer/css/premium_hero_section.css" %}
     </style>
-    <style type="text/css">
+    <style>
         {% include "promo_campaigns/influencer/css/what-it-is.css" %}
-        {% include "promo_campaigns/influencer/css/benefit.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-pro.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-ai.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-sa.css" %}
         {% include "promo_campaigns/influencer/css/testimonial.css" %}
         {% include "promo_campaigns/influencer/css/footer.css" %}
         {% include "promo_campaigns/influencer/css/download-popup.css" %}
+        {% include "promo_campaigns/growth/css/nova_feature.css" %}
     </style>
-    <style type="text/css">
+    <style>
         {% include "promo_campaigns/influencer/css/what-it-is-mb.css" %}
         {% include "promo_campaigns/influencer/css/carousel-indicator.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-mb.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-pro-mb.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-ai-mb.css" %}
-        {% include "promo_campaigns/influencer/css/benefit-sa-mb.css" %}
         {% include "promo_campaigns/influencer/css/testimonial-mb.css" %}
-
         {% include "promo_campaigns/influencer/css/fix-safari-zoom.css" %}
     </style>
     {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
@@ -333,7 +326,7 @@
 {% include "promo_campaigns/influencer/section/head-intro-text.html" %}
 {% include "promo_campaigns/influencer/section/premium_hero.html" %}
 {% include "promo_campaigns/influencer/section/new/what_is_nova_premium.html" %}
-{% include "promo_campaigns/influencer/section/new/benefit.html" %}
+{% include "promo_campaigns/growth/nova_feature.html" %}
 {% include "promo_campaigns/influencer/section/new/testimonial.html" %}
 {% include "promo_campaigns/influencer/section/new/footer.html" %}
 {% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
