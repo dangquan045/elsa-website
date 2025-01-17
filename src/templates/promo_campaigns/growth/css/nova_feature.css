@@ -121,10 +121,15 @@
   left: -1px;
   right: -1px;
   bottom: -1px;
-  background: rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   position: absolute;
   pointer-events: none;
+}
+.dark .feature-nav li::before {
+  background: rgba(255, 255, 255, 0.1);
+}
+.light .feature-nav li::before {
+  background: rgb(6 9 115 / 70%);
 }
 .feature-nav li.active {
   opacity: 1;
@@ -141,8 +146,14 @@
   background-position: 0 0;
   background-size: 100% auto;
 }
+.light .feature-nav__icon {
+  filter: invert(0.8);
+}
 .active .feature-nav__icon {
   background-position: 0 -64px;
+}
+.light .active .feature-nav__icon {
+  filter: none;
 }
 .feature-nav__icon--user {
   background-image: url("https://content-media.elsanow.co/_extras_/nova_feature/icon-user-edit.png");
@@ -160,12 +171,18 @@
   background-image: url("https://content-media.elsanow.co/_extras_/nova_feature/icon-messages.png");
 }
 .feature-nav__wrap {
-  background: #1c173e;
   border-radius: 12px;
   padding: 15px;
   display: flex;
   position: relative;
   z-index: 1;
+}
+.light .feature-nav__wrap {
+  background: #fff;
+}
+.light .active .feature-nav__wrap,
+.dark .feature-nav__wrap {
+  background: #1c173e;
 }
 .feature-nav__wrap::after {
   content: "";
@@ -187,8 +204,10 @@
   margin-bottom: 8px;
   font-size: 1.375rem;
   line-height: 1.333;
-  color: #fff;
   font-weight: bold;
+}
+.dark .feature-title {
+  color: #fff;
 }
 .active .feature-title {
   background: linear-gradient(151deg, #55ffad 0%, #14B9ff 100%);
@@ -196,8 +215,12 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.feature-description, .feature-detail {
+.dark .feature-description, .dark .feature-detail,
+.light .active .feature-description, .light .active .feature-detail {
   color: #bec4d0;
+}
+.light .feature-description, .light .feature-detail {
+  color: #454951;
 }
 .feature-description {
   margin-bottom: 0;
