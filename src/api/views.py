@@ -865,11 +865,11 @@ class LandingPageB2BView(BaseLandingPageView):
 
             if company_obj is not None:
                 company_id = "" #company_obj.id
-                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
-                                              company_size, job_title, contact_email, country, phone_number, message,
-                                              type_of_contact, lead_source, promotion_package, job_function,
-                                              website_url, fanpage_url, distributor_experience,
-                                              contact_id, company_id, need=need, industry=industry)
+                # self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
+                #                               company_size, job_title, contact_email, country, phone_number, message,
+                #                               type_of_contact, lead_source, promotion_package, job_function,
+                #                               website_url, fanpage_url, distributor_experience,
+                #                               contact_id, company_id, need=need, industry=industry)
             country_locale = 'Global'
             mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
             if "japan" in country.lower() or phone_number.startswith("81"):
@@ -1838,29 +1838,29 @@ class RequestAPIKey(LandingPageB2BView):
             if json_resp is not None:
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
-            if company_obj is not None:
-                company_id = "" #company_obj.id
-                self.send_email_to_support(company_name=company_name,
-                                           contact_name=name,
-                                           contact_email=contact_email,
-                                           contact_phone_number=phone_number,
-                                           note=detail_inquiry,
-                                           plan=plan,
-                                           country=country,
-                                           contact_id=contact_id,
-                                           company_id=company_id)
-            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Greetings from ELSA! We’ve got your inquiry")
+            # if company_obj is not None:
+            #     company_id = "" #company_obj.id
+            #     self.send_email_to_support(company_name=company_name,
+            #                                contact_name=name,
+            #                                contact_email=contact_email,
+            #                                contact_phone_number=phone_number,
+            #                                note=detail_inquiry,
+            #                                plan=plan,
+            #                                country=country,
+            #                                contact_id=contact_id,
+            #                                company_id=company_id)
+            # self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Greetings from ELSA! We’ve got your inquiry")
         else:
             # In case the contact already exist
-            self.send_email_to_support(company_name=company_name,
-                                       contact_name=name,
-                                       contact_email=contact_email,
-                                       contact_phone_number=phone_number,
-                                       note=detail_inquiry,
-                                       plan=plan,
-                                       country=country,
-                                       contact_id=contact_id,
-                                       _type="Duplicated")
+            # self.send_email_to_support(company_name=company_name,
+            #                            contact_name=name,
+            #                            contact_email=contact_email,
+            #                            contact_phone_number=phone_number,
+            #                            note=detail_inquiry,
+            #                            plan=plan,
+            #                            country=country,
+            #                            contact_id=contact_id,
+            #                            _type="Duplicated")
             json_resp = {
                 "success": False,
                 "error_code": "CONTACT_EXISTS"
