@@ -2891,7 +2891,7 @@ msgid "valfran_de_almeida_review_desc"
 msgstr "ELSA taught me how to pronounce words correctly and gave me practical feedback to improve my intonation. The app’s visual cues also made learning pronunciation clearer and more enjoyable."
 
 msgid "aki_downing_review_title"
-msgstr "I love how accurate the AI is in correcting my pronunciation."
+msgstr "I love how accurate the AI is in identifying and correcting my pronunciation."
 
 msgid "aki_downing_review_desc"
 msgstr "Thanks to ELSA, I feel more confident speaking English in professional settings. I now sound more natural in meetings and with my students. The bite-sized lessons fit my busy schedule, letting me practice anytime and see real progress."
@@ -2909,7 +2909,7 @@ msgid "francisco_alfonso_turga_review_desc"
 msgstr "The app’s fun tools and competing with people from all over the world keep me motivated. The exercises have boosted my listening skills, and now I feel more confident speaking English."
 
 msgid "gavriil_biryulin_review_title"
-msgstr "I practice 100 minutes a day, and the app’s statistics keep me on track."
+msgstr "I practice 100 minutes a day, and the app’s motivating statistics keep me on track."
 
 msgid "gavriil_biryulin_review_desc"
 msgstr "I love the AI dialogues! After 75 hours of practice, I’m still only about 20% through the lessons – I’m constantly discovering new skills and excited to see more advanced content from the website added to the app."
@@ -2921,7 +2921,7 @@ msgid "eugene_batura_review_desc"
 msgstr "The app’s design makes it easy to stay motivated and track my progress. I was surprised how much focusing on pronunciation improved my listening skills, too. I’m making faster progress than I ever did with traditional methods."
 
 msgid "stefano_del_furia_review_title"
-msgstr "The app analyzes my level and creates a personalized learning path."
+msgstr "One of the most useful features is how the app analyzes my initial language level and creates a personalized learning path."
 
 msgid "stefano_del_furia_review_desc"
 msgstr "I speak into the microphone and get instant feedback on areas to improve. The realistic conversations with AI let me practice without fear of being judged – it’s totally boosted my speaking confidence!"
@@ -2964,3 +2964,18 @@ msgstr "Choose your plan"
 
 msgid "product_pricing_subtitle"
 msgstr "Advance your conversational English skills with flexible plans that suit your needs"
+
+msgid "inf_nova_hero_title"
+msgstr "Your Always-On AI Coach"
+
+msgid "inf_nova_hero_point1"
+msgstr "Get instant feedback"
+
+msgid "inf_nova_hero_point2"
+msgstr "Practice real conversations with our AI"
+
+msgid "inf_nova_hero_point3"
+msgstr "Fun, bite-sized lessons and games"
+
+msgid "inf_nova_hero_btn"
+msgstr "Get Premium"

@@ -3113,109 +3113,115 @@ msgid "real_time_feedback_to_track_your_growth_desc"
 msgstr "Receba correções em tempo real para melhorar sua fluência, entonação, pronúncia, gramática e vocabulário. Acompanhe seu progresso com dados de desempenho detalhados e previsões de nível CEFR de A1 (Iniciante) a C1 (Avançado)."
 
 msgid "liu_jianjun_review_title"
-msgstr "ELSA foi uma ferramenta chave para me ajudar a alcançar meu objetivo de melhorar minha pronúncia e fluência em inglês."
+msgstr "ELSA foi fundamental para melhorar minha pronúncia e fluência em inglês."
 
 msgid "liu_jianjun_review_desc"
-msgstr "O feedback personalizado do aplicativo me ajudou a identificar desafios específicos de pronúncia, permitindo-me focar nas áreas que mais precisam de melhoria. Usando o ELSA regularmente, notei um progresso significativo na minha confiança e capacidade de falar mais claramente em ambientes profissionais. Além disso, a capacidade de praticar com cenários da vida real, como conversas de negócios, tornou meu aprendizado mais relevante e prático."
+msgstr "O feedback personalizado da ELSA me ajudou a focar em desafios específicos de pronúncia. Cenários da vida real, como conversas de negócios, tornaram meu aprendizado mais relevante e prático, aumentando minha confiança e clareza em ambientes profissionais."
 
 msgid "yuliia_sukhovii_review_title"
-msgstr "Até 2022, eu não usava inglês de forma alguma, nem na minha vida nem no trabalho. Mas minha vida mudou quando a Rússia atacou meu país."
+msgstr "Nunca falei inglês no trabalho ou na minha vida pessoal até 2022."
 
 msgid "yuliia_sukhovii_review_desc"
-msgstr "Como refugiados, vivemos na Suíça por oito meses com uma família americana maravilhosa. Naquela época, dei meus primeiros passos no aprendizado de inglês. Procurei por muito tempo um assistente para aprender inglês e estou muito feliz por ter encontrado o ELSA. Meu inglês ainda está longe de ser perfeito, mas estou pronto para trabalhar duro. Estou feliz por poder me comunicar com estrangeiros sem medo, embora ainda cometa muitos erros. Gostaria de agradecer à equipe do ELSA pelo bom trabalho."
+msgstr "Comecei a aprender inglês como refugiado vivendo com uma família americana depois que meu país foi atacado. Estou tão feliz por ter encontrado a ELSA – ela me ajudou a me comunicar sem medo, mesmo que eu ainda cometa erros. Obrigado, equipe ELSA, por todo o seu ótimo trabalho!"
 
 msgid "mauro_gnassi_review_title"
-msgstr "Escolhi o ELSA porque tinha uma oferta generosa de teste gratuito que me permitiu avaliar completamente sua eficácia para meus objetivos."
+msgstr "Escolhi a ELSA por sua versão de teste gratuita para ver se atendia aos meus objetivos – e atendeu!"
 
 msgid "mauro_gnassi_review_desc"
-msgstr "Achei a introdução da prática de conversação baseada em IA uma adição inestimável e comprei uma extensão de conversação baseada em IA vitalícia assim que tive a oportunidade. Atualmente, enquanto entendo que aprender inglês como segunda língua é uma jornada sem fim, sou capaz de me comunicar eficientemente com falantes nativos de inglês americano e estou ansioso para fazer isso em todas as ocasiões."
+msgstr "A prática de conversação com IA foi tão útil que fiz o upgrade para a versão vitalícia imediatamente. Agora, comunico-me claramente com falantes nativos e mal posso esperar para falar com eles sempre que tiver a chance."
 
 msgid "valfran_de_almeida_review_title"
 msgstr "A ELSA me ajudou a alcançar meus objetivos!"
 
 msgid "valfran_de_almeida_review_desc"
-msgstr "A ELSA me mostrou como as palavras devem ser pronunciadas e forneceu feedback valioso sobre as áreas em que preciso melhorar minha entonação. As dicas visuais do aplicativo tornam muito mais fácil entender a pronúncia correta das palavras, o que tem sido incrivelmente útil. Essa combinação de feedback detalhado e suporte visual tornou meu processo de aprendizado mais eficaz e agradável."
+msgstr "A ELSA me ensinou a pronunciar palavras corretamente e me deu feedback prático para melhorar minha entonação. As dicas visuais do aplicativo também tornaram o aprendizado da pronúncia mais claro e agradável."
 
 msgid "aki_downing_review_title"
 msgstr "Adoro como a IA é precisa em identificar e corrigir minha pronúncia."
 
 msgid "aki_downing_review_desc"
-msgstr "Graças à ELSA, sinto-me muito mais confiante ao falar inglês, especialmente em ambientes profissionais. As lições em pequenos pedaços são perfeitas para minha agenda lotada. Adoro como posso praticar a qualquer hora, em qualquer lugar, e ainda ver um progresso significativo. A ELSA melhorou significativamente minha pronúncia. Meu objetivo era soar mais natural durante reuniões de negócios, e agora me sinto muito mais confiante ao falar inglês com meus alunos e clientes."
+msgstr "Graças à ELSA, sinto-me mais confiante ao falar inglês em ambientes profissionais. Agora, soei mais natural em reuniões e com meus alunos. As lições em pedaços se encaixam na minha agenda lotada, permitindo-me praticar a qualquer momento e ver um progresso real."
 
 msgid "ayaka_tsukahara_review_title"
-msgstr "Era 70% quando fiz um teste de diagnóstico pela primeira vez."
+msgstr "De 70% a 80% em um ano com a ELSA!"
 
 msgid "ayaka_tsukahara_review_desc"
-msgstr "A partir daí, subiu 13% ao longo de um ano para 83%. Não é fácil passar do nível intermediário para o avançado, mas quero continuar a fazer o meu melhor. O reconhecimento de voz da pronúncia é muito mais preciso do que outros aplicativos, então você pode ver claramente qual som não está sendo feito. A equipe de promoção de vendas japonesa está realizando vários projetos com influenciadores, e também é útil para usuários de longo prazo sobre como continuar usando a ELSA."
+msgstr "Em apenas um ano, minha pontuação aumentou 13%! Passar do nível intermediário para o avançado não é fácil, mas o reconhecimento de voz da ELSA é mais preciso do que outros aplicativos e aponta exatamente onde preciso melhorar."
 
 msgid "francisco_alfonso_turga_review_title"
-msgstr "O ELSA Speak está me ajudando a melhorar minhas habilidades de pronúncia, o que, por sua vez, me ajuda a desenvolver minhas habilidades de escuta em inglês."
+msgstr "ELSA está melhorando minha pronúncia e habilidades de escuta."
 
 msgid "francisco_alfonso_turga_review_desc"
-msgstr "Tenho usado o ELSA Speak há quase um ano e tenho melhorado constantemente minhas habilidades em inglês. Eu poderia destacar as ferramentas interessantes e agradáveis do aplicativo, e a alternativa de desafiar pessoas ao redor do mundo é motivadora. Este ano, desenvolvi minhas habilidades de escuta especificamente seguindo a rotina de falar durante todos os exercícios e tópicos disponíveis no aplicativo, e me sinto mais confiante ao falar em inglês."
+msgstr "As ferramentas divertidas do aplicativo e competir com pessoas de todo o mundo me mantêm motivado. Os exercícios melhoraram minhas habilidades de escuta, e agora me sinto mais confiante ao falar inglês."
 
 msgid "gavriil_biryulin_review_title"
-msgstr "Eu pratico por 100 minutos por dia, e a seção de estatísticas incrível e motivadora do aplicativo me mantém no caminho certo."
+msgstr "Pratico 100 minutos por dia, e as estatísticas motivadoras do aplicativo me mantêm no caminho certo."
 
 msgid "gavriil_biryulin_review_desc"
-msgstr "Eu amo quase tudo no aplicativo, especialmente os diálogos impulsionados por IA. Eu até encontrei uma seção no site com tarefas de diálogo mais avançadas e espero que eles as tragam para o aplicativo para um desenvolvimento adicional. Há um vasto número de lições no aplicativo - após 75 horas de prática, eu completei apenas cerca de 20% delas. Durante o processo de aprendizagem, estou constantemente descobrindo e dominando novas habilidades."
+msgstr "Adoro os diálogos de IA! Após 75 horas de prática, ainda estou apenas cerca de 20% das lições – estou constantemente descobrindo novas habilidades e animado para ver mais conteúdo avançado do site adicionado ao aplicativo."
 
 msgid "eugene_batura_review_title"
-msgstr "ELSA Speak não apenas melhorou meu inglês – deu-me a confiança e motivação para continuar crescendo todos os dias 🌟"
+msgstr "ELSA Speak transformou meu inglês e aumentou minha confiança!"
 
 msgid "eugene_batura_review_desc"
-msgstr "O design do aplicativo facilita manter-se motivado 💪 e acompanhar o progresso, e a descoberta mais surpreendente para mim foi perceber o quanto minha pronúncia impactava minha capacidade de entender o inglês falado. As conversas pareciam mais naturais e eu experimentei progresso mais rápido do que em décadas de métodos tradicionais de aprendizagem 🚀 As lições em pedaços, os exercícios interativos e, especialmente, os diálogos impulsionados por IA da ELSA são pura genialidade 💡 O aplicativo se tornou meu companheiro diário e uma parte fundamental da minha jornada linguística."
+msgstr "O design do aplicativo facilita manter-se motivado e acompanhar meu progresso. Fiquei surpreso com o quanto focar na pronúncia também melhorou minhas habilidades de escuta. Estou progredindo mais rápido do que nunca com métodos tradicionais."
 
 msgid "stefano_del_furia_review_title"
 msgstr "Uma das características mais úteis é como o aplicativo analisa meu nível inicial de idioma e cria um caminho de aprendizado personalizado."
 
 msgid "stefano_del_furia_review_desc"
-msgstr "Eu apenas falo no microfone, e a IA fornece feedback imediato, destacando os sons que preciso melhorar. Além disso, o aplicativo oferece conversas simuladas com um chatbot que responde de forma realista. Isso me ajudou muito a superar o medo de falar, pois posso praticar sem o medo de ser julgado."
+msgstr "Falo no microfone e recebo feedback instantâneo sobre áreas a melhorar. As conversas realistas com IA me permitem praticar sem medo de ser julgado – isso aumentou muito minha confiança ao falar!"
 
-#, fuzzy
 msgid "product_hero_title"
-msgstr ""
+msgstr "Conheça a nova ELSA: O coach de inglês com IA mais inteligente do mundo"
 
-#, fuzzy
 msgid "product_video_title"
-msgstr ""
+msgstr "Descubra o coach de inglês com IA definitivo"
 
-#, fuzzy
 msgid "product_video_subtitle"
-msgstr ""
+msgstr "Conversas do mundo real. Feedback personalizado em tempo real. Progresso real."
 
-#, fuzzy
 msgid "access_all_advanced_features"
-msgstr ""
+msgstr "Acesse todos os recursos avançados"
 
-#, fuzzy
 msgid "unlock_tailored_learning_paths"
-msgstr ""
+msgstr "Desbloqueie caminhos de aprendizagem personalizados"
 
-#, fuzzy
 msgid "take_your_english_skills_to_the_next_level"
-msgstr ""
+msgstr "Leve suas habilidades em inglês para o próximo nível"
 
-#, fuzzy
 msgid "product_testimonial_title"
-msgstr ""
+msgstr "Amado por 15 milhões em todo o mundo"
 
-#, fuzzy
 msgid "product_testimonial_subtitle"
-msgstr ""
+msgstr "Veja o que nossos usuários estão dizendo sobre sua jornada de inglês com a ELSA."
 
-#, fuzzy
 msgid "try_premium_now"
-msgstr ""
+msgstr "Experimente o Premium agora"
 
-#, fuzzy
 msgid "real_life_role_plays_and_conversations"
-msgstr ""
+msgstr "Role-plays e conversas da vida real"
 
-#, fuzzy
 msgid "real_time_personalized_ai_feedback"
-msgstr ""
+msgstr "Feedback em tempo real e personalizado por IA"
 
-#, fuzzy
 msgid "product_pricing_title"
-msgstr ""
+msgstr "Escolha seu plano"
+
+msgid "product_pricing_subtitle"
+msgstr "Avance suas habilidades de conversação em inglês com planos flexíveis que atendem às suas necessidades"
+
+msgid "inf_nova_hero_title"
+msgstr "Seu treinador de IA sempre disponível"
+
+msgid "inf_nova_hero_point1"
+msgstr "Obtenha feedback instantâneo"
+
+msgid "inf_nova_hero_point2"
+msgstr "Pratique conversas reais com a nossa IA"
+
+msgid "inf_nova_hero_point3"
+msgstr "Aulas e jogos divertidos e pequenos"
+
+msgid "inf_nova_hero_btn"
+msgstr "Obter Premium"

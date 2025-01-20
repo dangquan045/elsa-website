@@ -3422,109 +3422,115 @@ msgid "real_time_feedback_to_track_your_growth_desc"
 msgstr "유창성, 억양, 발음, 문법 및 어휘를 향상시키기 위해 실시간 수정 사항을 받으세요. A1 (초급)에서 C1 (고급)까지의 CEFR 수준 예측과 함께 자세한 성능 데이터를 통해 진행 상황을 추적하세요."
 
 msgid "liu_jianjun_review_title"
-msgstr "ELSA는 영어 발음과 유창성을 향상시키려는 목표를 달성하는 데 중요한 도구였습니다."
+msgstr "ELSA는 제 영어 발음과 유창성을 향상시키는 데 중요한 역할을 했습니다."
 
 msgid "liu_jianjun_review_desc"
-msgstr "앱의 맞춤형 피드백은 특정 발음 문제를 파악하는 데 도움이 되었으며, 가장 많은 개선이 필요한 영역에 집중할 수 있게 해주었습니다. ELSA를 정기적으로 사용함으로써, 저는 자신감과 전문적인 환경에서 더 명확하게 말할 수 있는 능력에서 상당한 진전을 보았습니다. 또한, 비즈니스 대화와 같은 실제 시나리오로 연습할 수 있는 능력은 제 학습을 더 관련성 있고 실용적으로 만들었습니다."
+msgstr "ELSA의 맞춤형 피드백은 제가 특정 발음 문제에 집중할 수 있도록 도와주었습니다. 비즈니스 대화와 같은 실제 시나리오는 학습을 더 관련성 있고 실용적으로 만들어 주었고, 전문적인 환경에서의 자신감과 명확성을 높였습니다."
 
 msgid "yuliia_sukhovii_review_title"
-msgstr "2022년까지 저는 제 삶이나 직장에서 영어를 전혀 사용하지 않았습니다. 그러나 러시아가 우리나라를 공격했을 때 제 삶은 바뀌었습니다."
+msgstr "2022년까지 저는 직장이나 개인 생활에서 영어를 전혀 사용하지 않았습니다."
 
 msgid "yuliia_sukhovii_review_desc"
-msgstr "난민으로서 우리는 스위스에서 멋진 미국인 가족과 함께 8개월을 보냈습니다. 그때 저는 영어 학습의 첫걸음을 내디뎠습니다. 저는 오랫동안 영어 학습을 도와줄 도우미를 찾고 있었고, ELSA를 찾게 되어 매우 기쁩니다. 제 영어는 아직 완벽하지 않지만, 열심히 일할 준비가 되어 있습니다. 여전히 많은 실수를 하지만, 외국인과 두려움 없이 소통할 수 있어 기쁩니다. ELSA 팀의 훌륭한 작업에 감사드립니다."
+msgstr "내 나라가 공격받은 후 미국 가정과 함께 살면서 난민으로서 영어를 배우기 시작했습니다. ELSA를 발견하게 되어 정말 기쁩니다. 실수를 여전히 하지만 두려움 없이 소통할 수 있도록 도와주었습니다. ELSA 팀, 훌륭한 작업에 감사드립니다!"
 
 msgid "mauro_gnassi_review_title"
-msgstr "저는 ELSA가 목표에 대한 효과를 완전히 평가할 수 있도록 관대한 무료 체험 제공을 했기 때문에 선택했습니다."
+msgstr "저는 ELSA의 무료 체험판을 선택하여 제 목표에 맞는지 확인했습니다 – 그리고 맞았습니다!"
 
 msgid "mauro_gnassi_review_desc"
-msgstr "AI 기반 대화 연습의 도입이 매우 귀중한 추가 기능이라고 생각하여 기회가 생기자마자 평생 AI 기반 대화 확장을 구매했습니다. 현재, 영어를 제2언어로 배우는 것이 끝없는 여정이라는 것을 이해하면서, 저는 미국 원어민과 효율적으로 소통할 수 있으며, 매번 이 기회를 기대하고 있습니다."
+msgstr "AI 기반 대화 연습이 너무 유용해서 바로 평생 버전으로 업그레이드했습니다. 이제 원어민과 명확하게 소통할 수 있으며, 기회가 있을 때마다 그들과 대화하고 싶습니다."
 
 msgid "valfran_de_almeida_review_title"
 msgstr "ELSA는 제가 목표를 달성하는 데 도움을 주었습니다!"
 
 msgid "valfran_de_almeida_review_desc"
-msgstr "ELSA는 단어가 어떻게 발음되어야 하는지 보여주고, 내가 억양을 개선해야 할 부분에 대해 귀중한 피드백을 제공합니다. 앱의 시각적 신호는 단어의 올바른 발음을 이해하는 데 훨씬 더 쉽게 만들어 주었고, 이는 매우 유용했습니다. 세부적인 피드백과 시각적 지원의 이 조합은 학습 과정을 더 효과적이고 즐겁게 만들었습니다."
+msgstr "ELSA는 저에게 단어를 올바르게 발음하는 방법을 가르쳐주고 억양을 개선하기 위한 실질적인 피드백을 제공했습니다. 앱의 시각적 단서는 발음 학습을 더 명확하고 즐겁게 만들어 주었습니다."
 
 msgid "aki_downing_review_title"
 msgstr "AI가 내 발음을 식별하고 수정하는 데 얼마나 정확한지 정말 좋아합니다."
 
 msgid "aki_downing_review_desc"
-msgstr "ELSA 덕분에 특히 전문적인 환경에서 영어를 말하는 데 훨씬 더 자신감이 생겼습니다. 간편한 수업은 바쁜 일정에 완벽합니다. 언제 어디서나 연습할 수 있고 여전히 상당한 진전을 볼 수 있다는 점이 마음에 듭니다. ELSA는 제 발음을 크게 향상시켰습니다. 제 목표는 비즈니스 회의에서 더 자연스럽게 들리는 것이었고, 이제 학생들과 고객들과 영어로 말하는 데 훨씬 더 자신감이 생겼습니다."
+msgstr "ELSA 덕분에 전문적인 환경에서 영어를 말하는 데 더 자신감이 생겼습니다. 이제 회의와 학생들과의 대화에서 더 자연스럽게 들립니다. 간편한 수업은 바쁜 일정에 맞춰 언제든지 연습할 수 있게 해주며, 실제로 진전을 볼 수 있습니다."
 
 msgid "ayaka_tsukahara_review_title"
-msgstr "진단 테스트를 처음 받았을 때 70%였습니다."
+msgstr "ELSA와 함께 1년 만에 70%에서 80%로!"
 
 msgid "ayaka_tsukahara_review_desc"
-msgstr "거기서부터 1년 동안 13% 상승하여 83%가 되었습니다. 중급에서 고급으로 이동하는 것은 쉽지 않지만, 계속 최선을 다하고 싶습니다. 발음의 음성 인식은 다른 앱보다 훨씬 더 정확하여 어떤 소리가 만들어지지 않는지 명확하게 볼 수 있습니다. 일본 판매 촉진 팀은 인플루언서와 함께 다양한 프로젝트를 수행하고 있으며, 장기 사용자에게 ELSA를 계속 사용하는 방법에 대해서도 유용합니다."
+msgstr "단 1년 만에 제 점수가 13% 상승했습니다! 중급에서 고급으로 이동하는 것은 쉽지 않지만, ELSA의 음성 인식은 다른 앱보다 더 정확하고 제가 개선해야 할 부분을 정확히 지적합니다."
 
 msgid "francisco_alfonso_turga_review_title"
-msgstr "ELSA Speak는 발음 기술을 향상시키는 데 도움을 주며, 이는 영어 듣기 능력을 개발하는 데 도움이 됩니다."
+msgstr "ELSA는 제 발음과 듣기 능력을 향상시켜 줍니다."
 
 msgid "francisco_alfonso_turga_review_desc"
-msgstr "저는 거의 1년 동안 ELSA Speak를 사용해 왔으며, 영어 실력을 꾸준히 향상시켜 왔습니다. 앱의 흥미롭고 즐거운 도구를 강조할 수 있으며, 전 세계 사람들과 도전하는 대안이 동기 부여가 됩니다. 올해는 앱에서 제공되는 모든 연습과 주제 동안 말하기 루틴을 따름으로써 특히 듣기 능력을 개발했으며, 영어로 말하는 데 더 자신감이 생겼습니다."
+msgstr "앱의 재미있는 도구와 전 세계 사람들과의 경쟁이 저를 동기부여합니다. 연습 문제는 제 듣기 능력을 향상시켰고, 이제 영어로 말하는 데 더 자신감이 생겼습니다."
 
 msgid "gavriil_biryulin_review_title"
-msgstr "저는 하루에 100분 동안 연습하며, 앱의 놀랍고 동기 부여가 되는 통계 섹션이 저를 계속 유지시킵니다."
+msgstr "저는 하루에 100분 연습하고 있으며, 앱의 동기 부여 통계가 저를 계속해서 이끌어 줍니다."
 
 msgid "gavriil_biryulin_review_desc"
-msgstr "저는 앱의 거의 모든 것을 좋아합니다, 특히 AI 기반 대화를. 저는 심지어 웹사이트에서 더 고급 대화 과제가 있는 섹션을 발견했고, 그들이 이를 앱에 가져와 더 발전시키기를 바랍니다. 앱에는 방대한 수의 레슨이 있습니다 - 75시간의 연습 후, 저는 그 중 약 20%만 완료했습니다. 학습 과정에서 저는 끊임없이 새로운 기술을 발견하고 마스터하고 있습니다."
+msgstr "저는 AI 대화를 좋아합니다! 75시간의 연습 후에도 여전히 수업의 약 20%만 완료했습니다. 계속해서 새로운 기술을 발견하고 웹사이트에서 더 많은 고급 콘텐츠가 앱에 추가되기를 기대하고 있습니다."
 
 msgid "eugene_batura_review_title"
-msgstr "ELSA Speak은 제 영어 실력을 향상시켰을 뿐만 아니라 매일 성장할 수 있는 자신감과 동기를 주었습니다 🌟"
+msgstr "ELSA Speak는 제 영어를 변형시키고 자신감을 높였습니다!"
 
 msgid "eugene_batura_review_desc"
-msgstr "앱의 디자인은 동기 부여를 유지하고 💪 진행 상황을 추적하기 쉽게 만들어 줍니다. 저에게 가장 놀라운 돌파구는 발음이 영어를 이해하는 능력에 얼마나 영향을 미치는지 발견한 것이었습니다. 대화가 더 자연스럽게 느껴졌고, 전통적인 학습 방법으로 수십 년 동안보다 더 빠르게 진전을 경험했습니다 🚀 ELSA의 간단한 수업, 대화형 연습, 특히 AI 기반 대화는 순수한 천재성입니다 💡 이 앱은 제 일상적인 동반자이자 언어 여정의 중요한 부분이 되었습니다."
+msgstr "앱의 디자인은 동기 부여를 유지하고 진행 상황을 추적하기 쉽게 만듭니다. 발음에 집중하는 것이 듣기 능력에도 얼마나 큰 영향을 미쳤는지 놀랐습니다. 전통적인 방법보다 더 빠르게 진전을 이루고 있습니다."
 
 msgid "stefano_del_furia_review_title"
 msgstr "가장 유용한 기능 중 하나는 앱이 초기 언어 수준을 분석하고 개인화된 학습 경로를 생성하는 방법입니다."
 
 msgid "stefano_del_furia_review_desc"
-msgstr "저는 마이크에 대고 말하기만 하면 AI가 즉각적인 피드백을 제공하고 개선해야 할 소리를 강조합니다. 또한, 앱은 현실적으로 반응하는 챗봇과의 모의 대화를 제공합니다. 이것은 제가 판단받을 두려움 없이 연습할 수 있기 때문에 말하기에 대한 두려움을 극복하는 데 많은 도움이 되었습니다."
+msgstr "저는 마이크에 대고 말하고 개선할 부분에 대한 즉각적인 피드백을 받습니다. AI와의 현실적인 대화는 평가받을 두려움 없이 연습할 수 있게 해주며, 제 말하기 자신감을 크게 높였습니다!"
 
-#, fuzzy
 msgid "product_hero_title"
-msgstr ""
+msgstr "새로운 ELSA를 만나보세요:<br>세계에서 가장 스마트한 개인 영어 AI 코치"
 
-#, fuzzy
 msgid "product_video_title"
-msgstr ""
+msgstr "궁극의 AI 기반 영어 코치를 발견하세요"
 
-#, fuzzy
 msgid "product_video_subtitle"
-msgstr ""
+msgstr "실제 대화. 실시간 개인 맞춤형 피드백. 실제 진전."
 
-#, fuzzy
 msgid "access_all_advanced_features"
-msgstr ""
+msgstr "모든 고급 기능에 액세스"
 
-#, fuzzy
 msgid "unlock_tailored_learning_paths"
-msgstr ""
+msgstr "맞춤형 학습 경로 잠금 해제"
 
-#, fuzzy
 msgid "take_your_english_skills_to_the_next_level"
-msgstr ""
+msgstr "영어 실력을 한 단계 더 높이세요"
 
-#, fuzzy
 msgid "product_testimonial_title"
-msgstr ""
+msgstr "전 세계 1500만 명이 사랑합니다"
 
-#, fuzzy
 msgid "product_testimonial_subtitle"
-msgstr ""
+msgstr "ELSA와 함께한 영어 여정에 대해 사용자들이 뭐라고 말하는지 확인하세요."
 
-#, fuzzy
 msgid "try_premium_now"
-msgstr ""
+msgstr "지금 프리미엄을 시도하세요"
 
-#, fuzzy
 msgid "real_life_role_plays_and_conversations"
-msgstr ""
+msgstr "실생활 역할극 및 대화"
 
-#, fuzzy
 msgid "real_time_personalized_ai_feedback"
-msgstr ""
+msgstr "실시간 맞춤형 AI 피드백"
 
-#, fuzzy
 msgid "product_pricing_title"
-msgstr ""
+msgstr "계획을 선택하세요"
+
+msgid "product_pricing_subtitle"
+msgstr "필요에 맞는 유연한 계획으로 영어 회화 실력을 향상시키세요"
+
+msgid "inf_nova_hero_title"
+msgstr "항상 켜져 있는 AI 코치"
+
+msgid "inf_nova_hero_point1"
+msgstr "즉각적인 피드백 받기"
+
+msgid "inf_nova_hero_point2"
+msgstr "AI와 실제 대화 연습"
+
+msgid "inf_nova_hero_point3"
+msgstr "재미있고 간단한 레슨과 게임"
+
+msgid "inf_nova_hero_btn"
+msgstr "프리미엄 받기"
