@@ -893,11 +893,11 @@ class LandingPageB2BView(BaseLandingPageView):
             """
         else:
             # In case the contact already exist
-            self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
-                                          company_size, job_title, contact_email, country, phone_number, message,
-                                          type_of_contact, lead_source, promotion_package, job_function, website_url,
-                                          fanpage_url, distributor_experience,
-                                          contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+            # self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
+            #                               company_size, job_title, contact_email, country, phone_number, message,
+            #                               type_of_contact, lead_source, promotion_package, job_function, website_url,
+            #                               fanpage_url, distributor_experience,
+            #                               contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
             json_resp = {
                 "success": False,
                 "msg": "Contact already exists"
