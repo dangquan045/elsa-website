@@ -25,8 +25,8 @@
 
 ### Network
 
-- [] Changes to network configurations have been reviewed
-- [] Any newly exposed public endpoints or data have gone through security review
+- [ ] Changes to network configurations have been reviewed
+- [ ] Any newly exposed public endpoints or data have gone through security review
 
 ### Code review 
 
