@@ -965,7 +965,7 @@ class LandingPageB2BView(BaseLandingPageView):
         html_content = htmly.render(email_fill_dict)
         email.send_mail_v3_async(
             to_addrs=[contact_email], subject=subject,
-            text_body=text_content, html_body=html_content
+            text_body=text_content, html_body=html_content, cc_to_b2bsupport=False
         )
 
     def hubspot_new_company_and_contact(self, hubspot_tool, company_name, client_email, client_full_name, client_phone_number, job_title,
