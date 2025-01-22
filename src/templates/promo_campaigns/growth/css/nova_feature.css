@@ -47,7 +47,7 @@
 }
 
 .feature-slider {
-  width: 220px;
+  width: 300px;
   margin: 0 auto 20px;
 }
 @media (min-width: 768px) {
@@ -75,10 +75,10 @@
   transform: rotate(180deg);
 }
 .feature-slider .slick-prev {
-  left: -50px;
+  left: -30px;
 }
 .feature-slider .slick-next {
-  right: -50px;
+  right: -30px;
 }
 .feature-nav {
   margin-bottom: 32px;

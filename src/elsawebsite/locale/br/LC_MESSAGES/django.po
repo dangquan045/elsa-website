@@ -3191,7 +3191,7 @@ msgid "take_your_english_skills_to_the_next_level"
 msgstr "Leve suas habilidades em inglês para o próximo nível"
 
 msgid "product_testimonial_title"
-msgstr "Amado por 15 milhões em todo o mundo"
+msgstr "Amado por %(number)s milhões em todo o mundo"
 
 msgid "product_testimonial_subtitle"
 msgstr "Veja o que nossos usuários estão dizendo sobre sua jornada de inglês com a ELSA."

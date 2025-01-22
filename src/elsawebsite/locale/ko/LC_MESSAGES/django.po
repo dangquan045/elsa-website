@@ -3500,7 +3500,7 @@ msgid "take_your_english_skills_to_the_next_level"
 msgstr "영어 실력을 한 단계 더 높이세요"
 
 msgid "product_testimonial_title"
-msgstr "전 세계 1500만 명이 사랑합니다"
+msgstr "전 세계 5000만 명이 사랑합니다"
 
 msgid "product_testimonial_subtitle"
 msgstr "ELSA와 함께한 영어 여정에 대해 사용자들이 뭐라고 말하는지 확인하세요."

@@ -3485,7 +3485,7 @@ msgid "take_your_english_skills_to_the_next_level"
 msgstr "Améliorez vos compétences en anglais au niveau supérieur"
 
 msgid "product_testimonial_title"
-msgstr "Apprécié par 15 millions de personnes dans le monde"
+msgstr "Apprécié par 50 millions de personnes dans le monde"
 
 msgid "product_testimonial_subtitle"
 msgstr "Découvrez ce que nos utilisateurs disent de leur parcours en anglais avec ELSA."

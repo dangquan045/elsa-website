@@ -3513,7 +3513,7 @@ msgid "take_your_english_skills_to_the_next_level"
 msgstr "英語スキルを次のレベルに引き上げる"
 
 msgid "product_testimonial_title"
-msgstr "世界中の1500万人に愛されています"
+msgstr "世界中の5000万人に愛されています"
 
 msgid "product_testimonial_subtitle"
 msgstr "ELSAとの英語の旅についてユーザーが何を言っているかをご覧ください。"

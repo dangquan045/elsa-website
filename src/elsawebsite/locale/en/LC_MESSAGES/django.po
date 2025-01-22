@@ -2906,7 +2906,7 @@ msgid "francisco_alfonso_turga_review_title"
 msgstr "ELSA is improving my pronunciation and listening skills."
 
 msgid "francisco_alfonso_turga_review_desc"
-msgstr "The app’s fun tools and competing with people from all over the world keep me motivated. The exercises have boosted my listening skills, and now I feel more confident speaking English."
+msgstr "The app’s fun tools and the chance to compete with people from all over the world keep me motivated. The exercises have boosted my listening skills, and now I feel more confident speaking English."
 
 msgid "gavriil_biryulin_review_title"
 msgstr "I practice 100 minutes a day, and the app’s motivating statistics keep me on track."
@@ -2945,7 +2945,7 @@ msgid "take_your_english_skills_to_the_next_level"
 msgstr "Take your English skills to the next level"
 
 msgid "product_testimonial_title"
-msgstr "Loved by 15 Millions Worldwide"
+msgstr "Loved by 50 Millions Worldwide"
 
 msgid "product_testimonial_subtitle"
 msgstr "See what our users are saying about their English journey with ELSA."
