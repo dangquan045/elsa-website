@@ -1,0 +1,19 @@
+{% load static %}
+{% load i18n %}
+<section id="body-section-sa-bundle" class="text-center">
+    <h1>{{ content.campaign_explain.title|default:'What is the ELSA Bundle?'|safe }}</h1>
+    <h2>{{ content.campaign_explain.description|default:'The ELSA Bundle gives you access to two amazing products'|safe }}</h2>
+    <div class="sa-bundle-images">
+      <img class="sa-bundle-img1 desktop" src="{{content.campaign_explain.image1|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/growth-premium-b.png'}}"/>
+      <img class="sa-bundle-img1 mobile" src="{{content.campaign_explain.image1_mobile|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/growth-premium-b.png'}}"/>
+      <!--<img class="sa-bundle-img1" src="{{content.campaign_explain.image1|default:'https://d1t11jpd823i7r.cloudfront.net/dlp/bundle-desk2.svg'}}"/>-->
+      {% if content and content.campaign_explain and content.campaign_explain.image2 %}
+        {% if content.campaign_explain.image2_mobile %}
+        <img class="sa-bundle-img2 desktop" src="{{content.campaign_explain.image2 }}"/>
+        <img class="sa-bundle-img2 mobile" src="{{content.campaign_explain.image2_mobile }}"/>
+        {% else %}
+        <img class="sa-bundle-img2" src="{{content.campaign_explain.image2 }}"/>
+        {% endif %}
+      {% endif %}
+    </div>
+</section>

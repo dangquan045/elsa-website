@@ -64,7 +64,6 @@ body {
 #body-section-3 {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg);
     background-size: cover;
-    height: 710px;
 }
 
 #body-section {
@@ -511,7 +510,6 @@ padding: 0.25rem 1rem;
     font-size: 2.5rem;
     line-height: 3.75rem;
     padding: 3.4rem 5rem 0 5rem;
-    position: absolute;
 }
 
 #body-section-4 h2 {
@@ -690,11 +688,6 @@ tr:first-child {
     bottom: -35px;
 }
 
-#body-section-3 .container-fluid {
-    position: absolute;
-    padding-top: 9rem;
-}
-
 .double-quote {
     width: auto !important;
     object-fit: none !important;
@@ -724,7 +717,6 @@ tr:first-child {
     background: #fff;
     padding: 2rem 2.25rem;
     border-radius: 1.5rem;
-    min-height: 415px;
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15), 0px 0px 20px rgba(0, 0, 0, 0.1);
 }
 
@@ -735,12 +727,17 @@ tr:first-child {
     font-weight: 600;
     text-align: left;
 }
+.post-slide .post-title {
+    font-size: 1.125rem;
+    text-align: left;
+    font-weight: bold;
+    min-height: 4.5em;
+}
 
 .post-slide .post-description {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     line-height: 2rem;
     text-align: left;
-    min-height: 290px;
 }
 
 .owl-controls .owl-buttons {
@@ -748,26 +745,23 @@ tr:first-child {
     margin-top: 20px;
 }
 
-.owl-controls .owl-buttons .owl-prev {
+.owl-controls .owl-buttons .owl-prev,
+.owl-controls .owl-buttons .owl-next {
     background: #fff;
     position: absolute;
-    right: 90px;
-    top: 435px;
+    bottom: 0;
     padding: 0 18px 0 15px;
     border-radius: 50px;
     box-shadow: 3px 14px 25px -10px #92b4d0;
     transition: background 0.5s ease 0s;
 }
 
+.owl-controls .owl-buttons .owl-prev {
+    right: 90px;
+}
+
 .owl-controls .owl-buttons .owl-next {
-    background: #fff;
-    position: absolute;
     right: 30px;
-    top: 435px;
-    padding: 0 15px 0 18px;
-    border-radius: 50px;
-    box-shadow: -3px 14px 25px -10px #92b4d0;
-    transition: background 0.5s ease 0s;
 }
 
 .owl-controls .owl-buttons .owl-prev:after,
@@ -856,6 +850,12 @@ tr:first-child {
     margin-bottom: 4rem;
 }
 
+@media (min-width: 768px) {
+    .post-slide .post-title {
+        font-size: 1.25rem;
+    }
+}
+
 @media (min-width: 1500px) {
     .plans-list {
         padding: 14rem 10rem 4rem;
@@ -863,18 +863,6 @@ tr:first-child {
 
     .margin-left-side {
         margin-left: 30%;
-    }
-
-    .post-slide .post-description {
-        min-height: 260px;
-    }
-
-    #body-section-3 {
-        height: 675px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 400px;
     }
 
     .header-bg {
@@ -894,22 +882,6 @@ tr:first-child {
 }
 
 @media (min-width: 1600px) {
-    .post-slide .post-content {
-        min-height: 445px;
-    }
-
-    .post-slide .post-description {
-        min-height: 355px;
-    }
-
-    #body-section-3 {
-        height: 780px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 500px;
-    }
-
     .header-bg {
         height: 350px;
     }
@@ -924,40 +896,12 @@ tr:first-child {
         margin-left: 37%;
     }
 
-    .post-slide .post-content {
-        min-height: 415px;
-    }
-
-    .post-slide .post-description {
-        min-height: 325px;
-    }
-
-    #body-section-3 {
-        height: 750px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 460px;
-    }
-
     .header-bg {
         height: 425px;
     }
 }
 
 @media (min-width: 2100px) {
-    .post-slide .post-description {
-        min-height: 260px;
-    }
-
-    #body-section-3 {
-        height: 690px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 400px;
-    }
-
     .header-bg {
         height: 490px;
     }
@@ -975,22 +919,6 @@ tr:first-child {
     .margin-left-side {
         margin-left: 50%;
     }
-
-    #body-section-3 {
-        height: 610px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 345px;
-    }
-
-    .post-slide .post-content {
-        min-height: 370px;
-    }
-
-    .post-slide .post-description {
-        min-height: 195px;
-    }
 }
 
 @media (max-width: 1400px) {
@@ -1000,18 +928,6 @@ tr:first-child {
 
     .margin-left-side {
         margin-left: 15%;
-    }
-
-    .post-slide .post-description {
-        min-height: 320px;
-    }
-
-    #body-section-3 {
-        height: 740px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 460px;
     }
 
     .header-bg {
@@ -1030,22 +946,6 @@ tr:first-child {
 
     .join {
         padding: 1.5rem 2rem;
-    }
-
-    #body-section-3 {
-        height: 775px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 495px;
-    }
-
-    .post-slide .post-content {
-        min-height: 445px;
-    }
-
-    .post-slide .post-description {
-        min-height: 355px;
     }
 
     .header-bg {
@@ -1068,22 +968,6 @@ tr:first-child {
 
     .slider-img {
         height: 1400px;
-    }
-
-    #body-section-3 {
-        height: 850px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 550px;
-    }
-
-    .post-slide .post-content {
-        min-height: 455px;
-    }
-
-    .post-slide .post-description {
-        min-height: 420px;
     }
 
     .header-bg {
@@ -1130,26 +1014,6 @@ tr:first-child {
 
     #slider.carousel {
         margin-top: 6rem;
-    }
-
-    #body-section-3 {
-        height: 700px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 400px;
-    }
-
-    #body-section-3 .container-fluid {
-        padding-top: 11rem;
-    }
-
-    .post-slide .post-content {
-        min-height: 380px;
-    }
-
-    .post-slide .post-description {
-        min-height: 260px;
     }
 
     .header-bg {
@@ -1295,22 +1159,6 @@ tr:first-child {
         opacity: 1 !important;
     }
 
-    #body-section-3 {
-        height: 825px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 525px;
-    }
-
-    .post-slide .post-content {
-        min-height: 480px;
-    }
-
-    .post-slide .post-description {
-        min-height: 385px;
-    }
-
     .header-bg {
         height: 170px;
     }
@@ -1347,11 +1195,6 @@ tr:first-child {
     #body-section-3 {
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg);
         background-size: cover;
-        height: 760px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 465px;
     }
 
     #body-section {
@@ -1398,7 +1241,6 @@ tr:first-child {
     .post-slide .post-description {
         font-size: 1rem;
         line-height: 1.6rem;
-        min-height: 335px;
     }
 
     .post-slide {
@@ -1413,10 +1255,6 @@ tr:first-child {
         font-size: 1.675rem;
         line-height: 2rem;
         padding: 2.5rem 1rem;
-    }
-
-    .post-slide .post-content {
-        min-height: 415px;
     }
 
     .footer-bg p {
@@ -1602,22 +1440,6 @@ tr:first-child {
         width: auto;
     }
 
-    .post-slide .post-content {
-        min-height: 330px;
-    }
-
-    .post-slide .post-description {
-        min-height: 205px;
-    }
-
-    #body-section-3 {
-        height: 620px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 340px;
-    }
-
     .header-bg {
         height: 400px;
     }
@@ -1640,22 +1462,6 @@ tr:first-child {
 
     .join-box {
         margin: 0 1rem 1rem;
-    }
-
-    #body-section-3 {
-        height: 670px;
-    }
-
-    .owl-controls .owl-buttons .owl-next, .owl-controls .owl-buttons .owl-prev {
-        top: 390px;
-    }
-
-    .post-slide .post-content {
-        min-height: 390px;
-    }
-
-    .post-slide .post-description {
-        min-height: 255px;
     }
 
     .table-img {
