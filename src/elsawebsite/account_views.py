@@ -106,6 +106,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         return render(request, template, {
             'country': country,
             'voucher': voucher,
+            'product_type': product_type,
         })
     # check if user already adds voucher to account
     elif response.status_code == 400:
