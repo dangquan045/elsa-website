@@ -348,6 +348,17 @@
         .no-discount {
             padding: 19px 0 !important;
         }
+        .classic-user-warning {
+            display: none;
+            margin-bottom: 20px;
+            color: #da2121;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .classic-user-warning h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
     </style>
 {% endblock %}
 
@@ -430,6 +441,10 @@
                     <i class="elsa-icon icon-close"></i>
                 </button>
                 <div class="elsa-upgrade-container">
+                    <div class="classic-user-warning js-classic-user-warning">
+                        <h3>Exciting news!</h3>
+                        <p>You’re being upgraded to ELSA’s new app, packed with amazing features to make learning English easier and more enjoyable. You can now explore accents from different countries and enjoy lessons tailored to your level and interests. Some features from the previous app, like advanced feedback, will be available in just a few days to ensure a smooth transition. Thanks for your patience, and happy learning!</p>
+                    </div>
                     <div class="elsa-payment-method">
                         <div class="label">
                             <label for="card-element" id="sub-title-label">{% trans 'Select a plan' %}</label>

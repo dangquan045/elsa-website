@@ -735,6 +735,7 @@ function callBackendApi(type, url, data, email, event, label) {
 function handleBE2xx(response, type, data, email, event, label) {
     let _email = response.profile?.email || '';
     let user_id = response.profile?.external_id || '';
+    let nova_mode = response.profile?.nova_mode;
     try {
         sendSuccessEvent(type, user_id, label);
     } catch (error) {
@@ -757,7 +758,7 @@ function handleBE2xx(response, type, data, email, event, label) {
             _email = data.email
         }
         if(_email) $('#email').val(_email);
-        saveSessionInfo(response.session, user_id, _email, type);
+        saveSessionInfo(response.session, user_id, _email, type, nova_mode);
         try {
             amplitudeEvent(_email, event, label)
             productAmplitudeEvent(event, label, null, user_id)
@@ -947,14 +948,15 @@ function getQueryString() {
     return queryObject;
 }
 
-var saveSessionInfo = function (sessionToken, userId, email, type) {
+var saveSessionInfo = function (sessionToken, userId, email, type, nova_mode = false) {
     window.session_token = sessionToken
     const object = {
         value: sessionToken,
         profile: {
             email: email,
             userId: userId,
-            type: type
+            type: type,
+            nova_mode: nova_mode
         },
         timestamp: new Date().getTime(),
         lead_source: LEAD_SOURCE,
