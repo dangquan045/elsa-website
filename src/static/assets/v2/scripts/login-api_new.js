@@ -742,6 +742,7 @@ function callBackendApi(type, url, data, email, event, label) {
 function handleBE2xx(response, type, data, email, event, label) {
     let _email = response.profile?.email || '';
     let user_id = response.profile?.external_id || '';
+    let is_b2b = response.profile?.organizations? response.profile?.organizations.length > 0: false;
     if (is_b2b) {
         let b2b_notice_message = window.B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE || "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase.";
         showLoginMessageModal(type, b2b_notice_message)
