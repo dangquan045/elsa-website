@@ -1,4 +1,8 @@
-{% if extra_info.header_intro_text %}
+{% if content.header_intro_text %}
+<div class="header-intro-text">
+  {{ content.header_intro_text | safe }}
+</div>
+{% elif extra_info.header_intro_text %}
 <div class="header-intro-text">
   {{ extra_info.header_intro_text | safe }}
 </div>

@@ -230,6 +230,7 @@ class InfluencerView(BaseLandingView):
                 'order_description_short': order_description_short,
                 'environ': settings.ENVIRON,
                 'extra_info': influencer.extra_info,
+                'content': influencer.extra_info.get('content', {}).get(user_language, {}),
                 'banner_title': influencer.banner_title or '',
                 'tracking_link': influencer.tracking_link or '',
                 # ----
