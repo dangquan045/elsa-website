@@ -76,6 +76,14 @@ class InfluencerView(BaseLandingView):
                 # raise ValueError('Inactive influencer!')
             if influencer_id in self.INFINDO_REDIRECT:
                 return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
+
+            template = influencer.template
+            catalog_json_tracking = self.get_catalog_json_tracking(influencer_id)
+            lead_source = catalog_json_tracking.get('LeadSource', None)
+            if lead_source is None:
+                lead_source = catalog_json_tracking.get('SiteCode')
+            if template in ['promo_campaigns/influencer/new_influencer_bogosa_template.html', 'promo_campaigns/influencer/premium.html', 'promo_campaigns/influencer/new_influencer_template.html', 'promo_campaigns/influencer/new_influencer_template_checkout.html', 'promo_campaigns/influencer/new_influencer_template_jp.html', 'pages/weblio_smart_button-new.html']:
+                return redirect(f'/inf/welbox?lead_source={lead_source}', permanent=True)
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':
@@ -100,7 +108,6 @@ class InfluencerView(BaseLandingView):
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
                 self.prefix = influencer.discount_code_map.get(country, self.prefix)
-            template = influencer.template
             if influencer.template_map:
                 template = influencer.template_map.get(country, influencer.template)
             # template = 'promo_campaigns/promo_code/promo_template.html'
@@ -174,7 +181,6 @@ class InfluencerView(BaseLandingView):
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
                     catalog_json_paywall = self.get_catalog_json_paywall(influencer_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
-            catalog_json_tracking = self.get_catalog_json_tracking(influencer_id)
             if price_catalog and not has_after_countdown_discount_code:
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
                 self.currency = prices['currency']
@@ -212,9 +218,6 @@ class InfluencerView(BaseLandingView):
                 order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
 
             discount_code = prices.get('discount_code') or self.prefix
-            lead_source = catalog_json_tracking.get('LeadSource', None)
-            if lead_source is None:
-                lead_source = catalog_json_tracking.get('SiteCode')
             context = {
                 "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
