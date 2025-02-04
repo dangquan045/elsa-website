@@ -320,7 +320,8 @@ var showLoginModal = function () {
     // [checkout as guest] change checkout as guest check variable to false when login modal shows and store it in localstorage to make it available in checkout and thank you pages
     window.PAY_AS_GUEST = false;
     localStorage.setItem('PAY_AS_GUEST', false);
-    if (!session_token) {
+    const is_b2b = is_b2b_user();
+    if (!session_token || is_b2b) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
         var package = $('#stripe-form input[name="item_name"]').val();

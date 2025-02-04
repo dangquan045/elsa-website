@@ -245,8 +245,8 @@ var showLoginModal = function () {
         "session_id" : session_id
     };
     dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
-    
-    if (!session_token) {
+    const is_b2b =  is_b2b_user();
+    if (!session_token || is_b2b) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
         if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
