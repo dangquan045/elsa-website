@@ -67,18 +67,18 @@
 <script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.6.1"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.14"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.16"></script>
 
 {% elif query_json and query_json.for_qa_only %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.14"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-guest-checkout.js" %}?v=0.16"></script>
 
 {% else %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=1.0.0"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=0.16"></script>
 
 {% endif %}
-<script defer src="{% static "assets/v2/scripts/pay-addition-method-inf.js" %}?v=0.5.2"></script>
+<script defer src="{% static "assets/v2/scripts/pay-addition-method-inf.js" %}?v=0.16"></script>
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
 <script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
 {% if environ != 'DEV' %}

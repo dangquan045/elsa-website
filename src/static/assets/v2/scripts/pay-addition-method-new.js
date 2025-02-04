@@ -68,7 +68,8 @@ var showModal = function () {
 
 var showLoginModal = function () {
     var session_token = getSessionToken();
-    if (!session_token) {
+    var is_b2b =  is_b2b_user();
+    if (!session_token || is_b2b) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
         sendAppsFlyerEvent('login_popup', localStorage.getItem("selected_package") || null );

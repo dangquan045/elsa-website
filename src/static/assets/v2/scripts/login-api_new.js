@@ -1024,7 +1024,20 @@ var getSessionToken = function () {
         return '';
     }
 }
-
+var is_b2b_user = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.organizations) {
+        return object.profile.organizations.length > 0;
+    }
+    return false;
+}
+var is_nova_mode = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.nova_mode) {
+        return object.profile.nova_mode;
+    }
+    return false;
+}
 var getSessionProfile = function () {
     var object = getActiveSession();
     if (object && object.profile) {
