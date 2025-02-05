@@ -3333,3 +3333,9 @@ msgstr "這對你有什麼好處？"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr ""
+
+msgid "b2b_user_cannot_purchase"
+msgstr "您的帳戶與一個組織相關聯。請聯繫您組織的管理員以獲取幫助，而不是進行個人購買。"
+
+msgid "b2b_user_cannot_redeem"
+msgstr "您的帳戶與一個組織相關聯，因此您無法直接兌換代金券。請聯繫您組織的管理員以獲取訪問權限和進一步的幫助。"

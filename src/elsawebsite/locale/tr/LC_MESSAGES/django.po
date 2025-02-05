@@ -2773,3 +2773,9 @@ msgstr "ABD Vatandaşlık Testi Hazırlık Kursuna Erişim"
 
 msgid "NEW"
 msgstr "YENİ"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Hesabınız bir organizasyonla ilişkilendirilmiştir. Bireysel satın alma yapmak yerine, lütfen organizasyonunuzun yöneticisiyle iletişime geçin."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Hesabınız bir organizasyonla ilişkilendirilmiştir, bu nedenle doğrudan bir kuponu kullanamazsınız. Erişim ve daha fazla yardım için lütfen organizasyonunuzun yöneticisiyle iletişime geçin."

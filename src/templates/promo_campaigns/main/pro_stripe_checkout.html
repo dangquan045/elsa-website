@@ -34,6 +34,8 @@
     var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
     var USER_EMAIL = "{{ email|default:"" }}";
     var STRIPE_VERSION = "{{ stripe_version|default:"" }}";
+
+    var B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE = "{% blocktrans %}b2b_user_cannot_purchase{% endblocktrans %}";
 </script>
 </script>
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>

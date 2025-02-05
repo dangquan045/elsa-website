@@ -3519,3 +3519,9 @@ msgstr "Des cours et des jeux amusants et concis"
 
 msgid "inf_nova_hero_btn"
 msgstr "Obtenez Premium"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Votre compte est associé à une organisation. Veuillez contacter l'administrateur de votre organisation pour obtenir de l'aide au lieu de faire un achat individuel."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Votre compte est associé à une organisation, vous ne pouvez donc pas échanger un bon directement. Veuillez contacter l'administrateur de votre organisation pour obtenir un accès et une assistance supplémentaire."
