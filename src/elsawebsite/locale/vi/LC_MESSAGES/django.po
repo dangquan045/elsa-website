@@ -3361,3 +3361,9 @@ msgstr "Bạn sẽ có những gì?"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr ""
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Tài khoản của bạn được liên kết với một tổ chức. Vui lòng liên hệ với quản trị viên của tổ chức của bạn để được hỗ trợ thay vì thực hiện mua hàng cá nhân."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Tài khoản của bạn được liên kết với một tổ chức, vì vậy bạn không thể kích hoạt mã trực tiếp. Vui lòng liên hệ với quản trị viên của tổ chức của bạn để được truy cập và hỗ trợ thêm."

@@ -286,7 +286,15 @@ function submitGetTokenRequest(type, url, data, email, event, label) {
                 });
                 amplitudeEvent(email, event, label)
                 setLoadingStatus(false);
-                saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type);
+                let is_b2b = response.profile?.organizations? response.profile?.organizations.length > 0: false;
+                if (is_b2b) {
+                    let b2b_notice_message = window.B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE || "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase.";
+                    showLoginMessageModal(type, b2b_notice_message)
+                    setLoadingStatus(false);
+                    return;
+                }
+                let nova_mode = response.profile?.nova_mode || false;
+                saveSessionInfo(response.session_token, response.user_id, response.user_email ? response.user_email : email, type, nova_mode);
                 productAmplitudeEvent(event, label, null, response.user_id)
                 afterLoginCallback();
             } catch (err) {
@@ -356,14 +364,15 @@ function getQueryString() {
     return queryObject;
 }
 
-var saveSessionInfo = function (sessionToken, userId, email, type) {
+var saveSessionInfo = function (sessionToken, userId, email, type, nova_mode=false) {
     window.session_token = sessionToken
     const object = {
         value: sessionToken,
         profile: {
             email: email,
             userId: userId,
-            type: type
+            type: type,
+            nova_mode: nova_mode
         },
         timestamp: new Date().getTime(),
         lead_source: LEAD_SOURCE,
@@ -416,7 +425,20 @@ var getSessionToken = function () {
         return '';
     }
 }
-
+var is_b2b_user = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.organizations) {
+        return object.profile.organizations.length > 0;
+    }
+    return false;
+}
+var is_nova_mode = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.nova_mode) {
+        return object.profile.nova_mode;
+    }
+    return false;
+}
 var getSessionProfile = function () {
     var object = getActiveSession();
     if (object && object.profile) {

@@ -3559,3 +3559,9 @@ msgstr ""
 #, fuzzy
 msgid "product_pricing_title"
 msgstr ""
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Sua conta está associada a uma organização. Por favor, entre em contato com o administrador da sua organização para obter assistência em vez de fazer uma compra individual."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Sua conta está associada a uma organização, portanto, você não pode resgatar um voucher diretamente. Por favor, entre em contato com o administrador da sua organização para obter acesso e mais assistência."

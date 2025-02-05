@@ -38,6 +38,7 @@ var showModal = function () {
         return;
     }
     $("#js-elsa-signup").modal('hide');
+    var session_token = getActiveSession();
     var e = $(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
@@ -49,6 +50,12 @@ var showModal = function () {
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
     if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
+    $('#js-elsa-upgrade').on('shown.bs.modal', function () {
+      let nova_mode = session_token.profile?.nova_mode;
+      if (!nova_mode) {
+        $('.js-classic-user-warning').show();
+      }
+    })
 
     var email = getSessionEmail();
     if (email) {
@@ -61,7 +68,8 @@ var showModal = function () {
 
 var showLoginModal = function () {
     var session_token = getSessionToken();
-    if (!session_token) {
+    var is_b2b =  is_b2b_user();
+    if (!session_token || is_b2b) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
         sendAppsFlyerEvent('login_popup', localStorage.getItem("selected_package") || null );

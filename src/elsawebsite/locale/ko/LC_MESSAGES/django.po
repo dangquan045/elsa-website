@@ -3534,3 +3534,9 @@ msgstr "재미있고 간단한 레슨과 게임"
 
 msgid "inf_nova_hero_btn"
 msgstr "프리미엄 받기"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "귀하의 계정은 조직과 연결되어 있습니다. 개별 구매를 하기보다는 조직의 관리자에게 도움을 요청하십시오."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "귀하의 계정은 조직과 연결되어 있으므로 바우처를 직접 교환할 수 없습니다. 액세스 및 추가 지원을 받으려면 조직의 관리자에게 문의하십시오."
