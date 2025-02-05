@@ -2987,3 +2987,9 @@ msgstr "这对你有什么好处？"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr ""
+
+msgid "b2b_user_cannot_purchase"
+msgstr "您的账户与一个组织相关联。请联系您组织的管理员以获取帮助，而不是进行个人购买。"
+
+msgid "b2b_user_cannot_redeem"
+msgstr "您的账户与一个组织相关联，因此您无法直接兑换代金券。请联系您组织的管理员以获取访问权限和进一步的帮助。"

@@ -2979,3 +2979,9 @@ msgstr "Fun, bite-sized lessons and games"
 
 msgid "inf_nova_hero_btn"
 msgstr "Get Premium"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Your account is associated with an organization, so you cannot redeem a voucher directly. Please contact your organization's administrator for access and further assistance."
