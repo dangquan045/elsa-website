@@ -21,7 +21,7 @@
     <div class="tab-content">
         <div id="menu-1year" class="tab-pane container active">
             <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: center;justify-content: center;row-gap: 24px;flex-direction: row-reverse;">
-                
+                {% if prices.discount_prices.one_year_credit_premium %}
                 <div class="plan-box active-box higlight-pricing-box" {% if LANGUAGE_CODE != 'en' %} style='height:340px' {% endif %}>
                     <div class="row">
                         <div class="col-lg-12  d-flex justify-center">
@@ -45,30 +45,12 @@
                         <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
                     </div>
                 </div>
-                <div class="plan-box"  style="height:300px; box-sizing: border-box;" >
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <p class="plan-duration" style="padding-top: 8px!important;">{% trans 'ELSA Pro' %}</p>
-                        </div>
-                        <div class="col-lg-12 p-0">
-                            <p class="plan-price">
-                                {{ prices.discount_prices.one_year_credit|divisionByMonth:12|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                        </div>
-                        <div class="col-lg-12 ">
-                            <p class="plan-info" style="margin-top: 0.5rem!important;">{% trans 'Billed' %}
-                                {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
-                                {% trans 'annually' %}</p>
-                        </div>
-                        <div class="col-lg-12 p-0">
-                            <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_year_credit" onclick="selectPackageGeneral('one_year_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                        </div>
-                        <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
-                    </div>
-                </div>
-              </div>
+                {% endif %}
+            </div>
         </div>
         <div id="menu-3months" class="tab-pane container fade">
             <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: center;row-gap: 24px; flex-direction: row-reverse;justify-content: center;">
+                {% if prices.discount_prices.three_months_credit_premium %}
                 <div class="plan-box active-box higlight-pricing-box" {% if LANGUAGE_CODE != 'en' %} style='height:340px' {% endif %}>
                     <div class="row">
                         <!--<div class="col-lg-12  d-flex justify-center">
@@ -92,52 +74,13 @@
                         <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
                     </div>
                 </div>
-                <div class="plan-box"  style="height:300px; box-sizing: border-box;" >
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <p class="plan-duration" style="padding-top: 8px!important;">{% trans 'ELSA Pro' %}</p>
-                        </div>
-                        <div class="col-lg-12 p-0">
-                            <p class="plan-price">
-                                {{ prices.discount_prices.three_months_credit|divisionByMonth:3|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                        </div>
-                        <div class="col-lg-12 ">
-                            <p class="plan-info" style="margin-top: 0.5rem!important;">{% trans 'Billed' %}
-                                {{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}
-                                {% trans 'quarterly' %}</p>
-                        </div>
-                        <div class="col-lg-12 p-0">
-                            <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="three_months_credit" onclick="selectPackageGeneral('three_months_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                        </div>
-                        <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
-                    </div>
-                </div>
-                
-              </div>
+                {% endif %}
+            </div>
         </div>
         <div id="menu-1month" class="tab-pane container fade">
             <div class="row" style="margin-top: 44px; display: flex; column-gap: 40px; align-items: center;row-gap: 24px; flex-direction: row-reverse;justify-content: center;">
-                <div class="plan-box"  style="height:300px; box-sizing: border-box;" >
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <p class="plan-duration" style="padding-top: 8px!important;">{% trans 'ELSA Pro' %}</p>
-                        </div>
-                        <div class="col-lg-12 p-0">
-                            <p class="plan-price">
-                                {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}/{% trans 'month' %}</p>
-                        </div>
-                        <div class="col-lg-12 ">
-                            <p class="plan-info" style="margin-top: 0.5rem!important;">{% trans 'Billed' %}
-                                {{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}
-                                {% trans 'monthly' %}</p>
-                        </div>
-                        <div class="col-lg-12 p-0">
-                            <a class="select-plan plan-button-blue btn-cta" href="javascript:;" data-type="one_month_credit" onclick="selectPackageGeneral('one_month_credit')">{% trans 'Start Free 7-Day Trial' %}</a>
-                        </div>
-                        <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
-                    </div>
-                </div>
-                <!-- <div class="plan-box active-box higlight-pricing-box" {% if LANGUAGE_CODE != 'en' %} style='height:340px' {% endif %}>
+                {% if prices.discount_prices.one_month_credit_premium %}
+                <div class="plan-box active-box higlight-pricing-box" {% if LANGUAGE_CODE != 'en' %} style='height:340px' {% endif %}>
                     <div class="row">
                         <div class="col-lg-12  d-flex justify-center">
                             <p class="plan-offer" style="margin-top: -2.7rem!important; margin-bottom: 0;">{% trans 'Best Value' %}</p>
@@ -159,8 +102,9 @@
                         </div>
                         <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
                     </div>
-                </div> -->
-              </div>
+                </div>
+                {% endif %}
+            </div>
         </div>
     </div>
 </section>
