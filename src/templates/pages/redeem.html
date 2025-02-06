@@ -78,6 +78,17 @@
                 margin-bottom: 20px;
             }
         }
+        .classic-user-warning {
+            color: #194702;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .classic-user-warning h3 {
+            font-size: 1.125em;
+            font-weight: 600;
+            color: inherit;
+            margin-bottom: 5px;
+        }
     </style>
     {% if captcha %}
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -116,6 +127,12 @@
                                 <input type="text" class="form-control" name="voucher" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
                             </div>
                             <button class='screen-btn g-recaptcha' data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onSubmit' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
+                            {% if not nova_mode %}
+                            <div class="classic-user-warning">
+                                <h3>🎉 You’re getting an upgrade! 🎉</h3>
+                                <p>ELSA, the world’s most advanced AI tutor, now offers a personalized study plan tailored to your proficiency level, job role and interests, with lessons delivered in your native language. Get real-time feedback on grammar, fluency, and pronunciation to improve faster. Buy now and join millions of learners mastering English communication every day! 🚀</p>
+                            </div>
+                            {% endif %}
                         </form>
                         {% endif %}
                     </div>
