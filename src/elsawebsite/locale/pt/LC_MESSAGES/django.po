@@ -3565,3 +3565,9 @@ msgstr "A sua conta está associada a uma organização. Por favor, entre em con
 
 msgid "b2b_user_cannot_redeem"
 msgstr "A sua conta está associada a uma organização, portanto, não pode resgatar um voucher diretamente. Por favor, entre em contacto com o administrador da sua organização para obter acesso e mais assistência."
+
+msgid "classic_user_warning_message_title"
+msgstr "Você está recebendo uma atualização!"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, o tutor de IA mais avançado do mundo, agora oferece um plano de estudos personalizado adaptado ao seu nível de proficiência, função de trabalho e interesses, com aulas ministradas em seu idioma nativo. Receba feedback em tempo real sobre gramática, fluência e pronúncia para melhorar mais rapidamente. Compre agora e junte-se a milhões de alunos que dominam a comunicação em inglês todos os dias!"

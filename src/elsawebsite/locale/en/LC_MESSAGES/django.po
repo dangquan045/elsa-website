@@ -2985,3 +2985,9 @@ msgstr "Your account is associated with an organization. Please contact your org
 
 msgid "b2b_user_cannot_redeem"
 msgstr "Your account is associated with an organization, so you cannot redeem a voucher directly. Please contact your organization's administrator for access and further assistance."
+
+msgid "classic_user_warning_message_title"
+msgstr "You’re getting an upgrade!"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, the world’s most advanced AI tutor, now offers a personalized study plan tailored to your proficiency level, job role and interests, with lessons delivered in your native language. Get real-time feedback on grammar, fluency, and pronunciation to improve faster. Buy now and join millions of learners mastering English communication every day!"
