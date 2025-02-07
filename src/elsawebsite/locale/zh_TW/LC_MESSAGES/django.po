@@ -3339,3 +3339,9 @@ msgstr "您的帳戶與一個組織相關聯。請聯繫您組織的管理員以
 
 msgid "b2b_user_cannot_redeem"
 msgstr "您的帳戶與一個組織相關聯，因此您無法直接兌換代金券。請聯繫您組織的管理員以獲取訪問權限和進一步的幫助。"
+
+msgid "classic_user_warning_message_title"
+msgstr "您將獲得升級！"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA，全球最先進的AI導師，現在提供根據您的熟練程度、工作角色和興趣量身定制的個性化學習計劃，並以您的母語提供課程。獲得有關語法、流利度和發音的即時反饋，以更快地提高。立即購買並加入每天掌握英語交流的數百萬學習者！"

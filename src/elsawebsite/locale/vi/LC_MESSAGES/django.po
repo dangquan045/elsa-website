@@ -3367,3 +3367,10 @@ msgstr "Tài khoản của bạn được liên kết với một tổ chức. V
 
 msgid "b2b_user_cannot_redeem"
 msgstr "Tài khoản của bạn được liên kết với một tổ chức, vì vậy bạn không thể kích hoạt mã trực tiếp. Vui lòng liên hệ với quản trị viên của tổ chức của bạn để được truy cập và hỗ trợ thêm."
+
+
+msgid "classic_user_warning_message_title"
+msgstr "Bạn sẽ nhận được một bản nâng cấp!"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, huấn luận viên AI tiên tiến nhất thế giới, hiện cung cấp một lộ trình học tập cá nhân hóa phù hợp với trình độ thông thạo, vai trò công việc và sở thích của bạn, với các bài học được cung cấp bằng ngôn ngữ mẹ đẻ. Nhận phản hồi theo thời gian thực về ngữ pháp, sự lưu loát và phát âm để cải thiện nhanh hơn. Mua ngay và tham gia cùng hàng triệu người học đang làm chủ giao tiếp tiếng Anh mỗi ngày!"

@@ -880,6 +880,27 @@ class BasePaymentViewVN(BaseVoucherPayment):
         if not is_upgrade:
             try:
                 voucher_info = voucher_util.wait_for_voucher_info(order_id)
+                # voucher_info = {
+                #     'Transaction_ID': '3360854000516104174_payoo_bef0',
+                #     'membership_type': 'one_year_credit_nova_premium',
+                #     'discount_code': 'VNKOL',
+                #     'voucher': 'VNKOLGU4TGNJQGVRA (one year credit nova premium)',
+                #     'discount_percent': '50',
+                #     'customer_email': 'damthutrang2807@gmail.com',
+                #     'date': '2025-02-07 06:40',
+                #     'package_dict': {
+                #         "one_year_credit_nova_premium": {
+                #             "amount": "1705000",
+                #             "quantity": "1",
+                #             "product_type": "NOVA_PREMIUM",
+                #             "price": "1705000",
+                #             "usd": "67.47",
+                #             "currency": "vnd",
+                #             "vouchers": ["VNKOLGU4TGNJQGVRA"],
+                #             "usd_ratio": "25270"
+                #         }
+                #     }
+                # }
             except:
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
@@ -940,7 +961,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "message": extra_error_message,
                           "email": c_email,
                           "phone": c_phone,
-                          "product_types": product_types,
+                          "product_types": ", ".join(product_types),
                           "package_dict": package_dict,
                           "is_upgrade": is_upgrade,
                       })

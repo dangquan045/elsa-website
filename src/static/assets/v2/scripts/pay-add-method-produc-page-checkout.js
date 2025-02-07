@@ -185,6 +185,14 @@ var showPayErrorAlert = function (message) {
     }, 4000);
 }
 
+var classicUserWarning = function () {
+    var session_token = getActiveSession();
+    let nova_mode = session_token.profile?.nova_mode;
+    if (!nova_mode) {
+        $('.js-classic-user-warning').show();
+    }
+};
+
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
         trackingError({errorMessage: 'Missing login/signup popup'});
@@ -353,5 +361,6 @@ $("document").ready(function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     $(".select-plan").on("click", showLoginModal);
+    classicUserWarning();
 });
 

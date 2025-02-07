@@ -55,7 +55,7 @@ var showModal = function () {
       if (!nova_mode) {
         $('.js-classic-user-warning').show();
       }
-    })
+    });
 
     var email = getSessionEmail();
     if (email) {
