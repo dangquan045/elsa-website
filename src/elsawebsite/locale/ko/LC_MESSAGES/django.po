@@ -3540,3 +3540,9 @@ msgstr "귀하의 계정은 조직과 연결되어 있습니다. 개별 구매�
 
 msgid "b2b_user_cannot_redeem"
 msgstr "귀하의 계정은 조직과 연결되어 있으므로 바우처를 직접 교환할 수 없습니다. 액세스 및 추가 지원을 받으려면 조직의 관리자에게 문의하십시오."
+
+msgid "classic_user_warning_message_title"
+msgstr "업그레이드가 진행 중입니다!"
+
+msgid "classic_user_warning_message_content"
+msgstr "세계에서 가장 진보된 AI 튜터인 ELSA가 이제 당신의 숙련도 수준, 직무 역할 및 관심사에 맞춘 맞춤형 학습 계획을 제공합니다. 모국어로 제공되는 수업과 문법, 유창성, 발음에 대한 실시간 피드백을 통해 더 빠르게 향상하세요. 지금 구매하고 매일 영어 소통을 마스터하는 수백만 명의 학습자에 합류하세요!"

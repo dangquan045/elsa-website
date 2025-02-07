@@ -71,6 +71,10 @@
             font-size: 17px;
             padding: 0 5px;
         }
+        .benefits {
+            color: #444;
+            text-align: left;
+        }
 
         @media (max-width: 415px) {
             .top-content .text h1 {
@@ -144,36 +148,34 @@
                                 {% endif %}
                             </strong>
                         </h1>
-                        <h3 style="color:black">
+                        <h3 style="color:#2f7722;text-align: left;">
                             {% if country == 'VN' %}
-                                Bạn đã kích hoạt mã thành công.
+                            Bạn vừa kích hoạt gói học phiên bản mới nhất của ELSA Speak - phiên bản  mới nhất này sẽ khác với phiên bản bạn dùng trước đây - Được cập nhật những tính năng mới nhất sau đây:
                             {% else %}
                                 You have successfully redeemed your code.
                             {% endif %}
                         </h3>
-                        <h3 style="color:black">
-                            {% if country == 'VN' %}
-                                Hãy bắt đầu học trên ứng dụng ELSA Speak
-                            {% else %}
-                                Let's go back to the app and start learning!
-                            {% endif %}
-                        </h3>
+                        <ul class="benefits">
+                            <li>Lộ trình học cá nhân hoá</li>
+                            <li>Xây dựng các bài học dưới dạng Trò chơi</li>
+                            <li>Lựa chọn giọng điệu và khẩu âm</li>
+                            <li>Chế độ gia sư song ngữ</li>
+                            <li>Phản hồi nâng cao</li>
+                            <li>Truy cập Speech Analyzer Web</li>
+                            <li>Theo dõi tiến độ</li>
+                            <li>Truy cập các Khóa học cấp chứng chỉ</li>
+                            <li>Đóng vai không giới hạn cùng ELSA AI</li>
+                        </ul>
                         <h3><small style="color: black;">
                             {% if country == 'VN' %}
-                                (Có thể sẽ mất một lúc để số ngày sử dụng 
-                                {% if 'PREMIUM' in product_type %}
-                                Premium
-                                {% else %}
-                                Pro 
-                                {% endif %}
-                                hiển thị trong tài khoản của bạn)
+                                (Có thể sẽ mất một lúc để số ngày sử dụng Premium hiển thị trong tài khoản của bạn)
                             {% else %}
                                 (It may take a few moments for the credit to reflect in your account)
                             {% endif %}
                         </small></h3>
                         <h3 style="color: yellowgreen;">
                             {% if country == 'VN' %}
-                                Chú ý: Nếu bạn đã đang đăng ký ELSA Pro/Premium trên iTunes, vui lòng hủy đăng ký để không bị trừ tiền cho chu kỳ thanh toán kế tiếp bởi Apple.
+                            Chú ý: Nếu bạn đã đang đăng ký ELSA Pro/Premium trên iTunes, vui lòng hủy đăng ký để không bị trừ tiền cho chu kỳ thanh toán kế tiếp bởi Apple.
                             {% else %}
                                 Important: If you are subscribing to ELSA Pro on iTunes, please cancel your subscription on iTunes to avoid being charged for auto renewal by Apple.
                             {% endif %}

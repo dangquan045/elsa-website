@@ -3525,3 +3525,9 @@ msgstr "Votre compte est associé à une organisation. Veuillez contacter l'admi
 
 msgid "b2b_user_cannot_redeem"
 msgstr "Votre compte est associé à une organisation, vous ne pouvez donc pas échanger un bon directement. Veuillez contacter l'administrateur de votre organisation pour obtenir un accès et une assistance supplémentaire."
+
+msgid "classic_user_warning_message_title"
+msgstr "Vous bénéficiez d'une mise à niveau !"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, le tuteur IA le plus avancé au monde, propose désormais un plan d'étude personnalisé adapté à votre niveau de compétence, votre rôle professionnel et vos intérêts, avec des leçons dispensées dans votre langue maternelle. Recevez des commentaires en temps réel sur la grammaire, la fluidité et la prononciation pour progresser plus rapidement. Achetez maintenant et rejoignez des millions d'apprenants maîtrisant la communication en anglais chaque jour !"

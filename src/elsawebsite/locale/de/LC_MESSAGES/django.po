@@ -3337,3 +3337,9 @@ msgstr "Ihr Konto ist mit einer Organisation verknüpft. Bitte wenden Sie sich a
 
 msgid "b2b_user_cannot_redeem"
 msgstr "Ihr Konto ist mit einer Organisation verknüpft, daher können Sie keinen Gutschein direkt einlösen. Bitte wenden Sie sich an den Administrator Ihrer Organisation, um Zugang und weitere Unterstützung zu erhalten."
+
+msgid "classic_user_warning_message_title"
+msgstr "Sie erhalten ein Upgrade!"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, der fortschrittlichste KI-Tutor der Welt, bietet jetzt einen personalisierten Studienplan, der auf Ihr Sprachniveau, Ihre Berufsrolle und Interessen zugeschnitten ist, mit Lektionen in Ihrer Muttersprache. Erhalten Sie Echtzeit-Feedback zu Grammatik, Flüssigkeit und Aussprache, um schneller Fortschritte zu machen. Kaufen Sie jetzt und schließen Sie sich Millionen von Lernenden an, die jeden Tag die englische Kommunikation meistern!"
