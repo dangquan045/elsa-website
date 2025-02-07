@@ -3461,6 +3461,9 @@ msgstr "Apa keuntungan bagi Anda?"
 msgid "Why this deal is perfect for you?"
 msgstr ""
 
+msgid "inf_nova_hero_btn"
+msgstr "Dapatkan Premium"
+
 msgid "b2b_user_cannot_purchase"
 msgstr "Akun Anda terhubung dengan organisasi. Silakan hubungi administrator organisasi Anda untuk mendapatkan bantuan daripada melakukan pembelian individu."
 

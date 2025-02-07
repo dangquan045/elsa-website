@@ -3270,9 +3270,8 @@ msgstr "Elige tu plan"
 msgid "product_pricing_subtitle"
 msgstr ""
 
-#, fuzzy
 msgid "inf_nova_hero_title"
-msgstr ""
+msgstr "Tu entrenador de IA siempre disponible"
 
 msgid "inf_nova_hero_point1"
 msgstr "Obtén comentarios instantáneos"
@@ -3283,9 +3282,8 @@ msgstr "Practica conversaciones reales con nuestra IA"
 msgid "inf_nova_hero_point3"
 msgstr "Lecciones y juegos divertidos y breves"
 
-#, fuzzy
 msgid "inf_nova_hero_btn"
-msgstr ""
+msgstr "Obtener Premium"
 
 
 msgid "b2b_user_cannot_purchase"

@@ -1712,7 +1712,7 @@ msgstr "Phiếu giảm giá <b>%(coupon_price)s </b> đã được áp dụng ch
 " Đổi quà trước khi hết hạn sau ..."
 
 msgid "off"
-msgstr "tắt"
+msgstr "off"
 
 msgid "SELECT"
 msgstr "CHỌN"
@@ -3361,6 +3361,66 @@ msgstr "Bạn sẽ có những gì?"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr ""
+
+msgid "hyper_personalized_learning_path"
+msgstr "Lộ trình học cá nhân hoá"
+
+msgid "hyper_personalized_learning_path_subtitle"
+msgstr "Xây dựng một kế hoạch học tập phù hợp và chỉ dành riêng cho bạn"
+
+msgid "hyper_personalized_learning_path_desc"
+msgstr "Các câu hỏi đầu vào giúp hệ thống phân tích và tạo lộ trình học riêng biệt cho mỗi người, nâng cao khả năng giao tiếp thực tế nhanh chóng và hiệu quả"
+
+msgid "learn_with_fun_and_interactive_games"
+msgstr "Xây dựng các bài học dưới dạng Trò chơi"
+
+msgid "learn_with_fun_and_interactive_games_subtitle"
+msgstr "Biến việc học thành những trò chơi thú vị"
+
+msgid "learn_with_fun_and_interactive_games_desc"
+msgstr "Các bài học được thiết kế dưới dạng trò chơi tương tác có điểm số, cấp độ và bảng thành tích, giúp việc học trở nên thú vị và không còn khô khan, từ đó tạo ra một môi trường học tập đầy động lực và hứng thú."
+
+msgid "choose_your_accent_and_speaking_style"
+msgstr "Lựa chọn giọng điệu và khẩu âm"
+
+msgid "choose_your_accent_and_speaking_style_subtitle"
+msgstr "Học với giọng điệu phù hợp do chính bạn lựa chọn"
+
+msgid "choose_your_accent_and_speaking_style_desc"
+msgstr "Bạn có thể chọn khẩu âm theo quốc gia, giới tính và âm điệu, giúp bạn làm quen với nhiều kiểu phát âm khác nhau, từ Mỹ, Anh, Úc đến các âm điệu và giọng nam/nữ, mang lại trải nghiệm học linh hoạt và phù hợp với nhu cầu của từng người."
+
+msgid "bilingual_ai_tutor"
+msgstr "Chế độ gia sư song ngữ"
+
+msgid "bilingual_ai_tutor_subtitle"
+msgstr "Dễ dàng học tiếng Anh với ngôn ngữ mẹ đẻ"
+
+msgid "bilingual_ai_tutor_desc"
+msgstr "ELSA cung cấp chế độ gia sư song ngữ, giúp bạn học tiếng Anh dễ dàng hơn bằng cách giảng giải các bài học bằng ngôn ngữ mẹ đẻ, hỗ trợ bạn hiểu các khái niệm phức tạp và làm quen với tiếng Anh một cách tự tin ngay từ những bước đầu."
+
+msgid "real_time_feedback_to_track_your_growth"
+msgstr "Giao tiếp thực tế và phản hồi chi tiết"
+
+msgid "real_time_feedback_to_track_your_growth_subtitle"
+msgstr "Đặt trọng tâm vào giao tiếp thực tế"
+
+msgid "real_time_feedback_to_track_your_growth_desc"
+msgstr "Mỗi bài học trong ELSA được thiết kế với mục tiêu giao tiếp cụ thể và rõ ràng, giúp bạn phát triển khả năng đối thoại trong các tình huống thực tế. Phản hồi chi tiết sau mỗi cuộc trò chuyện sẽ giúp bạn nhận diện và cải thiện các lỗi phát âm."
+
+msgid "inf_nova_hero_title"
+msgstr "Huấn luyện viên AI luôn sẵn sàng"
+
+msgid "inf_nova_hero_point1"
+msgstr "Phản hồi theo thời gian thực"
+
+msgid "inf_nova_hero_point2"
+msgstr "Cuộc trò chuyện do AI điều khiển"
+
+msgid "inf_nova_hero_point3"
+msgstr "Bài học nhỏ và trò chơi tương tác"
+
+msgid "inf_nova_hero_btn"
+msgstr "Nhận Premium"
 
 msgid "b2b_user_cannot_purchase"
 msgstr "Tài khoản của bạn được liên kết với một tổ chức. Vui lòng liên hệ với quản trị viên của tổ chức của bạn để được hỗ trợ thay vì thực hiện mua hàng cá nhân."

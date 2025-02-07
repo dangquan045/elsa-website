@@ -3560,6 +3560,21 @@ msgstr ""
 msgid "product_pricing_title"
 msgstr ""
 
+msgid "inf_nova_hero_title"
+msgstr "Seu treinador de IA sempre disponível"
+
+msgid "inf_nova_hero_point1"
+msgstr "Obtenha feedback instantâneo"
+
+msgid "inf_nova_hero_point2"
+msgstr "Pratique conversas reais com a nossa IA"
+
+msgid "inf_nova_hero_point3"
+msgstr "Aulas e jogos divertidos e pequenos"
+
+msgid "inf_nova_hero_btn"
+msgstr "Obter Premium"
+
 msgid "b2b_user_cannot_purchase"
 msgstr "A sua conta está associada a uma organização. Por favor, entre em contacto com o administrador da sua organização para obter assistência em vez de fazer uma compra individual."
 
