@@ -3430,7 +3430,7 @@ msgstr "Tài khoản của bạn được liên kết với một tổ chức, v
 
 
 msgid "classic_user_warning_message_title"
-msgstr "Bạn sẽ nhận được một bản nâng cấp!"
+msgstr "Bạn sắp được nâng cấp!"
 
 msgid "classic_user_warning_message_content"
-msgstr "ELSA, huấn luận viên AI tiên tiến nhất thế giới, hiện cung cấp một lộ trình học tập cá nhân hóa phù hợp với trình độ thông thạo, vai trò công việc và sở thích của bạn, với các bài học được cung cấp bằng ngôn ngữ mẹ đẻ. Nhận phản hồi theo thời gian thực về ngữ pháp, sự lưu loát và phát âm để cải thiện nhanh hơn. Mua ngay và tham gia cùng hàng triệu người học đang làm chủ giao tiếp tiếng Anh mỗi ngày!"
+msgstr "ELSA – gia sư AI hàng đầu thế giới – giờ đây mang đến kế hoạch học tập cá nhân hóa hoàn toàn theo trình độ, công việc và sở thích của bạn. Học dễ dàng hơn với các bài giảng bằng ngôn ngữ mẹ đẻ, đồng thời nhận phản hồi tức thì về ngữ pháp, độ trôi chảy và phát âm để cải thiện nhanh chóng.<br>Mua ngay và cùng hàng triệu người dùng tự tin làm chủ tiếng Anh mỗi ngày!"
