@@ -603,6 +603,7 @@ async function update_email(session_token, email) {
         }
     });
 }
+
 function callWebApi(type, url, data, email, event, label) {
     $.ajax({
         type: "POST",
@@ -623,8 +624,7 @@ function callWebApi(type, url, data, email, event, label) {
                 if(_email) $('#email').val(_email);
                 amplitudeEvent(_email, event, label)
                 setLoadingStatus(false);
-                let is_b2b = response.profile?.organizations? response.profile?.organizations.length > 0: false;
-                if (is_b2b) {
+                if (response.profile?.is_b2b_user) {
                     let b2b_notice_message = window.B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE || "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase.";
                     showLoginMessageModal(type, b2b_notice_message)
                     setLoadingStatus(false);
@@ -743,8 +743,7 @@ function callBackendApi(type, url, data, email, event, label) {
 function handleBE2xx(response, type, data, email, event, label) {
     let _email = response.profile?.email || '';
     let user_id = response.profile?.external_id || '';
-    let is_b2b = response.profile?.organizations? response.profile?.organizations.length > 0: false;
-    if (is_b2b) {
+    if (response.profile?.is_b2b_user) {
         let b2b_notice_message = window.B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE || "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase.";
         showLoginMessageModal(type, b2b_notice_message)
         setLoadingStatus(false);
@@ -1026,8 +1025,8 @@ var getSessionToken = function () {
 }
 var is_b2b_user = function () {
     var object = getActiveSession();
-    if (object && object.profile && object.profile.organizations) {
-        return object.profile.organizations.length > 0;
+    if (object && object.profile && object.profile.is_b2b_user) {
+        return object.profile.is_b2b_user;
     }
     return false;
 }

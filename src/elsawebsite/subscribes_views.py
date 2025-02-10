@@ -139,7 +139,7 @@ class ProcessView(BaseLandingView):
                 logger.warning('Login return empty session')
                 return redirect('subscribes-process')
             profile = data.get('profile', {})
-            is_b2b = len(profile.get('organizations', [])) > 0
+            is_b2b = profile.get('is_b2b_user', False)
             nova_mode = profile.get('nova_mode', False)
             session_context = {"server": server, "session_token": session_token, "is_b2b": is_b2b, "nova_mode": nova_mode}
             return self.after_login(request, template=template_redeem, context=session_context)

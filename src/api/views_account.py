@@ -207,8 +207,6 @@ class LoginView(View):
                     if user and user.get('email'):
                         user_email = user['email']
                         res['profile']['email'] = user_email
-                    if user and user.get('organizations') and not res['profile'].get('organizations'):
-                        res['profile']['organizations'] = user['organizations']
                 if not user_email:
                     msg = build_message(function_name='login_api_post', step_purpose='get user email')
                     ELSALog().warning(msg, extra={'message': 'No available email', 'external_id': external_id})
