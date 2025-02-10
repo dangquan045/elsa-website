@@ -516,7 +516,7 @@
             <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
                 <div class="flex flex-column gap-16">
                     <p class="black text list-item m-0 mx-16 qr-text none" id="premium-qr-text">
-                        {% blocktrans %}To practice with <b>ELSA AI</b>, scan the QR code.{% endblocktrans %}
+                        Start using ELSA Speak: scan the QR code or download the app
                     </p>
                     <p class="black text list-item m-0 mx-16 qr-text none" id="pro-qr-text">
                         {% blocktrans %}To practice English, scan the QR code.{% endblocktrans %}
@@ -528,7 +528,7 @@
                         {% blocktrans %}To practice English, click this button.{% endblocktrans %}
                     </p>
                     <p class="black text list-item m-0 mx-16">
-                        {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
+                        {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=EBskKg8-Mkw" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
                     </p>
                 </div>
                 <div id="QRcode1">
@@ -551,13 +551,17 @@
                 </a>
             </div>
         </div>
-        <p class="light-black text m-0 mt-24 center-mb">
-            {% blocktrans %}Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank" class="blue decoration-none">
-                see the instruction here.</a>{% endblocktrans %}
-        </p>
-        <p class="orange text-small italic m-0 mt-8 center-mb">
+        <div class="orange text-small italic m-0 mt-8">
+            <p style="margin-bottom: 5px;">If your account has not been upgraded successfully please make sure to:</p>
+            <ol style="margin-top: 0;">
+                <li>Delete and download again ELSA Speak app</li>
+                <li>Log in with your account.</li>
+            </ol>
+            <p>More instructions <a href="http://elsaspeak.com/en/faqs2/" target="_blank" style="color: #3e3ed8;">here</a></p>
+        </div>
+        <!-- <p class="orange text-small italic m-0 mt-8 center-mb">
             {% trans '*If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
-        </p>
+        </p> -->
     </div>
     {% include "pieces/loader.html" %}
     
@@ -976,12 +980,13 @@
                             } else {
                                 $('.voucher-redeem').show();
                             }
-                            if(data.product_type == 'ai_role_play_sa') 
+                            if(data.product_type == 'ai_role_play_sa') {
                                 showConversationBundleThankYouPage();
-                            else if (data.product_type == 'premium') 
+                            } else if (data.product_type.includes('premium')) {
                                 showPremiumThankYouPage();
-                            else if (data.product_type == 'elsa_pro') 
+                            } else if (data.product_type == 'elsa_pro') {
                                 showProThankYouPage();
+                            }
                         } else if (data.status == 'inactive' || data.status == 'failed') {
                             $('.not-create-yet').show();
                             $('.center-image-1').hide();
@@ -1009,6 +1014,7 @@
                 $('.not-create-yet').show();
                 $('.center-image-1').hide();
                 $('.download-below-content').hide();
+                stopLoadingL();
             }
         };
 
@@ -1037,12 +1043,13 @@
                             stopLoadingL();
                         } else {
                             $('.voucher-not-created').show();
-                            if(data.product_type == 'ai_role_play_sa') 
+                            if(data.product_type == 'ai_role_play_sa') {
                                 showConversationBundleThankYouPage();
-                            else if (data.product_type == 'premium') 
+                            } else if (data.product_type.includes('premium')) {
                                 showPremiumThankYouPage();
-                            else if (data.product_type == 'elsa_pro') 
+                            } else if (data.product_type == 'elsa_pro') {
                                 showProThankYouPage();
+                            }
                             // $('.loadersmall').show();
                             is_premium = data.product_type == 'premium';
                             var amt = data.first_cycle_amount ? data.first_cycle_amount: (data.amount ? data.amount: data.price);
