@@ -282,7 +282,7 @@ class StripeSubNotify(BaseStripePayment):
         subject, template = '', ''
         mapp = {
             'premium': 'ELSA Premium',
-            'nova_premium': 'ELSA NOVA Premium',
+            'nova_premium': 'ELSA Premium',
             'elsa_pro': 'ELSA Pro',
             'elsa_speak': 'ELSA Pro',
             'speech_analyzer': 'Speech Analyzer',
@@ -292,13 +292,13 @@ class StripeSubNotify(BaseStripePayment):
         }
         if event == 'TrialStarted':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
-            if product_type == 'premium' or product_type == 'nova_premium':
+            if 'premium' in product_type:
                 template = 'stripe-purchase/premium-trial'
             else:
                 template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
-            if product_type == 'premium' or product_type == 'nova_premium':
+            if 'premium' in product_type:
                 template = 'stripe-purchase/premium-sub'
             elif product_type == 'ai_role_play_sa':
                 template = 'stripe-purchase/cb'
