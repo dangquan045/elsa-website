@@ -88,7 +88,7 @@
                                     {% if row.method == 'id2cp2' and value.respCode == '4093' %}
                                     <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-method="id2cp2" data-currency="IDR" href="javascript:;">Re-run</a>
                                     {% endif %}
-                                    {% if row.method == '2cp2' and value.respCode == '4093' %}
+                                    {% if row.method == '2cp2' %}
                                     <a class="btn btn-warning" data-toggle="modal" data-target="#rerun-2c2p" data-order_id="{{ row.tx }}" data-amount="{{ value.amount|floatformat:1 }}" data-method="2cp2" data-currency="THB" href="javascript:;">Re-run</a>
                                     {% endif %}
                                 </td>
