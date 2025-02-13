@@ -368,6 +368,7 @@
     const prices = {{ prices_json }};
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code|default:''}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'jp'}}";
     var pageId = "{{page_id|default:''|safe}}";
