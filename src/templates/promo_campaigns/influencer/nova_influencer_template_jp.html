@@ -346,6 +346,17 @@
         .no-discount {
             padding: 19px 0 !important;
         }
+        .classic-user-warning {
+            display: none;
+            margin-bottom: 20px;
+            color: #da2121;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .classic-user-warning h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
     </style>
 {% endblock %}
 
@@ -424,6 +435,10 @@
                     <i class="elsa-icon icon-close"></i>
                 </button>
                 <div class="elsa-upgrade-container">
+                    <div class="classic-user-warning js-classic-user-warning">
+                        <h3>🎉 You’re getting an upgrade! 🎉</h3>
+                        <p>ELSA, the world’s most advanced AI tutor, now offers a personalized study plan tailored to your proficiency level, job role and interests, with lessons delivered in your native language. Get real-time feedback on grammar, fluency, and pronunciation to improve faster. Buy now and join millions of learners mastering English communication every day! 🚀</p>
+                    </div>
                     <div class="elsa-payment-method">
                         <div class="label">
                             <label for="card-element" id="sub-title-label">{% trans 'Select a plan' %}</label>
