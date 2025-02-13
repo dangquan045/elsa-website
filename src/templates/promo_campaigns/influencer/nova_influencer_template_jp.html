@@ -375,6 +375,8 @@
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'jp'}}";
     var pageId = "{{page_id|default:''|safe}}";
     var country = "{{country|default:'US'}}";
+    const urlParams = new URLSearchParams(window.location.search);
+    LEAD_SOURCE = urlParams.get('lead_source');
 </script>
 <!-- Modal Login-->
 
