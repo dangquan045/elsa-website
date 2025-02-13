@@ -368,15 +368,10 @@
     const prices = {{ prices_json }};
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
-    var DISCOUNT_CODE = "{{discount_code|default:''}}";
-    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
-    var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'jp'}}";
     var pageId = "{{page_id|default:''|safe}}";
     var country = "{{country|default:'US'}}";
-    const urlParams = new URLSearchParams(window.location.search);
-    LEAD_SOURCE = urlParams.get('lead_source');
 </script>
 <!-- Modal Login-->
 
@@ -626,7 +621,7 @@
 </div>
 
 <script type="text/javascript">
-    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
+    let LEAD_SOURCE = "{{lead_source|safe|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
     var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var labelPackage = {
@@ -637,6 +632,8 @@
         'two_years_credit': 'ELSA Pro - 2 Year',
         'lifetime_membership': 'Lifetime'
     }
+    const urlParams = new URLSearchParams(window.location.search);
+    LEAD_SOURCE = urlParams.get('lead_source');
 
     var optionElements = {};
 
