@@ -49,7 +49,7 @@ def render_login_template(request, context={}, status=200):
                                                       'signup_url': signup_api()}, status=status)
 
 
-def redeem(request, voucher, user_ip, session_token, country=''):
+def redeem(request, voucher, user_ip, session_token, country='', is_b2b=False, nova_mode=False):
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
         'GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY': settings.GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY,
@@ -64,7 +64,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     if not session_token:
         return render_login_template(request, {'error': ugettext_lazy('Session expired, please login again!'),
                        'captcha_invalid': ugettext_lazy('Invalid captcha')})
-    session_context = {"server": server, "session_token": session_token,
+    session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                        'captcha_invalid': ugettext_lazy('Invalid captcha'),
                        **captcha_context}
     if not voucher:
@@ -295,16 +295,19 @@ class LoginView(View):
         logger.warning(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
-                session_token = json.loads(response.text)['session']
-                print(session_token)
+                data = json.loads(response.text)
+                session_token = data['session']
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
                     return redirect('login')
-                session_context = {"server": server, "session_token": session_token,
+                profile = data.get('profile', {})
+                is_b2b = profile.get('is_b2b_user', False)
+                nova_mode = profile.get('nova_mode', False)
+                session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
                 if voucher != "":
-                    return redeem(request, voucher, user_ip, session_token, country=country)
+                    return redeem(request, voucher, user_ip, session_token, country=country, is_b2b=is_b2b, nova_mode=nova_mode)
                 # render redeem form after login
                 return render(request, template_redeem, {**session_context, **self.captcha_context})
             except:
@@ -382,9 +385,11 @@ class RedeemVoucherView(LoginView):
         # Params to post to user server
         session_token = request.POST.get('session_token')
         voucher = request.POST.get('voucher')
+        is_b2b = request.POST.get('is_b2b', 'false').lower() == 'true'
+        nova_mode = request.POST.get('nova_mode', 'false').lower() == 'true'
         user_ip = real_ip(request)
         country = get_ip(request)
-        return redeem(request, voucher, user_ip, session_token, country=country)
+        return redeem(request, voucher, user_ip, session_token, country=country, is_b2b=is_b2b, nova_mode=nova_mode)
 
 
 # class RedeemVoucherVNView(RedeemVoucherView):
@@ -475,11 +480,15 @@ class SignUp(LoginView):
             logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
             # get session token to pass to voucher
             try:
-                session_token = json.loads(login_response.text)['session']
+                data = json.loads(response.text)
+                session_token = data['session']
                 if session_token.strip() == '':
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')
-                session_context = {"server": server, "session_token": session_token,
+                profile = data.get('profile', {})
+                is_b2b = profile.get('is_b2b_user', False)
+                nova_mode = profile.get('nova_mode', False)
+                session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
                 # if country == 'VN':
                 #     session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
@@ -493,11 +502,15 @@ class SignUp(LoginView):
         elif response.status_code in (200, 204):
              # get session token to pass to voucher
             try:
-                session_token = json.loads(response.text)['session']
+                data = json.loads(response.text)
+                session_token = data['session']
                 if session_token.strip() == '':
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')
-                session_context = {"server": server, "session_token": session_token,
+                profile = data.get('profile', {})
+                is_b2b = profile.get('is_b2b_user', False)
+                nova_mode = profile.get('nova_mode', False)
+                session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
                 # if country == 'VN':
                 #     session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'

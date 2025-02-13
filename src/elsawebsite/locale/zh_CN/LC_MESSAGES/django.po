@@ -2987,3 +2987,15 @@ msgstr "这对你有什么好处？"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr ""
+
+msgid "b2b_user_cannot_purchase"
+msgstr "您的账户与一个组织相关联。请联系您组织的管理员以获取帮助，而不是进行个人购买。"
+
+msgid "b2b_user_cannot_redeem"
+msgstr "您的账户与一个组织相关联，因此您无法直接兑换代金券。请联系您组织的管理员以获取访问权限和进一步的帮助。"
+
+msgid "classic_user_warning_message_title"
+msgstr "您正在获得升级！"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA，全球最先进的AI导师，现在提供根据您的熟练程度、工作角色和兴趣量身定制的个性化学习计划，并以您的母语提供课程。获得有关语法、流利度和发音的实时反馈，以更快地提高。立即购买并加入每天掌握英语交流的数百万学习者！"

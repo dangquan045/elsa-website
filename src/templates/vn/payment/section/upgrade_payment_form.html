@@ -156,6 +156,17 @@
         background-color: #e9ecef00;
         opacity: 1;
     }
+    .classic-user-warning {
+        display: none;
+        margin-bottom: 20px;
+        color: #da2121;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    .classic-user-warning h3 {
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
 
     @media (max-width: 575px) {
         .card-box {
@@ -228,6 +239,10 @@
                     <i class="elsa-icon icon-close"></i>
                 </button>
                 <div class="elsa-upgrade-container">
+                    <div class="classic-user-warning js-classic-user-warning">
+                        <h3>🎉 {% trans "classic_user_warning_message_title" %} 🎉</h3>
+                        <p>{% trans "classic_user_warning_message_content" %} 🚀</p>
+                    </div>
                     <div class="elsa-plan-chooser row" id="js-elsa-plan-summary">
                         <div class="col-12">
                         {% for membership in prices.base_prices %}

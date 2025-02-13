@@ -603,6 +603,7 @@ async function update_email(session_token, email) {
         }
     });
 }
+
 function callWebApi(type, url, data, email, event, label) {
     $.ajax({
         type: "POST",
@@ -623,7 +624,14 @@ function callWebApi(type, url, data, email, event, label) {
                 if(_email) $('#email').val(_email);
                 amplitudeEvent(_email, event, label)
                 setLoadingStatus(false);
-                saveSessionInfo(response.session_token, response.user_id, _email, type);
+                if (response.profile?.is_b2b_user) {
+                    let b2b_notice_message = window.B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE || "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase.";
+                    showLoginMessageModal(type, b2b_notice_message)
+                    setLoadingStatus(false);
+                    return;
+                }
+                let nova_mode = response.profile?.nova_mode || false;
+                saveSessionInfo(response.session_token, response.user_id, _email, type, nova_mode);
                 productAmplitudeEvent(event, label, null, response.user_id)
                 sendSuccessEvent(type, response.user_id, label);
                 afterLoginCallback();
@@ -735,6 +743,13 @@ function callBackendApi(type, url, data, email, event, label) {
 function handleBE2xx(response, type, data, email, event, label) {
     let _email = response.profile?.email || '';
     let user_id = response.profile?.external_id || '';
+    if (response.profile?.is_b2b_user) {
+        let b2b_notice_message = window.B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE || "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase.";
+        showLoginMessageModal(type, b2b_notice_message)
+        setLoadingStatus(false);
+        return;
+    }
+    let nova_mode = response.profile?.nova_mode;
     try {
         sendSuccessEvent(type, user_id, label);
     } catch (error) {
@@ -757,7 +772,7 @@ function handleBE2xx(response, type, data, email, event, label) {
             _email = data.email
         }
         if(_email) $('#email').val(_email);
-        saveSessionInfo(response.session, user_id, _email, type);
+        saveSessionInfo(response.session, user_id, _email, type, nova_mode);
         try {
             amplitudeEvent(_email, event, label)
             productAmplitudeEvent(event, label, null, user_id)
@@ -947,14 +962,15 @@ function getQueryString() {
     return queryObject;
 }
 
-var saveSessionInfo = function (sessionToken, userId, email, type) {
+var saveSessionInfo = function (sessionToken, userId, email, type, nova_mode = false) {
     window.session_token = sessionToken
     const object = {
         value: sessionToken,
         profile: {
             email: email,
             userId: userId,
-            type: type
+            type: type,
+            nova_mode: nova_mode
         },
         timestamp: new Date().getTime(),
         lead_source: LEAD_SOURCE,
@@ -1007,7 +1023,20 @@ var getSessionToken = function () {
         return '';
     }
 }
-
+var is_b2b_user = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.is_b2b_user) {
+        return object.profile.is_b2b_user;
+    }
+    return false;
+}
+var is_nova_mode = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.nova_mode) {
+        return object.profile.nova_mode;
+    }
+    return false;
+}
 var getSessionProfile = function () {
     var object = getActiveSession();
     if (object && object.profile) {

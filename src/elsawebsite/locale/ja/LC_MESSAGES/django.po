@@ -3547,3 +3547,15 @@ msgstr "楽しくて一口サイズのレッスンとゲーム"
 
 msgid "inf_nova_hero_btn"
 msgstr "プレミアムを取得"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "あなたのアカウントは組織に関連付けられています。個別に購入するのではなく、組織の管理者に連絡してサポートを受けてください。"
+
+msgid "b2b_user_cannot_redeem"
+msgstr "あなたのアカウントは組織に関連付けられているため、直接バウチャーを引き換えることはできません。アクセスとさらなるサポートを得るには、組織の管理者に連絡してください。"
+
+msgid "classic_user_warning_message_title"
+msgstr "アップグレードを受けています！"
+
+msgid "classic_user_warning_message_content"
+msgstr "世界で最も進んだAIチューターであるELSAは、あなたの熟練度、職務、興味に合わせた個別の学習プランを提供し、母国語でのレッスンを行います。文法、流暢さ、発音に関するリアルタイムのフィードバックを受けて、より速く上達しましょう。今すぐ購入して、毎日英語コミュニケーションをマスターしている何百万もの学習者に参加しましょう！"
