@@ -741,7 +741,7 @@ class StripeNotify(BaseStripePayment):
                         'ai_role_play': 'AI Role Play',
                         'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
                     }
-                    if 'lifetime' in package_name.lower():
+                    if 'lifetime' in membership:
                         subject = f'Lifetime Access Granted: Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
                         template = 'stripe-purchase/pro-lifetime'
                     else:
@@ -761,6 +761,7 @@ class StripeNotify(BaseStripePayment):
                                                **{
                                                'product_type': product_type,
                                                'package_name': package_name,
+                                               'membership': membership,
                                                'start_date': alternative_start_date.strftime("%B %d, %Y"),
                                                'end_date': alternative_end_date.strftime("%B %d, %Y")
                                            })
