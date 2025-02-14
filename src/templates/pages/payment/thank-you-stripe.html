@@ -60,6 +60,11 @@
             margin: 30px 60px 30px 0px;
         }
 
+        .wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
         .center-text {
             font-size: 40px;
             line-height: 60px;
@@ -497,71 +502,69 @@
     </div>
 
     <!--new thank you page-->
-    <div id="payment_redirect" class="flex flex-column align-center px-16 none">
-        <div class="flex w-100 justify-around justify-space-between-mb">
-            <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
-            <a href="/en/profile" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M18.7071 6.70711C19.0976 6.31658 19.0976 5.68342 18.7071 5.29289C18.3166 4.90237 17.6834 4.90237 17.2929 5.29289L12 10.5858L6.70711 5.29289C6.31658 4.90237 5.68342 4.90237 5.29289 5.29289C4.90237 5.68342 4.90237 6.31658 5.29289 6.70711L10.5858 12L5.29289 17.2929C4.90237 17.6834 4.90237 18.3166 5.29289 18.7071C5.68342 19.0976 6.31658 19.0976 6.70711 18.7071L12 13.4142L17.2929 18.7071C17.6834 19.0976 18.3166 19.0976 18.7071 18.7071C19.0976 18.3166 19.0976 17.6834 18.7071 17.2929L13.4142 12L18.7071 6.70711Z" fill="#8F8EA1"/>
-                </svg>
-            </a>
-        </div>
-        <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img" id="payment_success">
-        <img src="{% static "assets/v2/images/pro_payment_success.svg" %}" alt="success" class="success-img none" id="pro_payment_success">
-        <h1 id="proLT-CB" class="success-text px-title none">{% blocktrans %}Let's advance your English speaking skills
-            with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
-        <h1 id="free-pre" class="success-text none">{% trans 'Thank you for joining ELSA Premium' %}</h1>
-        <h1 id="free-pro" class="success-text gradient2 none">{% trans 'Thank you for joining ELSA Pro' %}</h1>
-        <div class="flex gap-24 max-912 flex-column-mb">
-            <div class="flex align-center justify-center success-box gap-24 flex-column-mb">
-                <div class="flex flex-column gap-16">
-                    <p class="black text list-item m-0 mx-16 qr-text none" id="premium-qr-text">
-                        Start using ELSA Speak: scan the QR code or download the app
-                    </p>
-                    <p class="black text list-item m-0 mx-16 qr-text none" id="pro-qr-text">
-                        {% blocktrans %}To practice English, scan the QR code.{% endblocktrans %}
-                    </p>
-                    <p class="black text list-item m-0 mx-16 cta-text none" id="premium-cta-text">
-                        {% blocktrans %}To practice with <b>ELSA AI</b>, click this button.{% endblocktrans %}
-                    </p>
-                    <p class="black text list-item m-0 mx-16 cta-text none" id="pro-cta-text">
-                        {% blocktrans %}To practice English, click this button.{% endblocktrans %}
-                    </p>
-                    <p class="black text list-item m-0 mx-16">
-                        {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=EBskKg8-Mkw" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
-                    </p>
+    <div class="wrapper">
+        <div id="payment_redirect" class="flex flex-column align-center px-16 none">
+            <div class="flex w-100 justify-between">
+                <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
+                <a href="/en/profile" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18.7071 6.70711C19.0976 6.31658 19.0976 5.68342 18.7071 5.29289C18.3166 4.90237 17.6834 4.90237 17.2929 5.29289L12 10.5858L6.70711 5.29289C6.31658 4.90237 5.68342 4.90237 5.29289 5.29289C4.90237 5.68342 4.90237 6.31658 5.29289 6.70711L10.5858 12L5.29289 17.2929C4.90237 17.6834 4.90237 18.3166 5.29289 18.7071C5.68342 19.0976 6.31658 19.0976 6.70711 18.7071L12 13.4142L17.2929 18.7071C17.6834 19.0976 18.3166 19.0976 18.7071 18.7071C19.0976 18.3166 19.0976 17.6834 18.7071 17.2929L13.4142 12L18.7071 6.70711Z" fill="#8F8EA1"/>
+                    </svg>
+                </a>
+            </div>
+            <img src="{% static "assets/v2/images/payment_success.svg" %}" alt="success" class="success-img" id="payment_success">
+            <img src="{% static "assets/v2/images/pro_payment_success.svg" %}" alt="success" class="success-img none" id="pro_payment_success">
+            <h1 id="proLT-CB" class="success-text px-16 none">{% blocktrans %}Let's advance your English speaking skills
+                with ELSA's Conversation Bundle now!{% endblocktrans %}</h1>
+            <h1 id="free-pre" class="success-text none">{% trans 'Thank you for joining ELSA Premium' %}</h1>
+            <h1 id="free-pro" class="success-text gradient2 none">{% trans 'Thank you for joining ELSA Pro' %}</h1>
+            <div class="flex gap-24 flex-column-mb">
+                <div class="flex align-center justify-between success-box gap-24 flex-column-mb">
+                    <div class="flex flex-column gap-16">
+                        <p class="black text list-item m-0 mx-16 qr-text none" id="premium-qr-text">
+                            Start using ELSA Speak: scan the QR code or download the app
+                        </p>
+                        <p class="black text list-item m-0 mx-16 qr-text none" id="pro-qr-text">
+                            {% blocktrans %}To practice English, scan the QR code.{% endblocktrans %}
+                        </p>
+                        <p class="black text list-item m-0 mx-16 cta-text none" id="premium-cta-text">
+                            {% blocktrans %}To practice with <b>ELSA AI</b>, click this button.{% endblocktrans %}
+                        </p>
+                        <p class="black text list-item m-0 mx-16 cta-text none" id="pro-cta-text">
+                            {% blocktrans %}To practice English, click this button.{% endblocktrans %}
+                        </p>
+                        <p class="black text list-item m-0 mx-16">
+                            {% blocktrans %}Get started with <a href="https://www.youtube.com/watch?v=EBskKg8-Mkw" target="_blank" class="blue underline">a quick tutorial video here.</a>{% endblocktrans %}
+                        </p>
+                    </div>
+                    <div id="QRcode1">
+                        <!--<img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">-->
+                        <a id="download-app" href="https://elsa.onelink.me/XqyY/DiscoverTab" target="_blank" class="none">
+                            <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple1" alt="apple" class="none">
+                            <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google1" alt="google" class="none">
+                        </a>
+                    </div>
                 </div>
-                <div id="QRcode1">
-                    <!--<img class="QRcode" width="160px" src="{% static 'assets/v2/images/Desktop-Elsa-global-product-payment-ending-screen.png' %}" id="apple" alt="apple">-->
-                    <a id="download-app" href="https://elsa.onelink.me/XqyY/DiscoverTab" target="_blank" class="none">
-                        <img src="{% static 'assets/img/covid-19/apple.svg' %}" id="apple1" alt="apple" class="none">
-                        <img src="{% static 'assets/img/covid-19/google-new.svg' %}" id="google1" alt="google" class="none">
+                <div class="flex justify-center align-stretch flex-column gap-16 success-box" id="speech-analyzer">
+                    <p class="black text list-item m-0 mx-40 mx-28-mb">
+                        {% blocktrans %}To practice with <b>Speech Analyzer</b>, click this button.{% endblocktrans %}
+                    </p>
+                    <p class="black text list-item m-0 mx-40 mx-28-mb">
+                        {% blocktrans %}<a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank" class="blue underline">Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
+                    </p>
+                    <a href="https://speechanalyzer.elsaspeak.com" class="button decoration-none">
+                        {% trans 'Open Speech Analyzer' %}
                     </a>
                 </div>
             </div>
-            <div class="flex justify-center align-stretch flex-column gap-16 success-box" id="speech-analyzer">
-                <p class="black text list-item m-0 mx-40 mx-28-mb">
-                    {% blocktrans %}To practice with <b>Speech Analyzer</b>, click this button.{% endblocktrans %}
-                </p>
-                <p class="black text list-item m-0 mx-40 mx-28-mb">
-                    {% blocktrans %}<a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank" class="blue underline">Watch this quick tutorial</a> to learn how to use Speech Analyzer.{% endblocktrans %}
-                </p>
-                <a href="https://speechanalyzer.elsaspeak.com" class="button decoration-none">
-                    {% trans 'Open Speech Analyzer' %}
-                </a>
+            <div class="orange text-small italic m-0 mt-8" style="margin-right: auto;">
+                <p style="margin-bottom: 5px;">If your account has not been upgraded successfully please make sure to:<br>1. Delete and download again ELSA Speak app<br>2. Log in with your account.</p>
+                <p>More instructions <a href="http://elsaspeak.com/en/faqs2/" target="_blank" style="color: #3e3ed8;">here</a></p>
             </div>
+            <!-- <p class="orange text-small italic m-0 mt-8 center-mb">
+                {% trans '*If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
+            </p> -->
         </div>
-        <div class="orange text-small italic m-0 mt-8">
-            <p style="margin-bottom: 5px;">If your account has not been upgraded successfully please make sure to:</p>
-            <ol style="margin-top: 0;">
-                <li>Delete and download again ELSA Speak app</li>
-                <li>Log in with your account.</li>
-            </ol>
-            <p>More instructions <a href="http://elsaspeak.com/en/faqs2/" target="_blank" style="color: #3e3ed8;">here</a></p>
-        </div>
-        <!-- <p class="orange text-small italic m-0 mt-8 center-mb">
-            {% trans '*If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
-        </p> -->
     </div>
     {% include "pieces/loader.html" %}
     
