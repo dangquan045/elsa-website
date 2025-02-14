@@ -302,7 +302,7 @@ class LoginView(View):
                     logger.warning('Login return empty session')
                     return redirect('login')
                 profile = data.get('profile', {})
-                is_b2b = len(profile.get('organizations', [])) > 0
+                is_b2b = profile.get('is_b2b_user', False)
                 nova_mode = profile.get('nova_mode', False)
                 session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
@@ -486,7 +486,7 @@ class SignUp(LoginView):
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')
                 profile = data.get('profile', {})
-                is_b2b = len(profile.get('organizations', [])) > 0
+                is_b2b = profile.get('is_b2b_user', False)
                 nova_mode = profile.get('nova_mode', False)
                 session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
@@ -508,7 +508,7 @@ class SignUp(LoginView):
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')
                 profile = data.get('profile', {})
-                is_b2b = len(profile.get('organizations', [])) > 0
+                is_b2b = profile.get('is_b2b_user', False)
                 nova_mode = profile.get('nova_mode', False)
                 session_context = {"server": server, "session_token": session_token, 'is_b2b': is_b2b, 'nova_mode': nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')}
