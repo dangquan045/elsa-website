@@ -76,19 +76,19 @@ class InfluencerView(BaseLandingView):
                 # raise ValueError('Inactive influencer!')
             if influencer_id in self.INFINDO_REDIRECT:
                 return redirect('https://id.elsaspeak.com/infindo23/', permanent=True)
-
             template = influencer.template
             catalog_json_tracking = self.get_catalog_json_tracking(influencer_id)
             lead_source = catalog_json_tracking.get('LeadSource', None)
             if lead_source is None:
                 lead_source = catalog_json_tracking.get('SiteCode')
+            """
             if template in ['promo_campaigns/influencer/new_influencer_bogosa_template.html', 'promo_campaigns/influencer/premium.html', 'promo_campaigns/influencer/new_influencer_template.html', 'promo_campaigns/influencer/new_influencer_template_checkout.html']:
                 nova_lp = configuration().get('release', {}).get('lp_nova_redirection', 'https://elsaspeak.com/inf/general-nova-lp/')
                 return redirect(f'{nova_lp}?cache=no&lead_source={lead_source}', permanent=True)
             if template in ['promo_campaigns/influencer/new_influencer_template_jp.html', 'pages/weblio_smart_button-new.html']:
                 nova_jp_lp = configuration().get('release', {}).get('jp_lp_nova_redirection', 'https://elsaspeak.com/inf/general-nova-jp-lp/')
                 return redirect(f'{nova_jp_lp}?cache=no&lead_source={lead_source}', permanent=True)
-
+            """
             country = request.GET.get('_country_', get_country(request))
             if influencer.extra_info and influencer.extra_info.get('vn_price') == 'no':
                 if country == 'VN':
