@@ -1,0 +1,596 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description" content="英会話の上達が実感できる AI 英会話アプリ">
+    <meta name="keywords" content="たった3週間で, AI 英会話アプリ, 英会話の上達が実感できる, 業界最高クラスの発音精度, Affiliate, Brand Ambassador">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="たった3週間で">
+    <meta propery="og:description" content="英会話の上達が実感できる AI 英会話アプリ">
+    <meta propery="og:image" content="https://d1t11jpd823i7r.cloudfront.net/homepage/elsa-logo-og-new.png">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
+
+    <title>ELSA {{ deal_name }}</title>
+    
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927"></noscript>
+    <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20241205" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20241205"></noscript>
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese"></noscript>
+    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+    <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184854"></script>
+    
+
+    {% if extra_info.show_sa_benefit %}
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112023"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    {% endif %}
+    {% block payment_css %}{% endblock %}
+    <style type="text/css">
+        body {
+            width: 100%;
+            display: flex;
+            background-color: white;
+            font-family: 'SF Pro Display', sans-serif !important;
+            font-style: normal;
+            font-weight: normal;
+            margin: 0;
+            line-height: 1.5;
+            flex-wrap: wrap;
+            flex-direction: column;
+            overflow: unset;
+        }
+        section, footer {
+            box-sizing: border-box;
+            width: 100% !important;
+        }
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: normal;
+            font-style: normal;
+            src: url(https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf);
+        }
+
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 500;
+            font-style: normal;
+            src: url(https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf);
+        }
+
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 600;
+            font-style: normal;
+            src: url(https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf);
+        }
+
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 700;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Bold.ttf');
+        }
+
+        /* *, :after, :before {
+            -webkit-box-sizing: content-box;
+            -moz-box-sizing: content-box;
+            box-sizing: content-box;
+        } */
+    </style>
+    <!-- Section Hero Banner  -->
+    <style type="text/css">
+        .order-1 {
+            order: 1;
+        }
+
+        .order-2 {
+            order: 2;
+        }
+
+        .order-3 {
+            order: 3;
+        }
+
+        .order-4 {
+            order: 4;
+        }
+
+        .inf-flex {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+        }
+
+        .inf-align-center {
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+        }
+
+        .inf-justify-center {
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+        }
+
+        .inf-flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .inf-box-w-4 {
+            max-width: 39%;
+        }
+
+        .inf-box-w-3 {
+            max-width: 31%;
+        }
+
+        .hero-sec-h-3 {
+            /* height: calc(100vw * (560 / 1440)); */
+        }
+
+        .hero-sec-h-4 {
+            height: auto;
+        }
+
+        .hero-section {
+            font-size: 10px;
+            width: 100%;
+            background-color: #221d6b;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .hero-section .content-container {
+            width: 100%;
+            height: 100%;
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+            -ms-flex-direction: row;
+            flex-direction: row;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-section .content-container .vimeo-video{
+            margin-bottom: 2em;
+            width: 45vw;
+            height: 25vw;
+        }
+
+        .hero-section .content-container .content {
+            width: 67%;
+            padding-top: 4.8em;
+            text-align: center;
+        }
+
+        .hero-section .content-container .content img {
+            width: 11.25vw;
+        }
+
+        .hero-section .content-container .content > h1 {
+            font-size: 3.2em;
+            line-height: 1.25em;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            margin: auto;
+            margin-top: 1.25em;
+            color: #ffffff;
+            width:21em;
+        }
+
+        .hero-section .content-container .content strong {
+            color: #3cadff;
+        }
+
+        .hero-section .content-container .content .time {
+            font-size: 1.4em;
+            line-height: 1.45em;
+            letter-spacing: 0.2px;
+            padding: 0.58em 1.15em;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.58em;
+            display: inline-flex;
+            margin: 0;
+            margin-top: 0.87em;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .hero-section .content-container .content .pricing-boxes {
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+            -ms-flex-direction: row;
+            flex-direction: row;
+            margin-top: 6.4em;
+            margin-bottom: 5em;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box {
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+            -ms-flex-direction: row;
+            flex-direction: row;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1.6em;
+            padding: 1.6em 2.4em;
+            justify-content: space-between;
+            flex: 0 0 39%;
+            margin: 1.2em;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .discount span {
+            font-size: 1.4em;
+            line-height: 1.4em;
+            letter-spacing: 0.2px;
+            font-weight: 700;
+            text-align: right;
+            padding: 0.45em 0.92em;
+            background-color: white;
+            border-radius: 10em;
+            text-transform: uppercase;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pink .discount span {
+            color: #fe8974;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .blue .discount span {
+            color: #53B6FF;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .package {
+            font-size: 1.4em;
+            line-height: 1.4em;
+            color: white;
+            margin: 0;
+            letter-spacing: 0.2px;
+            font-weight: 700;
+            flex: 0 0 61%;
+            max-width: 61%;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .discount {
+            flex: 0 0 50%;
+            margin: 0;
+            max-width: 50%;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .normal-price {
+            font-size: 1.4em;
+            line-height: 1.7em;
+            font-weight: 700;
+            margin: 0;
+            text-decoration-line: line-through;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.2px;
+            flex: 0 0 39%;
+            max-width: 39%;
+            text-align: right;
+            padding-top: 0.18em;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .price {
+            font-size: 2.4em;
+            line-height: 1.25em;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            letter-spacing: 1px;
+            flex: 0 0 50%;
+            max-width: 50%;
+            text-align: right;
+            margin-top: 0.15em;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn {
+            font-size: 1.4em;
+            line-height: 1.5em;
+            font-weight: 700;
+            color: white !important;
+            margin: 0;
+            text-align: center;
+            letter-spacing: 0.2px;
+            flex: 0 0 100%;
+            max-width: 100%;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1.45em;
+
+            margin-top: 1.72em;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn p {
+            margin: 0;
+            padding: 0.68em 0;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn:hover {
+            background: rgba(255, 255, 255);
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .select-btn .select-btn-text:hover {
+            color: black;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .blue .select-btn .select-btn-text:hover {
+            color: #3CADFF;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pink .select-btn .select-btn-text:hover {
+            background: linear-gradient(0deg, #FD4AA9 0%, #FF926E 98.75%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .hero-section .content-container .content .pricing-boxes .pricing-box .no-offer {
+            flex: 0 0 100% !important;
+            max-width: 100% !important;
+            text-align: left !important;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 1440px) {
+            .hero-section {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .hero-section {
+                font-size: 8.5px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-section {
+                font-size: 7.5px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .hero-section {
+                font-size: 7px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-section {
+                font-size: 6px;
+            }
+        }
+
+        @media (max-width: 840px) {
+            .hero-section {
+                font-size: 12px;
+                height: auto;
+                background-position-x: 25%;
+            }
+
+            .hero-section .content-container {
+                -webkit-box-orient: vertical;
+                -webkit-box-direction: normal;
+                -ms-flex-direction: column;
+                flex-direction: column;
+                -webkit-box-align: center;
+                -ms-flex-align: center;
+                align-items: center;
+                -webkit-box-pack: start;
+                -ms-flex-pack: start;
+                justify-content: flex-start;
+            }
+
+            .hero-section .content-container .vimeo-video{
+                width: 90vw;
+                height: 50vw;
+            }
+
+            .hero-section .content-container .content {
+                text-align: center !important;
+                width: 100% !important;
+                padding-top: 4.8em;
+            }
+
+            .hero-section .content-container .content h1 {
+                width: 70%;
+                font-size: 2.4em;
+                margin-top: 1.65em;
+            }
+
+            .hero-section .content-container .content .pricing-boxes {
+                margin-top: 4em;
+                flex-direction: column;
+                margin-bottom: 5.6em;
+            }
+
+            .hero-section .content-container .content .pricing-boxes .pricing-box {
+                margin: 1.2em;
+                flex: unset;
+                max-width: unset !important;
+            }
+
+            .hero-section .content-container .content img {
+                width: 42.93vw;
+            }
+
+            .elsa-modal .modal-content {
+                width: 35em;
+            }
+
+            .elsa-modal .modal-body {
+                padding: 2em !important;
+            }
+
+            #js-elsa-upgrade .modal-dialog-centered, .modal-dialog {
+                width: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                font-size: 11.5px;
+            }
+        }
+
+        @media (max-width: 610px) {
+            .hero-section {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero-section {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .hero-section {
+                font-size: 10px;
+            }
+        }
+
+        @media (min-width: 1441px) {
+            .hero-section {
+                font-size: 0.6944444444vw !important;
+            }
+        }
+
+        .pink {
+            background: linear-gradient(0deg, #FC2AC2 -43.11%, #FFB84E 153.97%) !important;
+        }
+
+        .blue {
+            background: linear-gradient(180.04deg, #6EE8FF 0.45%, #3A87FF 101.21%) !important;
+        }
+        {% include "promo_campaigns/influencer/css/download-popup.css" %}
+        {% include "pages/lang/lang_filter.css" %}
+    </style>
+
+    {% if configuration_global and configuration_global.release %}
+
+        {% if configuration_global.release.checkout_as_guest_home_jp or configuration_global.release.checkout_as_guest %}
+
+            <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+        {% elif query_json and query_json.for_qa_only %}
+
+            <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+        {% endif %}
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% endif %}
+
+    {% block with_image_css %}{% endblock %}
+    {% block bogosa_css %}{% endblock %}
+    {% if extra_info.show_elsa_bundle %}
+        {% block bogosa_bundle_css %}{% endblock %}
+    {% endif %}
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '689658936577901');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=689658936577901&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NG7PJJ54');</script>
+    <!-- End Google Tag Manager -->
+
+    <script>
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+    </script>
+    
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG7PJJ54"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+{% include "promo_campaigns/jp_homepage/sections/header.html" %}
+{% include "promo_campaigns/jp_homepage/sections/hero_section.html" %}
+{% include "promo_campaigns/influencer/section/jp/pricing_section.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_1.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_2.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_3.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_4.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_5.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_6.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_7.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_8.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_9.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_10.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_11.html" %}
+{#% include "promo_campaigns/jp_homepage/sections/pricing_section.html"  %#}
+{% include "promo_campaigns/jp_homepage/sections/section_12.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_13.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_14.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_15.html" %}
+{#% include "promo_campaigns/jp_homepage/sections/pricing_section.html"  %#}
+{% include "promo_campaigns/jp_homepage/sections/section_16.html" %}
+{% include "promo_campaigns/jp_homepage/sections/section_17.html" %}
+{% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
+
+<!-- Payment  -->
+{% block payment %}{% endblock %}
+
+
+</body>
+
+</html>

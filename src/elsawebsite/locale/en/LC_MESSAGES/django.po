@@ -2015,7 +2015,6 @@ msgstr "This is my first time using an English learning application on a smartph
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Lessons cover 44 English Languague Sounds and Various Topics"
 
-#, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 

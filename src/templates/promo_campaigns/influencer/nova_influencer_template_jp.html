@@ -1,0 +1,799 @@
+{% extends "promo_campaigns/influencer/nova_influencer_ui_jp.html" %}
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+
+
+{% block payment_css %}
+    <link rel="preconnect" href="https://www.google.com">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/bootstrap.min.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
+    <!-- <link rel="preload" href="{% static "assets/v2/styles/style.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;"> -->
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927" as="style" onload="this.rel='stylesheet';this.onload=null;">
+    <!-- <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;"> -->
+    <link rel="preload" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
+    <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.rel='stylesheet';this.onload=null;">
+    
+    <style type="text/css">
+        /* start newtheme.css */
+        .elsa-modal .modal-body {
+            padding: 2em;
+        }
+
+        .elsa-payment-method  {
+             display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+        }
+
+        .elsa-payment-method .label, .elsa-payment-method .input {
+            -ms-flex: 0 0 100%;
+            flex: 0 0 100%;
+            max-width: 100%;
+            position: relative;
+            width: 100%;
+        }
+
+        .modal-dialog {
+            max-width: 68.8em !important;
+            width: 100% !important;
+        }
+
+        .elsa-modal .modal-content {
+            width: 43em;
+            margin: auto;
+            border: 1px solid #D1D1D6;
+            box-sizing: border-box;
+            border-radius: 0.5em;
+        }
+
+        #js-elsa-signup .btn, #js-elsa-signin .btn {
+            padding: 0;
+        }
+
+        .elsa-modal .modal-body button.close {
+            position: absolute;
+            outline: none;
+            top: 1.25rem;
+            right: 1.25rem;
+        }
+
+        .elsa-icon {
+            display: inline-block;
+            font-family: elsa-icon;
+            speak: none;
+            font-style: normal;
+            font-weight: 400;
+            font-variant: normal;
+            text-transform: none;
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        button.close {
+            padding: 0;
+            background-color: transparent;
+            border: 0;
+            -webkit-appearance: none;
+        }
+
+        .close {
+            float: right;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #687582;
+            text-shadow: 0 1px 0 #fff;
+            opacity: .5;
+        }
+
+
+        .btn-info:hover {
+            color: #fff;
+            background-color: #3352b2;
+            border-color: #304da9;
+        }
+
+        /* end newtheme.css */
+
+        #card-error {
+            text-align: left;
+            line-height: 17px;
+            width: 100%;
+            margin-top: -0.55rem;
+            font-size: 80%;
+            color: #dc3545;
+        }
+
+        .card-box {
+            margin-bottom: 5px;
+            flex-grow: 1;
+            padding-right: 3px;
+        }
+
+        .paypal-box {
+            padding-left: 3px;
+        }
+
+        .stripe-form-group {
+            margin-bottom: 1rem;
+        }
+
+        .card-element {
+            border-radius: 4px 4px 0 0;
+            padding: 10px 10px 10px 10px;
+            display: flex;
+            border: 1px solid #d1d8e0;
+            height: 44px;
+            width: 100%;
+            background: white;
+            align-items: center;
+        }
+
+        .card-element > div {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(3px);
+        }
+
+        .card-element-error {
+            border: 1px solid #dc3545 !important;
+            color: red !important;
+        }
+
+        .card-month {
+            width: 45%;
+            border: none;
+        }
+
+        .card-year {
+            width: 45%;
+            border: none;
+        }
+
+        .card-number {
+            border: none;
+            margin: auto auto auto -15px;
+            float: left;
+        }
+
+        .card-number:focus, .card-cvc:focus, .card-year:focus, .card-month:focus {
+            box-shadow: none;
+        }
+
+        .card-cvc {
+            width: 80%;
+            border: none;
+            margin: auto;
+            background-color: #ffffff00;
+        }
+
+        #card-expired, #card-cvc {
+            display: flex;
+            align-items: center;
+        }
+
+        #payment-request-button {
+            margin-bottom: 32px;
+        }
+
+        .elsa-svg {
+            background-position: 50%;
+            background-repeat: no-repeat;
+            -moz-background-size: 100% auto;
+            background-size: 100% auto;
+            display: inline-block;
+        }
+
+        /* Buttons and links */
+        #stripe-form button {
+            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+            color: #ffffff;
+            font-family: 'SF Pro Display', sans-serif !important;
+            border-radius: 28px;
+            border: 0;
+            padding: 12px 16px;
+            font-size: 18px;
+            height: 56px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s ease;
+            box-shadow: 0px 4px 5.5px 0px rgb(0 0 0 / 7%);
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        #js-elsa-upgrade *, #js-elsa-upgrade :after, #js-elsa-upgrade :before {
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box !important;
+        }
+
+        #stripe-form button:hover {
+            filter: contrast(115%);
+        }
+
+        #stripe-form #submit-stripe:focus {
+            outline: none !important;
+        }
+
+        #stripe-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #js-elsa-upgrade .active {
+            border: 3px solid #00c0fe;
+            background-color: #f1fbff;
+        }
+
+        .elsa-upgrade-error {
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        #js-elsa-upgrade .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        #js-elsa-upgrade .alert {
+            position: relative;
+            padding: .75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+        }
+
+        .form-control:disabled, .form-control[readonly] {
+            background-color: #e9ecef00;
+            opacity: 1;
+        }
+        #elsa-payment-method .card-header {
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 0;
+            background-color: transparent;
+            margin-top: 3px !important;
+        }
+        #elsa-payment-method a.card-header:hover {
+            text-decoration: none;
+        }
+        #elsa-stripe-option-btn {
+            padding: 0px;
+        }
+        #elsa-paypal-option-btn {
+            padding-left: 15px;
+            padding-right: 0px;
+        }
+        #js-elsa-signup-container, #js-elsa-login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .package-info .duration {
+            padding: 19px 0px;
+        }
+
+        @media (max-width: 575px) {
+            .card-box {
+                margin-bottom: 5px;
+                flex-grow: 1;
+                padding-right: 15px;
+            }
+
+            .paypal-box {
+                padding-left: 15px;
+            }
+
+            .card-element {
+                padding: 8px 0px 8px 0px;
+                height: 40px;
+            }
+
+            .p-00 {
+                padding: 0px;
+            }
+
+            .card-year {
+                margin-left: -2px;
+            }
+
+            .card-month {
+                margin: 0px -8px 0px 4px;
+                height: 38px;
+            }
+
+            .elsa-modal .modal-body {
+                padding: 15px
+            }
+
+            .card-number {
+                margin-left: -36px;
+                width: 165%;
+                height: 38px;
+            }
+        }
+
+        a {
+            color: #007bff !important;
+        }
+
+        .package-info {
+            display: inline-flex;
+            width: unset;
+        }
+
+        .active .package-info {
+            width: 100%;
+        }
+
+        .price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .no-discount {
+            padding: 19px 0 !important;
+        }
+        .classic-user-warning {
+            display: none;
+            margin-bottom: 20px;
+            color: #da2121;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .classic-user-warning h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+    </style>
+{% endblock %}
+
+{% block payment %}
+{% include "pieces/loader.html" %}
+<script src="{% static "assets/v2/scripts/pro-sub/jquery-3.6.0.min.js" %}"></script>
+<script src="{% static "assets/v2/scripts/pro-sub/bootstrap.bundle.min.js" %}"></script>
+<!-- load price from BE-->
+<input type="hidden" id="life_base_price" name="life_base_price">
+<input type="hidden" id="life_discount_price" name="life_discount_price">
+<input type="hidden" id="one_base_price" name="one_base_price">
+<input type="hidden" id="one_discount_price" name="one_discount_price">
+<input type="hidden" id="life_percent_price" name="life_percent_price">
+<input type="hidden" id="one_percent_price" name="one_percent_price">
+<!-- end -->
+<script>
+    const True = true;
+    const False = false;
+    {% autoescape off %}
+    const prices = {{ prices_json }};
+    const order_description = {{ order_description|default:'{}' }};
+    {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code|default:''}}";
+    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'jp'}}";
+    var pageId = "{{page_id|default:''|safe}}";
+    var country = "{{country|default:'US'}}";
+</script>
+<!-- Modal Login-->
+
+{% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+
+{% elif query_json and query_json.for_qa_only %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/login_api_form.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/guest_option_popup.html" %}
+
+    {% include "promo_campaigns/section/checkout_as_guest/email_form.html" %}
+
+{% else %}
+    {% if configuration_global and configuration_global.release and configuration_global.release.show_google_and_apple_login %}
+
+        {% include "promo_campaigns/section/login_api_form.html" %}
+
+    {% else %}  
+
+        {% include "vn/payment/section/login_api_form.html" %}
+        
+    {% endif %}
+
+{% endif %}
+<!-- Modal -->
+<div class="elsa-modal modal payment-modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                {% for membership in package_of_discount_code %}
+                    <h5 class="modal-title {{ membership }}-title" style="display: none">
+                        {% if not prices.onetime or not prices.onetime|get_item:membership %}
+                            {% trans 'Start your subscription' %}
+                        {% else %}
+                            {% trans 'Claim Your Special Offer' %}
+                        {% endif %}
+                    </h5>
+                {% endfor %}
+            </div>
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="display:none;">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+                <div class="elsa-upgrade-container">
+                    <div class="classic-user-warning js-classic-user-warning">
+                        <h3>🎉 You’re getting an upgrade! 🎉</h3>
+                        <p>ELSA, the world’s most advanced AI tutor, now offers a personalized study plan tailored to your proficiency level, job role and interests, with lessons delivered in your native language. Get real-time feedback on grammar, fluency, and pronunciation to improve faster. Buy now and join millions of learners mastering English communication every day! 🚀</p>
+                    </div>
+                    <div class="elsa-payment-method">
+                        <div class="label">
+                            <label for="card-element" id="sub-title-label">{% trans 'Select a plan' %}</label>
+                        </div>
+                        <div class="input">
+                            <form class="input-group" id="package-form" style="margin-bottom:20px;">
+                                <select class="form-control form-select active" style="" hidden></select>
+                                <div class="input-group-text label-change form-select active"></div>
+                                <div class="dropdown-packages d-none">
+                                    <div style="display: grid">
+                                        {% for membership in prices.discount_prices|sort %}
+                                            {% if membership in package_of_discount_code %}
+                                                {% with name=extra_info.package_name|get_item:membership %}
+                                                <p class="package-info {{ membership }}" data-package="{{ membership }}">
+                                                    {% if name and name|get_item:LANGUAGE_CODE %}
+                                                    <span class="duration">{{ name|get_item:LANGUAGE_CODE|default:''|safe }}</span>
+                                                    {% elif order_description|get_item:membership %}
+                                                    <span class="duration">{{ order_description|get_item:membership }}</span>
+                                                    {% else %}
+                                                    <span class="duration">{{ membership|to_package_description }}</span>
+                                                    {% endif %}
+                                                    {% if prices.onetime and prices.onetime|get_item:membership %}
+                                                        <span class="price mr-64">
+                                                            <b class="ppm">{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
+                                                            <del>{{ prices.base_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
+                                                        </span>
+                                                    {% elif prices.first_cycle_percent|get_item:membership > 0 %}
+                                                    <span class="price mr-64">
+                                                        <b class="ppm">{{ prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
+                                                        <del>{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</del>
+                                                    </span>
+                                                    {% else %}
+                                                    <span class="price no-discount mr-64">
+                                                        <b class="ppm">{{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}</b>
+                                                    </span>
+                                                    {% endif %}
+                                                </p>
+                                                {% endwith %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="elsa-payment-method" id="elsa-payment-method">
+                        <div class="label">
+                            <!--<label for="card-element" id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>-->
+                            <label for="card-element" id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
+                            <div class="card elsa-card active" style="height: 56px;">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
+                                    <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
+                                    <span class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
+                            <div class="card elsa-card">
+                                <a class="card-header collapsed" href="javascript:;" data-membership="{{membership}}" id="elsa-paypal">
+                                    <i class="elsa-svg icon-paypal mr-3"></i>
+                                    <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: none;">
+                        {% include "vn/payment/section/paypal_new_form.html" %}
+                    </div>
+                    <!-- Stripe -->
+                    <div style="margin-top: 20px;">
+                        <form id="payment-method-form" style="display:none; margin-bottom:20px;">
+                            <select class="form-control" id="exampleFormControlSelect1"></select>
+                        </form>
+                        <form id="stripe-form">
+                            <input type="hidden" name="item_name">
+                            <input type="hidden" name="order_no">
+                            <div class="form-group stripe-form-group hide" id="email-form-group">
+                                <h4>{% trans 'Checkout information' %}</h4>
+                                <p class="note hidden">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.54175 1.11208C8.19688 0.958733 7.80317 0.958733 7.45829 1.11208C7.19194 1.23052 7.01892 1.43913 6.89852 1.60911C6.78014 1.77624 6.6534 1.99519 6.51402 2.23599L1.00258 11.7557C0.862641 11.9974 0.735472 12.217 0.649245 12.4034C0.561611 12.5928 0.466542 12.8475 0.496841 13.1381C0.536048 13.5142 0.733076 13.8559 1.03889 14.0782C1.27522 14.2501 1.54321 14.2954 1.75105 14.3144C1.95555 14.3332 2.20932 14.3332 2.48858 14.3332H13.5114C13.7907 14.3332 14.0445 14.3332 14.249 14.3144C14.4568 14.2954 14.7248 14.2501 14.9612 14.0782C15.267 13.8559 15.464 13.5142 15.5032 13.1381C15.5335 12.8475 15.4384 12.5928 15.3508 12.4034C15.2646 12.217 15.1374 11.9974 14.9975 11.7558L9.48601 2.23596C9.34664 1.99518 9.2199 1.77623 9.10153 1.60911C8.98113 1.43913 8.80811 1.23052 8.54175 1.11208ZM8.66671 5.99984C8.66671 5.63165 8.36823 5.33317 8.00004 5.33317C7.63185 5.33317 7.33337 5.63165 7.33337 5.99984V8.6665C7.33337 9.03469 7.63185 9.33317 8.00004 9.33317C8.36823 9.33317 8.66671 9.03469 8.66671 8.6665V5.99984ZM8.00004 10.6665C7.63185 10.6665 7.33337 10.965 7.33337 11.3332C7.33337 11.7014 7.63185 11.9998 8.00004 11.9998H8.00671C8.3749 11.9998 8.67337 11.7014 8.67337 11.3332C8.67337 10.965 8.3749 10.6665 8.00671 10.6665H8.00004Z" fill="#FF9500"/>
+                                    </svg>
+                                    {% trans 'Note that you will use this email to login in the ELSA app later.' %}
+                                </p>
+                                <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
+                                <div class="email-input">
+                                    <input id="email" name="email" class="form-control" value="" required/>
+                                    <div class="edit-email hidden">
+                                        {% trans 'Not sure?' %}
+                                        <span>{% trans 'Edit email' %}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group stripe-form-group name hide">
+                                <h4>{% trans 'Enter your credit card information' %}</h4>
+                                <label for="name">{% trans 'Name (as appears on your card)' %}</label>
+                                <input id="name" name="name" class="form-control" value="" required/>
+                            </div>
+                            <div class="stripe-form-group cardbox hide">
+                                <label>{% trans 'Card details' %}</label>
+                                <div id="card-element" class="card-element">
+                                    <!--Stripe.js injects the Card Element-->
+                                </div>
+                            </div>
+                            <!-- We'll put the error messages in this element -->
+                            <p id="card-error" role="alert"></p>
+                            <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
+                            <div id="pay-conflict-error" style="display: none;">
+                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">{% trans 'Sign out and use another account.' %}</a>
+                            </div>
+                            <button id="submit-stripe" type="submit">
+                                {% trans 'Subscribe' %}
+                            </button>
+                            {% for membership in prices.discount_prices %}
+                                <p id="{{ membership }}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
+                                    {% blocktrans trimmed with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}
+                                        A recurring charge of {{ price }} will automatically apply, starting on
+                                        <span class="date"></span>. You may cancel at any time before the next
+                                        billing date. By clicking 'Subscribe', you agree to our
+                                        <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize
+                                        this recurring charge.{% endblocktrans %}
+                                </p>
+                                <p id="{{ membership }}_second_text" class="recurring-alert" style="display:none; text-align: justify;">
+                                    {% blocktrans trimmed %}Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.{% endblocktrans %}
+                                </p>
+                            {% endfor %}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-upgrade-error" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header  bg-danger text-white">
+                <h5 class="modal-title">{% trans 'Error' %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% trans 'Service is not available! We are sorry for this inconvenient. Please try again later.' %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-signin-required" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header  bg-danger text-white">
+                <h5 class="modal-title">{% trans 'Error' %}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% trans 'Please login and try again later.' %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="elsa-modal modal fade" id="js-elsa-account-confirm" tabindex="-1" role="dialog" aria-labelledby=""
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="elsa-icon icon-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="elsa-upgrade-container">
+                    <p>{% blocktrans trimmed %}You already had an account as <span id="uemail"></span>. Do you want to continue with this?{% endblocktrans %}</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="accountConfirm(false)" data-dismiss="modal">{% trans 'No' %}</button>
+                <button type="button" class="btn btn-primary" onclick="accountConfirm(true)">{% trans 'Yes' %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    let LEAD_SOURCE = "{{lead_source|safe|default:''}}";
+    var ENVIRON = "{{environ|default:'PROD'}}";
+    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var labelPackage = {
+        'one_month_credit': 'ELSA Pro - 1 Month',
+        'three_months_credit': 'ELSA Pro - 3 Months',
+        'six_months_credit': 'ELSA Pro - 6 Months',
+        'one_year_credit': 'ELSA Pro - 1 Year',
+        'two_years_credit': 'ELSA Pro - 2 Year',
+        'lifetime_membership': 'Lifetime'
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+    LEAD_SOURCE = urlParams.get('lead_source');
+
+    var optionElements = {};
+
+    function generateLabelPackage() {
+        // $.each(prices.discount_prices, function (key, value) {
+        //     $("." + key + " .duration").text(labelPackage[key]);
+        // }) using dynamic package name
+        $('.dropdown-packages > div > p').each(function (index, item) {
+            optionElements[$(item).data("package")] = item.outerHTML;
+        });
+    };
+
+    function reInitCheckout() {
+        var e = $(this).data("type");
+        if (!e) {
+            e = $(this).attr('data-type');
+        }
+        paypal(e);
+        checkStripe();
+        var t = $("#js-elsa-plan");
+        t.find(".item.active").removeClass("active");
+        $(".item").filter('[data-type="' + e + '"]').addClass("active");
+        if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
+        $("#js-elsa-upgrade").modal("show");
+
+        var email = getSessionEmail();
+        if (email && email !== 'undefined') {
+            $("#js-elsa-upgrade #email").val(email)
+            $("#email-form-group").hide()
+            $(".header-text .email").text(email)
+        } else {
+            $("#email-form-group").show();
+            $("#js-elsa-upgrade #email").val('');
+        }
+    }
+
+    function sortObjectEntries(obj) {
+        return Object.entries(obj).sort((a, b) => b[1] - a[1]).map(el => el[0]);
+    }
+
+    function renderPackageSelector() {
+        generateLabelPackage();
+        packages_sorted = sortObjectEntries(prices.discount_prices);
+        $.each(packages_sorted, function (key, value) {
+            var text = optionElements[value];
+            $('#package-form select')
+                .append($("<option></option>")
+                    .attr("value", value));
+            // $('.dropdown-packages').append(text);
+        })
+    }
+
+    async function proLTUserCheck() {
+        var session_token = getSessionToken();
+        let userTier = session_token ? await getUserTier(): null;
+        let code = 'free';
+        let expire_at = null;
+        if(userTier) {
+            code = userTier.code || 'free';
+            expire_at=userTier.expire_at || null;
+        }
+        if (code !== 'pro' || (code == 'pro' && expire_at !== null)) {
+            return true
+        }
+        else {
+            return false
+        }
+    }
+
+    $("document").ready(function () {
+        $('body').on('click', '.dropdown-packages .package-info', function () {
+            package_selected = $(this).data('package');
+            $("#package-form select").val(package_selected).change();
+            $('.label-change').html('');
+            $('.label-change').append(optionElements[package_selected]);
+            $('.label-change').append('<hr class="price-hr" width="1"/>');
+            $('.label-change').find('.price').removeClass('mr-64');
+            $('.dropdown-packages').find('.package-active').removeClass('package-active');
+            $('.dropdown-packages').find('.' + package_selected).addClass('package-active');
+            $('.dropdown-packages').toggleClass('d-none');
+        });
+
+        $("#package-form .label-change").click(function (e) {
+            e.preventDefault();
+            if(proLTUserCheck() && $('.lifetime_membership_ai_role_play_sa').length > 0) {
+                $('.lifetime_membership_ai_role_play_sa').hide();
+            }
+            $('#package-form select').trigger('click');
+            $('.dropdown-packages').toggleClass('d-none');
+        });
+
+        $("#package-form select").change(function () {
+            var membership = $(this).val();
+            $('#stripe-form input[name="item_name"]').val(membership);
+            selectInfPackage(membership);
+            reInitCheckout()
+        });
+
+        $('body').on('mouseover', '.cta .sub', function () {
+            $('.cta .sub').addClass('disable');
+            $(this).removeClass('disable');
+        });
+    });
+
+    $(document).ready(function () {
+        $('#slider').on('slide.bs.carousel', function () {
+            var toIndex = $('div.active').index();
+            var selected = $('.item-' + toIndex);
+            selected.removeClass("back-ground-active");
+            selected.find('.title-item').removeClass("title-active");
+            selected.find('.slider-text').css("opacity", 0.8);
+            selected.find('.icon-active').hide();
+            selected.find('.icon-inactive').show();
+        });
+        $('#slider').on('slid.bs.carousel', function () {
+            var fromIndex = $('div.active').index();
+            var selected = $('.item-' + fromIndex);
+            selected.addClass("back-ground-active");
+            selected.find('.title-item').addClass('title-active');
+            selected.find('.slider-text').css("opacity", 1);
+            selected.find('.icon-active').show();
+            selected.find('.icon-inactive').hide();
+        });
+    });
+
+    var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    if(width >= 840) {
+        var app_download_CTA_jp = document.querySelectorAll(".app-download-CTA-jp");
+        if (app_download_CTA_jp.length > 0) {
+            var qr_code = "https://d1t11jpd823i7r.cloudfront.net/influencer/desktopElsa-2024-april-japan-lp-template.png"
+            for (i = 0; i < app_download_CTA_jp.length; i++) {
+                app_download_CTA_jp[i].removeAttribute("href");
+                app_download_CTA_jp[i].addEventListener("click", function () {
+                    var target = document.getElementById('elsa-download-popup');
+                    target.style.opacity = 1;
+                    target.style.zIndex = 9999;
+                    var qrCode = document.getElementById("QRcode");
+                    if (qrCode)
+                        qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>"; 
+                });
+            }
+        }
+    }
+</script>
+{% include "vn/payment/section/clog.html" %}
+{% include "promo_campaigns/section/stripe_section_home_jp.html" %}
+{% endblock %}
