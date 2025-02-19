@@ -2997,6 +2997,9 @@ msgstr "इसमें आपके लिए क्या है?"
 msgid "Why this deal is perfect for you?"
 msgstr ""
 
+msgid "inf_nova_hero_btn"
+msgstr "प्रीमियम प्राप्त करें"
+
 msgid "b2b_user_cannot_purchase"
 msgstr "आपका खाता एक संगठन से जुड़ा हुआ है। कृपया व्यक्तिगत खरीदारी करने के बजाय सहायता के लिए अपने संगठन के प्रशासक से संपर्क करें।"
 

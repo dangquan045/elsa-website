@@ -3348,6 +3348,9 @@ msgstr "คุณจะได้อะไรจากมัน?"
 msgid "Why this deal is perfect for you?"
 msgstr ""
 
+msgid "inf_nova_hero_btn"
+msgstr "รับพรีเมียม"
+
 msgid "b2b_user_cannot_purchase"
 msgstr "บัญชีของคุณเชื่อมโยงกับองค์กร โปรดติดต่อผู้ดูแลระบบขององค์กรของคุณเพื่อขอความช่วยเหลือแทนการซื้อแบบรายบุคคล"
 
