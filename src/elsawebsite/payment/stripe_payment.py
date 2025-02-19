@@ -282,7 +282,7 @@ class StripeSubNotify(BaseStripePayment):
         subject, template = '', ''
         mapp = {
             'premium': 'ELSA Premium',
-            'nova_premium': 'ELSA NOVA Premium',
+            'nova_premium': 'ELSA Premium',
             'elsa_pro': 'ELSA Pro',
             'elsa_speak': 'ELSA Pro',
             'speech_analyzer': 'Speech Analyzer',
@@ -292,13 +292,13 @@ class StripeSubNotify(BaseStripePayment):
         }
         if event == 'TrialStarted':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} 7-Day Trial!'
-            if product_type == 'premium' or product_type == 'nova_premium':
+            if 'premium' in product_type:
                 template = 'stripe-purchase/premium-trial'
             else:
                 template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
-            if product_type == 'premium' or product_type == 'nova_premium':
+            if 'premium' in product_type:
                 template = 'stripe-purchase/premium-sub'
             elif product_type == 'ai_role_play_sa':
                 template = 'stripe-purchase/cb'
@@ -734,13 +734,14 @@ class StripeNotify(BaseStripePayment):
                     # write code if string package_name includes Lifetime string change subject to Lifetime Access Granted
                     mapp = {
                         'premium': 'Elsa Premium',
+                        'nova_premium': 'Elsa Premium',
                         'elsa_pro': 'Elsa Pro',
                         'elsa_speak': 'Elsa Pro',
                         'speech_analyzer': 'Speech Analyzer',
                         'ai_role_play': 'AI Role Play',
                         'ai_role_play_sa': 'ELSA AI & Speech Analyzer'
                     }
-                    if 'lifetime' in package_name.lower():
+                    if 'lifetime' in membership:
                         subject = f'Lifetime Access Granted: Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
                         template = 'stripe-purchase/pro-lifetime'
                     else:
@@ -748,11 +749,8 @@ class StripeNotify(BaseStripePayment):
                         template = 'stripe-purchase/pro-onetime'
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
-                    if product_type == 'premium' or product_type == 'nova_premium':
-                        if 'lifetime' in membership:
-                            template =  'stripe-purchase/premium-lifetime'
-                        else:
-                            template = 'stripe-purchase/premium-onetime'
+                    if 'premium' in product_type:
+                        template = 'stripe-purchase/premium-onetime'
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'
                         subject = 'Lifetime Access Granted: Conversation Bundle Unlocked!'
@@ -763,6 +761,7 @@ class StripeNotify(BaseStripePayment):
                                                **{
                                                'product_type': product_type,
                                                'package_name': package_name,
+                                               'membership': membership,
                                                'start_date': alternative_start_date.strftime("%B %d, %Y"),
                                                'end_date': alternative_end_date.strftime("%B %d, %Y")
                                            })
