@@ -244,7 +244,7 @@ class BaseLeadView(BasePaymentMultiVN):
                 membership = BasePaymentMultiVN.join_memberships(membership_dict)
             except:
                 logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
-        membership = membership or 'lifetime_membership'
+        membership = membership or 'one_year_credit_premium'
         combo_obj = None
         if combo:
             combo_obj = Combo.get_combo_by_id(combo)
@@ -841,7 +841,7 @@ class AjaxPayment(BaseLeadView):
                 membership = self.join_memberships(membership_dict)
             except:
                 logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
-        membership = membership or 'lifetime_membership'
+        membership = membership or 'one_year_credit_premium'
         combo_obj = None
         if combo:
             combo_obj = Combo.get_combo_by_id(combo)
