@@ -558,7 +558,7 @@ function productAmplitudeEvent(event, label, error=null, user_id) {
     }
 }
 
-async function sendSuccessEvent(type, user_id, label, nova_mode=false) {
+async function sendSuccessEvent(type, user_id, label) {
     let userTier = await getUserTier();
     let code = 'free';
     let selected_package = localStorage.getItem("selected_package") || null;
@@ -575,6 +575,7 @@ async function sendSuccessEvent(type, user_id, label, nova_mode=false) {
     localStorage.setItem("authType", auth_type);
     if(type == 'login') {
         if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', selected_package, user_id, code, auth_type);
+        const nova_mode = getSessionNovaMode();
         if (window.sendGTMEvent) sendGTMEvent('on_login_successfull', selected_package, user_id, auth_type, null, null, null, null, null, nova_mode);
     } else {
         if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('af_complete_registration', selected_package, user_id, code, auth_type);
@@ -633,7 +634,7 @@ function callWebApi(type, url, data, email, event, label) {
                 let nova_mode = response.profile?.nova_mode || false;
                 saveSessionInfo(response.session_token, response.user_id, _email, type, nova_mode);
                 productAmplitudeEvent(event, label, null, response.user_id)
-                sendSuccessEvent(type, response.user_id, label, nova_mode);
+                sendSuccessEvent(type, response.user_id, label);
                 afterLoginCallback();
             } catch (err) {
                 slog('error', err.message);
@@ -1050,6 +1051,14 @@ var getSessionEmail = function () {
     var object = getActiveSession();
     if (object && object.profile && object.profile.email) {
         return object.profile.email;
+    }
+    return '';
+}
+
+var getSessionNovaMode = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.nova_mode) {
+        return object.profile.nova_mode;
     }
     return '';
 }
