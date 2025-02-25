@@ -575,7 +575,8 @@ async function sendSuccessEvent(type, user_id, label) {
     localStorage.setItem("authType", auth_type);
     if(type == 'login') {
         if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('on_login_successfull', selected_package, user_id, code, auth_type);
-        if (window.sendGTMEvent) sendGTMEvent('on_login_successfull', selected_package, user_id, auth_type);
+        const nova_mode = getSessionNovaMode();
+        if (window.sendGTMEvent) sendGTMEvent('on_login_successfull', selected_package, user_id, auth_type, null, null, null, null, null, nova_mode);
     } else {
         if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('af_complete_registration', selected_package, user_id, code, auth_type);
         if (window.sendGTMEvent) sendGTMEvent('af_complete_registration', selected_package, user_id, auth_type);
@@ -1050,6 +1051,14 @@ var getSessionEmail = function () {
     var object = getActiveSession();
     if (object && object.profile && object.profile.email) {
         return object.profile.email;
+    }
+    return '';
+}
+
+var getSessionNovaMode = function () {
+    var object = getActiveSession();
+    if (object && object.profile && object.profile.nova_mode) {
+        return object.profile.nova_mode;
     }
     return '';
 }
