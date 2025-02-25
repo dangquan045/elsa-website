@@ -172,7 +172,6 @@ var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, a
         if (novaMode != null) {
             event_properties.nova_node = novaMode;
         }
-        console.log(event_properties);
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
             'event': eventName,
