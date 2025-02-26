@@ -767,6 +767,8 @@ class LandingPageB2BView(BaseLandingPageView):
                       "utm_content",
                       "utm_term"]
         ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
+        if ads_kwargs["utm_source"] == "":
+            ads_kwargs["utm_source"] = json_data.get("utm_source", "")
         hubspot_tool = HubSpotTool()
         company_obj = None
 
