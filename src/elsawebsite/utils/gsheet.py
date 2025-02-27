@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = settings.AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME
 AUTOMATED_VOUCHER_RECORD_PAYOO_ID = settings.AUTOMATED_VOUCHER_RECORD_PAYOO_ID
+HUBSPOT_BACKUP_LEAD_SHEET_ID = settings.HUBSPOT_BACKUP_LEAD_SHEET_ID
 TRACKING_VAT = settings.TRACKING_VAT
 # Remember to grant edit permission to voucher-automation@voucher-automation.iam.gserviceaccount.com
 REV_TRACKING_IDs = RevenueTrackingSheet.get_all()
@@ -49,6 +50,10 @@ def get_automated_voucher_record_payoo_year_sheet():
     if current_year < 2019:
         current_year = 2019
     return current_year - 2019
+
+def get_hubsport_year_sheet():
+    current_year = get_current_year()
+    return current_year - 2025
 
 
 class GsheetWriter:
@@ -263,6 +268,26 @@ def _insert_rows(rows, sheet):
     # for row in rows:
     #     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+
+def create_rows_post_to_gsheet_hubspot(company_name='', client_email='', client_full_name='', client_phone_number='', job_title='', message='', ads_kwargs={}, company_kwargs={}, contact_kwargs={}, cross_object={}, **kwargs):
+    rows = []
+    now = datetime.datetime.now()
+    formatted_date = now.strftime("%Y-%m-%d %H:%m")
+    number_of_learners = contact_kwargs.get("number_of_learners")
+    if number_of_learners == '':
+        number_of_learners = contact_kwargs.get("number_of_students", company_kwargs.get("expected_number_of_learner"))
+    row = [formatted_date, company_name, client_email, client_full_name, client_phone_number, job_title, message, contact_kwargs.get("need"), cross_object.get("country_dropdown"), contact_kwargs.get("company_size"), contact_kwargs.get("number_of_employees"), number_of_learners, cross_object.get("lead_source"), cross_object.get("sub_lead_source"), ads_kwargs.get("utm_source"), ads_kwargs.get("utm_content"), ads_kwargs.get("utm_medium"), ads_kwargs.get("utm_term"), ads_kwargs.get("utm_campaign")]
+    rows.append(row)
+    return rows
+
+
+@_retry
+def post_to_gsheet_hubspot(*args, **kwargs):
+    rows = create_rows_post_to_gsheet_hubspot(*args, **kwargs)
+    sheet = open_sheet_by_key(HUBSPOT_BACKUP_LEAD_SHEET_ID,
+                              worksheet=get_hubsport_year_sheet())
+    if HUBSPOT_BACKUP_LEAD_SHEET_ID is not None:
+        _insert_rows(rows, sheet)
 
 def create_rows_post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
                          phone, method, formatted_date='', month='', price_reducing_code='',
