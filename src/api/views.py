@@ -45,6 +45,7 @@ from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 from influencers.models import Partnership, PartnershipNew
+from elsawebsite.utils import gsheet
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -970,6 +971,9 @@ class LandingPageB2BView(BaseLandingPageView):
             text_body=text_content, html_body=html_content, cc_to_b2bsupport=False
         )
 
+    def post_to_gsheet_hubspot(self, *args, **kwargs):
+        gsheet.post_to_gsheet_hubspot(*args, **kwargs)
+
     def hubspot_new_company_and_contact(self, hubspot_tool, company_name, client_email, client_full_name, client_phone_number, job_title,
                                         message, ads_kwargs={}, company_kwargs={}, contact_kwargs={}, cross_object={}):
         try:
@@ -996,6 +1000,16 @@ class LandingPageB2BView(BaseLandingPageView):
         except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
             logger.exception('hubspot error')
             try:
+                self.post_to_gsheet_hubspot(company_name=company_name,
+                    client_email=client_email,
+                    client_full_name=client_full_name,
+                    client_phone_number=client_phone_number,
+                    job_title=job_title,
+                    message=message,
+                    ads_kwargs=ads_kwargs,
+                    company_kwargs=company_kwargs,
+                    contact_kwargs=contact_kwargs,
+                    cross_object=cross_object)
                 _ = json.loads(ee.body)
             except:
                 raise ee
