@@ -652,5 +652,10 @@ function addVoucherToOrder() {
     // add voucher to check discount
     payment.orderInformation['voucher'] = $('#discount-input').val() || '';
     payment.orderInformation['external_provider'] = $('#external-provider').val() || '';
-    payment.orderInformation['external_vouchers'] = $('#external-input').length ? $('#external-input').val().split(",").map(item => item.trim()) : [''];
+    const vouchersArray = $('#external-input').length ? $('#external-input').val().split(",") : [''];
+    const vouchersArrayTrimed = vouchersArray.map(item => item.trim());
+    const uniqueVouchers = vouchersArrayTrimed.filter((voucher, index, self) => {
+        return self.indexOf(voucher) === index;
+    });
+    payment.orderInformation['external_vouchers'] = uniqueVouchers;
 }

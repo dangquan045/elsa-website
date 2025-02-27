@@ -29,7 +29,7 @@
         display: none;
     }
 </style>
-<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20240422"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=20250227"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
@@ -73,6 +73,11 @@
             voucher = $('#discount-input').val();
             const external_vouchers = $('#external-input').val();
             const external_provider = $('#external-provider').val();
+            const external_vouchers_arr = external_vouchers.length ? external_vouchers.split(",") : [''];
+            const external_vouchers_arr_updated = external_vouchers_arr.map(item => item.trim());
+            const uniqueVouchers = external_vouchers_arr_updated.filter((voucher, index, self) => {
+                return self.indexOf(voucher) === index;
+            });
             let method = '';
             let url = "{{check_discount_url}}" || '/payment/check-discount-multi';
             let send_data = {
@@ -91,7 +96,7 @@
                 'type': "{{type}}",
                 'method': method,
                 'external_provider': external_provider,
-                'external_vouchers': external_vouchers.split(",").map(item => item.trim()),
+                'external_vouchers': uniqueVouchers,
             }
             if (DISCOUNT_FIRST.combo_id) send_data['combo'] = DISCOUNT_FIRST.combo_id;
             if (payment.method === 1) {

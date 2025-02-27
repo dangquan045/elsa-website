@@ -2,26 +2,26 @@
 <div class="row">
     <div class="col-xs-12">
     {% if client_config and client_config.discount_message %}
-        <p style="color: red;">{{client_config.discount_message}}</p>
+        <p style="color: #0d5ed6;">{{client_config.discount_message}}</p>
     {% else %}
         <!-- <p style="color: red;">Giảm thêm <span class="highlight-desc">{{display_discount.OL.value}}</span> khi thanh toán online. Nhập mã {{display_discount.OL.code}}</p> -->
         {% if not configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix or discount_code in configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix or lead_source in configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix %}
             {% if configuration_global.payment_vn_online_discount_hook and configuration_global.payment_vn_online_discount_hook.schedule and configuration_global.payment_vn_online_discount_hook.gtm0_schedule_start <= time and configuration_global.payment_vn_online_discount_hook.gtm0_schedule_end >= time %}
                 {% if 'premium' in membership %}
-                <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.schedule_premium|safe}}</p>
+                <p style="color: #0d5ed6;">{{configuration_global.payment_vn_online_discount_hook.schedule_premium|safe}}</p>
                 {% else %}
-                <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.schedule|safe}}</p>
+                <p style="color: #0d5ed6;">{{configuration_global.payment_vn_online_discount_hook.schedule|safe}}</p>
                 {% endif %}
             {% else %}
                 {% if 'premium' in membership %}
-                <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default_premium|safe}}</p>
+                <p style="color: #0d5ed6;">{{configuration_global.payment_vn_online_discount_hook.default_premium|safe}}</p>
                 {% else %}
-                <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
+                <p style="color: #0d5ed6;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
                 {% endif %}
             {% endif %}
         {% else %}
             {% if not configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix_default or discount_code in configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix_default or lead_source in configuration_global.payment_vn_online_discount_hook.lead_source_and_prefix_default %}
-            <p style="color: red;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
+            <p style="color: #0d5ed6;">{{configuration_global.payment_vn_online_discount_hook.default|safe}}</p>
             {% endif %}
         {% endif %}
     {% endif %}
