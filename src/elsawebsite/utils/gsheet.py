@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = settings.AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME
 AUTOMATED_VOUCHER_RECORD_PAYOO_ID = settings.AUTOMATED_VOUCHER_RECORD_PAYOO_ID
-HUBSPOT_BACKUP_LEAD_SHEET_ID = settings.HUBSPOT_BACKUP_LEAD_SHEET_ID
+HUBSPOT_BACKUP_LEAD_SHEET_ID = '1NhVNzyG3SBobDLdSBknaHcsiGpUmF9FnSsEN-ioKD0w'
 TRACKING_VAT = settings.TRACKING_VAT
 # Remember to grant edit permission to voucher-automation@voucher-automation.iam.gserviceaccount.com
 REV_TRACKING_IDs = RevenueTrackingSheet.get_all()
